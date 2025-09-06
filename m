@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightway: init at 0-unstable-2025-09-04
-Date: Sat, 06 Sep 2025 10:44:44 +0000
-Message-ID: <440535.rc2326891239@nixpkgs.nixlore.dev>
-In-Reply-To: <440535@nixpkgs.nixlore.dev>
-References: <440535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
+Date: Sat, 06 Sep 2025 10:46:56 +0000
+Message-ID: <440410.rc2326899428@nixpkgs.nixlore.dev>
+In-Reply-To: <440410.rc2325530557@nixpkgs.nixlore.dev>
+References: <440410@nixpkgs.nixlore.dev> <440410.rc2325530557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440535#discussion_r2326891239
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#discussion_r2326899428
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lightway-client/package.nix b/pkgs/by-name/li/lightway-client/package.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -242,16 +224,16 @@ in
 > [...]
-> +  rustPlatform,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "lightway-client";
-> +  version = "0-unstable-2025-09-04";
-> +
-> +  src = fetchFromGitHub {
+> -            bb.packages.ghc963
+> +            bb.packages.ghc967
+>            else if stdenv.buildPlatform.isDarwin then
+>              # it seems like the GHC 9.6.* bindists are built with a different
+>              # toolchain than we are using (which I'm guessing from the fact
+>              # that 9.6.4 bindists pass linker flags our ld doesn't support).
+>              # With both 9.6.3 and 9.6.4 binary it is impossible to link against
+>              # the clock package (probably a hsc2hs problem).
 
-Both client and server use the same source, and most of the time is actually spent compiling the lightway-core crate. Maybe it's ok to have both as one package. I checked the binary sizes, it should even be fine to put them in the same output.
+Issue may have been worked around in https://github.com/NixOS/nixpkgs/pull/330560
