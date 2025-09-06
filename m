@@ -1,22 +1,23 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] colmap: 3.9.1 -> 3.12.5-unstable-openimageio, poselib: init at 2.0.5
-Date: Sat, 06 Sep 2025 22:31:15 +0000
-Message-ID: <438672.r3193935167@nixpkgs.nixlore.dev>
-In-Reply-To: <438672@nixpkgs.nixlore.dev>
-References: <438672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Introduce multiple versions of ZLS
+Date: Sat, 06 Sep 2025 23:55:20 +0000
+Message-ID: <438854.rc2328409325@nixpkgs.nixlore.dev>
+In-Reply-To: <438854.patch.e03b4efc098c@nixpkgs.nixlore.dev>
+References: <438854@nixpkgs.nixlore.dev> <438854.patch.e03b4efc098c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438672#pullrequestreview-3193935167
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438854#discussion_r2328409325
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9262,6 +9262,13 @@ with pkgs;
+>  
+>    zigStdenv = if stdenv.cc.isZig then stdenv else lowPrio zig.passthru.stdenv;
+>  
+> +  inherit (callPackages ../development/tools/zls { })
+> +    zls_0_14
 
-Overall look good to me. I reviewed and did not test.
-
-I mark as "Request changes" only because:
-
-* the formatting CI fails; OK to merge from my side once that's fixed
-* this needs to target `staging` because of `10.rebuild-linux: 5001+ `; probably because of the `libjpeg_turbo` patch removal revert
+shouldn't we also expose `zls_0_15` ?
