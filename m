@@ -1,42 +1,64 @@
-From: "Ludovic Ortega" <ludovic.ortega@adminafk.fr>
+From: "vendion" <vendion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ankama-launcher: 3.13.5 -> 3.13.16
-Date: Sat, 06 Sep 2025 02:04:53 +0000
-Message-ID: <440565.patch.9c84445c83bf@nixpkgs.nixlore.dev>
-In-Reply-To: <440565@nixpkgs.nixlore.dev>
-References: <440565@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_php-cs-fixer_3.73.1_=E2=86=92_3.87.1?=
+Date: Sat, 06 Sep 2025 02:11:44 +0000
+Message-ID: <440566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440565/commits/9c84445c83bfabae83d388a2e3d8bd168ca8fc38
-X-GitHub-Login: M0NsTeRRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440566
+X-GitHub-Login: vendion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ludovic Ortega <ludovic.ortega@adminafk.fr>
----
- pkgs/by-name/an/ankama-launcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/an/ankama-launcher/package.nix b/pkgs/by-name/an/ankama-launcher/package.nix
-index 94c788030f64..d55b4d145c1d 100644
---- a/pkgs/by-name/an/ankama-launcher/package.nix
-+++ b/pkgs/by-name/an/ankama-launcher/package.nix
-@@ -5,15 +5,15 @@
- }:
- let
-   pname = "ankama-launcher";
--  version = "3.13.5";
-+  version = "3.13.16";
- 
-   # The original URL for the launcher is:
-   # https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage
-   # As it does not encode the version, we use the wayback machine (web.archive.org) to get a fixed URL.
-   # To update the client, head to web.archive.org and create a new snapshot of the download page.
-   src = fetchurl {
--    url = "https://web.archive.org/web/20250617174847/https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
--    hash = "sha256-c3lG4Svd5gxsaUVJ3fiBO2ZL+U4pJxJX5Fg5ITZ/QwI=";
-+    url = "https://web.archive.org/web/20250906013556/https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
-+    hash = "sha256-wG7xg6uQJsdJR9Xu2T9PCVQb+LSyO10BveGftOrc2Uo=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+- Unstable (25.11)
+
+### Package name
+
+php-cs-fixer
+
+### Upstream version
+
+3.87.1
+
+### Nixpkgs version
+
+3.73.1
+
+### Changelog
+
+https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/compare/v3.73.1...v3.87.1
+
+### Additional context
+
+There have been several updates to php-cs-fixer upstream, which might also address the fact that php-cs-fixer is broken in nixpkgs when using PHP 8.4.
+
+### Notify maintainers
+
+@aanderse 
+@drupol 
+@Ma27 
+@piotrkwiecinski 
+@talyz 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440566
