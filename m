@@ -1,17 +1,27 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux-pam 1.17.1
-Date: Sat, 06 Sep 2025 04:44:21 +0000
-Message-ID: <440546.c3260639570@nixpkgs.nixlore.dev>
-In-Reply-To: <440546@nixpkgs.nixlore.dev>
-References: <440546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.18.0 -> 1.18.1
+Date: Sat, 06 Sep 2025 04:55:10 +0000
+Message-ID: <440514.c3260717818@nixpkgs.nixlore.dev>
+In-Reply-To: <440514@nixpkgs.nixlore.dev>
+References: <440514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440546#issuecomment-3260639570
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440514#issuecomment-3260717818
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/chaotic-cx/nyx/issues/1178 let's change to linuxPackages_cachyos-gcc. linux_cachyos was renamed to linuxPackages_cachyos-gcc:
-https://t.me/chaotic_nyx_sac/26233
-linux_cachyos-lto is the new linux_cachyos. It should work equally to everyone, except if you use ZFS. To use the old kernel move from linuxPackages_cachyos to linuxPackages_cachyos-gcc. NOTE: -lto was not deleted, use it to enforce the desired kernel.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440514`
+Commit: `432c42e88f7e6bb08a0f10f327616f447e5ee8cb`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gh-gei
