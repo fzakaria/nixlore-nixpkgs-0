@@ -1,28 +1,26 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "MurtadhaInit" <MurtadhaInit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wasmtime: add enableShared/enableStatic & shell completions
-Date: Sat, 06 Sep 2025 11:41:16 +0000
-Message-ID: <440501.c3261928035@nixpkgs.nixlore.dev>
-In-Reply-To: <440501@nixpkgs.nixlore.dev>
-References: <440501@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: age
+Date: Sat, 06 Sep 2025 11:54:05 +0000
+Message-ID: <440519.c3261944964@nixpkgs.nixlore.dev>
+In-Reply-To: <440519@nixpkgs.nixlore.dev>
+References: <440519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440501#issuecomment-3261928035
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440519#issuecomment-3261944964
+X-GitHub-Login: MurtadhaInit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Looks like a bit flip:
+> 
+> ```
+> $ python3 -c 'print(bin(ord("\'") ^ ord("/")))'
+> 0b1000
+> ```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think you might be correct. Because, I don't know how or why, but just restarting the system has somehow fixed that error (nothing else was changed).
 
-Command: `nixpkgs-review pr 440501`
-Commit: `dfd0030eaba4c04c85e0ab298fd2cb9cba126b31`
+Anyways, thanks everyone for trying to help. The error message was a bit bizarre and I didn't think to try anything else beforehand. But things seem to be working now.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- wasmtime
-- wasmtime.dev
+Cheers
