@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
-Date: Sat, 06 Sep 2025 21:25:23 +0000
-Message-ID: <440271.closed.1757193923@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 21:25:24 +0000
+Message-ID: <440271.reopened.1757193924@nixpkgs.nixlore.dev>
 In-Reply-To: <440271@nixpkgs.nixlore.dev>
 References: <440271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
