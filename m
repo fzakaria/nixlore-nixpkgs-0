@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] haskell.compiler.ghc965: drop
-Date: Sat, 06 Sep 2025 12:41:12 +0000
-Message-ID: <440659.patch.2a85d5e99856@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] haskell.compiler.ghc966: drop
+Date: Sat, 06 Sep 2025 12:41:13 +0000
+Message-ID: <440659.patch.cfa7d4d56026@nixpkgs.nixlore.dev>
 In-Reply-To: <440659@nixpkgs.nixlore.dev>
 References: <440659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440659/commits/2a85d5e998565f1452785bd00fc543c437b7422b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440659/commits/cfa7d4d560265fc7d880108d0f416a8f028627ab
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,33 +16,33 @@ Latest 9.6.x minor release is 9.6.7, which is also in Stackage 22.44.
 
 Thus, dropping according to the GHC Deprecation Policy.
 
-(cherry picked from commit ef2d9b7ffad0facb5e39278f538b050e357c2086)
+(cherry picked from commit a8920172f0ee823eb9e2371a24c600d0f9f599fc)
 ---
- pkgs/development/compilers/ghc/9.6.5.nix |  4 ----
+ pkgs/development/compilers/ghc/9.6.6.nix |  4 ----
  pkgs/top-level/haskell-packages.nix      | 23 -----------------------
- pkgs/top-level/release-haskell.nix       |  1 -
- 3 files changed, 28 deletions(-)
- delete mode 100644 pkgs/development/compilers/ghc/9.6.5.nix
+ pkgs/top-level/release-haskell.nix       |  3 +--
+ 3 files changed, 1 insertion(+), 29 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ghc/9.6.6.nix
 
-diff --git a/pkgs/development/compilers/ghc/9.6.5.nix b/pkgs/development/compilers/ghc/9.6.5.nix
+diff --git a/pkgs/development/compilers/ghc/9.6.6.nix b/pkgs/development/compilers/ghc/9.6.6.nix
 deleted file mode 100644
-index 0f1ac5022f8b..000000000000
---- a/pkgs/development/compilers/ghc/9.6.5.nix
+index 60854685f1e1..000000000000
+--- a/pkgs/development/compilers/ghc/9.6.6.nix
 +++ /dev/null
 @@ -1,4 +0,0 @@
 -import ./common-hadrian.nix {
--  version = "9.6.5";
--  sha256 = "87b389924f98c1a26c205122757338c8dab33ad1fcf670faa22622742432b93c";
+-  version = "9.6.6";
+-  sha256 = "008f7a04d89ad10baae6486c96645d7d726aaac7e1476199f6dd86c6bd9977ad";
 -}
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 20127feb9f89..a11f94751c9e 100644
+index a11f94751c9e..79db70d19005 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
 @@ -196,24 +196,6 @@ in
          buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
          llvmPackages = pkgs.llvmPackages_15;
        };
--      ghc965 = callPackage ../development/compilers/ghc/9.6.5.nix {
+-      ghc966 = callPackage ../development/compilers/ghc/9.6.6.nix {
 -        bootPkgs =
 -          # For GHC 9.2 no armv7l bindists are available.
 -          if stdenv.buildPlatform.isAarch32 then
@@ -60,30 +60,39 @@ index 20127feb9f89..a11f94751c9e 100644
 -        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
 -        llvmPackages = pkgs.llvmPackages_15;
 -      };
-       ghc966 = callPackage ../development/compilers/ghc/9.6.6.nix {
+       ghc967 = callPackage ../development/compilers/ghc/9.6.7.nix {
          bootPkgs =
            # For GHC 9.2 no armv7l bindists are available.
-@@ -535,11 +517,6 @@ in
+@@ -517,11 +499,6 @@ in
          ghc = bh.compiler.ghc963;
          compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
        };
--      ghc965 = callPackage ../development/haskell-modules {
--        buildHaskellPackages = bh.packages.ghc965;
--        ghc = bh.compiler.ghc965;
+-      ghc966 = callPackage ../development/haskell-modules {
+-        buildHaskellPackages = bh.packages.ghc966;
+-        ghc = bh.compiler.ghc966;
 -        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
 -      };
-       ghc966 = callPackage ../development/haskell-modules {
-         buildHaskellPackages = bh.packages.ghc966;
-         ghc = bh.compiler.ghc966;
+       ghc967 = callPackage ../development/haskell-modules {
+         buildHaskellPackages = bh.packages.ghc967;
+         ghc = bh.compiler.ghc967;
 diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 7224fa1ce1c4..45acb6797aaa 100644
+index 45acb6797aaa..329f9b448386 100644
 --- a/pkgs/top-level/release-haskell.nix
 +++ b/pkgs/top-level/release-haskell.nix
 @@ -68,7 +68,6 @@ let
      ghc928
      ghc948
      ghc963
--    ghc965
-     ghc966
+-    ghc966
      ghc967
      ghc981
+     ghc982
+@@ -646,7 +645,7 @@ let
+       semaphore-compat = [
+         # Compiler < 9.8 don't have the semaphore-compat core package, but
+         # requires unix >= 2.8.1.0 which implies GHC >= 9.6 for us.
+-        compilerNames.ghc966
++        compilerNames.ghc967
+       ];
+       weeder = lib.subtractLists [
+         compilerNames.ghc9101
