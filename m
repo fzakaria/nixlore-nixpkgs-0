@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yaramod: 4.4.1 -> 4.5.0
-Date: Sat, 06 Sep 2025 22:31:37 +0000
-Message-ID: <440773.merged.1757197897@nixpkgs.nixlore.dev>
-In-Reply-To: <440773@nixpkgs.nixlore.dev>
-References: <440773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tuya-device-sharing-sdk: 0.2.1 -> 0.2.4
+Date: Sat, 06 Sep 2025 22:32:05 +0000
+Message-ID: <440777.r3193946121@nixpkgs.nixlore.dev>
+In-Reply-To: <440777@nixpkgs.nixlore.dev>
+References: <440777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440777#pullrequestreview-3193946121
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e3fbc24d856c29eb4c76c9dfc281112b80efd54.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
