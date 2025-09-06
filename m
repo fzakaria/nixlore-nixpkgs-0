@@ -1,59 +1,169 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nrfutil: point wrapper to several executables
-Date: Sat, 06 Sep 2025 13:47:50 +0000
-Message-ID: <440671.patch.f9dd23d457c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nrfutil: install shell completion
+Date: Sat, 06 Sep 2025 13:47:51 +0000
+Message-ID: <440671.patch.631d512b6fde@nixpkgs.nixlore.dev>
 In-Reply-To: <440671@nixpkgs.nixlore.dev>
 References: <440671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440671/commits/f9dd23d457c1854ea96a0b5b6ffb81ef47629779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440671/commits/631d512b6fde779359bf67f7402f49cb7625a192
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nr/nrfutil/package.nix | 30 ++++++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ pkgs/by-name/nr/nrfutil/package.nix | 119 ++++++++++++++++------------
+ 1 file changed, 68 insertions(+), 51 deletions(-)
 
 diff --git a/pkgs/by-name/nr/nrfutil/package.nix b/pkgs/by-name/nr/nrfutil/package.nix
-index 8d28d56e78f0..7d7059fead0f 100644
+index 7d7059fead0f..0001d94b374c 100644
 --- a/pkgs/by-name/nr/nrfutil/package.nix
 +++ b/pkgs/by-name/nr/nrfutil/package.nix
-@@ -95,11 +95,31 @@ symlinkJoin {
+@@ -12,6 +12,7 @@
+   autoPatchelfHook,
+   versionCheckHook,
+   makeWrapper,
++  installShellFiles,
  
-   nativeBuildInputs = [ makeWrapper ];
+   symlinkJoin,
+   extensions ? [ ],
+@@ -36,55 +37,64 @@ let
+     ];
+   };
  
--  postBuild = ''
--    wrapProgram $out/bin/nrfutil \
--      --prefix PATH ":" "$out/bin" \
--      --set NRF_JLINK_DLL_PATH "${segger-jlink-headless}/lib/libjlinkarm.so"
--  '';
-+  postBuild =
-+    let
-+      wrapProgramArgs = lib.concatStringsSep " " (
+-  packages = map (
+-    name:
+-    let
+-      package = platformSources.packages.${name};
+-    in
+-    stdenvNoCC.mkDerivation (finalAttrs: {
+-      pname = name;
+-      inherit (package) version;
+-
+-      src = fetchurl {
+-        url = "https://files.nordicsemi.com/artifactory/swtools/external/nrfutil/packages/${name}/${name}-${platformSources.triplet}-${package.version}.tar.gz";
+-        inherit (package) hash;
+-      };
+-
+-      nativeBuildInputs = [
+-        autoPatchelfHook
+-      ];
+-
+-      buildInputs = [
+-        xz
+-        zlib
+-        libusb1
+-        gcc.cc.lib
+-        segger-jlink-headless
+-      ];
+-
+-      dontConfigure = true;
+-      dontBuild = true;
+-
+-      installPhase = ''
+-        runHook preInstall
+-
+-        mkdir -p $out
+-        mv data/* $out/
+-
+-        runHook postInstall
+-      '';
+-
+-      doInstallCheck = true;
+-      nativeInstallCheckInputs = [
+-        versionCheckHook
+-      ];
+-      versionCheckProgramArg = "--version";
+-
+-      meta = sharedMeta // {
+-        mainProgram = name;
+-      };
+-    })
+-  ) ([ "nrfutil" ] ++ extensions);
++  packages =
++    map
++      (
++        name:
++        let
++          package = platformSources.packages.${name};
++        in
++        stdenvNoCC.mkDerivation (finalAttrs: {
++          pname = name;
++          inherit (package) version;
++
++          src = fetchurl {
++            url = "https://files.nordicsemi.com/artifactory/swtools/external/nrfutil/packages/${name}/${name}-${platformSources.triplet}-${package.version}.tar.gz";
++            inherit (package) hash;
++          };
++
++          nativeBuildInputs = [
++            autoPatchelfHook
++          ];
++
++          buildInputs = [
++            xz
++            zlib
++            libusb1
++            gcc.cc.lib
++            segger-jlink-headless
++          ];
++
++          dontConfigure = true;
++          dontBuild = true;
++
++          installPhase = ''
++            runHook preInstall
++
++            mkdir -p $out
++            mv data/* $out/
++
++            runHook postInstall
++          '';
++
++          doInstallCheck = true;
++          nativeInstallCheckInputs = [
++            versionCheckHook
++          ];
++          versionCheckProgramArg = "--version";
++
++          meta = sharedMeta // {
++            mainProgram = name;
++          };
++        })
++      )
++      (
 +        [
-+          ''--prefix PATH : "$out/bin"''
-+          ''--prefix PATH : "$out"/lib/nrfutil-npm''
-+          ''--prefix PATH : "$out"/lib/nrfutil-nrf5sdk-tools''
-+          ''--set NRF_JLINK_DLL_PATH '${segger-jlink-headless}'/lib/libjlinkarm.so''
-+          ''--set NRFUTIL_BLE_SNIFFER_SHIM_BIN_ENV "$out"/lib/nrfutil-ble-sniffer/wireshark-shim''
-+          ''--set NRFUTIL_BLE_SNIFFER_HCI_SHIM_BIN_ENV "$out"/lib/nrfutil-ble-sniffer/wireshark-hci-shim''
++          "nrfutil"
++          "nrfutil-completion"
 +        ]
-+        ++ (
-+          let
-+            # These are the extensions with the probe-plugin-worker executable vendored.
-+            relevantExtensions = lib.intersectLists [ "nrfutil-device" "nrfutil-trace" ] extensions;
-+          in
-+          lib.optionals (relevantExtensions != [ ]) [
-+            ''--set NRF_PROBE_PATH "$out"/lib/${lib.head relevantExtensions}''
-+          ]
-+        )
++        ++ extensions
 +      );
-+    in
-+    ''
-+      wrapProgram $out/bin/nrfutil ${wrapProgramArgs}
-+    '';
+ 
+ in
+ symlinkJoin {
+@@ -93,7 +103,10 @@ symlinkJoin {
+ 
+   paths = packages;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    installShellFiles
++  ];
+ 
+   postBuild =
+     let
+@@ -118,7 +131,11 @@ symlinkJoin {
+       );
+     in
+     ''
+-      wrapProgram $out/bin/nrfutil ${wrapProgramArgs}
++      wrapProgram "$out"/bin/nrfutil ${wrapProgramArgs}
++
++      installShellCompletion --cmd nrfutil \
++        --bash $(realpath "$out"/share/nrfutil-completion/scripts/bash/setup.bash) \
++        --zsh $(realpath "$out"/share/nrfutil-completion/scripts/zsh/_nrfutil)
+     '';
  
    passthru = {
-     updateScript = ./update.sh;
