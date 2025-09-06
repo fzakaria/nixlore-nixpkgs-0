@@ -1,17 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-linter: drop
-Date: Sat, 06 Sep 2025 20:12:00 +0000
-Message-ID: <440733.r3193875257@nixpkgs.nixlore.dev>
-In-Reply-To: <440733@nixpkgs.nixlore.dev>
-References: <440733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam26Packages.livebook: 0.17.0 -> 0.17.1
+Date: Sat, 06 Sep 2025 20:12:18 +0000
+Message-ID: <440744.c3263179291@nixpkgs.nixlore.dev>
+In-Reply-To: <440744@nixpkgs.nixlore.dev>
+References: <440744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440733#pullrequestreview-3193875257
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440744#issuecomment-3263179291
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Works for me with `nix run github:r-ryantm/nixpkgs/auto-update/beam26Packages.livebook#livebook start`
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
