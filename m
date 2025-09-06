@@ -1,44 +1,39 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "fmbearmf" <77757734+fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.29.0 -> 0.30.0
+Subject: [PATCH 1/1] gancio: 1.26.1 -> 1.27.0
 Date: Sat, 06 Sep 2025 07:03:27 +0000
-Message-ID: <440601.patch.8f86d3dbabf3@nixpkgs.nixlore.dev>
-In-Reply-To: <440601@nixpkgs.nixlore.dev>
-References: <440601@nixpkgs.nixlore.dev>
+Message-ID: <440602.patch.7c6731fad63b@nixpkgs.nixlore.dev>
+In-Reply-To: <440602@nixpkgs.nixlore.dev>
+References: <440602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440601/commits/8f86d3dbabf3608a59b93818f2b06c251463ac34
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440602/commits/7c6731fad63bbded90a9725d76748e56b68789cd
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/codex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ga/gancio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 98329528098f..0b7bf3500a77 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -12,18 +12,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.29.0";
-+  version = "0.30.0";
+diff --git a/pkgs/by-name/ga/gancio/package.nix b/pkgs/by-name/ga/gancio/package.nix
+index ba03edd9aad3..da7f500432d1 100644
+--- a/pkgs/by-name/ga/gancio/package.nix
++++ b/pkgs/by-name/ga/gancio/package.nix
+@@ -19,14 +19,14 @@
  
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-YCQfycmDPRxMAqo57tt/6IXkUn1JIPTzEHMNbt7m3w0=";
-+    hash = "sha256-9dWVf5Q7sDfAbRIGvUqqwEouJRnS//ujlFvqZ/a8zBk=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gancio";
+-  version = "1.26.1";
++  version = "1.27.0";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "les";
+     repo = "gancio";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-i69sne2kkimAuwYZb0r7LfoVOdl8v4hN0s4PzgELOrk=";
++    hash = "sha256-fQ5CL8EV5d1Ai9cclyS/vEyWgpYgtlFaLu69SZpqvg8=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-kGjpqkV0OJW8mOW/OhyfXoTgLHHrtHQcw9c8zyVtzgs=";
-+  cargoHash = "sha256-qJn2oN/9LVLhHnaNp+x9cUEMODrGrgV3SiR0ykIx7B4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   offlineCache = fetchYarnDeps {
