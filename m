@@ -1,17 +1,19 @@
-From: "ktf" <ktf@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alibuild: 1.17.26 -> 1.17.28
-Date: Sat, 06 Sep 2025 19:09:09 +0000
-Message-ID: <440710.r3193750340@nixpkgs.nixlore.dev>
-In-Reply-To: <440710@nixpkgs.nixlore.dev>
-References: <440710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starkiller: 3.0.1 -> 3.1.0
+Date: Sat, 06 Sep 2025 19:11:38 +0000
+Message-ID: <440605.r3193756772@nixpkgs.nixlore.dev>
+In-Reply-To: <440605@nixpkgs.nixlore.dev>
+References: <440605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440710#pullrequestreview-3193750340
-X-GitHub-Login: ktf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440605#pullrequestreview-3193756772
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ktf <ktf@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: fzakaria <fzakaria@users.noreply.github.com>
