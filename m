@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
-Date: Sat, 06 Sep 2025 10:22:24 +0000
-Message-ID: <440273.r3191957783@nixpkgs.nixlore.dev>
-In-Reply-To: <440273@nixpkgs.nixlore.dev>
-References: <440273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix rust-gdb, rust-gdbgui and rust-lldb on cross compilers
+Date: Sat, 06 Sep 2025 10:31:21 +0000
+Message-ID: <440482.c3261788362@nixpkgs.nixlore.dev>
+In-Reply-To: <440482@nixpkgs.nixlore.dev>
+References: <440482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#pullrequestreview-3191957783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440482#issuecomment-3261788362
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lovely :)
+They don't need to be wrapped?
