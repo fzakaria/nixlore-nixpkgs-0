@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felixevers" <felixevers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfswitch: 1.5.0 -> 1.5.1
-Date: Sat, 06 Sep 2025 03:01:12 +0000
-Message-ID: <440576.patch.17468a539698@nixpkgs.nixlore.dev>
-In-Reply-To: <440576@nixpkgs.nixlore.dev>
-References: <440576@nixpkgs.nixlore.dev>
+Subject: nixos/ifstate: initrd loads ifstate only after cryptsetup decrypt
+Date: Sat, 06 Sep 2025 03:01:55 +0000
+Message-ID: <440577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440576/commits/17468a539698014bbf1ca6dc7e87385eb49eaa58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440577
+X-GitHub-Login: felixevers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tf/tfswitch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/tf/tfswitch/package.nix b/pkgs/by-name/tf/tfswitch/package.nix
-index 2e37c29a709f..53205a33322c 100644
---- a/pkgs/by-name/tf/tfswitch/package.nix
-+++ b/pkgs/by-name/tf/tfswitch/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "tfswitch";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "warrensbox";
-     repo = "terraform-switcher";
-     rev = "v${version}";
--    sha256 = "sha256-u7EnixxFds3dqNcyv+rHrGZdmwc34amq4tGGmBw0RsU=";
-+    sha256 = "sha256-gXf6lqxWTX44fhAa34QlcKBxc4xLNVFUsGOlKvWnWKc=";
-   };
- 
--  vendorHash = "sha256-HbNdWvKvmZDalDQoMtQMaXiT0NIFNtVowSIYO4z9h8c=";
-+  vendorHash = "sha256-cc1ZvVCcjFlJcHs0DH4atyWISrrDfyXPK6j2dSgWD0k=";
- 
-   # Disable tests since it requires network access and relies on the
-   # presence of release.hashicorp.com
+- Unstable (25.11)
+
+### Describe the bug
+
+Initrd loads ifstate only after cryptsetup decrypts the system.
+
+### Steps to reproduce
+
+1. setup LUKS fde
+2. enable ifstate initrd 
+3. reboot
+
+### Expected behaviour
+
+Start ifstate in initrd before decryption
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.44, NixOS, 25.11 (Xantusia), 25.11.20250902.d0fc308`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/8vfhnwmmzqqzy97q9c5m4bzyaqqf63zy-source`
+
+### Notify maintainers
+
+@MarcelCoding 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440577
