@@ -1,91 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python313Packages.fast-query-parsers: init at 1.0.3
-Date: Sat, 06 Sep 2025 22:17:25 +0000
-Message-ID: <440778.patch.561fd4e670ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python313Packages.targ: init at 0.6.0
+Date: Sat, 06 Sep 2025 22:17:26 +0000
+Message-ID: <440778.patch.b68ec0c4bfc7@nixpkgs.nixlore.dev>
 In-Reply-To: <440778@nixpkgs.nixlore.dev>
 References: <440778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440778/commits/561fd4e670ad296c5b7a2850442243e6fb51f265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440778/commits/b68ec0c4bfc7052e465ccb579c2b1ab0f3c747ef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ultra-fast query string and url-encoded form-data parsers
+Python CLI using type hints and docstrings
 
-https://github.com/litestar-org/fast-query-parsers
+https://github.com/piccolo-orm/targ/
 ---
- .../fast-query-parsers/default.nix            | 49 +++++++++++++++++++
+ .../python-modules/targ/default.nix           | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/fast-query-parsers/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/targ/default.nix
 
-diff --git a/pkgs/development/python-modules/fast-query-parsers/default.nix b/pkgs/development/python-modules/fast-query-parsers/default.nix
+diff --git a/pkgs/development/python-modules/targ/default.nix b/pkgs/development/python-modules/targ/default.nix
 new file mode 100644
-index 000000000000..971a38394137
+index 000000000000..1e56fa49d012
 --- /dev/null
-+++ b/pkgs/development/python-modules/fast-query-parsers/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/targ/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  cargo,
++  colorama,
++  docstring-parser,
 +  fetchFromGitHub,
-+  poetry-core,
 +  pytestCheckHook,
-+  rustc,
-+  rustPlatform,
++  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fast-query-parsers";
-+  version = "1.0.3";
++  pname = "targ";
++  version = "0.6.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "litestar-org";
-+    repo = "fast-query-parsers";
-+    tag = "v${version}";
-+    hash = "sha256-08xL0sOmUzsZYtM1thYUV93bj9ERr3LaVrW46zBrzeE=";
++    owner = "piccolo-orm";
++    repo = "targ";
++    tag = version;
++    hash = "sha256-myQe8Gpnx5CqKnYNK0PZ2P7o+eVWKLInjyTaZd30WxU=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-kp5bCmHYMS/e8eM6HrRw0JlVaxwPscFGDLQ0PX4ZIC4=";
-+  };
++  build-system = [ setuptools ];
 +
-+  build-system = [
-+    cargo
-+    poetry-core
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
++  dependencies = [
++    colorama
++    docstring-parser
 +  ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "fast_query_parsers" ];
++  pythonImportsCheck = [ "targ" ];
 +
 +  meta = {
-+    description = "Ultra-fast query string and url-encoded form-data parsers";
-+    homepage = "https://github.com/litestar-org/fast-query-parsers";
-+    changelog = "https://github.com/litestar-org/fast-query-parsers/releases/tag/${src.tag}";
++    description = "Python CLI using type hints and docstrings";
++    homepage = "https://github.com/piccolo-orm/targ/";
++    changelog = "https://github.com/piccolo-orm/targ/blob/${src.tag}/CHANGES.rst";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 868696153ff8..41e88045b20e 100644
+index 41e88045b20e..0505c3713341 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5009,6 +5009,8 @@ self: super: with self; {
+@@ -17910,6 +17910,8 @@ self: super: with self; {
  
-   fast-histogram = callPackage ../development/python-modules/fast-histogram { };
+   tapsaff = callPackage ../development/python-modules/tapsaff { };
  
-+  fast-query-parsers = callPackage ../development/python-modules/fast-query-parsers { };
++  targ = callPackage ../development/python-modules/targ { };
 +
-   fast-simplification = callPackage ../development/python-modules/fast-simplification { };
+   tasklib = callPackage ../development/python-modules/tasklib { };
  
-   fastai = callPackage ../development/python-modules/fastai { };
+   taskw = callPackage ../development/python-modules/taskw { };
