@@ -1,40 +1,56 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_000/100]_GNOME:_48_=E2=86=92_49?=
-Date: Sat, 06 Sep 2025 17:34:24 +0000
-Message-ID: <440720@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] gnome-keysign: Fix eval
+Date: Sat, 06 Sep 2025 17:34:25 +0000
+Message-ID: <440720.patch.f26cbb942554@nixpkgs.nixlore.dev>
+In-Reply-To: <440720@nixpkgs.nixlore.dev>
+References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/f26cbb942554f461a548e2c1a4dc18365a8dc6ee
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This draft PR starts update work for the upcoming GNOME 49 release.
-
-- Schedule: https://release.gnome.org/calendar/ Release: 2025-09-13
-- Project: https://github.com/orgs/NixOS/projects/101
-- Previous major releases: https://github.com/NixOS/nixpkgs/pull/386514
-- Tool for reviewing changes: https://github.com/jtojnar/nonemast
-- Release announcement:
-- Hydra jobset: TBD
-
-### Major changes
-
-- UNIX specific Gio API moved to GioUnix https://gitlab.gnome.org/GNOME/glib/-/issues/3744
-- GI bindings might use wrong getter https://gitlab.gnome.org/GNOME/gobject-introspection/-/merge_requests/529
-- pygobject3 switched to libgirepository-2.0, there are downstream reports of some libpeas plugins breaking https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1099164
-- gdk-pixbuf disabled thumbnailer by default https://github.com/GNOME/gdk-pixbuf/commit/e110b0b23995da73990130c480f5b6b240e78a26
-- gdm switched to dynamic users for greeter sessions https://gitlab.gnome.org/GNOME/gdm/-/merge_requests/289
-
-### How to help
-
-TBD
-
-### Depends on
-
-https://github.com/NixOS/nixpkgs/pull/422662
-
+future package is marked as broken so this was not evaluating.
+As a result, in conjunction with https://github.com/python/cpython/issues/103847,
+update.nix froze when trying to bump GNOME package set.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/440720
-base-commit: 9629ba62cc9cfe62f819d692932ffcdbd911bf77
+ pkgs/by-name/gn/gnome-keysign/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gn/gnome-keysign/package.nix b/pkgs/by-name/gn/gnome-keysign/package.nix
+index 0e17038371b9..871de9db73c0 100644
+--- a/pkgs/by-name/gn/gnome-keysign/package.nix
++++ b/pkgs/by-name/gn/gnome-keysign/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitLab,
++  fetchpatch,
+   python3,
+   wrapGAppsHook3,
+   gobject-introspection,
+@@ -22,6 +23,14 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-k77z8Yligzs4rHpPckRGcC5qnCHynHQRjdDkzxwt1Ss=";
+   };
+ 
++  patches = [
++    # Remove broken future dependency
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-keysign/-/commit/ea197254baf70a499a371678369eda85aff7a4c5.patch";
++      hash = "sha256-Msd0NzNAkoAAxZ/WNiM3xV382lnx+xT6gyQiNGDEMM8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     wrapGAppsHook3
+     gobject-introspection
+@@ -43,7 +52,6 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+     dbus-python
+-    future
+     gpgme
+     magic-wormhole
+     pygobject3
