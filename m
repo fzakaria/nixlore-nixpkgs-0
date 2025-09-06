@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "benbot" <benbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perf: clean up, fix compliance issue
-Date: Sat, 06 Sep 2025 11:15:12 +0000
-Message-ID: <439229.merged.1757157312@nixpkgs.nixlore.dev>
-In-Reply-To: <439229@nixpkgs.nixlore.dev>
-References: <439229@nixpkgs.nixlore.dev>
+Subject: Re: monado: segfault on startup
+Date: Sat, 06 Sep 2025 12:25:10 +0000
+Message-ID: <439075.c3262053039@nixpkgs.nixlore.dev>
+In-Reply-To: <439075@nixpkgs.nixlore.dev>
+References: <439075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439229
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439075#issuecomment-3262053039
+X-GitHub-Login: benbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffd11aa9bea50724c9549c1ed05469ad6ae6e41e.
+For those of us following along, @sigmike how were you able to add that build option in your nix config?
