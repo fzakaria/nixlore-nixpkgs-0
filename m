@@ -1,70 +1,57 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] {forceLlvmCodegenBackend,ghcWithPackages}: update clang -fllvm logic
-Date: Sat, 06 Sep 2025 20:17:52 +0000
-Message-ID: <440761.patch.a2b662413928@nixpkgs.nixlore.dev>
-In-Reply-To: <440761@nixpkgs.nixlore.dev>
-References: <440761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.warp-lang: correct hashes for CUDA 13
+Date: Sat, 06 Sep 2025 20:18:23 +0000
+Message-ID: <440762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440761/commits/a2b66241392827e69ce1bee92a0836ed3b3e36a1
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440762
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- The LLVM backend always needs an LLVM specific assembler, i.e. clang
-  that ideally matches the version of LLVM actually used for codegen.
+As title. Also corrects the download link to match that provided by NVIDIA.
 
-- The LLVM backend on Darwin requires some version of clang to be
-  available. In light of LLVMAS, using a matching version seems to be
-  best though this does risk messing with clang used for compiling C
-  in the derivation.
+This doesn't fix the build failures with CUDA 13, but it does fix the way the hashes are accessed.
 
-  This mess can be avoided by compiling GHC with useLLVM = true which
-  sets absolute paths in GHC's settings file. Due to closure size
-  constraints, we can't really do that if NCG is available.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/haskell-modules/make-package-set.nix    | 9 ++++++++-
- .../haskell-modules/with-packages-wrapper.nix            | 8 ++++++--
- 2 files changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index d53c092ed022..320b331fc25d 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -734,6 +734,13 @@ package-set { inherit pkgs lib callPackage; } self
-   */
-   forceLlvmCodegenBackend = overrideCabal (drv: {
-     configureFlags = drv.configureFlags or [ ] ++ [ "--ghc-option=-fllvm" ];
--    buildTools = drv.buildTools or [ ] ++ [ self.ghc.llvmPackages.llvm ];
-+    buildTools =
-+      drv.buildTools or [ ]
-+      ++ [ self.ghc.llvmPackages.llvm ]
-+      # GHC >= 9.10 needs LLVM specific assembler, i.e. clang
-+      # On Darwin clang is always required
-+      ++ lib.optionals (lib.versionAtLeast self.ghc.version "9.10" || stdenv.hostPlatform.isDarwin) [
-+        self.ghc.llvmPackages.clang
-+      ];
-   });
- }
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index 0df9ec093ef7..20b9a0803d3e 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -68,10 +68,14 @@ let
-     )
-   );
-   hasLibraries = lib.any (x: x.isHaskellLibrary) paths;
--  # CLang is needed on Darwin for -fllvm to work:
-+  # Clang is needed on Darwin for -fllvm to work.
-+  # GHC >= 9.10 needs an LLVM specific assembler which we use clang for.
-   # https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/codegens.html#llvm-code-generator-fllvm
-   llvm = lib.makeBinPath (
--    [ ghc.llvmPackages.llvm ] ++ lib.optional stdenv.targetPlatform.isDarwin ghc.llvmPackages.clang
-+    [ ghc.llvmPackages.llvm ]
-+    ++ lib.optionals (lib.versionAtLeast ghc.version "9.10" || stdenv.targetPlatform.isDarwin) [
-+      ghc.llvmPackages.clang
-+    ]
-   );
- in
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440762
+base-commit: 94bd56024bc52efbcbe805ba163901ee467e4441
