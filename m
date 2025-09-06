@@ -1,22 +1,24 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
-Date: Sat, 06 Sep 2025 21:28:59 +0000
-Message-ID: <440271.rc2328371599@nixpkgs.nixlore.dev>
-In-Reply-To: <440271.rc2327085299@nixpkgs.nixlore.dev>
-References: <440271@nixpkgs.nixlore.dev> <440271.rc2327085299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rofi: 1.7.9.1 -> 2.0.0
+Date: Sat, 06 Sep 2025 21:29:26 +0000
+Message-ID: <440189.rc2328371809@nixpkgs.nixlore.dev>
+In-Reply-To: <440189.rc2328364742@nixpkgs.nixlore.dev>
+References: <440189@nixpkgs.nixlore.dev> <440189.rc2328364742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440271#discussion_r2328371599
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440189#discussion_r2328371809
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.2.4-binary.nix b/pkgs/development/compilers/ghc/9.2.4-binary.nix
-> @@ -193,8 +192,6 @@ let
->        ) binDistUsed.archSpecificLibraries
->      )).nixPackage;
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -137,6 +137,10 @@
 >  
-> -  useLLVM = !(import ./common-have-ncg.nix { inherit lib stdenv version; });
+>  - `pulsemeeter` has been updated to `2.0.0`. The configuration file from older versions has to be deleted. For more information and instructions see the [v2.0.0 changelog entry](https://github.com/theRealCarneiro/pulsemeeter/releases/tag/v2.0.0).
+>  
+> +- `rofi` has been updated to `2.0.0`. `rofi-wayland` has been merged into `rofi` and `rofi-wayland-unwrapped` has been merged into `rofi-unwrapped`. For more information and instructions see the [v2.0.0 changelog entry](https://github.com/davatorium/rofi/releases/tag/2.0.0).
+> +
+> +- `rofi` has been updated to `2.0.0`. `rofi-emoji-wayland` has been merged into `rofi-emoji`. For more information and instructions see the [v2.0.0 changelog entry](https://github.com/davatorium/rofi/releases/tag/2.0.0).
 
-Done.
+And I think that the release notes should match the messages in aliases.nix, shouldn't they?
