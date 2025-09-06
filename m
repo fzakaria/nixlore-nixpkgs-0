@@ -1,67 +1,32 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/xwayland-satellite: init
-Date: Sat, 06 Sep 2025 20:25:52 +0000
-Message-ID: <440765.patch.cd8207d62fc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/rl-2511: mention xwayland-satellite
+Date: Sat, 06 Sep 2025 20:25:53 +0000
+Message-ID: <440765.patch.3bee41991de3@nixpkgs.nixlore.dev>
 In-Reply-To: <440765@nixpkgs.nixlore.dev>
 References: <440765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440765/commits/cd8207d62fc2593d561742ec09649d5493902286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440765/commits/3bee41991de3d4d04d322540e73aabd4e8416cb8
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../services/x11/xwayland-satellite.nix       | 29 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 nixos/modules/services/x11/xwayland-satellite.nix
+ nixos/doc/manual/release-notes/rl-2511.section.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e8cd0f7e7c94..d47ecebd1431 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1791,6 +1791,7 @@
-   ./services/x11/xfs.nix
-   ./services/x11/xscreensaver.nix
-   ./services/x11/xserver.nix
-+  ./services/x11/xwayland-satellite.nix
-   ./system/activation/activatable-system.nix
-   ./system/activation/activation-script.nix
-   ./system/activation/bootspec.nix
-diff --git a/nixos/modules/services/x11/xwayland-satellite.nix b/nixos/modules/services/x11/xwayland-satellite.nix
-new file mode 100644
-index 000000000000..5339bd5b91ad
---- /dev/null
-+++ b/nixos/modules/services/x11/xwayland-satellite.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  pkgs,
-+  config,
-+  ...
-+}:
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index eaf0996c8aab..ec3f24e7c221 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -25,6 +25,9 @@
+ - [Overseerr](https://overseerr.dev), a request management and media discovery tool for the Plex ecosystem. Available as [services.overseerr](#opt-services.overseerr.enable).
+ 
+ - [gtklock](https://github.com/jovanlanik/gtklock), a GTK-based lockscreen for Wayland. Available as [programs.gtklock](#opt-programs.gtklock.enable).
 +
-+let
-+  cfg = config.services.xwayland-satellite;
-+in
-+{
-+  options.services.xwayland-satellite = {
-+    enable = lib.mkEnableOption "xwayland-satellite, rootless XWayland integration for any Wayland compositor";
-+    package = lib.mkPackageOption pkgs "xwayland-satellite" { };
-+  };
++- [xwayland-satellite](https://github.com/Supreeeme/xwayland-satellite), rootless XWayland integration for any Wayland compositor. Available as [](#opt-services.xwayland-satellite.enable).
 +
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    systemd = {
-+      packages = [ cfg.package ];
-+      user.services.xwayland-satellite.wantedBy = [ "graphical-session.target" ];
-+    };
-+  };
-+
-+  meta = {
-+    inherit (pkgs.xwayland-satellite.meta) maintainers;
-+  };
-+}
+ - [Chrysalis](https://github.com/keyboardio/Chrysalis), a graphical configurator for Kaleidoscope-powered keyboards. Available as [programs.chrysalis](#opt-programs.chrysalis.enable).
+ 
+ - [Pi-hole](https://pi-hole.net/), a DNS sinkhole for advertisements based on Dnsmasq. Available as [services.pihole-ftl](#opt-services.pihole-ftl.enable), and [services.pihole-web](#opt-services.pihole-web.enable) for the web GUI and API.
