@@ -1,69 +1,74 @@
 From: "Franz Bettag" <franz@bett.ag>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] vapor: fix formatting issues
-Date: Sat, 06 Sep 2025 00:33:56 +0000
-Message-ID: <440549.patch.e1da39ae5d82@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] vapor: address review feedback
+Date: Sat, 06 Sep 2025 00:33:57 +0000
+Message-ID: <440549.patch.83a3826843e6@nixpkgs.nixlore.dev>
 In-Reply-To: <440549@nixpkgs.nixlore.dev>
 References: <440549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440549/commits/e1da39ae5d82bee5b5dd11111f027e55576e0dd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440549/commits/83a3826843e68cbb4726bc1111cebafb4c3387f8
 X-GitHub-Login: fbettag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove trailing whitespace to satisfy treefmt checks
+- Convert to finalAttrs pattern as requested by @JohnRTitor
+- Replace 'with lib' with explicit lib. prefixes
+- Use finalAttrs.version and finalAttrs.pname for proper overriding support
+- Maintain all existing functionality and formatting compliance
+
+Addresses: https://github.com/NixOS/nixpkgs/pull/440549#discussion_r2328363645
+Addresses: https://github.com/NixOS/nixpkgs/pull/440549#discussion_r2328363810
 ---
- pkgs/by-name/va/vapor/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/by-name/va/vapor/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/va/vapor/package.nix b/pkgs/by-name/va/vapor/package.nix
-index e54d780356d7..1627dbf3a6c6 100644
+index 1627dbf3a6c6..300fa43a3b8b 100644
 --- a/pkgs/by-name/va/vapor/package.nix
 +++ b/pkgs/by-name/va/vapor/package.nix
-@@ -1,4 +1,9 @@
--{ lib, fetchFromGitHub, stdenv, nix-update-script, }:
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  nix-update-script,
-+}:
+@@ -5,7 +5,7 @@
+   nix-update-script,
+ }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "vapor";
-@@ -16,13 +21,11 @@ stdenv.mkDerivation rec {
+   version = "4.105.0";
  
-   installPhase = ''
-         runHook preInstall
--        
-         # Install the package sources and manifest for Swift Package Manager integration
-         mkdir -p $out/share/vapor
-         cp -r Sources/ $out/share/vapor/
-         cp Package.swift $out/share/vapor/
-         cp -r README.md LICENSE $out/share/vapor/ 2>/dev/null || true
--        
-         # Create a simple wrapper script for easy Swift Package Manager usage
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
          mkdir -p $out/bin
          cat > $out/bin/vapor-version << 'EOF'
-@@ -33,7 +36,6 @@ stdenv.mkDerivation rec {
+     #!/bin/sh
+-    echo "Vapor ${version}"
++    echo "Vapor ${finalAttrs.version}"
+     echo "Sources available at: $out/share/vapor"
+     echo "To use in your Swift project, add the following to your Package.swift:"
      echo '.package(path: "'$out'/share/vapor")'
-     EOF
-         chmod +x $out/bin/vapor-version
--        
+@@ -39,9 +39,9 @@ stdenv.mkDerivation rec {
          runHook postInstall
    '';
  
-@@ -42,9 +44,9 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
+-  passthru.updateScript = nix-update-script { attrPath = pname; };
++  passthru.updateScript = nix-update-script { attrPath = finalAttrs.pname; };
+ 
+-  meta = with lib; {
++  meta = {
      description = "Server-side Swift HTTP web framework";
      longDescription = ''
--      Vapor is an HTTP web framework for Swift. It provides a beautifully 
--      expressive and easy-to-use foundation for your next website, API, or 
--      cloud project. Built with a non-blocking, event-driven architecture, 
-+      Vapor is an HTTP web framework for Swift. It provides a beautifully
-+      expressive and easy-to-use foundation for your next website, API, or
-+      cloud project. Built with a non-blocking, event-driven architecture,
+       Vapor is an HTTP web framework for Swift. It provides a beautifully
+@@ -50,9 +50,9 @@ stdenv.mkDerivation rec {
        Vapor allows you to build high-performant, scalable APIs and HTTP servers.
      '';
      homepage = "https://vapor.codes";
+-    changelog = "https://github.com/vapor/vapor/releases/tag/${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ];
+-    platforms = with platforms; darwin ++ linux;
++    changelog = "https://github.com/vapor/vapor/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++    platforms = lib.platforms.darwin ++ lib.platforms.linux;
+   };
+-}
++})
