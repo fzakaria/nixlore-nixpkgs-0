@@ -1,24 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ostui: init at 1.0.4
-Date: Sat, 06 Sep 2025 19:12:42 +0000
-Message-ID: <440684.c3263066622@nixpkgs.nixlore.dev>
-In-Reply-To: <440684@nixpkgs.nixlore.dev>
-References: <440684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starkiller: 3.0.1 -> 3.1.0
+Date: Sat, 06 Sep 2025 19:16:08 +0000
+Message-ID: <440605.c3263076423@nixpkgs.nixlore.dev>
+In-Reply-To: <440605@nixpkgs.nixlore.dev>
+References: <440605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#issuecomment-3263066622
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440605#issuecomment-3263076423
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin build fails with
-
-```
-┃        > Running phase: buildPhase
-┃        > Building subPackage .
-┃        > # ser1.net/ostui/remote
-┃        > remote/mpmedia_mac.go:198:35: cannot use positionSeconds (variable of type float64) as int value in argument to mp.player.SeekAbsolute
-```
-
-This looks like a legit type error to me: https://git.sr.ht/~ser/ostui/tree/main/item/remote/mpmedia_mac.go
+@NixOS/nixpkgs-merge-bot merge
