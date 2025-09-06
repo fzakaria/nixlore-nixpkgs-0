@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.gstools-cython and python3Packages.pykrige: relax overly strict Cython dependency
-Date: Sat, 06 Sep 2025 20:09:54 +0000
-Message-ID: <440738.rc2328349007@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 20:11:20 +0000
+Message-ID: <440738.rc2328349530@nixpkgs.nixlore.dev>
 In-Reply-To: <440738.rc2328347885@nixpkgs.nixlore.dev>
 References: <440738@nixpkgs.nixlore.dev> <440738.rc2328347885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440738#discussion_r2328349007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440738#discussion_r2328349530
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace pyproject.toml \
 > +      --replace-fail "Cython>=3.0.10,<3.1.0" "Cython>=3.1.0,<4.0.0"
 
-D'oh. Of course.
+Change pushed. Thank you.
