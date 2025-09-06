@@ -1,55 +1,43 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mozart: pin boost to boost183
-Date: Sat, 06 Sep 2025 10:56:51 +0000
-Message-ID: <440643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mozart: pin boost to boost183
+Date: Sat, 06 Sep 2025 10:56:52 +0000
+Message-ID: <440643.patch.501a82e406ed@nixpkgs.nixlore.dev>
+In-Reply-To: <440643@nixpkgs.nixlore.dev>
+References: <440643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440643/commits/501a82e406edc1c91f2df08e1cb5f051715cf1f0
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has not been building correctly for a while. This is the last version of boost that mozart will build against with the current source.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This package has not been building correctly for a while.
+This is the last version of boost that mozart will build against with
+the current source.
 ---
+ pkgs/development/compilers/mozart/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440643
-base-commit: 97c81f0c08fc56c6858d7ce80d62a5c201365eba
+diff --git a/pkgs/development/compilers/mozart/default.nix b/pkgs/development/compilers/mozart/default.nix
+index 41604a27a8ad..88736dffdeec 100644
+--- a/pkgs/development/compilers/mozart/default.nix
++++ b/pkgs/development/compilers/mozart/default.nix
+@@ -5,7 +5,7 @@
+   cmake,
+   unzip,
+   makeWrapper,
+-  boost,
++  boost183,
+   llvmPackages,
+   gmp,
+   emacs,
+@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   buildInputs = [
+-    boost
++    boost183
+     gmp
+     emacs
+     jre_headless
