@@ -1,27 +1,27 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: fix darwin build
-Date: Sat, 06 Sep 2025 10:43:39 +0000
-Message-ID: <440536.rc2326886693@nixpkgs.nixlore.dev>
-In-Reply-To: <440536.rc2326583814@nixpkgs.nixlore.dev>
-References: <440536@nixpkgs.nixlore.dev> <440536.rc2326583814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightway: init at 0-unstable-2025-09-04
+Date: Sat, 06 Sep 2025 10:44:44 +0000
+Message-ID: <440535.rc2326891239@nixpkgs.nixlore.dev>
+In-Reply-To: <440535@nixpkgs.nixlore.dev>
+References: <440535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440536#discussion_r2326886693
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440535#discussion_r2326891239
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
-> @@ -90,29 +90,34 @@ llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/li/lightway-client/package.nix b/pkgs/by-name/li/lightway-client/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +    # Do not intercept memalign on darwin
-> +    (lib.optional (lib.versions.majorMinor version == "25.8" && stdenv.hostPlatform.isDarwin)
-> +      (fetchpatch {
-> +        url = "https://github.com/ClickHouse/ClickHouse/commit/0cfd2dbe981727fb650f3b9935f5e7e7e843180f.patch";
-> +        sha256 = "1iNYZbugX2g2dxNR1ZiUthzPnhLUR8g118aG23yhgUo=";
-> +      })
-> +    )
-> +  ];
+> +  rustPlatform,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "lightway-client";
+> +  version = "0-unstable-2025-09-04";
+> +
+> +  src = fetchFromGitHub {
 
-Why?
+Both client and server use the same source, and most of the time is actually spent compiling the lightway-core crate. Maybe it's ok to have both as one package. I checked the binary sizes, it should even be fine to put them in the same output.
