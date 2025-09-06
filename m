@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] ncps: Update the module for ncps v0.3.0
-Date: Sat, 06 Sep 2025 19:44:05 +0000
-Message-ID: <440346.merged.1757187845@nixpkgs.nixlore.dev>
-In-Reply-To: <440346@nixpkgs.nixlore.dev>
-References: <440346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 25.05.2.1 -> 25.05.3.1
+Date: Sat, 06 Sep 2025 19:56:48 +0000
+Message-ID: <440554.merged.1757188608@nixpkgs.nixlore.dev>
+In-Reply-To: <440554@nixpkgs.nixlore.dev>
+References: <440554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440346
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440554
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 88469b5caaa9851b2f60fc57fb1f82494406539e.
+Merged into master as b7293d5cd4ad613c243954c5c6bf6cdd7dc8757e.
