@@ -1,52 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.moto: 5.1.9 -> 5.1.11
-Date: Sat, 06 Sep 2025 04:24:32 +0000
-Message-ID: <440582.patch.f090e19e031a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.aiobotocore: 2.23.2 -> 2.24.2
+Date: Sat, 06 Sep 2025 04:24:33 +0000
+Message-ID: <440582.patch.9545cf3c7448@nixpkgs.nixlore.dev>
 In-Reply-To: <440582@nixpkgs.nixlore.dev>
 References: <440582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440582/commits/f090e19e031a586a5ff635ffab14315ed4819212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440582/commits/9545cf3c74482f775f0b4c478cb9b5ef260e9f35
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getmoto/moto/compare/5.1.9...5.1.11
+Diff: https://github.com/aio-libs/aiobotocore/compare/2.23.2...2.24.2
 
-Changelog: https://github.com/getmoto/moto/blob/5.1.11/CHANGELOG.md
+Changelog: https://github.com/aio-libs/aiobotocore/blob/2.24.2/CHANGES.rst
 ---
- pkgs/development/python-modules/moto/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aiobotocore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
-index bf54158febbf..406037dfcfc8 100644
---- a/pkgs/development/python-modules/moto/default.nix
-+++ b/pkgs/development/python-modules/moto/default.nix
-@@ -26,7 +26,6 @@
-   pytest-xdist,
-   pytestCheckHook,
-   python-dateutil,
--  pythonOlder,
-   pyyaml,
-   requests,
-   responses,
-@@ -37,16 +36,14 @@
+diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
+index d9afb4a006cb..9be2133c4040 100644
+--- a/pkgs/development/python-modules/aiobotocore/default.nix
++++ b/pkgs/development/python-modules/aiobotocore/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "moto";
--  version = "5.1.9";
-+  version = "5.1.11";
+   pname = "aiobotocore";
+-  version = "2.23.2";
++  version = "2.24.2";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
    src = fetchFromGitHub {
-     owner = "getmoto";
-     repo = "moto";
+     owner = "aio-libs";
+     repo = "aiobotocore";
      tag = version;
--    hash = "sha256-UbCSGpvS8Jvpe8iV1rVplSoGykHSup9pVTd3odbPq6Y=";
-+    hash = "sha256-krZrPzH8/pOGvQTcofT2TzyytDXs9FTpqh9JK0QN44E=";
+-    hash = "sha256-3aqA+zjXgYGqDRF0x2eS458A0N7Dmc0tfOcnukjf0DM=";
++    hash = "sha256-Kt/+LboMMurZ00gVYSDCPLJXKPtuyXOTtOgSCUIR9Ho=";
    };
  
-   build-system = [
+   # Relax version constraints: aiobotocore works with newer botocore versions
