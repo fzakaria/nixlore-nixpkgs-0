@@ -1,100 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.beanhub-inbox: init at 0.2.3
-Date: Sat, 06 Sep 2025 19:02:29 +0000
-Message-ID: <440739.patch.7d00bc8d8c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.beanhub-cli: add beanhub-inbox
+Date: Sat, 06 Sep 2025 19:02:30 +0000
+Message-ID: <440739.patch.26b22f45a658@nixpkgs.nixlore.dev>
 In-Reply-To: <440739@nixpkgs.nixlore.dev>
 References: <440739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440739/commits/7d00bc8d8c5607cc32e8661fafac1ab7a4d83f8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440739/commits/26b22f45a65806ee1e140e9643a1d8de423465d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Email processing engine for archiving and extracting financial
-data with LLM
-
-https://github.com/LaunchPlatform/beanhub-inbox
 ---
- .../python-modules/beanhub-inbox/default.nix  | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/beanhub-inbox/default.nix
+ .../python-modules/beanhub-cli/default.nix      | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/beanhub-inbox/default.nix b/pkgs/development/python-modules/beanhub-inbox/default.nix
-new file mode 100644
-index 000000000000..af98ff441e3b
---- /dev/null
-+++ b/pkgs/development/python-modules/beanhub-inbox/default.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  email-validator,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/beanhub-cli/default.nix b/pkgs/development/python-modules/beanhub-cli/default.nix
+index 178476f284b9..5b814c7023c8 100644
+--- a/pkgs/development/python-modules/beanhub-cli/default.nix
++++ b/pkgs/development/python-modules/beanhub-cli/default.nix
+@@ -3,17 +3,17 @@
+   fetchFromGitHub,
+   buildPythonPackage,
+   pythonOlder,
+-  pytestCheckHook,
 +  hatchling,
-+  jinja2,
-+  lxml,
-+  ollama,
-+  pydantic,
-+  pytest-dotenv,
+ 
+   # dependencies
+   beancount-black,
+   beancount-parser,
+   beanhub-forms,
+   beanhub-import,
++  beanhub-inbox,
+   click,
+   fastapi,
+   jinja2,
+-  poetry-core,
+   pydantic-settings,
+   pydantic,
+   pyyaml,
+@@ -31,10 +31,11 @@
+   tomli,
+ 
+   # tests
+-  pytest,
+   pytest-asyncio,
 +  pytest-factoryboy,
-+  pytest-mock,
+   pytest-httpx,
+   pytest-mock,
 +  pytestCheckHook,
-+  pyyaml,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "beanhub-inbox";
-+  version = "0.2.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "LaunchPlatform";
-+    repo = "beanhub-inbox";
-+    tag = version;
-+    hash = "sha256-WWfZsJRm2rJI85vmFt/AtV++5vpSTJZpRrk3PdHMhAA=";
-+  };
-+
+ }:
+ 
+ buildPythonPackage rec {
+@@ -51,17 +52,16 @@ buildPythonPackage rec {
+     hash = "sha256-hreVGsptCGW6L3rj6Ec8+lefZWpQ4tZtUEJI+NxTO7w=";
+   };
+ 
+-  pythonRelaxDeps = [
+-    "rich"
+-  ];
++  pythonRelaxDeps = [ "rich" ];
+ 
+-  build-system = [ poetry-core ];
 +  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    email-validator
-+    jinja2
-+    lxml
-+    ollama
-+    pydantic
-+    pyyaml
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-dotenv
+ 
+   dependencies = [
+     beancount-black
+     beancount-parser
+     beanhub-forms
+     beanhub-import
++    beanhub-inbox
+     click
+     fastapi
+     jinja2
+@@ -95,6 +95,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
 +    pytest-factoryboy
-+    pytest-mock
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "beanhub_inbox" ];
-+
-+  meta = {
-+    description = "Email processing engine for archiving and extracting financial data with LLM";
-+    homepage = "https://github.com/LaunchPlatform/beanhub-inbox";
-+    changelog = "https://github.com/LaunchPlatform/beanhub-inbox/releases/tag${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 868696153ff8..af7cc5fab53b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1805,6 +1805,8 @@ self: super: with self; {
+     pytest-httpx
+     pytest-mock
+     pytestCheckHook
+@@ -105,10 +106,10 @@ buildPythonPackage rec {
  
-   beanhub-import = callPackage ../development/python-modules/beanhub-import { };
- 
-+  beanhub-inbox = callPackage ../development/python-modules/beanhub-inbox { };
-+
-   beanquery = callPackage ../development/python-modules/beanquery { };
- 
-   beanstalkc = callPackage ../development/python-modules/beanstalkc { };
+   meta = {
+     description = "Command line tools for BeanHub or Beancount users";
+-    mainProgram = "bh";
+     homepage = "https://github.com/LaunchPlatform/beanhub-cli/";
+     changelog = "https://github.com/LaunchPlatform/beanhub-cli/releases/tag/${src.tag}";
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ fangpen ];
++    mainProgram = "bh";
+   };
+ }
