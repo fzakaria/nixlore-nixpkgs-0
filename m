@@ -1,15 +1,17 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-25.05] python3Packages.django_5: 5.1 -> 5.2
-Date: Sat, 06 Sep 2025 08:14:02 +0000
-Message-ID: <432476.closed.1757146442@nixpkgs.nixlore.dev>
-In-Reply-To: <432476@nixpkgs.nixlore.dev>
-References: <432476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ninja: remove impure dependency on /bin/sh
+Date: Sat, 06 Sep 2025 13:49:00 +0000
+Message-ID: <432064.r3192784979@nixpkgs.nixlore.dev>
+In-Reply-To: <432064@nixpkgs.nixlore.dev>
+References: <432064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432476
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432064#pullrequestreview-3192784979
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
