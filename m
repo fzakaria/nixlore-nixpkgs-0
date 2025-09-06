@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgres-lsp: 0.10.0 -> 0.13.0
-Date: Sat, 06 Sep 2025 09:43:56 +0000
-Message-ID: <440623.merged.1757151836@nixpkgs.nixlore.dev>
-In-Reply-To: <440623@nixpkgs.nixlore.dev>
-References: <440623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.castor: 0.26.0 -> 0.27.0
+Date: Sat, 06 Sep 2025 09:47:45 +0000
+Message-ID: <440626.r3191970704@nixpkgs.nixlore.dev>
+In-Reply-To: <440626@nixpkgs.nixlore.dev>
+References: <440626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440623
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440626#pullrequestreview-3191970704
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccb27fa795be26e89353cb38daaea761d2518950.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
