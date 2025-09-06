@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fkokosinski" <fkokosinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matomo: 5.3.2 -> 5.4.0
-Date: Sat, 06 Sep 2025 11:32:35 +0000
-Message-ID: <440648.patch.4c056af639d6@nixpkgs.nixlore.dev>
-In-Reply-To: <440648@nixpkgs.nixlore.dev>
-References: <440648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ctags-lsp: 0.7.0 -> 0.8.1
+Date: Sat, 06 Sep 2025 11:33:06 +0000
+Message-ID: <440649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440648/commits/4c056af639d6e8247997d1e0f16c11c9244e07db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440649
+X-GitHub-Login: fkokosinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matomo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog available here: https://github.com/netmute/ctags-lsp/releases/tag/v0.8.1
 
-diff --git a/pkgs/by-name/ma/matomo/package.nix b/pkgs/by-name/ma/matomo/package.nix
-index b935b23d1930..53c7fcc46ff4 100644
---- a/pkgs/by-name/ma/matomo/package.nix
-+++ b/pkgs/by-name/ma/matomo/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "matomo";
--  version = "5.3.2";
-+  version = "5.4.0";
- 
-   src = fetchurl {
-     url = "https://builds.matomo.org/matomo-${finalAttrs.version}.tar.gz";
--    hash = "sha256-rn5Lr2BSrGitI16MLlP91znSPm2Asd6j0qI8N+1c+Lo=";
-+    hash = "sha256-PRZYqJBebDsjeT9WBArRX3GKFbW5TtejV2FOo8jjaMU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440649
+base-commit: 9a11e7b891a574af9f52da6ba246f71aa44a33cc
