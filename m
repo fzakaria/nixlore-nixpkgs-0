@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plakar: init at 1.0.3
-Date: Sat, 06 Sep 2025 13:02:41 +0000
-Message-ID: <440426.r3192651147@nixpkgs.nixlore.dev>
-In-Reply-To: <440426@nixpkgs.nixlore.dev>
-References: <440426@nixpkgs.nixlore.dev>
+Subject: Re: zed-editor: Required dependency package-version-server not installed
+Date: Sat, 06 Sep 2025 13:10:33 +0000
+Message-ID: <440455.closed.1757164233@nixpkgs.nixlore.dev>
+In-Reply-To: <440455@nixpkgs.nixlore.dev>
+References: <440455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440426#pullrequestreview-3192651147
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440455
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this, @qbit, just a quick feedback from a first, superficial look :)
+Closed as a duplicate.
