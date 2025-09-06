@@ -1,53 +1,134 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networking-interfaces: add vxlan support
-Date: Sat, 06 Sep 2025 13:14:52 +0000
-Message-ID: <440664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networking-interfaces: add vxlan support
+Date: Sat, 06 Sep 2025 13:14:53 +0000
+Message-ID: <440664.patch.62d5561c2e8f@nixpkgs.nixlore.dev>
+In-Reply-To: <440664@nixpkgs.nixlore.dev>
+References: <440664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440664/commits/62d5561c2e8f44a4916dc589dabae064d6b6a418
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../tasks/network-interfaces-systemd.nix      | 52 +++++++++++++++++++
+ nixos/modules/tasks/network-interfaces.nix    | 41 +++++++++++++++
+ 2 files changed, 93 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440664
-base-commit: 62a276d4cd78acb7a07bb3a26e603a07ecadf655
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index 653fafb9b216..7629bbc7f766 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -220,6 +220,58 @@ let
+     )
+   );
+ 
++  vxlanNetworks = mkMerge [
++    {
++      systemd.network = mkMerge (
++        flip mapAttrsToList cfg.vxlans (
++          name: vxlan: {
++            networks."45-${name}" = {
++              inherit name;
++              address = vxlan.address;
++            };
++            netdevs."45-${name}" = {
++              netdevConfig = {
++                Name = name;
++                Kind = "vxlan";
++              };
++              vxlanConfig = {
++                VNI = vxlan.vni;
++                Local = vxlan.local;
++                Remote = vxlan.remote;
++                DestinationPort = vxlan.port;
++                Independent = true;
++                MacLearning = true;
++              };
++            };
++          }
++        )
++      );
++    }
++    {
++      networking.firewall.allowedUDPPorts = optionals (cfg.vxlans != { }) (
++        map (vxlan: vxlan.port) (attrValues cfg.vxlans)
++      );
++
++      networking.firewall.extraInputRules = concatStringsSep "\n  " (
++        map (
++          vxlan:
++          "${
++            if (hasInfix ":" vxlan.local) then "ip6" else "ip"
++          } saddr ${vxlan.local} udp dport ${toString vxlan.port} accept"
++        ) (attrValues cfg.vxlans)
++      );
++
++      networking.firewall.extraReversePathFilterRules = concatStringsSep "\n  " (
++        map (
++          vxlan:
++          (concatStringsSep "\n  " (
++            map (addr: "${if (hasInfix ":" addr) then "ip6" else "ip"} saddr ${addr} accept") vxlan.address
++          ))
++        ) (attrValues cfg.vxlans)
++      );
++    }
++  ];
++
+ in
+ 
+ {
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 09b6cec4e7ea..51212bd2171c 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1517,6 +1517,47 @@ in
+ 
+     };
+ 
++    options.networking.vxlans = lib.mkOption {
++      default = { };
++
++      example = literalExpression ''
++        {
++
++        }
++      '';
++
++      description = ''
++
++      '';
++
++      type =
++        with types;
++        attrsOf (submodule {
++          options = {
++            vni = mkOption {
++              type = types.int;
++              description = "VxLAN network identifier";
++            };
++            local = mkOption {
++              type = types.str;
++              description = "Local IP address";
++            };
++            remote = mkOption {
++              type = types.str;
++              description = "Remote IP address";
++            };
++            port = mkOption {
++              type = types.int;
++              description = "UDP port";
++            };
++            address = mkOption {
++              type = with types; listOf str;
++              description = "IP address(es)";
++            };
++          };
++        });
++    };
++
+     networking.wlanInterfaces = mkOption {
+       default = { };
+       example = literalExpression ''
