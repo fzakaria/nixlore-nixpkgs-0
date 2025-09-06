@@ -1,17 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iso-image: add support for `boot.loader.efi.installDeviceTree`
-Date: Sat, 06 Sep 2025 22:08:33 +0000
-Message-ID: <439700.c3263248869@nixpkgs.nixlore.dev>
-In-Reply-To: <439700@nixpkgs.nixlore.dev>
-References: <439700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.ament-lint-jazzy: init at 0.17.3-1
+Date: Sat, 06 Sep 2025 23:15:34 +0000
+Message-ID: <439986.c3263277786@nixpkgs.nixlore.dev>
+In-Reply-To: <439986@nixpkgs.nixlore.dev>
+References: <439986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439700#issuecomment-3263248869
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439986#issuecomment-3263277786
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The default value for boot.loader.loadDeviceTree is "with config.hardware.deviceTree; enable && name != null;" , which will evaluate to false when making a generic ISO image. do we need to manualy set it to false in aarch64 ISO settings.
-
-Yes! That's what I mentioned in the previous comment
+I think if we want to package ROS stuff it would make sense to have something like `rosPackages.jazzy` etc. I suggest we first discuss the right approach in an issue. Do you know others who are interested in ROS packages?
