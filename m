@@ -1,120 +1,99 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_050/100]_gnome-shell:_48.4_=E2=86=92_49.rc?=
-Date: Sat, 06 Sep 2025 17:35:14 +0000
-Message-ID: <440720.patch.bf0078925ea4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_051/100]_vte:_0.80.3_=E2=86=92_0.81.90?=
+Date: Sat, 06 Sep 2025 17:35:15 +0000
+Message-ID: <440720.patch.7a24e8bdb625@nixpkgs.nixlore.dev>
 In-Reply-To: <440720@nixpkgs.nixlore.dev>
 References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/bf0078925ea43fc255f178e941564dec9d813135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/7a24e8bdb6258cb7d69470cc92ad1adf001d2f3a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/48.4...49.rc
+https://gitlab.gnome.org/GNOME/vte/-/compare/0.80.3...0.81.90
 
-Co-authored-by: Bobby Rong <rjl931189261@126.com>
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+Co-authored-by: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/gn/gnome-shell/package.nix       | 25 ++++++++++++++-----
- .../gn/gnome-shell/shew-gir-path.patch        |  4 +--
- 2 files changed, 21 insertions(+), 8 deletions(-)
+ nixos/modules/config/vte.nix    |  2 +-
+ pkgs/by-name/vt/vte/package.nix | 14 ++++++++++++--
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
-index caba99c11260..b45fa934fe62 100644
---- a/pkgs/by-name/gn/gnome-shell/package.nix
-+++ b/pkgs/by-name/gn/gnome-shell/package.nix
-@@ -51,16 +51,20 @@
-   pipewire,
-   gst_all_1,
-   adwaita-icon-theme,
-+  glycin-loaders,
-   gnome-bluetooth,
-   gnome-clocks,
-   gnome-settings-daemon,
-   gnome-autoar,
-   gnome-tecla,
-   bash-completion,
-+  lcms2,
-   libgbm,
-   libGL,
-   libXi,
-   libX11,
-+  libxkbcommon,
-+  libsoup_3,
-   libxml2,
- }:
+diff --git a/nixos/modules/config/vte.nix b/nixos/modules/config/vte.nix
+index f7c639b627a0..75ac3bae4be3 100644
+--- a/nixos/modules/config/vte.nix
++++ b/nixos/modules/config/vte.nix
+@@ -9,7 +9,7 @@ let
+   vteInitSnippet = ''
+     # Show current working directory in VTE terminals window title.
+     # Supports both bash and zsh, requires interactive shell.
+-    . ${pkgs.vte.override { gtkVersion = null; }}/etc/profile.d/vte.sh
++    . ${pkgs.vte-gtk4}/etc/profile.d/vte.sh
+   '';
  
-@@ -69,7 +73,7 @@ let
  in
+diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
+index c873530f2037..9edb648d1690 100644
+--- a/pkgs/by-name/vt/vte/package.nix
++++ b/pkgs/by-name/vt/vte/package.nix
+@@ -23,9 +23,11 @@
+   pango,
+   pcre2,
+   cairo,
++  fmt_11,
+   fribidi,
+   lz4,
+   icu,
++  simdutf,
+   systemd,
+   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+   fast-float,
+@@ -36,7 +38,7 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell";
--  version = "48.4";
-+  version = "49.rc";
+   pname = "vte";
+-  version = "0.80.3";
++  version = "0.81.90";
  
    outputs = [
      "out"
-@@ -78,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -46,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
--    hash = "sha256-QOLtdLRTZ/DKOPv6oKtHCGjSNZHQPcQNCr1v930jtwc=";
-+    hash = "sha256-Hv8ooNfiUECI8ISa/zHxwMhw2WJwA56G5W13+OEHrkE=";
+     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Lllv0/vqu3FTFmIiTnH2osN/aEQmE21ihUYnJ2709pk=";
++    hash = "sha256-kLJhqwJZf+6UH3GmV+v50OMDqsN3tIXERNhUQ1oJEyE=";
    };
  
    patches = [
-@@ -152,10 +156,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ibus
-     gnome-desktop
-     gnome-settings-daemon
-+    lcms2 # required by mutter-clutter
-     libgbm
-     libGL # for egl, required by mutter-clutter
-     libXi # required by libmutter
-     libX11
-+    libxkbcommon
-+    libsoup_3
-     libxml2
+@@ -58,6 +60,12 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://git.alpinelinux.org/aports/plain/community/vte3/fix-W_EXITCODE.patch?id=4d35c076ce77bfac7655f60c4c3e4c86933ab7dd";
+       hash = "sha256-FkVyhsM0mRUzZmS2Gh172oqwcfXv6PyD6IEgjBhy2uU=";
+     })
++
++    # Fix compilation with gcc 14
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/vte/-/commit/e297ba0507d0e7863edd411dfc5264bbc490e4f6.patch";
++      hash = "sha256-uTaeb7bLUBefgF5Uxl7Qxlcp5Uj7pqW8XiR/5rsjuTI=";
++    })
+   ];
  
-     # recording
-@@ -185,7 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     patchShebangs \
-       src/data-to-c.py \
--      meson/generate-app-list.py
-+      build-aux/generate-app-list.py
+   nativeBuildInputs = [
+@@ -76,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-     # We can generate it ourselves.
-     rm -f man/gnome-shell.1
-@@ -215,9 +222,15 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   preFixup = ''
-     gappsWrapperArgs+=(
--      # Until glib’s xdgmime is patched
--      # Fixes “Failed to load resource:///org/gnome/shell/theme/noise-texture.png: Unrecognized image file format”
--      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
-+      --prefix XDG_DATA_DIRS : ${
-+        lib.makeSearchPath "share" [
-+          # Until glib’s xdgmime is patched
-+          # Fixes “Failed to load resource:///org/gnome/shell/theme/noise-texture.png: Unrecognized image file format”
-+          shared-mime-info
-+          # For background images https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/4554
-+          glycin-loaders
-+        ]
-+      }
-     )
-   '';
- 
-diff --git a/pkgs/by-name/gn/gnome-shell/shew-gir-path.patch b/pkgs/by-name/gn/gnome-shell/shew-gir-path.patch
-index 6d888725b5d2..b3a55bcc291e 100644
---- a/pkgs/by-name/gn/gnome-shell/shew-gir-path.patch
-+++ b/pkgs/by-name/gn/gnome-shell/shew-gir-path.patch
-@@ -1,5 +1,5 @@
----- a/subprojects/shew/src/meson.build
--+++ b/subprojects/shew/src/meson.build
-+--- a/subprojects/libshew/src/meson.build
-++++ b/subprojects/libshew/src/meson.build
- @@ -13,7 +13,7 @@ shew_sources = [
-  libshew = library(full_name,
-    sources: shew_sources,
+   buildInputs = [
+     cairo
++    fmt_11
+     fribidi
+     gnutls
+     pango # duplicated with propagatedBuildInputs to support gtkVersion == null
+@@ -83,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+     lz4
+     icu
+     fast-float
++    simdutf
+   ]
+   ++ lib.optionals systemdSupport [
+     systemd
