@@ -1,41 +1,44 @@
-From: "Tobias M" <tobias@miglix.eu>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sharkey: Set nix-update-script
-Date: Sat, 06 Sep 2025 20:23:28 +0000
-Message-ID: <440764.patch.e0830a25406e@nixpkgs.nixlore.dev>
-In-Reply-To: <440764@nixpkgs.nixlore.dev>
-References: <440764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/xwayland-satellite: init
+Date: Sat, 06 Sep 2025 20:25:50 +0000
+Message-ID: <440765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440764/commits/e0830a25406e5dd7f7bc64af1ee7ee295be88ede
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440765
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-update can handle pnpm updates. Tested locally for the update from
-2025.4.3 to 2025.4.4.
----
- pkgs/by-name/sh/sharkey/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/sh/sharkey/package.nix b/pkgs/by-name/sh/sharkey/package.nix
-index 33b3087d9d08..f2aed7b9541d 100644
---- a/pkgs/by-name/sh/sharkey/package.nix
-+++ b/pkgs/by-name/sh/sharkey/package.nix
-@@ -9,6 +9,7 @@
-   ffmpeg-headless,
-   jemalloc,
-   makeWrapper,
-+  nix-update-script,
-   nodejs,
-   pango,
-   pixman,
-@@ -154,6 +155,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.tests.sharkey = nixosTests.sharkey;
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Sharkish microblogging platform";
-     homepage = "https://joinsharkey.org";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [x] Tested with my configuration
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440765
+base-commit: fa0076096be201a703ab8caf1de3dc06b2f843a0
