@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 11.2.1 -> 11.3.0
-Date: Sat, 06 Sep 2025 20:55:32 +0000
-Message-ID: <440678.merged.1757192132@nixpkgs.nixlore.dev>
-In-Reply-To: <440678@nixpkgs.nixlore.dev>
-References: <440678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-for-mac: 2.25.16.81 -> 2.25.22.79
+Date: Sat, 06 Sep 2025 20:56:55 +0000
+Message-ID: <440657.merged.1757192215@nixpkgs.nixlore.dev>
+In-Reply-To: <440657@nixpkgs.nixlore.dev>
+References: <440657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440678
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440657
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a6d2742aa0115e9c907fa27f78e251c96f0afc0.
+Merged into master as d40fea2f1c5079d884449d8887bce067e9a234d7.
