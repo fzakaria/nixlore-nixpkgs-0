@@ -1,17 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
-Date: Sat, 06 Sep 2025 17:41:40 +0000
-Message-ID: <440410.c3262761826@nixpkgs.nixlore.dev>
-In-Reply-To: <440410@nixpkgs.nixlore.dev>
-References: <440410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
+Date: Sat, 06 Sep 2025 17:41:56 +0000
+Message-ID: <440273.rc2328025115@nixpkgs.nixlore.dev>
+In-Reply-To: <440273.rc2326796346@nixpkgs.nixlore.dev>
+References: <440273@nixpkgs.nixlore.dev> <440273.rc2326796346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3262761826
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2328025115
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a reason not to bootstrap 9.8 from the 9.8.4 binary, as is used on AArch64 + Musl?
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -41,10 +41,7 @@ let
+>    # TODO: Make this account for GCC having libstdcxx, which will help
+>    # use clean up the `cmakeFlags` rats nest below.
+>    haveLibcxx = stdenv.cc.libcxx != null;
+> -  isDarwinStatic =
+> -    stdenv.hostPlatform.isDarwin
+> -    && stdenv.hostPlatform.isStatic
+> -    && lib.versionAtLeast release_version "16";
+> +  isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic;
 
-So far, I was able to build everything that I threw at `ghc984Binary`. I still have a few builds going on, but I think it might be best to just remove `ghc963Binary` entirely and rely on 9.8.4 bindist for bootstrapping both 9.8.4 source and 9.10.2 source.
+It’s kinda long and referenced a fair few times, in places that could probably use deduplication themselves. I’d rather leave figuring out the nicest way to express this to future work, especially as it’s unclear to me why we exclude Windows from sanitizers but not from other stuff.
