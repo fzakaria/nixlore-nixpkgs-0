@@ -1,15 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ament-lint-jazzy: init at 0.17.3-1
-Date: Sat, 06 Sep 2025 06:29:01 +0000
-Message-ID: <439986.c3261303588@nixpkgs.nixlore.dev>
-In-Reply-To: <439986@nixpkgs.nixlore.dev>
-References: <439986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: fix `failed to change directory` error on startup
+Date: Sat, 06 Sep 2025 06:49:18 +0000
+Message-ID: <439989.c3261398258@nixpkgs.nixlore.dev>
+In-Reply-To: <439989@nixpkgs.nixlore.dev>
+References: <439989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439986#issuecomment-3261303588
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439989#issuecomment-3261398258
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly, what you're saying doesn't make any sense. You always have to build `ament-lint` depending on the ROS distribution. It's not possible to do it any other way. Even if you build directly from the main project page of `ament-lint`, you have to select a ROS distribution. There's no other way. I really don't understand what you want from me.
+I opened a [new PR](#440598) that adds `--compile-exec-argv="--"` to the `bun build` command (and includes the update to 0.6.4) instead of this workaround.
