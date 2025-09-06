@@ -1,22 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc865Binary: drop
-Date: Sat, 06 Sep 2025 13:33:16 +0000
-Message-ID: <440400.rc2327411076@nixpkgs.nixlore.dev>
-In-Reply-To: <440400.rc2327366357@nixpkgs.nixlore.dev>
-References: <440400@nixpkgs.nixlore.dev> <440400.rc2327366357@nixpkgs.nixlore.dev>
+Subject: Re: clang: not pulled from cache using nixos-unstable instead of nixpks-unstable
+Date: Sat, 06 Sep 2025 13:36:35 +0000
+Message-ID: <440352.c3262183851@nixpkgs.nixlore.dev>
+In-Reply-To: <440352@nixpkgs.nixlore.dev>
+References: <440352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440400#discussion_r2327411076
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440352#issuecomment-3262183851
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -24,6 +24,8 @@
->  
->  - GCC 9, 10, 11, and 12 have been removed, as they have reached end‐of‐life upstream and are no longer supported.
->  
-> +- GHC 8.6.5 and its package set have been removed. It was only used to bootstrap GHC for powerpc64le, but this was highly likely broken anyway.
+https://github.com/user-attachments/assets/a1e7c686-8f3d-4872-9890-5c9ad6b455c1
 
-Damn, I was not aware it was colloquial, thank you.
+Zig 0.15 seems to be impacted as well... almost compiled LLVM on our CI 🤯
