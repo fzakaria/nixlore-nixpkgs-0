@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild: polkit native privilege escalation
-Date: Sat, 06 Sep 2025 20:25:54 +0000
-Message-ID: <440701.c3263185778@nixpkgs.nixlore.dev>
-In-Reply-To: <440701@nixpkgs.nixlore.dev>
-References: <440701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alibuild: 1.17.26 -> 1.17.28
+Date: Sat, 06 Sep 2025 20:34:48 +0000
+Message-ID: <440710.merged.1757190888@nixpkgs.nixlore.dev>
+In-Reply-To: <440710@nixpkgs.nixlore.dev>
+References: <440710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440701#issuecomment-3263185778
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440710
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is more of a feature request for `switch-to-activation` to support Polkit since it is the only part of the whole process that actually needs root.
-
-There are probably some changes needed in `nixos-rebuild-ng` but they would be minimal.
+Merged into master as a526ef8b34b9e866c3165ad945d8620766c63640.
