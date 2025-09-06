@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qucs-s: 25.1.2 -> 25.2.0
-Date: Sat, 06 Sep 2025 19:37:37 +0000
-Message-ID: <440750.patch.c06420027917@nixpkgs.nixlore.dev>
-In-Reply-To: <440750@nixpkgs.nixlore.dev>
-References: <440750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scrcpy: 3.3.1 -> 3.3.2
+Date: Sat, 06 Sep 2025 19:38:53 +0000
+Message-ID: <440751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440750/commits/c06420027917d4e839cf44c6de9e35f51ab1f8b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440751
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/qucs-s/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/Genymobile/scrcpy/releases/tag/v3.3.2
+Diff: https://github.com/Genymobile/scrcpy/compare/v3.3.1...v3.3.2
 
-diff --git a/pkgs/by-name/qu/qucs-s/package.nix b/pkgs/by-name/qu/qucs-s/package.nix
-index 8445b2081fe2..7196354b1176 100644
---- a/pkgs/by-name/qu/qucs-s/package.nix
-+++ b/pkgs/by-name/qu/qucs-s/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qucs-s";
--  version = "25.1.2";
-+  version = "25.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "ra3xdh";
-     repo = "qucs_s";
-     tag = finalAttrs.version;
--    hash = "sha256-+xPhHmuogNuolmMFcUAP2hMfJh1D+O4DrPkcuR6+mR8=";
-+    hash = "sha256-U5XLjWKOXNjgYtlccNsPT1nUnEGi3NhkJ36jan2OSAw=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440751
+base-commit: ae51390f6a6a9a5cadb78480acbd2e340a093567
