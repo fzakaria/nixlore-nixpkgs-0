@@ -1,21 +1,15 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions: add philiptaron as maintainer
-Date: Sat, 06 Sep 2025 15:53:08 +0000
-Message-ID: <440672.rc2327768690@nixpkgs.nixlore.dev>
-In-Reply-To: <440672.rc2327766443@nixpkgs.nixlore.dev>
-References: <440672@nixpkgs.nixlore.dev> <440672.rc2327766443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixVersions.stable: nix_2_28 -> nix_2_31
+Date: Sat, 06 Sep 2025 15:55:07 +0000
+Message-ID: <440681.c3262473054@nixpkgs.nixlore.dev>
+In-Reply-To: <440681@nixpkgs.nixlore.dev>
+References: <440681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440672#discussion_r2327768690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681#issuecomment-3262473054
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -120,8 +120,9 @@ let
->      ];
->  
->    maintainers = [
-
-Ehhhh I'll follow the style as it was :-)
+Marking draft; will hack on this tomorrow to resolve the eval errors.
