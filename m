@@ -2,14 +2,14 @@ From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: trilium-next-desktop: StartupWMClass is incorrect
 Date: Sat, 06 Sep 2025 13:34:11 +0000
-Message-ID: <434596.c3262176917@nixpkgs.nixlore.dev>
+Message-ID: <434596.closed.1757165651@nixpkgs.nixlore.dev>
 In-Reply-To: <434596@nixpkgs.nixlore.dev>
 References: <434596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434596#issuecomment-3262176917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434596
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/434791
+Closed.
