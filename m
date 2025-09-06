@@ -1,24 +1,19 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gemini-cli_0.2.2_=E2=86=920.3.4?=
-Date: Sat, 06 Sep 2025 21:42:57 +0000
-Message-ID: <440772.c3263237525@nixpkgs.nixlore.dev>
-In-Reply-To: <440772@nixpkgs.nixlore.dev>
-References: <440772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.*: only set LANG if necessary
+Date: Sat, 06 Sep 2025 21:45:15 +0000
+Message-ID: <440746.r3193919773@nixpkgs.nixlore.dev>
+In-Reply-To: <440746@nixpkgs.nixlore.dev>
+References: <440746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440772#issuecomment-3263237525
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440746#pullrequestreview-3193919773
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The package is too old and a minor version behind :)
+Approved.
 
-This happened in a day
+Funny, I had this change in my stack while trying to test cross builds directly from Darwin. (But IIRC it still failed for other reasons.)
 
-They added packages downloading to postinstall script which fails due to offline build in nix. Probably we need to patch this to remove all network related stuff.
-
-Added later: it's a part of lvce editor's ripgrep package
-And later: probably [this commit](https://github.com/lvce-editor/ripgrep/commit/9ce622cbaa82b15b5b73b6b3be4aea6a4a657608) broke it. Probably either waiting for a fix upstream or pin previous version until fixed.
-
-They now require ripgrep and abovementioned npm package tries to download it after installation.
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
