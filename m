@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
-Date: Sat, 06 Sep 2025 14:04:38 +0000
-Message-ID: <440410.c3262234074@nixpkgs.nixlore.dev>
-In-Reply-To: <440410@nixpkgs.nixlore.dev>
-References: <440410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocmPackages: add gfx1151 to gpuTargets
+Date: Sat, 06 Sep 2025 14:04:50 +0000
+Message-ID: <440359.c3262234318@nixpkgs.nixlore.dev>
+In-Reply-To: <440359@nixpkgs.nixlore.dev>
+References: <440359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3262234074
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440359#issuecomment-3262234318
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason not to bootstrap 9.8 from the 9.8.4 binary, as is used on AArch64 + Musl? Presumably that does indeed work for Linux.
+I think adding gfx1151 to the list of broken arches to skip in torch would resolve the failures.
+
+https://github.com/NixOS/nixpkgs/blob/a3f5d83229c23047905ee63df774b46ae31bedfd/pkgs/development/python-modules/torch/source/default.nix#L187-L190
