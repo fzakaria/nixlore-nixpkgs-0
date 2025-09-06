@@ -1,21 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval/compare: add 10.rebuild-nixos-tests label
-Date: Sat, 06 Sep 2025 09:35:04 +0000
-Message-ID: <439255.r3191950019@nixpkgs.nixlore.dev>
-In-Reply-To: <439255@nixpkgs.nixlore.dev>
-References: <439255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: enable text-input-v3 on Wayland
+Date: Sat, 06 Sep 2025 09:38:41 +0000
+Message-ID: <439070.c3261702736@nixpkgs.nixlore.dev>
+In-Reply-To: <439070@nixpkgs.nixlore.dev>
+References: <439070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255#pullrequestreview-3191950019
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439070#issuecomment-3261702736
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I agree that the way `ci/eval` and the various release top-level derivation entry points fit together is pretty awkward. Fixing that or even trying to find a direction to resolve that awkwardness doesn't fit with this scope of this PR.
-
-So, I support merging this only minor tweaks and continuing to evolve the interface in refactor PRs.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+What will happen with only-v1 wm? should this be applied to all chromium based?
