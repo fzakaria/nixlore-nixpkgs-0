@@ -1,43 +1,37 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nix: remove deprecated fuse-ld=gold linker
-Date: Sat, 06 Sep 2025 14:43:57 +0000
-Message-ID: <440681.patch.c27c3257aeca@nixpkgs.nixlore.dev>
-In-Reply-To: <440681@nixpkgs.nixlore.dev>
-References: <440681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-for-mac: 2.25.16.81 -> 2.25.22.79
+Date: Sat, 06 Sep 2025 14:44:32 +0000
+Message-ID: <440657.c3262320551@nixpkgs.nixlore.dev>
+In-Reply-To: <440657@nixpkgs.nixlore.dev>
+References: <440657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681/commits/c27c3257aecacc93b1698dd2765666180ca94f2c
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440657#issuecomment-3262320551
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Binutils deprecated the gold linker, so do we.
-We already did this a while ago in the nix repository since we switched to mold for development.
----
- .../nix/modular/packaging/components.nix             | 12 ------------
- 1 file changed, 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/package-management/nix/modular/packaging/components.nix b/pkgs/tools/package-management/nix/modular/packaging/components.nix
-index 67d96fa6e253..bbca2d7e7d44 100644
---- a/pkgs/tools/package-management/nix/modular/packaging/components.nix
-+++ b/pkgs/tools/package-management/nix/modular/packaging/components.nix
-@@ -151,18 +151,6 @@ let
-     ];
-     separateDebugInfo = !stdenv.hostPlatform.isStatic;
-     hardeningDisable = lib.optional stdenv.hostPlatform.isStatic "pie";
--    env =
--      prevAttrs.env or { }
--      // lib.optionalAttrs (
--        stdenv.isLinux
--        && !(stdenv.hostPlatform.isStatic && stdenv.system == "aarch64-linux")
--        && !(
--          stdenv.buildPlatform.config != stdenv.hostPlatform.config
--          && stdenv.hostPlatform.system == "powerpc64-linux"
--        )
--        && !(stdenv.system == "loongarch64-linux")
--        && !(stdenv.hostPlatform.useLLVM or false)
--      ) { LDFLAGS = "-fuse-ld=gold"; };
-   };
- 
-   mesonLibraryLayer = finalAttrs: prevAttrs: {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440657`
+Commit: [`c7fbf2239acbdfbecb41f777efac50f821528eca`](https://github.com/NixOS/nixpkgs/commit/c7fbf2239acbdfbecb41f777efac50f821528eca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7fbf2239acbdfbecb41f777efac50f821528eca..pull/440657/head))
+Merge: [`9e27d6a1b4f77086b85b6165ab76b3afd4a0ba7e`](https://github.com/NixOS/nixpkgs/commit/9e27d6a1b4f77086b85b6165ab76b3afd4a0ba7e)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17515745313
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- whatsapp-for-mac
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- whatsapp-for-mac
