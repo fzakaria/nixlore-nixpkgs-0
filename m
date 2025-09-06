@@ -1,65 +1,51 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheKafka: 4_1: init at 4.1.0
-Date: Sat, 06 Sep 2025 08:18:42 +0000
-Message-ID: <440619.patch.2466ef16e1ac@nixpkgs.nixlore.dev>
-In-Reply-To: <440619@nixpkgs.nixlore.dev>
-References: <440619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.oklch-color-picker-nvim: init at 2025-09-04
+Date: Sat, 06 Sep 2025 08:20:03 +0000
+Message-ID: <440587.c3261578069@nixpkgs.nixlore.dev>
+In-Reply-To: <440587@nixpkgs.nixlore.dev>
+References: <440587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440619/commits/2466ef16e1ac49a227d04d3e760a0c3c503f0b66
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440587#issuecomment-3261578069
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/kafka/base.nix            | 1 +
- pkgs/servers/apache-kafka/default.nix | 7 +++++++
- pkgs/top-level/all-packages.nix       | 3 ++-
- 3 files changed, 10 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/kafka/base.nix b/nixos/tests/kafka/base.nix
-index 961511525cdd..e2d9c9edfa8a 100644
---- a/nixos/tests/kafka/base.nix
-+++ b/nixos/tests/kafka/base.nix
-@@ -131,5 +131,6 @@ with pkgs;
-     mode = "zookeeper";
-   };
-   kafka_4_0 = makeKafkaTest "kafka_4_0" { kafkaPackage = apacheKafka_4_0; };
-+  kafka_4_1 = makeKafkaTest "kafka_4_1" { kafkaPackage = apacheKafka_4_1; };
-   kafka = makeKafkaTest "kafka" { kafkaPackage = apacheKafka; };
- }
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index 0e7bcb3768c8..a9e54e7a8f4f 100644
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -14,6 +14,13 @@
- 
- let
-   versionMap = {
-+    "4_1" = {
-+      kafkaVersion = "4.1.0";
-+      scalaVersion = "2.13";
-+      sha256 = "sha256-hbRThHDR3LmNAnMoa/q4cXBlUi5Zfs//zU24OjAhdY4=";
-+      jre = jdk17_headless;
-+      nixosTest = nixosTests.kafka.base.kafka_4_1;
-+    };
-     "4_0" = {
-       kafkaVersion = "4.0.0";
-       scalaVersion = "2.13";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a6dc406c57f..881e2562ffee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6468,9 +6468,10 @@ with pkgs;
-     apacheKafka_3_8
-     apacheKafka_3_9
-     apacheKafka_4_0
-+    apacheKafka_4_1
-     ;
- 
--  apacheKafka = apacheKafka_4_0;
-+  apacheKafka = apacheKafka_4_1;
- 
-   asn2quickder = python3Packages.callPackage ../development/tools/asn2quickder { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440587 -p vimPlugins.oklch-color-picker-nvim`
+Commit: [`baabbee0497ba4b18e9e6873d582c67b87624f46`](https://github.com/NixOS/nixpkgs/commit/baabbee0497ba4b18e9e6873d582c67b87624f46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/baabbee0497ba4b18e9e6873d582c67b87624f46..pull/440587/head))
+Merge: [`afd43ae37a595b8b0ea5eb16030947d299097093`](https://github.com/NixOS/nixpkgs/commit/afd43ae37a595b8b0ea5eb16030947d299097093)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17512091304
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.oklch-color-picker-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.oklch-color-picker-nvim
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.oklch-color-picker-nvim
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.oklch-color-picker-nvim
