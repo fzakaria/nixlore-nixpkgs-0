@@ -1,15 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixVersions.stable: nix_2_28 -> nix_2_31
-Date: Sat, 06 Sep 2025 15:55:07 +0000
-Message-ID: <440681.c3262473054@nixpkgs.nixlore.dev>
-In-Reply-To: <440681@nixpkgs.nixlore.dev>
-References: <440681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.86.1 -> 0.87.3
+Date: Sat, 06 Sep 2025 15:58:48 +0000
+Message-ID: <440699.c3262482907@nixpkgs.nixlore.dev>
+In-Reply-To: <440699@nixpkgs.nixlore.dev>
+References: <440699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681#issuecomment-3262473054
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440699#issuecomment-3262482907
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marking draft; will hack on this tomorrow to resolve the eval errors.
+Contains security fixes:
+
+
+> This version includes multiple proactive security fixes for issues discovered during a routine security audit. Please see associated advisories:
+
+>    [GHSA-fp2g-2283-rwvj](https://github.com/outline/outline/security/advisories/GHSA-fp2g-2283-rwvj)
+>    [GHSA-jfhx-7phw-9gq3](https://github.com/outline/outline/security/advisories/GHSA-jfhx-7phw-9gq3)
+>    [GHSA-gcj7-c9jv-fhgf](https://github.com/outline/outline/security/advisories/GHSA-gcj7-c9jv-fhgf)
