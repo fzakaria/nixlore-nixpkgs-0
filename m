@@ -1,40 +1,15 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] pkgsCross.aarch64-darwin.discord-canary: 0.0.844 -> 0.0.857
-Date: Sat, 06 Sep 2025 16:25:47 +0000
-Message-ID: <440706.patch.ed6c2d9c165a@nixpkgs.nixlore.dev>
-In-Reply-To: <440706@nixpkgs.nixlore.dev>
-References: <440706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devcontainer: 0.80.0 -> 0.80.1
+Date: Sat, 06 Sep 2025 16:27:55 +0000
+Message-ID: <440674.c3262553647@nixpkgs.nixlore.dev>
+In-Reply-To: <440674@nixpkgs.nixlore.dev>
+References: <440674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440706/commits/ed6c2d9c165a46d86654d9e6955c6f8e2772b3a5
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440674#issuecomment-3262553647
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index d1f157664eaa..c0b094f1026c 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -18,7 +18,7 @@ let
-       {
-         stable = "0.0.359";
-         ptb = "0.0.190";
--        canary = "0.0.844";
-+        canary = "0.0.857";
-         development = "0.0.97";
-       };
-   version = versions.${branch};
-@@ -52,7 +52,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-i5ffkto9QoMorqsLQSUF9KnSHOK0tEFcPqkhSJ9cV+s=";
-+        hash = "sha256-omk2vau5LKRhxgcG3k4dYqyc3YH7mZ72Nz4lQyaoO0c=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+Diff https://github.com/devcontainers/cli/compare/v0.80.0...v0.80.1 is good. Fix for CVE-2025-5889.
