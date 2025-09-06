@@ -1,42 +1,31 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ansible_2_18: add, fix version
-Date: Sat, 06 Sep 2025 10:35:18 +0000
-Message-ID: <440639.patch.b85371250297@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ansible: add note about pinned package
+Date: Sat, 06 Sep 2025 10:35:19 +0000
+Message-ID: <440639.patch.9829bdbd3425@nixpkgs.nixlore.dev>
 In-Reply-To: <440639@nixpkgs.nixlore.dev>
 References: <440639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440639/commits/b8537125029743aec0d86264a11ffdf05ba54a7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440639/commits/9829bdbd3425f2100e0cd02884fd3edbc8d69eb7
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ansible/core.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 17915b05cfcd..e70ac42b98d8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6410,8 +6410,17 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
+index db257a1a51db..4322c9f6a58c 100644
+--- a/pkgs/development/python-modules/ansible/core.nix
++++ b/pkgs/development/python-modules/ansible/core.nix
+@@ -32,6 +32,8 @@
  
-   anybadge = with python3Packages; toPythonApplication anybadge;
+ buildPythonPackage rec {
+   pname = "ansible-core";
++  # IMPORTANT: When bumping the minor version (2.XX.0 - the XX), please update pinned package in pkgs/top-level/all-packages.nix
++  # There are pinned packages called ansible_2_XX, create a new one with the previous minor version and then update the version here
+   version = "2.19.1";
+   pyproject = true;
  
--  ansible = ansible_2_18;
--  ansible_2_18 = python3Packages.toPythonApplication python3Packages.ansible-core;
-+  ansible = ansible_2_19;
-+  ansible_2_19 = python3Packages.toPythonApplication python3Packages.ansible-core;
-+  ansible_2_18 = python3Packages.toPythonApplication (
-+    python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
-+      version = "2.18.8";
-+      src = oldAttrs.src.override {
-+        inherit version;
-+        hash = "sha256-sHZiFalqR845kz0n4emWyivrVM8bOQfHQtNckTsfeM0=";
-+      };
-+    })
-+  );
-   ansible_2_17 = python3Packages.toPythonApplication (
-     python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
-       version = "2.17.8";
