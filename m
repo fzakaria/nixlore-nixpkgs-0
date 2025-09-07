@@ -1,15 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: fix superflous use of pname
-Date: Sun, 07 Sep 2025 15:42:37 +0000
-Message-ID: <440953.r3194497994@nixpkgs.nixlore.dev>
-In-Reply-To: <440953@nixpkgs.nixlore.dev>
-References: <440953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-docprovider: 2.1.0 -> 2.1.1
+Date: Sun, 07 Sep 2025 15:44:41 +0000
+Message-ID: <440784.c3263860933@nixpkgs.nixlore.dev>
+In-Reply-To: <440784@nixpkgs.nixlore.dev>
+References: <440784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440953#pullrequestreview-3194497994
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440784#issuecomment-3263860933
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+No regression.
