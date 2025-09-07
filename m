@@ -1,32 +1,27 @@
-From: "Michael Stapelberg" <michael@stapelberg.de>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] i3status: add stapelberg as maintainer
-Date: Sun, 07 Sep 2025 12:34:48 +0000
-Message-ID: <440920.patch.e83fe47da1a0@nixpkgs.nixlore.dev>
-In-Reply-To: <440920@nixpkgs.nixlore.dev>
-References: <440920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: have eval.full return the report as displayed in CI
+Date: Sun, 07 Sep 2025 12:35:59 +0000
+Message-ID: <440895.rc2328666311@nixpkgs.nixlore.dev>
+In-Reply-To: <440895.rc2328665790@nixpkgs.nixlore.dev>
+References: <440895@nixpkgs.nixlore.dev> <440895.rc2328665790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440920/commits/e83fe47da1a04a26d2db12bf1841fd43878f9e89
-X-GitHub-Login: stapelberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440895#discussion_r2328666311
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wrote i3status and am using it (in NixOS) :)
----
- pkgs/applications/window-managers/i3/status.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+> @@ -267,6 +267,13 @@ let
+> [...]
+>        baseline,
+> +      # Whether to run the report or not
+> +      report ? false,
+> +      # If the report is generated, which maintainer should be considered the author?
+> +      # Defaults to nixpkgs-ci which is not a maintainer and skips the check.
+> +      githubAuthorId ? "nixpkgs-ci",
+> +      # If the report is generated, what files have been touched? Defaults to none.
+> +      touchedFilesJson ? builtins.toFile "touched-files.json" "[ ]",
 
-diff --git a/pkgs/applications/window-managers/i3/status.nix b/pkgs/applications/window-managers/i3/status.nix
-index 47eabbd83809..4e0d0eef6119 100644
---- a/pkgs/applications/window-managers/i3/status.nix
-+++ b/pkgs/applications/window-managers/i3/status.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Generates a status line for i3bar, dzen2, xmobar or lemonbar";
-     homepage = "https://i3wm.org";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ stapelberg ];
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.all;
-     mainProgram = "i3status";
+Oh, and just always run the thing?
