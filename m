@@ -1,55 +1,75 @@
-From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
+From: "Lux" <lux@lux.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kubernetes: add tls config for scheduler
-Date: Sun, 07 Sep 2025 11:31:20 +0000
-Message-ID: <440893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kubernetes: add tls config for scheduler
+Date: Sun, 07 Sep 2025 11:31:21 +0000
+Message-ID: <440893.patch.47ae29544f04@nixpkgs.nixlore.dev>
+In-Reply-To: <440893@nixpkgs.nixlore.dev>
+References: <440893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440893/commits/47ae29544f04f64215d96d7a714f7576091b2620
 X-GitHub-Login: luxzeitlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This unifies the config of securePort and tls certs for the scheduler and the controller-manager
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This unifies the config of securePort and tls certs for
+the scheduler and the controller-manager
 ---
+ .../services/cluster/kubernetes/scheduler.nix | 26 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440893
-base-commit: 4c64e67bf96193219812c87d17f1eb1f47b55306
+diff --git a/nixos/modules/services/cluster/kubernetes/scheduler.nix b/nixos/modules/services/cluster/kubernetes/scheduler.nix
+index f31a92f36840..5ce4ea1d85ca 100644
+--- a/nixos/modules/services/cluster/kubernetes/scheduler.nix
++++ b/nixos/modules/services/cluster/kubernetes/scheduler.nix
+@@ -8,6 +8,10 @@ let
+   cfg = top.scheduler;
+ in
+ {
++  imports = [
++    (lib.mkRenamedOptionModule [ "services" "services" "kubernetes" "scheduler" "port" ] [ "services" "services" "kubernetes" "scheduler" "securePort" ])
++  ];
++
+   ###### interface
+   options.services.kubernetes.scheduler = with lib.types; {
+ 
+@@ -40,12 +44,24 @@ in
+       default = true;
+     };
+ 
+-    port = mkOption {
+-      description = lib.mdDoc "Kubernetes scheduler listening port.";
++    securePort = mkOption {
++      description = lib.mdDoc "Kubernetes scheduler secure listening port.";
+       default = 10251;
+       type = port;
+     };
+ 
++    tlsCertFile = mkOption {
++      description = lib.mdDoc "Kubernetes controller-manager certificate file.";
++      default = null;
++      type = nullOr path;
++    };
++
++    tlsKeyFile = mkOption {
++      description = lib.mdDoc "Kubernetes controller-manager private key file.";
++      default = null;
++      type = nullOr path;
++    };
++
+     verbosity = mkOption {
+       description = lib.mdDoc ''
+         Optional glog verbosity level for logging statements. See
+@@ -71,7 +87,11 @@ in
+             "--feature-gates=${concatMapStringsSep "," (feature: "${feature}=true") cfg.featureGates}"} \
+           --kubeconfig=${top.lib.mkKubeConfig "kube-scheduler" cfg.kubeconfig} \
+           --leader-elect=${boolToString cfg.leaderElect} \
+-          --secure-port=${toString cfg.port} \
++          --secure-port=${toString cfg.securePort} \
++          ${optionalString (cfg.tlsCertFile!=null)
++            "--tls-cert-file=${cfg.tlsCertFile}"} \
++          ${optionalString (cfg.tlsKeyFile!=null)
++            "--tls-private-key-file=${cfg.tlsKeyFile}"} \
+           ${optionalString (cfg.verbosity != null) "--v=${toString cfg.verbosity}"} \
+           ${cfg.extraOpts}
+         '';
