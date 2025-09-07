@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haskell.compiler.ghc{9102,9122}: drop
-Date: Sun, 07 Sep 2025 18:51:28 +0000
-Message-ID: <439323.closed.1757271088@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 18:51:29 +0000
+Message-ID: <439323.reopened.1757271089@nixpkgs.nixlore.dev>
 In-Reply-To: <439323@nixpkgs.nixlore.dev>
 References: <439323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
