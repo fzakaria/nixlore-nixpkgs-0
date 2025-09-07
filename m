@@ -1,19 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets.git: 2.94.0-pre-20250807_8bbd5e1d0df9 -> 2.94.0-pre-20250815_86303ffb057e
-Date: Sat, 06 Sep 2025 16:49:32 +0000
-Message-ID: <434186.r3193308665@nixpkgs.nixlore.dev>
-In-Reply-To: <434186@nixpkgs.nixlore.dev>
-References: <434186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildUBoot: switch to using lib.extendMkDerivation
+Date: Sun, 07 Sep 2025 00:33:11 +0000
+Message-ID: <434135.c3263313252@nixpkgs.nixlore.dev>
+In-Reply-To: <434135@nixpkgs.nixlore.dev>
+References: <434135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434186#pullrequestreview-3193308665
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434135#issuecomment-3263313252
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-wow that toml library situation really is "we can't have nice things". bleh
-
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+See https://github.com/NixOS/nixpkgs/pull/440077#issuecomment-3254753444
