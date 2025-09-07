@@ -1,67 +1,36 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] perlPackages.PerlCriticCommunity: 1.0.3 -> 1.0.4
-Date: Sun, 07 Sep 2025 09:53:03 +0000
-Message-ID: <440860.patch.44532e028fa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] perlPackages.SyntaxKeywordTry: 0.29 -> 0.30
+Date: Sun, 07 Sep 2025 09:53:04 +0000
+Message-ID: <440860.patch.b19954972d62@nixpkgs.nixlore.dev>
 In-Reply-To: <440860@nixpkgs.nixlore.dev>
 References: <440860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440860/commits/44532e028fa88d688ac99eb2dd1e3ec6c09cc85a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440860/commits/b19954972d62acab9d794b2e7902765b5a6134dd
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 48e90c434797..aa15c9fad8e6 100644
+index aa15c9fad8e6..564c9c4a9e49 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -27694,18 +27694,18 @@ with self;
+@@ -32226,10 +32226,10 @@ with self;
  
-   PerlCriticCommunity = buildPerlModule {
-     pname = "Perl-Critic-Community";
--    version = "1.0.3";
-+    version = "1.0.4";
+   SyntaxKeywordTry = buildPerlModule {
+     pname = "Syntax-Keyword-Try";
+-    version = "0.29";
++    version = "0.30";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DB/DBOOK/Perl-Critic-Community-v1.0.3.tar.gz";
--      hash = "sha256-Ed3bt5F5/mIp8zPKOS+U/firXNmJzJfZk1IaidXEetU=";
-+      url = "mirror://cpan/authors/id/D/DB/DBOOK/Perl-Critic-Community-v1.0.4.tar.gz";
-+      hash = "sha256-OzFiTqDPQ5K49Dl6UpUVJIgUohZml/GkU9WKtvES0gk=";
+-      url = "mirror://cpan/authors/id/P/PE/PEVANS/Syntax-Keyword-Try-0.29.tar.gz";
+-      hash = "sha256-zDIHGdNgjaqVFHQ6Q9rCvpnLjM2Ymx/vooUpDLHVnY8=";
++      url = "mirror://cpan/authors/id/P/PE/PEVANS/Syntax-Keyword-Try-0.30.tar.gz";
++      hash = "sha256-8Gjwuccf/4/vbYqentaVHLelK5djIr2VUYHMXnsX5pI=";
      };
-     buildInputs = [ ModuleBuildTiny ];
-     propagatedBuildInputs = [
-       PPI
-       PathTiny
-       PerlCritic
-+      PerlCriticPolicyPliceaseProhibitArrayAssignAref
-       PerlCriticPolicyVariablesProhibitLoopOnHash
--      PerlCriticPulp
-     ];
-     meta = {
-       description = "Community-inspired Perl::Critic policies";
-@@ -27733,6 +27733,21 @@ with self;
-     };
-   };
- 
-+  PerlCriticPolicyPliceaseProhibitArrayAssignAref = buildPerlPackage {
-+    pname = "Perl-Critic-Policy-Plicease-ProhibitArrayAssignAref";
-+    version = "100.00";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PL/PLICEASE/Perl-Critic-Policy-Plicease-ProhibitArrayAssignAref-100.00.tar.gz";
-+      hash = "sha256-2LcyMNK4vyuAEE/Ap1jHSLn/N7CL+Buqc/jXCeIM/r4=";
-+    };
-+    propagatedBuildInputs = [ PerlCritic ];
-+    meta = {
-+      homepage = "https://metacpan.org/pod/Perl::Critic::Policy::Plicease::ProhibitArrayAssignAref";
-+      description = "Don't assign an anonymous arrayref to an array";
-+      license = lib.licenses.gpl3Plus;
-+    };
-+  };
-+
-   PerlCriticPolicyVariablesProhibitLoopOnHash = buildPerlPackage {
-     pname = "Perl-Critic-Policy-Variables-ProhibitLoopOnHash";
-     version = "0.008";
+     buildInputs = [ Test2Suite ];
+     propagatedBuildInputs = [ XSParseKeyword ];
