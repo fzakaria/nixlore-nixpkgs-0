@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haskell.compiler.ghc{9102,9122}: drop
-Date: Sun, 07 Sep 2025 09:41:05 +0000
-Message-ID: <439323.reopened.1757238065@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 09:41:42 +0000
+Message-ID: <439323.c3263624910@nixpkgs.nixlore.dev>
 In-Reply-To: <439323@nixpkgs.nixlore.dev>
 References: <439323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439323
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439323#issuecomment-3263624910
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Rebased on master now, too.
