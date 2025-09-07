@@ -1,59 +1,60 @@
-From: "6543" <6543@obermui.de>
+From: "thomX75" <thomX75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] services.hostapd: add assertions and warnings to detect conflict with `networking.wireless.iwd` or `networking.wireless`
-Date: Sun, 07 Sep 2025 13:30:04 +0000
-Message-ID: <440932.patch.e3a82366de1d@nixpkgs.nixlore.dev>
-In-Reply-To: <440932@nixpkgs.nixlore.dev>
-References: <440932@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_fsuae_3.1.66_=E2=86=92_3.2.35?=
+Date: Sun, 07 Sep 2025 13:30:28 +0000
+Message-ID: <440933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440932/commits/e3a82366de1dd54af698726119b2cc1beb49bf85
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440933
+X-GitHub-Login: thomX75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Michele Guerini Rocco <rnhmjoj@users.noreply.github.com>
----
- nixos/modules/services/networking/hostapd.nix | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-index c7c9c60b68f9..5fa3cadb9a7e 100644
---- a/nixos/modules/services/networking/hostapd.nix
-+++ b/nixos/modules/services/networking/hostapd.nix
-@@ -1325,11 +1325,35 @@ in
-     ];
- 
-   config = mkIf cfg.enable {
-+    warnings =
-+      let
-+        wirelessEnabled = config.networking.wireless.enable;
-+        wirelessInterfaces = config.networking.wireless.interfaces;
-+        hostapdInterfaces = lib.attrNames cfg.radios;
-+        hasInterfaceConflict = lib.intersectLists hostapdInterfaces wirelessInterfaces != [ ];
-+        # we check if wirelessInterfaces is empty as that means all interfaces implicit
-+        shouldWarn = wirelessEnabled && (wirelessInterfaces == [ ] || hasInterfaceConflict);
-+      in
-+      if shouldWarn then
-+        [
-+          ''
-+            Some wireless interface is configured for both for client and access point mode:
-+            this is not allowed. Either specify `networking.wireless.interfaces` and exclude
-+            those from `services.hostapd.radios` or make sure to not run the `wpa_supplicant`
-+            and `hostapd` services simultaneously.
-+          ''
-+        ]
-+      else
-+        [ ];
-     assertions = [
-       {
-         assertion = cfg.radios != { };
-         message = "At least one radio must be configured with hostapd!";
-       }
-+      {
-+        assertion = !config.networking.wireless.iwd.enable;
-+        message = "hostapd and iwd conflict, use `networking.wireless.enable` in combination with `networking.wireless.interfaces`";
-+      }
-     ]
-     # Radio warnings
-     ++ (concatLists (
+- Stable (25.05)
+
+### Package name
+
+FSUAE
+
+### Upstream version
+
+3.2.35
+
+### Nixpkgs version
+
+3.1.66
+
+### Changelog
+
+https://eab.abime.net/showpost.php?p=1762983&postcount=35
+
+### Additional context
+
+New updated stable version not available in stable or unstable branch.
+
+### Notify maintainers
+
+Package has currently has not maintainer however FSUAE-Launcher is maintained by:
+[Sander van der Burg](https://github.com/svanderburg) <[s.vanderburg@tudelft.nl](mailto:s.vanderburg@tudelft.nl)>
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+:+1:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440933
