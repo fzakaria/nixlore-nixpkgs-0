@@ -1,29 +1,27 @@
-From: "Graham Bennett" <graham@grahambennett.org>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! python3Packages.python-rako-2025: init at 0.4.4
-Date: Sun, 07 Sep 2025 12:39:25 +0000
-Message-ID: <440921.patch.621a352b6f34@nixpkgs.nixlore.dev>
-In-Reply-To: <440921@nixpkgs.nixlore.dev>
-References: <440921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.2.2 -> 0.3.4
+Date: Sun, 07 Sep 2025 12:40:25 +0000
+Message-ID: <440896.rc2328667909@nixpkgs.nixlore.dev>
+In-Reply-To: <440896.patch.60a2ff82dbdb@nixpkgs.nixlore.dev>
+References: <440896@nixpkgs.nixlore.dev> <440896.patch.60a2ff82dbdb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440921/commits/621a352b6f34e8834f7436625380f9c1f9aedd81
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440896#discussion_r2328667909
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-rako-2025/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+> @@ -3,25 +3,33 @@
+> [...]
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-ykNgtHtH+PPCycRn9j1lc8UIEHqYj54l0MTeVz6OhsQ=";
+> +    hash = "sha256-nlDXWAfFmhRwfZ46knUeF5ar6huPFLJ5wSxcts4bjfM=";
+>    };
+>  
+>    patches = [
+>      # FIXME: remove once https://github.com/google-gemini/gemini-cli/pull/5336 is merged
+> +    # FIXME: PR is merged though package is failing without the patch
 
-diff --git a/pkgs/development/python-modules/python-rako-2025/default.nix b/pkgs/development/python-modules/python-rako-2025/default.nix
-index 87508e482955..b0d4174f23f0 100644
---- a/pkgs/development/python-modules/python-rako-2025/default.nix
-+++ b/pkgs/development/python-modules/python-rako-2025/default.nix
-@@ -39,4 +39,4 @@ buildPythonPackage rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
-   };
--}
-\ No newline at end of file
-+}
+This patch can be removed after version 0.4.0 has finished its preview process. Upstream chose not to merge it into any of the 0.3 release branches.
