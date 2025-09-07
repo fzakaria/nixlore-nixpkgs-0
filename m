@@ -1,20 +1,55 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc{9102,9122}: drop
-Date: Sun, 07 Sep 2025 09:56:42 +0000
-Message-ID: <439323.c3263632113@nixpkgs.nixlore.dev>
-In-Reply-To: <439323@nixpkgs.nixlore.dev>
-References: <439323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pbc: init at 1.0.0
+Date: Sun, 07 Sep 2025 10:04:52 +0000
+Message-ID: <439102.c3263637341@nixpkgs.nixlore.dev>
+In-Reply-To: <439102@nixpkgs.nixlore.dev>
+References: <439102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439323#issuecomment-3263632113
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439102#issuecomment-3263637341
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- 9.10.2 regression: https://gitlab.haskell.org/ghc/ghc/-/issues/25056
-- 9.10.1 also still has text 2.1.1 which is not affected by https://github.com/haskell/text/issues/648
+## `nixpkgs-review` result
 
-Didn't look for 9.12 yet which probably also has seen less exposure to real world usage.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-In my experience, it takes some minor versions until GHC “settles down”, so to speak and this can take quite a while. 9.4 and 9.2 got up to .8 for a reason. It is also not uncommon for subsequent minor releases to introduce regressions unfortunately. 9.8 was pretty good in this regard, so let's hope 9.10 and 9.12 are similar.
+Command: `nixpkgs-review pr 439102`
+Commit: [`87c2d6a4f68915480b2bf9ff5c7d776cc885ad26`](https://github.com/NixOS/nixpkgs/commit/87c2d6a4f68915480b2bf9ff5c7d776cc885ad26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/87c2d6a4f68915480b2bf9ff5c7d776cc885ad26..pull/439102/head))
+Merge: [`b3879f2ea09a5c7b606adbaf2706853f59dd4df5`](https://github.com/NixOS/nixpkgs/commit/b3879f2ea09a5c7b606adbaf2706853f59dd4df5)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/17526979665
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pbc
+- pbc.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pbc
+- pbc.dev
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- pbc
+- pbc.dev
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- pbc
+- pbc.dev
