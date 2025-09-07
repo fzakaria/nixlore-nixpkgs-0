@@ -1,25 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
-Date: Sun, 07 Sep 2025 09:20:56 +0000
-Message-ID: <440273.rc2328591254@nixpkgs.nixlore.dev>
-In-Reply-To: <440273.rc2326749011@nixpkgs.nixlore.dev>
-References: <440273@nixpkgs.nixlore.dev> <440273.rc2326749011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-about: 0.7.1 -> 0.8.0
+Date: Sun, 07 Sep 2025 09:48:55 +0000
+Message-ID: <440417.c3263628435@nixpkgs.nixlore.dev>
+In-Reply-To: <440417@nixpkgs.nixlore.dev>
+References: <440417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2328591254
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440417#issuecomment-3263628435
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
-> @@ -149,7 +142,7 @@ stdenv.mkDerivation (
->      ++ lib.optionals (lib.versionAtLeast release_version "18" && enableManpages) [
->        python3.pkgs.myst-parser
->      ]
-> -    ++ lib.optionals (lib.versionAtLeast release_version "14") [
-> +    ++ [
->        ninja
->      ];
-
-Yeah, I saw those, and that sort of thing is the reason I try in reviews of rebuild-avoiding PRs to get a commitment to cleaning them up on staging as soon as the PR makes its way there.  Admittedly the situation is a bit different here though, where a lot of them are being removed as well, and there's a legitimate reason to aim for 0 rebuilds, rather than just impatience.
+@matthiasbeyer
+Why did you approve this PR while r-ryantm says that the package does not build?
+https://github.com/user-attachments/assets/a4862a00-0bb7-4b60-963a-6ea0aaeb1f62
