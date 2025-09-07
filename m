@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.tensorflow: 2.19.0 -> 2.20.0
-Date: Sun, 07 Sep 2025 08:58:30 +0000
-Message-ID: <436579.c3263601754@nixpkgs.nixlore.dev>
-In-Reply-To: <436579@nixpkgs.nixlore.dev>
-References: <436579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.20.11 -> 9.20.12
+Date: Sun, 07 Sep 2025 09:08:12 +0000
+Message-ID: <436680.r3194325081@nixpkgs.nixlore.dev>
+In-Reply-To: <436680@nixpkgs.nixlore.dev>
+References: <436680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436579#issuecomment-3263601754
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436680#pullrequestreview-3194325081
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I FORGOT TO LOCK MY LAPTOP AT NIXCON
+Approved.
 
-EDIT: yes. The culprit is @SomeoneSerge
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
