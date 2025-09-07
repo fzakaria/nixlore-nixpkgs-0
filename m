@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin: 9.7 -> 9.8
-Date: Sun, 07 Sep 2025 21:07:38 +0000
-Message-ID: <440887.merged.1757279258@nixpkgs.nixlore.dev>
-In-Reply-To: <440887@nixpkgs.nixlore.dev>
-References: <440887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Sun, 07 Sep 2025 21:08:05 +0000
+Message-ID: <441048.r3194596447@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440887
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194596447
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e4a8ab0b536e2789355f096ceb983748ab4827d.
+Approved.
+
+Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>
