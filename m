@@ -1,124 +1,57 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ib-mgmt: init at 5.23.2
-Date: Sun, 07 Sep 2025 06:24:30 +0000
-Message-ID: <440834.patch.2ba161a195c4@nixpkgs.nixlore.dev>
-In-Reply-To: <440834@nixpkgs.nixlore.dev>
-References: <440834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gperftools: 2.17 -> 2.17.2
+Date: Sun, 07 Sep 2025 06:42:25 +0000
+Message-ID: <440835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440834/commits/2ba161a195c431867a11f737b121378be623ad22
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440835
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ib/ib-mgmt/package.nix | 99 +++++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/ib/ib-mgmt/package.nix
+Changes:
+- https://github.com/gperftools/gperftools/releases/tag/gperftools-2.17.1
+- https://github.com/gperftools/gperftools/releases/tag/gperftools-2.17.2
 
-diff --git a/pkgs/by-name/ib/ib-mgmt/package.nix b/pkgs/by-name/ib/ib-mgmt/package.nix
-new file mode 100644
-index 000000000000..cbfee76f5eba
---- /dev/null
-+++ b/pkgs/by-name/ib/ib-mgmt/package.nix
-@@ -0,0 +1,99 @@
-+{
-+  stdenv,
-+  fetchurl,
-+  lib,
-+  p7zip,
-+  patchelf,
-+  zlib,
-+  glibc
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ib-mgmt";
-+  version = "5.23.2";
-+
-+  src = fetchurl {
-+    url = "https://www.mellanox.com/downloads/tools/mlnx_ib_mgmt-${finalAttrs.version}-1.el9.x86_64.rpm";
-+    sha256 = "sha256-rfxrHzxG6io+KTpaDBIbVHT3FVX5l4bSeYEVTXkgZ0A=";
-+  };
-+
-+  nativeBuildInputs = [
-+    p7zip
-+    patchelf
-+  ];
-+
-+  unpackPhase = ''
-+    7z x $src
-+    7z x mlnx_ib_mgmt-*.cpio
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib
-+    mv opt/mellanox/ib_mgmt/* $out/.
-+    mv usr/lib/systemd $out/lib/.
-+    for lib in $out/lib/*.so*;do
-+      if file -b "$lib" | grep -iq "ELF.*shared object"; then
-+        local libdir=$(dirname $lib)
-+        local libname=$(basename $lib)
-+        local base="''${libname%%.so.*}.so"
-+        local libvers="''${libname#''${base}.}"
-+        IFS='.' read -ra parts <<<"$libvers"
-+        PART_VER="''${parts[0]}"
-+        for ((i=0; i<''${#parts[@]}; i++));do
-+          if [[ $i -ne 0 ]]; then
-+            local PART_VER="$PART_VER.''${parts[$i]}"
-+          fi
-+          local ver=$PART_VER
-+          local link_name="''${base}.''${ver}"
-+          local target="$(basename $lib)"
-+          if [[ -e "$libdir/$link_name" && "$libdir/$link_name" != "$lib" ]] then
-+            rm $libdir/$link_name
-+          fi
-+          [[ ! -e "$libdir/$link_name" ]] && (cd $out/lib; ln -s $target $link_name; cd -)
-+        done
-+      fi
-+    done
-+    (cd $out/lib; ln -s libibumad_mlnx.so.3.3.0 libibumad.so.3; cd -)
-+    find $out -type d -exec chmod 0555 {} \;
-+    find $out -type f -exec chmod 0444 {} \;
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup =
-+    let
-+      pelf = patchelf + "/bin/patchelf";
-+    in
-+    ''
-+      patchShebangs .
-+      for bin in $out/bin/*;do
-+        if file --brief --mime-type "$bin" | grep -q '^application/x-executable$'; then
-+         ${pelf} \
-+            --set-interpreter $(${pelf} --print-interpreter ${pelf}) \
-+            --set-rpath ${
-+              lib.makeLibraryPath [
-+                zlib
-+                glibc
-+                (lib.getLib stdenv.cc.cc.lib)
-+              ]
-+            }:$out/lib \
-+            $bin
-+        fi
-+      done
-+      chmod +x $out/bin/*
-+    '';
-+
-+  meta = {
-+    homepage = "https://network.nvidia.com/products/adapter-software/infiniband-management-and-monitoring-tools";
-+    description = "NVIDIA InfiniBand Management Tools";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ edwtjo ];
-+    mainProgram = "ibdiagnet";
-+    platforms = [
-+      "x86_64-linux"
-+    ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440835
+base-commit: e12eaf5d3e4b3135a804598ebb1e76d2efb1634f
