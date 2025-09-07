@@ -1,31 +1,22 @@
-From: "winston" <hey@winston.sh>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccin-fcitx5: fix sed command
-Date: Sun, 07 Sep 2025 16:33:54 +0000
-Message-ID: <440987.patch.3c1c017c51ec@nixpkgs.nixlore.dev>
-In-Reply-To: <440987@nixpkgs.nixlore.dev>
-References: <440987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
+Date: Sun, 07 Sep 2025 16:36:45 +0000
+Message-ID: <440794.rc2328757928@nixpkgs.nixlore.dev>
+In-Reply-To: <440794.rc2328749034@nixpkgs.nixlore.dev>
+References: <440794@nixpkgs.nixlore.dev> <440794.rc2328749034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440987/commits/3c1c017c51ec03046f95f035f3e41e224d479f08
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#discussion_r2328757928
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/catppuccin-fcitx5/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+> @@ -114,7 +114,6 @@ extra-packages:
+>    - text-metrics < 0.3.3                # 2025-02-08: >= 0.3.3 uses GHC2021
+>    - versions < 6                        # 2024-04-22: required by spago-0.21
+>    - weeder == 2.2.*                     # 2022-02-21: preserve for GHC 8.10.7
+> -  - weeder == 2.3.*                     # 2022-05-31: preserve for GHC 9.0.2
 
-diff --git a/pkgs/by-name/ca/catppuccin-fcitx5/package.nix b/pkgs/by-name/ca/catppuccin-fcitx5/package.nix
-index bc719eb21095..93b0e4e660bd 100644
---- a/pkgs/by-name/ca/catppuccin-fcitx5/package.nix
-+++ b/pkgs/by-name/ca/catppuccin-fcitx5/package.nix
-@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation {
-     runHook preInstall
-   ''
-   + lib.optionalString withRoundedCorners ''
--    find src -name theme.conf -exec sed -iE 's/^# (Image=(panel|highlight).svg)/\1/' {} +
-+    find src -name theme.conf -exec sed -i -E 's/^# (Image=(panel|highlight).svg)/\1/' {} +
-   ''
-   + ''
-     mkdir -p $out/share/fcitx5
+Sounds good to me. Sorry for making more work for you here!
