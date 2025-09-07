@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.checkdmarc: add importlib-resources
-Date: Sun, 07 Sep 2025 19:48:40 +0000
-Message-ID: <441024.c3264000794@nixpkgs.nixlore.dev>
-In-Reply-To: <441024@nixpkgs.nixlore.dev>
-References: <441024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krename: re-init at 5.0.60
+Date: Sun, 07 Sep 2025 19:49:25 +0000
+Message-ID: <440935.c3264001215@nixpkgs.nixlore.dev>
+In-Reply-To: <440935@nixpkgs.nixlore.dev>
+References: <440935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441024#issuecomment-3264000794
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440935#issuecomment-3264001215
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> The commit history would need some cleanup though.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441024`
-Commit: `1ed89cba28e7e8bf9f78cb7cea873098b1755393`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python313Packages.checkdmarc
-- python313Packages.checkdmarc.dist
+That's why I wrote `I'll squash on merge, just fyi.`
