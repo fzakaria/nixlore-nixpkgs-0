@@ -1,19 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pbc: init at 1.0.0
-Date: Sun, 07 Sep 2025 10:05:08 +0000
-Message-ID: <439102.r3194348806@nixpkgs.nixlore.dev>
-In-Reply-To: <439102@nixpkgs.nixlore.dev>
-References: <439102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: 20.15.1 -> 20.15.2
+Date: Sun, 07 Sep 2025 10:34:28 +0000
+Message-ID: <439490.c3263678439@nixpkgs.nixlore.dev>
+In-Reply-To: <439490@nixpkgs.nixlore.dev>
+References: <439490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439102#pullrequestreview-3194348806
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439490#issuecomment-3263678439
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+Closed per https://github.com/NixOS/nixpkgs/pull/439904#event-19550204421
