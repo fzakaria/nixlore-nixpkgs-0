@@ -1,27 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "john-rodewald" <john-rodewald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manim-slides: 5.5.1 -> 5.5.2
-Date: Sun, 07 Sep 2025 22:01:29 +0000
-Message-ID: <440983.rc2328863301@nixpkgs.nixlore.dev>
-In-Reply-To: <440983.rc2328749169@nixpkgs.nixlore.dev>
-References: <440983@nixpkgs.nixlore.dev> <440983.rc2328749169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Sun, 07 Sep 2025 22:03:51 +0000
+Message-ID: <441048.r3194622342@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440983#discussion_r2328863301
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194622342
+X-GitHub-Login: john-rodewald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manim-slides/default.nix b/pkgs/development/python-modules/manim-slides/default.nix
-> @@ -72,26 +79,49 @@ buildPythonPackage rec {
-> [...]
-> +      manim
-> +    ];
-> +    manimgl = [
-> +      manimgl
-> +      setuptools
-> +    ];
-> +    pyqt6 = [
-> +      # TODO(@bpeetz): Using `pyside6` instead also works (and does not require a
+Approved.
 
-Oh it already has qtmultimedia yet alone that's insufficient. :/ I'll see if I can figure it out.
+Reviewed-by: john-rodewald <john-rodewald@users.noreply.github.com>
