@@ -1,27 +1,27 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-devtools: init at 0.3.0
-Date: Sun, 07 Sep 2025 19:30:35 +0000
-Message-ID: <439272.rc2328815069@nixpkgs.nixlore.dev>
-In-Reply-To: <439272.rc2328433425@nixpkgs.nixlore.dev>
-References: <439272@nixpkgs.nixlore.dev> <439272.rc2328433425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordvpn: init at 4.2.0 (package only)
+Date: Sun, 07 Sep 2025 19:40:09 +0000
+Message-ID: <439308.rc2328818076@nixpkgs.nixlore.dev>
+In-Reply-To: <439308.rc2328752460@nixpkgs.nixlore.dev>
+References: <439308@nixpkgs.nixlore.dev> <439308.rc2328752460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439272#discussion_r2328815069
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439308#discussion_r2328818076
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/colcon-devtools/default.nix b/pkgs/development/python-modules/colcon-devtools/default.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
+> @@ -0,0 +1,174 @@
 > [...]
-> +    packaging
+> +            (patchPathFtn "03-tunnelblick-openvpn_xorpatch-b.diff")
+> +            (patchPathFtn "04-tunnelblick-openvpn_xorpatch-c.diff")
+> +            (patchPathFtn "05-tunnelblick-openvpn_xorpatch-d.diff")
+> +            (patchPathFtn "06-tunnelblick-openvpn_xorpatch-e.diff")
+> +          ];
+> +      });
+> +    })
 > +  ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pytest-cov-stub
-> +    scspell
-> +    writableTmpDirAsHomeHook
 
-Oh. `scspell` requires it.
+That looks much better, though I’d like to see someone get to the bottom of the OpenVPN failure first!
