@@ -1,15 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Introduce multiple versions of ZLS
-Date: Sun, 07 Sep 2025 10:38:49 +0000
-Message-ID: <438854.merged.1757241529@nixpkgs.nixlore.dev>
-In-Reply-To: <438854@nixpkgs.nixlore.dev>
-References: <438854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper-bridge-manager: add python3 runtime dependency
+Date: Sun, 07 Sep 2025 13:21:47 +0000
+Message-ID: <439014.c3263772932@nixpkgs.nixlore.dev>
+In-Reply-To: <439014@nixpkgs.nixlore.dev>
+References: <439014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438854
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439014#issuecomment-3263772932
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad9c4be1bad45f80343d4bffe22c6fd352d3fcae.
+Friendly ping @heywoodlh
