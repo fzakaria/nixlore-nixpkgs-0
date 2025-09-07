@@ -1,15 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] zipline: 4.2.3 -> 4.3.0
-Date: Sun, 07 Sep 2025 14:48:16 +0000
-Message-ID: <440956.merged.1757256496@nixpkgs.nixlore.dev>
-In-Reply-To: <440956@nixpkgs.nixlore.dev>
-References: <440956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krename: re-init at 5.0.60
+Date: Sun, 07 Sep 2025 14:49:03 +0000
+Message-ID: <440935.rc2328715425@nixpkgs.nixlore.dev>
+In-Reply-To: <440935.patch.6fb4f94696df@nixpkgs.nixlore.dev>
+References: <440935@nixpkgs.nixlore.dev> <440935.patch.6fb4f94696df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440956
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440935#discussion_r2328715425
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 33428bb71dccb1ca4dba98d809af1d23b70f8e53.
+> diff --git a/pkgs/by-name/kr/krename/package.nix b/pkgs/by-name/kr/krename/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  env.NIX_LDFLAGS = "-ltag";
+> +
+> +  meta = {
+> +    description = "Powerful batch renamer for KDE";
+> +    mainProgram = "krename";
+> +    homepage = "https://kde.org/applications/utilities/krename/";
+> +    license = lib.licenses.gpl2;
+
+gpl2Only or gpl2Plus?
