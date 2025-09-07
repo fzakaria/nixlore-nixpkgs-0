@@ -1,22 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
-Date: Sun, 07 Sep 2025 10:36:14 +0000
-Message-ID: <440273.rc2328621533@nixpkgs.nixlore.dev>
-In-Reply-To: <440273.patch.21edf6c14703@nixpkgs.nixlore.dev>
-References: <440273@nixpkgs.nixlore.dev> <440273.patch.21edf6c14703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
+Date: Sun, 07 Sep 2025 10:46:47 +0000
+Message-ID: <440410.c3263684676@nixpkgs.nixlore.dev>
+In-Reply-To: <440410@nixpkgs.nixlore.dev>
+References: <440410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2328621533
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3263684676
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-> @@ -70,15 +50,6 @@ stdenv.mkDerivation {
->      inherit (branch) rev hash;
->    };
->  
-> -  patches = lib.optionals (llvmMajor == "14") [
+The drop for `ghc963Binary` is blocked by the drop of GHC 9.10.1 in #439323, because the latter fails to build via `ghc984Binary`.
 
-This causes a rebuild technically.
+Thus I dropped that commit again and parked it on a local branch for now.
+
+Imho, we should proceed with this PR as originally opened: Just dropping GHC 9.6.3 and changing the bootstrap for darwin from 9.6.3 to 9.6.7. This was already confirmed working. The other two cases that I couldn't test have been dropped (powerpc64le) or will be dropped soon (armv7l) anyway.
+
+(will rebase after the removal of the armv7l stuff is through)
