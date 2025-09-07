@@ -1,17 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pulumi-aws: 7.2.0 -> 7.7.0
-Date: Sun, 07 Sep 2025 22:11:52 +0000
-Message-ID: <440994.r3194624851@nixpkgs.nixlore.dev>
-In-Reply-To: <440994@nixpkgs.nixlore.dev>
-References: <440994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Sun, 07 Sep 2025 22:17:35 +0000
+Message-ID: <441048.r3194626279@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440994#pullrequestreview-3194624851
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194626279
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Reviewed-by: domenkozar <domenkozar@users.noreply.github.com>
