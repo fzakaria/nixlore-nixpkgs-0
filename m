@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fbv: 1.0b -> 1.0c
-Date: Sun, 07 Sep 2025 18:30:40 +0000
-Message-ID: <440978.closed.1757269840@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 18:30:41 +0000
+Message-ID: <440978.reopened.1757269841@nixpkgs.nixlore.dev>
 In-Reply-To: <440978@nixpkgs.nixlore.dev>
 References: <440978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
