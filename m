@@ -1,45 +1,17 @@
-From: "Philip Wilk" <p.wilk@student.reading.ac.uk>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyquerylist: use tagged version
-Date: Sun, 07 Sep 2025 11:40:32 +0000
-Message-ID: <440901.patch.19c11d0dd27d@nixpkgs.nixlore.dev>
-In-Reply-To: <440901@nixpkgs.nixlore.dev>
-References: <440901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: fix cargo-about
+Date: Sun, 07 Sep 2025 11:41:31 +0000
+Message-ID: <440888.c3263713810@nixpkgs.nixlore.dev>
+In-Reply-To: <440888@nixpkgs.nixlore.dev>
+References: <440888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440901/commits/19c11d0dd27dbf890f12512a08f325ec674e80d1
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440888#issuecomment-3263713810
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyquerylist/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> Wow, you were faster than me! #440898 However, I think that hardcoding the cargo-about version is better in this case, as it will fail to build on upstream Zed updates of cargo-about and force us to remove the patch from our package. (That's what I did in my PR ^^)
 
-diff --git a/pkgs/development/python-modules/pyquerylist/default.nix b/pkgs/development/python-modules/pyquerylist/default.nix
-index 17560e05400f..559d2888d17f 100644
---- a/pkgs/development/python-modules/pyquerylist/default.nix
-+++ b/pkgs/development/python-modules/pyquerylist/default.nix
-@@ -7,20 +7,18 @@
-   tabulate,
-   coverage,
-   flake8,
--  pytest,
-   pytestCheckHook,
--  fetchpatch,
- }:
- buildPythonPackage rec {
-   pname = "pyquerylist";
--  version = "0-unstable-2025-03-03";
-+  version = "0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "markmuetz";
-     repo = "pyquerylist";
-     # no recent releases including the pytest rewrite
--    rev = "1de783a7eddbe0726c6bf49c90153f1130c18ef8";
-+    tag = "v${version}";
-     hash = "sha256-ZhXFnzCKhcFPH8ayxwnDucD6v4E1y0jIk+3SeARAHlw=";
-   };
- 
+Historically there was no reason to have it hardcoded, it only ever broke because of the version check. Once it breaks for some other reason, we can address that reason, so I prefer to stick to the approach I chose in this PR.
