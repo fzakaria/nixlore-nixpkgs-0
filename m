@@ -1,89 +1,34 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.colcon-hardware-acceleration: init at 0.8.0
-Date: Sun, 07 Sep 2025 19:55:01 +0000
-Message-ID: <441026.patch.0888da72e6fb@nixpkgs.nixlore.dev>
-In-Reply-To: <441026@nixpkgs.nixlore.dev>
-References: <441026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiosmtplib: fix pytest errors
+Date: Sun, 07 Sep 2025 19:55:55 +0000
+Message-ID: <440892.c3264004363@nixpkgs.nixlore.dev>
+In-Reply-To: <440892@nixpkgs.nixlore.dev>
+References: <440892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441026/commits/0888da72e6fb16c5084f027686018c5c79ac0a4e
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440892#issuecomment-3264004363
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../colcon-hardware-acceleration/default.nix  | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-hardware-acceleration/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/colcon-hardware-acceleration/default.nix b/pkgs/development/python-modules/colcon-hardware-acceleration/default.nix
-new file mode 100644
-index 000000000000..76737d7e0ecb
---- /dev/null
-+++ b/pkgs/development/python-modules/colcon-hardware-acceleration/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  colcon,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  setuptools,
-+  scspell,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "colcon-hardware-acceleration";
-+  version = "0.8.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "colcon";
-+    repo = "colcon-hardware-acceleration";
-+    tag = finalAttrs.version;
-+    hash = "sha256-oDm9sAk280bGn+KJib5vkVD4k29FInzdZkB2WnOLNUE=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    colcon
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+    scspell
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "colcon_hardware_acceleration"
-+  ];
-+
-+  meta = {
-+    description = "Extension for colcon-core to include embedded and Hardware Acceleration capabilities";
-+    homepage = "https://github.com/colcon/colcon-hardware-acceleration";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ guelakais ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 241d2864c726..9a84b34e2e7a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2942,6 +2942,10 @@ self: super: with self; {
- 
-   colcon-devtools = callPackage ../development/python-modules/colcon-devtools { };
- 
-+  colcon-hardware-acceleration =
-+    callPackage ../development/python-modules/colcon-hardware-acceleration
-+      { };
-+
-   colcon-installed-package-information =
-     callPackage ../development/python-modules/colcon-installed-package-information
-       { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440892`
+Commit: `1b13b40d737b037f28c4c8a0ebe81ecd809e3447`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.aiosmtplib
+- python312Packages.aiosmtplib.dist
+- python312Packages.fastapi-mail
+- python312Packages.fastapi-mail.dist
+- python313Packages.aiosmtplib
+- python313Packages.aiosmtplib.dist
+- python313Packages.fastapi-mail
+- python313Packages.fastapi-mail.dist
