@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra, ghidra-bin: 11.3.2 -> 11.4.2
-Date: Fri, 05 Sep 2025 16:05:03 +0000
-Message-ID: <427883.merged.1757088303@nixpkgs.nixlore.dev>
-In-Reply-To: <427883@nixpkgs.nixlore.dev>
-References: <427883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lixPackageSets.lix_2_93: 2.93.2 -> 2.93.3
+Date: Sun, 07 Sep 2025 10:29:39 +0000
+Message-ID: <427807.c3263672360@nixpkgs.nixlore.dev>
+In-Reply-To: <427807@nixpkgs.nixlore.dev>
+References: <427807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427883
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427807#issuecomment-3263672360
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e52c82911eed6d0760560ae1d4624bb1917d8841.
+Any reason there is no backport of this for 25.05? I'm not sure I could trigger that, but in the past I've seen bots trigger the backport?
