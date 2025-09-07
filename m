@@ -1,15 +1,19 @@
-From: "akunito" <akunito@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: i3ipc (Python)
-Date: Sun, 07 Sep 2025 08:23:17 +0000
-Message-ID: <437058.c3263584122@nixpkgs.nixlore.dev>
-In-Reply-To: <437058@nixpkgs.nixlore.dev>
-References: <437058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twilio: 9.7.0 -> 9.8.0
+Date: Sun, 07 Sep 2025 10:07:54 +0000
+Message-ID: <437141.r3194349979@nixpkgs.nixlore.dev>
+In-Reply-To: <437141@nixpkgs.nixlore.dev>
+References: <437141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437058#issuecomment-3263584122
-X-GitHub-Login: akunito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437141#pullrequestreview-3194349979
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works perfectly for me now. Thank you !!
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
