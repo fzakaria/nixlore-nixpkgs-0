@@ -1,92 +1,124 @@
 From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linuxPackages.mft: init at 4.33.0
-Date: Sun, 07 Sep 2025 06:24:29 +0000
-Message-ID: <440834.patch.88298dc1c649@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ib-mgmt: init at 5.23.2
+Date: Sun, 07 Sep 2025 06:24:30 +0000
+Message-ID: <440834.patch.2ba161a195c4@nixpkgs.nixlore.dev>
 In-Reply-To: <440834@nixpkgs.nixlore.dev>
 References: <440834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440834/commits/88298dc1c649e27911ec4e0b89a421d65d47c8b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440834/commits/2ba161a195c431867a11f737b121378be623ad22
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/mft/default.nix | 53 ++++++++++++++++++++++++++
- pkgs/top-level/linux-kernels.nix       |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/os-specific/linux/mft/default.nix
+ pkgs/by-name/ib/ib-mgmt/package.nix | 99 +++++++++++++++++++++++++++++
+ 1 file changed, 99 insertions(+)
+ create mode 100644 pkgs/by-name/ib/ib-mgmt/package.nix
 
-diff --git a/pkgs/os-specific/linux/mft/default.nix b/pkgs/os-specific/linux/mft/default.nix
+diff --git a/pkgs/by-name/ib/ib-mgmt/package.nix b/pkgs/by-name/ib/ib-mgmt/package.nix
 new file mode 100644
-index 000000000000..740688af6d2d
+index 000000000000..cbfee76f5eba
 --- /dev/null
-+++ b/pkgs/os-specific/linux/mft/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/ib/ib-mgmt/package.nix
+@@ -0,0 +1,99 @@
 +{
 +  stdenv,
++  fetchurl,
 +  lib,
-+  kernel,
-+  mft-pkg
++  p7zip,
++  patchelf,
++  zlib,
++  glibc
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "mft";
++  pname = "ib-mgmt";
++  version = "5.23.2";
 +
-+  inherit (mft-pkg) src version;
++  src = fetchurl {
++    url = "https://www.mellanox.com/downloads/tools/mlnx_ib_mgmt-${finalAttrs.version}-1.el9.x86_64.rpm";
++    sha256 = "sha256-rfxrHzxG6io+KTpaDBIbVHT3FVX5l4bSeYEVTXkgZ0A=";
++  };
 +
-+  postUnpack = ''
-+    mv mft-*-deb/SDEBS/kernel-mft-dkms*.deb .
-+    rm -rf mft-*-deb/*
-+    ar x kernel-mft-dkms*.deb
-+    (cd mft-*-deb; tar xvf ../data.tar.xz --strip-components=4;cat Makefile;cd -)
-+    ls -l $src
++  nativeBuildInputs = [
++    p7zip
++    patchelf
++  ];
++
++  unpackPhase = ''
++    7z x $src
++    7z x mlnx_ib_mgmt-*.cpio
 +  '';
 +
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+  makeFlags = [
-+    "KPVER=${kernel.modDirVersion}"
-+    "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+  ];
-+  installPhase =
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib
++    mv opt/mellanox/ib_mgmt/* $out/.
++    mv usr/lib/systemd $out/lib/.
++    for lib in $out/lib/*.so*;do
++      if file -b "$lib" | grep -iq "ELF.*shared object"; then
++        local libdir=$(dirname $lib)
++        local libname=$(basename $lib)
++        local base="''${libname%%.so.*}.so"
++        local libvers="''${libname#''${base}.}"
++        IFS='.' read -ra parts <<<"$libvers"
++        PART_VER="''${parts[0]}"
++        for ((i=0; i<''${#parts[@]}; i++));do
++          if [[ $i -ne 0 ]]; then
++            local PART_VER="$PART_VER.''${parts[$i]}"
++          fi
++          local ver=$PART_VER
++          local link_name="''${base}.''${ver}"
++          local target="$(basename $lib)"
++          if [[ -e "$libdir/$link_name" && "$libdir/$link_name" != "$lib" ]] then
++            rm $libdir/$link_name
++          fi
++          [[ ! -e "$libdir/$link_name" ]] && (cd $out/lib; ln -s $target $link_name; cd -)
++        done
++      fi
++    done
++    (cd $out/lib; ln -s libibumad_mlnx.so.3.3.0 libibumad.so.3; cd -)
++    find $out -type d -exec chmod 0555 {} \;
++    find $out -type f -exec chmod 0444 {} \;
++
++    runHook postInstall
++  '';
++
++  postFixup =
 +    let
-+      destDir = "$out/lib/modules/${kernel.modDirVersion}/mst";
++      pelf = patchelf + "/bin/patchelf";
 +    in
 +    ''
-+      runHook preInstall
-+
-+      mkdir -p ${destDir}
-+
-+      mv ./mst_backward_compatibility/mst_pciconf/mst_pciconf.ko ${destDir}/.
-+      xz -f ${destDir}/mst_pciconf.ko
-+      mv ./mst_backward_compatibility/mst_pci/mst_pci.ko ${destDir}/.
-+      xz -f ${destDir}/mst_pci.ko
-+
-+      runHook postInstall
++      patchShebangs .
++      for bin in $out/bin/*;do
++        if file --brief --mime-type "$bin" | grep -q '^application/x-executable$'; then
++         ${pelf} \
++            --set-interpreter $(${pelf} --print-interpreter ${pelf}) \
++            --set-rpath ${
++              lib.makeLibraryPath [
++                zlib
++                glibc
++                (lib.getLib stdenv.cc.cc.lib)
++              ]
++            }:$out/lib \
++            $bin
++        fi
++      done
++      chmod +x $out/bin/*
 +    '';
 +
 +  meta = {
-+    homepage = "https://network.nvidia.com/products/adapter-software/firmware-tools";
-+    description = "NVIDIA Firmware Tools, kernel package (mst_pci & mst_pciconf)";
++    homepage = "https://network.nvidia.com/products/adapter-software/infiniband-management-and-monitoring-tools";
++    description = "NVIDIA InfiniBand Management Tools";
 +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 +    license = lib.licenses.unfree;
 +    maintainers = with lib.maintainers; [ edwtjo ];
++    mainProgram = "ibdiagnet";
 +    platforms = [
 +      "x86_64-linux"
 +    ];
 +  };
 +})
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 26829450d243..e0c1d43eeef7 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -460,6 +460,8 @@ in
- 
-         lttng-modules = callPackage ../os-specific/linux/lttng-modules { };
- 
-+        mft = callPackage ../os-specific/linux/mft { mft-pkg = pkgs.mft; };
-+
-         mstflint_access = callPackage ../os-specific/linux/mstflint_access { };
- 
-         broadcom_sta = callPackage ../os-specific/linux/broadcom-sta { };
