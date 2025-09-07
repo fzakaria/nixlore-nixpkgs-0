@@ -1,21 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
-Date: Sun, 07 Sep 2025 10:46:47 +0000
-Message-ID: <440410.c3263684676@nixpkgs.nixlore.dev>
-In-Reply-To: <440410@nixpkgs.nixlore.dev>
-References: <440410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
+Date: Sun, 07 Sep 2025 10:53:42 +0000
+Message-ID: <440273.rc2328628276@nixpkgs.nixlore.dev>
+In-Reply-To: <440273.patch.2dac87bbdecf@nixpkgs.nixlore.dev>
+References: <440273@nixpkgs.nixlore.dev> <440273.patch.2dac87bbdecf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3263684676
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2328628276
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The drop for `ghc963Binary` is blocked by the drop of GHC 9.10.1 in #439323, because the latter fails to build via `ghc984Binary`.
+> diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
+> @@ -258,7 +258,7 @@ stdenv.mkDerivation (
+>      pname = "lldb-manpages";
+>  
+>      buildPhase = lib.optionalString (lib.versionOlder release_version "15") ''
+> -      make ${if (lib.versionOlder release_version "12") then "docs-man" else "docs-lldb-man"}
 
-Thus I dropped that commit again and parked it on a local branch for now.
-
-Imho, we should proceed with this PR as originally opened: Just dropping GHC 9.6.3 and changing the bootstrap for darwin from 9.6.3 to 9.6.7. This was already confirmed working. The other two cases that I couldn't test have been dropped (powerpc64le) or will be dropped soon (armv7l) anyway.
-
-(will rebase after the removal of the armv7l stuff is through)
+I guess this conditional was technically unnecessary already, but is in the LLVM 12 commit.
