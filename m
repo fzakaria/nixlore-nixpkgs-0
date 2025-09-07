@@ -1,19 +1,17 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Sun, 07 Sep 2025 22:04:04 +0000
-Message-ID: <441048.r3194622412@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 22:07:13 +0000
+Message-ID: <441048.r3194623456@nixpkgs.nixlore.dev>
 In-Reply-To: <441048@nixpkgs.nixlore.dev>
 References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194622412
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194623456
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: midischwarz12 <midischwarz12@users.noreply.github.com>
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
