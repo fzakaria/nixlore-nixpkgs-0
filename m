@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "brightmeows" <brightmeows@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pagefind: 1.3.0 -> 1.4.0
-Date: Sun, 07 Sep 2025 09:57:10 +0000
-Message-ID: <439845.c3263632326@nixpkgs.nixlore.dev>
-In-Reply-To: <439845@nixpkgs.nixlore.dev>
-References: <439845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jportaudio: init at 0-unstable-2025-10-24
+Date: Sun, 07 Sep 2025 10:01:26 +0000
+Message-ID: <439674.c3263634538@nixpkgs.nixlore.dev>
+In-Reply-To: <439674@nixpkgs.nixlore.dev>
+References: <439674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439845#issuecomment-3263632326
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439674#issuecomment-3263634538
+X-GitHub-Login: brightmeows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll give it another go.
+> @NixOS/java i think we might need your assistance here (cuz I don't like the explicit `cmake` and `make` calls)
+
+https://github.com/philburk/portaudio-java
+This is the references.
+It's there any replacement steps for this?
