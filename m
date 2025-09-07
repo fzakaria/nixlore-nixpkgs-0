@@ -1,17 +1,17 @@
-From: "NeverBehave" <NeverBehave@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadowsocks-qtun-plugin: init at 0.3.0
-Date: Sun, 07 Sep 2025 00:49:16 +0000
-Message-ID: <440323.c3263320330@nixpkgs.nixlore.dev>
-In-Reply-To: <440323@nixpkgs.nixlore.dev>
-References: <440323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] immersed: 10.6.0 -> 10.9.0
+Date: Sun, 07 Sep 2025 01:20:27 +0000
+Message-ID: <440460.r3194046806@nixpkgs.nixlore.dev>
+In-Reply-To: <440460@nixpkgs.nixlore.dev>
+References: <440460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440323#issuecomment-3263320330
-X-GitHub-Login: NeverBehave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440460#pullrequestreview-3194046806
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao the upstream merged the lock file PR but there is no release yet so I manually pin it to the rev.
+Approved.
 
-I could probably ask(?) for a release but it is a really small change tho.
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
