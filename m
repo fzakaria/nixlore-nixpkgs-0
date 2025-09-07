@@ -1,17 +1,17 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "jelni" <jelni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Sun, 07 Sep 2025 23:48:10 +0000
-Message-ID: <441048.r3194657008@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 23:58:39 +0000
+Message-ID: <441048.r3194661618@nixpkgs.nixlore.dev>
 In-Reply-To: <441048@nixpkgs.nixlore.dev>
 References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194657008
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194661618
+X-GitHub-Login: jelni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
+Reviewed-by: jelni <jelni@users.noreply.github.com>
