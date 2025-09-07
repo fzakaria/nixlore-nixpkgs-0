@@ -1,17 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbv: 1.0b -> 1.0c
-Date: Sun, 07 Sep 2025 15:56:49 +0000
-Message-ID: <440978.r3194501794@nixpkgs.nixlore.dev>
-In-Reply-To: <440978@nixpkgs.nixlore.dev>
-References: <440978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
+Date: Sun, 07 Sep 2025 15:56:53 +0000
+Message-ID: <440794.c3263867378@nixpkgs.nixlore.dev>
+In-Reply-To: <440794@nixpkgs.nixlore.dev>
+References: <440794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440978#pullrequestreview-3194501794
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#issuecomment-3263867378
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+> my preference is to land this before #440774 (or #440273 if the unpins get moved there)
 
-Please target `release-25.05` instead.
+Mine as well.
+
+> `hackage2nix` needs figuring out. I don’t mind if you just run it on the two commits that touch that stuff and force‐push to my branch, though. (Good excuse to avoid ending up accidentally ending up a maintainer for an ecosystem I don’t really use any more…)
+
+Can do, and also run treefmt while at it.
