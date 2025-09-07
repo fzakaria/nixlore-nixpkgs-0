@@ -1,53 +1,82 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Feature/hacs rako
-Date: Sun, 07 Sep 2025 12:39:22 +0000
-Message-ID: <440921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.python-rako-2025: init at 0.4.4
+Date: Sun, 07 Sep 2025 12:39:23 +0000
+Message-ID: <440921.patch.12bf6fbb64ab@nixpkgs.nixlore.dev>
+In-Reply-To: <440921@nixpkgs.nixlore.dev>
+References: <440921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440921/commits/12bf6fbb64ab0ad475698df59cf65cdb815cf8c4
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-rako-2025/default.nix              | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-rako-2025/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440921
-base-commit: 790c37312111a3a809f2b97a8b527c8fcee2771a
+diff --git a/pkgs/development/python-modules/python-rako-2025/default.nix b/pkgs/development/python-modules/python-rako-2025/default.nix
+new file mode 100644
+index 000000000000..87508e482955
+--- /dev/null
++++ b/pkgs/development/python-modules/python-rako-2025/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  aiohttp,
++  asyncio-dgram,
++  xmltodict,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "python-rako-2025";
++  version = "0.4.4";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "simonleigh";
++    repo = "python-rako";
++    rev = "8f85242ca829c158ea5f6496bc457d3c0a4f4b3f";
++    hash = "sha256-MdXNbC0jWXBz8XEQXZ1QMbjSW51wXF40IgMkkAPsj+M=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    aiohttp
++    asyncio-dgram
++    xmltodict
++  ];
++
++  pythonImportsCheck = [ "python_rako" ];
++
++  meta = with lib; {
++    description = "Asynchronous Python client for Rako Controls Lighting";
++    homepage = "https://github.com/simonleigh/python-rako";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 868696153ff8..7c03688b22cb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14985,6 +14985,8 @@ self: super: with self; {
+ 
+   python-rabbitair = callPackage ../development/python-modules/python-rabbitair { };
+ 
++  python-rako-2025 = callPackage ../development/python-modules/python-rako-2025 { };
++
+   python-rapidjson = callPackage ../development/python-modules/python-rapidjson { };
+ 
+   python-redis-lock = callPackage ../development/python-modules/python-redis-lock { };
