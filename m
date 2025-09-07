@@ -1,46 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Cinnamon updates 2025-09-07
-Date: Sun, 07 Sep 2025 10:27:49 +0000
-Message-ID: <440871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cinnamon-control-center: 6.4.1 -> 6.4.2
+Date: Sun, 07 Sep 2025 10:27:50 +0000
+Message-ID: <440871.patch.4018579f3639@nixpkgs.nixlore.dev>
+In-Reply-To: <440871@nixpkgs.nixlore.dev>
+References: <440871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440871/commits/4018579f3639b91fb2deed000c0c724e8c66112b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/linuxmint/cinnamon-control-center/compare/6.4.1...6.4.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/440871
-base-commit: efff3b2766448c49b1e6a6d5de25c68b9bc4d3d4
+ pkgs/by-name/ci/cinnamon-control-center/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinnamon-control-center/package.nix b/pkgs/by-name/ci/cinnamon-control-center/package.nix
+index 64fc0d1f8f3b..96f1e1a38059 100644
+--- a/pkgs/by-name/ci/cinnamon-control-center/package.nix
++++ b/pkgs/by-name/ci/cinnamon-control-center/package.nix
+@@ -34,13 +34,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cinnamon-control-center";
+-  version = "6.4.1";
++  version = "6.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "cinnamon-control-center";
+     rev = version;
+-    hash = "sha256-1Z+kXvBmENNXIqdZgPDx7ZSwJMFAm2oMih6eFFAsA/A=";
++    hash = "sha256-nw70sbiz3+dp40WP957hOVo/mQOg2MJknZNN5Kw/Q/0=";
+   };
+ 
+   buildInputs = [
