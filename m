@@ -1,44 +1,40 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/63] cosmic-panel: 1.0.0-beta.1 -> 1.0.0-beta.1.1
-Date: Sun, 07 Sep 2025 14:19:38 +0000
-Message-ID: <440950.patch.ee225fb8549d@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/63] cosmic-player: 1.0.0-beta.1 -> 1.0.0-beta.1.1
+Date: Sun, 07 Sep 2025 14:19:39 +0000
+Message-ID: <440950.patch.2a05b558379e@nixpkgs.nixlore.dev>
 In-Reply-To: <440950@nixpkgs.nixlore.dev>
 References: <440950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950/commits/ee225fb8549da4adf0078d7541667b3e81140a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950/commits/2a05b558379e97e15bec961f985ffee57180139e
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-panel/compare/epoch-1.0.0-beta.1...epoch-1.0.0-beta.1.1
+Diff: https://github.com/pop-os/cosmic-player/compare/epoch-1.0.0-beta.1...epoch-1.0.0-beta.1.1
 ---
- pkgs/by-name/co/cosmic-panel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-player/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
-index ae328b385a27..1f9ad5881177 100644
---- a/pkgs/by-name/co/cosmic-panel/package.nix
-+++ b/pkgs/by-name/co/cosmic-panel/package.nix
-@@ -11,17 +11,17 @@
+diff --git a/pkgs/by-name/co/cosmic-player/package.nix b/pkgs/by-name/co/cosmic-player/package.nix
+index 808574af2048..5cd04cc15067 100644
+--- a/pkgs/by-name/co/cosmic-player/package.nix
++++ b/pkgs/by-name/co/cosmic-player/package.nix
+@@ -18,14 +18,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-panel";
+   pname = "cosmic-player";
 -  version = "1.0.0-beta.1";
 +  version = "1.0.0-beta.1.1";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-panel";
+     repo = "cosmic-player";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-2T95y+2yWkBq/MPPv+52KmfVQDxOw7mmjQOzx+L6qkk=";
-+    hash = "sha256-gSTvF6Zcixh5/uYZuUiCIdBlXJj31+lISBwLujTuOfo=";
+-    hash = "sha256-xDDXdY33ypY7/BIFu2DFv9ik3H4xmIi3QHkeoeFdUBA=";
++    hash = "sha256-oTTVVQkSkON5NTgO5+eUD2wVpiW5MvW3MZyeyqqc3qk=";
    };
  
--  cargoHash = "sha256-m9tWSJ/77uD29k6FFxLNtyZCkR32LHy5lzCAEPH5uXw=";
-+  cargoHash = "sha256-8KOl581VmsfE7jiVFXy3ZDIfAqnaJuiDd7paqiFI/mk=";
- 
-   nativeBuildInputs = [
-     just
+   cargoHash = "sha256-DodFIfthiGFSvXWfPsPjFhNY6G7z3lb6pfc5HtUXhMo=";
