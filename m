@@ -1,17 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib: Add splicing utilities
-Date: Sun, 07 Sep 2025 11:15:58 +0000
-Message-ID: <426889.c3263700606@nixpkgs.nixlore.dev>
-In-Reply-To: <426889@nixpkgs.nixlore.dev>
-References: <426889@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 12:27:38 +0000
+Message-ID: <426889.rc2328663490@nixpkgs.nixlore.dev>
+In-Reply-To: <426889.patch.7ba464154f85@nixpkgs.nixlore.dev>
+References: <426889@nixpkgs.nixlore.dev> <426889.patch.7ba464154f85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426889#issuecomment-3263700606
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426889#discussion_r2328663490
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force pushed to go beyond the formatting errors. I hope to take a look at the [performance report](https://github.com/NixOS/nixpkgs/actions/runs/17527786181?pr=426889).
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -4432,4 +4432,82 @@ runTests {
+> [...]
+> +    };
+> +    expected = {
+> +      buildBuild = "buildBuild";
+> +      buildHost = "buildHost";
+> +      buildTarget = "buildTarget";
+> +      hostHost = "hostHost";
+> +      hostTarget = "hostTarget";
+> +      targetTarget = "targetTarget";
 
-EDIT: it looks like it is net neutral (essentially) @roberth.
+To ensure the test catches logic errors I think we want the expected names and values here to not match each other.
