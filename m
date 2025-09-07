@@ -1,24 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
-Date: Sun, 07 Sep 2025 09:51:31 +0000
-Message-ID: <440794.rc2328601543@nixpkgs.nixlore.dev>
-In-Reply-To: <440794.patch.3b7e7e362b58@nixpkgs.nixlore.dev>
-References: <440794@nixpkgs.nixlore.dev> <440794.patch.3b7e7e362b58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-demo: 2.0.42 -> 2.0.66
+Date: Sun, 07 Sep 2025 09:51:52 +0000
+Message-ID: <440798.merged.1757238712@nixpkgs.nixlore.dev>
+In-Reply-To: <440798@nixpkgs.nixlore.dev>
+References: <440798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#discussion_r2328601543
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440798
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-> @@ -591,12 +581,6 @@ let
->        language-nix = released;
->        nix-paths = released;
->        titlecase = released;
-> -      ghc-api-compat = [
-> -        compilerNames.ghc8107
-> -      ];
-
-This should remove `ghc-api-compat == 8.10.7` from `pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml` (and then run `maintainers/scripts/haskell/regenerate-hackage-packages.sh --fast`)
+Merged into master as b905fd7bf1cc3f03e812ed3afb19ea63582dff75.
