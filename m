@@ -1,17 +1,16 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-pattern-library: fix build, add missing dependency
-Date: Sun, 07 Sep 2025 20:41:13 +0000
-Message-ID: <439864.r3194582372@nixpkgs.nixlore.dev>
-In-Reply-To: <439864@nixpkgs.nixlore.dev>
-References: <439864@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-rapidocr-onnxruntime
+Date: Sun, 07 Sep 2025 20:41:40 +0000
+Message-ID: <439898.c3264029380@nixpkgs.nixlore.dev>
+In-Reply-To: <439898@nixpkgs.nixlore.dev>
+References: <439898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439864#pullrequestreview-3194582372
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439898#issuecomment-3264029380
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sephii <sephii@users.noreply.github.com>
+issue also happens on master 84e2411f0932b02e90dfce8d476fe05c53f4df3e too
+with `config = { cudaSupport = true; allowUnfree = true; }` and attribute `python313Packages.rapidocr-onnxruntime`
