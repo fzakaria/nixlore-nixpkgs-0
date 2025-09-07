@@ -1,17 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Sun, 07 Sep 2025 21:32:21 +0000
-Message-ID: <441048.r3194614156@nixpkgs.nixlore.dev>
-In-Reply-To: <441048@nixpkgs.nixlore.dev>
-References: <441048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_25: 1.25.0 -> 1.25.1
+Date: Sun, 07 Sep 2025 21:33:37 +0000
+Message-ID: <441005.merged.1757280817@nixpkgs.nixlore.dev>
+In-Reply-To: <441005@nixpkgs.nixlore.dev>
+References: <441005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194614156
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Malix-Labs <Malix-Labs@users.noreply.github.com>
+Merged into master as bccf34fa221938ab8b3fae60e96797714ed97e6f.
