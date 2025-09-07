@@ -1,31 +1,20 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Feature/hacs rako
-Date: Sun, 07 Sep 2025 12:43:53 +0000
-Message-ID: <440921.c3263749070@nixpkgs.nixlore.dev>
-In-Reply-To: <440921@nixpkgs.nixlore.dev>
-References: <440921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lib.attrsets.genAttrs': init
+Date: Sun, 07 Sep 2025 12:46:13 +0000
+Message-ID: <440922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440921#issuecomment-3263749070
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #436434.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 440921`
-Commit: `9e18aad832fb290ecf94f302ce84b20eda6b8704`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-custom-components.rako
-- python312Packages.python-rako-2025
-- python312Packages.python-rako-2025.dist
-- python313Packages.python-rako-2025
-- python313Packages.python-rako-2025.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/440922
+base-commit: 092c565d333be1e17b4779ac22104338941d913f
