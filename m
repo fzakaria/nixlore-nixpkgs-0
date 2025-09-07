@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.zipstream-ng: 1.8.0 -> 1.9.0
-Date: Sun, 07 Sep 2025 22:16:35 +0000
-Message-ID: <441059.patch.647ac040cf3b@nixpkgs.nixlore.dev>
-In-Reply-To: <441059@nixpkgs.nixlore.dev>
-References: <441059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] verible: fix darwin hash
+Date: Sun, 07 Sep 2025 22:21:15 +0000
+Message-ID: <441058.c3264109212@nixpkgs.nixlore.dev>
+In-Reply-To: <441058@nixpkgs.nixlore.dev>
+References: <441058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441059/commits/647ac040cf3b4463f715528ddf58b64673761f6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441058#issuecomment-3264109212
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zipstream-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/zipstream-ng/default.nix b/pkgs/development/python-modules/zipstream-ng/default.nix
-index 28c423f3c235..4f10c8715b02 100644
---- a/pkgs/development/python-modules/zipstream-ng/default.nix
-+++ b/pkgs/development/python-modules/zipstream-ng/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "zipstream-ng";
--  version = "1.8.0";
-+  version = "1.9.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "pR0Ps";
-     repo = "zipstream-ng";
-     tag = "v${version}";
--    hash = "sha256-mmPxzml+gaVg2IQ/Gql+3ru0hHosbyX4WjLCMxD/MJw=";
-+    hash = "sha256-dkSTZkj6Rx6OMdlX4oDOydetosf/iEJhlARmEc0W9gQ=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441058`
+Commit: `046ce3061e112750bc41aaf793df46be78ec30e4`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- verible
