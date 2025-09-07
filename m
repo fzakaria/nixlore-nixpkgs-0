@@ -1,38 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.types-requests: 2.32.4.20250809 -> 2.32.4.20250913
-Date: Sun, 07 Sep 2025 20:20:07 +0000
-Message-ID: <441034.patch.b4b42aae30d8@nixpkgs.nixlore.dev>
-In-Reply-To: <441034@nixpkgs.nixlore.dev>
-References: <441034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.107 -> 1.0.108
+Date: Sun, 07 Sep 2025 20:21:52 +0000
+Message-ID: <440993.r3194577898@nixpkgs.nixlore.dev>
+In-Reply-To: <440993@nixpkgs.nixlore.dev>
+References: <440993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441034/commits/b4b42aae30d8e089404d09869803063d5c3d98a4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440993#pullrequestreview-3194577898
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-index 24a44fe5db08..3c202ae9f13b 100644
---- a/pkgs/development/python-modules/types-requests/default.nix
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-requests";
--  version = "2.32.4.20250611";
-+  version = "2.32.4.20250913";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_requests";
-     inherit version;
--    hash = "sha256-dByHd+1kJYML9R5U1qviRfebTcuQGfFiK3c0Y5Rr+CY=";
-+    hash = "sha256-q9bU+c46k4PyaXdamDWkwk5c1rn2R9ZPiKpGE8M9710=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>
