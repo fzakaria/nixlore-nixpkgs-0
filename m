@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: migrate kmymoney and alkima to by-name
-Date: Sun, 07 Sep 2025 15:51:36 +0000
-Message-ID: <439244.r3194500493@nixpkgs.nixlore.dev>
-In-Reply-To: <439244@nixpkgs.nixlore.dev>
-References: <439244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.discordpy: 2.5.2 -> 2.6.3
+Date: Sun, 07 Sep 2025 16:15:54 +0000
+Message-ID: <439094.r3194511460@nixpkgs.nixlore.dev>
+In-Reply-To: <439094@nixpkgs.nixlore.dev>
+References: <439094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439244#pullrequestreview-3194500493
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439094#pullrequestreview-3194511460
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, it's been a while since my last comment in https://github.com/NixOS/nixpkgs/pull/429383#pullrequestreview-3068080351, but it seems that the problem has returned: the first commit is not atomic and breaks eval.
+Approved.
+
+User-facing deps haven't changed and there aren't any breaking changes.
+
+Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
