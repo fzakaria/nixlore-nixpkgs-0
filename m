@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] applesauce: init at 0.5.19
-Date: Sun, 07 Sep 2025 19:02:40 +0000
-Message-ID: <441001.c3263975557@nixpkgs.nixlore.dev>
-In-Reply-To: <441001@nixpkgs.nixlore.dev>
-References: <441001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.compiler.ghc{948,967,984,9102,9103,9121,9122}: backport patches for LLVM support
+Date: Sun, 07 Sep 2025 19:03:02 +0000
+Message-ID: <440774.c3263975789@nixpkgs.nixlore.dev>
+In-Reply-To: <440774@nixpkgs.nixlore.dev>
+References: <440774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441001#issuecomment-3263975557
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440774#issuecomment-3263975789
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, forgot another important thing: make sure to keep all edits in two commits (the following aren't titles):
-1. new maintainer
-2. new package
-
-Minor edits of newly added files aren't worth their own commits within an init PR
+I will rebase after it has https://github.com/NixOS/nixpkgs/pull/440273, since the LLVM bumps are moving there.
