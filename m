@@ -1,15 +1,27 @@
-From: "c4patino" <c4patino@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker-tools: added meta.mainProgram to dockerTools.streamLayeredImage
-Date: Sun, 07 Sep 2025 22:09:20 +0000
-Message-ID: <439374.c3264102376@nixpkgs.nixlore.dev>
-In-Reply-To: <439374@nixpkgs.nixlore.dev>
-References: <439374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordvpn: init at 4.2.0 (package only)
+Date: Sun, 07 Sep 2025 22:43:11 +0000
+Message-ID: <439308.rc2328875502@nixpkgs.nixlore.dev>
+In-Reply-To: <439308.rc2328752460@nixpkgs.nixlore.dev>
+References: <439308@nixpkgs.nixlore.dev> <439308.rc2328752460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439374#issuecomment-3264102376
-X-GitHub-Login: c4patino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439308#discussion_r2328875502
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Definitely fair. I still have a couple failing tests that im working on a fix for. Is there a smaller fix that would enable lib.getExe in the same way as I do here? I was thinking about special casing docker over in that module but it felt very clunky.
+> diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
+> @@ -0,0 +1,174 @@
+> [...]
+> +            (patchPathFtn "03-tunnelblick-openvpn_xorpatch-b.diff")
+> +            (patchPathFtn "04-tunnelblick-openvpn_xorpatch-c.diff")
+> +            (patchPathFtn "05-tunnelblick-openvpn_xorpatch-d.diff")
+> +            (patchPathFtn "06-tunnelblick-openvpn_xorpatch-e.diff")
+> +          ];
+> +      });
+> +    })
+> +  ];
+
+It would likely result in a failed build.
