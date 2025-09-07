@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prosody: allow to specify http_external_url for http_file_share module
-Date: Sun, 07 Sep 2025 21:20:26 +0000
-Message-ID: <440660.rc2328850190@nixpkgs.nixlore.dev>
-In-Reply-To: <440660.patch.91f331373663@nixpkgs.nixlore.dev>
-References: <440660@nixpkgs.nixlore.dev> <440660.patch.91f331373663@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 21:22:39 +0000
+Message-ID: <440660.rc2328851271@nixpkgs.nixlore.dev>
+In-Reply-To: <440660.rc2328850190@nixpkgs.nixlore.dev>
+References: <440660@nixpkgs.nixlore.dev> <440660.rc2328850190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440660#discussion_r2328850190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440660#discussion_r2328851271
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +          http_external_url = "${cfg.httpFileShare.http_external_url}"
 > +        ''}
 
-Since this is a freeform setting, those 3 lines should not be necessary or is ordering important?
+Ordering is not important, but there shouldn't be `http_file_share_` prefix which is added to all freeform settings.
