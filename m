@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-lightning: 2.5.4 -> 2.5.5
-Date: Sun, 07 Sep 2025 13:50:06 +0000
-Message-ID: <440531.merged.1757253006@nixpkgs.nixlore.dev>
-In-Reply-To: <440531@nixpkgs.nixlore.dev>
-References: <440531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.canonical-sphinx-extensions: 0.0.33 -> 0.0.34
+Date: Sun, 07 Sep 2025 13:50:34 +0000
+Message-ID: <440523.r3194455762@nixpkgs.nixlore.dev>
+In-Reply-To: <440523@nixpkgs.nixlore.dev>
+References: <440523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440523#pullrequestreview-3194455762
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bdb9adaa0f4005e9ca757ca5dc95f94e603a9bb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
