@@ -1,15 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: add uutils-coreutils stdenv (rebased)
-Date: Sun, 07 Sep 2025 09:10:52 +0000
-Message-ID: <439351.c3263609659@nixpkgs.nixlore.dev>
-In-Reply-To: <439351@nixpkgs.nixlore.dev>
-References: <439351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.14.3 -> 1.15.3
+Date: Sun, 07 Sep 2025 09:11:42 +0000
+Message-ID: <439398.c3263610104@nixpkgs.nixlore.dev>
+In-Reply-To: <439398@nixpkgs.nixlore.dev>
+References: <439398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439351#issuecomment-3263609659
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439398#issuecomment-3263610104
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going through the build-time closures now and I'm not sure we're even substituting uutils-coreutils in place of coreutils correctly, going to have to debug. Maybe it's better to redo this instead of adapting the other PR.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439398`
+Commit: `302764d7103b47d4b9986152397a261208c35131`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-binstall
