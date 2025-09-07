@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syft: 1.31.0 -> 1.32.0
-Date: Sun, 07 Sep 2025 16:00:30 +0000
-Message-ID: <440981.patch.8adfc2fddc3b@nixpkgs.nixlore.dev>
-In-Reply-To: <440981@nixpkgs.nixlore.dev>
-References: <440981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
+Date: Sun, 07 Sep 2025 16:01:14 +0000
+Message-ID: <440794.rc2328742738@nixpkgs.nixlore.dev>
+In-Reply-To: <440794.rc2328601543@nixpkgs.nixlore.dev>
+References: <440794@nixpkgs.nixlore.dev> <440794.rc2328601543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440981/commits/8adfc2fddc3b917a2370c8e66081786f08f6278b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#discussion_r2328742738
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syft/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+> @@ -591,12 +581,6 @@ let
+>        language-nix = released;
+>        nix-paths = released;
+>        titlecase = released;
+> -      ghc-api-compat = [
+> -        compilerNames.ghc8107
+> -      ];
 
-diff --git a/pkgs/by-name/sy/syft/package.nix b/pkgs/by-name/sy/syft/package.nix
-index 3b65ab912c51..d87ff8ba7bc0 100644
---- a/pkgs/by-name/sy/syft/package.nix
-+++ b/pkgs/by-name/sy/syft/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "syft";
--  version = "1.31.0";
-+  version = "1.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = "syft";
-     tag = "v${version}";
--    hash = "sha256-B4jZfG0OIza/cfcjIO+Vg+Ap2hZQj+DYW5kFvXHY8ZA=";
-+    hash = "sha256-M165U881x56DDI4V8aOAdT7XAOiWKcQ2aWtqj9ivIQY=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -28,7 +28,7 @@ buildGoModule rec {
-   # hash mismatch with darwin
-   proxyVendor = true;
- 
--  vendorHash = "sha256-ydXEquE12om67jouEHN5/MPI9+i69OALIQcPHRBD/YA=";
-+  vendorHash = "sha256-x1wN7+Ei7PT30Q9PUaPf5egpfIZVnfym8w7bXcmpCOg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+The fun has to stop somewhere! Unfortunately, Hackage packages are case sensitive and the database `hackage2nix` uses is file system based, so it is very difficult to regenerate the package set on Darwin. (The database cabal-install uses has since added cryptographic hashes for the tarballs, so we can potentially switch to that in the future though I suspect we need to remove packages first since hashes are only tracked for packages uploaded after some point in time, it seems.)
+
+
+
+> Should I also be doing something about the `integer-simple` Hackage package that is, uh, marked broken? (Was any of that stuff _actually working_?)
+
+integer-simple works fine, it's just bundled with GHC 8.10.7.
