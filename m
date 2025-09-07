@@ -1,40 +1,17 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.awslambdaric: unpin autoconf 2.71
-Date: Sun, 07 Sep 2025 15:56:40 +0000
-Message-ID: <440979.patch.19d37c206498@nixpkgs.nixlore.dev>
-In-Reply-To: <440979@nixpkgs.nixlore.dev>
-References: <440979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fbv: 1.0b -> 1.0c
+Date: Sun, 07 Sep 2025 15:56:49 +0000
+Message-ID: <440978.r3194501794@nixpkgs.nixlore.dev>
+In-Reply-To: <440978@nixpkgs.nixlore.dev>
+References: <440978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440979/commits/19d37c206498c1c3a325ffc9a5d9e543342d1e05
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440978#pullrequestreview-3194501794
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awslambdaric/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
 
-diff --git a/pkgs/development/python-modules/awslambdaric/default.nix b/pkgs/development/python-modules/awslambdaric/default.nix
-index fd34cef6ec6b..6147ee418a4f 100644
---- a/pkgs/development/python-modules/awslambdaric/default.nix
-+++ b/pkgs/development/python-modules/awslambdaric/default.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   isPy27,
-   pytestCheckHook,
--  autoconf271,
-+  autoconf,
-   automake,
-   cmake,
-   gcc,
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeBuildInputs = [
--    autoconf271
-+    autoconf
-     automake
-     cmake
-     libtool
+Please target `release-25.05` instead.
