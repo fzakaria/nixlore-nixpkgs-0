@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-music: 3.10.0 -> 3.11.0
-Date: Sun, 07 Sep 2025 20:58:14 +0000
-Message-ID: <441045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-music: 3.10.0 -> 3.11.0
+Date: Sun, 07 Sep 2025 20:58:15 +0000
+Message-ID: <441045.patch.a9a9de4415a4@nixpkgs.nixlore.dev>
+In-Reply-To: <441045@nixpkgs.nixlore.dev>
+References: <441045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441045/commits/a9a9de4415a495124a2178300b58c7a6d39c015d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/th-ch/youtube-music/compare/v3.10.0...v3.11.0
 
 Changelog: https://github.com/th-ch/youtube-music/blob/master/changelog.md#v3110
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/audio/youtube-music/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441045
-base-commit: 2bb80634570893af2e9fb7b477a2af701e1b76dc
+diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+index cde0d6cd26ad..4c5af2ba3914 100644
+--- a/pkgs/applications/audio/youtube-music/default.nix
++++ b/pkgs/applications/audio/youtube-music/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "youtube-music";
+-  version = "3.10.0";
++  version = "3.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "th-ch";
+     repo = "youtube-music";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+PCDA7lHaUQw9DhODRsEScyJC+9v8UPiZ1W8w2h/Ljg=";
++    hash = "sha256-M8YFpeauM55fpNyHSGQm8iZieV0oWqOieVThhglKKPE=";
+   };
+ 
+   patches = [
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = pnpm.fetchDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 2;
+-    hash = "sha256-b5I0n3CedA6qCL68lePU3pwyGp1JlQHzUpfCvhqw2qI=";
++    hash = "sha256-xZQ8rnLGD0ZxxUUPLHmNJ6mA+lnUHCTBvtJTiIPxaZU=";
+   };
+ 
+   nativeBuildInputs = [
