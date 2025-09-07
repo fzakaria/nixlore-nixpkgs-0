@@ -1,27 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracexec: 0.12.0 -> 0.13.0-unstable-2025-09-07
-Date: Sun, 07 Sep 2025 12:10:25 +0000
-Message-ID: <440897.rc2328657162@nixpkgs.nixlore.dev>
-In-Reply-To: <440897.rc2328656125@nixpkgs.nixlore.dev>
-References: <440897@nixpkgs.nixlore.dev> <440897.rc2328656125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: fix cargo-about
+Date: Sun, 07 Sep 2025 12:11:13 +0000
+Message-ID: <440888.c3263731087@nixpkgs.nixlore.dev>
+In-Reply-To: <440888@nixpkgs.nixlore.dev>
+References: <440888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440897#discussion_r2328657162
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440888#issuecomment-3263731087
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tracexec/package.nix b/pkgs/by-name/tr/tracexec/package.nix
-> @@ -15,26 +15,19 @@
-> [...]
-> -  # remove if updating to rust 1.85
-> -  postPatch = ''
-> -    substituteInPlace Cargo.toml \
-> -      --replace-fail "[package]" ''$'cargo-features = ["edition2024"]\n[package]' \
-> -      --replace-fail 'rust-version = "1.85"' ""
-> -  '';
-> -
->    # remove if updating to rust 1.85
-
-thats done !
+Seeing two failing tests on darwin, which is likely unrelated, but if they're flaky I'll add them to disabled tests for darwin. Rerunning to see if I can reproduce it.
