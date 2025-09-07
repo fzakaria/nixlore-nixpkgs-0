@@ -1,37 +1,48 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] xemu: enable __structuredArgs
-Date: Sun, 07 Sep 2025 10:58:44 +0000
-Message-ID: <440881.patch.2b052a06865a@nixpkgs.nixlore.dev>
-In-Reply-To: <440881@nixpkgs.nixlore.dev>
-References: <440881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agenda: 1.1.2 -> 1.2.1
+Date: Sun, 07 Sep 2025 11:04:42 +0000
+Message-ID: <440882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440881/commits/2b052a06865a973b12231740708d7278c133a66f
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440882
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/xe/xemu/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+https://github.com/dahenson/agenda/compare/1.1.2...1.2.1
 
-diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
-index 9769f40f82b4..211d180fa121 100644
---- a/pkgs/by-name/xe/xemu/package.nix
-+++ b/pkgs/by-name/xe/xemu/package.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
-       find subprojects -type d -name .git -prune -execdir rm -r {} +
-     '';
-   };
--
-+  __structuredAttrs = true;
-   nativeBuildInputs = [
-     SDL2
-     meson
-@@ -158,4 +158,3 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.linux;
-   };
- })
--# TODO: investigate failure when using __structuredAttrs
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440882
+base-commit: 6e3392486844fc150e26ef2929be96990ca19ec3
