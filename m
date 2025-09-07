@@ -1,31 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-deluge-exporter: 2.4.0-unstable-2024-06-02 -> 2.4.0
-Date: Sun, 07 Sep 2025 05:12:13 +0000
-Message-ID: <440825.patch.92a19c2965f5@nixpkgs.nixlore.dev>
-In-Reply-To: <440825@nixpkgs.nixlore.dev>
-References: <440825@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_openobserve_0.14.7_=E2=86=92_0.15.1?=
+Date: Sun, 07 Sep 2025 05:16:27 +0000
+Message-ID: <440826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440825/commits/92a19c2965f5dde8f7cb0b9eeeddec727cbe9fe0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440826
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-deluge-exporter/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pr/prometheus-deluge-exporter/package.nix b/pkgs/by-name/pr/prometheus-deluge-exporter/package.nix
-index c92fb681a316..0944882e0047 100644
---- a/pkgs/by-name/pr/prometheus-deluge-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-deluge-exporter/package.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "deluge-exporter";
--  version = "2.4.0-unstable-2024-06-02";
-+  version = "2.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+- Unstable (25.11)
+
+### Package name
+
+openobserve
+
+### Upstream version
+
+0.15.1
+
+### Nixpkgs version
+
+0.14.7
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Hoping this might help #429262
+
+
+### Notify maintainers
+
+
+@happysalada 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440826
