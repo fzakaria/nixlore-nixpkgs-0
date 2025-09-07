@@ -1,53 +1,47 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] xemu: 0.8.96 -> 0.8.97; modernize
-Date: Sun, 07 Sep 2025 10:58:39 +0000
-Message-ID: <440881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] xemu: 0.8.96 -> 0.8.97
+Date: Sun, 07 Sep 2025 10:58:40 +0000
+Message-ID: <440881.patch.d5f144f4b1d2@nixpkgs.nixlore.dev>
+In-Reply-To: <440881@nixpkgs.nixlore.dev>
+References: <440881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440881/commits/d5f144f4b1d265b9c14c092108918062a9e93a66
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/xe/xemu/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440881
-base-commit: ad9c4be1bad45f80343d4bffe22c6fd352d3fcae
+diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
+index 049f0987f99e..d90e3c422122 100644
+--- a/pkgs/by-name/xe/xemu/package.nix
++++ b/pkgs/by-name/xe/xemu/package.nix
+@@ -31,13 +31,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xemu";
+-  version = "0.8.96";
++  version = "0.8.97";
+ 
+   src = fetchFromGitHub {
+     owner = "xemu-project";
+     repo = "xemu";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-42DnlnaSWVazmct9AL1/QaVqNgYe5NCMVHRJY6axo98=";
++    hash = "sha256-t2hMuRiwgFjqOIfEF+QSQPHa2iDjkDUA1KBzyAieY9k=";
+     fetchSubmodules = true;
+ 
+     # also fetch required git submodules
+@@ -65,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ (with python3Packages; [
+     python
+     pyyaml
++    distlib
+   ]);
+ 
+   buildInputs = [
