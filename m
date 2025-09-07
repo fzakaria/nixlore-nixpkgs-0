@@ -1,23 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
-Date: Sun, 07 Sep 2025 16:05:26 +0000
-Message-ID: <440410.c3263872803@nixpkgs.nixlore.dev>
-In-Reply-To: <440410@nixpkgs.nixlore.dev>
-References: <440410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
+Date: Sun, 07 Sep 2025 16:48:38 +0000
+Message-ID: <440273.rc2328761413@nixpkgs.nixlore.dev>
+In-Reply-To: <440273.rc2326749011@nixpkgs.nixlore.dev>
+References: <440273@nixpkgs.nixlore.dev> <440273.rc2326749011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3263872803
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2328761413
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> would using the 9.8.4 source build a la [#440794 (comment)](https://github.com/NixOS/nixpkgs/pull/440794#issuecomment-3263857672) work here?
+> diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
+> @@ -149,7 +142,7 @@ stdenv.mkDerivation (
+>      ++ lib.optionals (lib.versionAtLeast release_version "18" && enableManpages) [
+>        python3.pkgs.myst-parser
+>      ]
+> -    ++ lib.optionals (lib.versionAtLeast release_version "14") [
+> +    ++ [
+>        ninja
+>      ];
 
-Don't have the error message at hand anymore, but pretty sure it would not. It was a haskell failure about an ambiguous identifier or something. I think the haskell deps that 9.8 is shipping cause that and this needs a fix. There is probably a simple patch to apply from upstream to fix that, but there might be more afterwards.
+Right. Do you want me to commit to that here? I feel like the ordering of some list concatenations is not too distasteful, and while I don’t love the empty lists and strings they’re a lot better than `${if … then … else null} = …;` contortions.
 
-> I’m still not convinced wrt the value anyone is going to get out of pinning 9.10.1 once 9.10.2 is the default (as opposed to pinning 9.8 or whatever)
-
-I understand the reasoning to be, that if you're going to use GHC 9.10, but you are hitting one of these regressions that .2 has over .1, you can go back to .1 to avoid that regression without changing all your dependencies and a major version of the compiler. You might already be way past the point of switching to GHC 9.10 when you're hitting that regression, so going back might not be feasible.
-
-(I'd argue that in this case the very change you're looking at when suddenly hitting that regression will then have to wait or be done differently, but that's just my opinion.)
+My feeling is that there are already a lot of things like this in the LLVM packaging, many with explicit comments about needing clean‐up, so it’s overdue for someone going over these in general. I can certainly add comments to these if you’d like. If you want me to clean up the specific things I’m introducing here on `staging` then I can try to do that, but I definitely don’t want to add cleaning up all the pre‐existing instances to my backlog; frankly this whole project ended up taking longer than expected and I’m running out of steam a little, so I would prefer to get this landed and then switch gears to other work I’ve been neglecting as soon as possible.
