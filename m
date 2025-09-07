@@ -1,55 +1,62 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.ai: init at 0-unstable-2025-02-14
-Date: Sun, 07 Sep 2025 20:52:13 +0000
-Message-ID: <441041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.ai: init at 0-unstable-2025-02-14
+Date: Sun, 07 Sep 2025 20:52:14 +0000
+Message-ID: <441041.patch.6c3ae0b70e4d@nixpkgs.nixlore.dev>
+In-Reply-To: <441041@nixpkgs.nixlore.dev>
+References: <441041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441041/commits/6c3ae0b70e4d5b1ebae495bad867c0e837e54068
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initialize https://github.com/derekstavis/fish-ai.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/shells/fish/plugins/ai.nix      | 23 +++++++++++++++++++++++
+ pkgs/shells/fish/plugins/default.nix |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/ai.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441041
-base-commit: 696de4eb6102a371b1130bd6a11d30f553d95414
+diff --git a/pkgs/shells/fish/plugins/ai.nix b/pkgs/shells/fish/plugins/ai.nix
+new file mode 100644
+index 000000000000..f63d13ed9af6
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/ai.nix
+@@ -0,0 +1,23 @@
++{
++  lib,
++  buildFishPlugin,
++  fetchFromGitHub,
++}:
++buildFishPlugin {
++  pname = "ai";
++  version = "0-unstable-2025-02-14";
++
++  src = fetchFromGitHub {
++    owner = "derekstavis";
++    repo = "fish-ai";
++    rev = "b22952232fbf71287c56c8a09c8be2f938d33b51";
++    sha256 = "sha256-ogkbNX+e5qaEbW+iO3na8JC2Xfk/9BndXRm2AcHyOmc=";
++  };
++
++  meta = {
++    description = "Don't remember the command, use AI to figure out";
++    homepage = "https://github.com/derekstavis/fish-ai";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ theobori ];
++  };
++}
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index 22c9dc819e73..802dbf527009 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -8,6 +8,8 @@ lib.makeScope newScope (
+   self:
+   with self;
+   {
++    ai = callPackage ./ai.nix { };
++
+     async-prompt = callPackage ./async-prompt.nix { };
+ 
+     autopair = callPackage ./autopair.nix { };
