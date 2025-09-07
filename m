@@ -1,15 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] teamviewer: 15.67.4 -> 15.69.4
-Date: Sun, 07 Sep 2025 17:11:32 +0000
-Message-ID: <440485.c3263914192@nixpkgs.nixlore.dev>
-In-Reply-To: <440485@nixpkgs.nixlore.dev>
-References: <440485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
+Date: Sun, 07 Sep 2025 17:12:14 +0000
+Message-ID: <440273.rc2328769436@nixpkgs.nixlore.dev>
+In-Reply-To: <440273.rc2328636412@nixpkgs.nixlore.dev>
+References: <440273@nixpkgs.nixlore.dev> <440273.rc2328636412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440485#issuecomment-3263914192
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2328769436
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please change the target branch to `release-25.05` (see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes)
+> diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
+> @@ -25,114 +25,91 @@
+> [...]
+>  
+> -    outputs = [ "out" ] ++ lib.optionals (lib.versionAtLeast release_version "14") [ "dev" ];
+> +  outputs = [
+> +    "out"
+> +    "dev"
+> +  ];
+>  
+> -    patchFlags = if lib.versionOlder release_version "14" then [ "-p2" ] else null;
+
+Yes; will fix. I forgot that even `null` is not special here. (I guess it becomes the empty string?)
