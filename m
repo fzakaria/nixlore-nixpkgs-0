@@ -1,53 +1,83 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python313Packages.docling-serve: add docling-mcp
-Date: Sun, 07 Sep 2025 19:38:10 +0000
-Message-ID: <441022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python313Packages.llama-index-node-parser-docling: init at 0.4.0
+Date: Sun, 07 Sep 2025 19:38:11 +0000
+Message-ID: <441022.patch.243e72790736@nixpkgs.nixlore.dev>
+In-Reply-To: <441022@nixpkgs.nixlore.dev>
+References: <441022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441022/commits/243e72790736b3f8d23ddd4d10e6f93383cbffd6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Llama-index node_parser docling integration
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://pypi.org/project/llama-index-node-parser-docling/
 ---
+ .../default.nix                               | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llama-index-node-parser-docling/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441022
-base-commit: 766e7b5e0521e4e646f2a4a34d6e12b64f45a1ab
+diff --git a/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix b/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix
+new file mode 100644
+index 000000000000..8d6b4774997e
+--- /dev/null
++++ b/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildPythonPackage,
++  docling-core,
++  fetchPypi,
++  hatchling,
++  llama-index-core,
++}:
++
++buildPythonPackage rec {
++  pname = "llama-index-node-parser-docling";
++  version = "0.4.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "llama_index_node_parser_docling";
++    inherit version;
++    hash = "sha256-3D2X5sKAaweJG5w5qVeCEMgvKPZVUdI4/GsSwB9zfQ4=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    docling-core
++    llama-index-core
++  ];
++
++  pythonImportsCheck = [ "llama_index.node_parser.docling" ];
++
++  # Module has no tests
++  doCheck = false;
++
++  meta = {
++    description = "Llama-index node_parser docling integration";
++    homepage = "https://pypi.org/project/llama-index-node-parser-docling/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 82871be7f8dc..caa21d3c86c4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8548,6 +8548,10 @@ self: super: with self; {
+     callPackage ../development/python-modules/llama-index-multi-modal-llms-openai
+       { };
+ 
++  llama-index-node-parser-docling =
++    callPackage ../development/python-modules/llama-index-node-parser-docling
++      { };
++
+   llama-index-readers-database =
+     callPackage ../development/python-modules/llama-index-readers-database
+       { };
