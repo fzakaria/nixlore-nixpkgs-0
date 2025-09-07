@@ -1,55 +1,122 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Refactor macOS app to use darwin.installBinaryPackage
-Date: Sun, 07 Sep 2025 11:32:44 +0000
-Message-ID: <440894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: refactor to use darwin.installBinaryPackage (wire-desktop)
+Date: Sun, 07 Sep 2025 11:32:45 +0000
+Message-ID: <440894.patch.b457fc83db25@nixpkgs.nixlore.dev>
+In-Reply-To: <440894@nixpkgs.nixlore.dev>
+References: <440894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440894/commits/b457fc83db2525396501db3c2c0671ccc4a2a982
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This is a companion PR for https://github.com/NixOS/nixpkgs/pull/293498 that make use of the added darwin.installBinaryPackage to package a few macOS binary apps
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wi/wire-desktop/package.nix | 51 ++++--------------------
+ 1 file changed, 8 insertions(+), 43 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440894
-base-commit: 21993a23789ba1f9a8a862559817aa4a5b53a258
+diff --git a/pkgs/by-name/wi/wire-desktop/package.nix b/pkgs/by-name/wi/wire-desktop/package.nix
+index d7092b4afeca..dd831b57e40b 100644
+--- a/pkgs/by-name/wi/wire-desktop/package.nix
++++ b/pkgs/by-name/wi/wire-desktop/package.nix
+@@ -4,26 +4,20 @@
+   fetchurl,
+   makeDesktopItem,
+   makeWrapper,
+-  stdenv,
++  stdenvNoCC,
+   lib,
+   udev,
+   buildPackages,
+-  cpio,
+-  xar,
+   libdbusmenu,
+   alsa-lib,
+   libgbm,
+   nss,
+   nspr,
+   systemd,
++  darwin,
+ }:
+ 
+ let
+-
+-  inherit (stdenv.hostPlatform) system;
+-
+-  throwSystem = throw "Unsupported system: ${system}";
+-
+   pname = "wire-desktop";
+ 
+   versions = builtins.fromJSON (builtins.readFile ./versions.json);
+@@ -79,7 +73,7 @@ let
+     supportedFeatures = [ "commit" ];
+   };
+ 
+-  linux = stdenv.mkDerivation rec {
++  linux = stdenvNoCC.mkDerivation rec {
+     inherit
+       pname
+       version
+@@ -89,7 +83,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://wire-app.wire.com/linux/debian/pool/main/Wire-${version}_amd64.deb";
+-      inherit hash;
++      hash = "sha256-BbY+7fGAWW5CR/z4GeoBl5aOewCRuWzQjpQX4x1rzls=";
+     };
+ 
+     desktopItem = makeDesktopItem {
+@@ -159,7 +153,7 @@ let
+     '';
+   };
+ 
+-  darwin = stdenv.mkDerivation {
++  darwin' = darwin.installBinaryPackage rec {
+     inherit
+       pname
+       version
+@@ -169,40 +163,11 @@ let
+ 
+     src = fetchurl {
+       url = "https://github.com/wireapp/wire-desktop/releases/download/macos%2F${version}/Wire.pkg";
+-      inherit hash;
++      hash = "sha256-k6CIqHt67AFL70zdK0/91aQcpbb00OIggk5TF7y1IOY=";
+     };
+ 
+-    buildInputs = [
+-      cpio
+-      xar
+-    ];
+-
+-    unpackPhase = ''
+-      runHook preUnpack
+-
+-      xar -xf $src
+-      cd com.wearezeta.zclient.mac.pkg
+-
+-      runHook postUnpack
+-    '';
+-
+-    buildPhase = ''
+-      runHook preBuild
+-
+-      cat Payload | gunzip -dc | cpio -i
+-
+-      runHook postBuild
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out/Applications
+-      cp -r Wire.app $out/Applications
+-
+-      runHook postInstall
+-    '';
++    appName = "Wire.app";
+   };
+ 
+ in
+-if stdenv.hostPlatform.isDarwin then darwin else linux
++if stdenvNoCC.hostPlatform.isDarwin then darwin' else linux
