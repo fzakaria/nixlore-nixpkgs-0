@@ -1,62 +1,128 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.aws: init at 0-unstable-2023-08-03
-Date: Sun, 07 Sep 2025 21:29:54 +0000
-Message-ID: <441051.patch.154ae2fcd8c9@nixpkgs.nixlore.dev>
-In-Reply-To: <441051@nixpkgs.nixlore.dev>
-References: <441051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynvim: 0.5.2 -> 0.6.0
+Date: Sun, 07 Sep 2025 21:31:22 +0000
+Message-ID: <441040.c3264081871@nixpkgs.nixlore.dev>
+In-Reply-To: <441040@nixpkgs.nixlore.dev>
+References: <441040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441051/commits/154ae2fcd8c9fdf05496d0cf70a83487cee89135
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441040#issuecomment-3264081871
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/aws.nix     | 23 +++++++++++++++++++++++
- pkgs/shells/fish/plugins/default.nix |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/shells/fish/plugins/aws.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/shells/fish/plugins/aws.nix b/pkgs/shells/fish/plugins/aws.nix
-new file mode 100644
-index 000000000000..e67791474c16
---- /dev/null
-+++ b/pkgs/shells/fish/plugins/aws.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin {
-+  pname = "aws";
-+  version = "0-unstable-2023-08-03";
-+
-+  src = fetchFromGitHub {
-+    owner = "oh-my-fish";
-+    repo = "plugin-aws";
-+    rev = "e53a1de3f826916cb83f6ebd34a7356af8f754d1";
-+    hash = "sha256-l17v/aJ4PkjYM8kJDA0zUo87UTsfFqq+Prei/Qq0DRA=";
-+  };
-+
-+  meta = {
-+    description = "Completions and integrations with the AWS CLI";
-+    homepage = "https://github.com/oh-my-fish/plugin-aws";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ theobori ];
-+  };
-+}
-diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index 22c9dc819e73..0620be997416 100644
---- a/pkgs/shells/fish/plugins/default.nix
-+++ b/pkgs/shells/fish/plugins/default.nix
-@@ -12,6 +12,8 @@ lib.makeScope newScope (
- 
-     autopair = callPackage ./autopair.nix { };
- 
-+    aws = callPackage ./aws.nix { };
-+
-     bang-bang = callPackage ./bang-bang.nix { };
- 
-     bobthefish = callPackage ./bobthefish.nix { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441040`
+Commit: `83c7fc132d0d4acc9c1269e3638dfa5b560c4941`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- gnvim
+- lunarvim
+- neovide
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- python312Packages.pynvim
+- python312Packages.pynvim-pp
+- python312Packages.pynvim-pp.dist
+- python312Packages.pynvim.dist
+- python313Packages.pynvim
+- python313Packages.pynvim-pp
+- python313Packages.pynvim-pp.dist
+- python313Packages.pynvim.dist
+- ranger
+- ranger.dist
+- spacevim
+- termpdfpy
+- termpdfpy.dist
+- vim-startuptime
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- gnvim
+- lunarvim
+- neovide
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- python312Packages.pynvim
+- python312Packages.pynvim-pp
+- python312Packages.pynvim-pp.dist
+- python312Packages.pynvim.dist
+- python313Packages.pynvim
+- python313Packages.pynvim-pp
+- python313Packages.pynvim-pp.dist
+- python313Packages.pynvim.dist
+- ranger
+- ranger.dist
+- spacevim
+- termpdfpy
+- termpdfpy.dist
+- vim-startuptime
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 21 packages built:
+
+- gnvim
+- lunarvim
+- neovide
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- python312Packages.pynvim
+- python312Packages.pynvim-pp
+- python312Packages.pynvim-pp.dist
+- python312Packages.pynvim.dist
+- python313Packages.pynvim
+- python313Packages.pynvim-pp
+- python313Packages.pynvim-pp.dist
+- python313Packages.pynvim.dist
+- ranger
+- ranger.dist
+- spacevim
+- termpdfpy
+- termpdfpy.dist
+- vim-startuptime
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 21 packages built:
+
+- gnvim
+- lunarvim
+- neovide
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- python312Packages.pynvim
+- python312Packages.pynvim-pp
+- python312Packages.pynvim-pp.dist
+- python312Packages.pynvim.dist
+- python313Packages.pynvim
+- python313Packages.pynvim-pp
+- python313Packages.pynvim-pp.dist
+- python313Packages.pynvim.dist
+- ranger
+- ranger.dist
+- spacevim
+- termpdfpy
+- termpdfpy.dist
+- vim-startuptime
