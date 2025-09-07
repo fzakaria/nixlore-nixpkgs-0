@@ -1,54 +1,56 @@
-From: "biscanli" <biscanli@users.noreply.github.com>
+From: =?utf-8?q?Baran_=C4=B0=C5=9Fcanl=C4=B1?= <baraniscanli@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pied: add and update dependencies
-Date: Sun, 07 Sep 2025 11:10:03 +0000
-Message-ID: <440885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pied: add and update dependencies
+Date: Sun, 07 Sep 2025 11:10:04 +0000
+Message-ID: <440885.patch.5d05f53713aa@nixpkgs.nixlore.dev>
+In-Reply-To: <440885@nixpkgs.nixlore.dev>
+References: <440885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440885/commits/5d05f53713aa7deb5001ffdc2856aa644d2ad1eb
 X-GitHub-Login: biscanli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds two dependencies to the `pied` package:
-- `killall`, because without it `pied` throws errors when trying to kill an existing `speechd` process.
-- `piper-ts`, because without `piper` if you use `pied` and change some configuration, your screen reader settings are left in a broken state where the config refers to piper but its not installed, resulting in no sound from the screen reader.
-
-Piper does need to be available like an environment package because the screen reader needs to call it, not `pied`. Hence why I link piper as a part of the `postInstall` process. If there is a better way, I can make some changes.
-
-This is a PR continuing the work done in https://github.com/NixOS/nixpkgs/pull/408544 because Github doesn't like history changes or me.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pi/pied/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440885
-base-commit: 5e16f19e05d94735ca5d4202b4e29c84faf31b5d
+diff --git a/pkgs/by-name/pi/pied/package.nix b/pkgs/by-name/pi/pied/package.nix
+index 7c61cc369b26..ac043dd730d9 100644
+--- a/pkgs/by-name/pi/pied/package.nix
++++ b/pkgs/by-name/pi/pied/package.nix
+@@ -3,8 +3,10 @@
+   fetchFromGitHub,
+   flutter327,
+   gst_all_1,
++  killall,
++  piper-tts,
++  makeBinaryWrapper,
+ }:
+-
+ flutter327.buildFlutterApplication rec {
+   pname = "pied";
+   version = "0.3.0";
+@@ -21,6 +23,8 @@ flutter327.buildFlutterApplication rec {
+ 
+   strictDeps = true;
+ 
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
+   buildInputs = [
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+@@ -30,6 +34,12 @@ flutter327.buildFlutterApplication rec {
+   postInstall = ''
+     install -D flatpak/com.mikeasoft.pied.desktop -t $out/share/applications
+     install -D flatpak/com.mikeasoft.pied.png -t $out/share/pixmaps
++    wrapProgram $out/bin/pied --prefix PATH : ${
++      lib.makeBinPath [
++        killall
++        piper-tts
++      ]
++    }
+   '';
+ 
+   meta = {
