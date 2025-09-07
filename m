@@ -1,65 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cyclonedx-python-lib: fix build
-Date: Sun, 07 Sep 2025 10:05:24 +0000
-Message-ID: <440268.c3263637703@nixpkgs.nixlore.dev>
-In-Reply-To: <440268@nixpkgs.nixlore.dev>
-References: <440268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
+Date: Sun, 07 Sep 2025 10:20:49 +0000
+Message-ID: <440271.rc2328613106@nixpkgs.nixlore.dev>
+In-Reply-To: <440271.patch.fb5a523d141f@nixpkgs.nixlore.dev>
+References: <440271@nixpkgs.nixlore.dev> <440271.patch.fb5a523d141f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440268#issuecomment-3263637703
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440271#discussion_r2328613106
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -132,8 +130,8 @@ in
+>          inherit (buildPackages.python311Packages) sphinx; # a distutils issue with 3.12
+>          python3 = buildPackages.python311; # so that we don't have two of them
+>          inherit (buildPackages.darwin) autoSignDarwinBinariesHook xattr;
+> -        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
+> -        llvmPackages = pkgs.llvmPackages_12;
+> +        buildTargetLlvmPackages = null;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 440268`
-Commit: `f576436295d1a3f35bda992a531e96f5ae648ab8`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- checkov
-- checkov.dist
-- pip-audit
-- pip-audit.dist
-
-  :white_check_mark: 6 packages built:
-
-- cyclonedx-python
-- cyclonedx-python.dist
-- python312Packages.cyclonedx-python-lib
-- python312Packages.cyclonedx-python-lib.dist
-- python313Packages.cyclonedx-python-lib
-- python313Packages.cyclonedx-python-lib.dist
-
----
-
-Error logs: `x86_64-linux`
-
-pip-audit
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built pip_audit-2.9.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pip_audit-2.9.0-py3-none-any.whl
-  - cyclonedx-python-lib&lt;10,&gt;=5 not satisfied by version 11.0.0</pre>
+Is your LLVM removal change ready to merge? If not we could change these to `null` in that PR given that we can technically still support this for the moment.
