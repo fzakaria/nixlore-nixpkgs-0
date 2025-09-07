@@ -1,149 +1,103 @@
 From: "dflores1" <david.flores@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] multiqc: 1.29 -> 1.30
-Date: Sun, 07 Sep 2025 14:32:20 +0000
-Message-ID: <440955.patch.cea6a8bfa5db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ncbi-amrfinderplus: init at 4.0.23
+Date: Sun, 07 Sep 2025 14:32:21 +0000
+Message-ID: <440955.patch.daf8b51ac0d2@nixpkgs.nixlore.dev>
 In-Reply-To: <440955@nixpkgs.nixlore.dev>
 References: <440955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440955/commits/cea6a8bfa5dbd67d6a04c6b3ad83ae58c34c9ab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440955/commits/daf8b51ac0d2da5968019459b8ef50c4baebadd6
 X-GitHub-Login: dflores1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mu/multiqc/package.nix | 71 +++++++++++++++++------------
- 1 file changed, 43 insertions(+), 28 deletions(-)
+ .../by-name/nc/ncbi-amrfinderplus/package.nix | 78 +++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/nc/ncbi-amrfinderplus/package.nix
 
-diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
-index 54e6dd7c8301..3e119e11187a 100644
---- a/pkgs/by-name/mu/multiqc/package.nix
-+++ b/pkgs/by-name/mu/multiqc/package.nix
-@@ -8,27 +8,28 @@
-   addBinToPathHook,
- }:
- 
--let
--  test-data = fetchFromGitHub {
--    name = "test-data";
--    owner = "MultiQC";
--    repo = "test-data";
--    rev = "d775b73c106d48726653f2fd02e473b7acbd93d8";
--    hash = "sha256-uxBpMx22gWJmnbF9tVuVIdYdiqUh7n51swzu5hnfZQ0=";
--  };
--in
- python3Packages.buildPythonApplication rec {
-   pname = "multiqc";
--  version = "1.29";
-+  version = "1.30";
-   pyproject = true;
- 
--  src = fetchFromGitHub {
--    name = "multiqc";
--    owner = "MultiQC";
--    repo = "MultiQC";
--    tag = "v${version}";
--    hash = "sha256-KKLdDNf889lEbCyNpJFZoE8rNO50CRzNP4hKpKHRAcE=";
--  };
-+  # Two data sources. One for the code, another for the test data
-+  srcs = [
-+    (fetchFromGitHub {
-+      name = "multiqc";
-+      owner = "MultiQC";
-+      repo = "MultiQC";
-+      tag = "v${version}";
-+      hash = "sha256-TR5YFoWj97gpsykIzc1lqtYVePsVLRIT0HXw+VPJ7o4=";
-+    })
-+    (fetchFromGitHub {
-+      owner = "MultiQC";
-+      repo = "test-data";
-+      rev = "cc9f853e7892eb537e91505e0e847ff63669138d";
-+      hash = "sha256-/MiNnPayG6wpF2S09ENYTlEBF7Km4aH1RjdGOfMgZcA=";
-+      name = "test-data";
-+    })
-+  ];
- 
-   # Multiqc cannot remove temporary directories in some case.
-   # Default is 10 retries, lower it to 2
-@@ -37,9 +38,16 @@ python3Packages.buildPythonApplication rec {
-       --replace-fail \
-         "max_retries: int = 10," \
-         "max_retries: int = 2,"
-+    substituteInPlace pyproject.toml \
-+      --replace 'polars-lts-cpu' 'polars'
-   '';
- 
--  build-system = with python3Packages; [ setuptools ];
-+  sourceRoot = "multiqc";
+diff --git a/pkgs/by-name/nc/ncbi-amrfinderplus/package.nix b/pkgs/by-name/nc/ncbi-amrfinderplus/package.nix
+new file mode 100644
+index 000000000000..2a1383a8fe65
+--- /dev/null
++++ b/pkgs/by-name/nc/ncbi-amrfinderplus/package.nix
+@@ -0,0 +1,78 @@
++{
++  blast,
++  curl,
++  fetchFromGitHub,
++  hmmer,
++  lib,
++  makeWrapper,
++  stdenv,
++  versionCheckHook,
++}:
 +
-+  nativeBuildInputs = with python3Packages; [
-+    setuptools
-+    wheel
-+  ];
- 
-   dependencies = with python3Packages; [
-     boto3
-@@ -49,25 +57,25 @@ python3Packages.buildPythonApplication rec {
-     jinja2
-     kaleido
-     markdown
-+    natsort
-     numpy
-     packaging
-     requests
-+    polars
-     pillow
-     plotly
-+    pyarrow
-     pyyaml
-     rich
-     rich-click
-     coloredlogs
-     spectra
-     pydantic
-+    tiktoken
-     typeguard
-     tqdm
-     python-dotenv
--    natsort
--    tiktoken
-     jsonschema
--    polars
--    pyarrow
-   ];
- 
-   optional-dependencies = {
-@@ -89,19 +97,26 @@ python3Packages.buildPythonApplication rec {
-     ];
-   };
- 
-+  # Some tests run subprocess.run() with "multiqc"
-   preCheck = ''
--    ln -s ${test-data} ./test-data
-+    chmod -R u+w ../test-data
-+    ln -s ../test-data .
-   '';
- 
-+  # Some tests run subprocess.run() with "ps"
-   nativeCheckInputs =
--    (with python3Packages; [
-+    with python3Packages;
-+    [
-+      pytest-cov-stub
-       pytest-xdist
-       pytestCheckHook
--    ])
--    ++ [
--      addBinToPathHook # Some tests run subprocess.run() with "multiqc"
--      procps # Some tests run subprocess.run() with "ps"
-+      syrupy
-+      pygithub
-       versionCheckHook
-+    ]
-+    ++ [
-+      procps
-+      addBinToPathHook
-     ];
- 
-   versionCheckProgramArg = "--version";
++stdenv.mkDerivation rec {
++  pname = "ncbi-amrfinderplus";
++  version = "4.0.23";
++
++  src = fetchFromGitHub {
++    owner = "ncbi";
++    repo = "amr";
++    rev = "amrfinder_v${version}";
++    hash = "sha256-Rnw83v19dc9Hi/S6MqdYqz/kbTUWrp5i8gpaaPsDK1A=";
++    fetchSubmodules = true;
++  };
++
++  buildInputs = [ curl ];
++
++  nativeBuildInputs = [ makeWrapper ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "--version";
++
++  installPhase = ''
++    runHook preInstall
++
++    make install PREFIX=$out
++
++    runHook postInstall
++  '';
++
++  postPatch = ''
++    substituteInPlace stx/test_stxtyper.sh \
++      --replace-fail "curl " "${curl}/bin/curl "
++  '';
++
++  postFixup = ''
++    for bin in $out/bin/*; do
++      case "$(basename "$bin")" in
++        stx/test_stxtyper.sh|stx.prot|stx)
++          # Don't wrap these files/dir
++          ;;
++        *)
++          wrapProgram "$bin" --prefix PATH : ${
++            lib.makeBinPath [
++              blast
++              hmmer
++            ]
++          }
++          ;;
++      esac
++    done
++  '';
++
++  meta = {
++    description = "Identify AMR genes and point mutations, and virulence and stress resistance genes in assembled bacterial nucleotide and protein sequence";
++    longDescription = ''
++      This NCBI tool can be used for identifying acquired antimicrobial resistance genes in bacterial protein and/or assembled nucleotide sequences, as well as known resistance-associated point mutations for several taxa.
++
++      Note: The AMRFinderPlus database is not included in this package.
++      To obtain and index the database, users should run `amrfinder_update -d <dir>`
++      after installation to download it to a directory of their choice.
++    '';
++    homepage = "https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/";
++    changelog = "https://github.com/ncbi/amr/releases/tag/amrfinder_v${version}/";
++    license = [ lib.licenses.ncbiPd ];
++    maintainers = [ lib.maintainers.dflores ];
++    mainProgram = "amrfinder";
++    platforms = lib.platforms.unix;
++  };
++}
