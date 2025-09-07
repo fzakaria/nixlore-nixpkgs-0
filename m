@@ -1,18 +1,17 @@
-From: "eaves-dropper" <eaves-dropper@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: BANGERS font
-Date: Sun, 07 Sep 2025 14:05:34 +0000
-Message-ID: <440946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gofumpt: 0.8.0 -> 0.9.0
+Date: Sun, 07 Sep 2025 14:05:37 +0000
+Message-ID: <440818.r3194461271@nixpkgs.nixlore.dev>
+In-Reply-To: <440818@nixpkgs.nixlore.dev>
+References: <440818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440946
-X-GitHub-Login: eaves-dropper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440818#pullrequestreview-3194461271
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a nix noob, currently learning it.
-Here is the link to the font https://fonts.google.com/specimen/Bangers?query=bangers
-I kept using this font again and again, so I wished this could be in nixpkgs too.
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/440946
+Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
