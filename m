@@ -1,36 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
-Date: Sun, 07 Sep 2025 15:51:37 +0000
-Message-ID: <440794.rc2328739438@nixpkgs.nixlore.dev>
-In-Reply-To: <440794.rc2328601543@nixpkgs.nixlore.dev>
-References: <440794@nixpkgs.nixlore.dev> <440794.rc2328601543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krename: re-init at 5.0.60
+Date: Sun, 07 Sep 2025 15:52:39 +0000
+Message-ID: <440935.rc2328739781@nixpkgs.nixlore.dev>
+In-Reply-To: <440935.rc2328715425@nixpkgs.nixlore.dev>
+References: <440935@nixpkgs.nixlore.dev> <440935.rc2328715425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#discussion_r2328739438
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440935#discussion_r2328739781
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-> @@ -591,12 +581,6 @@ let
->        language-nix = released;
->        nix-paths = released;
->        titlecase = released;
-> -      ghc-api-compat = [
-> -        compilerNames.ghc8107
-> -      ];
+> diff --git a/pkgs/by-name/kr/krename/package.nix b/pkgs/by-name/kr/krename/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  env.NIX_LDFLAGS = "-ltag";
+> +
+> +  meta = {
+> +    description = "Powerful batch renamer for KDE";
+> +    mainProgram = "krename";
+> +    homepage = "https://kde.org/applications/utilities/krename/";
+> +    license = lib.licenses.gpl2;
 
-> Should I also be doing something about the `integer-simple` Hackage package that is, uh, marked broken? (Was any of that stuff _actually working_?)
-
-No need to do anything here. This is just marked broken like many other hackage packages that are oold. I am working on removing these entirely from the package set.
-
-I'm not sure whether / how the integer-simple hackage package is connected to the "compile GHC 8.10 with the integer-simple feature". I think they are unrelated, so the fact that this is broken.. just means that integer-simple doesn't work on newer GHCs - unsurprisingly.
-
-> Worked around with nixpkgs=flake:nixpkgs/nixpkgs-unstable; I guess you don’t want to use the CI pin because haskell-updates can bump the relevant tooling?
-
-Correct, we need to use unstable `cabal2nix`.
-
-> Is this a Darwin thing?
-
-I'm not sure, could be.
+Good point. I had a look at a few of the source files - they all mention gpl2 or later. *But* there are a few *other* license files here https://invent.kde.org/utilities/krename/-/tree/master/LICENSES?ref_type=heads - including gpl2 only, but without going through all the sources (some of which have *no* mention of any license) it's rather hard to tell. So based on the ones I saw, let's at least change this to `gpl2Plus`.
