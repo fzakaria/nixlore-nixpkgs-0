@@ -1,53 +1,22 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.webauthn: 2.6.0 -> 2.7.0
-Date: Sun, 07 Sep 2025 16:43:59 +0000
-Message-ID: <440837.c3263897534@nixpkgs.nixlore.dev>
-In-Reply-To: <440837@nixpkgs.nixlore.dev>
-References: <440837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
+Date: Sun, 07 Sep 2025 16:44:57 +0000
+Message-ID: <440794.rc2328760361@nixpkgs.nixlore.dev>
+In-Reply-To: <440794.rc2328749034@nixpkgs.nixlore.dev>
+References: <440794@nixpkgs.nixlore.dev> <440794.rc2328749034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440837#issuecomment-3263897534
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#discussion_r2328760361
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+> @@ -114,7 +114,6 @@ extra-packages:
+>    - text-metrics < 0.3.3                # 2025-02-08: >= 0.3.3 uses GHC2021
+>    - versions < 6                        # 2024-04-22: required by spago-0.21
+>    - weeder == 2.2.*                     # 2022-02-21: preserve for GHC 8.10.7
+> -  - weeder == 2.3.*                     # 2022-05-31: preserve for GHC 9.0.2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 440837`
-Commit: `d561e9a2876cc3dde788a90ee5f1b8e0c2945b2a`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- irrd
-- irrd.dist
-
-  :white_check_mark: 22 packages built:
-
-- authentik
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- pretix
-- pretix.dist
-- python312Packages.django-otp-webauthn
-- python312Packages.django-otp-webauthn.dist
-- python312Packages.flask-security
-- python312Packages.flask-security.dist
-- python312Packages.webauthn
-- python312Packages.webauthn.dist
-- python313Packages.django-otp-webauthn
-- python313Packages.django-otp-webauthn.dist
-- python313Packages.flask-security
-- python313Packages.flask-security.dist
-- python313Packages.webauthn
-- python313Packages.webauthn.dist
-- weblate
-- weblate.dist
-- weblate.static
+No worries - almost no difference to checking the branch out locally and hunting for left-over references, which I would do as review anyway.
