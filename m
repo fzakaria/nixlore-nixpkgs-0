@@ -1,26 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "CrystalSplitter" <CrystalSplitter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-git-prompt: drop
-Date: Sun, 07 Sep 2025 08:06:21 +0000
-Message-ID: <437745.c3263575216@nixpkgs.nixlore.dev>
-In-Reply-To: <437745@nixpkgs.nixlore.dev>
-References: <437745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Kernel updates for 2025-08-28
+Date: Sun, 07 Sep 2025 09:18:13 +0000
+Message-ID: <437955.c3263613682@nixpkgs.nixlore.dev>
+In-Reply-To: <437955@nixpkgs.nixlore.dev>
+References: <437955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437745#issuecomment-3263575216
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437955#issuecomment-3263613682
+X-GitHub-Login: CrystalSplitter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A couple of things went wrong here, imho:
+Apparently, the 6.12.44 kernel updates makes the Godot game engine entirely unusable on my system, a Linux x86_84, amdgpu machine.
 
-- @league as a maintainer was pinged, but should have been given [a week to respond](https://github.com/NixOS/nixpkgs/tree/master/maintainers#definition-and-role-of-the-maintainer). Such a change should not be merged within a day.
-- "and no longer works properly" should really be explained, maybe with an example. *What* is not working anymore? The build? At run-time? What exactly / how can we tell?
+After a full week of manually bisecting a consistent reproducible full system crash from a [Godot](https://godotengine.org/) project, I managed to track it down to this PR, or specifically:
 
-> Your commit message refers to a different github repo to what was actually used by this package's `src` attribute.
+[linux_6_12: 6.12.43 -> 6.12.44](https://github.com/NixOS/nixpkgs/pull/437955/commits/b98378bf28d97644078e1c56d10dc7819d643cbf)
 
-To be fair that fork also hasn't been updated in 7 years. Also, this repo is still referenced as the `meta.homepage` of the package, so that's the natural place to look for. This should really be fixed.
+The crash this causes makes the full system unusable shortly after attempting close a Godot test window. I would take a screenshot as the graphical glitch is quite noticeable, but obviously the entire system is entirely unresponsive.
 
-https://github.com/zsh-git-prompt/zsh-git-prompt has been last committed to last year, would it make sense to switch to that?
+I'm well aware that Kernel updates are quite large, and the [changelist](https://lwn.net/Articles/1035514/) for this minor update is no exception, but I'm not sure where to go from here...
 
-@rvl feel free to open a PR to revert. But if you do, please make sure to fix the package, bring it up to today's standards, use the right fork consistently and please also add yourself as the maintainer.
+---
+
+I would note, moving to nixos-unstable does not resolve the issue. It persists there as well.
