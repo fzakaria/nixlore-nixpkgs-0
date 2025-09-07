@@ -1,45 +1,31 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/63] pop-launcher: migrate to `finalAttrs`
-Date: Sun, 07 Sep 2025 14:19:52 +0000
-Message-ID: <440950.patch.9f62aa538ede@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/63] pop-launcher: `rev` -> `tag`
+Date: Sun, 07 Sep 2025 14:19:53 +0000
+Message-ID: <440950.patch.55040b6e71b7@nixpkgs.nixlore.dev>
 In-Reply-To: <440950@nixpkgs.nixlore.dev>
 References: <440950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950/commits/9f62aa538edeea0122a7ed90c4506339b3f1e3b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950/commits/55040b6e71b73ba446415b62671f18270a2a039b
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pop-launcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/pop-launcher/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/po/pop-launcher/package.nix b/pkgs/by-name/po/pop-launcher/package.nix
-index 6ea6295bd54a..e629efa12ec3 100644
+index e629efa12ec3..b0952796a5f6 100644
 --- a/pkgs/by-name/po/pop-launcher/package.nix
 +++ b/pkgs/by-name/po/pop-launcher/package.nix
-@@ -10,14 +10,14 @@
-   libxkbcommon,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pop-launcher";
-   version = "1.2.6";
- 
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
    src = fetchFromGitHub {
      owner = "pop-os";
      repo = "launcher";
--    rev = version;
-+    rev = finalAttrs.version;
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
      hash = "sha256-4wPspv5bpqoG45uUkrtxJTvdbmFkpWv8QBZxsPbGu/M=";
    };
  
-@@ -75,4 +75,4 @@ rustPlatform.buildRustPackage rec {
-     mainProgram = "pop-launcher";
-     teams = [ lib.teams.cosmic ];
-   };
--}
-+})
