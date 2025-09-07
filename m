@@ -1,56 +1,55 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgadmin: 9.7 -> 9.8
-Date: Sun, 07 Sep 2025 11:15:16 +0000
-Message-ID: <440887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgadmin: 9.7 -> 9.8
+Date: Sun, 07 Sep 2025 11:15:17 +0000
+Message-ID: <440887.patch.81441f923c87@nixpkgs.nixlore.dev>
+In-Reply-To: <440887@nixpkgs.nixlore.dev>
+References: <440887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440887/commits/81441f923c876229444a2d179bed6820a121ea03
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://www.pgadmin.org/docs/pgadmin4/latest/release_notes_9_8.html
-
-also fix update.sh (due to move to pkgs/by-name)
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ pkgs/by-name/pg/pgadmin4/package.nix | 6 +++---
+ pkgs/by-name/pg/pgadmin4/update.sh   | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440887
-base-commit: 5e16f19e05d94735ca5d4202b4e29c84faf31b5d
+diff --git a/pkgs/by-name/pg/pgadmin4/package.nix b/pkgs/by-name/pg/pgadmin4/package.nix
+index 5f107524a7a6..adf9b1543aea 100644
+--- a/pkgs/by-name/pg/pgadmin4/package.nix
++++ b/pkgs/by-name/pg/pgadmin4/package.nix
+@@ -20,14 +20,14 @@
+ 
+ let
+   pname = "pgadmin";
+-  version = "9.7";
+-  yarnHash = "sha256-c+qPT9E4a/xqgSmfE0OnzLP31k0dXC6b2fwXnBKZjuE=";
++  version = "9.8";
++  yarnHash = "sha256-NvQlrDXn9sa4MpytFYPsC4bKO8Thx/MuqG8M6VIa2ig=";
+ 
+   src = fetchFromGitHub {
+     owner = "pgadmin-org";
+     repo = "pgadmin4";
+     rev = "REL-${lib.versions.major version}_${lib.versions.minor version}";
+-    hash = "sha256-UpeqEjaXm4mHVLpgJM1/pa2mhM6WbqW4A4U9u3RK+qw=";
++    hash = "sha256-gnVrMuxWV7lAol1gyONbhtuUL4EEOfOPkRUM2esMgi0=";
+   };
+ 
+   # keep the scope, as it is used throughout the derivation and tests
+diff --git a/pkgs/by-name/pg/pgadmin4/update.sh b/pkgs/by-name/pg/pgadmin4/update.sh
+index de6bfcf81988..3f66e5b9848b 100755
+--- a/pkgs/by-name/pg/pgadmin4/update.sh
++++ b/pkgs/by-name/pg/pgadmin4/update.sh
+@@ -63,7 +63,7 @@ fi
+ printf "Done\n"
+ popd
+ 
+-sed -i -E -e "s#yarnHash = \".*\"#yarnHash = \"$YARN_HASH\"#" ${scriptDir}/default.nix
++sed -i -E -e "s#yarnHash = \".*\"#yarnHash = \"$YARN_HASH\"#" ${scriptDir}/package.nix
+ 
+ update-source-version pgadmin4 "$newest_version" --print-changes
+ touch $TMPDIR/.done
