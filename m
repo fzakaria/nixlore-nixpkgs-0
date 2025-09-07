@@ -1,21 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
-Date: Sun, 07 Sep 2025 15:56:53 +0000
-Message-ID: <440794.c3263867378@nixpkgs.nixlore.dev>
-In-Reply-To: <440794@nixpkgs.nixlore.dev>
-References: <440794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsuae: 3.1.66 -> 3.2.35
+Date: Sun, 07 Sep 2025 15:57:31 +0000
+Message-ID: <440954.c3263867670@nixpkgs.nixlore.dev>
+In-Reply-To: <440954@nixpkgs.nixlore.dev>
+References: <440954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#issuecomment-3263867378
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440954#issuecomment-3263867670
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> my preference is to land this before #440774 (or #440273 if the unpins get moved there)
-
-Mine as well.
-
-> `hackage2nix` needs figuring out. I don’t mind if you just run it on the two commits that touch that stuff and force‐push to my branch, though. (Good excuse to avoid ending up accidentally ending up a maintainer for an ecosystem I don’t really use any more…)
-
-Can do, and also run treefmt while at it.
+This will close #440933
