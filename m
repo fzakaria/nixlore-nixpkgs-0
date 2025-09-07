@@ -1,53 +1,46 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "Konstantin Bogdanov" <konstantin@clickhouse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.clickhouse-cityhash: fix build for Python 3.13
-Date: Sun, 07 Sep 2025 11:52:40 +0000
-Message-ID: <440905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.clickhouse-cityhash: fix build for Python 3.13
+Date: Sun, 07 Sep 2025 11:52:41 +0000
+Message-ID: <440905.patch.e71a1ad8da7d@nixpkgs.nixlore.dev>
+In-Reply-To: <440905@nixpkgs.nixlore.dev>
+References: <440905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440905/commits/e71a1ad8da7d780ae6c99dc73b632a20ee433014
 X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/clickhouse-cityhash/default.nix     | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440905
-base-commit: b772b8167c85abc3ad71a8428811a8aeeda6bc08
+diff --git a/pkgs/development/python-modules/clickhouse-cityhash/default.nix b/pkgs/development/python-modules/clickhouse-cityhash/default.nix
+index 87094e3f5244..1ef113b016a6 100644
+--- a/pkgs/development/python-modules/clickhouse-cityhash/default.nix
++++ b/pkgs/development/python-modules/clickhouse-cityhash/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   cython,
+   fetchPypi,
++  fetchpatch,
+   pythonOlder,
+   setuptools,
+ }:
+@@ -24,6 +25,15 @@ buildPythonPackage rec {
+     setuptools
+   ];
+ 
++  patches = [
++    (fetchpatch {
++      # Cython 3.1 removed long() function.
++      # https://github.com/xzkostyan/clickhouse-cityhash/pull/6
++      url = "https://github.com/thevar1able/clickhouse-cityhash/commit/1109fc80e24cb44ec9ee2885e1e5cce7141c7ad8.patch";
++      hash = "sha256-DcmASvDK160IokC5OuZoXpAHKbBOReGs96SU7yW9Ncc=";
++    })
++  ];
++
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "clickhouse_cityhash" ];
