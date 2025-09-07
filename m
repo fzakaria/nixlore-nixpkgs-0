@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krename: re-init at 5.0.60
-Date: Sun, 07 Sep 2025 19:49:25 +0000
-Message-ID: <440935.c3264001215@nixpkgs.nixlore.dev>
-In-Reply-To: <440935@nixpkgs.nixlore.dev>
-References: <440935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.checkdmarc: add importlib-resources
+Date: Sun, 07 Sep 2025 19:52:34 +0000
+Message-ID: <441024.merged.1757274754@nixpkgs.nixlore.dev>
+In-Reply-To: <441024@nixpkgs.nixlore.dev>
+References: <441024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440935#issuecomment-3264001215
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441024
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit history would need some cleanup though.
-
-That's why I wrote `I'll squash on merge, just fyi.`
+Merged into master as 041231b5d199f2f6bab4c0eafc916764fd755658.
