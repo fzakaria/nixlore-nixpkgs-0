@@ -1,19 +1,28 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolved: add dns option
-Date: Sat, 06 Sep 2025 14:31:47 +0000
-Message-ID: <430850.r3192901386@nixpkgs.nixlore.dev>
-In-Reply-To: <430850@nixpkgs.nixlore.dev>
-References: <430850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xrizer: 0.2 -> 0.3
+Date: Sun, 07 Sep 2025 13:32:08 +0000
+Message-ID: <430623.c3263780739@nixpkgs.nixlore.dev>
+In-Reply-To: <430623@nixpkgs.nixlore.dev>
+References: <430623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430850#pullrequestreview-3192901386
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430623#issuecomment-3263780739
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I'm not too familiar with either of these modules, but this seems fine to me. `nix build .#nixosTests.systemd-resolved` is happy too.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Command: `nixpkgs-review pr 430623`
+Commit: `9e72d5556bd14477bc41951132f7c93eb4b23f94`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- wivrn
+- xrizer
