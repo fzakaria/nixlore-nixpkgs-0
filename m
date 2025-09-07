@@ -1,17 +1,27 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tradingview: 2.9.6 -> 2.12.0
-Date: Sun, 07 Sep 2025 08:56:58 +0000
-Message-ID: <439393.r3194319954@nixpkgs.nixlore.dev>
-In-Reply-To: <439393@nixpkgs.nixlore.dev>
-References: <439393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournalpp: 1.2.7 -> 1.2.8
+Date: Sun, 07 Sep 2025 08:57:54 +0000
+Message-ID: <439527.c3263601496@nixpkgs.nixlore.dev>
+In-Reply-To: <439527@nixpkgs.nixlore.dev>
+References: <439527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439393#pullrequestreview-3194319954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439527#issuecomment-3263601496
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439527`
+Commit: `613c9b7e6078b8c4ab67f758bd83925a894f0035`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xournalpp
