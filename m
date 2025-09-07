@@ -1,22 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
-Date: Sun, 07 Sep 2025 16:24:39 +0000
-Message-ID: <440794.rc2328754126@nixpkgs.nixlore.dev>
-In-Reply-To: <440794.rc2328749034@nixpkgs.nixlore.dev>
-References: <440794@nixpkgs.nixlore.dev> <440794.rc2328749034@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: BANGERS font
+Date: Sun, 07 Sep 2025 16:25:30 +0000
+Message-ID: <440946.c3263887365@nixpkgs.nixlore.dev>
+In-Reply-To: <440946@nixpkgs.nixlore.dev>
+References: <440946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#discussion_r2328754126
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440946#issuecomment-3263887365
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-> @@ -114,7 +114,6 @@ extra-packages:
->    - text-metrics < 0.3.3                # 2025-02-08: >= 0.3.3 uses GHC2021
->    - versions < 6                        # 2024-04-22: required by spago-0.21
->    - weeder == 2.2.*                     # 2022-02-21: preserve for GHC 8.10.7
-> -  - weeder == 2.3.*                     # 2022-05-31: preserve for GHC 9.0.2
-
-You probably want to drop the 9.2 bits for me to move into the follow‐up PR too, though. (Or I can just do it if you’d prefer.)
+> Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer accepting package requests via Issues.
+>
+> As a [volunteer community](https://nixos.org/community), we are always open to new contributors. If you wish to see this package in Nixpkgs, we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) it yourself, via a Pull Request. Anyone can [become a package maintainer](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)! You can find language-specific packaging information in the [Nixpkgs Manual](https://nixos.org/manual/nixpkgs/unstable/). Should you need any help, please reach out to the community on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
