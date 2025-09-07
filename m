@@ -1,40 +1,76 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate.mate-panel: 1.28.5 -> 1.28.6
-Date: Sun, 07 Sep 2025 10:40:00 +0000
-Message-ID: <440874.patch.909880cc75e5@nixpkgs.nixlore.dev>
-In-Reply-To: <440874@nixpkgs.nixlore.dev>
-References: <440874@nixpkgs.nixlore.dev>
+Subject: Taplo: no shell completions
+Date: Sun, 07 Sep 2025 10:40:28 +0000
+Message-ID: <440875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440874/commits/909880cc75e581f5118280f2531b862b91f6aa1a
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440875
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/mate-panel/compare/v1.28.5...v1.28.6
----
- pkgs/desktops/mate/mate-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
-index 9a9d89effab2..abbe84809a73 100644
---- a/pkgs/desktops/mate/mate-panel/default.nix
-+++ b/pkgs/desktops/mate/mate-panel/default.nix
-@@ -31,14 +31,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mate-panel";
--  version = "1.28.5";
-+  version = "1.28.6";
- 
-   src = fetchFromGitHub {
-     owner = "mate-desktop";
-     repo = "mate-panel";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-P1zrOH1xTbKXIoP13azAFDv2Q05dubR1AfmuLbgh250=";
-+    hash = "sha256-jfPXvb/iQGP+WwhquKtQICDUtjMhBY10YY8+dMfM8S8=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.11)
+
+### Describe the bug
+
+Taplo has no shell completions in package.nix
+
+use `taplo completions <SHELL>` to generate in `package.nix`
+
+### Steps to reproduce
+
+look at this
+
+[./pkgs/by-name/ta/taplo/package.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ta/taplo/package.nix)
+
+### Expected behaviour
+
+use `taplo completions <SHELL>` to generate in `package.nix`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 12.7.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/p4av203c4czxvvzcsrdpmm4489i29shb-b0vlbbvnq40yca0r0dx39092inxzlp5i-source`
+
+### Notify maintainers
+
+@figsoda
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440875
