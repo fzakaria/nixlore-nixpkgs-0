@@ -1,50 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] digitalbitbox: unpin autoconf 2.69
-Date: Sun, 07 Sep 2025 11:17:54 +0000
-Message-ID: <440891.patch.6465edf207d1@nixpkgs.nixlore.dev>
-In-Reply-To: <440891@nixpkgs.nixlore.dev>
-References: <440891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
+Date: Sun, 07 Sep 2025 11:24:24 +0000
+Message-ID: <440794.c3263705057@nixpkgs.nixlore.dev>
+In-Reply-To: <440794@nixpkgs.nixlore.dev>
+References: <440794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440891/commits/6465edf207d1f870a1a03ef1ea99219531956431
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#issuecomment-3263705057
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/digitalbitbox/default.nix | 5 +++++
- pkgs/top-level/all-packages.nix                  | 4 +---
- 2 files changed, 6 insertions(+), 3 deletions(-)
+> “GHC 9.4.8 does not have a binary” would be one of those issues, especially in light of #440410. I guess bootstrapping with a newer GHC than the one you’re building won’t work, so… they’d have to use 9.0.2 (if that works?) or else the source‐based 9.4.8?
 
-diff --git a/pkgs/applications/misc/digitalbitbox/default.nix b/pkgs/applications/misc/digitalbitbox/default.nix
-index bc923b7c2ce2..be81fe704dca 100644
---- a/pkgs/applications/misc/digitalbitbox/default.nix
-+++ b/pkgs/applications/misc/digitalbitbox/default.nix
-@@ -60,6 +60,11 @@ mkDerivation rec {
-     sha256 = "ig3+TdYv277D9GVnkRSX6nc6D6qruUOw/IQdQCK6FoA=";
-   };
- 
-+  # configure.ac:23: error: AC_CONFIG_MACRO_DIR can only be used once
-+  postPatch = ''
-+    sed -i "23d" src/hidapi/configure.ac
-+  '';
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     curl
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d8e66412c57..b3bc473b1c06 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -420,9 +420,7 @@ with pkgs;
-     name = "die-hook";
-   } ../build-support/setup-hooks/die.sh;
- 
--  digitalbitbox = libsForQt5.callPackage ../applications/misc/digitalbitbox {
--    autoreconfHook = buildPackages.autoreconfHook269;
--  };
-+  digitalbitbox = libsForQt5.callPackage ../applications/misc/digitalbitbox { };
- 
-   devShellTools = callPackage ../build-support/dev-shell-tools { };
- 
+For the fun of it, I tried both. Of course, the newer bootstrap compiler won't work :D. Also 9.0 to bootstrap 9.6 failed, because configure rejects that explicitly.
+
+Dropping `ghc928Binary` doesn't seem to give us much benefit right now, I think. Dropping `ghc902Binary` would probably have more relevance, but that won't happen because of GHC 9.4.
