@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_hurl_O6.1.1_=E2=86=92_0.7.0?=
-Date: Sat, 06 Sep 2025 16:43:06 +0000
-Message-ID: <435559.closed.1757176986@nixpkgs.nixlore.dev>
-In-Reply-To: <435559@nixpkgs.nixlore.dev>
-References: <435559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ament-cmake-core-jazzy: init at 2.5.4-1
+Date: Sun, 07 Sep 2025 01:46:07 +0000
+Message-ID: <435794.r3194067222@nixpkgs.nixlore.dev>
+In-Reply-To: <435794@nixpkgs.nixlore.dev>
+References: <435794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435559
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435794#pullrequestreview-3194067222
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Diff LGTM. I would have put `ament-package ? python3Packages.ament-package` and `catkin-pkg ? python3Packages.catkin-pkg` in the function inputs but that's a personal preference that's not shared by everyone.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
