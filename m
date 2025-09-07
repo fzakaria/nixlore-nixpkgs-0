@@ -1,62 +1,100 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/63] cosmic-edit: 1.0.0-alpha.7 -> 1.0.0-beta.1
-Date: Sun, 07 Sep 2025 14:19:16 +0000
-Message-ID: <440950.patch.af0eb1becf89@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/63] cosmic-edit: use libcosmicAppHook
+Date: Sun, 07 Sep 2025 14:19:17 +0000
+Message-ID: <440950.patch.ec59f7654702@nixpkgs.nixlore.dev>
 In-Reply-To: <440950@nixpkgs.nixlore.dev>
 References: <440950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950/commits/af0eb1becf89f62475f50df5f9f436bb9c158040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950/commits/ec59f7654702d92a54a163bff5d2b9806f4035e1
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-edit/compare/refs/tags/epoch-1.0.0-alpha.7...epoch-1.0.0-beta.1
 ---
- pkgs/by-name/co/cosmic-edit/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-edit/package.nix | 37 ++-----------------------
+ 1 file changed, 2 insertions(+), 35 deletions(-)
 
 diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
-index d38fcae05441..0cc3860903c2 100644
+index 0cc3860903c2..dbc958365b2b 100644
 --- a/pkgs/by-name/co/cosmic-edit/package.nix
 +++ b/pkgs/by-name/co/cosmic-edit/package.nix
-@@ -7,6 +7,7 @@
-   cosmic-icons,
+@@ -3,20 +3,13 @@
+   stdenv,
+   fetchFromGitHub,
+   rustPlatform,
+-  makeBinaryWrapper,
+-  cosmic-icons,
++  libcosmicAppHook,
    just,
    pkg-config,
-+  glib,
-   libglvnd,
-   libxkbcommon,
+   glib,
+-  libglvnd,
+-  libxkbcommon,
    libinput,
-@@ -21,17 +22,17 @@
+   fontconfig,
+   freetype,
+-  libgbm,
+-  wayland,
+-  xorg,
+-  vulkan-loader,
+   nixosTests,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-edit";
--  version = "1.0.0-alpha.7";
-+  version = "1.0.0-beta.1";
+@@ -34,11 +27,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-edit";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-mgUSkYtc+i9pXv0n3zLHwBXFxfeWlhbsFJKa7X+mI98=";
-+    hash = "sha256-SevdNNuRXCIeeoRF7RB+rzuN/E+NUv7ZO3MDrPgycSs=";
-   };
+   cargoHash = "sha256-YfD06RAQPZRwapd0fhNsZ0tx+0JMNDXiPJIWwDhmG0M=";
  
--  cargoHash = "sha256-qfPLDgGeYGSO0ZKJooXRK0NnTqzJ6zq6RhBpTTUusQY=";
-+  cargoHash = "sha256-YfD06RAQPZRwapd0fhNsZ0tx+0JMNDXiPJIWwDhmG0M=";
- 
-   # COSMIC applications now uses vergen for the About page
-   # Update the COMMIT_DATE to match when the commit was made
-@@ -47,7 +48,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+-  # COSMIC applications now uses vergen for the About page
+-  # Update the COMMIT_DATE to match when the commit was made
+-  env.VERGEN_GIT_COMMIT_DATE = "2025-04-17";
+-  env.VERGEN_GIT_SHA = finalAttrs.src.tag;
+-
+   postPatch = ''
+     substituteInPlace justfile --replace-fail '#!/usr/bin/env' "#!$(command -v env)"
+   '';
+@@ -46,20 +34,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeBuildInputs = [
+     just
      pkg-config
-     makeBinaryWrapper
+-    makeBinaryWrapper
++    libcosmicAppHook
    ];
-+
+ 
    buildInputs = [
-+    glib
-     libxkbcommon
-     xorg.libX11
+     glib
+-    libxkbcommon
+-    xorg.libX11
      libinput
+-    libglvnd
+     fontconfig
+     freetype
+-    libgbm
+-    wayland
+-    vulkan-loader
+   ];
+ 
+   dontUseJustBuild = true;
+@@ -73,21 +55,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-edit"
+   ];
+ 
+-  # Force linking to libEGL, which is always dlopen()ed, and to
+-  # libwayland-client, which is always dlopen()ed except by the
+-  # obscure winit backend.
+-  RUSTFLAGS = map (a: "-C link-arg=${a}") [
+-    "-Wl,--push-state,--no-as-needed"
+-    "-lEGL"
+-    "-lwayland-client"
+-    "-Wl,--pop-state"
+-  ];
+-
+-  postInstall = ''
+-    wrapProgram "$out/bin/cosmic-edit" \
+-      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share"
+-  '';
+-
+   passthru.tests = {
+     inherit (nixosTests)
+       cosmic
