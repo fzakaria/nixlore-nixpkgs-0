@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libatomic_ops: 7.8.2 -> 7.8.4
-Date: Sun, 07 Sep 2025 09:07:59 +0000
-Message-ID: <440583.merged.1757236079@nixpkgs.nixlore.dev>
-In-Reply-To: <440583@nixpkgs.nixlore.dev>
-References: <440583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] outline: 0.86.1 -> 0.87.3
+Date: Sun, 07 Sep 2025 09:41:21 +0000
+Message-ID: <440705.merged.1757238081@nixpkgs.nixlore.dev>
+In-Reply-To: <440705@nixpkgs.nixlore.dev>
+References: <440705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440583
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440705
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a908f44054f10cb41438cfb2bc0342adc2c55d3a.
+Merged into release-25.05 as c78bfe77787857ccf8d3d8c7c48b449d3093b2b7.
