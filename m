@@ -1,15 +1,20 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.24.6 -> 0.3.25.2
-Date: Sun, 07 Sep 2025 02:32:44 +0000
-Message-ID: <440800.merged.1757212364@nixpkgs.nixlore.dev>
-In-Reply-To: <440800@nixpkgs.nixlore.dev>
-References: <440800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lmstudio: 0.3.24.6 -> 0.3.25.2
+Date: Sun, 07 Sep 2025 02:33:23 +0000
+Message-ID: <440808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440800
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440808
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55a1dce23d9ba7fcd9c99b71e1f406c27ec279e6.
+Bot-based backport to `release-25.05`, triggered by a label in #440800.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440808
+base-commit: 0747026fc57ecb9c28901c7f7a2b5dc40e8af43c
