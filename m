@@ -1,74 +1,49 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/63] cosmic-osd: 1.0.0-alpha.7 -> 1.0.0-beta.1
-Date: Sun, 07 Sep 2025 14:19:10 +0000
-Message-ID: <440950.patch.4b9a17a860b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/63] xdg-desktop-portal-cosmic: 1.0.0-alpha.7 -> 1.0.0-beta.1
+Date: Sun, 07 Sep 2025 14:19:11 +0000
+Message-ID: <440950.patch.7392829a1c0d@nixpkgs.nixlore.dev>
 In-Reply-To: <440950@nixpkgs.nixlore.dev>
 References: <440950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950/commits/4b9a17a860b70428b815bfaed2ee741268bf94ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950/commits/7392829a1c0df3d7308e65a6c195e02c010d2834
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-osd/compare/refs/tags/epoch-1.0.0-alpha.7...epoch-1.0.0-beta.1
+Diff: https://github.com/pop-os/xdg-desktop-portal-cosmic/compare/refs/tags/epoch-1.0.0-alpha.7...epoch-1.0.0-beta.1
 ---
- pkgs/by-name/co/cosmic-osd/package.nix | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
-index c56e0f4baa19..124723e66dc5 100644
---- a/pkgs/by-name/co/cosmic-osd/package.nix
-+++ b/pkgs/by-name/co/cosmic-osd/package.nix
-@@ -1,10 +1,11 @@
- {
-   lib,
-   fetchFromGitHub,
--  sound-theme-freedesktop,
-   rustPlatform,
-   libcosmicAppHook,
-   pulseaudio,
-+  pipewire,
-+  libinput,
-   udev,
-   nix-update-script,
-   nixosTests,
-@@ -12,28 +13,28 @@
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+index 88f98807dde2..e46de58b3a5b 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+@@ -17,22 +17,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-osd";
+   pname = "xdg-desktop-portal-cosmic";
 -  version = "1.0.0-alpha.7";
 +  version = "1.0.0-beta.1";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-osd";
+     repo = "xdg-desktop-portal-cosmic";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-POjuxrNBajp4IOw7YwF2TS4OfoM8Hxo1fO48nkhKj8U=";
-+    hash = "sha256-+NwsMCOZeZlPcVVQv3WzRj8vAM8P8qPGsOMaTACVEFQ=";
+-    hash = "sha256-7yfrjKHuYOWPMMkHdGZ+g0hynh2TtSf4h8zW13tTus4=";
++    hash = "sha256-EkhOa1Tircgyta98Zf4ZaV/tR4zZh4/bU35xjn3xU8c=";
    };
  
--  postPatch = ''
--    substituteInPlace src/components/app.rs \
--      --replace-fail '/usr/share/sounds/freedesktop/stereo/audio-volume-change.oga' '${sound-theme-freedesktop}/share/sounds/freedesktop/stereo/audio-volume-change.oga'
--  '';
-+  cargoHash = "sha256-YcNvvK+Zf8nSS5YjS5iaoipogstiyBdNY7LhWPsz9xQ=";
- 
--  cargoHash = "sha256-kfExKggQo3MoTXw1JbKWjLu5kwYF0n7DzSQcG6e1+QQ=";
+-  env = {
+-    VERGEN_GIT_COMMIT_DATE = "2025-04-08";
+-    VERGEN_GIT_SHA = finalAttrs.src.tag;
+-  };
 -
--  nativeBuildInputs = [ libcosmicAppHook ];
-+  nativeBuildInputs = [
-+    libcosmicAppHook
-+    rustPlatform.bindgenHook
-+  ];
+-  cargoHash = "sha256-fOaLeWtrjgBDSShC5OmBZKODNQn4bp/+iPZX5ZMQFqk=";
++  cargoHash = "sha256-uJKwwESkzqweM4JunnMIsDE8xhCyjFFZs1GiJAwnbG8=";
  
-   buildInputs = [
-     pulseaudio
-     udev
-+    libinput
-+    pipewire
-   ];
+   separateDebugInfo = true;
  
-   env.POLKIT_AGENT_HELPER_1 = "/run/wrappers/bin/polkit-agent-helper-1";
