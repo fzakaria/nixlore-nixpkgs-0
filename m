@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zig: 0.14.1 -> 0.15.1
-Date: Sun, 07 Sep 2025 20:52:02 +0000
-Message-ID: <435835.rc2328840267@nixpkgs.nixlore.dev>
-In-Reply-To: <435835.patch.bc725b12b259@nixpkgs.nixlore.dev>
-References: <435835@nixpkgs.nixlore.dev> <435835.patch.bc725b12b259@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 20:58:50 +0000
+Message-ID: <435835.rc2328842684@nixpkgs.nixlore.dev>
+In-Reply-To: <435835.rc2328840267@nixpkgs.nixlore.dev>
+References: <435835@nixpkgs.nixlore.dev> <435835.rc2328840267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435835#discussion_r2328840267
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435835#discussion_r2328842684
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # see https://github.com/ziglang/zig/issues/24974
 > +    broken = stdenv.hostPlatform.system == "x86_64-darwin";
 
-```suggestion
-    broken = stdenv.hostPlatform.system == "x86_64-darwin" &&  lib.versionAtLeast finalAttrs.version "0.15";
-```
+Thank you!
