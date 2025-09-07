@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jakobgetz" <jakobgetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.18.8_=E2=86=92_1.19.1?=
-Date: Sun, 07 Sep 2025 08:43:12 +0000
-Message-ID: <440638.merged.1757234592@nixpkgs.nixlore.dev>
-In-Reply-To: <440638@nixpkgs.nixlore.dev>
-References: <440638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.colorize-pinyin: init at 2.1.1
+Date: Sun, 07 Sep 2025 08:44:02 +0000
+Message-ID: <440688.rc2328579181@nixpkgs.nixlore.dev>
+In-Reply-To: <440688.rc2328517929@nixpkgs.nixlore.dev>
+References: <440688@nixpkgs.nixlore.dev> <440688.rc2328517929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440638
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440688#discussion_r2328579181
+X-GitHub-Login: jakobgetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b976198f57cd119ef0aa669495c843a5956cba55.
+> diff --git a/pkgs/development/python-modules/colorize-pinyin/default.nix b/pkgs/development/python-modules/colorize-pinyin/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-0qqa2uUOqaLVkEJxDugwtQIKF8Ba5cRVeGww4oS+j7k=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [ ];
+
+removed
