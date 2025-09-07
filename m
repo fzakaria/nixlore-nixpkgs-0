@@ -1,19 +1,19 @@
-From: "fkokosinski" <fkokosinski@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tibia-launcher: init at 15.11.34ee73
-Date: Sun, 07 Sep 2025 18:43:11 +0000
-Message-ID: <440972.c3263965608@nixpkgs.nixlore.dev>
-In-Reply-To: <440972@nixpkgs.nixlore.dev>
-References: <440972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krename: re-init at 5.0.60
+Date: Sun, 07 Sep 2025 18:49:56 +0000
+Message-ID: <440935.r3194554998@nixpkgs.nixlore.dev>
+In-Reply-To: <440935@nixpkgs.nixlore.dev>
+References: <440935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440972#issuecomment-3263965608
-X-GitHub-Login: fkokosinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440935#pullrequestreview-3194554998
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You'll have to modify the package definition that you have now to properly use `mkDerivation` so the the module properly outputs the derivation that `nixpkgs-vet` is expecting.
-> 
-> Resolves #407208
+Approved.
 
-On it. Thanks for the tip :)
+LGTM
+
+Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
