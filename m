@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ffmpeg-progress-yield: fix build on Darwin
-Date: Sun, 07 Sep 2025 00:20:15 +0000
-Message-ID: <440714.c3263306207@nixpkgs.nixlore.dev>
-In-Reply-To: <440714@nixpkgs.nixlore.dev>
-References: <440714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perfect_dark: un-vendor gzip; refactor derivation builder; add updateScript
+Date: Sun, 07 Sep 2025 02:12:28 +0000
+Message-ID: <440718.rc2328443052@nixpkgs.nixlore.dev>
+In-Reply-To: <440718.rc2328143819@nixpkgs.nixlore.dev>
+References: <440718@nixpkgs.nixlore.dev> <440718.rc2328143819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440714#issuecomment-3263306207
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440718#discussion_r2328443052
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/pe/perfect_dark/package.nix b/pkgs/by-name/pe/perfect_dark/package.nix
+> @@ -72,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      '';
+>  
+>    preConfigure = ''
+> -    patchShebangs --build .
+> +    patchShebangs --build tools/assetmgr
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5842
+I agree with @normalcea here. It's best if we have absolute control over which files in the source are executable.
