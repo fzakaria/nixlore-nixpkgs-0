@@ -1,88 +1,53 @@
-From: "Peter H. Hoeg" <peter@hoeg.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fbv: 1.0b -> 1.0c
-Date: Sun, 07 Sep 2025 15:56:35 +0000
-Message-ID: <440978.patch.a4250e80b977@nixpkgs.nixlore.dev>
-In-Reply-To: <440978@nixpkgs.nixlore.dev>
-References: <440978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.awslambdaric: unpin autoconf 2.71
+Date: Sun, 07 Sep 2025 15:56:39 +0000
+Message-ID: <440979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440978/commits/a4250e80b977ce45e7b07ed7c9a2b977b3995240
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440979
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit da06e88307b993febde8155e9f90f444a6bfb3a0)
----
- pkgs/by-name/fb/fbv/package.nix | 37 ++++++++++++---------------------
- 1 file changed, 13 insertions(+), 24 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fb/fbv/package.nix b/pkgs/by-name/fb/fbv/package.nix
-index 16b813a2c1de..d1e51bc32807 100644
---- a/pkgs/by-name/fb/fbv/package.nix
-+++ b/pkgs/by-name/fb/fbv/package.nix
-@@ -1,39 +1,28 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
--  fetchpatch,
-+  fetchFromGitHub,
-   getopt,
-   libjpeg,
-   libpng12,
--  giflib,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "fbv";
--  version = "1.0b";
-+  version = "1.0c";
- 
--  src = fetchurl {
--    url = "http://s-tech.elsat.net.pl/fbv/fbv-${version}.tar.gz";
--    sha256 = "0g5b550vk11l639y8p5sx1v1i6ihgqk0x1hd0ri1bc2yzpdbjmcv";
-+  src = fetchFromGitHub {
-+    owner = "jstkdng";
-+    repo = "fbv";
-+    tag = finalAttrs.version;
-+    hash = "sha256-4tAIFklKsx2uI+FQjq9vdolYm6d6YWugioG6k2ZUMrs=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/void-linux/void-packages/4a5bfe522ea5afd8203e804dc6a642d0871cd6dd/srcpkgs/fbv/patches/giflib-5.1.patch";
--      sha256 = "00q1zcn92yvvyij68bnq0m1sr3a411w914f4nyp6mpz0j5xc6dc7";
--    })
--  ];
--
--  patchFlags = [ "-p0" ];
--
-   buildInputs = [
-     getopt
-     libjpeg
-     libpng12
--    giflib
-   ];
--  makeFlags = [ "LDFLAGS=-lgif" ];
- 
-   enableParallelBuilding = true;
- 
-@@ -41,11 +30,11 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/{bin,man/man1}
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "View pictures on a linux framebuffer device";
--    homepage = "http://s-tech.elsat.net.pl/fbv/";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ peterhoeg ];
-+    homepage = "https://github.com/jstkdng/fbv";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ peterhoeg ];
-     mainProgram = "fbv";
-   };
--}
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440979
+base-commit: 877d393904fb7be4eef90f9d11522526ec67ddb7
