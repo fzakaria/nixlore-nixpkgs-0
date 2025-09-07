@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "ttrssreal" <ttrssreal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-text-pthread: 2.0.6 -> 2.0.7
-Date: Sun, 07 Sep 2025 14:57:33 +0000
-Message-ID: <439971.merged.1757257053@nixpkgs.nixlore.dev>
-In-Reply-To: <439971@nixpkgs.nixlore.dev>
-References: <439971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angle: mirror libglvnd library names
+Date: Sun, 07 Sep 2025 16:28:05 +0000
+Message-ID: <440054.c3263888670@nixpkgs.nixlore.dev>
+In-Reply-To: <440054@nixpkgs.nixlore.dev>
+References: <440054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439971
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440054#issuecomment-3263888670
+X-GitHub-Login: ttrssreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0af9c38b4ece1674ed509eae67345c5f01abbc57.
+Thanks for the good suggestions. Root issue seems to be a deeper than I thought, will look more when I have time.
