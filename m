@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Waelwindows" <Waelwindows@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uxsim: 1.8.2 -> 1.9.0
-Date: Sun, 07 Sep 2025 21:53:20 +0000
-Message-ID: <439614.merged.1757282000@nixpkgs.nixlore.dev>
-In-Reply-To: <439614@nixpkgs.nixlore.dev>
-References: <439614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin-mpv-shim: fix build on darwin
+Date: Sun, 07 Sep 2025 22:45:24 +0000
+Message-ID: <439766.c3264121058@nixpkgs.nixlore.dev>
+In-Reply-To: <439766@nixpkgs.nixlore.dev>
+References: <439766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439614
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439766#issuecomment-3264121058
+X-GitHub-Login: Waelwindows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d1d681e821e7a7124e2c3149b78981aa7141062.
+Can confirm this is working on aarch64-darwin. LGTM!
