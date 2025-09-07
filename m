@@ -1,39 +1,44 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cinnamon-session: 6.4.0 -> 6.4.1
-Date: Sun, 07 Sep 2025 10:27:52 +0000
-Message-ID: <440871.patch.7b0a56e6ce97@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] muffin: Fix Qt apps crashing on wayland
+Date: Sun, 07 Sep 2025 10:27:53 +0000
+Message-ID: <440871.patch.f20519d66a57@nixpkgs.nixlore.dev>
 In-Reply-To: <440871@nixpkgs.nixlore.dev>
 References: <440871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440871/commits/7b0a56e6ce9769f43fdda0cebbe0dad8316b750a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440871/commits/f20519d66a57581ef8bf767147c598fe8c1d45c9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon-session/compare/6.4.0...6.4.1
 ---
- pkgs/by-name/ci/cinnamon-session/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mu/muffin/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ci/cinnamon-session/package.nix b/pkgs/by-name/ci/cinnamon-session/package.nix
-index b9b27f88c3c4..a17ef8e7c3b4 100644
---- a/pkgs/by-name/ci/cinnamon-session/package.nix
-+++ b/pkgs/by-name/ci/cinnamon-session/package.nix
-@@ -33,13 +33,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cinnamon-session";
--  version = "6.4.0";
-+  version = "6.4.1";
+diff --git a/pkgs/by-name/mu/muffin/package.nix b/pkgs/by-name/mu/muffin/package.nix
+index a6e5f521e004..0844df43a89b 100644
+--- a/pkgs/by-name/mu/muffin/package.nix
++++ b/pkgs/by-name/mu/muffin/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   replaceVars,
+   cairo,
+   cinnamon-desktop,
+@@ -62,6 +63,13 @@ stdenv.mkDerivation rec {
+     (replaceVars ./fix-paths.patch {
+       inherit zenity;
+     })
++
++    # Fix Qt apps crashing on wayland
++    # https://github.com/linuxmint/muffin/pull/739
++    (fetchpatch {
++      url = "https://github.com/linuxmint/muffin/commit/760e2a3046e13610c4fda1291a9a28e589d2bd93.patch";
++      hash = "sha256-D0u8UxW5USzMW9KlP3Y4XCWxrQ1ySufDv+eCbrAP71c=";
++    })
+   ];
  
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "cinnamon-session";
-     rev = version;
--    hash = "sha256-4uTKcmwfEytoAy4CFiOedYJqmPtBFBHk0P1gEGgm6pU=";
-+    hash = "sha256-xmKreYrdN22bz5JRkpocf+dfK7BY1Ic4F+mTax0lM3Y=";
-   };
- 
-   buildInputs = [
+   nativeBuildInputs = [
