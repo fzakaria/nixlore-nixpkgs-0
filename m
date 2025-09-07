@@ -1,22 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
-Date: Sun, 07 Sep 2025 11:52:11 +0000
-Message-ID: <440273.rc2328651027@nixpkgs.nixlore.dev>
-In-Reply-To: <440273.patch.2dac87bbdecf@nixpkgs.nixlore.dev>
-References: <440273@nixpkgs.nixlore.dev> <440273.patch.2dac87bbdecf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-sdk-crypto-nodejs: 0.3.0-beta.1 -> 0.4.0-beta.1, matrix-hookshot: 7.0.0 -> 7.1.0
+Date: Sun, 07 Sep 2025 11:52:21 +0000
+Message-ID: <440406.r3194411499@nixpkgs.nixlore.dev>
+In-Reply-To: <440406@nixpkgs.nixlore.dev>
+References: <440406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2328651027
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440406#pullrequestreview-3194411499
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-> @@ -60,15 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
->    ]
->    ++ devExtraCmakeFlags;
->  
-> -  prePatch = lib.optionalString (lib.versionOlder release_version "18") ''
+Approved.
 
-Doesn't the removal of `prePatch` and `postPatch` cause a rebuild?
+Reviewed-by: chvp <chvp@users.noreply.github.com>
