@@ -1,25 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
+Subject: Re: [PATCH 0/1] gopeed: 1.7.1 -> 1.8.0
 Date: Sun, 07 Sep 2025 15:37:06 +0000
-Message-ID: <440794.rc2328734372@nixpkgs.nixlore.dev>
-In-Reply-To: <440794.rc2328603260@nixpkgs.nixlore.dev>
-References: <440794@nixpkgs.nixlore.dev> <440794.rc2328603260@nixpkgs.nixlore.dev>
+Message-ID: <440909.r3194496152@nixpkgs.nixlore.dev>
+In-Reply-To: <440909@nixpkgs.nixlore.dev>
+References: <440909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#discussion_r2328734372
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440909#pullrequestreview-3194496152
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-> @@ -506,7 +472,9 @@ stdenv.mkDerivation (
->      ''
->      # HACK: allow bootstrapping with GHC 8.10 which works fine, as we don't have
->      # binary 9.0 packaged. Bootstrapping with 9.2 is broken without hadrian.
-> -    + lib.optionalString (lib.versions.majorMinor version == "9.4") ''
-> +    #
-> +    # TODO: Remove this, as we don’t do this any more.
-> +    + ''
+Approved.
 
-I guess not a meaningful number of them. Done.
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
