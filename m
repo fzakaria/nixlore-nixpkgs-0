@@ -1,51 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] issue2md: 1.0.0 -> 1.2.0
-Date: Sun, 07 Sep 2025 14:33:23 +0000
-Message-ID: <440952.c3263817665@nixpkgs.nixlore.dev>
-In-Reply-To: <440952@nixpkgs.nixlore.dev>
-References: <440952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krename: re-init at 5.0.60
+Date: Sun, 07 Sep 2025 14:33:30 +0000
+Message-ID: <440935.rc2328709964@nixpkgs.nixlore.dev>
+In-Reply-To: <440935.rc2328707222@nixpkgs.nixlore.dev>
+References: <440935@nixpkgs.nixlore.dev> <440935.rc2328707222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440952#issuecomment-3263817665
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440935#discussion_r2328709964
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/kr/krename/package.nix b/pkgs/by-name/kr/krename/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  taglib,
+> +  exiv2,
+> +  podofo,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "krename";
+> +  version = "5.0.60";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 440952`
-Commit: [`f2c21b01669847ee914820731916abd614831a16`](https://github.com/NixOS/nixpkgs/commit/f2c21b01669847ee914820731916abd614831a16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2c21b01669847ee914820731916abd614831a16..pull/440952/head))
-Merge: [`baa5f31f539fb7ba46c0f7ac5a704f49f8c142e4`](https://github.com/NixOS/nixpkgs/commit/baa5f31f539fb7ba46c0f7ac5a704f49f8c142e4)
-
-Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/17529802097
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- issue2md
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- issue2md
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- issue2md
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- issue2md
+Hello, I agree with you, but refering to the documentation https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning, the version value should be `5.0.60-unstable-2025-09-02`.
