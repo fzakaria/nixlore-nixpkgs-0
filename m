@@ -1,15 +1,15 @@
-From: "leamikmik" <leamikmik@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_feishin_0.12.6_=E2=86=92_0.19.0?=
-Date: Sun, 07 Sep 2025 17:58:16 +0000
-Message-ID: <440127.closed.1757267896@nixpkgs.nixlore.dev>
-In-Reply-To: <440127@nixpkgs.nixlore.dev>
-References: <440127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
+Date: Sun, 07 Sep 2025 18:08:42 +0000
+Message-ID: <440271.c3263947568@nixpkgs.nixlore.dev>
+In-Reply-To: <440271@nixpkgs.nixlore.dev>
+References: <440271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440127
-X-GitHub-Login: leamikmik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440271#issuecomment-3263947568
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done.
