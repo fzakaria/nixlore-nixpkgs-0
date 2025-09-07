@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker-tools: added meta.mainProgram to dockerTools.streamLayeredImage
-Date: Sun, 07 Sep 2025 21:45:50 +0000
-Message-ID: <439374.c3264088863@nixpkgs.nixlore.dev>
-In-Reply-To: <439374@nixpkgs.nixlore.dev>
-References: <439374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.discordpy: 2.5.2 -> 2.6.3
+Date: Sun, 07 Sep 2025 21:53:44 +0000
+Message-ID: <439094.merged.1757282024@nixpkgs.nixlore.dev>
+In-Reply-To: <439094@nixpkgs.nixlore.dev>
+References: <439094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439374#issuecomment-3264088863
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439094
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would  also need to update the documentation in https://github.com/NixOS/nixpkgs/blob/master/doc/build-helpers/images/dockertools.section.md since this changes how streamLayeredImage script is run. I'm also a bit worried that this will break people's image builder ci pipelines, we probably at least would need to note it in the release notes.
+Merged into master as 9a49b2f427c007667bbed6916f471c495af04a32.
