@@ -1,17 +1,20 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofumpt: 0.8.0 -> 0.9.0
-Date: Sun, 07 Sep 2025 14:05:37 +0000
-Message-ID: <440818.r3194461271@nixpkgs.nixlore.dev>
-In-Reply-To: <440818@nixpkgs.nixlore.dev>
-References: <440818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] paretosecurity: 0.3.2 -> 0.3.3
+Date: Sun, 07 Sep 2025 14:07:26 +0000
+Message-ID: <440947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440818#pullrequestreview-3194461271
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440947
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #435578.
 
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440947
+base-commit: 4f619e658621cf2c5315d827447eceb6b44ff0ed
