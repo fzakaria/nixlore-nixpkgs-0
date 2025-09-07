@@ -1,15 +1,24 @@
-From: "ttrssreal" <ttrssreal@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angle: mirror libglvnd library names
-Date: Sun, 07 Sep 2025 16:28:05 +0000
-Message-ID: <440054.c3263888670@nixpkgs.nixlore.dev>
-In-Reply-To: <440054@nixpkgs.nixlore.dev>
-References: <440054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve-utils: Add attr for fixups on the resholved derivation
+Date: Sun, 07 Sep 2025 17:18:51 +0000
+Message-ID: <439997.rc2328771716@nixpkgs.nixlore.dev>
+In-Reply-To: <439997.patch.9bbf270466e4@nixpkgs.nixlore.dev>
+References: <439997@nixpkgs.nixlore.dev> <439997.patch.9bbf270466e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440054#issuecomment-3263888670
-X-GitHub-Login: ttrssreal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439997#discussion_r2328771716
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the good suggestions. Root issue seems to be a deeper than I thought, will look more when I have time.
+> diff --git a/pkgs/development/misc/resholve/resholve-utils.nix b/pkgs/development/misc/resholve/resholve-utils.nix
+> @@ -232,6 +232,7 @@ rec {
+>        version,
+>        passthru ? { },
+>        solutions,
+> +      postFixupResholved ? "",
+
+```suggestion
+      postResholve ? "",
+```
