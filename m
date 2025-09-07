@@ -1,15 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {intel-compute-runtime{,-legacy1},intel-graphics-compiler}: drop; opencl-clang: 15.0.1 -> 21.1.0
-Date: Sun, 07 Sep 2025 19:44:45 +0000
-Message-ID: <440272.c3263998924@nixpkgs.nixlore.dev>
-In-Reply-To: <440272@nixpkgs.nixlore.dev>
-References: <440272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
+Date: Sun, 07 Sep 2025 20:46:40 +0000
+Message-ID: <440271.c3264031884@nixpkgs.nixlore.dev>
+In-Reply-To: <440271@nixpkgs.nixlore.dev>
+References: <440271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440272#issuecomment-3263998924
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440271#issuecomment-3264031884
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now the only outstanding PR that was blocking https://github.com/NixOS/nixpkgs/pull/440273. I’ve added a commit to mark it with `meta.broken` there in light of the uncertainty around the drop here. I think my patch in https://github.com/NixOS/nixpkgs/pull/440534#pullrequestreview-3193917992 would be the viable path to keep these packages around, and can drop the commit marking these packages broken from the LLVM PR if something like that is merged.
+Hello, I just got back to Paris from NixCon and I noticed that the check
+
+https://github.com/NixOS/nixpkgs/blob/84e2411f0932b02e90dfce8d476fe05c53f4df3e/pkgs/by-name/fl/flac/package.nix#L13
+
+now throws an error on LoongArch (and therefore also on RISC-V) instead of evaluating to false. The error message suggests that the assertion
+
+https://github.com/NixOS/nixpkgs/blob/84e2411f0932b02e90dfce8d476fe05c53f4df3e/pkgs/development/compilers/ghc/9.6.3-binary.nix#L213
+
+failed. This is also reproducible in `nix repl` with the system set to `loongarch64-linux`. Could you please take a look to see how to fix this?
