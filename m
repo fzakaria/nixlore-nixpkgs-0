@@ -1,17 +1,27 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: ovpn-dco
-Date: Sun, 07 Sep 2025 11:10:00 +0000
-Message-ID: <440466.c3263697671@nixpkgs.nixlore.dev>
-In-Reply-To: <440466@nixpkgs.nixlore.dev>
-References: <440466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
+Date: Sun, 07 Sep 2025 11:12:21 +0000
+Message-ID: <440273.rc2328636412@nixpkgs.nixlore.dev>
+In-Reply-To: <440273.patch.2dac87bbdecf@nixpkgs.nixlore.dev>
+References: <440273@nixpkgs.nixlore.dev> <440273.patch.2dac87bbdecf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440466#issuecomment-3263697671
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2328636412
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenVPN/openvpn3/commit/e4c0ae73d997152a0ccd737fc36f42a3b20f205b
+> diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
+> @@ -25,114 +25,91 @@
+> [...]
+>  
+> -    outputs = [ "out" ] ++ lib.optionals (lib.versionAtLeast release_version "14") [ "dev" ];
+> +  outputs = [
+> +    "out"
+> +    "dev"
+> +  ];
+>  
+> -    patchFlags = if lib.versionOlder release_version "14" then [ "-p2" ] else null;
 
-openvpn3 should already support the ovpn module. regardless, this is very much an upstream issue
+Doesn't this removal cause a rebuild?
