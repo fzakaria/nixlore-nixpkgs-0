@@ -1,31 +1,20 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules/postfix: fix manpage number in option description
-Date: Sun, 07 Sep 2025 10:22:40 +0000
-Message-ID: <440866.patch.608ba7a40751@nixpkgs.nixlore.dev>
-In-Reply-To: <440866@nixpkgs.nixlore.dev>
-References: <440866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] asterisk: 20.15.1 -> 20.15.2
+Date: Sun, 07 Sep 2025 10:22:48 +0000
+Message-ID: <440867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440866/commits/608ba7a407519c535d553fd2b63ccf828b03c7de
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/postfix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #439904.
 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index e69ddcb30866..2c93754b781b 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -809,7 +809,7 @@ in
-         default = "";
-         type = lib.types.lines;
-         description = ''
--          Entries for the transport map, cf. man-page {manpage}`transport(8)`.
-+          Entries for the transport map, cf. man-page {manpage}`transport(5)`.
-         '';
-       };
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440867
+base-commit: 7ba959bbc13a9375a5961f36e1e7e30c9f1c7fe7
