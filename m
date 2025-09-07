@@ -1,27 +1,39 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "dflores1" <dflores1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krename: re-init at 5.0.60
+Subject: [PATCH 0/2] ncbi-amrfinderplus
 Date: Sun, 07 Sep 2025 14:32:19 +0000
-Message-ID: <440935.rc2328709532@nixpkgs.nixlore.dev>
-In-Reply-To: <440935.rc2328706455@nixpkgs.nixlore.dev>
-References: <440935@nixpkgs.nixlore.dev> <440935.rc2328706455@nixpkgs.nixlore.dev>
+Message-ID: <440955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440935#discussion_r2328709532
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440955
+X-GitHub-Login: dflores1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krename/package.nix b/pkgs/by-name/kr/krename/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +    rev = "5ad5f5a1f0a1c7573fa1b872a1472dec96fe0dd7";
-> +    hash = "sha256-fGNiIGGq10F71wh37aKDB7Q3fCxSXqttg/176LH3nVM=";
-> +  };
-> +
-> +  buildInputs = with kdePackages; [
-> +    exiv2
-> +    podofo
+New bioinformatics package [amrfinderplus](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/) from ncbi for protein analysis.
 
-`podofo` is currently `1.0.2` while `podofo_0_10` is `0.10.5`
+Responding to package request [#299221](https://github.com/NixOS/nixpkgs/issues/299221)
+
+## Things done
+
+- Built on platform:
+  - [*] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [*] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440955
+base-commit: 28371bb86429d22c5a5efbc279da1eb6a93a750e
