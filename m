@@ -1,15 +1,21 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-webkitgkt
-Date: Sun, 07 Sep 2025 12:41:00 +0000
-Message-ID: <440635.merged.1757248860@nixpkgs.nixlore.dev>
-In-Reply-To: <440635@nixpkgs.nixlore.dev>
-References: <440635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixVersions.stable: nix_2_28 -> nix_2_31
+Date: Sun, 07 Sep 2025 13:01:23 +0000
+Message-ID: <440681.r3194438206@nixpkgs.nixlore.dev>
+In-Reply-To: <440681@nixpkgs.nixlore.dev>
+References: <440681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440635
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681#pullrequestreview-3194438206
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a49ae1c47dc97d3c366c1823e0bdd01d0031e2cb.
+Approved.
+
+Not tested on my end, but no objections either :+1:
+
+Approved pending additional reviews with testing and/or more expertise.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
