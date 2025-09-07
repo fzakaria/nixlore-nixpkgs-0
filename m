@@ -1,110 +1,53 @@
-From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: locust-ui
-Date: Sun, 07 Sep 2025 20:17:49 +0000
-Message-ID: <441033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.types-requests: 2.32.4.20250611 -> 2.32.4.20250809
+Date: Sun, 07 Sep 2025 20:20:06 +0000
+Message-ID: <441034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441033
-X-GitHub-Login: mhkarimi1383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441034
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.11)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Steps to reproduce
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Run `nix-shell -p python3Packages.locust`
-
-### Can Hydra reproduce this build failure?
-
-Please select the Hydra Status.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-ERROR: fetchYarnDeps hash is out of date
-
-The yarn.lock in src is not the same as the in /nix/store/wpnghr60kipvx6njbwgn6c99pnp20plx-offline.
-
-To fix the issue:
-1. Use `lib.fakeHash` as the fetchYarnDeps hash value
-2. Build the derivation and wait for it to fail with a hash mismatch
-3. Copy the 'got: sha256-' value back into the fetchYarnDeps hash field
-
-error: builder for '/nix/store/ljhl4sgcif5g3cm750qyj4b7z04zl0im-locust-ui-2.37.14.drv' failed with exit code 1;
-       last 25 log lines:
-       > >   version "0.1.0"
-       > >   resolved "https://registry.yarnpkg.com/yocto-queue/-/yocto-queue-0.1.0.tgz#0294eb3dee05028d31ee1a5fa2c556a6aaf10a1b"
-       > >   integrity sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==
-       > >
-       > > yoctocolors-cjs@^2.1.2:
-       > >   version "2.1.2"
-       > >   resolved "https://registry.yarnpkg.com/yoctocolors-cjs/-/yoctocolors-cjs-2.1.2.tgz#f4b905a840a37506813a7acaa28febe97767a242"
-       > >   integrity sha512-cYVsTjKl8b+FrnidjibDWskAv7UKOfcwaVZdp/it9n1s9fU3IkgDbhdIRKCW4JDsAlECJY0ytoVPT3sK6kideA==
-       > >
-       > > zrender@5.6.0:
-       > >   version "5.6.0"
-       > >   resolved "https://registry.yarnpkg.com/zrender/-/zrender-5.6.0.tgz#01325b0bb38332dd5e87a8dbee7336cafc0f4a5b"
-       > >   integrity sha512-uzgraf4njmmHAbEUxMJ8Oxg+P3fT04O+9p7gY+wJRVxo8Ge+KmYv0WJev945EH4wFuc4OY2NLXz46FZrWS9xJg==
-       > >   dependencies:
-       > >     tslib "2.3.0"
-       >
-       > ERROR: fetchYarnDeps hash is out of date
-       >
-       > The yarn.lock in src is not the same as the in /nix/store/wpnghr60kipvx6njbwgn6c99pnp20plx-offline.
-       >
-       > To fix the issue:
-       > 1. Use `lib.fakeHash` as the fetchYarnDeps hash value
-       > 2. Build the derivation and wait for it to fail with a hash mismatch
-       > 3. Copy the 'got: sha256-' value back into the fetchYarnDeps hash field
-       >
-       For full logs, run:
-         nix log /nix/store/ljhl4sgcif5g3cm750qyj4b7z04zl0im-locust-ui-2.37.14.drv
-error: 1 dependencies of derivation '/nix/store/2dqpp00bfgj6sf0wmqkxh2wazs5l3spl-python3.13-locust-2.37.14.drv' failed to build
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.5, NixOS, 25.11 (Xantusia), 25.11.20250907.d193899`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/d5ziy29pi2ik9hxqz7hgpkpchs5cdg6s-source`
-
-### Notify maintainers
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-@jokatzke 
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/441033
+GitHub: https://github.com/NixOS/nixpkgs/pull/441034
+base-commit: 3ba3dc4a2fd4ef7bcdca009db919d97799169ec3
