@@ -1,33 +1,61 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcoap: unpin autoconf 2.69
-Date: Sun, 07 Sep 2025 09:37:01 +0000
-Message-ID: <440853.patch.a188fbf251af@nixpkgs.nixlore.dev>
-In-Reply-To: <440853@nixpkgs.nixlore.dev>
-References: <440853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rundeck: 5.14.1 -> 5.15.0
+Date: Sun, 07 Sep 2025 09:37:27 +0000
+Message-ID: <440854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440853/commits/a188fbf251affc7b2733784cd7d3c2300041edd5
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440854
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Diff : https://github.com/rundeck/rundeck/compare/v5.14.1...v5.15.0
+Changelog : https://docs.rundeck.com/docs/history/5_x/version-5.15.0.html
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d8e66412c57..10a12268de12 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3330,9 +3330,7 @@ with pkgs;
- 
-   ksmoothdock = libsForQt5.callPackage ../applications/misc/ksmoothdock { };
- 
--  libcoap = callPackage ../applications/networking/libcoap {
--    autoconf = buildPackages.autoconf269;
--  };
-+  libcoap = callPackage ../applications/networking/libcoap { };
- 
-   libcryptui = callPackage ../development/libraries/libcryptui {
-     gtk3 = if stdenv.hostPlatform.isDarwin then gtk3-x11 else gtk3;
+Fix :
+CVE-2025-55163
+CVE-2024-21538
+CVE-2022-38749
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440854
+base-commit: 47b23ef82d180b0f15c3182ed1b3a1860fff3f4d
