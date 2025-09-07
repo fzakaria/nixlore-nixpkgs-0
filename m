@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dploot: 3.1.2 -> 3.1.3
-Date: Sun, 07 Sep 2025 15:36:31 +0000
-Message-ID: <440974.patch.59a81ddcdfb3@nixpkgs.nixlore.dev>
-In-Reply-To: <440974@nixpkgs.nixlore.dev>
-References: <440974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell.compiler.ghc{8107{,Binary},928}: drop
+Date: Sun, 07 Sep 2025 15:36:51 +0000
+Message-ID: <440794.rc2328734114@nixpkgs.nixlore.dev>
+In-Reply-To: <440794.rc2328602368@nixpkgs.nixlore.dev>
+References: <440794@nixpkgs.nixlore.dev> <440794.rc2328602368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440974/commits/59a81ddcdfb37e8d06e7ac3970417d3b773e50c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440794#discussion_r2328734114
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dploot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+> @@ -591,12 +581,6 @@ let
+> [...]
+>        nix-paths = released;
+>        titlecase = released;
+> -      ghc-api-compat = [
+> -        compilerNames.ghc8107
+> -      ];
+> -      ghc-bignum = [
+> -        compilerNames.ghc8107
+> -      ];
 
-diff --git a/pkgs/development/python-modules/dploot/default.nix b/pkgs/development/python-modules/dploot/default.nix
-index ba9adb6d2393..81b93b87d5bb 100644
---- a/pkgs/development/python-modules/dploot/default.nix
-+++ b/pkgs/development/python-modules/dploot/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "dploot";
--  version = "3.1.2";
-+  version = "3.1.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-WY6SEBmvsvLtn6+KE4upL2n39kuGO4aK3cyGFOd9xIo=";
-+    hash = "sha256-xCw4mAP9CUtcTeQQ//4zI0BcQUmTai9hvYSZ9F9k4rc=";
-   };
- 
-   pythonRelaxDeps = [
+Done.
