@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cosmic: `assertion 'GDK_IS_WAYLAND_DISPLAY (display)' failed` on Chromium and Electron apps
-Date: Sun, 07 Sep 2025 02:15:52 +0000
-Message-ID: <439294.c3263377053@nixpkgs.nixlore.dev>
-In-Reply-To: <439294@nixpkgs.nixlore.dev>
-References: <439294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webtunnel: 0-unstable-2024-07-06 -> 0.0.3, build on all golang platforms
+Date: Sun, 07 Sep 2025 07:42:23 +0000
+Message-ID: <439425.r3194290928@nixpkgs.nixlore.dev>
+In-Reply-To: <439425@nixpkgs.nixlore.dev>
+References: <439425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439294#issuecomment-3263377053
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439425#pullrequestreview-3194290928
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, I can't repro. You're using normal chromium?
+Approved.
+
+Reviewed-by: gbtb <gbtb@users.noreply.github.com>
