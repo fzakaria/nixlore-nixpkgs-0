@@ -1,40 +1,83 @@
-From: "diffy" <hello@different-name.dev>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.srctools: 2.6.0 -> 2.6.1
-Date: Sun, 07 Sep 2025 00:21:59 +0000
-Message-ID: <440792.patch.b1451daa1fbe@nixpkgs.nixlore.dev>
-In-Reply-To: <440792@nixpkgs.nixlore.dev>
-References: <440792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indilib, indi-3rdparty: 2.1.4 -> 2.1.5.1
+Date: Sun, 07 Sep 2025 00:25:50 +0000
+Message-ID: <440785.c3263309343@nixpkgs.nixlore.dev>
+In-Reply-To: <440785@nixpkgs.nixlore.dev>
+References: <440785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440792/commits/b1451daa1fbed9ed0aafeefd0e42758db25a9f95
-X-GitHub-Login: different-name
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440785#issuecomment-3263309343
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/srctools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/srctools/default.nix b/pkgs/development/python-modules/srctools/default.nix
-index 7d6de7ff2184..8855015a5679 100644
---- a/pkgs/development/python-modules/srctools/default.nix
-+++ b/pkgs/development/python-modules/srctools/default.nix
-@@ -14,7 +14,7 @@
- }:
- let
-   pname = "srctools";
--  version = "2.6.0";
-+  version = "2.6.1";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -22,7 +22,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-QHPRSgu3i443kLeLeJXVpPP0hqMbsi4lScAYHrrfWEM=";
-+    hash = "sha256-EPdK8IALfcPhfzHiAR2FC821Z0Igkik9+mpky3eIsoM=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440785`
+Commit: `ceace706028362cb49819038a7ab4b3fab708b73`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 57 packages built:
+
+- indi-3rdparty.indi-aagcloudwatcher-ng
+- indi-3rdparty.indi-aok
+- indi-3rdparty.indi-apogee
+- indi-3rdparty.indi-armadillo-platypus
+- indi-3rdparty.indi-asi
+- indi-3rdparty.indi-astarbox
+- indi-3rdparty.indi-astroasis
+- indi-3rdparty.indi-atik
+- indi-3rdparty.indi-avalon
+- indi-3rdparty.indi-avalonud
+- indi-3rdparty.indi-beefocus
+- indi-3rdparty.indi-bresserexos2
+- indi-3rdparty.indi-celestronaux
+- indi-3rdparty.indi-dsi
+- indi-3rdparty.indi-duino
+- indi-3rdparty.indi-eqmod
+- indi-3rdparty.indi-ffmv
+- indi-3rdparty.indi-fishcamp
+- indi-3rdparty.indi-fli
+- indi-3rdparty.indi-gige
+- indi-3rdparty.indi-gphoto
+- indi-3rdparty.indi-gpio
+- indi-3rdparty.indi-gpsd
+- indi-3rdparty.indi-gpsnmea
+- indi-3rdparty.indi-inovaplx
+- indi-3rdparty.indi-limesdr
+- indi-3rdparty.indi-maxdomeii
+- indi-3rdparty.indi-mgen
+- indi-3rdparty.indi-mi
+- indi-3rdparty.indi-nexdome
+- indi-3rdparty.indi-nightscape
+- indi-3rdparty.indi-nut
+- indi-3rdparty.indi-ocs
+- indi-3rdparty.indi-orion-ssg3
+- indi-3rdparty.indi-pentax
+- indi-3rdparty.indi-playerone
+- indi-3rdparty.indi-qhy
+- indi-3rdparty.indi-qsi
+- indi-3rdparty.indi-rolloffino
+- indi-3rdparty.indi-rtklib
+- indi-3rdparty.indi-sbig
+- indi-3rdparty.indi-shelyak
+- indi-3rdparty.indi-starbook
+- indi-3rdparty.indi-starbook-ten
+- indi-3rdparty.indi-svbony
+- indi-3rdparty.indi-sx
+- indi-3rdparty.indi-talon6
+- indi-3rdparty.indi-toupbase
+- indi-3rdparty.indi-webcam
+- indi-3rdparty.indi-weewx-json
+- indi-full
+- indi-full-nonfree
+- indi-with-drivers
+- indilib
+- kstars
+- phd2
+- stellarium
