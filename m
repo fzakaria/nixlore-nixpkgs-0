@@ -1,17 +1,34 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ament-lint-jazzy: init at 0.17.3-1
-Date: Sun, 07 Sep 2025 12:15:58 +0000
-Message-ID: <439986.c3263733779@nixpkgs.nixlore.dev>
-In-Reply-To: <439986@nixpkgs.nixlore.dev>
-References: <439986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nushell: 0.106.1 -> 0.107.0, nushellPlugins.*: update
+Date: Sun, 07 Sep 2025 12:44:03 +0000
+Message-ID: <439871.c3263749173@nixpkgs.nixlore.dev>
+In-Reply-To: <439871@nixpkgs.nixlore.dev>
+References: <439871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439986#issuecomment-3263733779
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439871#issuecomment-3263749173
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think if we want to package ROS stuff it would make sense to have something like `rosPackages.jazzy` etc. I suggest we first discuss the right approach in an issue. Do you know others who are interested in ROS packages?
+> Also I am not familar with using plugins in nushell at all, so I have no means to test.
 
-Good point. I guess, that the Guys from the [`nix-ros-overlay`](https://github.com/lopsided98/nix-ros-overlay) would be a good starting point for this.
+I've included a test for each plugin, so you can build `nushellPlugins.foo.passthru.tests.loadCheck` to test if they work with the current nushell. Here's the command I use to get a nice overview of what does and doesn't work:
+
+```sh
+NIXPKGS_ALLOW_BROKEN=1 nom-build -E \
+  'with import ./. { config.allowAliases = false; };
+   lib.mapAttrs
+   (_n: p: p.tests.loadCheck)
+   (lib.filterAttrs (_n: lib.isDerivation) nushellPlugins)' \
+   --keep-going
+```
+
+
+
+> * I have no idea if they are actually incompatible to `0.107.0`. If someone can report on this, I can mark those as broken as well, otherwise I would like to keep those three out of this PR.
+
+Generally, every nushell update the plugins become incompatible. They need to be compiled against the exact same version of the API. So you could mark hcl,highlight,units as broken for now so we can call it a day and merge this.
+
+I might figure out a way to patch the plugin sources every update, but it would be better if plugin authors could test and release quickly after a new release of nushell... but from what I've seen nobody is really doing that proactively at all...
