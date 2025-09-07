@@ -1,25 +1,24 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prosody: allow to specify http_external_url for http_file_share module
-Date: Sun, 07 Sep 2025 21:22:39 +0000
-Message-ID: <440660.rc2328851271@nixpkgs.nixlore.dev>
-In-Reply-To: <440660.rc2328850190@nixpkgs.nixlore.dev>
-References: <440660@nixpkgs.nixlore.dev> <440660.rc2328850190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.1.0 -> 0.2.0
+Date: Sun, 07 Sep 2025 22:11:10 +0000
+Message-ID: <440679.c3264103538@nixpkgs.nixlore.dev>
+In-Reply-To: <440679@nixpkgs.nixlore.dev>
+References: <440679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440660#discussion_r2328851271
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440679#issuecomment-3264103538
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-> @@ -596,7 +601,17 @@ let
->          ${lib.optionalString (cfg.httpFileShare.http_host != null) ''
->            http_host = "${cfg.httpFileShare.http_host}"
->          ''}
-> -        ${settingsToLua "  http_file_share_" (cfg.httpFileShare // { domain = null; })}
-> +        ${lib.optionalString (cfg.httpFileShare.http_external_url != null) ''
-> +          http_external_url = "${cfg.httpFileShare.http_external_url}"
-> +        ''}
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Ordering is not important, but there shouldn't be `http_file_share_` prefix which is added to all freeform settings.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-440679-to-release-25.05 origin/release-25.05
+cd .worktree/backport-440679-to-release-25.05
+git switch --create backport-440679-to-release-25.05
+git cherry-pick -x 6fda2706ff416aca9ec03411daf0a281dbb84dc4
+```
