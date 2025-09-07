@@ -1,17 +1,17 @@
-From: "rhodes-b" <rhodes-b@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Sun, 07 Sep 2025 21:41:02 +0000
-Message-ID: <441048.r3194616424@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 21:41:09 +0000
+Message-ID: <441048.r3194616452@nixpkgs.nixlore.dev>
 In-Reply-To: <441048@nixpkgs.nixlore.dev>
 References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194616424
-X-GitHub-Login: rhodes-b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194616452
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rhodes-b <rhodes-b@users.noreply.github.com>
+Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
