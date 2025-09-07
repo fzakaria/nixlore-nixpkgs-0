@@ -1,17 +1,17 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] warp-terminal: 0.2025.08.27.08.11.stable_03 -> 0.2025.09.03.08.11.stable_03
-Date: Sun, 07 Sep 2025 22:08:25 +0000
-Message-ID: <441030.r3194623862@nixpkgs.nixlore.dev>
-In-Reply-To: <441030@nixpkgs.nixlore.dev>
-References: <441030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dploot: 3.1.2 -> 3.1.3
+Date: Sun, 07 Sep 2025 22:09:24 +0000
+Message-ID: <440974.r3194624187@nixpkgs.nixlore.dev>
+In-Reply-To: <440974@nixpkgs.nixlore.dev>
+References: <440974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441030#pullrequestreview-3194623862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440974#pullrequestreview-3194624187
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The diff is empty
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
