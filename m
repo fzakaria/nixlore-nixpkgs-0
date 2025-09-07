@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixVersions.stable: nix_2_28 -> nix_2_31
-Date: Sun, 07 Sep 2025 10:14:49 +0000
-Message-ID: <440681.c3263648237@nixpkgs.nixlore.dev>
-In-Reply-To: <440681@nixpkgs.nixlore.dev>
-References: <440681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.groq: 0.31.0 -> 0.31.1
+Date: Sun, 07 Sep 2025 11:00:50 +0000
+Message-ID: <440665.r3194390394@nixpkgs.nixlore.dev>
+In-Reply-To: <440665@nixpkgs.nixlore.dev>
+References: <440665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681#issuecomment-3263648237
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440665#pullrequestreview-3194390394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd appreciate any testing on macOS.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
