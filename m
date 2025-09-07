@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-devtools: init at 0.3.0
-Date: Sun, 07 Sep 2025 01:41:41 +0000
-Message-ID: <439272.r3194061545@nixpkgs.nixlore.dev>
-In-Reply-To: <439272@nixpkgs.nixlore.dev>
-References: <439272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: pass cudaSupport to openusd's opensubdiv
+Date: Sun, 07 Sep 2025 02:12:45 +0000
+Message-ID: <439201.merged.1757211165@nixpkgs.nixlore.dev>
+In-Reply-To: <439201@nixpkgs.nixlore.dev>
+References: <439201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439272#pullrequestreview-3194061545
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439201
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Merged into master as acc316845d473676f86c886849ea506a6fde0fde.
