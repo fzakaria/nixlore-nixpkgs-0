@@ -1,35 +1,28 @@
-From: "Emily" <vcs@emily.moe>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] OWNERS: remove redundant owners from LLVM files
-Date: Sun, 07 Sep 2025 23:46:28 +0000
-Message-ID: <441070.patch.dab78fed7f05@nixpkgs.nixlore.dev>
-In-Reply-To: <441070@nixpkgs.nixlore.dev>
-References: <441070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: 1.21.3 -> 1.22.0
+Date: Sun, 07 Sep 2025 23:47:34 +0000
+Message-ID: <441060.rc2328897064@nixpkgs.nixlore.dev>
+In-Reply-To: <441060.patch.bddbd100085a@nixpkgs.nixlore.dev>
+References: <441060@nixpkgs.nixlore.dev> <441060.patch.bddbd100085a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441070/commits/dab78fed7f05bf440ab44eddcfe854bba31b7e85
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441060#discussion_r2328897064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alyssa and Tristan are already in the GitHub team.
----
- ci/OWNERS | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+> @@ -58,12 +76,12 @@ buildGoModule (finalAttrs: {
+>    ]
+>    ++ lib.optionals stdenv.hostPlatform.isLinux [ "-extldflags=-static" ];
+>  
+> -  postPatch = ''
+> -    patchShebangs ./web/build.sh
+> -  '';
+> -
+>    preBuild = ''
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index dae307afc913..5778991d76e8 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -223,9 +223,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
- 
- # C compilers
- /pkgs/development/compilers/gcc
--/pkgs/development/compilers/llvm @alyssais @RossComputerGuy @NixOS/llvm
-+/pkgs/development/compilers/llvm @NixOS/llvm
- /pkgs/development/compilers/emscripten @raitobezarius
--/doc/toolchains/llvm.chapter.md @alyssais @RossComputerGuy @NixOS/llvm
-+/doc/toolchains/llvm.chapter.md @NixOS/llvm
- /doc/languages-frameworks/emscripten.section.md @raitobezarius
- 
- # Audio
+I think we technically run this in the go vendoring phase which is not great for long term reproducibility and it only works because we patch out the one go generate command.
+
+I do not have a better idea than checking $name for containing go-module. See my Ani is PR for a complete code example.
