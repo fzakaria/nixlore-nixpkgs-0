@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_h2o:_2.3.0-rolling-2025-08-22_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2025-09-05?=
-Date: Sun, 07 Sep 2025 21:37:26 +0000
-Message-ID: <437033.rc2328855874@nixpkgs.nixlore.dev>
-In-Reply-To: <437033.rc2317077192@nixpkgs.nixlore.dev>
-References: <437033@nixpkgs.nixlore.dev> <437033.rc2317077192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt-with-scala-native: 1.11.5 -> 1.11.6
+Date: Sun, 07 Sep 2025 21:51:42 +0000
+Message-ID: <436716.merged.1757281902@nixpkgs.nixlore.dev>
+In-Reply-To: <436716@nixpkgs.nixlore.dev>
+References: <436716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437033#discussion_r2328855874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436716
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-> @@ -23,13 +23,13 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "h2o";
-> -  version = "2.3.0-rolling-2025-08-22";
-> +  version = "2.3.0-rolling-2025-08-29";
-
-Only thing that I find noteworthy here is that you did 6 commits but this could be one. Is there a deeper reason behind that?
+Merged into master as 6c9b509d7462db0b0acf58dd339831f3c71cbf1b.
