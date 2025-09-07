@@ -1,17 +1,15 @@
-From: "SeungheonOh" <SeungheonOh@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Sun, 07 Sep 2025 23:18:21 +0000
-Message-ID: <441048.r3194645365@nixpkgs.nixlore.dev>
-In-Reply-To: <441048@nixpkgs.nixlore.dev>
-References: <441048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireguard-go: 0.0.20230223 -> 0.0.20250522 and refactorings
+Date: Sun, 07 Sep 2025 23:19:21 +0000
+Message-ID: <440959.c3264142374@nixpkgs.nixlore.dev>
+In-Reply-To: <440959@nixpkgs.nixlore.dev>
+References: <440959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194645365
-X-GitHub-Login: SeungheonOh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440959#issuecomment-3264142374
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SeungheonOh <SeungheonOh@users.noreply.github.com>
+Regarding the failed linter check: I could run nixfmt over the code, but that makes only sense after #440958 is merged, otherwise it would conflict with that PR.
