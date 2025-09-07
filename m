@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.exercism-cli-fish-wrapper: 0-unstable-2025-07-14 -> 0-unstable-2025-09-04
-Date: Sun, 07 Sep 2025 14:50:20 +0000
-Message-ID: <440960.patch.9002bf62dd66@nixpkgs.nixlore.dev>
-In-Reply-To: <440960@nixpkgs.nixlore.dev>
-References: <440960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krename: re-init at 5.0.60
+Date: Sun, 07 Sep 2025 14:50:45 +0000
+Message-ID: <440935.c3263828050@nixpkgs.nixlore.dev>
+In-Reply-To: <440935@nixpkgs.nixlore.dev>
+References: <440935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440960/commits/9002bf62dd6668c06153b4a2998f9959d512a458
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440935#issuecomment-3263828050
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-index dd900babd171..d38ce32b8e06 100644
---- a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-+++ b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-@@ -6,13 +6,13 @@
- }:
- buildFishPlugin {
-   pname = "exercism-cli-fish-wrapper";
--  version = "0-unstable-2025-07-14";
-+  version = "0-unstable-2025-09-04";
- 
-   src = fetchFromGitHub {
-     owner = "glennj";
-     repo = "exercism-cli-fish-wrapper";
--    rev = "bb03e058d4e9c5d5918e27ae7e046fff2c91adb0";
--    hash = "sha256-taIZSyaObVmnjp6ME/QgGKlWZoeOmgRVRLYC0bb8XWk=";
-+    rev = "446420f62144aa6b1cbdd64d0429ba8bd4123dfc";
-+    hash = "sha256-HTRC47BMQaVkxXr2f81enL2Tr9ZoFN3X5RZdmAiGXtU=";
-   };
- 
-   passthru.updateScript = unstableGitUpdater { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440935`
+Commit: [`ee48ae7250cf19e86ff124873b6d25e0e0a9406a`](https://github.com/NixOS/nixpkgs/commit/ee48ae7250cf19e86ff124873b6d25e0e0a9406a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee48ae7250cf19e86ff124873b6d25e0e0a9406a..pull/440935/head))
+Merge: [`8e6aa040b29f9fc413a188c2aabcb386625205fb`](https://github.com/NixOS/nixpkgs/commit/8e6aa040b29f9fc413a188c2aabcb386625205fb)
+
+Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/17529965086
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- krename
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- krename
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
