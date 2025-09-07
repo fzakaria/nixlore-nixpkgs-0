@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anubis: 1.21.3 -> 1.22.0
-Date: Sun, 07 Sep 2025 22:30:19 +0000
-Message-ID: <441060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anubis: 1.21.3 -> 1.22.0
+Date: Sun, 07 Sep 2025 22:30:20 +0000
+Message-ID: <441060.patch.bddbd100085a@nixpkgs.nixlore.dev>
+In-Reply-To: <441060@nixpkgs.nixlore.dev>
+References: <441060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441060/commits/bddbd100085ae841e24dcba1684064198d28c67b
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,98 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/TecharoHQ/anubis/releases/tag/v1.22.0
 Diff: https://github.com/TecharoHQ/anubis/compare/v1.21.3...v1.22.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/an/anubis/package.nix | 52 ++++++++++++++++++++----------
+ 1 file changed, 35 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441060
-base-commit: 252726f4b7b33bcc2ef262629aaf84cc96cd5ab0
+diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+index 668fc4973a9e..5312f1286e49 100644
+--- a/pkgs/by-name/an/anubis/package.nix
++++ b/pkgs/by-name/an/anubis/package.nix
+@@ -13,38 +13,56 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "anubis";
+-  version = "1.21.3";
++  version = "1.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TecharoHQ";
+     repo = "anubis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CMFd9che+D1ot1Iqk0VcJmna0xIqHlRIvNnzYo+q+RU=";
++    hash = "sha256-LOYBl9r00AJljGvlacd506cLeMr8Ndh817/ZIw46Uu0=";
+   };
+ 
+-  vendorHash = "sha256-cWkC3Bqut5h3hHh5tPIPeHMnkwoqKMnG1x40uCtUIwI=";
++  postPatch = ''
++    substituteInPlace lib/challenge/preact/preact.go \
++      --replace-fail "//go:generate ./build.sh" ""
++  '';
+ 
+-  nativeBuildInputs = [
+-    esbuild
+-    brotli
+-    zstd
+-  ];
++  vendorHash = "sha256-/iTAbwYSHTz9SrJ0vrAXsA+3yS0jUreJDF52gju9CgU=";
+ 
+-  xess = buildNpmPackage {
+-    pname = "anubis-xess";
++  assets = buildNpmPackage {
++    pname = "anubis-assets";
+     inherit (finalAttrs) version src;
+ 
+-    npmDepsHash = "sha256-NJMUXGXcaY8l1WIbvCn+aIknVuagR7X8gRkme9xpYQ0=";
++    npmDepsHash = "sha256-s+OxVf6Iysobfuo0nAh5qF157opD2sR5D+7awAx6GTs=";
++
++    nativeBuildInputs = [
++      esbuild
++      brotli
++      zstd
++    ];
++
++    postPatch = ''
++      patchShebangs ./web/build.sh ./lib/challenge/preact/build.sh
++    '';
+ 
+     buildPhase = ''
+       runHook preBuild
++
++      ./web/build.sh && ./lib/challenge/preact/build.sh
+       npx postcss ./xess/xess.css -o xess.min.css
++
+       runHook postBuild
+     '';
+ 
+     installPhase = ''
+       runHook preInstall
+-      install -Dm644 xess.min.css $out/xess.min.css
++
++      mkdir -p $out/{web,preact,xess}
++
++      cp -r web/static/* $out/web
++      cp -r lib/challenge/preact/static/* $out/preact
++      install -Dm644 xess.min.css $out
++
+       runHook postInstall
+     '';
+   };
+@@ -58,12 +76,12 @@ buildGoModule (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ "-extldflags=-static" ];
+ 
+-  postPatch = ''
+-    patchShebangs ./web/build.sh
+-  '';
+-
+   preBuild = ''
+-    go generate ./... && ./web/build.sh && cp -r ${finalAttrs.xess}/xess.min.css ./xess
++    go generate ./...
++
++    cp -r ${finalAttrs.assets}/web/* ./web/static
++    cp -r ${finalAttrs.assets}/preact/* ./lib/challenge/preact/static
++    install -Dm644 ${finalAttrs.assets}/xess.min.css -t xess
+   '';
+ 
+   preCheck = ''
