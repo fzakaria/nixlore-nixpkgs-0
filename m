@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-quick-stats: 2.7.0 -> 2.8.0
-Date: Sun, 07 Sep 2025 09:06:13 +0000
-Message-ID: <439501.merged.1757235973@nixpkgs.nixlore.dev>
-In-Reply-To: <439501@nixpkgs.nixlore.dev>
-References: <439501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: add uutils-coreutils stdenv (rebased)
+Date: Sun, 07 Sep 2025 09:10:52 +0000
+Message-ID: <439351.c3263609659@nixpkgs.nixlore.dev>
+In-Reply-To: <439351@nixpkgs.nixlore.dev>
+References: <439351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439501
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439351#issuecomment-3263609659
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81030b749f9603656c0e68f9c9b4ba86c692453d.
+I'm going through the build-time closures now and I'm not sure we're even substituting uutils-coreutils in place of coreutils correctly, going to have to debug. Maybe it's better to redo this instead of adapting the other PR.
