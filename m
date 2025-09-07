@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopeed: 1.7.1 -> 1.8.0
-Date: Sun, 07 Sep 2025 16:02:56 +0000
-Message-ID: <440909.merged.1757260976@nixpkgs.nixlore.dev>
-In-Reply-To: <440909@nixpkgs.nixlore.dev>
-References: <440909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.connman: remove `with` usage
+Date: Sun, 07 Sep 2025 16:03:11 +0000
+Message-ID: <440928.r3194503491@nixpkgs.nixlore.dev>
+In-Reply-To: <440928@nixpkgs.nixlore.dev>
+References: <440928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440909
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440928#pullrequestreview-3194503491
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55a7f90e701b41736c6ae1a7dc759221fecdc04e.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
