@@ -1,53 +1,50 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] digitalbitbox: unpin autoconf 2.69
-Date: Sun, 07 Sep 2025 11:17:53 +0000
-Message-ID: <440891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] digitalbitbox: unpin autoconf 2.69
+Date: Sun, 07 Sep 2025 11:17:54 +0000
+Message-ID: <440891.patch.6465edf207d1@nixpkgs.nixlore.dev>
+In-Reply-To: <440891@nixpkgs.nixlore.dev>
+References: <440891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440891/commits/6465edf207d1f870a1a03ef1ea99219531956431
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/misc/digitalbitbox/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix                  | 4 +---
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440891
-base-commit: a741e586788ef52a9e00a626c7da5e62cfbe4425
+diff --git a/pkgs/applications/misc/digitalbitbox/default.nix b/pkgs/applications/misc/digitalbitbox/default.nix
+index bc923b7c2ce2..be81fe704dca 100644
+--- a/pkgs/applications/misc/digitalbitbox/default.nix
++++ b/pkgs/applications/misc/digitalbitbox/default.nix
+@@ -60,6 +60,11 @@ mkDerivation rec {
+     sha256 = "ig3+TdYv277D9GVnkRSX6nc6D6qruUOw/IQdQCK6FoA=";
+   };
+ 
++  # configure.ac:23: error: AC_CONFIG_MACRO_DIR can only be used once
++  postPatch = ''
++    sed -i "23d" src/hidapi/configure.ac
++  '';
++
+   nativeBuildInputs = [
+     autoreconfHook
+     curl
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4d8e66412c57..b3bc473b1c06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -420,9 +420,7 @@ with pkgs;
+     name = "die-hook";
+   } ../build-support/setup-hooks/die.sh;
+ 
+-  digitalbitbox = libsForQt5.callPackage ../applications/misc/digitalbitbox {
+-    autoreconfHook = buildPackages.autoreconfHook269;
+-  };
++  digitalbitbox = libsForQt5.callPackage ../applications/misc/digitalbitbox { };
+ 
+   devShellTools = callPackage ../build-support/dev-shell-tools { };
+ 
