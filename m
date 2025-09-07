@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.publicsuffixlist: 1.0.2.20250827 -> 1.0.2.20250906
-Date: Sun, 07 Sep 2025 19:03:40 +0000
-Message-ID: <441009.patch.d9cea0c9d459@nixpkgs.nixlore.dev>
-In-Reply-To: <441009@nixpkgs.nixlore.dev>
-References: <441009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.*: only set LANG if necessary
+Date: Sun, 07 Sep 2025 19:04:49 +0000
+Message-ID: <440746.c3263977156@nixpkgs.nixlore.dev>
+In-Reply-To: <440746@nixpkgs.nixlore.dev>
+References: <440746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441009/commits/d9cea0c9d4593a3f61824cb4202075b30596a471
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440746#issuecomment-3263977156
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> (Why _did_ I rebase this on master though…)
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 403c1f6b1e19..a42729ecf103 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20250827";
-+  version = "1.0.2.20250906";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zXNmWSi7UWtSn2XKRodCOgoYhk/jk7eOgpe/oQzkLi0=";
-+    hash = "sha256-q2NaPMku1mwTHdhvi8xnWNcrBBXL7KOxMYd5g8cnWGU=";
-   };
- 
-   build-system = [ setuptools ];
+I was about to ask! :)
