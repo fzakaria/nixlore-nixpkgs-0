@@ -1,19 +1,17 @@
-From: "brightmeows" <brightmeows@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jportaudio: init at 0-unstable-2025-10-24
-Date: Sun, 07 Sep 2025 10:01:26 +0000
-Message-ID: <439674.c3263634538@nixpkgs.nixlore.dev>
-In-Reply-To: <439674@nixpkgs.nixlore.dev>
-References: <439674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: 20.15.1 -> 20.15.2
+Date: Sun, 07 Sep 2025 10:22:00 +0000
+Message-ID: <439904.r3194365583@nixpkgs.nixlore.dev>
+In-Reply-To: <439904@nixpkgs.nixlore.dev>
+References: <439904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439674#issuecomment-3263634538
-X-GitHub-Login: brightmeows
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439904#pullrequestreview-3194365583
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/java i think we might need your assistance here (cuz I don't like the explicit `cmake` and `make` calls)
+Approved.
 
-https://github.com/philburk/portaudio-java
-This is the references.
-It's there any replacement steps for this?
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
