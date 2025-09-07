@@ -1,33 +1,55 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc924Binary: drop
-Date: Sun, 07 Sep 2025 18:03:17 +0000
-Message-ID: <440976.c3263943548@nixpkgs.nixlore.dev>
-In-Reply-To: <440976@nixpkgs.nixlore.dev>
-References: <440976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-textobj-line: init at 2021-09-27
+Date: Sun, 07 Sep 2025 18:05:30 +0000
+Message-ID: <441002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440976#issuecomment-3263943548
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441002
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not sure if I fully know it either, but my understanding is:
+Comes with an override to properly depend on vim-textobj-user. Tested this branch with my nvim, and can confirm it functions, without needing to install `vim-textobj-user` as a dependency.
 
-* GHC 9.4.8 is the last GHC we can cross‐compile, for now. So we have no way of producing a GHC > 9.4.8 binary with a `hostPlatform` that we don’t already have a GHC for.
+## Things done
 
-* We can, in fact, cross‐compile GHC 9.4.8: I built an unregisterized GHC 9.4.8 that ran on RISC‐V while testing my recent changes, and that would at least try to compile programs via the C backend. (I did not set up enough binfmt machinery to confirm that it could, in fact, compile those programs, or that the compiled programs would run.)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-* For newer architectures like RISC‐V and LoongArch64, you’d need to either accept an unregisterized via‐C thing, or you’d need to backport proper support for the architecture to 9.4.8. ARM and PowerPC shouldn’t have this problem, as they were presumably reasonably well‐supported even in 9.4.8, with PowerPC even having a native code generator.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-* So, we can get Hydra to cross‐compile (a static build of?) GHC 9.4.8 for a prospective new platform, in the same way that Hydra will cross‐compile the `stdenv` bootstrap tools for such architectures.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-* Then we can do the same dance of getting the infra team to upload that to tarballs.nixos.org, and package it up as a native binary package for the architecture. (See e.g. https://github.com/NixOS/nixpkgs/pull/419955 and https://github.com/NixOS/nixpkgs/pull/423133.)
+---
 
-* Now we have a `ghc948Binary` package for the platform. As long as we can construct a bootstrap chain from a GHC version back to that, it can be built natively on the platform.
+Add a :+1: [reaction] to [pull requests you find important].
 
-This means that if we care about supporting a GHC version on a platform, and its bootstrap uses `ghc963Binary` and we don’t have a source‐based `ghc963` any more, then we have a problem, and would need to diverge and construct an alternative bootstrap path.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-IMO, given 9.4.8’s unique status at present, it makes sense to prefer it for bootstrap paths. Whether that should be by using the source‐based `ghc948` or by packaging a `ghc948Binary` in preference to a `ghc963Binary`, I don’t know.
-
-I don’t even use any of this stuff…
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441002
+base-commit: a9b869872876db9fe6c4f1d2498cdbab4bfbab2b
