@@ -1,17 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrcpy: 3.3.1 -> 3.3.2
-Date: Sun, 07 Sep 2025 04:17:16 +0000
-Message-ID: <440751.r3194176071@nixpkgs.nixlore.dev>
-In-Reply-To: <440751@nixpkgs.nixlore.dev>
-References: <440751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: 3.25.16 -> 3.27.0
+Date: Sun, 07 Sep 2025 04:18:01 +0000
+Message-ID: <440814.merged.1757218681@nixpkgs.nixlore.dev>
+In-Reply-To: <440814@nixpkgs.nixlore.dev>
+References: <440814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440751#pullrequestreview-3194176071
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440814
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Merged into master as 86a5ad6435a1ce6daeebc000b3b35ac129d2c8ca.
