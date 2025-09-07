@@ -1,17 +1,24 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Sun, 07 Sep 2025 21:08:05 +0000
-Message-ID: <441048.r3194596447@nixpkgs.nixlore.dev>
-In-Reply-To: <441048@nixpkgs.nixlore.dev>
-References: <441048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin: 9.7 -> 9.8
+Date: Sun, 07 Sep 2025 21:08:18 +0000
+Message-ID: <440887.c3264052444@nixpkgs.nixlore.dev>
+In-Reply-To: <440887@nixpkgs.nixlore.dev>
+References: <440887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194596447
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440887#issuecomment-3264052444
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-440887-to-release-25.05 origin/release-25.05
+cd .worktree/backport-440887-to-release-25.05
+git switch --create backport-440887-to-release-25.05
+git cherry-pick -x 81441f923c876229444a2d179bed6820a121ea03
+```
