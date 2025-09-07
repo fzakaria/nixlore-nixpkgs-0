@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AaronVerDow" <AaronVerDow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] maintainers: remove federicoschonborn (third time's the charm!)
-Date: Sun, 07 Sep 2025 19:19:40 +0000
-Message-ID: <441011.c3263986024@nixpkgs.nixlore.dev>
-In-Reply-To: <441011@nixpkgs.nixlore.dev>
-References: <441011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] huestacean: init at 2.6
+Date: Sun, 07 Sep 2025 19:19:56 +0000
+Message-ID: <441017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441011#issuecomment-3263986024
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441017
+X-GitHub-Login: AaronVerDow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Huestacean can sync the desktop screen with Philips Hue lights. This is an old program, but it's the only solution for Hue Sync from Linux that I'm aware of, and it still works.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-441011-to-release-25.05 origin/release-25.05
-cd .worktree/backport-441011-to-release-25.05
-git switch --create backport-441011-to-release-25.05
-git cherry-pick -x 9e2cbbfbf7f6b37fd0ed6028e076a8e86d7382a5 fc7db8ff3e70090f3451e8e505db6557d931d167 772e603ae90a66fc8521f6fce8d7aa267a53b0d1 3b62ff91df83af5f5cb6b2184ecc89dd3b999c76 0df17a71611a53898bfbfb68a10cbba9311ff845 2c5b8457d2dd4d7d684d3a7e00eefc168e8cfaf5 3e88759063030071886b8775a09e18d7b81817a1 135bca15a7e226b25cb7f0d9acf38983ffa0686c 4b24e00383ee5264815b09688c1b2d9750ac5c24 903c309ab4ec535830f49a274b9916ced32bcb81
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441017
+base-commit: 94b167fcfb035c20f8c651901a5f61c0fef93716
