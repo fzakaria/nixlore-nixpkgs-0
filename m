@@ -1,15 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin: 9.7 -> 9.8
-Date: Sun, 07 Sep 2025 21:45:12 +0000
-Message-ID: <440887.c3264088576@nixpkgs.nixlore.dev>
-In-Reply-To: <440887@nixpkgs.nixlore.dev>
-References: <440887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Sun, 07 Sep 2025 21:49:42 +0000
+Message-ID: <441048.r3194618716@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440887#issuecomment-3264088576
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194618716
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport in #441037
+Approved.
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
