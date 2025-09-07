@@ -1,54 +1,27 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krename: re-init at 5.0.60
-Date: Sun, 07 Sep 2025 14:24:14 +0000
-Message-ID: <440935.rc2328706455@nixpkgs.nixlore.dev>
-In-Reply-To: <440935.patch.6fb4f94696df@nixpkgs.nixlore.dev>
-References: <440935@nixpkgs.nixlore.dev> <440935.patch.6fb4f94696df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/63] COSMIC Beta
+Date: Sun, 07 Sep 2025 14:24:25 +0000
+Message-ID: <440950.rc2328706545@nixpkgs.nixlore.dev>
+In-Reply-To: <440950.patch.a3b4bdbb8481@nixpkgs.nixlore.dev>
+References: <440950@nixpkgs.nixlore.dev> <440950.patch.a3b4bdbb8481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440935#discussion_r2328706455
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950#discussion_r2328706545
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krename/package.nix b/pkgs/by-name/kr/krename/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/by-name/co/cosmic-initial-setup/package.nix b/pkgs/by-name/co/cosmic-initial-setup/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +
-> +    rev = "5ad5f5a1f0a1c7573fa1b872a1472dec96fe0dd7";
-> +    hash = "sha256-fGNiIGGq10F71wh37aKDB7Q3fCxSXqttg/176LH3nVM=";
+> +    repo = "cosmic-initial-setup";
+> +    rev = "fb6b147a847cbfc732b292034fd5f91e6246ddc2";
+> +    hash = "sha256-bw6WOha3RCc4iNANId3YkNPMpGXxpWZPb/cQf6foAPE=";
 > +  };
 > +
-> +  buildInputs = with kdePackages; [
-> +    exiv2
-> +    podofo
+> +  cargoHash = "sha256-Q0shfFWRXc7zeHMP+Ruy5u3hW6daP3e7eGOz2OcUhxU=";
+> +
+> +  # Disable cargo-auditable to work around a build failure.
 
-I would recommend upgrading podofo to latest supported lts
-```suggestion
-  podofo_0_10,
-}:
-
-stdenv.mkDerivation (finalAttrs: {
-  pname = "krename";
-  version = "5.0.60";
-
-  # For when the next stable release is made
-  # src = fetchurl {
-  #   url = "mirror://kde/stable/krename/${version}/src/krename-${finalAttrs.version}.tar.xz";
-  #   hash = "sha256-sjxgp93Z9ttN1/VaxV/MqKVY+miq+PpcuJ4er2kvI+0=";
-  # };
-
-  src = fetchFromGitLab {
-    domain = "invent.kde.org";
-    owner = "utilities";
-    repo = "krename";
-
-    rev = "5ad5f5a1f0a1c7573fa1b872a1472dec96fe0dd7";
-    hash = "sha256-fGNiIGGq10F71wh37aKDB7Q3fCxSXqttg/176LH3nVM=";
-  };
-
-  buildInputs = with kdePackages; [
-    exiv2
-    podofo_0_10
-```
+In the same comment, could you explain _why_ the build fails and cargo-auditable is disabled?
