@@ -1,44 +1,35 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] perlPackages.Test2Harness: 1.000155 -> 1.000161
-Date: Sun, 07 Sep 2025 09:53:05 +0000
-Message-ID: <440860.patch.0b328d0f4df6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] perlPackages.NetAmazonS3: apply patch from upstream to fix test suite
+Date: Sun, 07 Sep 2025 09:53:06 +0000
+Message-ID: <440860.patch.025b4296b255@nixpkgs.nixlore.dev>
 In-Reply-To: <440860@nixpkgs.nixlore.dev>
 References: <440860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440860/commits/0b328d0f4df6cc51bc41d639cc9eeeab019753e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440860/commits/025b4296b2558c707b0242bb269a9d6cb9e6127d
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 564c9c4a9e49..c4c7525ad9b9 100644
+index c4c7525ad9b9..3524d153ba92 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -33178,10 +33178,10 @@ with self;
- 
-   Test2Harness = buildPerlPackage {
-     pname = "Test2-Harness";
--    version = "1.000155";
-+    version = "1.000161";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/E/EX/EXODIST/Test2-Harness-1.000155.tar.gz";
--      hash = "sha256-Hvi/euDKALaHu24RXzq4yVBI5ICsmuUylzabxpSkc4s=";
-+      url = "mirror://cpan/authors/id/E/EX/EXODIST/Test2-Harness-1.000161.tar.gz";
-+      hash = "sha256-SXO3mx7tUwVxXuc9itySNtp5XH1AkNg7FQ6hMc1ltBQ=";
+@@ -24996,6 +24996,12 @@ with self;
+       url = "mirror://cpan/authors/id/B/BA/BARNEY/Net-Amazon-S3-0.991.tar.gz";
+       hash = "sha256-+3r4umSUjRo/MdgJ13EFImiA8GmYrH8Rn4JITmijI9M=";
      };
- 
-     checkPhase = ''
-@@ -35135,7 +35135,6 @@ with self;
-     };
-   };
- 
--
-   TestSnapshot = buildPerlPackage {
-     pname = "Test-Snapshot";
-     version = "0.06";
++    patches = [
++      (fetchpatch {
++        url = "https://github.com/rustyconover/net-amazon-s3/commit/233cb0f2812c4f71b4fecd4058dbf34fe8d6824d.patch";
++        hash = "sha256-lVx1CoAFY37KIkDdl2Inqb16aZ9D0lXt475/7LyjOLM=";
++      })
++    ];
+     buildInputs = [
+       TestDeep
+       TestException
