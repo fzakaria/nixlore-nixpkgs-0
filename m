@@ -1,25 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
-Date: Sun, 07 Sep 2025 09:09:18 +0000
-Message-ID: <440410.c3263608809@nixpkgs.nixlore.dev>
-In-Reply-To: <440410@nixpkgs.nixlore.dev>
-References: <440410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
+Date: Sun, 07 Sep 2025 09:20:56 +0000
+Message-ID: <440273.rc2328591254@nixpkgs.nixlore.dev>
+In-Reply-To: <440273.rc2326749011@nixpkgs.nixlore.dev>
+References: <440273@nixpkgs.nixlore.dev> <440273.rc2326749011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3263608809
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2328591254
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also bootstrapped x86_64-darwin and i686-linux successfully for both 9.8.4 and 9.10.2.
+> diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
+> @@ -149,7 +142,7 @@ stdenv.mkDerivation (
+>      ++ lib.optionals (lib.versionAtLeast release_version "18" && enableManpages) [
+>        python3.pkgs.myst-parser
+>      ]
+> -    ++ lib.optionals (lib.versionAtLeast release_version "14") [
+> +    ++ [
+>        ninja
+>      ];
 
-Ah, I need to correct myself - I misremembered which build I started yesterday. x86_64-darwin works fine, yes.
-
-But i686-linux fails to build this way. The build I ran last was on the commit before, to confirm it worked there. It does. But with this change, it now fails to build hadrian with:
-```
-<no location info>: error:
-    duplicate label L7133701809754965257 in graph
-CallStack (from HasCallStack):
-  error, called at compiler/GHC/Cmm/Dataflow/Graph.hs:70:13 in ghc-9.8.4-9e4c:GHC.Cmm.Dataflow.Graph
-```
+Yeah, I saw those, and that sort of thing is the reason I try in reviews of rebuild-avoiding PRs to get a commitment to cleaning them up on staging as soon as the PR makes its way there.  Admittedly the situation is a bit different here though, where a lot of them are being removed as well, and there's a legitimate reason to aim for 0 rebuilds, rather than just impatience.
