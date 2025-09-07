@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ooniprobe-cli: 3.26.0 -> 3.27.0
-Date: Sun, 07 Sep 2025 00:09:09 +0000
-Message-ID: <440617.merged.1757203749@nixpkgs.nixlore.dev>
-In-Reply-To: <440617@nixpkgs.nixlore.dev>
-References: <440617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ffmpeg-progress-yield: fix build on Darwin
+Date: Sun, 07 Sep 2025 00:20:15 +0000
+Message-ID: <440714.c3263306207@nixpkgs.nixlore.dev>
+In-Reply-To: <440714@nixpkgs.nixlore.dev>
+References: <440714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440617
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440714#issuecomment-3263306207
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38c4f0e41050b86b581ef230dede92cd1ae99400.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5842
