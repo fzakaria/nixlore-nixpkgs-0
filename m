@@ -1,15 +1,15 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: ovpn-dco
-Date: Sun, 07 Sep 2025 05:14:05 +0000
-Message-ID: <440466.c3263483248@nixpkgs.nixlore.dev>
-In-Reply-To: <440466@nixpkgs.nixlore.dev>
-References: <440466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fiddler-everywhere: 7.2.0 -> 7.3.0
+Date: Sun, 07 Sep 2025 05:26:33 +0000
+Message-ID: <440375.c3263497850@nixpkgs.nixlore.dev>
+In-Reply-To: <440375@nixpkgs.nixlore.dev>
+References: <440375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440466#issuecomment-3263483248
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440375#issuecomment-3263497850
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe it makes sense to patch openvpn3 to use "ovpn"? 🤔
+@NixOS/nixpkgs-merge-bot merge
