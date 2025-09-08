@@ -1,19 +1,22 @@
-From: "neingeist" <neingeist@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tailscale: Build failure with portlist tests on NixOS 25.05 - "seek /proc/net/tcp: illegal seek"
-Date: Mon, 08 Sep 2025 11:21:58 +0000
-Message-ID: <438765.c3265837380@nixpkgs.nixlore.dev>
-In-Reply-To: <438765@nixpkgs.nixlore.dev>
-References: <438765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiwix: update qt5 to qt6
+Date: Mon, 08 Sep 2025 12:21:51 +0000
+Message-ID: <438901.rc2330077151@nixpkgs.nixlore.dev>
+In-Reply-To: <438901.patch.edcb807891c7@nixpkgs.nixlore.dev>
+References: <438901@nixpkgs.nixlore.dev> <438901.patch.edcb807891c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438765#issuecomment-3265837380
-X-GitHub-Login: neingeist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438901#discussion_r2330077151
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is disabling the tests a no-go? It builds without passing the test suite, and as far as I'm able to see it works well on my end. That'd give us a bit of time to resolve the kernel issues, since I expect those to be a lot slower than patching the tailscale package.
+> diff --git a/pkgs/applications/misc/kiwix/default.nix b/pkgs/applications/misc/kiwix/default.nix
+> @@ -35,6 +36,7 @@ mkDerivation rec {
+>      qtwebengine
+>      qtsvg
+>      qtimageformats
+> +    wrapQtAppsHook
 
-@marienz mentioned [here](https://github.com/NixOS/nixpkgs/issues/438765#issuecomment-3239816312) that it's affecting real code (which you may use or not).
-
-That's why I just downgraded the kernel for now, but @philiptaron also posted the correct kernel patch configuration. Both workarounds/fixes here: https://github.com/tailscale/tailscale/issues/16966#issuecomment-3246030218
+This should be in `nativeBuildInputs`, according to the manual.
