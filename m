@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cli: 1.6.7 -> 1.6.8
-Date: Mon, 08 Sep 2025 15:50:50 +0000
-Message-ID: <435956.merged.1757346650@nixpkgs.nixlore.dev>
-In-Reply-To: <435956@nixpkgs.nixlore.dev>
-References: <435956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-script-exporter: switch to maintained fork
+Date: Mon, 08 Sep 2025 19:46:40 +0000
+Message-ID: <435767.rc2331206597@nixpkgs.nixlore.dev>
+In-Reply-To: <435767.patch.4a80d0038783@nixpkgs.nixlore.dev>
+References: <435767@nixpkgs.nixlore.dev> <435767.patch.4a80d0038783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435956
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435767#discussion_r2331206597
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21b77f19fc75b5097a542133f57b1a59306d9528.
+> diff --git a/pkgs/servers/monitoring/prometheus/script-exporter.nix b/pkgs/servers/monitoring/prometheus/script-exporter.nix
+> @@ -4,26 +4,36 @@
+> [...]
+>  }:
+> -
+>  buildGoModule rec {
+> +  subPackages = [ "cmd" ];
+> +  postInstall = ''
+> +    mv $out/bin/cmd $out/bin/script_exporter
+> +  '';
+> +
+
+It would be nice to preserve some more standard ordering where pname and version at the top, then src and then the rest in roughly they order they are being required.
