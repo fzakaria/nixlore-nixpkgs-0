@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nipsy" <nipsy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: enable hardware video decode & improve wayland experience.
-Date: Mon, 08 Sep 2025 12:44:33 +0000
-Message-ID: <432832.r3196361957@nixpkgs.nixlore.dev>
-In-Reply-To: <432832@nixpkgs.nixlore.dev>
-References: <432832@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox-GuestAdditions: VMSVGA broken again in unstable
+Date: Mon, 08 Sep 2025 16:19:03 +0000
+Message-ID: <432883.c3267041340@nixpkgs.nixlore.dev>
+In-Reply-To: <432883@nixpkgs.nixlore.dev>
+References: <432883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432832#pullrequestreview-3196361957
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432883#issuecomment-3267041340
+X-GitHub-Login: nipsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use the standard pattern as seen eg here https://github.com/NixOS/nixpkgs/blob/a421ac6595024edcfbb1ef950a3712b89161c359/pkgs/applications/audio/plexamp/default.nix#L33
+> I assume this would mean that there'd be no fix for [#396378](https://github.com/NixOS/nixpkgs/issues/396378) in NixOS 25.11?
+
+I'm assuming this driver will be removed at some point since it looks like the underlying feature set on which it depends to function correctly was removed entirely from Mesa.  But that's just my interpretation of things.  I'm not speaking from any source of truth on the matter.
