@@ -1,55 +1,42 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solaar: fix /usr/bin/getfacl path
-Date: Mon, 08 Sep 2025 21:53:53 +0000
-Message-ID: <441314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solaar: fix /usr/bin/getfacl path
+Date: Mon, 08 Sep 2025 21:53:54 +0000
+Message-ID: <441314.patch.41f34ef183f1@nixpkgs.nixlore.dev>
+In-Reply-To: <441314@nixpkgs.nixlore.dev>
+References: <441314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441314/commits/41f34ef183f1dbcabbae23a71b59dbea28e0cea2
 X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/so/solaar/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-cc @spinus @ysndr @oxalica
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441314
-base-commit: d07d03d0bbe235eb05a30ecbe95ce8ca994cb1aa
+diff --git a/pkgs/by-name/so/solaar/package.nix b/pkgs/by-name/so/solaar/package.nix
+index f48f559fd9ee..444b039d00ee 100644
+--- a/pkgs/by-name/so/solaar/package.nix
++++ b/pkgs/by-name/so/solaar/package.nix
+@@ -9,6 +9,7 @@
+   libappindicator,
+   librsvg,
+   udevCheckHook,
++  acl,
+ }:
+ 
+ # Although we copy in the udev rules here, you probably just want to use
+@@ -62,6 +63,11 @@ python3Packages.buildPythonApplication rec {
+     pytest-cov-stub
+   ];
+ 
++  preConfigure = ''
++    substituteInPlace lib/solaar/listener.py \
++      --replace-fail /usr/bin/getfacl "${lib.getExe' acl "getfacl"}"
++  '';
++
+   # the -cli symlink is just to maintain compabilility with older versions where
+   # there was a difference between the GUI and CLI versions.
+   postInstall = ''
