@@ -1,25 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
-Date: Mon, 08 Sep 2025 11:27:18 +0000
-Message-ID: <440273.rc2329957368@nixpkgs.nixlore.dev>
-In-Reply-To: <440273.rc2326754089@nixpkgs.nixlore.dev>
-References: <440273@nixpkgs.nixlore.dev> <440273.rc2326754089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-sdk-crypto-nodejs: 0.3.0-beta.1 -> 0.4.0-beta.1, matrix-hookshot: 7.0.0 -> 7.1.0
+Date: Mon, 08 Sep 2025 11:28:12 +0000
+Message-ID: <440406.rc2329959334@nixpkgs.nixlore.dev>
+In-Reply-To: <440406.patch.2a8ca4b1f99c@nixpkgs.nixlore.dev>
+References: <440406@nixpkgs.nixlore.dev> <440406.patch.2a8ca4b1f99c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2329957368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440406#discussion_r2329959334
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/update.sh b/pkgs/development/compilers/llvm/update.sh
-> @@ -20,36 +20,10 @@ sed -Ei \
+> diff --git a/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix b/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
+> @@ -12,18 +12,18 @@
+> [...]
+> +  version = "0.4.0-beta.1";
 >  
->  readonly ATTRSET="llvmPackages_$VERSION_MAJOR"
->  
-> -if [ "$VERSION_MAJOR" -ge "14" ]; then
-> -  readonly SOURCES=(
-> -    "llvm.monorepoSrc"
-> -  )
+>    src = fetchFromGitHub {
+>      owner = "matrix-org";
+>      repo = "matrix-rust-sdk-crypto-nodejs";
+> -    rev = "f74a37e9c8f5af005119464a3501346b8c22695f";
+> -    hash = "sha256-QHKFD9PPUXMb78GjSabk3vWnd5DIhTjtBZL8e/Tuw0g=";
+> +    rev = "v0.4.0-beta.1";
 
-I'm still confused, sorry. Previously, we included lots of extra sources for all versions other than 13, including later ones.  The 12 drop removes those, even though they affect versions _later_ than 13 as well.  If it was wrong to ever do that for versions _later_ than 13, as opposed to earlier, it's confusing for that change to be made in the 12 drop commit without additional explanation, so maybe you could clean this up in between the 12 drop and the 13 drop?
+We usually do `v${version}` (or the `finalAttrs` equivalent) for this.
