@@ -1,76 +1,59 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 10.0.1 -> 11.0.0
-Date: Mon, 08 Sep 2025 13:01:30 +0000
-Message-ID: <441203.patch.5d00faa52ace@nixpkgs.nixlore.dev>
-In-Reply-To: <441203@nixpkgs.nixlore.dev>
-References: <441203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] maintainers/scripts/haskell/exclude.nu: init
+Date: Mon, 08 Sep 2025 13:03:38 +0000
+Message-ID: <441204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441203/commits/5d00faa52aced6d73efabfc0f4ff10476b3d882a
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441204
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v11.0.0
----
- doc/release-notes/rl-2511.section.md       |  2 ++
- pkgs/by-name/fo/forgejo-runner/package.nix | 10 +++++-----
- 2 files changed, 7 insertions(+), 5 deletions(-)
+This script populates `excluded.yaml`, which allows hackage2nix to skip generating expressions for many old packages.
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index dfb1f4e5e593..06518be33754 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -162,6 +162,8 @@
- 
- - `meta.mainProgram`: Changing this `meta` entry can lead to a package rebuild due to being used to determine the `NIX_MAIN_PROGRAM` environment variable.
- 
-+- `forgejo-runner`: The upgrade to version 11 brings a license change from MIT to GPLv3-or-later.
-+
- - `lisp-modules` were brought in sync with the [June 2025 Quicklisp release](http://blog.quicklisp.org/2025/07/june-2025-quicklisp-dist-now-available.html).
- 
- - `ffmpeg_8`, `ffmpeg_8-headless`, and `ffmpeg_8-full` have been added. The default version of FFmpeg remains ffmpeg_7 for now, though this may change before release.
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 499c58eaf8e5..e0d645412580 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -41,17 +41,17 @@ let
- in
- buildGoModule rec {
-   pname = "forgejo-runner";
--  version = "10.0.1";
-+  version = "11.0.0";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-p9inpt3v5KnKWdkkr2viL3KxN2fawesjaziyl2QsYko=";
-+    hash = "sha256-R4YQHU1ZYLO45hLJPgXb6HUiQ8nuC6oyN1blPJ1hUs8=";
-   };
- 
--  vendorHash = "sha256-/LoNiNgUCFDW/nlqiDXvr2m0UwFNtyOewGmd1F35YEg=";
-+  vendorHash = "sha256-IWlovmpnnQlP4J/eRkiOgmGyZR6uvBwfRzwW3Ui9dWE=";
- 
-   # See upstream Makefile
-   # https://code.forgejo.org/forgejo/runner/src/branch/main/Makefile
-@@ -63,7 +63,7 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X code.forgejo.org/forgejo/runner/v9/internal/pkg/ver.version=${src.rev}"
-+    "-X code.forgejo.org/forgejo/runner/v11/internal/pkg/ver.version=${src.rev}"
-   ];
- 
-   checkFlags = [
-@@ -94,7 +94,7 @@ buildGoModule rec {
-     description = "Runner for Forgejo based on act";
-     homepage = "https://code.forgejo.org/forgejo/runner";
-     changelog = "https://code.forgejo.org/forgejo/runner/releases/tag/${src.rev}";
--    license = licenses.mit;
-+    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [
-       adamcstephens
-       emilylange
+The script uses a very simple logic right now. Any packages that is both broken and has not been updated for 5 years on hackage, is filtered out entirely. An exception is made for packages which are listed in the current Stackage snapshot as well - these are kept, otherwise hackage2nix will complain, because it can't deal with the constraints on these packages.
+
+This does not look at reverse dependencies, so will very likely in changes to hackage-packages.nix, where some packages that are still left in the set are passed `null` for their removed dependencies\*. I'd argue that this is not a problem per se: These packages were transitively broken before and would now fail to build because of *missing* dependencies if anyone tried to resurrect them. As part of fixing these packages, the contributor would have to fix that dependency anyway, they'd now need to remove it from the exclusion list to do so.
+
+Not considering reverse dependencies makes the logic considerably simpler.
+
+Another thing this does not consider is when an already excluded package is resurrected on hackage, i.e. gets a new upload. This is left out for now on purpose - should we hit these cases more often, we can still write a script to automate removal from this list as well.
+
+Only works with cabal2nix-unstable pointing at https://github.com/NixOS/cabal2nix/pull/667.
+
+\* The affected packages were marked broken again in a second commit.
+
+Some stats:
+- 7932 broken packages removed
+- 298,823 lines removed (40% of hackage-packages.nix)
+- 7.1 MB repo size reduction (hackage-packages.nix: 16MB -> 8.9MB)
+
+cc @emilazy for the diffstat - and the fun!
+
+## Things done
+
+- [x] Still need to understand rebuilds. Should be 0 now, except the package list.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441204
+base-commit: a2b056bb250f5e866ff89bdf0b850f7d5467197c
