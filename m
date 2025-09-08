@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/services.dictd: init gcide at 0.54
-Date: Mon, 08 Sep 2025 13:02:56 +0000
-Message-ID: <427615.rc2330184620@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 13:03:21 +0000
+Message-ID: <427615.rc2330185616@nixpkgs.nixlore.dev>
 In-Reply-To: <427615.patch.5bcba685c2f5@nixpkgs.nixlore.dev>
 References: <427615@nixpkgs.nixlore.dev> <427615.patch.5bcba685c2f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#discussion_r2330184620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#discussion_r2330185616
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/dict/gcide/default.nix b/pkgs/servers/dict/gcide/default.nix
 > @@ -0,0 +1,106 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    autoreconfHook
-> +    bison
-> +    dict
-> +    flex
-> +  ];
+> +      s/${_major_debver}/${version}/ ;
+> +    }" scan.l;
+> +  '';
 > +
-> +  prePatch = ''
+> +  buildPhase = ''
+> +    make;
+> +
+> +    ## Do the conversion explicitly, instead of `make db', to account for all
 
 ```suggestion
-  postPatch = ''
+  postBuild = ''
+    ## Do the conversion explicitly, instead of `make db', to account for all
 ```
-otherwise we break patches
+Or where does that fail?
