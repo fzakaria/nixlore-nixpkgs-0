@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ollama: 0.11.4 -> 0.11.7
-Date: Mon, 08 Sep 2025 13:30:38 +0000
-Message-ID: <441208.patch.5fffc5210850@nixpkgs.nixlore.dev>
-In-Reply-To: <441208@nixpkgs.nixlore.dev>
-References: <441208@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] ci/eval/attrpaths: update cross stdenvs
+Date: Mon, 08 Sep 2025 13:30:39 +0000
+Message-ID: <441207.patch.e654129e96cf@nixpkgs.nixlore.dev>
+In-Reply-To: <441207@nixpkgs.nixlore.dev>
+References: <441207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441208/commits/5fffc5210850b389a0fed0a13bba74831827e7bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/e654129e96cf81fc8876c86174de2bb765562bca
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9fe3a2ac3ada7db4d0859d27b8a4ec97a1526a63)
----
- pkgs/by-name/ol/ollama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`pkgsArocc` and `pkgsZig` had been added to `release.nix`, so should be
+listed here as well.
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index b05ca97d35a1..a8f4838c1f87 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -117,13 +117,13 @@ in
- goBuild (finalAttrs: {
-   pname = "ollama";
-   # don't forget to invalidate all hashes each update
--  version = "0.11.4";
-+  version = "0.11.7";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-joIA/rH8j+SJH5EVMr6iqKLve6bkntPQM43KCN9JTZ8=";
-+    hash = "sha256-rSKuLdfbmAyGTkhfdE9GuywuQweeA5WfNwP/wGMN4So=";
+(cherry picked from commit 81041001012392d916f7d5daec17695b48bdb3e9)
+---
+ ci/eval/attrpaths.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/ci/eval/attrpaths.nix b/ci/eval/attrpaths.nix
+index 8ebc822ccb0d..6938e5dfe3cb 100644
+--- a/ci/eval/attrpaths.nix
++++ b/ci/eval/attrpaths.nix
+@@ -50,13 +50,20 @@ let
    };
  
-   vendorHash = "sha256-SlaDsu001TUW+t9WRp7LqxUSQSGDF1Lqu9M1bgILoX4=";
+   paths = [
+-    # I am not entirely sure why these three packages end up in
+-    # the Hydra jobset.  But they do, and they don't meet the
+-    # criteria above, so at the moment they are special-cased.
++    # Some of the following are based on variants, which are disabled with `attrNamesOnly = true`.
++    # Until these have been removed from release.nix / hydra, we manually add them to the list.
+     [
+       "pkgsLLVM"
+       "stdenv"
+     ]
++    [
++      "pkgsArocc"
++      "stdenv"
++    ]
++    [
++      "pkgsZig"
++      "stdenv"
++    ]
+     [
+       "pkgsStatic"
+       "stdenv"
