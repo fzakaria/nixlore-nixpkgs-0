@@ -1,15 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acct: repair buffer overflow with dump-acct
-Date: Mon, 08 Sep 2025 01:09:16 +0000
-Message-ID: <439249.merged.1757293756@nixpkgs.nixlore.dev>
-In-Reply-To: <439249@nixpkgs.nixlore.dev>
-References: <439249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: build with --enable-default-pie configure option
+Date: Mon, 08 Sep 2025 04:33:20 +0000
+Message-ID: <439314.c3264562619@nixpkgs.nixlore.dev>
+In-Reply-To: <439314@nixpkgs.nixlore.dev>
+References: <439314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439249
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439314#issuecomment-3264562619
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eaac9afb2b6f78879afeb20988ce8eb58dfc8c4.
+So is the thinking that the existing instances of `hardeningDisable = [ "pie" ];` were required when we were injecting a flag, because `-no-pie` wouldn’t work, but that doing it this way makes them all work because they’re already trying to pass `-no-pie`?
