@@ -1,15 +1,22 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pyrefly_0.28.1_=E2=86=92_0.31.0?=
-Date: Mon, 08 Sep 2025 04:00:51 +0000
-Message-ID: <441096.c3264502960@nixpkgs.nixlore.dev>
-In-Reply-To: <441096@nixpkgs.nixlore.dev>
-References: <441096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taplo: add shell completions
+Date: Mon, 08 Sep 2025 04:05:50 +0000
+Message-ID: <441089.rc2329085069@nixpkgs.nixlore.dev>
+In-Reply-To: <441089.rc2329069743@nixpkgs.nixlore.dev>
+References: <441089@nixpkgs.nixlore.dev> <441089.rc2329069743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441096#issuecomment-3264502960
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441089#discussion_r2329085069
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was waiting for the autoupdate bot. It has indeed been a while. I'll update it manually ig.
+> diff --git a/pkgs/by-name/ta/taplo/package.nix b/pkgs/by-name/ta/taplo/package.nix
+> @@ -29,6 +31,13 @@ rustPlatform.buildRustPackage rec {
+>  
+>    buildFeatures = lib.optional withLsp "lsp";
+>  
+> +  postInstall = ''
+
+Thank you for the review. I have implemented this.
