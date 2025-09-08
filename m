@@ -1,31 +1,42 @@
 From: "NAHO" <90870942+trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/firmware: simplify hardware.enableAllFirmware assertion condition
-Date: Mon, 08 Sep 2025 15:55:24 +0000
-Message-ID: <441240.patch.8f1b798f6a2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/firmware: mention enableAllFirmware including unfree packages
+Date: Mon, 08 Sep 2025 15:55:25 +0000
+Message-ID: <441240.patch.aa047cc668e9@nixpkgs.nixlore.dev>
 In-Reply-To: <441240@nixpkgs.nixlore.dev>
 References: <441240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441240/commits/8f1b798f6a2d53e153703a439f7d2fe80935df85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441240/commits/aa047cc668e925fe6dbc8c4e5b166ff07fc0c038
 X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/all-firmware.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/hardware/all-firmware.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
-index 0b946052b9d3..152b750edd08 100644
+index 152b750edd08..3fea8fec4475 100644
 --- a/nixos/modules/hardware/all-firmware.nix
 +++ b/nixos/modules/hardware/all-firmware.nix
-@@ -76,7 +76,7 @@ in
-     (lib.mkIf cfg.enableAllFirmware {
-       assertions = [
-         {
--          assertion = !cfg.enableAllFirmware || pkgs.config.allowUnfree;
-+          assertion = cfg.enableAllFirmware -> pkgs.config.allowUnfree;
-           message = ''
-             the list of hardware.enableAllFirmware contains non-redistributable licensed firmware files.
-               This requires nixpkgs.config.allowUnfree to be true.
+@@ -36,7 +36,18 @@ in
+ 
+   options = {
+ 
+-    hardware.enableAllFirmware = lib.mkEnableOption "all firmware regardless of license";
++    hardware.enableAllFirmware = lib.mkOption {
++      default = false;
++      example = true;
++
++      description = ''
++        Whether to enable all firmware, including [unfree packages that must be explictly allowed](https://nixos.org/manual/nixpkgs/unstable/#sec-allow-unfree).
++
++        Alternatively, use the {option}`hardware.enableRedistributableFirmware` option.
++      '';
++
++      type = lib.types.bool;
++    };
+ 
+     hardware.enableRedistributableFirmware =
+       lib.mkEnableOption "firmware with a license allowing redistribution"
