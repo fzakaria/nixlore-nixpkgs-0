@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Stinjul" <Stinjul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mplhep: unbreak disabledTests
-Date: Mon, 08 Sep 2025 20:40:07 +0000
-Message-ID: <439655.merged.1757364007@nixpkgs.nixlore.dev>
-In-Reply-To: <439655@nixpkgs.nixlore.dev>
-References: <439655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kclvm: fix build
+Date: Mon, 08 Sep 2025 21:59:11 +0000
+Message-ID: <439686.c3268161060@nixpkgs.nixlore.dev>
+In-Reply-To: <439686@nixpkgs.nixlore.dev>
+References: <439686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439655
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439686#issuecomment-3268161060
+X-GitHub-Login: Stinjul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e81633cb65cc64d20d014973eefc3aa059584d3c.
+Hi, could you also apply this fix to kcl-language-server?
+It's built from the same repo as kclvm so I'm assuming it needs the same changes.
