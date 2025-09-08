@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fauxmight" <fauxmight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_latest.systemtap: 5.2 -> 5.3
-Date: Wed, 03 Sep 2025 12:17:13 +0000
-Message-ID: <426769.merged.1756901833@nixpkgs.nixlore.dev>
-In-Reply-To: <426769@nixpkgs.nixlore.dev>
-References: <426769@nixpkgs.nixlore.dev>
+Subject: Re: webull-desktop: Various UI glitches
+Date: Mon, 08 Sep 2025 22:33:47 +0000
+Message-ID: <426675.c3268247143@nixpkgs.nixlore.dev>
+In-Reply-To: <426675@nixpkgs.nixlore.dev>
+References: <426675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426675#issuecomment-3268247143
+X-GitHub-Login: fauxmight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6b4399190a05a9830f302ce3d5a3688c8fd42eea.
+@musjj I do not have a fix for this issue. I see exactly the symptoms you describe but I have not nailed down what dependency (I agree that this is the likely cause) is missing.
