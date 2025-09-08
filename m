@@ -1,15 +1,68 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] ollama: 0.11.4 -> 0.11.10
-Date: Mon, 08 Sep 2025 13:44:41 +0000
-Message-ID: <441208.merged.1757339081@nixpkgs.nixlore.dev>
-In-Reply-To: <441208@nixpkgs.nixlore.dev>
-References: <441208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_cron: 1.6.6 -> 1.6.7
+Date: Mon, 08 Sep 2025 13:54:00 +0000
+Message-ID: <441198.c3266450369@nixpkgs.nixlore.dev>
+In-Reply-To: <441198@nixpkgs.nixlore.dev>
+References: <441198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441208
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441198#issuecomment-3266450369
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as f11c2a7b613c361e250d60d7016c8725e2bb3bc3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441198`
+Commit: `c83177793e569fd1cb58db09f1fd9a7e22106f77`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_cron
+- postgresql14Packages.pg_cron
+- postgresql15Packages.pg_cron
+- postgresql16Packages.pg_cron
+- postgresqlPackages.pg_cron (postgresql17Packages.pg_cron)
+- postgresql18Packages.pg_cron
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_cron
+- postgresql14Packages.pg_cron
+- postgresql15Packages.pg_cron
+- postgresql16Packages.pg_cron
+- postgresqlPackages.pg_cron (postgresql17Packages.pg_cron)
+- postgresql18Packages.pg_cron
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_cron
+- postgresql14Packages.pg_cron
+- postgresql15Packages.pg_cron
+- postgresql16Packages.pg_cron
+- postgresqlPackages.pg_cron (postgresql17Packages.pg_cron)
+- postgresql18Packages.pg_cron
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_cron
+- postgresql14Packages.pg_cron
+- postgresql15Packages.pg_cron
+- postgresql16Packages.pg_cron
+- postgresqlPackages.pg_cron (postgresql17Packages.pg_cron)
+- postgresql18Packages.pg_cron
