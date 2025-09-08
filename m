@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.*: only set LANG if necessary
-Date: Mon, 08 Sep 2025 23:52:09 +0000
-Message-ID: <440746.closed.1757375529@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 23:52:10 +0000
+Message-ID: <440746.reopened.1757375530@nixpkgs.nixlore.dev>
 In-Reply-To: <440746@nixpkgs.nixlore.dev>
 References: <440746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
