@@ -1,27 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib: Add splicing utilities
-Date: Sun, 07 Sep 2025 12:27:38 +0000
-Message-ID: <426889.rc2328663490@nixpkgs.nixlore.dev>
-In-Reply-To: <426889.patch.7ba464154f85@nixpkgs.nixlore.dev>
-References: <426889@nixpkgs.nixlore.dev> <426889.patch.7ba464154f85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contact: init at 1.3.16
+Date: Mon, 08 Sep 2025 09:26:42 +0000
+Message-ID: <427048.c3265399043@nixpkgs.nixlore.dev>
+In-Reply-To: <427048@nixpkgs.nixlore.dev>
+References: <427048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426889#discussion_r2328663490
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427048#issuecomment-3265399043
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -4432,4 +4432,82 @@ runTests {
-> [...]
-> +    };
-> +    expected = {
-> +      buildBuild = "buildBuild";
-> +      buildHost = "buildHost";
-> +      buildTarget = "buildTarget";
-> +      hostHost = "hostHost";
-> +      hostTarget = "hostTarget";
-> +      targetTarget = "targetTarget";
+For posterity (hello #441048) 🙋 this one was merged onstage at [Nix Vegas](https://nix.vegas/blog/2025-retrospective/) and announced over Meshtastic 😄
 
-To ensure the test catches logic errors I think we want the expected names and values here to not match each other.
+![](https://nix.vegas/img/blog/2025-retrospective/contact-merge.png)
