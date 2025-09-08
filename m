@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc91{0,2}: provide LLVM compatible assembler
-Date: Mon, 08 Sep 2025 02:34:59 +0000
-Message-ID: <440761.c3264376118@nixpkgs.nixlore.dev>
-In-Reply-To: <440761@nixpkgs.nixlore.dev>
-References: <440761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Mon, 08 Sep 2025 02:59:11 +0000
+Message-ID: <441048.r3194815435@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440761#issuecomment-3264376118
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194815435
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess `forceLlvmCodegenBackend` may need updating? Or just dropping – it looks like it is only used for 9.6.3, which seems like it won’t be long for this world anyway.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
