@@ -1,39 +1,41 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] slack: copy entire .app on darwin
-Date: Mon, 08 Sep 2025 13:31:03 +0000
-Message-ID: <441207.patch.d1b3b3cec523@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] slack: avoid with lib;
+Date: Mon, 08 Sep 2025 13:31:04 +0000
+Message-ID: <441207.patch.746c13f1b463@nixpkgs.nixlore.dev>
 In-Reply-To: <441207@nixpkgs.nixlore.dev>
 References: <441207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/d1b3b3cec523a9d360b257b97126877297dfe3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/746c13f1b463f84359f07714d1253c0a4d9b1aae
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a78e39d566663dcf12ec07ee4eaf38f803b7171d)
+(cherry picked from commit 5d4509bc031dd7a223064db0e2710f2f7056578f)
 ---
- pkgs/by-name/sl/slack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sl/slack/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
-index 595a5f809420..443f8ffcf78b 100644
+index 443f8ffcf78b..5fb7788eb0c6 100644
 --- a/pkgs/by-name/sl/slack/package.nix
 +++ b/pkgs/by-name/sl/slack/package.nix
-@@ -228,12 +228,12 @@ let
+@@ -83,13 +83,13 @@ let
+     }
+     .${system} or throwSystem;
  
-     nativeBuildInputs = [ undmg ];
- 
--    sourceRoot = "Slack.app";
-+    sourceRoot = ".";
- 
-     installPhase = ''
-       runHook preInstall
--      mkdir -p $out/Applications/Slack.app
--      cp -R . $out/Applications/Slack.app
-+      mkdir -p $out/Applications
-+      cp -a Slack.app $out/Applications
-       runHook postInstall
-     '';
-   };
+-  meta = with lib; {
++  meta = {
+     description = "Desktop client for Slack";
+     homepage = "https://slack.com";
+     changelog = "https://slack.com/release-notes";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
+       mmahut
+       prince213
+       teutat3s
