@@ -1,37 +1,27 @@
-From: "wizardlink" <wizardlink@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] zenergy: 0-unstable-2025-04-15 -> 0-unstable-2025-08-31
-Date: Mon, 08 Sep 2025 19:47:19 +0000
-Message-ID: <441281.c3267709583@nixpkgs.nixlore.dev>
-In-Reply-To: <441281@nixpkgs.nixlore.dev>
-References: <441281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvas-smb: 22.5.6 -> 22.5.10
+Date: Mon, 08 Sep 2025 19:47:24 +0000
+Message-ID: <441260.c3267709844@nixpkgs.nixlore.dev>
+In-Reply-To: <441260@nixpkgs.nixlore.dev>
+References: <441260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441281#issuecomment-3267709583
-X-GitHub-Login: wizardlink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441260#issuecomment-3267709844
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First time backporting a merge request and I'm unable to run `nixpkgs-review`, it's failing evaluation in a package that is not depending or dependent on, quite unsure how to move forward from here.
+## `nixpkgs-review` result
 
-Error
-```
-error:
-       … while querying the derivation named 'opencv-0.0.2.1'
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-       … while calling the 'getAttr' builtin
-         at <nix/derivation-internal.nix>:50:17:
-           49|     value = commonAttrs // {
-           50|       outPath = builtins.getAttr outputName strict;
-             |                 ^
-           51|       drvPath = strict.drvPath;
+Command: `nixpkgs-review pr 441260`
+Commit: `1c4e5f50f076b1de002ad3f85330b82ebeea54ad`
 
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
+---
+### `x86_64-linux`
 
-       … while evaluating derivation 'opencv-0.0.2.1'
-```
+  :white_check_mark: 1 package built:
+
+- openvas-smb
