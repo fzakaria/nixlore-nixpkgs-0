@@ -1,26 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solaar: fix /usr/bin/getfacl path
-Date: Mon, 08 Sep 2025 22:07:50 +0000
-Message-ID: <441314.rc2331482250@nixpkgs.nixlore.dev>
-In-Reply-To: <441314.patch.41f34ef183f1@nixpkgs.nixlore.dev>
-References: <441314@nixpkgs.nixlore.dev> <441314.patch.41f34ef183f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blurhash: 1.1.4 -> 1.1.5
+Date: Mon, 08 Sep 2025 22:08:08 +0000
+Message-ID: <441223.r3198332763@nixpkgs.nixlore.dev>
+In-Reply-To: <441223@nixpkgs.nixlore.dev>
+References: <441223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441314#discussion_r2331482250
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441223#pullrequestreview-3198332763
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/solaar/package.nix b/pkgs/by-name/so/solaar/package.nix
-> @@ -62,6 +63,11 @@ python3Packages.buildPythonApplication rec {
->      pytest-cov-stub
->    ];
->  
-> +  preConfigure = ''
-> +    substituteInPlace lib/solaar/listener.py \
-> +      --replace-fail /usr/bin/getfacl "${acl}/bin/getfacl"
+Approved.
 
-```suggestion
-      --replace-fail /usr/bin/getfacl "${lib.getExe' acl "getfacl"}"
-```
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
