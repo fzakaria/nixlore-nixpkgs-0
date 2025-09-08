@@ -1,30 +1,54 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] tantivy-go: add kira-bruneau as maintainer
-Date: Mon, 08 Sep 2025 02:30:35 +0000
-Message-ID: <441095.patch.de771967db9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] tantivy-go: use finalAttrs
+Date: Mon, 08 Sep 2025 02:30:36 +0000
+Message-ID: <441095.patch.f2de20805aac@nixpkgs.nixlore.dev>
 In-Reply-To: <441095@nixpkgs.nixlore.dev>
 References: <441095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441095/commits/de771967db9ec32b2bf14c8a2e0986a5161a282b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441095/commits/f2de20805aac97659865253acbad6e621d5ea7a6
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tantivy-go/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ta/tantivy-go/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tantivy-go/package.nix b/pkgs/by-name/ta/tantivy-go/package.nix
-index b4c98758213d..9de1f1a9ee12 100644
+index 9de1f1a9ee12..9cc986c87a6f 100644
 --- a/pkgs/by-name/ta/tantivy-go/package.nix
 +++ b/pkgs/by-name/ta/tantivy-go/package.nix
-@@ -31,6 +31,7 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with lib.maintainers; [
-       autrimpo
-       adda
-+      kira-bruneau
+@@ -4,14 +4,14 @@
+   rustPlatform,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tantivy-go";
+   version = "1.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "anyproto";
+     repo = "tantivy-go";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-ksHw+62JwQrzxLuXwYfTLOkC22Miz1Rpl5XX8+vPBcM=";
+   };
+ 
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   cargoRoot = "rust";
+-  buildAndTestSubdir = cargoRoot;
++  buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+   meta = {
+     description = "Tantivy go bindings";
+@@ -34,4 +34,4 @@ rustPlatform.buildRustPackage rec {
+       kira-bruneau
      ];
    };
- }
+-}
++})
