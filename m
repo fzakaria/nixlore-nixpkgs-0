@@ -1,24 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.14.1 -> 0.15.1
-Date: Sun, 07 Sep 2025 21:08:14 +0000
-Message-ID: <435835.rc2328846150@nixpkgs.nixlore.dev>
-In-Reply-To: <435835.rc2328840267@nixpkgs.nixlore.dev>
-References: <435835@nixpkgs.nixlore.dev> <435835.rc2328840267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] crush: 0.6.1 -> 0.7.4
+Date: Mon, 08 Sep 2025 03:14:24 +0000
+Message-ID: <435690.c3264434316@nixpkgs.nixlore.dev>
+In-Reply-To: <435690@nixpkgs.nixlore.dev>
+References: <435690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435835#discussion_r2328846150
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435690#issuecomment-3264434316
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-> @@ -145,5 +145,8 @@ stdenv.mkDerivation (finalAttrs: {
->      teams = [ lib.teams.zig ];
->      mainProgram = "zig";
->      platforms = lib.platforms.unix;
-> +    # Zig 0.15.1 fails some tests on x86_64-darwin thus we mark it broken
-> +    # see https://github.com/ziglang/zig/issues/24974
-> +    broken = stdenv.hostPlatform.system == "x86_64-darwin";
-
-Sorry my nixfmt doesn't work
+https://github.com/charmbracelet/crush/releases/tag/v0.7.6
