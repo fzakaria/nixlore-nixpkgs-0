@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt-with-scala-native: 1.11.5 -> 1.11.6
-Date: Sun, 07 Sep 2025 21:51:42 +0000
-Message-ID: <436716.merged.1757281902@nixpkgs.nixlore.dev>
-In-Reply-To: <436716@nixpkgs.nixlore.dev>
-References: <436716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: init at 0.1.6
+Date: Mon, 08 Sep 2025 01:23:21 +0000
+Message-ID: <436754.r3174535893@nixpkgs.nixlore.dev>
+In-Reply-To: <436754@nixpkgs.nixlore.dev>
+References: <436754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436716
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436754#pullrequestreview-3174535893
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c9b509d7462db0b0acf58dd339831f3c71cbf1b.
+Changes requested.
