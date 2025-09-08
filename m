@@ -1,48 +1,40 @@
 From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] teleport: rename references to rdp library to `librdpclient.h`
-Date: Mon, 08 Sep 2025 21:47:08 +0000
-Message-ID: <441311.patch.f1982a4b8c29@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] teleport_18: 18.1.1 -> 18.2.0
+Date: Mon, 08 Sep 2025 21:47:09 +0000
+Message-ID: <441311.patch.c5f31425ce23@nixpkgs.nixlore.dev>
 In-Reply-To: <441311@nixpkgs.nixlore.dev>
 References: <441311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441311/commits/f1982a4b8c299ddc94879e9c4efe3999b461bb32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441311/commits/c5f31425ce237445cb02ad508cafb7e112b37a2c
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The file was renamed upstream, so the patch and import have to be
-updated respectively.
-
-(cherry picked from commit b2570e4cb3b54f7408bf3898cafedf7d42776966)
+Changelogs: https://github.com/gravitational/teleport/releases/tag/v18.1.2 https://github.com/gravitational/teleport/releases/tag/v18.1.3 https://github.com/gravitational/teleport/releases/tag/v18.1.4 https://github.com/gravitational/teleport/releases/tag/v18.1.5 https://github.com/gravitational/teleport/releases/tag/v18.1.6 https://github.com/gravitational/teleport/releases/tag/v18.1.7 https://github.com/gravitational/teleport/releases/tag/v18.1.8 https://github.com/gravitational/teleport/releases/tag/v18.2.0
+Diff: https://github.com/gravitational/teleport/compare/v18.1.1...v18.2.0
+(cherry picked from commit 2c32d077913a7b585b08249dec9c4626df9714f1)
 ---
- pkgs/build-support/teleport/default.nix     | 2 +-
- pkgs/build-support/teleport/rdpclient.patch | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/teleport_18/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/teleport/default.nix b/pkgs/build-support/teleport/default.nix
-index c44c320addee..afe2af40f91a 100644
---- a/pkgs/build-support/teleport/default.nix
-+++ b/pkgs/build-support/teleport/default.nix
-@@ -60,7 +60,7 @@ let
+diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
+index 72a558a5e20b..f0c459886425 100644
+--- a/pkgs/by-name/te/teleport_18/package.nix
++++ b/pkgs/by-name/te/teleport_18/package.nix
+@@ -5,10 +5,10 @@
+ }:
  
-     postInstall = ''
-       mkdir -p $out/include
--      cp ${finalAttrs.buildAndTestSubdir}/librdprs.h $out/include/
-+      cp ${finalAttrs.buildAndTestSubdir}/librdpclient.h $out/include/
-     '';
-   });
+ buildTeleport rec {
+-  version = "18.1.1";
+-  hash = "sha256-xhf6WwgR3VwjtvFo0/b9A0RcyY7dklPfPUakludUmm8=";
+-  vendorHash = "sha256-63pqTI92045/V8Gf+TDKUWLV9eO4hVKOHtgWbYnAf6I=";
+-  pnpmHash = "sha256-ZuMMacsyr2rGLVDlaEwA7IbZZfGBuTRBOv4Q6XIjDek=";
++  version = "18.2.0";
++  hash = "sha256-JWgGRv9pK76u7IxwqnBcuAI93XIKfIVvme7l+a/3J7c=";
++  vendorHash = "sha256-oPi/rIuwze2ZlyHfZ2MdDHHvdIaF2IZ2aklEVNRgoLo=";
++  pnpmHash = "sha256-wW4RT1uqOTpy8wKIsAOfIlxoOamTzPqEbFQRAub+sn4=";
+   cargoHash = "sha256-ia4We4IfIkqz82aFMVvXdzjDXw0w+OJSPVdutfau6PA=";
  
-diff --git a/pkgs/build-support/teleport/rdpclient.patch b/pkgs/build-support/teleport/rdpclient.patch
-index 4f35cd184ab5..ad97288acec5 100644
---- a/pkgs/build-support/teleport/rdpclient.patch
-+++ b/pkgs/build-support/teleport/rdpclient.patch
-@@ -17,6 +17,6 @@ index 4357d7aa1..7e21a0076 100644
- +#cgo LDFLAGS: -L${SRCDIR}/../../../../../lib -lpthread -ldl -lm -lssl -lcrypto
- +#cgo linux LDFLAGS: -l:librdp_client.a
- +#cgo darwin LDFLAGS: -framework CoreFoundation -framework Security -lrdp_client
-- #include <librdprs.h>
-+ #include <librdpclient.h>
-  */
-  import "C"
+   wasm-bindgen-cli = wasm-bindgen-cli_0_2_99;
