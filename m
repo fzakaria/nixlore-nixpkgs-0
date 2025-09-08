@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Mon, 08 Sep 2025 10:14:19 +0000
-Message-ID: <441048.r3195881951@nixpkgs.nixlore.dev>
-In-Reply-To: <441048@nixpkgs.nixlore.dev>
-References: <441048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/xwayland-satellite: init
+Date: Mon, 08 Sep 2025 10:14:32 +0000
+Message-ID: <440765.c3265593569@nixpkgs.nixlore.dev>
+In-Reply-To: <440765@nixpkgs.nixlore.dev>
+References: <440765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3195881951
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440765#issuecomment-3265593569
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+niri 25.08 starts xwayland-satellite automatically. It doesn't need this service now.
