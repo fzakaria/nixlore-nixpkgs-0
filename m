@@ -1,30 +1,57 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 0.28.1 -> 0.33.0
-Date: Mon, 08 Sep 2025 18:17:33 +0000
-Message-ID: <441113.c3267400430@nixpkgs.nixlore.dev>
-In-Reply-To: <441113@nixpkgs.nixlore.dev>
-References: <441113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.6.25 -> 0.6.26
+Date: Mon, 08 Sep 2025 18:54:44 +0000
+Message-ID: <441093.c3267516052@nixpkgs.nixlore.dev>
+In-Reply-To: <441093@nixpkgs.nixlore.dev>
+References: <441093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441113#issuecomment-3267400430
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441093#issuecomment-3267516052
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the default interpreter to `nativeCheckInputs` doesn't seem too bad.
+## `nixpkgs-review` result
 
-It's the test that depends on python, not the actual program, right?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If not, you would see issues at runtime when there's no python on the PATH. In that case I would expect you to need to add python to the app's PATH via a wrapper.
+Command: `nixpkgs-review pr 441093`
+Commit: `d73893b2514c8b5c774dba5353e875b8e5c57a83`
 
-Details
+---
+### `x86_64-linux`
 
-Looks like it's common to create wrappers that run a python script using the interpreter:
-```
-makeWrapper ${lib.getExe python3}
-```
-I guess it'd be reasonable to do something similar with adding it to the PATH?
-```
---prefix PATH : ${lib.makeBinPath [ python3 ]
-```
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- open-webui
+- open-webui.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- open-webui
+- open-webui.dist
