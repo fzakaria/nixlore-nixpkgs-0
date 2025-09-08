@@ -1,15 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crush: 0.6.1 -> 0.7.4
-Date: Mon, 08 Sep 2025 09:32:55 +0000
-Message-ID: <435690.closed.1757323975@nixpkgs.nixlore.dev>
-In-Reply-To: <435690@nixpkgs.nixlore.dev>
-References: <435690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profanity: 0.15.0 -> 0.15.1
+Date: Mon, 08 Sep 2025 12:48:22 +0000
+Message-ID: <435815.r3196380938@nixpkgs.nixlore.dev>
+In-Reply-To: <435815@nixpkgs.nixlore.dev>
+References: <435815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435690
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435815#pullrequestreview-3196380938
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: devhell <devhell@users.noreply.github.com>
