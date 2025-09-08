@@ -1,19 +1,15 @@
-From: "sini" <sini@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-persistenced
-Date: Mon, 08 Sep 2025 18:57:15 +0000
-Message-ID: <437066.c3267529553@nixpkgs.nixlore.dev>
-In-Reply-To: <437066@nixpkgs.nixlore.dev>
-References: <437066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: mark as broken
+Date: Mon, 08 Sep 2025 19:20:09 +0000
+Message-ID: <437151.closed.1757359209@nixpkgs.nixlore.dev>
+In-Reply-To: <437151@nixpkgs.nixlore.dev>
+References: <437151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437066#issuecomment-3267529553
-X-GitHub-Login: sini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437151
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm still getting the same build failure when setting the nvidia package like this:
-> 
-> could it be due to `open = true;`?
-
-No, it still fails with open = false. I've confirmed that it doesn't happen when I switch to the default kernel -- it's still happening when I use `boot.kernelPackages = pkgs.linuxPackages_cachyos` from `chaotic-cx/nyx`. I've opened an issue there to track.
+Closed without merging.
