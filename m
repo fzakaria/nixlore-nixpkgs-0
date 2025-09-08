@@ -1,47 +1,44 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 2.18.3 -> 2.18.4
-Date: Mon, 08 Sep 2025 19:07:20 +0000
-Message-ID: <441261.c3267588161@nixpkgs.nixlore.dev>
-In-Reply-To: <441261@nixpkgs.nixlore.dev>
-References: <441261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 06.00.01 -> 06.01.00
+Date: Mon, 08 Sep 2025 19:09:15 +0000
+Message-ID: <441262.c3267596809@nixpkgs.nixlore.dev>
+In-Reply-To: <441262@nixpkgs.nixlore.dev>
+References: <441262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441261#issuecomment-3267588161
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441262#issuecomment-3267596809
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 441261`
-Commit: [`58722a0f6a8a83af5ba170fb41c8ad33d5da3ede`](https://github.com/NixOS/nixpkgs/commit/58722a0f6a8a83af5ba170fb41c8ad33d5da3ede) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/58722a0f6a8a83af5ba170fb41c8ad33d5da3ede..pull/441261/head))
-Merge: [`a9b13f204698a0810a258b8fee9ebf9c78fe20b0`](https://github.com/NixOS/nixpkgs/commit/a9b13f204698a0810a258b8fee9ebf9c78fe20b0)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17559357288
+Command: `nixpkgs-review pr 441262`
+Commit: `cb11035fc442c0148a11b9bbe3f64826b5a94fa7`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- paperless-ngx
-- paperless-ngx.dist
+- remind
+- wyrd
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- paperless-ngx
-- paperless-ngx.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- remind
+- wyrd
 
 ---
 ### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 2 packages built:
+
+- remind
+- wyrd
