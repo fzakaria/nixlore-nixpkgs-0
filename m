@@ -1,85 +1,32 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] anytype: use finalAttrs
-Date: Mon, 08 Sep 2025 02:30:43 +0000
-Message-ID: <441095.patch.8ed9fdf9ef63@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] anytype: add changelog
+Date: Mon, 08 Sep 2025 02:30:44 +0000
+Message-ID: <441095.patch.8381f7014bef@nixpkgs.nixlore.dev>
 In-Reply-To: <441095@nixpkgs.nixlore.dev>
 References: <441095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441095/commits/8ed9fdf9ef6397e1714798df24b9fcd84993747c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441095/commits/8381f7014befa2aa3c5c3d3a58c92a39af21236a
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anytype/package.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ pkgs/by-name/an/anytype/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index 68450352d785..29ad4033bed9 100644
+index 29ad4033bed9..e8276155f334 100644
 --- a/pkgs/by-name/an/anytype/package.nix
 +++ b/pkgs/by-name/an/anytype/package.nix
-@@ -12,17 +12,16 @@
-   commandLineArgs ? "",
- }:
- 
--let
-+buildNpmPackage (finalAttrs: {
-   pname = "anytype";
-   version = "0.49.2";
- 
-   src = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "anytype-ts";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-8+x2FmyR5x9Zrm3t71RSyxAKcJCvnR98+fqHXjBE7aU=";
-   };
--  description = "P2P note-taking tool";
- 
-   locales = fetchFromGitHub {
-     owner = "anyproto";
-@@ -30,9 +29,6 @@ let
-     rev = "873b42df7320ebbbc80d7e2477914dac70363ef7";
-     hash = "sha256-Mr0KfXn9NO86QqgBhVjSs2przN/GtjuhJHJ9djo8Feg=";
-   };
--in
--buildNpmPackage {
--  inherit pname version src;
- 
-   npmDepsHash = "sha256-fuNTSZl+4DG/YL34f/+bYK26ruRFAc1hyHVAm256LiE=";
- 
-@@ -62,7 +58,7 @@ buildNpmPackage {
-     cp -r ${anytype-heart}/lib dist/
-     cp -r ${anytype-heart}/bin/anytypeHelper dist/
- 
--    for lang in ${locales}/locales/*; do
-+    for lang in ${finalAttrs.locales}/locales/*; do
-       cp "$lang" "dist/lib/json/lang/$(basename $lang)"
-     done
- 
-@@ -106,7 +102,7 @@ buildNpmPackage {
-       exec = "anytype %U";
-       icon = "anytype";
-       desktopName = "Anytype";
--      comment = description;
-+      comment = finalAttrs.meta.description;
-       mimeTypes = [ "x-scheme-handler/anytype" ];
-       categories = [
-         "Utility"
-@@ -119,7 +115,7 @@ buildNpmPackage {
-   ];
- 
+@@ -117,6 +117,9 @@ buildNpmPackage (finalAttrs: {
    meta = {
--    inherit description;
-+    description = "P2P note-taking tool";
+     description = "P2P note-taking tool";
      homepage = "https://anytype.io/";
++    changelog = "https://community.anytype.io/t/anytype-desktop-${
++      builtins.replaceStrings [ "." ] [ "-" ] (lib.versions.majorMinor finalAttrs.version)
++    }-0-released";
      license = lib.licenses.unfreeRedistributable;
      mainProgram = "anytype";
-@@ -136,4 +132,4 @@ buildNpmPackage {
-     ];
-     broken = stdenv.hostPlatform.isDarwin;
-   };
--}
-+})
+     maintainers = with lib.maintainers; [
