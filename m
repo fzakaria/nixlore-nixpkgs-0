@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dataclass-wizard: 0.35.0 -> 0.35.1
-Date: Mon, 08 Sep 2025 18:13:02 +0000
-Message-ID: <440936.merged.1757355182@nixpkgs.nixlore.dev>
-In-Reply-To: <440936@nixpkgs.nixlore.dev>
-References: <440936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sage, python313Packages.rpy2: unbreak
+Date: Mon, 08 Sep 2025 18:36:05 +0000
+Message-ID: <441027.merged.1757356565@nixpkgs.nixlore.dev>
+In-Reply-To: <441027@nixpkgs.nixlore.dev>
+References: <441027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440936
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441027
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80f50038fb267572ccc87f8decc27f46361b4d95.
+Merged into master as b4413a7ea14e3ac3df6c2147f5575149c79383b0.
