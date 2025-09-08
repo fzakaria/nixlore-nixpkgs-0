@@ -1,15 +1,22 @@
-From: "yeldiRium" <yeldiRium@users.noreply.github.com>
+From: "Aras14HD" <Aras14HD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tailscale: Build failure with portlist tests on NixOS 25.05 - "seek /proc/net/tcp: illegal seek"
-Date: Mon, 08 Sep 2025 14:14:59 +0000
-Message-ID: <438765.c3266545700@nixpkgs.nixlore.dev>
-In-Reply-To: <438765@nixpkgs.nixlore.dev>
-References: <438765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiwix: update qt5 to qt6
+Date: Mon, 08 Sep 2025 15:28:55 +0000
+Message-ID: <438901.rc2330605153@nixpkgs.nixlore.dev>
+In-Reply-To: <438901.rc2330077151@nixpkgs.nixlore.dev>
+References: <438901@nixpkgs.nixlore.dev> <438901.rc2330077151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438765#issuecomment-3266545700
-X-GitHub-Login: yeldiRium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438901#discussion_r2330605153
+X-GitHub-Login: Aras14HD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not contributing to solving the kernel issue, but upgrading tailscale to unstable version (1.86.4) solved this issue for me. This might just be because they changed the tests or something else, but at least it's a workaround for now.
+> diff --git a/pkgs/applications/misc/kiwix/default.nix b/pkgs/applications/misc/kiwix/default.nix
+> @@ -35,6 +36,7 @@ mkDerivation rec {
+>      qtwebengine
+>      qtsvg
+>      qtimageformats
+> +    wrapQtAppsHook
+
+Thanks for the review! Amended my commit.
