@@ -1,15 +1,19 @@
 From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pyrefly_0.28.1_=E2=86=92_0.31.0?=
-Date: Mon, 08 Sep 2025 22:21:27 +0000
-Message-ID: <441096.c3268214518@nixpkgs.nixlore.dev>
-In-Reply-To: <441096@nixpkgs.nixlore.dev>
-References: <441096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.28.1 -> 0.33.0
+Date: Mon, 08 Sep 2025 22:22:13 +0000
+Message-ID: <441113.c3268218600@nixpkgs.nixlore.dev>
+In-Reply-To: <441113@nixpkgs.nixlore.dev>
+References: <441113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441096#issuecomment-3268214518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441113#issuecomment-3268218600
 X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is implementing a fix for a test failure. I will wait on that: https://github.com/facebook/pyrefly/pull/1057
+Actually, upstream is fixing it somehow: https://github.com/facebook/pyrefly/pull/1057
+
+I'll wait for the next tag with that PR merged. (Edit: that tag will be `> 0.32.0`)
+
+And no, the program doesn't _need_ Python at runtime afaik.
