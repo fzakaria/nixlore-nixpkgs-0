@@ -1,57 +1,36 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] silverbullet: 0.9.4 -> 2.0.0
-Date: Mon, 08 Sep 2025 20:36:00 +0000
-Message-ID: <441299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] silverbullet: 0.9.4 -> 2.0.0
+Date: Mon, 08 Sep 2025 20:36:01 +0000
+Message-ID: <441299.patch.96dbeafac2b3@nixpkgs.nixlore.dev>
+In-Reply-To: <441299@nixpkgs.nixlore.dev>
+References: <441299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441299/commits/96dbeafac2b38f3ee3d50d2352ef09b5a0d189a1
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related:
-- https://github.com/NixOS/nixpkgs/pull/356163
-- https://github.com/NixOS/nixpkgs/pull/404225
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/si/silverbullet/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441299
-base-commit: 5072924b8b58bb6c7b9c19ef0cfbcdbaa32bd9cb
+diff --git a/pkgs/by-name/si/silverbullet/package.nix b/pkgs/by-name/si/silverbullet/package.nix
+index cb922196656c..06f9d206adc5 100644
+--- a/pkgs/by-name/si/silverbullet/package.nix
++++ b/pkgs/by-name/si/silverbullet/package.nix
+@@ -8,11 +8,11 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "silverbullet";
+-  version = "0.9.4";
++  version = "2.0.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/silverbulletmd/silverbullet/releases/download/${finalAttrs.version}/silverbullet.js";
+-    hash = "sha256-J0fy1e/ObpujBNSRKA55oU30kXNfus+5P2ebggEN6Dw=";
++    hash = "sha256-O0QuzbY/ZdhOZvsUcgpZ55E+CSxbAsRxJmBQird5vCk=";
+   };
+ 
+   dontUnpack = true;
