@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verve: init at 0.3.2
-Date: Mon, 08 Sep 2025 12:52:24 +0000
-Message-ID: <439762.c3266166047@nixpkgs.nixlore.dev>
-In-Reply-To: <439762@nixpkgs.nixlore.dev>
-References: <439762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mapclassify: disable tests depending on an internet connection
+Date: Mon, 08 Sep 2025 13:13:12 +0000
+Message-ID: <439902.r3196484639@nixpkgs.nixlore.dev>
+In-Reply-To: <439902@nixpkgs.nixlore.dev>
+References: <439902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439762#issuecomment-3266166047
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439902#pullrequestreview-3196484639
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a bit hesitant to merge this as the upstream project does not seem very lively. The last release is 2 1/2 years old almost.
+Approved.
+
+Looks good, thanks !
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
