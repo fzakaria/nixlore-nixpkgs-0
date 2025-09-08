@@ -1,61 +1,72 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taplo: add shell completions
-Date: Mon, 08 Sep 2025 02:04:00 +0000
-Message-ID: <441089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taplo: add shell completions
+Date: Mon, 08 Sep 2025 02:04:01 +0000
+Message-ID: <441089.patch.25bd0c856bc0@nixpkgs.nixlore.dev>
+In-Reply-To: <441089@nixpkgs.nixlore.dev>
+References: <441089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441089/commits/25bd0c856bc005a3a70c0c590b4e486329bb80bb
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Add Shell Completions to Taplo
+- Version 0.10.0 of Taplo CLI added the ability to generate completions
+  for shells (see https://github.com/tamasfe/taplo/releases/tag/0.10.0).
 
-- Version 0.10.0 of Taplo CLI added the ability to generate completions for shells (see https://github.com/tamasfe/taplo/releases/tag/0.10.0).
-
-- This commit adds the generated shell completions to the derivation output.
+- This commit adds the generated shell completions to the derivation
+  output.
 
 - Resolves https://github.com/NixOS/nixpkgs/issues/440875.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ta/taplo/package.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441089
-base-commit: f239b44cd2c0ddc3bd6897c592ce709f82d76b09
+diff --git a/pkgs/by-name/ta/taplo/package.nix b/pkgs/by-name/ta/taplo/package.nix
+index 7ce7f2367aa0..c38f2ba1816a 100644
+--- a/pkgs/by-name/ta/taplo/package.nix
++++ b/pkgs/by-name/ta/taplo/package.nix
+@@ -1,10 +1,12 @@
+ {
++  stdenv,
+   lib,
+   rustPlatform,
+   fetchCrate,
+   pkg-config,
+   openssl,
+   withLsp ? true,
++  installShellFiles,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -20,6 +22,7 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-tvijtB5fwOzQnnK/ClIvTbjCcMeqZpXcRdWWKZPIulM=";
+ 
+   nativeBuildInputs = [
++    installShellFiles
+     pkg-config
+   ];
+ 
+@@ -29,6 +32,21 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildFeatures = lib.optional withLsp "lsp";
+ 
++  postInstall =
++    lib.optionalString
++      (
++        stdenv.buildPlatform.canExecute stdenv.hostPlatform
++        &&
++          # Creation of the completions fails on Darwin platforms.
++          !stdenv.hostPlatform.isDarwin
++      )
++      ''
++        installShellCompletion --cmd taplo \
++          --bash <($out/bin/taplo completions bash) \
++          --fish <($out/bin/taplo completions fish) \
++          --zsh <($out/bin/taplo completions zsh)
++      '';
++
+   meta = with lib; {
+     description = "TOML toolkit written in Rust";
+     homepage = "https://taplo.tamasfe.dev";
