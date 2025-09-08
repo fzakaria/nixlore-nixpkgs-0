@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] k3s: use `versionCheckHook`
-Date: Mon, 08 Sep 2025 19:40:34 +0000
-Message-ID: <441287.patch.f2c5012e420f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] k3s: use `--replace-fail`
+Date: Mon, 08 Sep 2025 19:40:35 +0000
+Message-ID: <441287.patch.42a3611c6726@nixpkgs.nixlore.dev>
 In-Reply-To: <441287@nixpkgs.nixlore.dev>
 References: <441287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441287/commits/f2c5012e420fc835c35715a0cd8fd6b38102f310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441287/commits/42a3611c6726ea04f4efc6d19f688eb16544355e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,25 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
-index 2b2e6490ab23..f98edbefaaba 100644
+index f98edbefaaba..ce86f5f88b50 100644
 --- a/pkgs/applications/networking/cluster/k3s/builder.nix
 +++ b/pkgs/applications/networking/cluster/k3s/builder.nix
-@@ -73,6 +73,7 @@ lib:
-   util-linuxMinimal,
-   yq-go,
-   zstd,
-+  versionCheckHook,
- }:
+@@ -346,15 +346,13 @@ buildGoModule (finalAttrs: {
+     # Nix prefers dynamically linked binaries over static binary.
  
- # k3s is a kinda weird derivation. One of the main points of k3s is the
-@@ -451,11 +452,8 @@ buildGoModule (finalAttrs: {
-   '';
+     substituteInPlace scripts/package-cli \
+-      --replace '"$LDFLAGS $STATIC" -o' \
+-                '"$LDFLAGS" -o' \
+-      --replace "STATIC=\"-extldflags \'-static\'\"" \
+-                ""
++      --replace-fail '"$LDFLAGS $STATIC" -o' \
++                '"$LDFLAGS" -o'
  
-   doInstallCheck = true;
--  installCheckPhase = ''
--    runHook preInstallCheck
--    $out/bin/k3s --version | grep -F "v${k3sVersion}" >/dev/null
--    runHook postInstallCheck
--  '';
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
+     # Upstream codegen fails with trimpath set. Removes "trimpath" for 'go generate':
  
-   passthru = {
-     inherit airgap-images;
+     substituteInPlace scripts/package-cli \
+-      --replace '"''${GO}" generate' \
++      --replace-fail '"''${GO}" generate' \
+                 'GOFLAGS="" \
+                  GOOS="${pkgsBuildBuild.go.GOOS}" \
+                  GOARCH="${pkgsBuildBuild.go.GOARCH}" \
