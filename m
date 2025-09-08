@@ -1,34 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DidicGLF" <DidicGLF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_zen: 6.16.3 -> 6.16.5
-Date: Mon, 08 Sep 2025 08:40:58 +0000
-Message-ID: <441150.patch.7bb10fa27f62@nixpkgs.nixlore.dev>
-In-Reply-To: <441150@nixpkgs.nixlore.dev>
-References: <441150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: add hiprt support
+Date: Mon, 08 Sep 2025 08:42:11 +0000
+Message-ID: <441142.c3265215707@nixpkgs.nixlore.dev>
+In-Reply-To: <441142@nixpkgs.nixlore.dev>
+References: <441142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441150/commits/7bb10fa27f62a0b8a96c8b71a189d9e0936462c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441142#issuecomment-3265215707
+X-GitHub-Login: DidicGLF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The hiprt option can be enabled now. But it crashes blender when I enable it and switch to the render view with cycles+gpu. I have an RX6800xt. From what I found the 6000 series should be supported. So I don't know what's causing it to crash yet.
+> 
+> Is it possible to have more verbose logging on blender?
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 4127534a923d..541b3ce3525f 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -16,9 +16,9 @@ let
-   variants = {
-     # ./update-zen.py zen
-     zen = {
--      version = "6.16.3"; # zen
-+      version = "6.16.5"; # zen
-       suffix = "zen1"; # zen
--      sha256 = "1dxxpd1j163m0ijw3ldc0v958jwn002crw5x0n1yzrklgs4jp4dm"; # zen
-+      sha256 = "19b5dpw4kkr9vfx2if56y69zs0di8ygrxsmnq8qhyg5v1985y5i6"; # zen
-       isLqx = false;
-     };
-     # ./update-zen.py lqx
+I'm not sure if this is exactly what you're looking for, but you can find logs in case of a crash here.
+On a crash, a file named blender.crash.txt is written in /tmp directory.
