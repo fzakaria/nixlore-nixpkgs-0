@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: fix superflous use of pname
-Date: Mon, 08 Sep 2025 06:35:31 +0000
-Message-ID: <440953.merged.1757313331@nixpkgs.nixlore.dev>
-In-Reply-To: <440953@nixpkgs.nixlore.dev>
-References: <440953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/network-interfaces: IP types for interfaces, gateways, and routes
+Date: Mon, 08 Sep 2025 06:41:43 +0000
+Message-ID: <440943.c3264830699@nixpkgs.nixlore.dev>
+In-Reply-To: <440943@nixpkgs.nixlore.dev>
+References: <440943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440953
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440943#issuecomment-3264830699
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f239b44cd2c0ddc3bd6897c592ce709f82d76b09.
+As part of the "nixos/network-interfaces: type IP addresses for routes" commit I also fixed a discrepancy between scripted and networkd mode where IPv6 next-hops for IPv4 routes worked under networkd, but not scripted. Should that be in a different commit?
