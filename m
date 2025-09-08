@@ -1,57 +1,90 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "detroyejr" <detroyejr@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.pytest-asyncio: fix python 3.10 build with backported asyncio runner
-Date: Mon, 08 Sep 2025 16:25:40 +0000
-Message-ID: <441246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.backports-asyncio-runner: init at 1.2.0
+Date: Mon, 08 Sep 2025 16:25:41 +0000
+Message-ID: <441246.patch.db76b39ddd56@nixpkgs.nixlore.dev>
+In-Reply-To: <441246@nixpkgs.nixlore.dev>
+References: <441246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441246/commits/db76b39ddd561fb0a4f28b62b5fc12d276c3f036
 X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [`backports.asyncio.runner`](https://github.com/samypr100/backports.asyncio.runner) in order to fix the python 3.10 version of `pytest-asyncio`.
-
-Closes https://github.com/NixOS/nixpkgs/issues/441146
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../backports-asyncio-runner/default.nix      | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 +++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/backports-asyncio-runner/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441246
-base-commit: 6c01393d42d8b1fa43d05f5ea993be83dc2950d5
+diff --git a/pkgs/development/python-modules/backports-asyncio-runner/default.nix b/pkgs/development/python-modules/backports-asyncio-runner/default.nix
+new file mode 100644
+index 000000000000..d94a22477932
+--- /dev/null
++++ b/pkgs/development/python-modules/backports-asyncio-runner/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  pytestCheckHook,
++  fetchFromGitHub,
++  hatchling,
++  hatch-fancy-pypi-readme,
++}:
++
++let
++  pname = "backports-asyncio-runner";
++  version = "1.2.0";
++  src = fetchFromGitHub {
++    owner = "samypr100";
++    repo = "backports.asyncio.runner";
++    tag = "v${version}";
++    hash = "sha256-F8x7MZgu0VItH7kBke7C7+ZBoM6Iyj8xOeQ2t56ff3k=";
++  };
++in
++buildPythonPackage {
++  inherit pname version src;
++  pyproject = true;
++
++  build-system = [
++    hatch-fancy-pypi-readme
++    hatchling
++  ];
++
++  pythonImportsCheck = [ "backports.asyncio.runner" ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # These tests depend on the test.test_asyncio module in cpython which is
++  # removed at build time.
++  disabledTestPaths = [
++    "tests/test_tasks_py38.py"
++    "tests/test_tasks_py39.py"
++    "tests/test_tasks_py310.py"
++  ];
++
++  meta = {
++    changelog = "https://github.com/samypr100/backports.asyncio.runner/releases/tag/${src.tag}";
++    description = "Backport of Python 3.11 asyncio.Runner";
++    homepage = "https://github.com/samypr100/backports.asyncio.runner";
++    license = lib.licenses.psfl;
++    maintainers = with lib.maintainers; [ detroyejr ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 82871be7f8dc..2fac02977710 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1659,6 +1659,12 @@ self: super: with self; {
+ 
+   backoff = callPackage ../development/python-modules/backoff { };
+ 
++  backports-asyncio-runner =
++    if pythonAtLeast "3.11" then
++      null
++    else
++      callPackage ../development/python-modules/backports-asyncio-runner { };
++
+   backports-datetime-fromisoformat =
+     callPackage ../development/python-modules/backports-datetime-fromisoformat
+       { };
