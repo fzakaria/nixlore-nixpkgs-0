@@ -1,17 +1,15 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fix include path when build with ccache warpped clang
-Date: Mon, 08 Sep 2025 05:39:53 +0000
-Message-ID: <440872.c3264688388@nixpkgs.nixlore.dev>
-In-Reply-To: <440872@nixpkgs.nixlore.dev>
-References: <440872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_25: 1.25.0 -> 1.25.1
+Date: Mon, 08 Sep 2025 05:42:28 +0000
+Message-ID: <441005.c3264693370@nixpkgs.nixlore.dev>
+In-Reply-To: <441005@nixpkgs.nixlore.dev>
+References: <441005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440872#issuecomment-3264688388
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441005#issuecomment-3264693370
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please include the description of the fix in the commit message, not just the PR body.
-
-I've force pushed and updated the commit message.
+This is a ~world rebuild on staging-next, where Go 1.25 is default. I'll revert it there, and please reland in the next cycle.
