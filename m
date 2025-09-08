@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contact: init at 1.3.16
-Date: Mon, 08 Sep 2025 09:26:42 +0000
-Message-ID: <427048.c3265399043@nixpkgs.nixlore.dev>
-In-Reply-To: <427048@nixpkgs.nixlore.dev>
-References: <427048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cup-docker,cup-docker-noserver: hardcode pname, migrate .override to by-name
+Date: Mon, 08 Sep 2025 13:16:03 +0000
+Message-ID: <426967.r3196495456@nixpkgs.nixlore.dev>
+In-Reply-To: <426967@nixpkgs.nixlore.dev>
+References: <426967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427048#issuecomment-3265399043
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426967#pullrequestreview-3196495456
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For posterity (hello #441048) 🙋 this one was merged onstage at [Nix Vegas](https://nix.vegas/blog/2025-retrospective/) and announced over Meshtastic 😄
+Approved.
 
-![](https://nix.vegas/img/blog/2025-retrospective/contact-merge.png)
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
