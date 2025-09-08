@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ostui: init at 1.0.4
-Date: Mon, 08 Sep 2025 09:20:04 +0000
-Message-ID: <440684.c3265375725@nixpkgs.nixlore.dev>
-In-Reply-To: <440684@nixpkgs.nixlore.dev>
-References: <440684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nrfutil: 7.13.0 -> 8.1.1, package all installables
+Date: Mon, 08 Sep 2025 10:56:19 +0000
+Message-ID: <440671.c3265748227@nixpkgs.nixlore.dev>
+In-Reply-To: <440671@nixpkgs.nixlore.dev>
+References: <440671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#issuecomment-3265375725
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440671#issuecomment-3265748227
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this something we can address with a local patch or `substituteInPlace` until upstream provides a patch or updated release?
+@phodina I added another patch, could you give it another go?
