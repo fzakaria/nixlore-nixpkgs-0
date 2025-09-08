@@ -1,36 +1,25 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] container: 0.3.0 -> 0.4.1
-Date: Mon, 08 Sep 2025 17:01:18 +0000
-Message-ID: <441254.patch.9be9e7e8df04@nixpkgs.nixlore.dev>
-In-Reply-To: <441254@nixpkgs.nixlore.dev>
-References: <441254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdsf: remove cargoCheck to fix build failure; 0.10.5 -> 0.10.6
+Date: Mon, 08 Sep 2025 17:04:12 +0000
+Message-ID: <441230.r3197377415@nixpkgs.nixlore.dev>
+In-Reply-To: <441230@nixpkgs.nixlore.dev>
+References: <441230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441254/commits/9be9e7e8df0439f84b895dea0ab5d9b0cadd1c9e
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441230#pullrequestreview-3197377415
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/container/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull Request Overview
 
-diff --git a/pkgs/by-name/co/container/package.nix b/pkgs/by-name/co/container/package.nix
-index 7e0ac82d694e..3a8a57119615 100644
---- a/pkgs/by-name/co/container/package.nix
-+++ b/pkgs/by-name/co/container/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "container";
--  version = "0.3.0";
-+  version = "0.4.1";
- 
-   src = fetchurl {
-     url = "https://github.com/apple/container/releases/download/${finalAttrs.version}/container-${finalAttrs.version}-installer-signed.pkg";
--    hash = "sha256-D3oAhATmZhGA6mehw6UEAY5Xwu8jjvTNqNcPKBUWxuY=";
-+    hash = "sha256-Au8Waa0kgU6bAZFTrCBWEeOBhQr6PrJ0AEiA3RsHgYg=";
-   };
- 
-   nativeBuildInputs = [
+Updates the mdsf package from version 0.10.5 to 0.10.6 and fixes build failures by removing the problematic cargo check phase that was causing test failures.
+
+- Removes extensive checkFlags that were skipping filesystem and dependency-related tests
+- Disables cargo tests entirely with `doCheck = false`
+- Adds custom installCheckPhase to verify the binary works
+
+---
+
+**Tip:** Customize your code reviews with copilot-instructions.md. Create the file </NixOS/nixpkgs/new/master/.github?filename=copilot-instructions.md> or learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
