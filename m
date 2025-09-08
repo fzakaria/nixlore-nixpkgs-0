@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.trio: re-enable darwin tests
-Date: Mon, 08 Sep 2025 13:35:14 +0000
-Message-ID: <432315.r3196578903@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 13:35:28 +0000
+Message-ID: <432315.merged.1757338528@nixpkgs.nixlore.dev>
 In-Reply-To: <432315@nixpkgs.nixlore.dev>
 References: <432315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432315#pullrequestreview-3196578903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432315
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into staging as 02ce60bce7e9def73a96fc3efadb45bb107d5a9d.
