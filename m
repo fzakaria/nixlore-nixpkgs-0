@@ -1,17 +1,19 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushellPlugins.*: automatically patch dependencies to support current nushell version
-Date: Mon, 08 Sep 2025 12:28:18 +0000
-Message-ID: <441173.c3266066521@nixpkgs.nixlore.dev>
-In-Reply-To: <441173@nixpkgs.nixlore.dev>
-References: <441173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump actions/github-script from 7.0.1 to 8.0.0
+Date: Mon, 08 Sep 2025 12:29:04 +0000
+Message-ID: <441182.r3196301268@nixpkgs.nixlore.dev>
+In-Reply-To: <441182@nixpkgs.nixlore.dev>
+References: <441182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441173#issuecomment-3266066521
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441182#pullrequestreview-3196301268
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I know it's still a draft, but here's the things I currently find hacky: hope that helps.
+Approved.
 
-Thanks for the comments, just wanted to test if this is possible. Didn't know about cargo-edit etc. could have saved a lot of time. I will address your comments in the next days.
+Node 24 upgrade. Since we're on latest and use GitHub hosted runners, I expect it'll all go smoothly.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
