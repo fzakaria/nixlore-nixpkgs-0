@@ -1,34 +1,16 @@
-From: "phaer" <hello@phaer.org>
+From: "valpackett" <valpackett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests/silverbullet: remove extraArgs
-Date: Mon, 08 Sep 2025 20:36:02 +0000
-Message-ID: <441299.patch.c57a589ae772@nixpkgs.nixlore.dev>
-In-Reply-To: <441299@nixpkgs.nixlore.dev>
-References: <441299@nixpkgs.nixlore.dev>
+Subject: mesa: enable amdgpu-virtio (native context) support
+Date: Mon, 08 Sep 2025 20:38:08 +0000
+Message-ID: <441300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441299/commits/c57a589ae77219c7e4cb77922703af547f3b9918
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441300
+X-GitHub-Login: valpackett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As neither seems to be supported in current release
----
- nixos/tests/silverbullet.nix | 4 ----
- 1 file changed, 4 deletions(-)
+As drm native context virtualization is enabled for freedreno via the `freedreno-kmds` meson flag, the [`amdgpu-virtio` flag](https://gitlab.freedesktop.org/mesa/mesa/-/blob/28342d1f11317168f7c0017b0a3c3420c86d8344/meson.options#L244-248) should be enabled as well since Mesa still hasn't enabled it by default but it does work and is generally useful.
 
-diff --git a/nixos/tests/silverbullet.nix b/nixos/tests/silverbullet.nix
-index af2c6d5ec2a7..8a4baedd0a1a 100644
---- a/nixos/tests/silverbullet.nix
-+++ b/nixos/tests/silverbullet.nix
-@@ -27,10 +27,6 @@
-           SB_USER=user:password
-           SB_AUTH_TOKEN=test
-         '';
--        extraArgs = [
--          "--reindex"
--          "--db /home/test/silverbullet/custom.db"
--        ];
-       };
-     };
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/441300
