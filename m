@@ -1,19 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: init at 0.1.6
-Date: Mon, 08 Sep 2025 07:39:37 +0000
-Message-ID: <436754.c3265001677@nixpkgs.nixlore.dev>
-In-Reply-To: <436754@nixpkgs.nixlore.dev>
-References: <436754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: init at 1.1.4.1
+Date: Mon, 08 Sep 2025 08:54:35 +0000
+Message-ID: <436676.c3265275870@nixpkgs.nixlore.dev>
+In-Reply-To: <436676@nixpkgs.nixlore.dev>
+References: <436676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436754#issuecomment-3265001677
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436676#issuecomment-3265275870
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 0.2.0 will be out this week
-> 
-> I can’t guarantee that :)
-
-Sorry, should've checked with you :) I'll then update this PR to 0.1.6 and make one for 0.2.0 when it's out. Thanks for prek!
+The upstream repo is unarchived now it seems.
