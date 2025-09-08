@@ -1,55 +1,51 @@
-From: "wizardlink" <wizardlink@users.noreply.github.com>
+From: "Alexandre Cavalheiro S. Tiago da Silva" <contact@thewizard.link>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] zenergy: 0-unstable-2025-04-15 -> 0-unstable-2025-08-31
-Date: Mon, 08 Sep 2025 19:26:03 +0000
-Message-ID: <441281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zenergy: 0-unstable-2025-04-15 -> 0-unstable-2025-08-31
+Date: Mon, 08 Sep 2025 19:26:04 +0000
+Message-ID: <441281.patch.3418cee91d6c@nixpkgs.nixlore.dev>
+In-Reply-To: <441281@nixpkgs.nixlore.dev>
+References: <441281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441281/commits/3418cee91d6cd99abcd7a857622dc1713e3da093
 X-GitHub-Login: wizardlink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #439329. This is needed to stop build failures when using kernel `6.16`.
+Fixes build failure for kernel 6.16
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit fd11ad3d9b92a899c3bf4855f42dfba6fb120f71)
 ---
+ pkgs/os-specific/linux/zenergy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441281
-base-commit: 49a25608bff9b2add8edcee8ff92dda38909e671
+diff --git a/pkgs/os-specific/linux/zenergy/default.nix b/pkgs/os-specific/linux/zenergy/default.nix
+index e15a3a2f045d..750608c2a97e 100644
+--- a/pkgs/os-specific/linux/zenergy/default.nix
++++ b/pkgs/os-specific/linux/zenergy/default.nix
+@@ -12,13 +12,13 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "zenergy";
+-  version = "0-unstable-2024-10-10";
++  version = "0-unstable-2025-08-31";
+ 
+   src = fetchFromGitHub {
+     owner = "BoukeHaarsma23";
+     repo = "zenergy";
+-    rev = "7c4e83d5e2f887f4c31edaf92e5f94e9448e9764";
+-    hash = "sha256-5fYelEr4IYnuXrly15IcyicFrF0tYjs7OBqIhUYQXZ0=";
++    rev = "58f2fda7184fbde95033f492f7c54990552ef86f";
++    hash = "sha256-nSkq4JuZqhuH+JGH/vr9bw/suo/2rmdbKcvYPIil9qw=";
+   };
+ 
+   nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
+@@ -37,7 +37,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = with lib; {
+-    description = "Based on AMD_ENERGY driver, but with some jiffies added so non-root users can read it safely.";
++    description = "Based on AMD_ENERGY driver, but with some jiffies added so non-root users can read it safely";
+     homepage = "https://github.com/BoukeHaarsma23/zenergy";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ wizardlink ];
