@@ -1,480 +1,214 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] slack: split by system
-Date: Mon, 08 Sep 2025 13:31:05 +0000
-Message-ID: <441207.patch.a7b5cd82e1cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] slack: add sources.nix & fix update.sh
+Date: Mon, 08 Sep 2025 13:31:06 +0000
+Message-ID: <441207.patch.1cd851867300@nixpkgs.nixlore.dev>
 In-Reply-To: <441207@nixpkgs.nixlore.dev>
 References: <441207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/a7b5cd82e1cc3976b4ab59bd8828a20d3123260c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/1cd8518673005498c49d5a142b2a07fad86c1c35
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa64b8a07f5040030c8a59e34365ba7b8d8199bb)
+(cherry picked from commit ec0c44f9c3f53716938c90090e3600f13b6eb6fe)
 ---
- pkgs/by-name/sl/slack/darwin.nix  |  30 ++++
- pkgs/by-name/sl/slack/linux.nix   | 154 ++++++++++++++++++++
- pkgs/by-name/sl/slack/package.nix | 229 +++++-------------------------
- 3 files changed, 216 insertions(+), 197 deletions(-)
- create mode 100644 pkgs/by-name/sl/slack/darwin.nix
- create mode 100644 pkgs/by-name/sl/slack/linux.nix
+ pkgs/by-name/sl/slack/package.nix |  38 +----------
+ pkgs/by-name/sl/slack/sources.nix |  26 ++++++++
+ pkgs/by-name/sl/slack/update.sh   | 102 ++++++++++++++++--------------
+ 3 files changed, 83 insertions(+), 83 deletions(-)
+ create mode 100644 pkgs/by-name/sl/slack/sources.nix
 
-diff --git a/pkgs/by-name/sl/slack/darwin.nix b/pkgs/by-name/sl/slack/darwin.nix
-new file mode 100644
-index 000000000000..9d2245433d21
---- /dev/null
-+++ b/pkgs/by-name/sl/slack/darwin.nix
-@@ -0,0 +1,30 @@
-+{
-+  pname,
-+  version,
-+  src,
-+  passthru,
-+  meta,
-+
-+  stdenvNoCC,
-+  undmg,
-+}:
-+stdenvNoCC.mkDerivation {
-+  inherit
-+    pname
-+    version
-+    src
-+    passthru
-+    meta
-+    ;
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  sourceRoot = ".";
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/Applications
-+    cp -a Slack.app $out/Applications
-+    runHook postInstall
-+  '';
-+}
-diff --git a/pkgs/by-name/sl/slack/linux.nix b/pkgs/by-name/sl/slack/linux.nix
-new file mode 100644
-index 000000000000..03f6f10b21d0
---- /dev/null
-+++ b/pkgs/by-name/sl/slack/linux.nix
-@@ -0,0 +1,154 @@
-+{
-+  pname,
-+  version,
-+  src,
-+  passthru,
-+  meta,
-+
-+  lib,
-+  stdenv,
-+  dpkg,
-+  makeWrapper,
-+  asar,
-+  alsa-lib,
-+  at-spi2-atk,
-+  at-spi2-core,
-+  atk,
-+  cairo,
-+  cups,
-+  curl,
-+  dbus,
-+  expat,
-+  fontconfig,
-+  freetype,
-+  gdk-pixbuf,
-+  glib,
-+  gtk3,
-+  libGL,
-+  libappindicator-gtk3,
-+  libdrm,
-+  libnotify,
-+  libpulseaudio,
-+  libuuid,
-+  libxcb,
-+  libxkbcommon,
-+  libgbm,
-+  nspr,
-+  nss,
-+  pango,
-+  pipewire,
-+  systemd,
-+  wayland,
-+  xdg-utils,
-+  xorg,
-+}:
-+stdenv.mkDerivation rec {
-+  inherit
-+    pname
-+    version
-+    src
-+    passthru
-+    meta
-+    ;
-+
-+  rpath =
-+    lib.makeLibraryPath [
-+      alsa-lib
-+      at-spi2-atk
-+      at-spi2-core
-+      atk
-+      cairo
-+      cups
-+      curl
-+      dbus
-+      expat
-+      fontconfig
-+      freetype
-+      gdk-pixbuf
-+      glib
-+      gtk3
-+      libGL
-+      libappindicator-gtk3
-+      libdrm
-+      libnotify
-+      libpulseaudio
-+      libuuid
-+      libxcb
-+      libxkbcommon
-+      libgbm
-+      nspr
-+      nss
-+      pango
-+      pipewire
-+      stdenv.cc.cc
-+      systemd
-+      wayland
-+      xorg.libX11
-+      xorg.libXScrnSaver
-+      xorg.libXcomposite
-+      xorg.libXcursor
-+      xorg.libXdamage
-+      xorg.libXext
-+      xorg.libXfixes
-+      xorg.libXi
-+      xorg.libXrandr
-+      xorg.libXrender
-+      xorg.libXtst
-+      xorg.libxkbfile
-+      xorg.libxshmfence
-+    ]
-+    + ":${lib.getLib stdenv.cc.cc}/lib64";
-+
-+  buildInputs = [
-+    gtk3 # needed for GSETTINGS_SCHEMAS_PATH
-+  ];
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    makeWrapper
-+    asar
-+  ];
-+
-+  dontUnpack = true;
-+  dontBuild = true;
-+  dontPatchELF = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # The deb file contains a setuid binary, so 'dpkg -x' doesn't work here
-+    dpkg --fsys-tarfile $src | tar --extract
-+    rm -rf usr/share/lintian
-+
-+    mkdir -p $out
-+    mv usr/* $out
-+
-+    # Otherwise it looks "suspicious"
-+    chmod -R g-w $out
-+
-+    for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* \) ); do
-+      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
-+      patchelf --set-rpath ${rpath}:$out/lib/slack $file || true
-+    done
-+
-+    # Replace the broken bin/slack symlink with a startup wrapper.
-+    # Make xdg-open overrideable at runtime.
-+    rm $out/bin/slack
-+    makeWrapper $out/lib/slack/slack $out/bin/slack \
-+      --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH \
-+      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true}}"
-+
-+    # Fix the desktop link
-+    substituteInPlace $out/share/applications/slack.desktop \
-+      --replace /usr/bin/ $out/bin/ \
-+      --replace /usr/share/pixmaps/slack.png slack \
-+      --replace bin/slack "bin/slack -s"
-+
-+    # Prevent Un-blacklist pipewire integration to enable screen sharing on wayland.
-+    # https://github.com/flathub/com.slack.Slack/issues/101#issuecomment-1807073763
-+    sed -i -e 's/,"WebRTCPipeWireCapturer"/,"LebRTCPipeWireCapturer"/' $out/lib/slack/resources/app.asar
-+
-+    runHook postInstall
-+  '';
-+}
 diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
-index 5fb7788eb0c6..ce2ec83cf9db 100644
+index ce2ec83cf9db..1ccc339a2409 100644
 --- a/pkgs/by-name/sl/slack/package.nix
 +++ b/pkgs/by-name/sl/slack/package.nix
-@@ -1,48 +1,12 @@
- {
--  lib,
--  stdenv,
-+  callPackage,
-   fetchurl,
--  dpkg,
--  undmg,
--  makeWrapper,
--  asar,
--  alsa-lib,
--  at-spi2-atk,
--  at-spi2-core,
--  atk,
--  cairo,
--  cups,
--  curl,
--  dbus,
--  expat,
--  fontconfig,
--  freetype,
--  gdk-pixbuf,
--  glib,
--  gtk3,
--  libGL,
--  libappindicator-gtk3,
--  libdrm,
--  libnotify,
--  libpulseaudio,
--  libuuid,
--  libxcb,
--  libxkbcommon,
--  libxshmfence,
--  libgbm,
--  nspr,
--  nss,
--  pango,
--  pipewire,
--  systemd,
--  wayland,
--  xdg-utils,
--  xorg,
-+  lib,
-+  stdenvNoCC,
- }:
+@@ -7,46 +7,10 @@
  
  let
--  inherit (stdenv.hostPlatform) system;
--  throwSystem = throw "slack does not support system: ${system}";
-+  inherit (stdenvNoCC.hostPlatform) system;
+   inherit (stdenvNoCC.hostPlatform) system;
++  sources = import ./sources.nix { inherit fetchurl; };
  
    pname = "slack";
  
-@@ -55,33 +19,37 @@ let
-   aarch64-darwin-version = "4.45.64";
-   aarch64-darwin-sha256 = "136crd17ybaznp680qb2rl0c8cllkkv21ymf3dck2jhkqbp7v2kj";
- 
--  version =
+-  x86_64-darwin-version = "4.45.64";
+-  x86_64-darwin-sha256 = "0skhh16lc0czxd5ifkqy39hibk4ydlfhn41zdif3hl0sd4vcqbvb";
+-
+-  x86_64-linux-version = "4.45.64";
+-  x86_64-linux-sha256 = "7c6af86ab1d5778aec930d4e7d77b9f9948a83a87e8458e821d6f9e8dfed180f";
+-
+-  aarch64-darwin-version = "4.45.64";
+-  aarch64-darwin-sha256 = "136crd17ybaznp680qb2rl0c8cllkkv21ymf3dck2jhkqbp7v2kj";
+-
+-  sources =
+-    let
+-      base = "https://downloads.slack-edge.com";
+-    in
 -    {
--      x86_64-darwin = x86_64-darwin-version;
--      x86_64-linux = x86_64-linux-version;
--      aarch64-darwin = aarch64-darwin-version;
--    }
--    .${system} or throwSystem;
+-      x86_64-darwin = rec {
+-        version = x86_64-darwin-version;
+-        src = fetchurl {
+-          url = "${base}/desktop-releases/mac/universal/${version}/Slack-${version}-macOS.dmg";
+-          sha256 = x86_64-darwin-sha256;
+-        };
+-      };
+-      x86_64-linux = rec {
+-        version = x86_64-linux-version;
+-        src = fetchurl {
+-          url = "${base}/desktop-releases/linux/x64/${version}/slack-desktop-${version}-amd64.deb";
+-          sha256 = x86_64-linux-sha256;
+-        };
+-      };
+-      aarch64-darwin = rec {
+-        version = aarch64-darwin-version;
+-        src = fetchurl {
+-          url = "${base}/desktop-releases/mac/arm64/${version}/Slack-${version}-macOS.dmg";
+-          sha256 = aarch64-darwin-sha256;
+-        };
+-      };
+-    };
 -
--  src =
-+  sources =
-     let
-       base = "https://downloads.slack-edge.com";
-     in
-     {
--      x86_64-darwin = fetchurl {
--        url = "${base}/desktop-releases/mac/universal/${version}/Slack-${version}-macOS.dmg";
--        sha256 = x86_64-darwin-sha256;
-+      x86_64-darwin = rec {
-+        version = x86_64-darwin-version;
-+        src = fetchurl {
-+          url = "${base}/desktop-releases/mac/universal/${version}/Slack-${version}-macOS.dmg";
-+          sha256 = x86_64-darwin-sha256;
-+        };
-       };
--      x86_64-linux = fetchurl {
--        url = "${base}/desktop-releases/linux/x64/${version}/slack-desktop-${version}-amd64.deb";
--        sha256 = x86_64-linux-sha256;
-+      x86_64-linux = rec {
-+        version = x86_64-linux-version;
-+        src = fetchurl {
-+          url = "${base}/desktop-releases/linux/x64/${version}/slack-desktop-${version}-amd64.deb";
-+          sha256 = x86_64-linux-sha256;
-+        };
-       };
--      aarch64-darwin = fetchurl {
--        url = "${base}/desktop-releases/mac/arm64/${version}/Slack-${version}-macOS.dmg";
--        sha256 = aarch64-darwin-sha256;
-+      aarch64-darwin = rec {
-+        version = aarch64-darwin-version;
-+        src = fetchurl {
-+          url = "${base}/desktop-releases/mac/arm64/${version}/Slack-${version}-macOS.dmg";
-+          sha256 = aarch64-darwin-sha256;
-+        };
-       };
--    }
--    .${system} or throwSystem;
-+    };
-+
-+  passthru = {
-+    updateScript = ./update.sh;
-+  };
- 
-   meta = {
-     description = "Desktop client for Slack";
-@@ -101,141 +69,8 @@ let
-     ];
-     mainProgram = "slack";
+   passthru = {
+     updateScript = ./update.sh;
    };
--
--  linux = stdenv.mkDerivation rec {
--    inherit
--      pname
--      version
--      src
--      meta
--      ;
--
--    passthru.updateScript = ./update.sh;
--
--    rpath =
--      lib.makeLibraryPath [
--        alsa-lib
--        at-spi2-atk
--        at-spi2-core
--        atk
--        cairo
--        cups
--        curl
--        dbus
--        expat
--        fontconfig
--        freetype
--        gdk-pixbuf
--        glib
--        gtk3
--        libGL
--        libappindicator-gtk3
--        libdrm
--        libnotify
--        libpulseaudio
--        libuuid
--        libxcb
--        libxkbcommon
--        libgbm
--        nspr
--        nss
--        pango
--        pipewire
--        stdenv.cc.cc
--        systemd
--        wayland
--        xorg.libX11
--        xorg.libXScrnSaver
--        xorg.libXcomposite
--        xorg.libXcursor
--        xorg.libXdamage
--        xorg.libXext
--        xorg.libXfixes
--        xorg.libXi
--        xorg.libXrandr
--        xorg.libXrender
--        xorg.libXtst
--        xorg.libxkbfile
--        xorg.libxshmfence
--      ]
--      + ":${lib.getLib stdenv.cc.cc}/lib64";
--
--    buildInputs = [
--      gtk3 # needed for GSETTINGS_SCHEMAS_PATH
--    ];
--
--    nativeBuildInputs = [
--      dpkg
--      makeWrapper
--      asar
--    ];
--
--    dontUnpack = true;
--    dontBuild = true;
--    dontPatchELF = true;
--
--    installPhase = ''
--      runHook preInstall
--
--      # The deb file contains a setuid binary, so 'dpkg -x' doesn't work here
--      dpkg --fsys-tarfile $src | tar --extract
--      rm -rf usr/share/lintian
--
--      mkdir -p $out
--      mv usr/* $out
--
--      # Otherwise it looks "suspicious"
--      chmod -R g-w $out
--
--      for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* \) ); do
--        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
--        patchelf --set-rpath ${rpath}:$out/lib/slack $file || true
--      done
--
--      # Replace the broken bin/slack symlink with a startup wrapper.
--      # Make xdg-open overrideable at runtime.
--      rm $out/bin/slack
--      makeWrapper $out/lib/slack/slack $out/bin/slack \
--        --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH \
--        --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
--        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true}}"
--
--      # Fix the desktop link
--      substituteInPlace $out/share/applications/slack.desktop \
--        --replace /usr/bin/ $out/bin/ \
--        --replace /usr/share/pixmaps/slack.png slack \
--        --replace bin/slack "bin/slack -s"
--    ''
--    + lib.optionalString stdenv.hostPlatform.isLinux ''
--      # Prevent Un-blacklist pipewire integration to enable screen sharing on wayland.
--      # https://github.com/flathub/com.slack.Slack/issues/101#issuecomment-1807073763
--      sed -i -e 's/,"WebRTCPipeWireCapturer"/,"LebRTCPipeWireCapturer"/' $out/lib/slack/resources/app.asar
--    ''
--    + ''
--      runHook postInstall
--    '';
--  };
--
--  darwin = stdenv.mkDerivation {
--    inherit
--      pname
--      version
--      src
--      meta
--      ;
--
--    passthru.updateScript = ./update.sh;
--
--    nativeBuildInputs = [ undmg ];
--
--    sourceRoot = ".";
--
--    installPhase = ''
--      runHook preInstall
--      mkdir -p $out/Applications
--      cp -a Slack.app $out/Applications
--      runHook postInstall
--    '';
--  };
- in
--if stdenv.hostPlatform.isDarwin then darwin else linux
-+callPackage (if stdenvNoCC.hostPlatform.isDarwin then ./darwin.nix else ./linux.nix) {
-+  inherit pname passthru meta;
-+  inherit (sources.${system} or (throw "Unsupported system: ${system}")) version src;
+diff --git a/pkgs/by-name/sl/slack/sources.nix b/pkgs/by-name/sl/slack/sources.nix
+new file mode 100644
+index 000000000000..1042fd7b69c6
+--- /dev/null
++++ b/pkgs/by-name/sl/slack/sources.nix
+@@ -0,0 +1,26 @@
++# Generated by ./update.sh - do not update manually!
++# Last updated: 2025-08-29
++{ fetchurl }:
++{
++  aarch64-darwin = {
++    version = "4.45.64";
++    src = fetchurl {
++      url = "https://downloads.slack-edge.com/desktop-releases/mac/arm64/4.45.64/Slack-4.45.64-macOS.dmg";
++      hash = "sha256-cop97sITSjFZG676IPaclDLEAM1iYYDMtV8tf0LLzIw=";
++    };
++  };
++  x86_64-darwin = {
++    version = "4.45.64";
++    src = fetchurl {
++      url = "https://downloads.slack-edge.com/desktop-releases/mac/x64/4.45.64/Slack-4.45.64-macOS.dmg";
++      hash = "sha256-7SzSVM+2gtmsVwmoZUl3WQcI9si46nstbGUGXl+Yys8=";
++    };
++  };
++  x86_64-linux = {
++    version = "4.45.64";
++    src = fetchurl {
++      url = "https://downloads.slack-edge.com/desktop-releases/linux/x64/4.45.64/slack-desktop-4.45.64-amd64.deb";
++      hash = "sha256-fGr4arHVd4rskw1OfXe5+ZSKg6h+hFjoIdb56N/tGA8=";
++    };
++  };
 +}
+diff --git a/pkgs/by-name/sl/slack/update.sh b/pkgs/by-name/sl/slack/update.sh
+index 9a47575b1e7a..c54a9a5e7c29 100755
+--- a/pkgs/by-name/sl/slack/update.sh
++++ b/pkgs/by-name/sl/slack/update.sh
+@@ -1,47 +1,57 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -i bash -p curl gnused
+-
+-set -eou pipefail
+-
+-latest_linux_data="$(curl -s 'https://slack.com/api/desktop.latestRelease?arch=x64&variant=deb')"
+-latest_mac_data="$(curl -s 'https://slack.com/api/desktop.latestRelease?arch=universal&variant=dmg')"
+-latest_mac_arm_data="$(curl -s 'https://slack.com/api/desktop.latestRelease?arch=arm64&variant=dmg')"
+-
+-latest_linux_version="$(echo ${latest_linux_data} | jq -rc '.version')"
+-latest_mac_version="$(echo ${latest_mac_data} | jq -rc '.version')"
+-latest_mac_arm_version="$(echo ${latest_mac_arm_data} | jq -rc '.version')"
+-
+-nixpkgs="$(git rev-parse --show-toplevel)"
+-slack_nix="$nixpkgs/pkgs/by-name/sl/slack/package.nix"
+-nixpkgs_linux_version=$(cat "$slack_nix" | sed -n 's/.*x86_64-linux-version = \"\([0-9\.]\+\)\";.*/\1/p')
+-nixpkgs_mac_version=$(cat "$slack_nix" | sed -n 's/.*x86_64-darwin-version = \"\([0-9\.]\+\)\";.*/\1/p')
+-nixpkgs_mac_arm_version=$(cat "$slack_nix" | sed -n 's/.*aarch64-darwin-version = \"\([0-9\.]\+\)\";.*/\1/p')
+-
+-if [[ "$nixpkgs_linux_version" == "$latest_linux_version" && \
+-      "$nixpkgs_mac_version" == "$latest_mac_version" && \
+-      "$nixpkgs_mac_arm_version" == "$latest_mac_version" ]]; then
+-  echo "nixpkgs versions are all up to date!"
+-  exit 0
+-fi
+-
+-linux_url="$(echo ${latest_linux_data} | jq -rc '.download_url')"
+-mac_url="$(echo ${latest_mac_data} | jq -rc '.download_url')"
+-mac_arm_url="$(echo ${latest_mac_arm_data} | jq -rc '.download_url')"
+-linux_sha256=$(nix-prefetch-url ${linux_url})
+-mac_sha256=$(nix-prefetch-url ${mac_url})
+-mac_arm_sha256=$(nix-prefetch-url ${mac_arm_url})
+-
+-sed -i "s/x86_64-linux-version = \".*\"/x86_64-linux-version = \"${latest_linux_version}\"/" "$slack_nix"
+-sed -i "s/x86_64-darwin-version = \".*\"/x86_64-darwin-version = \"${latest_mac_version}\"/" "$slack_nix"
+-sed -i "s/aarch64-darwin-version = \".*\"/aarch64-darwin-version = \"${latest_mac_version}\"/" "$slack_nix"
+-sed -i "s/x86_64-linux-sha256 = \".*\"/x86_64-linux-sha256 = \"${linux_sha256}\"/" "$slack_nix"
+-sed -i "s/x86_64-darwin-sha256 = \".*\"/x86_64-darwin-sha256 = \"${mac_sha256}\"/" "$slack_nix"
+-sed -i "s/aarch64-darwin-sha256 = \".*\"/aarch64-darwin-sha256 = \"${mac_arm_sha256}\"/" "$slack_nix"
+-
+-if ! nix-build -A slack "$nixpkgs" --arg config '{ allowUnfree = true; }'; then
+-  echo "The updated slack failed to build."
+-  exit 1
+-fi
+-
+-echo "Successfully updated"
+-echo "slack: $nixpkgs_linux_version -> $latest_linux_version"
++#! nix-shell -i bash --pure -p cacert curl jq nix
++
++set -euo pipefail
++
++cd $(readlink -e $(dirname "${BASH_SOURCE[0]}"))
++
++aarch64_darwin_data=$(curl -s 'https://slack.com/api/desktop.latestRelease?arch=arm64&variant=dmg')
++x86_64_darwin_data=$(curl -s 'https://slack.com/api/desktop.latestRelease?arch=x64&variant=dmg')
++x86_64_linux_data=$(curl -s 'https://slack.com/api/desktop.latestRelease?arch=x64&variant=deb')
++
++aarch64_darwin_version=$(jq -r .version <<< "$aarch64_darwin_data")
++x86_64_darwin_version=$(jq -r .version <<< "$x86_64_darwin_data")
++x86_64_linux_version=$(jq -r .version <<< "$x86_64_linux_data")
++
++aarch64_darwin_url=$(jq -r .download_url <<< "$aarch64_darwin_data")
++x86_64_darwin_url=$(jq -r .download_url <<< "$x86_64_darwin_data")
++x86_64_linux_url=$(jq -r .download_url <<< "$x86_64_linux_data")
++
++aarch64_darwin_hash=$(nix-prefetch-url "$aarch64_darwin_url")
++x86_64_darwin_hash=$(nix-prefetch-url "$x86_64_darwin_url")
++x86_64_linux_hash=$(nix-prefetch-url "$x86_64_linux_url")
++
++# use friendlier hashes
++
++aarch64_darwin_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$aarch64_darwin_hash")
++x86_64_darwin_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$x86_64_darwin_hash")
++x86_64_linux_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$x86_64_linux_hash")
++
++cat >sources.nix <<EOF
++# Generated by ./update.sh - do not update manually!
++# Last updated: $(date +%F)
++{ fetchurl }:
++{
++  aarch64-darwin = {
++    version = "$aarch64_darwin_version";
++    src = fetchurl {
++      url = "$aarch64_darwin_url";
++      hash = "$aarch64_darwin_hash";
++    };
++  };
++  x86_64-darwin = {
++    version = "$x86_64_darwin_version";
++    src = fetchurl {
++      url = "$x86_64_darwin_url";
++      hash = "$x86_64_darwin_hash";
++    };
++  };
++  x86_64-linux = {
++    version = "$x86_64_linux_version";
++    src = fetchurl {
++      url = "$x86_64_linux_url";
++      hash = "$x86_64_linux_hash";
++    };
++  };
++}
++EOF
