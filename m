@@ -1,15 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crush: 0.6.1 -> 0.7.4
-Date: Mon, 08 Sep 2025 03:14:24 +0000
-Message-ID: <435690.c3264434316@nixpkgs.nixlore.dev>
-In-Reply-To: <435690@nixpkgs.nixlore.dev>
-References: <435690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: 0.14.1 -> 0.15.1
+Date: Mon, 08 Sep 2025 06:20:29 +0000
+Message-ID: <435835.c3264772656@nixpkgs.nixlore.dev>
+In-Reply-To: <435835@nixpkgs.nixlore.dev>
+References: <435835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435690#issuecomment-3264434316
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435835#issuecomment-3264772656
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/charmbracelet/crush/releases/tag/v0.7.6
+> We don't want to mark zig < 0.15.1 as broken on x86_64-darwin, right?
+
+Versions older than 0.15 work with x86_64-darwin still I'm pretty sure.
