@@ -1,34 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] mattermostLatest: 10.11.1 -> 10.11.2
-Date: Mon, 08 Sep 2025 13:30:48 +0000
-Message-ID: <441207.patch.8ac9934a03c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] netpeek: init at 0.2.3.1
+Date: Mon, 08 Sep 2025 13:30:49 +0000
+Message-ID: <441207.patch.161e6834f760@nixpkgs.nixlore.dev>
 In-Reply-To: <441207@nixpkgs.nixlore.dev>
 References: <441207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/8ac9934a03c9921223539dae10e4357d933b5491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/161e6834f76062ab17c6465c1081b1519cfc893f
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5309a6ecce2bdaae1045faf913fcdcf6b113d061)
+(cherry picked from commit 7cae352fd664a77e07aecf1cc69f0f88ff7c8074)
 ---
- pkgs/by-name/ma/mattermostLatest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/netpeek/package.nix | 63 +++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netpeek/package.nix
 
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 21467244b2a9..cdf9b2a73fc6 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -11,8 +11,8 @@ mattermost.override {
-     # and make sure the version regex is up to date here.
-     # Ensure you also check ../mattermost/package.nix for ESR releases.
-     regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
--    version = "10.11.1";
--    srcHash = "sha256-iWznWqnsPDcq9hZqnPHCxqsOJESolVWDC6413hitFpk=";
-+    version = "10.11.2";
-+    srcHash = "sha256-lqMdH7jvnO6Z+dP+DHbxeM4iHU6EoJ3/bx8t/oJau0Q=";
-     vendorHash = "sha256-Lqa463LLy41aaRbrtJFclfOj55vLjK4pWFAFLzX3TJE=";
-     npmDepsHash = "sha256-p9dq31qw0EZDQIl2ysKE38JgDyLA6XvSv+VtHuRh+8A=";
-     lockfileOverlay = ''
+diff --git a/pkgs/by-name/ne/netpeek/package.nix b/pkgs/by-name/ne/netpeek/package.nix
+new file mode 100644
+index 000000000000..9ecd9cd7f69c
+--- /dev/null
++++ b/pkgs/by-name/ne/netpeek/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  appstream,
++  desktop-file-utils,
++  gobject-introspection,
++  wrapGAppsHook4,
++  pkg-config,
++  libadwaita,
++  libportal-gtk4,
++  gnome,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "netpeek";
++  version = "0.2.3.1";
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "ZingyTomato";
++    repo = "NetPeek";
++    tag = "v${version}";
++    hash = "sha256-3PbGK8e/W4pHlXwIvW6kmyeBMvzBIS2DrV0pxafgJOY=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    appstream
++    desktop-file-utils
++    gobject-introspection
++    wrapGAppsHook4
++    pkg-config
++  ];
++
++  buildInputs = [
++    libadwaita
++    libportal-gtk4
++  ];
++
++  dependencies = with python3Packages; [
++    pygobject3
++    ping3
++  ];
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = {
++    description = "Modern network scanner for GNOME";
++    homepage = "https://github.com/ZingyTomato/NetPeek";
++    changelog = "https://github.com/ZingyTomato/NetPeek/releases/tag/${src.tag}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ Cameo007 ];
++    mainProgram = "netpeek";
++    platforms = lib.platforms.linux;
++  };
++}
