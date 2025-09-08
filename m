@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sirius902" <Sirius902@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaitai-struct-compiler: 0.10 -> 0.11
-Date: Mon, 08 Sep 2025 02:02:19 +0000
-Message-ID: <441088.patch.a690de3dde44@nixpkgs.nixlore.dev>
-In-Reply-To: <441088@nixpkgs.nixlore.dev>
-References: <441088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archipelago: avoid bwrap
+Date: Mon, 08 Sep 2025 02:03:42 +0000
+Message-ID: <441078.rc2328980116@nixpkgs.nixlore.dev>
+In-Reply-To: <441078.rc2328931099@nixpkgs.nixlore.dev>
+References: <441078@nixpkgs.nixlore.dev> <441078.rc2328931099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441088/commits/a690de3dde44735f05452aab3af48c369986ff22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441078#discussion_r2328980116
+X-GitHub-Login: Sirius902
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kaitai-struct-compiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ar/archipelago/package.nix b/pkgs/by-name/ar/archipelago/package.nix
+> @@ -1,43 +1,62 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    makeWrapper ${finalAttrs.appimageContents}/AppRun $out/bin/archipelago \
+> +      --set APPDIR '${finalAttrs.appimageContents}' \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.runtimeDependencies} \
 
-diff --git a/pkgs/by-name/ka/kaitai-struct-compiler/package.nix b/pkgs/by-name/ka/kaitai-struct-compiler/package.nix
-index 7dcb250f2b40..316a5d699121 100644
---- a/pkgs/by-name/ka/kaitai-struct-compiler/package.nix
-+++ b/pkgs/by-name/ka/kaitai-struct-compiler/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kaitai-struct-compiler";
--  version = "0.10";
-+  version = "0.11";
- 
-   src = fetchzip {
-     url = "https://github.com/kaitai-io/kaitai_struct_compiler/releases/download/${version}/kaitai-struct-compiler-${version}.zip";
--    sha256 = "sha256-oY1OiEq619kLmQPMRQ4sjuBnTXgJ2WfvsEj1JrxUGPA=";
-+    sha256 = "sha256-j9TEilijqgIiD0GbJfGKkU1FLio9aTopIi1v8QT1b+A=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Thanks for the suggestion, uncovered some extra dependencies and now it runs without `nix-ld`! It seems `mtdev` still needs to be in `LD_LIBRARY_PATH` though, just being in `runtimeDependencies` doesn't seem to be enough.
+```
+OSError: libmtdev.so.1: cannot open shared object file: No such file or directory
+```
+
+Due to that I went ahead and left the derivation's original dependencies in `LD_LIBRARY_PATH`.
