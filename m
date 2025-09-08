@@ -1,18 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-dl-ng: init at 0.33.0
-Date: Mon, 08 Sep 2025 18:08:16 +0000
-Message-ID: <441046.c3267365030@nixpkgs.nixlore.dev>
-In-Reply-To: <441046@nixpkgs.nixlore.dev>
-References: <441046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dataclass-wizard: 0.35.0 -> 0.35.1
+Date: Mon, 08 Sep 2025 18:13:02 +0000
+Message-ID: <440936.merged.1757355182@nixpkgs.nixlore.dev>
+In-Reply-To: <440936@nixpkgs.nixlore.dev>
+References: <440936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441046#issuecomment-3267365030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440936
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-> FFmpeg path is not set. Videos can be downloaded but will not be processed. FLAC cannot be extracted from MP4 containers. Make sure FFmpeg is installed. The path to the FFmpeg binary must be set in (`path_binary_ffmpeg`).
-> All setup.
-```
+Merged into master as 80f50038fb267572ccc87f8decc27f46361b4d95.
