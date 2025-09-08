@@ -1,17 +1,25 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.gss: fix build
-Date: Sun, 07 Sep 2025 20:44:48 +0000
-Message-ID: <436189.c3264030926@nixpkgs.nixlore.dev>
-In-Reply-To: <436189@nixpkgs.nixlore.dev>
-References: <436189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/podman: set firewall_backend to system firewall backend
+Date: Mon, 08 Sep 2025 20:15:26 +0000
+Message-ID: <436296.rc2331268508@nixpkgs.nixlore.dev>
+In-Reply-To: <436296.patch.caa850c1a22d@nixpkgs.nixlore.dev>
+References: <436296@nixpkgs.nixlore.dev> <436296.patch.caa850c1a22d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436189#issuecomment-3264030926
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436296#discussion_r2331268508
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right, gss uses a vendored gnulib copy. However this copy is also dated August 2022, so after the discussion.
+> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+> @@ -235,7 +235,10 @@ in
+>        virtualisation.containers = {
+>          enable = true; # Enable common /etc/containers configuration
+>          containersConf.settings = {
+> -          network.network_backend = "netavark";
+> +          network = {
+> +            network_backend = "netavark";
+> +            firewall_backend = if config.networking.nftables.enable then "nftables" else "iptables";
 
-It would be nice if we could try building with a more recent gnulib, but it does not seem easy to reproduce the steps done to create the gss release tarball, which determines the gnulib version used. Swapping out the gnulib src is also not easy (at least with the paths I tried).
+Shouldn't this be firewall_driver ?
