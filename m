@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vapor: init at 4.105.0
-Date: Mon, 08 Sep 2025 16:43:59 +0000
-Message-ID: <440549.r3195411960@nixpkgs.nixlore.dev>
-In-Reply-To: <440549@nixpkgs.nixlore.dev>
-References: <440549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocmPackages: add gfx1151 to gpuTargets
+Date: Mon, 08 Sep 2025 16:54:55 +0000
+Message-ID: <440359.c3267156241@nixpkgs.nixlore.dev>
+In-Reply-To: <440359@nixpkgs.nixlore.dev>
+References: <440359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440549#pullrequestreview-3195411960
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440359#issuecomment-3267156241
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2542
