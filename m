@@ -1,19 +1,15 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "tasiaiso" <tasiaiso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper-bridge-manager: add python3 runtime dependency
-Date: Sun, 07 Sep 2025 22:08:39 +0000
-Message-ID: <439014.r3194623933@nixpkgs.nixlore.dev>
-In-Reply-To: <439014@nixpkgs.nixlore.dev>
-References: <439014@nixpkgs.nixlore.dev>
+Subject: Re: tailscale: Build failure with portlist tests on NixOS 25.05 - "seek /proc/net/tcp: illegal seek"
+Date: Mon, 08 Sep 2025 10:50:59 +0000
+Message-ID: <438765.c3265728102@nixpkgs.nixlore.dev>
+In-Reply-To: <438765@nixpkgs.nixlore.dev>
+References: <438765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439014#pullrequestreview-3194623933
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438765#issuecomment-3265728102
+X-GitHub-Login: tasiaiso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Worked as expected for me, approved!
-
-Reviewed-by: heywoodlh <heywoodlh@users.noreply.github.com>
+Since this is a kernel issue, I assume reverting tailscale to a previous version most likely won't fix the issue?
