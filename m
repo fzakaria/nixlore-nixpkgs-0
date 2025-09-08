@@ -1,17 +1,15 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "padhia" <padhia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.6.25 -> 0.6.26
-Date: Mon, 08 Sep 2025 18:55:20 +0000
-Message-ID: <441093.r3197754611@nixpkgs.nixlore.dev>
-In-Reply-To: <441093@nixpkgs.nixlore.dev>
-References: <441093@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_pyrefly_0.28.1_=E2=86=92_0.31.0?=
+Date: Mon, 08 Sep 2025 19:02:59 +0000
+Message-ID: <441096.c3267563336@nixpkgs.nixlore.dev>
+In-Reply-To: <441096@nixpkgs.nixlore.dev>
+References: <441096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441093#pullrequestreview-3197754611
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441096#issuecomment-3267563336
+X-GitHub-Login: padhia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shivaraj-bh <shivaraj-bh@users.noreply.github.com>
+TIL. Thank you!
