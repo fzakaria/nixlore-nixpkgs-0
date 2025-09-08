@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 1.0.115 -> 1.0.116
-Date: Mon, 08 Sep 2025 11:12:26 +0000
-Message-ID: <441178.patch.bd5c2075cf5f@nixpkgs.nixlore.dev>
-In-Reply-To: <441178@nixpkgs.nixlore.dev>
-References: <441178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "haskell/broken.yaml: remove left-overs"
+Date: Mon, 08 Sep 2025 11:14:24 +0000
+Message-ID: <441179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441178/commits/bd5c2075cf5f9f7da46bddd8912660fb93e41e28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441179
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-expand/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This reverts commit 88b014f3ae8247c42b18820c9eda31cc3c0ad161.
 
-diff --git a/pkgs/by-name/ca/cargo-expand/package.nix b/pkgs/by-name/ca/cargo-expand/package.nix
-index a27367ee35f8..6ca4d6fccbe5 100644
---- a/pkgs/by-name/ca/cargo-expand/package.nix
-+++ b/pkgs/by-name/ca/cargo-expand/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "1.0.115";
-+  version = "1.0.116";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = "cargo-expand";
-     rev = version;
--    hash = "sha256-seTprpfPzjlDgzjZIrTkhPlcB9kwA3XBXg5SBSwuUq8=";
-+    hash = "sha256-tMM0XTSDby8cuNCQhb0+OwTbr0nSnOueQjrRu1qNgpk=";
-   };
- 
--  cargoHash = "sha256-8VQn1syFpbXdXK5xsL24VHnMqAVqUUGgRxvzXrKNs7U=";
-+  cargoHash = "sha256-NOR6Lv4aqqk6c2ZtcPYPuWv5y0mghG+3zMlFTKe7bi8=";
- 
-   meta = {
-     description = "Cargo subcommand to show result of macro expansion";
+While these packages are not accessible via hackage's UI or API, they still appear in the snapshot and now cause failed builds. They need to be fully removed (excluded) once that's possible with hackage2nix.
+
+While working on removing packages entirely, I came across these with the script querying the hackage API for "last updated" dates. I wrongly assumed these were somehow left-.over and pushed that commit to haskell-updates yesterday. These packages now show up when I run a nixpkgs-review of #441171, which clearly is wrong. Thus reverting that part. Did that via PR for visibility.
+
+The original commit also removed `aeson_1_5_6_0` from transitive-broken. I kept that change, because it's correct. It was a left-over of one of the GHC drops.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441179
+base-commit: 50c56f4a6eb8af22aba5b981dc99de0136b76d1f
