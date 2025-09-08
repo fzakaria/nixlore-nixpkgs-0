@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] muon: 0.4.0 -> 0.5.0, unbreak on darwin, enable tests
-Date: Mon, 08 Sep 2025 21:09:00 +0000
-Message-ID: <435249.rc2331389344@nixpkgs.nixlore.dev>
-In-Reply-To: <435249.patch.5a64c8630bf7@nixpkgs.nixlore.dev>
-References: <435249@nixpkgs.nixlore.dev> <435249.patch.5a64c8630bf7@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 21:14:31 +0000
+Message-ID: <435249.rc2331398342@nixpkgs.nixlore.dev>
+In-Reply-To: <435249.rc2331389344@nixpkgs.nixlore.dev>
+References: <435249@nixpkgs.nixlore.dev> <435249.rc2331389344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435249#discussion_r2331389344
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435249#discussion_r2331398342
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -  ++ lib.optionals buildDocs [
 >      (python3.withPackages (ps: [ ps.pyyaml ]))
 
-muon is known for its minimal dependencies. Can we make `muonStandalone` independent of Python like before?
+I can revert the last commit dropping the buildDocs argument, but the tests would still rely on Python.
+Should I add a `passthru.test` attribute that pulls in Python for tests instead, and not enable checkPhase for muonStandalone?
