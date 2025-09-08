@@ -1,71 +1,67 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/firmware: remove restrictive hardware.enableAllFirmware assertion
-Date: Mon, 08 Sep 2025 18:56:11 +0000
-Message-ID: <441240.c3267523550@nixpkgs.nixlore.dev>
-In-Reply-To: <441240@nixpkgs.nixlore.dev>
-References: <441240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xlayoutdisplay: fix build
+Date: Mon, 08 Sep 2025 18:58:24 +0000
+Message-ID: <441276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441240#issuecomment-3267523550
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441276
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please add a snippet to the description of `options.hardware.enableAllFirmware` that explicitly mentions needing to configure Nixpkgs to accept unfree packages. This would help reduce the confusion for users who encounter a random evaluation failure on the firmware derivations.
+## Things done
 
-This is addressed by [commit 3c0b11480e4a ("nixos/firmware: mention enableAllFirmware including unfree packages")](https://github.com/NixOS/nixpkgs/pull/441240/commits/3c0b11480e4acdef6dcd475953cdd680f4d7a9ec).
-
-The "random" evaluation failure is the following detailed and instructive one that already explains everything users need to know:
-
+xlayoutdisplay fails to build ([hydra](https://hydra.nixos.org/build/306557733)) with
+```text
+In file included from /nix/store/i4jy5k3i83gdcz76d7i7ymp500rz63pw-gtest-1.17.0-dev/include/gtest/gtest-message.h:57,
+                 from /nix/store/i4jy5k3i83gdcz76d7i7ymp500rz63pw-gtest-1.17.0-dev/include/gtest/gtest-assertion-result.h:46,
+                 from /nix/store/i4jy5k3i83gdcz76d7i7ymp500rz63pw-gtest-1.17.0-dev/include/gtest/gtest.h:63,
+                 from test/gtest_main.cpp:31:
+/nix/store/i4jy5k3i83gdcz76d7i7ymp500rz63pw-gtest-1.17.0-dev/include/gtest/internal/gtest-port.h:273:2: error: #error C++ versions less than C++17 are not supported.
+  273 | #error C++ versions less than C++17 are not supported.
+      |  ^~~~~
 ```
-error: Package ‘broadcom-bt-firmware-12.0.1.1012’ in /nix/store/6wpzhvnb026lab4b2pzph2qlql4zwasa-source/pkgs/by-name/br/broadcom-bt-firmware/package.nix:46 has an unfree license (‘unfree’), refusing to evaluate.
+since [GoogleTest](https://github.com/google/googletest/blob/7917641ff965959afae189afb5f052524395525c/README.md?plain=1#L16-L17) now requires C++17 ([Google support table](https://github.com/google/oss-policies-info/blob/48076331ab65825e27552573a57460c1f617986c/foundational-cxx-support-matrix.md?plain=1#L5)).
 
-a) To temporarily allow unfree packages, you can use an environment variable
-   for a single invocation of the nix tools.
+This PR applies the patch from https://github.com/alex-courtis/xlayoutdisplay/pull/34 bumping the C++ version from 14 to 17.
 
-     $ export NIXPKGS_ALLOW_UNFREE=1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-   Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-         then pass `--impure` in order to allow use of environment variables.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-b) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Alternatively you can configure a predicate to allow specific packages:
-  { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-      "broadcom-bt-firmware"
-    ];
-  }
+---
 
-c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-```
+Add a :+1: [reaction] to [pull requests you find important].
 
-Admittedly, all unfree package errors are not accumulated into one error message, although this is the case for all Nix evaluation errors.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-> Could we also alternatively just accept either allowUnfree _or_ allowUnfreePredicate? Can the latter even be seen through `pkgs.config`??
-
-I suppose you mean something like:
-
-```diff
-diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
-index 152b750edd08..d220e6d75996 100644
---- a/nixos/modules/hardware/all-firmware.nix
-+++ b/nixos/modules/hardware/all-firmware.nix
-@@ -76,7 +76,9 @@ in
-     (lib.mkIf cfg.enableAllFirmware {
-       assertions = [
-         {
--          assertion = cfg.enableAllFirmware -> pkgs.config.allowUnfree;
-+          assertion =
-+            cfg.enableAllFirmware
-+            -> (pkgs.config.allowUnfree || builtins.all pkgs.config.allowUnfreePredicate unfreePackages);
-           message = ''
-             the list of hardware.enableAllFirmware contains non-redistributable licensed firmware files.
-               This requires nixpkgs.config.allowUnfree to be true.
-```
-
-This was my initial thought, but I did not implement this because it makes the implementation significantly more complicated just to keep a custom error message that is less detailed than Nix's error message.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441276
+base-commit: 9dcdad5caa134e3afa15401b40dd01391a636962
