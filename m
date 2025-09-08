@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sepaxml: 2.6.2 -> 2.7.0
-Date: Mon, 08 Sep 2025 10:25:05 +0000
-Message-ID: <441166.patch.2fa5276435d6@nixpkgs.nixlore.dev>
-In-Reply-To: <441166@nixpkgs.nixlore.dev>
-References: <441166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nodejs_20: 20.19.4 -> 20.19.5
+Date: Mon, 08 Sep 2025 10:31:05 +0000
+Message-ID: <441167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441166/commits/2fa5276435d632355134527a431be9de01b4f380
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441167
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sepaxml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #439939.
 
-diff --git a/pkgs/development/python-modules/sepaxml/default.nix b/pkgs/development/python-modules/sepaxml/default.nix
-index 93487b445532..3be6874fb055 100644
---- a/pkgs/development/python-modules/sepaxml/default.nix
-+++ b/pkgs/development/python-modules/sepaxml/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "sepaxml";
--  version = "2.6.2";
-+  version = "2.7.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "raphaelm";
-     repo = "python-sepaxml";
-     rev = version;
--    hash = "sha256-T+pHspKUxH/mW+pnotQ9I0EXX1EjgFwtP9za41BySuE=";
-+    hash = "sha256-SSkqHLP4I3C48209+89omWcD66QBJOjkUh+4qPNzOZ0=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441167
+base-commit: 8d928d1ca5bb65f2f1c31d8cc237736f67e12c6d
