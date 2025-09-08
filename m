@@ -1,15 +1,46 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Mon, 08 Sep 2025 12:09:28 +0000
-Message-ID: <441048.c3265995747@nixpkgs.nixlore.dev>
-In-Reply-To: <441048@nixpkgs.nixlore.dev>
-References: <441048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdrPlugins: fix Nix expression for vdr plugins
+Date: Mon, 08 Sep 2025 12:10:22 +0000
+Message-ID: <440768.c3265998700@nixpkgs.nixlore.dev>
+In-Reply-To: <440768@nixpkgs.nixlore.dev>
+References: <440768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#issuecomment-3265995747
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440768#issuecomment-3265998700
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When will the bike shedding cease 😞
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440768`
+Commit: `d32a640a489b4b4f25ec00d4589f7f216ddcaae6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- vdrPlugins.epgtableid0
+- vdrPlugins.hello
+- vdrPlugins.osddemo
+- vdrPlugins.pictures
+- vdrPlugins.servicedemo
+- vdrPlugins.status
+- vdrPlugins.svdrpdemo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- vdrPlugins.epgtableid0
+- vdrPlugins.hello
+- vdrPlugins.osddemo
+- vdrPlugins.pictures
+- vdrPlugins.servicedemo
+- vdrPlugins.status
+- vdrPlugins.svdrpdemo
