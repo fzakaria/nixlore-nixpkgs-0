@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] various: drop due to broken src
-Date: Mon, 08 Sep 2025 19:04:51 +0000
-Message-ID: <439158.c3267574144@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 19:13:52 +0000
+Message-ID: <439158.c3267612242@nixpkgs.nixlore.dev>
 In-Reply-To: <439158@nixpkgs.nixlore.dev>
 References: <439158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439158#issuecomment-3267574144
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439158#issuecomment-3267612242
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does that include forking these repos and maintaining them upstream?
+let's give peace a civility a chance - i will reach out and and see if any disagreements can be resolved
 
-This was mentioned in https://github.com/NixOS/nixpkgs/pull/438880#issue-3370213057. We can't expect upstream to play along, if we don't fork.
+please hold off for now, if possible 🙇‍♂️
