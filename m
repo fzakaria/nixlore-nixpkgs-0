@@ -1,31 +1,33 @@
-From: "nat" <nat@nekopon.pl>
+From: "blemouzy" <blemouzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] limine-full: init
-Date: Mon, 08 Sep 2025 16:44:59 +0000
-Message-ID: <441249.patch.b271bdef87f9@nixpkgs.nixlore.dev>
-In-Reply-To: <441249@nixpkgs.nixlore.dev>
-References: <441249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: add icons for desktop entry
+Date: Mon, 08 Sep 2025 16:48:31 +0000
+Message-ID: <441236.c3267138007@nixpkgs.nixlore.dev>
+In-Reply-To: <441236@nixpkgs.nixlore.dev>
+References: <441236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441249/commits/b271bdef87f909ac437f3cc72aceed20198f23b3
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441236#issuecomment-3267138007
+X-GitHub-Login: blemouzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 07f506fc4427..6de489a18584 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3329,6 +3329,8 @@ with pkgs;
-     gtk3 = if stdenv.hostPlatform.isDarwin then gtk3-x11 else gtk3;
-   };
- 
-+  limine-full = limine.override { enableAll = true; };
-+
-   liquidsoap = callPackage ../tools/audio/liquidsoap/full.nix {
-     ffmpeg = ffmpeg_6-full;
-     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441236`
+Commit: `58b9fee122b35895ba37c42e7e407ef806eddc40`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- qsyncthingtray
+
+  :white_check_mark: 3 packages built:
+
+- syncthing
+- syncthingtray
+- syncthingtray-minimal
