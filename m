@@ -1,90 +1,43 @@
 From: "detroyejr" <detroyejr@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.backports-asyncio-runner: init at 1.2.0
-Date: Mon, 08 Sep 2025 16:25:41 +0000
-Message-ID: <441246.patch.db76b39ddd56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pytest-asyncio: add backports.asyncio.runner to dependencies for python 3.10
+Date: Mon, 08 Sep 2025 16:25:42 +0000
+Message-ID: <441246.patch.a45b1f58a30b@nixpkgs.nixlore.dev>
 In-Reply-To: <441246@nixpkgs.nixlore.dev>
 References: <441246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441246/commits/db76b39ddd561fb0a4f28b62b5fc12d276c3f036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441246/commits/a45b1f58a30b5c8d4e8676da1087835b7e050f26
 X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../backports-asyncio-runner/default.nix      | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 +++
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/backports-asyncio-runner/default.nix
+ pkgs/development/python-modules/pytest-asyncio/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/backports-asyncio-runner/default.nix b/pkgs/development/python-modules/backports-asyncio-runner/default.nix
-new file mode 100644
-index 000000000000..d94a22477932
---- /dev/null
-+++ b/pkgs/development/python-modules/backports-asyncio-runner/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  pytestCheckHook,
-+  fetchFromGitHub,
-+  hatchling,
-+  hatch-fancy-pypi-readme,
-+}:
-+
-+let
-+  pname = "backports-asyncio-runner";
-+  version = "1.2.0";
-+  src = fetchFromGitHub {
-+    owner = "samypr100";
-+    repo = "backports.asyncio.runner";
-+    tag = "v${version}";
-+    hash = "sha256-F8x7MZgu0VItH7kBke7C7+ZBoM6Iyj8xOeQ2t56ff3k=";
-+  };
-+in
-+buildPythonPackage {
-+  inherit pname version src;
-+  pyproject = true;
-+
-+  build-system = [
-+    hatch-fancy-pypi-readme
-+    hatchling
-+  ];
-+
-+  pythonImportsCheck = [ "backports.asyncio.runner" ];
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  # These tests depend on the test.test_asyncio module in cpython which is
-+  # removed at build time.
-+  disabledTestPaths = [
-+    "tests/test_tasks_py38.py"
-+    "tests/test_tasks_py39.py"
-+    "tests/test_tasks_py310.py"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/samypr100/backports.asyncio.runner/releases/tag/${src.tag}";
-+    description = "Backport of Python 3.11 asyncio.Runner";
-+    homepage = "https://github.com/samypr100/backports.asyncio.runner";
-+    license = lib.licenses.psfl;
-+    maintainers = with lib.maintainers; [ detroyejr ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 82871be7f8dc..2fac02977710 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1659,6 +1659,12 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
+index 5ac0fdc37f87..a251f89fc5de 100644
+--- a/pkgs/development/python-modules/pytest-asyncio/default.nix
++++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
+@@ -3,8 +3,10 @@
+   buildPythonPackage,
+   callPackage,
+   fetchFromGitHub,
++  pythonOlder,
+   pytest,
+   setuptools-scm,
++  backports-asyncio-runner,
+ }:
  
-   backoff = callPackage ../development/python-modules/backoff { };
+ buildPythonPackage rec {
+@@ -27,6 +29,9 @@ buildPythonPackage rec {
+   build-system = [ setuptools-scm ];
  
-+  backports-asyncio-runner =
-+    if pythonAtLeast "3.11" then
-+      null
-+    else
-+      callPackage ../development/python-modules/backports-asyncio-runner { };
-+
-   backports-datetime-fromisoformat =
-     callPackage ../development/python-modules/backports-datetime-fromisoformat
-       { };
+   buildInputs = [ pytest ];
++  dependencies = lib.optionals (pythonOlder "3.11") [
++    backports-asyncio-runner
++  ];
+ 
+   postInstall = ''
+     mkdir $testout
