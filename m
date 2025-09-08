@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/network-interfaces: IP types for interfaces, gateways, and routes
-Date: Mon, 08 Sep 2025 10:52:02 +0000
-Message-ID: <440943.rc2329877600@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 11:00:40 +0000
+Message-ID: <440943.rc2329896761@nixpkgs.nixlore.dev>
 In-Reply-To: <440943.rc2329819519@nixpkgs.nixlore.dev>
 References: <440943@nixpkgs.nixlore.dev> <440943.rc2329819519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440943#discussion_r2329877600
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440943#discussion_r2329896761
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            inherit (str) merge;
 > +          };
 
-ahh got it, consider this non-blocking then
-
-tho i still think it'd be cool to have `ip` be able to get underlying address family directly :)
+Absolutely, I'm trying to mess around with the proper way to do this
