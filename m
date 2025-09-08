@@ -1,26 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq2: add webcam support
-Date: Mon, 08 Sep 2025 11:58:32 +0000
-Message-ID: <440945.rc2330025352@nixpkgs.nixlore.dev>
-In-Reply-To: <440945.patch.e2c10c636fee@nixpkgs.nixlore.dev>
-References: <440945@nixpkgs.nixlore.dev> <440945.patch.e2c10c636fee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Mon, 08 Sep 2025 12:09:28 +0000
+Message-ID: <441048.c3265995747@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440945#discussion_r2330025352
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#issuecomment-3265995747
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bisq2/package.nix b/pkgs/by-name/bi/bisq2/package.nix
-> @@ -162,6 +167,21 @@ stdenvNoCC.mkDerivation rec {
->      runHook postInstall
->    '';
->  
-> +  # The bisq2.webcam-app package is for maintainers to test scanning QR codes.
-> +  passthru.webcam-app = import ./webcam-app.nix {
-
-this allows you to omit the inputs already in `pkgs`, you can then provide just the ones defined here
-```suggestion
-  passthru.webcam-app = callPackage ./webcam-app.nix {
-```
+When will the bike shedding cease 😞
