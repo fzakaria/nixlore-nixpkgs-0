@@ -1,21 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_haskellPackages.*:_don=E2=80=99t_depend_on_GHC?= =?utf-8?q?=E2=80=99s_LLVM_version?=
-Date: Mon, 08 Sep 2025 22:24:54 +0000
-Message-ID: <441101.rc2331509089@nixpkgs.nixlore.dev>
-In-Reply-To: <441101.rc2331478347@nixpkgs.nixlore.dev>
-References: <441101@nixpkgs.nixlore.dev> <441101.rc2331478347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] anytype: add custom update script
+Date: Mon, 08 Sep 2025 22:41:55 +0000
+Message-ID: <441095.rc2331534435@nixpkgs.nixlore.dev>
+In-Reply-To: <441095.rc2330113552@nixpkgs.nixlore.dev>
+References: <441095@nixpkgs.nixlore.dev> <441095.rc2330113552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441101#discussion_r2331509089
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441095#discussion_r2331534435
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-> @@ -1,5 +1,5 @@
->  #! /usr/bin/env nix-shell
-> -#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git -I nixpkgs=.
-> +#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt -I nixpkgs=.
+> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+> @@ -62,7 +58,7 @@ buildNpmPackage {
+>      cp -r ${anytype-heart}/lib dist/
+>      cp -r ${anytype-heart}/bin/anytypeHelper dist/
+>  
+> -    for lang in ${locales}/locales/*; do
+> +    for lang in $locales/locales/*; do
 
-Because it needs to match the version used for CI? Fair enough; I can drop that commit.
+Oh, I moved `locales` from the let binding into the derivation. Mainly so that it can accessed by the update script, but also so it can be overridden with `overrideAttrs`.
+
+`$locales` just references the environment variable implicitly created by the derivation attr. I could use `${finalAttrs.locales}` instead, it would be more explicit.
