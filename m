@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trio: re-enable darwin tests
-Date: Mon, 08 Sep 2025 13:35:28 +0000
-Message-ID: <432315.merged.1757338528@nixpkgs.nixlore.dev>
-In-Reply-To: <432315@nixpkgs.nixlore.dev>
-References: <432315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasper: 4.2.6 -> 4.2.8
+Date: Mon, 08 Sep 2025 19:17:06 +0000
+Message-ID: <432351.c3267621699@nixpkgs.nixlore.dev>
+In-Reply-To: <432351@nixpkgs.nixlore.dev>
+References: <432351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432315
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432351#issuecomment-3267621699
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 02ce60bce7e9def73a96fc3efadb45bb107d5a9d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5846
