@@ -1,22 +1,15 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "mfsch" <mfsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiwix: update qt5 to qt6
-Date: Mon, 08 Sep 2025 12:49:53 +0000
-Message-ID: <438901.rc2330151013@nixpkgs.nixlore.dev>
-In-Reply-To: <438901.rc2330077151@nixpkgs.nixlore.dev>
-References: <438901@nixpkgs.nixlore.dev> <438901.rc2330077151@nixpkgs.nixlore.dev>
+Subject: Re: tailscale: Build failure with portlist tests on NixOS 25.05 - "seek /proc/net/tcp: illegal seek"
+Date: Mon, 08 Sep 2025 13:38:39 +0000
+Message-ID: <438765.c3266378288@nixpkgs.nixlore.dev>
+In-Reply-To: <438765@nixpkgs.nixlore.dev>
+References: <438765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438901#discussion_r2330151013
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438765#issuecomment-3266378288
+X-GitHub-Login: mfsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kiwix/default.nix b/pkgs/applications/misc/kiwix/default.nix
-> @@ -35,6 +36,7 @@ mkDerivation rec {
->      qtwebengine
->      qtsvg
->      qtimageformats
-> +    wrapQtAppsHook
-
-Indeed. Fix up this and it looks like it'll be set to go.
+I feel like it might still be worth considering disabling the tests, perhaps only once a fixed kernel is available in nixpkgs. Otherwise, there is no way to fix an affected system without going through a dance of manually changing the configuration, updating, rebooting, changing the config again, and updating again, from what I understand. Any auto-updating machine with Tailscale will stop updating forever. And if you are reliant on Tailscale for connecting to the machine, I think your only choice is temporarily disabling the tests anyway. The alternative of having some (minor?) Tailscale functionality broken until the next reboot is of course not ideal either, but seems preferable to me.
