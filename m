@@ -1,22 +1,25 @@
-From: "vog" <vog@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] junixsocket{,-native}-common: init at 2.10.1
-Date: Sun, 07 Sep 2025 15:13:31 +0000
-Message-ID: <427538.c3263842719@nixpkgs.nixlore.dev>
-In-Reply-To: <427538@nixpkgs.nixlore.dev>
-References: <427538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ly: fix shell session outputs being piped to syslog
+Date: Mon, 08 Sep 2025 12:33:15 +0000
+Message-ID: <427541.rc2330104356@nixpkgs.nixlore.dev>
+In-Reply-To: <427541.patch.b3f5cd0ba8e7@nixpkgs.nixlore.dev>
+References: <427541@nixpkgs.nixlore.dev> <427541.patch.b3f5cd0ba8e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427538#issuecomment-3263842719
-X-GitHub-Login: vog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427541#discussion_r2330104356
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @Infinidoge @NickCao Do you have any decision on that topic? Should I reduce my PR, or should we keep the out-of-the-box unix socket support for all postgresql-jdbc consumers and keycloak.
-> 
-> I'd say let's leave the out-of-the-box unix socket support for later.
+> diff --git a/nixos/tests/ly.nix b/nixos/tests/ly.nix
+> @@ -64,5 +69,20 @@ in
+>        machineNoX11.wait_for_file("/run/user/${toString user.uid}/sway-ipc.*.sock")
+>        machineNoX11.sleep(5)
+>        machineNoX11.screenshot("sway")
+> +
+> +      machineShell.wait_until_tty_matches("1", "password:")
+> +      machineShell.send_key("ctrl-alt-f1")
+> +      machineShell.sleep(1)
 
-Okay! Since junixsocket has been accepted by now, I've created the other two PRs building on that:
-
-* https://github.com/NixOS/nixpkgs/pull/440965
-* https://github.com/NixOS/nixpkgs/pull/440968
+Using sleeps is not that nice as they tend to fail on high load machines as the hydra builders. Can we use some other indicator instead?
