@@ -1,109 +1,38 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apophenia: init at 1.0
-Date: Mon, 08 Sep 2025 22:25:06 +0000
-Message-ID: <440621.c3268226111@nixpkgs.nixlore.dev>
-In-Reply-To: <440621@nixpkgs.nixlore.dev>
-References: <440621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nrfutil: 7.13.0 -> 8.1.1, package all installables
+Date: Mon, 08 Sep 2025 23:35:59 +0000
+Message-ID: <440671.c3268355019@nixpkgs.nixlore.dev>
+In-Reply-To: <440671@nixpkgs.nixlore.dev>
+References: <440671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440621#issuecomment-3268226111
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440671#issuecomment-3268355019
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a patch you can directly applied in order to solve the above mentioned changes, including fixing the eval
+> I had to add the symlink to the binary as it's located under lib but the path is searched under bin. Feel free to move it or reuse the symlink approach.
+>
+>      wrapProgram $out/bin/nrfutil ${wrapProgramArgs}
+>
+>      # Just symlink plugin-probe-worker into bin
+>      ln -s $out/lib/nrfutil-device/plugin-probe-worker $out/bin/plugin-probe-worker
 
-```patch
-diff --git a/pkgs/by-name/ap/apophenia/package.nix b/pkgs/by-name/ap/apophenia/package.nix
-index 56217e447842..2b8d4799b1ef 100644
---- a/pkgs/by-name/ap/apophenia/package.nix
-+++ b/pkgs/by-name/ap/apophenia/package.nix
-@@ -1,13 +1,14 @@
- {
-   stdenv,
-   fetchFromGitHub,
-+  autoreconfHook,
-   pkg-config,
-   gsl,
-   sqlite,
-   lib,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "apophenia";
-   version = "1.0";
- 
-@@ -15,41 +16,37 @@ stdenv.mkDerivation rec {
-     owner = "b-k";
-     repo = "Apophenia";
-     rev = "pkg";
--    sha256 = "1rqz3chdjn98biijl3hyyall9pcbpf2hnkfmaq00k6ddd4g23paw";
-+    hash = "sha256-XN0hHmmtmQkAVtVNC4W7i91EqfIeDipjXChZ2SAbH+c=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [
--    gsl.dev
--    sqlite.dev
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-   ];
--  propagatedBuildInputs = [
--    gsl.dev
--    sqlite.dev
-+
-+  buildInputs = [
-+    gsl
-+    sqlite
-   ];
- 
-   enableParallelBuilding = true;
- 
--  configurePhase = ''./configure --prefix=$out'';
--  buildPhase = "make";
--  installPhase = ''
--    make install
--
-+  postInstall = ''
-     # Ensure callers get our include dir
-     if grep -q '^Cflags:[[:space:]]*$' "$out/lib/pkgconfig/apophenia.pc"; then
-       sed -i "s|^Cflags:.*$|Cflags: -I$out/include|" "$out/lib/pkgconfig/apophenia.pc"
-     fi
- 
-     # Vendor dep .pc files so Requires: resolves without extra env
--    ln -sf ${gsl.dev}/lib/pkgconfig/gsl.pc        "$out/lib/pkgconfig/gsl.pc"
--    ln -sf ${sqlite.dev}/lib/pkgconfig/sqlite3.pc "$out/lib/pkgconfig/sqlite3.pc"
-+    ln -sf ${lib.getDev gsl}/lib/pkgconfig/gsl.pc        "$out/lib/pkgconfig/gsl.pc"
-+    ln -sf ${lib.getDev sqlite}/lib/pkgconfig/sqlite3.pc "$out/lib/pkgconfig/sqlite3.pc"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Apophenia statistical C library (pkg branch)";
-     homepage = "http://apophenia.info/";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ perihelion ];
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ perihelion ];
-+    platforms = lib.platforms.linux;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab1f96dc6b19..0a6dc406c57f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7287,8 +7287,6 @@ with pkgs;
- 
-   ansi2html = with python3.pkgs; toPythonApplication ansi2html;
- 
--  apophenia = callPackage ../development/libraries/apophenia { };
--
-   appstream = callPackage ../development/libraries/appstream { };
- 
-   argparse-manpage = with python3Packages; toPythonApplication argparse-manpage;
+hmm, this should've been working already. In the last patch, I explicitly tried to add `$out/lib/nrfutil-device` to `$PATH` in order for the `nrfutil` executable to find it. I am trying to avoid putting it in `$out/bin` so it doesn't pollute the environment of the user when they are not supposed to invoke that binary directly. I think this is the idea behind upstream distributing it in `lib` in the first place.
 
-```
+Could it be that you have a copy of `plugin-probe-worker` in `~/.nrfutil` somewhere, and that `nrfutil` prefers that instead of the one from `$PATH`?
+
+In any case I'll poke around some more to see if there's a better way :)
+
+EDIT: tried using a different envvar, might work better now
+
+> One additonal thing is HW access to USB. It fails on the permissions of device it attempts to access.
+>
+> Best would be to install the udev rules from JLink segger-jlink-810/lib/udev/rules.d/99-jlink.rules
+
+The udev rules are already packaged as a standalone package `nrf-udev`. I thought there was already a module for this, but apparently not. For nixos, I think the relevant configuration (without a nrfutil-specific module) would be `services.udev.packages = [ pkgs.nrf-udev ]`. I might add one in a future pr, but for now that line should do it.
+
+> If you want I can also test more of the tools and run it on the aarch64 to verify if there are any other issues due to the platform
+
+If you have the means to do so, please do. I do not have any native aarch64 hardware at hand, so that would be great!
