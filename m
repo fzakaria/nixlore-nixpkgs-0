@@ -1,55 +1,40 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minio-client: 2025-07-21T05-28-08Z -> 2025-08-13T08-35-41Z
-Date: Mon, 08 Sep 2025 23:54:06 +0000
-Message-ID: <441337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minio-client: 2025-07-21T05-28-08Z -> 2025-08-13T08-35-41Z
+Date: Mon, 08 Sep 2025 23:54:07 +0000
+Message-ID: <441337.patch.2a10277d6614@nixpkgs.nixlore.dev>
+In-Reply-To: <441337@nixpkgs.nixlore.dev>
+References: <441337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441337/commits/2a10277d6614650bc60e640de13f565bb869388a
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/minio/mc/releases/tag/RELEASE.2025-08-13T08-35-41Z
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
+ pkgs/by-name/mi/minio-client/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441337
-base-commit: b772b8167c85abc3ad71a8428811a8aeeda6bc08
+diff --git a/pkgs/by-name/mi/minio-client/package.nix b/pkgs/by-name/mi/minio-client/package.nix
+index 01f3eacb7e85..108db1f79d19 100644
+--- a/pkgs/by-name/mi/minio-client/package.nix
++++ b/pkgs/by-name/mi/minio-client/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "minio-client";
+-  version = "2025-07-21T05-28-08Z";
++  version = "2025-08-13T08-35-41Z";
+ 
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "mc";
+     rev = "RELEASE.${version}";
+-    sha256 = "sha256-qKlUWppr2zuFkMFoqo1x7xB6PnRYXnkN+31xZKlvuho=";
++    hash = "sha256-X4SNccBm+Fr1wiiElDFCCXwcPc6xVTGx+xIBL2nsbnE=";
+   };
+ 
+   vendorHash = "sha256-0ERiUx114EyoooPIVMCjiDkPb4/D0ZC/YuG14+30NPw=";
