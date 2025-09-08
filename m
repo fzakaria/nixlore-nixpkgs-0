@@ -1,28 +1,26 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Mon, 08 Sep 2025 00:21:55 +0000
-Message-ID: <441048.rc2328912390@nixpkgs.nixlore.dev>
-In-Reply-To: <441048.patch.e7a609e865e1@nixpkgs.nixlore.dev>
-References: <441048@nixpkgs.nixlore.dev> <441048.patch.e7a609e865e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onyx: init at 2.0.12
+Date: Mon, 08 Sep 2025 00:23:38 +0000
+Message-ID: <440913.rc2328913277@nixpkgs.nixlore.dev>
+In-Reply-To: <440913.patch.f004867c7f81@nixpkgs.nixlore.dev>
+References: <440913@nixpkgs.nixlore.dev> <440913.patch.f004867c7f81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#discussion_r2328912390
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440913#discussion_r2328913277
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-> @@ -33,9 +33,9 @@ let
->      "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
->      "21.1.0".officialRelease.sha256 = "sha256-4DLEZuhREHMl2t0f1iqvXSRSE5VBMVxd94Tj4m8Yf9s=";
->      "22.0.0-git".gitRelease = {
-> -      rev = "0b42e117c829c6e127ef4b1bd82807ba01853128";
-> -      rev-version = "22.0.0-unstable-2025-08-31";
-> -      sha256 = "sha256-rClCPbTYqw0ZO9dJqJn3bqtuu9yxwcEfJs3vAW2xjAc=";
-> +      rev = "6fc32e93066c59a39b3c8c9be4e4f416653a917e";
+> diff --git a/pkgs/by-name/on/onyx/package.nix b/pkgs/by-name/on/onyx/package.nix
+> @@ -0,0 +1,44 @@
+> +{
+> +  fetchFromGitHub,
+> +  flutter,
 
-Shorten hash to save disk space when cloning nixpkgs
 ```suggestion
-      rev = "6fc32e93";
+  flutter332,
 ```
+or flutter335
+Specifying a version is required.
+https://github.com/NixOS/nixpkgs/blob/464137e82d6da4490332a132bc9b842cd3d30b7b/doc/languages-frameworks/dart.section.md#flutter-applications-ssec-dart-flutter
