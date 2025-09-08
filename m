@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook: 0.9.26 -> 0.9.27
-Date: Mon, 08 Sep 2025 20:09:07 +0000
-Message-ID: <441295.patch.404ccc741b50@nixpkgs.nixlore.dev>
-In-Reply-To: <441295@nixpkgs.nixlore.dev>
-References: <441295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers/scripts/haskell/exclude.nu: init
+Date: Mon, 08 Sep 2025 20:10:21 +0000
+Message-ID: <441204.c3267791479@nixpkgs.nixlore.dev>
+In-Reply-To: <441204@nixpkgs.nixlore.dev>
+References: <441204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441295/commits/404ccc741b501a14b70e92fc09544402b60bbc7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441204#issuecomment-3267791479
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Yes, precisely that was my thought. Whatever cutoff in time we take, the assumption is "not updated within X == dead". The flip side is, that if there was a "recent enough" update, we consider it a possible outcome that the package will be updated in any form. _one_ of the updates could be the removal of an old, outdated, broken dependency. If that's the case, i would like to catch these packages automatically, by running `unbreak.nu` on them eventually. I can only run that on the broken, but not excluded, packages.
 
-diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
-index 40ec0d1681ab..3d0e12e9d820 100644
---- a/pkgs/by-name/lo/lockbook/package.nix
-+++ b/pkgs/by-name/lo/lockbook/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook";
--  version = "0.9.26";
-+  version = "0.9.27";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-tiw8FtPtXtBZsKxgZ7T+6VUoBO93IkuKfEHNol2fJ18=";
-+    hash = "sha256-D194oIp6EE0Ub0+4iw4SlTxoyJ9I8xZa67TTh241BvE=";
-   };
- 
--  cargoHash = "sha256-XVvSVaUn4N7lsgBEAbRfCD6qR4I/n/NHBw2qISWrzI0=";
-+  cargoHash = "sha256-KTT4z9lSrxpbCAyEccFMdqrCJKNYhv/8Jb6HeKzJYHs=";
- 
-   doCheck = false; # there are no cli tests
-   cargoBuildFlags = [
+Although... I could probably rewrite the unbreak.nu script a bit. It could:
+- flip "excluded" to "broken" temporarily.
+- regenerate the hackage-packages file.
+- run all the builds
+- delete succeeding packages from either excluded or broken files
+
+This way.. we'd have a semi-automated way of getting excluded packages back once they start building fine - and could be *much* more aggressive with the removal in the first place. Personally, I'd say we should be totally fine to exclude everything that is broken and not updated within *a year* or so.
