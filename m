@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aioapcaccess: 0.5.0 -> 1.0.0
-Date: Mon, 08 Sep 2025 20:41:33 +0000
-Message-ID: <441301.patch.1556bbeeafd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.aioapcaccess: modernize
+Date: Mon, 08 Sep 2025 20:41:34 +0000
+Message-ID: <441301.patch.541dc9a2ba48@nixpkgs.nixlore.dev>
 In-Reply-To: <441301@nixpkgs.nixlore.dev>
 References: <441301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441301/commits/1556bbeeafd4da1318b73b8ae91edd821b006660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441301/commits/541dc9a2ba48b55e277a0dd3679aa173cd04183f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioapcaccess/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aioapcaccess/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aioapcaccess/default.nix b/pkgs/development/python-modules/aioapcaccess/default.nix
-index 0b08769534ee..b9bf3e6f059b 100644
+index b9bf3e6f059b..a846dc431ff4 100644
 --- a/pkgs/development/python-modules/aioapcaccess/default.nix
 +++ b/pkgs/development/python-modules/aioapcaccess/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioapcaccess";
--  version = "0.5.0";
-+  version = "1.0.0";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   version = "1.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
      owner = "yuxincs";
-     repo = "aioapcaccess";
-     tag = "v${version}";
--    hash = "sha256-nI8hfHfSLMOKPcG5idYqqa/msJuR/Xt+JmgzdftlN28=";
-+    hash = "sha256-gCi0vo4w3jr4w5neQS9v821rdfE+SqnUkrOrEQUET7E=";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     hash = "sha256-gCi0vo4w3jr4w5neQS9v821rdfE+SqnUkrOrEQUET7E=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+   ];
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Module for working with apcaccess";
+     homepage = "https://github.com/yuxincs/aioapcaccess";
+-    changelog = "https://github.com/yuxincs/aioapcaccess/releases/tag/v${version}";
++    changelog = "https://github.com/yuxincs/aioapcaccess/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
