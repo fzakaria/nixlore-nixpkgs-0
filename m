@@ -1,17 +1,21 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saber: 0.26.4 -> 0.26.7
-Date: Mon, 08 Sep 2025 21:57:35 +0000
-Message-ID: <441132.r3198314957@nixpkgs.nixlore.dev>
-In-Reply-To: <441132@nixpkgs.nixlore.dev>
-References: <441132@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_haskellPackages.*:_don=E2=80=99t_depend_on_GHC?= =?utf-8?q?=E2=80=99s_LLVM_version?=
+Date: Mon, 08 Sep 2025 22:04:47 +0000
+Message-ID: <441101.rc2331478347@nixpkgs.nixlore.dev>
+In-Reply-To: <441101@nixpkgs.nixlore.dev>
+References: <441101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441132#pullrequestreview-3198314957
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441101#discussion_r2331478347
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+> @@ -1,5 +1,5 @@
+>  #! /usr/bin/env nix-shell
+> -#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git -I nixpkgs=.
+> +#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt -I nixpkgs=.
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+This omission is intentional.
