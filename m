@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] build(deps): bump actions/labeler from 5.0.0 to 6.0.1
-Date: Mon, 08 Sep 2025 12:36:20 +0000
-Message-ID: <441199.merged.1757334980@nixpkgs.nixlore.dev>
-In-Reply-To: <441199@nixpkgs.nixlore.dev>
-References: <441199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] build(deps): bump actions/github-script from 7.0.1 to 8.0.0
+Date: Mon, 08 Sep 2025 12:36:32 +0000
+Message-ID: <441200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441199
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2cb3193f33896418ec1263ef17a9a7de716c15f8.
+Bot-based backport to `release-25.05`, triggered by a label in #441182.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441200
+base-commit: 2cb3193f33896418ec1263ef17a9a7de716c15f8
