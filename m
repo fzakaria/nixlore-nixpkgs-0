@@ -1,60 +1,57 @@
-From: "Sean Missingham" <sean@missingham.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.joshmu.periscope: init at 1.15.1
-Date: Mon, 08 Sep 2025 20:34:59 +0000
-Message-ID: <441298.patch.eff8cb3bffa1@nixpkgs.nixlore.dev>
-In-Reply-To: <441298@nixpkgs.nixlore.dev>
-References: <441298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] silverbullet: 0.9.4 -> 2.0.0
+Date: Mon, 08 Sep 2025 20:36:00 +0000
+Message-ID: <441299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441298/commits/eff8cb3bffa1a0b0f20dd225af1e6a6668f9fc8b
-X-GitHub-Login: smissingham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441299
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     |  2 ++
- .../extensions/joshmu.periscope/default.nix   | 21 +++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/joshmu.periscope/default.nix
+related:
+- https://github.com/NixOS/nixpkgs/pull/356163
+- https://github.com/NixOS/nixpkgs/pull/404225
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c91fd963a762..d21bf9488b97 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2660,6 +2660,8 @@ let
- 
-       johnpapa.winteriscoming = callPackage ./johnpapa.winteriscoming { };
- 
-+      joshmu.periscope = callPackage ./joshmu.periscope { };
-+
-       jgclark.vscode-todo-highlight = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-todo-highlight";
-diff --git a/pkgs/applications/editors/vscode/extensions/joshmu.periscope/default.nix b/pkgs/applications/editors/vscode/extensions/joshmu.periscope/default.nix
-new file mode 100644
-index 000000000000..d86d2c6c259f
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/joshmu.periscope/default.nix
-@@ -0,0 +1,21 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "periscope";
-+    publisher = "joshmu";
-+    version = "1.15.1";
-+    hash = "sha256-Ssa3qoookSa/JnmZl1AmlT48exAgd6pbwdzzsmTcEqs=";
-+  };
-+  meta = {
-+    changelog = "https://marketplace.visualstudio.com/items/joshmu.periscope/changelog";
-+    description = "Visual Studio Code extension for fuzzy search and navigation";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=joshmu.periscope";
-+    homepage = "https://github.com/joshmu/periscope";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.smissingham ];
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441299
+base-commit: 5072924b8b58bb6c7b9c19ef0cfbcdbaa32bd9cb
