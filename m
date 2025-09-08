@@ -1,18 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-08-30
-Date: Mon, 08 Sep 2025 17:44:13 +0000
-Message-ID: <438642.c3267296717@nixpkgs.nixlore.dev>
-In-Reply-To: <438642@nixpkgs.nixlore.dev>
-References: <438642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop ehmry
+Date: Mon, 08 Sep 2025 17:46:38 +0000
+Message-ID: <438936.c3267304875@nixpkgs.nixlore.dev>
+In-Reply-To: <438936@nixpkgs.nixlore.dev>
+References: <438936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438642#issuecomment-3267296717
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438936#issuecomment-3267304875
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `matrix-synapse` doesn't support our updated version of _python3.13-setuptools-rust-1.12.0_
-  - https://hydra.nixos.org/build/306429874/nixlog/4/tail
-  - I failed to find any issue or code for this [upstream](https://github.com/element-hq/synapse), either.
-  - maintainers: @sumnerevans @Ma27 @fadenb @mguentner @D4ndellion @NickCao @teutat3s  (huh, many, but I don't know how to choose)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/maintainers-leaving-nixpkgs/44192/25
