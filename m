@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Mon, 08 Sep 2025 14:11:18 +0000
-Message-ID: <441048.c3266530815@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 14:12:42 +0000
+Message-ID: <441048.c3266537064@nixpkgs.nixlore.dev>
 In-Reply-To: <441048@nixpkgs.nixlore.dev>
 References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#issuecomment-3266530815
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#issuecomment-3266537064
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #441215
+Not enough approvals, pls revert
