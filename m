@@ -1,17 +1,29 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
-Date: Mon, 08 Sep 2025 05:07:34 +0000
-Message-ID: <441048.r3194975849@nixpkgs.nixlore.dev>
-In-Reply-To: <441048@nixpkgs.nixlore.dev>
-References: <441048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesseract: fix passthru override
+Date: Mon, 08 Sep 2025 05:17:00 +0000
+Message-ID: <440938.rc2329156505@nixpkgs.nixlore.dev>
+In-Reply-To: <440938.patch.268fce0c7422@nixpkgs.nixlore.dev>
+References: <440938@nixpkgs.nixlore.dev> <440938.patch.268fce0c7422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3194975849
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440938#discussion_r2329156505
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/tesseract/wrapper.nix b/pkgs/applications/graphics/tesseract/wrapper.nix
+> @@ -58,34 +58,44 @@ let
+> [...]
+>  
+>    tesseract =
+> -    (if enableLanguages == [ ] then tesseractBase else tesseractWithData) // passthru // test;
+> +    (if enableLanguages == [ ] then tesseractBase else tesseractWithData).overrideAttrs
+> +      (old: {
+> +        passthru =
+> +          (old.passthru or { })
+> +          // (
 
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+```suggestion
+          //
+```
