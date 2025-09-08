@@ -1,69 +1,55 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sepaxml: 2.6.2 -> 2.7.0
+Subject: [PATCH 3/9] teleport_18: init at 18.1.1
 Date: Mon, 08 Sep 2025 21:47:05 +0000
-Message-ID: <441166.c3268135378@nixpkgs.nixlore.dev>
-In-Reply-To: <441166@nixpkgs.nixlore.dev>
-References: <441166@nixpkgs.nixlore.dev>
+Message-ID: <441311.patch.21037c0b4c8f@nixpkgs.nixlore.dev>
+In-Reply-To: <441311@nixpkgs.nixlore.dev>
+References: <441311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441166#issuecomment-3268135378
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441311/commits/21037c0b4c8f5aeec1cc633bdb4e11229837fe53
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441166`
-Commit: `2fa5276435d632355134527a431be9de01b4f380`
-
+(cherry picked from commit f073e6214c3f901184a625869c8761b6ae6f892f)
 ---
-### `x86_64-linux`
+ nixos/tests/teleport.nix                |  1 +
+ pkgs/by-name/te/teleport_18/package.nix | 16 ++++++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/by-name/te/teleport_18/package.nix
 
-  :x: 2 packages failed to build:
-
-- pretix
-- pretix.dist
-
-  :white_check_mark: 12 packages built:
-
-- home-assistant-component-tests.fints
-- pretix-banktool
-- pretix-banktool.dist
-- python312Packages.fints
-- python312Packages.fints.dist
-- python312Packages.sepaxml
-- python312Packages.sepaxml.dist
-- python313Packages.fints
-- python313Packages.fints.dist
-- python313Packages.sepaxml
-- python313Packages.sepaxml.dist
-- saldo
-
----
-
-Error logs: `x86_64-linux`
-
-pretix
-<pre>adding &#x27;pretix-2025.7.1.dist-info/licenses/LICENSE&#x27;
-adding &#x27;pretix-2025.7.1.dist-info/METADATA&#x27;
-adding &#x27;pretix-2025.7.1.dist-info/WHEEL&#x27;
-adding &#x27;pretix-2025.7.1.dist-info/entry_points.txt&#x27;
-adding &#x27;pretix-2025.7.1.dist-info/top_level.txt&#x27;
-adding &#x27;pretix-2025.7.1.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built pretix-2025.7.1-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/pretix-2025.7.1...OK
-Repacking wheel as ./pretix-2025.7.1-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-buildPhase completed in 1 minutes 15 seconds
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pretix-2025.7.1-py3-none-any.whl
-  - sepaxml==2.6.* not satisfied by version 2.7.0</pre>
+diff --git a/nixos/tests/teleport.nix b/nixos/tests/teleport.nix
+index e9b3193448d3..6b8acb332c43 100644
+--- a/nixos/tests/teleport.nix
++++ b/nixos/tests/teleport.nix
+@@ -11,6 +11,7 @@ let
+   packages = with pkgs; {
+     "16" = teleport_16;
+     "17" = teleport_17;
++    "18" = teleport_18;
+   };
+ 
+   minimal = package: {
+diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
+new file mode 100644
+index 000000000000..72a558a5e20b
+--- /dev/null
++++ b/pkgs/by-name/te/teleport_18/package.nix
+@@ -0,0 +1,16 @@
++{
++  buildTeleport,
++  buildGo124Module,
++  wasm-bindgen-cli_0_2_99,
++}:
++
++buildTeleport rec {
++  version = "18.1.1";
++  hash = "sha256-xhf6WwgR3VwjtvFo0/b9A0RcyY7dklPfPUakludUmm8=";
++  vendorHash = "sha256-63pqTI92045/V8Gf+TDKUWLV9eO4hVKOHtgWbYnAf6I=";
++  pnpmHash = "sha256-ZuMMacsyr2rGLVDlaEwA7IbZZfGBuTRBOv4Q6XIjDek=";
++  cargoHash = "sha256-ia4We4IfIkqz82aFMVvXdzjDXw0w+OJSPVdutfau6PA=";
++
++  wasm-bindgen-cli = wasm-bindgen-cli_0_2_99;
++  buildGoModule = buildGo124Module;
++}
