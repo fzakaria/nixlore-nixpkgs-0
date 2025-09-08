@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texsurgery: init at 0.6.3
-Date: Mon, 08 Sep 2025 11:36:14 +0000
-Message-ID: <441091.merged.1757331374@nixpkgs.nixlore.dev>
-In-Reply-To: <441091@nixpkgs.nixlore.dev>
-References: <441091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.2.0 -> 1.2.4
+Date: Mon, 08 Sep 2025 11:45:24 +0000
+Message-ID: <441092.r3196160197@nixpkgs.nixlore.dev>
+In-Reply-To: <441092@nixpkgs.nixlore.dev>
+References: <441092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441091
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441092#pullrequestreview-3196160197
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87f314116b439dcd1ef58cd3b51e032174b02eb1.
+Approved.
+
+Reviewed-by: pinpox <pinpox@users.noreply.github.com>
