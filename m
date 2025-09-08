@@ -1,15 +1,29 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libreoffice-fresh: 25.2.3.2 -> 25.8.1.1
-Date: Mon, 08 Sep 2025 12:20:11 +0000
-Message-ID: <439277.c3266032361@nixpkgs.nixlore.dev>
-In-Reply-To: <439277@nixpkgs.nixlore.dev>
-References: <439277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pixelmatch: init at 0.3.0 and fix folium
+Date: Mon, 08 Sep 2025 12:29:02 +0000
+Message-ID: <439528.rc2330094583@nixpkgs.nixlore.dev>
+In-Reply-To: <439528.patch.2aa4bd6d50a6@nixpkgs.nixlore.dev>
+References: <439528@nixpkgs.nixlore.dev> <439528.patch.2aa4bd6d50a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439277#issuecomment-3266032361
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528#discussion_r2330094583
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feared it was going to fail in hydra (because I haven't rerun the build since the `skip more failing tests` commit), but it worked: https://hydra.nixos.org/build/306834741 :tada:
+> diff --git a/pkgs/development/python-modules/pixelmatch/default.nix b/pkgs/development/python-modules/pixelmatch/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/${owner}/${repo}.git";
+> +    tag = "v${version}";
+> +    # hash = "sha256-aggZKq+364Nj34oD9GNgyHREiKNJFixbgo3nAmE6hTQ=";
+
+```suggestion
+
+```
