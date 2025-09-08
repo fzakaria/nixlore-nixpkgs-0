@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-annex: patch another test failure
-Date: Sun, 07 Sep 2025 19:32:00 +0000
-Message-ID: <438309.c3263992359@nixpkgs.nixlore.dev>
-In-Reply-To: <438309@nixpkgs.nixlore.dev>
-References: <438309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] zig: replace generated dependencies with fixed-output derivations
+Date: Mon, 08 Sep 2025 01:51:52 +0000
+Message-ID: <438523.c3264313659@nixpkgs.nixlore.dev>
+In-Reply-To: <438523@nixpkgs.nixlore.dev>
+References: <438523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438309#issuecomment-3263992359
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438523#issuecomment-3264313659
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch doesn't seem to be part of 10.20250630 which we have on master, so we should apply that on master as well. #429810 will also fix it, but will take a while to finalize.
-
-@gador Can you propose this PR's changeagainst master?
+Does Zig offer strong guarantees about the bit‐for‐bit reproducibility of this fetcher output? I’m very hesitant to see more fetchers that call out to language package managers like this without very clear upstream commitments around output stability, because breaking FOD hashes is painful and can lead to silent errors. We have had to move to custom minimal fetcher implementations for Cargo, Node, and Yarn.
