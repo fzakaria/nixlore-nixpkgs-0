@@ -1,15 +1,15 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1: use fetchpatch instead of fetchpatch2 for reproducibility
-Date: Mon, 08 Sep 2025 12:10:35 +0000
-Message-ID: <437544.closed.1757333435@nixpkgs.nixlore.dev>
-In-Reply-To: <437544@nixpkgs.nixlore.dev>
-References: <437544@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: svt-av1
+Date: Mon, 08 Sep 2025 12:11:46 +0000
+Message-ID: <437500.c3266003621@nixpkgs.nixlore.dev>
+In-Reply-To: <437500@nixpkgs.nixlore.dev>
+References: <437500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437500#issuecomment-3266003621
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#428994 merged, this can be closed. https://nixpkgs-tracker.ocfox.me/?pr=428994 will help you track the progress.
