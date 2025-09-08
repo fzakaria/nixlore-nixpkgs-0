@@ -1,50 +1,39 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] ci/eval/attrpaths: update cross stdenvs
+Subject: [PATCH 2/2] ollama: 0.11.7 -> 0.11.10
 Date: Mon, 08 Sep 2025 13:30:39 +0000
-Message-ID: <441207.patch.e654129e96cf@nixpkgs.nixlore.dev>
-In-Reply-To: <441207@nixpkgs.nixlore.dev>
-References: <441207@nixpkgs.nixlore.dev>
+Message-ID: <441208.patch.447bde708ac6@nixpkgs.nixlore.dev>
+In-Reply-To: <441208@nixpkgs.nixlore.dev>
+References: <441208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/e654129e96cf81fc8876c86174de2bb765562bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441208/commits/447bde708ac622865b782d5c07a415143b7fe556
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsArocc` and `pkgsZig` had been added to `release.nix`, so should be
-listed here as well.
-
-(cherry picked from commit 81041001012392d916f7d5daec17695b48bdb3e9)
+(cherry picked from commit 75a44cc7fe2aea03a9b57f3605763e7a9b1972ed)
 ---
- ci/eval/attrpaths.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/ol/ollama/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/ci/eval/attrpaths.nix b/ci/eval/attrpaths.nix
-index 8ebc822ccb0d..6938e5dfe3cb 100644
---- a/ci/eval/attrpaths.nix
-+++ b/ci/eval/attrpaths.nix
-@@ -50,13 +50,20 @@ let
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index a8f4838c1f87..620b6919a685 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -117,13 +117,13 @@ in
+ goBuild (finalAttrs: {
+   pname = "ollama";
+   # don't forget to invalidate all hashes each update
+-  version = "0.11.7";
++  version = "0.11.10";
+ 
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rSKuLdfbmAyGTkhfdE9GuywuQweeA5WfNwP/wGMN4So=";
++    hash = "sha256-F5Us1w+QCnWK32noi8vfRwgMofHP9vGiRFfN2UAf1vw=";
    };
  
-   paths = [
--    # I am not entirely sure why these three packages end up in
--    # the Hydra jobset.  But they do, and they don't meet the
--    # criteria above, so at the moment they are special-cased.
-+    # Some of the following are based on variants, which are disabled with `attrNamesOnly = true`.
-+    # Until these have been removed from release.nix / hydra, we manually add them to the list.
-     [
-       "pkgsLLVM"
-       "stdenv"
-     ]
-+    [
-+      "pkgsArocc"
-+      "stdenv"
-+    ]
-+    [
-+      "pkgsZig"
-+      "stdenv"
-+    ]
-     [
-       "pkgsStatic"
-       "stdenv"
+   vendorHash = "sha256-SlaDsu001TUW+t9WRp7LqxUSQSGDF1Lqu9M1bgILoX4=";
