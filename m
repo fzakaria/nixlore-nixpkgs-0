@@ -1,15 +1,19 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/network-interfaces: IP types for interfaces, gateways, and routes
-Date: Mon, 08 Sep 2025 06:41:43 +0000
-Message-ID: <440943.c3264830699@nixpkgs.nixlore.dev>
-In-Reply-To: <440943@nixpkgs.nixlore.dev>
-References: <440943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Mon, 08 Sep 2025 06:58:38 +0000
+Message-ID: <441048.r3195204009@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440943#issuecomment-3264830699
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3195204009
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of the "nixos/network-interfaces: type IP addresses for routes" commit I also fixed a discrepancy between scripted and networkd mode where IPv6 next-hops for IPv4 routes worked under networkd, but not scripted. Should that be in a different commit?
+Approved.
+
+LGTM. FINALLY A PR WITH THOROUGH REVIEW.
+
+Reviewed-by: andir <andir@users.noreply.github.com>
