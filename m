@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onyx: init at 2.0.12
-Date: Mon, 08 Sep 2025 12:32:14 +0000
-Message-ID: <440913.c3266080904@nixpkgs.nixlore.dev>
-In-Reply-To: <440913@nixpkgs.nixlore.dev>
-References: <440913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Mon, 08 Sep 2025 12:33:06 +0000
+Message-ID: <441048.r3196315150@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440913#issuecomment-3266080904
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3196315150
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build failed
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
