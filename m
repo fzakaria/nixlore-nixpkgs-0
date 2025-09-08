@@ -1,15 +1,32 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixVersions.stable: nix_2_28 -> nix_2_31
-Date: Mon, 08 Sep 2025 21:28:24 +0000
-Message-ID: <440681.c3268085827@nixpkgs.nixlore.dev>
-In-Reply-To: <440681@nixpkgs.nixlore.dev>
-References: <440681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 2.2.2 -> 2.2.3
+Date: Mon, 08 Sep 2025 21:39:12 +0000
+Message-ID: <440561.c3268113920@nixpkgs.nixlore.dev>
+In-Reply-To: <440561@nixpkgs.nixlore.dev>
+References: <440561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681#issuecomment-3268085827
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440561#issuecomment-3268113920
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron, I'd put off the merge until we've addressed some regressions that shouldn't be exposed to a wide userbase. In particular https://github.com/NixOS/nix/pull/13940.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440561`
+Commit: `51f5563193498ae190000b0368ac3fe2be55a98f`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- commafeed
+
+  :white_check_mark: 2 packages built:
+
+- biome
+- vscode-extensions.biomejs.biome
