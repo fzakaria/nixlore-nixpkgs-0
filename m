@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.migadu: 2025.8.21 -> 2025.8.28
-Date: Mon, 08 Sep 2025 20:55:47 +0000
-Message-ID: <441090.merged.1757364947@nixpkgs.nixlore.dev>
-In-Reply-To: <441090@nixpkgs.nixlore.dev>
-References: <441090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saber: 0.26.4 -> 0.26.7
+Date: Mon, 08 Sep 2025 21:57:35 +0000
+Message-ID: <441132.r3198314957@nixpkgs.nixlore.dev>
+In-Reply-To: <441132@nixpkgs.nixlore.dev>
+References: <441132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441090
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441132#pullrequestreview-3198314957
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d7180c007156b888c3551b828c475bad9046af8.
+Approved.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
