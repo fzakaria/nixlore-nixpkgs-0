@@ -1,55 +1,28 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nota: 1.0 -> 1.0-unstable-2023-03-01
-Date: Mon, 08 Sep 2025 07:18:59 +0000
-Message-ID: <440815.c3264937767@nixpkgs.nixlore.dev>
-In-Reply-To: <440815@nixpkgs.nixlore.dev>
-References: <440815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Mon, 08 Sep 2025 07:26:46 +0000
+Message-ID: <441048.c3264960907@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440815#issuecomment-3264937767
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#issuecomment-3264960907
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
+and getting notifications for everything in this pull request. Unfortunately, they
+cannot be automatically unsubscribed from the issue (removing review request does not
+unsubscribe), therefore development cannot continue in this pull request anymore.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Please open a new pull request with your changes, link back to this one and ping the
+people actually involved in here over there.
 
-Command: `nixpkgs-review pr 440815`
-Commit: [`a37e775d73b3af5095876908afdc6c5fcb7c9edc`](https://github.com/NixOS/nixpkgs/commit/a37e775d73b3af5095876908afdc6c5fcb7c9edc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a37e775d73b3af5095876908afdc6c5fcb7c9edc..pull/440815/head))
-Merge: [`ed9b635adbbc5c1b9620c1e2d79424a791719bd2`](https://github.com/NixOS/nixpkgs/commit/ed9b635adbbc5c1b9620c1e2d79424a791719bd2)
-
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/17542680937
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nota
-- nota.doc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nota
-- nota.doc
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- nota
-- nota.doc
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- nota
-- nota.doc
+In order to avoid this in the future, there are instructions for how to properly
+rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+Setting your pull request to draft prior to rebasing is strongly recommended.
+In draft status, you can preview the list of people that are about to be requested
+for review, which allows you to sidestep this issue.
+This is not a bulletproof method though, as OfBorg still does review requests even on draft PRs.
