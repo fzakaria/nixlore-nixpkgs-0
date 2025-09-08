@@ -1,110 +1,55 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] ci/eval: remove unused checkMeta argument
+Subject: [PATCH 0/2] [25.05] ollama: 0.11.4 -> 0.11.10
 Date: Mon, 08 Sep 2025 13:30:37 +0000
-Message-ID: <441207.patch.5c22b88f2be3@nixpkgs.nixlore.dev>
-In-Reply-To: <441207@nixpkgs.nixlore.dev>
-References: <441207@nixpkgs.nixlore.dev>
+Message-ID: <441208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/5c22b88f2be3324ac2a9ebe880f23d72c9a0b1c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441208
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should always be set anyways.
+- backport of https://github.com/NixOS/nixpkgs/pull/437010 + https://github.com/NixOS/nixpkgs/pull/440668
 
-(cherry picked from commit b627d181e9e5130a460c70f381f8a420297f8426)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- ci/eval/attrpaths.nix | 3 +--
- ci/eval/chunk.nix     | 3 +--
- ci/eval/default.nix   | 2 --
- ci/eval/outpaths.nix  | 5 ++---
- 4 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/ci/eval/attrpaths.nix b/ci/eval/attrpaths.nix
-index c56ca5c7a56b..b198a51c8837 100644
---- a/ci/eval/attrpaths.nix
-+++ b/ci/eval/attrpaths.nix
-@@ -17,7 +17,6 @@
- {
-   lib ? import (path + "/lib"),
-   trace ? false,
--  checkMeta ? true,
-   path ? ./../..,
- }:
- let
-@@ -65,7 +64,7 @@ let
-     lib.traceIf trace "** ${lib.showAttrPath path}" result;
- 
-   outpaths = import ./outpaths.nix {
--    inherit checkMeta path;
-+    inherit path;
-     attrNamesOnly = true;
-   };
- 
-diff --git a/ci/eval/chunk.nix b/ci/eval/chunk.nix
-index d61f63e20143..43c684074602 100644
---- a/ci/eval/chunk.nix
-+++ b/ci/eval/chunk.nix
-@@ -6,7 +6,6 @@
-   attrpathFile,
-   chunkSize,
-   myChunk,
--  checkMeta,
-   includeBroken,
-   systems,
- }:
-@@ -17,7 +16,7 @@ let
- 
-   unfiltered = import ./outpaths.nix {
-     inherit path;
--    inherit checkMeta includeBroken systems;
-+    inherit includeBroken systems;
-   };
- 
-   # Turns the unfiltered recursive attribute set into one that is limited to myAttrpaths
-diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-index fd9f7b6b2eb4..a379594dbc6d 100644
---- a/ci/eval/default.nix
-+++ b/ci/eval/default.nix
-@@ -81,7 +81,6 @@ let
-       attrpathFile ? "${attrpathsSuperset { inherit evalSystem; }}/paths.json",
-       # The number of attributes per chunk, see ./README.md for more info.
-       chunkSize ? 5000,
--      checkMeta ? true,
- 
-       # Don't try to eval packages marked as broken.
-       includeBroken ? false,
-@@ -113,7 +112,6 @@ let
-           --arg myChunk "$myChunk" \
-           --arg attrpathFile "${attrpathFile}" \
-           --arg systems "[ \"$system\" ]" \
--          --arg checkMeta ${lib.boolToString checkMeta} \
-           --arg includeBroken ${lib.boolToString includeBroken} \
-           -I ${nixpkgs} \
-           -I ${attrpathFile} \
-diff --git a/ci/eval/outpaths.nix b/ci/eval/outpaths.nix
-index a8485af326fc..4efe8d1dc061 100644
---- a/ci/eval/outpaths.nix
-+++ b/ci/eval/outpaths.nix
-@@ -1,9 +1,8 @@
- #!/usr/bin/env nix-shell
- # When using as a callable script, passing `--argstr path some/path` overrides $PWD.
--#!nix-shell -p nix -i "nix-env -qaP --no-name --out-path --arg checkMeta true -f ci/eval/outpaths.nix"
-+#!nix-shell -p nix -i "nix-env -qaP --no-name --out-path -f ci/eval/outpaths.nix"
- 
- {
--  checkMeta,
-   includeBroken ? true, # set this to false to exclude meta.broken packages from the output
-   path ? ./../..,
- 
-@@ -28,7 +27,7 @@ let
-             allowUnfree = true;
-             allowInsecurePredicate = x: true;
-             allowVariants = !attrNamesOnly;
--            checkMeta = checkMeta;
-+            checkMeta = true;
- 
-             handleEvalIssue =
-               reason: errormsg:
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441208
+base-commit: ea475b35acc3322fe481581143ff698e3d46a0a6
