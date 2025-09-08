@@ -1,151 +1,33 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.torchrl: 0.9.2 -> 0.10.0
-Date: Mon, 08 Sep 2025 12:13:09 +0000
-Message-ID: <441191.patch.dfbce9a4d45d@nixpkgs.nixlore.dev>
-In-Reply-To: <441191@nixpkgs.nixlore.dev>
-References: <441191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushellPlugins.*: automatically patch dependencies to support current nushell version
+Date: Mon, 08 Sep 2025 12:16:34 +0000
+Message-ID: <441173.rc2330064945@nixpkgs.nixlore.dev>
+In-Reply-To: <441173.patch.16e2b5296cca@nixpkgs.nixlore.dev>
+References: <441173@nixpkgs.nixlore.dev> <441173.patch.16e2b5296cca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441191/commits/dfbce9a4d45d67edf7f7add221f6c5133f6b12ea
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441173#discussion_r2330064945
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/rl/compare/v0.9.2...v0.10.0
+> diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+> @@ -22,25 +24,154 @@ lib.makeScope newScope (
+> [...]
+> +                  if is_compatible nu-plugin "${nushellVersion}"; then
+> +                    echo "nu-plugin is compatible, no patching needed"
+> +                  else
+> +                    patch_crate_version nu-plugin "${nushellVersion}"
+> +                    patch_crate_version nu-protocol "${nushellVersion}"
+> +                    cp ${final.cargoDeps}/Cargo.lock ./Cargo.lock
+> +                  fi
+> +                '';
 
-Changelog: https://github.com/pytorch/rl/releases/tag/v0.10.0
----
- .../python-modules/torchrl/default.nix        | 51 ++++++++++++++++---
- 1 file changed, 44 insertions(+), 7 deletions(-)
+This seems unnecessarily duplicate. Can't you just extract it into a single variable (so it does the same twice), and do this (would probably work best if you also used `cargo-edit` like I suggested above):
+```suggestion
+                  inherit postPatch;
+                });
 
-diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-index b4f2d48a021a..891d98f35a3c 100644
---- a/pkgs/development/python-modules/torchrl/default.nix
-+++ b/pkgs/development/python-modules/torchrl/default.nix
-@@ -5,22 +5,29 @@
-   fetchFromGitHub,
- 
-   # build-system
-+  cmake,
-   ninja,
-+  numpy,
-+  pybind11,
-   setuptools,
--  which,
-+  torch,
- 
-   # dependencies
-   cloudpickle,
--  numpy,
-   packaging,
-+  pyvers,
-   tensordict,
--  torch,
- 
-   # optional-dependencies
-   # atari
-   gymnasium,
-+  # brax
-+  brax,
-+  jax,
-   # checkpointing
-   torchsnapshot,
-+  # dm-control
-+  dm-control,
-   # gym-continuous
-   mujoco,
-   # llm
-@@ -36,6 +43,8 @@
-   sentencepiece,
-   transformers,
-   vllm,
-+  # marl
-+  pettingzoo,
-   # offline-data
-   h5py,
-   huggingface-hub,
-@@ -64,33 +73,51 @@
- 
- buildPythonPackage rec {
-   pname = "torchrl";
--  version = "0.9.2";
-+  version = "0.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "rl";
-     tag = "v${version}";
--    hash = "sha256-6rU5+J70T0E7+60jihsjwlLls8jJlxKi3nmrL0xm2c0=";
-+    hash = "sha256-DqLB1JnQ96cxVEzcXra1hFVfrN7eXTlTwPtlPClnaBA=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "pybind11[global]" "pybind11"
-+  '';
-+
-   build-system = [
-+    cmake
-     ninja
-+    numpy
-+    pybind11
-     setuptools
--    which
-+    torch
-   ];
-+  dontUseCmakeConfigure = true;
- 
-   dependencies = [
-     cloudpickle
-     numpy
-     packaging
-     tensordict
-+    pyvers
-     torch
-   ];
- 
-   optional-dependencies = {
--    atari = gymnasium.optional-dependencies.atari;
-+    atari = [
-+      gymnasium
-+    ]
-+    ++ gymnasium.optional-dependencies.atari;
-+    brax = [
-+      brax
-+      jax
-+    ];
-     checkpointing = [ torchsnapshot ];
-+    dm-control = [ dm-control ];
-     gym-continuous = [
-       gymnasium
-       mujoco
-@@ -109,6 +136,11 @@ buildPythonPackage rec {
-       transformers
-       vllm
-     ];
-+    marl = [
-+      # dm-meltingpot (unpackaged)
-+      pettingzoo
-+      # vmas (unpackaged)
-+    ];
-     offline-data = [
-       h5py
-       huggingface-hub
-@@ -120,10 +152,15 @@ buildPythonPackage rec {
-       torchvision
-       tqdm
-     ];
-+    open-spiel = [
-+      # open-spiel (unpackaged)
-+    ];
-     rendering = [ moviepy ];
-+    replay-buffer = [ torch ];
-     utils = [
-       git
-       hydra-core
-+      # hydra-submitit-launcher (unpackaged)
-       tensorboard
-       tqdm
-       wandb
+                inherit postPatch;
+```
