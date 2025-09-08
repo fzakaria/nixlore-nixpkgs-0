@@ -1,17 +1,15 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pinecone-plugin-assistant: 1.7.0 -> 1.8.0
-Date: Mon, 08 Sep 2025 12:35:36 +0000
-Message-ID: <441153.r3196323611@nixpkgs.nixlore.dev>
-In-Reply-To: <441153@nixpkgs.nixlore.dev>
-References: <441153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump actions/github-script from 7.0.1 to 8.0.0
+Date: Mon, 08 Sep 2025 12:35:51 +0000
+Message-ID: <441182.merged.1757334951@nixpkgs.nixlore.dev>
+In-Reply-To: <441182@nixpkgs.nixlore.dev>
+References: <441182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441153#pullrequestreview-3196323611
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441182
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: codgician <codgician@users.noreply.github.com>
+Merged into master as 5de4b0b4531e511e259638cf25c7d4e17941d016.
