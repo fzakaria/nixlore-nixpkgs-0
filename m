@@ -1,90 +1,111 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.wiktextract: init at 1.99.7-unstable-2026-03-26
-Date: Mon, 08 Sep 2025 15:53:43 +0000
-Message-ID: <441239.patch.158756b2209c@nixpkgs.nixlore.dev>
-In-Reply-To: <441239@nixpkgs.nixlore.dev>
-References: <441239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/firmware: remove restrictive hardware.enableAllFirmware assertion
+Date: Mon, 08 Sep 2025 15:55:23 +0000
+Message-ID: <441240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441239/commits/158756b2209c2e5c31288a612e4bc10ea0afc4b0
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441240
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/wiktextract/default.nix    | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/wiktextract/default.nix
+```
+commit 8f1b798f6a2d53e153703a439f7d2fe80935df85
+Author: NAHO <90870942+trueNAHO@users.noreply.github.com>
+Date:   2025-09-08 17:47:37 +0200
 
-diff --git a/pkgs/development/python-modules/wiktextract/default.nix b/pkgs/development/python-modules/wiktextract/default.nix
-new file mode 100644
-index 000000000000..a1e5f04d75f0
---- /dev/null
-+++ b/pkgs/development/python-modules/wiktextract/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  levenshtein,
-+  nltk,
-+  pydantic,
-+  wikitextprocessor,
-+  unstableGitUpdater,
-+}:
-+
-+buildPythonPackage {
-+  pname = "wiktextract";
-+  version = "1.99.7-unstable-2026-03-26";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tatuylonen";
-+    repo = "wiktextract";
-+    rev = "f47b8fc87a0e17f4dcca68f534e73f4c6fa8e8e7";
-+    hash = "sha256-U9Xm3vRAvONN/DwyhEEM54eiBnv7JKAEXPolK9HfJU8=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    levenshtein
-+    nltk
-+    pydantic
-+    wikitextprocessor
-+  ];
-+
-+  # It requires Internet
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "wiktextract" ];
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "Wiktionary dump file parser and multilingual data extractor";
-+    homepage = "https://github.com/tatuylonen/wiktextract";
-+    license = with lib.licenses; [
-+      mit
-+      cc-by-sa-40 # Needed for certain test files under Wiktionary licence
-+    ];
-+    maintainers = with lib.maintainers; [ theobori ];
-+    mainProgram = "wiktwords";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a1045bce1702..ca1951e4faff 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -21067,6 +21067,8 @@ self: super: with self; {
- 
-   wikitextprocessor = callPackage ../development/python-modules/wikitextprocessor { };
- 
-+  wiktextract = callPackage ../development/python-modules/wiktextract { };
-+
-   willow = callPackage ../development/python-modules/willow { };
- 
-   winacl = callPackage ../development/python-modules/winacl { };
+    nixos/firmware: simplify hardware.enableAllFirmware assertion condition
+
+ nixos/modules/hardware/all-firmware.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit aa047cc668e925fe6dbc8c4e5b166ff07fc0c038
+Author: NAHO <90870942+trueNAHO@users.noreply.github.com>
+Date:   2025-09-08 20:38:44 +0200
+
+    nixos/firmware: mention enableAllFirmware including unfree packages
+
+ nixos/modules/hardware/all-firmware.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+commit ea7e940d6fbcbed1a4a92b8eed0198543b7c3261
+Author: NAHO <90870942+trueNAHO@users.noreply.github.com>
+Date:   2025-09-08 17:47:38 +0200
+
+    nixos/firmware: remove restrictive hardware.enableAllFirmware assertion
+
+    Remove the too restrictive hardware.enableAllFirmware assertion
+    introduced in commit 05aa80c06ab4 ("hardware: add
+    enableRedistributalFirmware").
+
+    This assertion is too restrictive because it enforces globally enabling
+    unfree packages without allowing explicit whitelisting:
+
+         hardware.enableAllFirmware = true;
+
+        -nixpkgs.config.allowUnfree = true;
+        +nixpkgs.config.allowUnfreePredicate = pkg:
+        +    builtins.elem (lib.getName pkg) [
+        +      "b43-firmware"
+        +      "broadcom-bt-firmware"
+        +      "facetimehd-calibration"
+        +      "facetimehd-firmware"
+        +      "xow_dongle-firmware"
+        +    ];
+
+    Declaring neither nixpkgs.config.allowUnfree nor
+    nixpkgs.config.allowUnfreePredicate without this
+    hardware.enableAllFirmware assertion results in detailed and instructive
+    evaluation error messages.
+
+ nixos/modules/hardware/all-firmware.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
+```
+Maybe the mentioned evaluation error message did not yet exist at the time of commit 05aa80c06ab4 ("hardware: add enableRedistributalFirmware") in 2017.
+
+CC: @Mic92
+
+## Things done
+
+I have successfully tested the diff from the commit message in my NixOS configuration when using this PR.
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441240
+base-commit: 63ac62c2e244aaf12b2a955c4bcd81164fd5824a
