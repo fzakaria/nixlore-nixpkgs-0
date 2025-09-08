@@ -1,34 +1,20 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.coq-record-update: 0.3.5 -> 0.3.6
-Date: Mon, 08 Sep 2025 10:41:36 +0000
-Message-ID: <441168.patch.d4722f18b973@nixpkgs.nixlore.dev>
-In-Reply-To: <441168@nixpkgs.nixlore.dev>
-References: <441168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.243 -> 2.247
+Date: Mon, 08 Sep 2025 10:42:21 +0000
+Message-ID: <441169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441168/commits/d4722f18b97394a90ec243629a3af9d15a5ffb47
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441169
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/coq-record-update/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #440927.
 
-diff --git a/pkgs/development/coq-modules/coq-record-update/default.nix b/pkgs/development/coq-modules/coq-record-update/default.nix
-index 982f9650a775..f703be52642b 100644
---- a/pkgs/development/coq-modules/coq-record-update/default.nix
-+++ b/pkgs/development/coq-modules/coq-record-update/default.nix
-@@ -15,9 +15,10 @@ mkCoqDerivation {
-     in
-     with lib.versions;
-     lib.switch coq.coq-version [
--      (case (range "8.14" "9.1") "0.3.5")
-+      (case (range "8.14" "9.1") "0.3.6")
-       (case (range "8.10" "9.1") "0.3.4")
-     ] null;
-+  release."0.3.6".sha256 = "sha256-Sd9cmRPb/0MDlR9mzbFrrF9ifP/2vd0KG6u5fGOydds=";
-   release."0.3.5".sha256 = "sha256-n2HjGD45Ikwhle8jKjum+Hv+4WrpEqKEbJ6iKfwlQKw=";
-   release."0.3.4".sha256 = "sha256-AhEcugUiVIsgbq884Lur/bQIuGw8prk+3AlNkP1omcw=";
-   release."0.3.3".sha256 = "sha256-HDIPeFHiC9EwhiOH7yMGJ9d2zJMhboTpRGf9kWcB9Io=";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441169
+base-commit: 0b4e022748bb6cf75e7f52649301e74f84302765
