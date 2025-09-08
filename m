@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: add hiprt support
-Date: Mon, 08 Sep 2025 15:31:33 +0000
-Message-ID: <441142.c3266860443@nixpkgs.nixlore.dev>
-In-Reply-To: <441142@nixpkgs.nixlore.dev>
-References: <441142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nodejs_20: 20.19.4 -> 20.19.5
+Date: Mon, 08 Sep 2025 15:32:09 +0000
+Message-ID: <441167.merged.1757345529@nixpkgs.nixlore.dev>
+In-Reply-To: <441167@nixpkgs.nixlore.dev>
+References: <441167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441142#issuecomment-3266860443
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441167
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You may need to tell the blender build what GPU architectures it needs to support.
-
-The `AMD_LOG_LEVEL` env var can sometimes find useful info if the problem is happening within HIP/ROCm. It can be set between 0 and 5, 5 is most logging.
+Merged into release-25.05 as d51e10f7dfa27c32b7c6fdb4589b6415565af421.
