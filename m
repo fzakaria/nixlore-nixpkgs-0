@@ -1,15 +1,23 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5-threadsafe: fix cmake flag, disable c++ api.
-Date: Mon, 08 Sep 2025 08:21:53 +0000
-Message-ID: <440306.merged.1757319713@nixpkgs.nixlore.dev>
-In-Reply-To: <440306@nixpkgs.nixlore.dev>
-References: <440306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-sdk-crypto-nodejs: 0.3.0-beta.1 -> 0.4.0-beta.1, matrix-hookshot: 7.0.0 -> 7.1.0
+Date: Mon, 08 Sep 2025 10:52:38 +0000
+Message-ID: <440406.rc2329878929@nixpkgs.nixlore.dev>
+In-Reply-To: <440406.rc2328792855@nixpkgs.nixlore.dev>
+References: <440406@nixpkgs.nixlore.dev> <440406.rc2328792855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440306
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440406#discussion_r2329878929
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69aa6ce554675da66fce01ce01e3195218fcb5ab.
+> diff --git a/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix b/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
+> @@ -12,18 +12,18 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "matrix-sdk-crypto-nodejs";
+> -  version = "0.3.0-beta.1-unstable-2025-02-11";
+> +  version = "0.4.0-beta.1-unstable-2025-09-06";
+
+I assumed that since it's official an "beta" release by upstream, we mark it unstable here. Or does that only apply if it's ahead of the specified version tag?
