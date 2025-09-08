@@ -1,37 +1,32 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ocamlPackages.conan: init at 0.0.6
-Date: Mon, 08 Sep 2025 06:21:47 +0000
-Message-ID: <441127.patch.82a076931830@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ocamlPackages.conan-database: init at 0.0.6
+Date: Mon, 08 Sep 2025 06:21:48 +0000
+Message-ID: <441127.patch.3e288f75e83d@nixpkgs.nixlore.dev>
 In-Reply-To: <441127@nixpkgs.nixlore.dev>
 References: <441127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441127/commits/82a076931830d1e04a93e310a90b7d2892362c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441127/commits/3e288f75e83d6ebc03f1e7dab4599270b2c90ddd
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/conan/default.nix           | 47 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/conan/default.nix
+ .../ocaml-modules/conan/database.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/conan/database.nix
 
-diff --git a/pkgs/development/ocaml-modules/conan/default.nix b/pkgs/development/ocaml-modules/conan/default.nix
+diff --git a/pkgs/development/ocaml-modules/conan/database.nix b/pkgs/development/ocaml-modules/conan/database.nix
 new file mode 100644
-index 000000000000..17f6b11b875a
+index 000000000000..d268f302b115
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/conan/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/ocaml-modules/conan/database.nix
+@@ -0,0 +1,28 @@
 +{
-+  lib,
-+  fetchurl,
 +  buildDunePackage,
-+  version ? "0.0.6",
-+  ptime,
-+  re,
-+  uutf,
++  conan,
 +  alcotest,
 +  crowbar,
 +  fmt,
@@ -39,19 +34,10 @@ index 000000000000..17f6b11b875a
 +}:
 +
 +buildDunePackage {
-+  pname = "conan";
-+  inherit version;
++  pname = "conan-database";
++  inherit (conan) version src;
 +
-+  src = fetchurl {
-+    url = "https://github.com/mirage/conan/releases/download/v${version}/conan-${version}.tbz";
-+    hash = "sha256-shAle4gXFf+53L+IZ4yFWewq7yZ5WlMEr9WotLvxHhY=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    ptime
-+    re
-+    uutf
-+  ];
++  propagatedBuildInputs = [ conan ];
 +
 +  doCheck = true;
 +
@@ -62,24 +48,19 @@ index 000000000000..17f6b11b875a
 +    rresult
 +  ];
 +
-+  minimalOCamlVersion = "4.12";
-+
-+  meta = {
-+    description = "Identify type of your file (such as the MIME type)";
-+    homepage = "https://github.com/mirage/conan";
-+    license = lib.licenses.bsd2;
-+    maintainers = [ lib.maintainers.vbgl ];
++  meta = conan.meta // {
++    description = "Database of decision trees to recognize MIME type";
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 8b4a5428123e..fa10316c7067 100644
+index fa10316c7067..b5d34d236ece 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -270,6 +270,8 @@ let
+@@ -272,6 +272,8 @@ let
  
-         colors = callPackage ../development/ocaml-modules/colors { };
+         conan = callPackage ../development/ocaml-modules/conan { };
  
-+        conan = callPackage ../development/ocaml-modules/conan { };
++        conan-database = callPackage ../development/ocaml-modules/conan/database.nix { };
 +
          conduit = callPackage ../development/ocaml-modules/conduit { };
  
