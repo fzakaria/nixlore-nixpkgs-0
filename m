@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] paretosecurity: 0.3.2 -> 0.3.3
-Date: Mon, 08 Sep 2025 06:13:58 +0000
-Message-ID: <440947.merged.1757312038@nixpkgs.nixlore.dev>
-In-Reply-To: <440947@nixpkgs.nixlore.dev>
-References: <440947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Mon, 08 Sep 2025 06:14:57 +0000
+Message-ID: <441048.r3195096076@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440947
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#pullrequestreview-3195096076
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 16721e9cbabc2847dd62591e5ec8f2ea54379588.
+Approved.
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
