@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdrPlugins: fix Nix expression for vdr plugins
-Date: Mon, 08 Sep 2025 12:10:37 +0000
-Message-ID: <440768.merged.1757333437@nixpkgs.nixlore.dev>
-In-Reply-To: <440768@nixpkgs.nixlore.dev>
-References: <440768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 22.0.0-unstable-2025-08-31 -> 22.0.0-unstable-2025-09-07
+Date: Mon, 08 Sep 2025 12:11:47 +0000
+Message-ID: <441048.c3266003638@nixpkgs.nixlore.dev>
+In-Reply-To: <441048@nixpkgs.nixlore.dev>
+References: <441048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440768
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441048#issuecomment-3266003638
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d631e36455797b3fad17dbe2aa85ce5a758105a.
+When Alyssa merges it, she always merges these PR's so I'm sure she'll do this one.
