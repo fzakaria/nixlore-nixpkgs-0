@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lrewega" <lrewega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc{924,963,984}Binary: use `broken` for NCG check
-Date: Mon, 08 Sep 2025 01:36:01 +0000
-Message-ID: <441069.merged.1757295361@nixpkgs.nixlore.dev>
-In-Reply-To: <441069@nixpkgs.nixlore.dev>
-References: <441069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.56.0 -> 1.57.0
+Date: Mon, 08 Sep 2025 01:53:43 +0000
+Message-ID: <441073.c3264315511@nixpkgs.nixlore.dev>
+In-Reply-To: <441073@nixpkgs.nixlore.dev>
+References: <441073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441069
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441073#issuecomment-3264315511
+X-GitHub-Login: lrewega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 892ee021eb9a8a57f85dacb229841e86d4e20f14.
+@NixOS/nixpkgs-merge-bot merge
