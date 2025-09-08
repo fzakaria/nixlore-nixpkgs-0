@@ -1,34 +1,42 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] ocamlPackages.systemd: replace `meta.platform` with `meta.platforms`
-Date: Mon, 08 Sep 2025 13:30:11 +0000
-Message-ID: <441207.patch.22d1b9750f96@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] ocamlPackages.janeStreet: recurseIntoAttrs
+Date: Mon, 08 Sep 2025 13:30:12 +0000
+Message-ID: <441207.patch.228dfd1a425e@nixpkgs.nixlore.dev>
 In-Reply-To: <441207@nixpkgs.nixlore.dev>
 References: <441207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/22d1b9750f969202adaf9f074e7a9f9f8d0e49c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/228dfd1a425e2a6def803d09920a8ea5d748f24f
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`platform` is not a valid attr in meta an makes check-meta fail
-
-(cherry picked from commit 9494f24765d6f69de6e6bc9a030acebd8195462e)
+(cherry picked from commit 6eec03acff37b43a7b4da3bac4dcde5f759a7f66)
 ---
- pkgs/development/ocaml-modules/systemd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/ocaml-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/systemd/default.nix b/pkgs/development/ocaml-modules/systemd/default.nix
-index f729601d3a74..ce6410a282bd 100644
---- a/pkgs/development/ocaml-modules/systemd/default.nix
-+++ b/pkgs/development/ocaml-modules/systemd/default.nix
-@@ -16,7 +16,7 @@ buildDunePackage {
-   minimalOCamlVersion = "4.06";
-   propagatedBuildInputs = [ systemdLibs ];
-   meta = {
--    platform = lib.platforms.linux;
-+    platforms = lib.platforms.linux;
-     description = "OCaml module for native access to the systemd facilities";
-     license = lib.licenses.lgpl3Only;
-     maintainers = [ lib.maintainers.atagen ];
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 219e0efe8aea..2ee287544d66 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -853,7 +853,7 @@ let
+           else
+             null;
+ 
+-        janeStreet =
++        janeStreet = lib.recurseIntoAttrs (
+           if lib.versionOlder "5.1" ocaml.version then
+             import ../development/ocaml-modules/janestreet/0.17.nix {
+               inherit self;
+@@ -910,7 +910,8 @@ let
+             }
+           else
+             import ../development/ocaml-modules/janestreet {
+-            };
++            }
++        );
+ 
+         janeStreet_0_15 =
+           (lib.makeScope self.newScope (
