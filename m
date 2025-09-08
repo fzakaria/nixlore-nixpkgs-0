@@ -1,41 +1,30 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plakar: init at 1.0.3
-Date: Mon, 08 Sep 2025 06:01:03 +0000
-Message-ID: <440426.c3264725142@nixpkgs.nixlore.dev>
-In-Reply-To: <440426@nixpkgs.nixlore.dev>
-References: <440426@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 06:15:01 +0000
+Message-ID: <440426.rc2329237035@nixpkgs.nixlore.dev>
+In-Reply-To: <440426.patch.f8d0dc70c010@nixpkgs.nixlore.dev>
+References: <440426@nixpkgs.nixlore.dev> <440426.patch.f8d0dc70c010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440426#issuecomment-3264725142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440426#discussion_r2329237035
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pl/plakar/package.nix b/pkgs/by-name/pl/plakar/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      ]
+> +      ++ lib.optionals stdenv.isDarwin [
+> +        "TestBTreeScanMemory"
+> +        "TestBTreeScanPebble"
+> +      ];
+> +    in
+> +    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+In my local tests with version 1.0.3 of plakar all tests succeeded and none need to be skipped. Can someone verify my claim please :)
 
-Command: `nixpkgs-review pr 440426`
-Commit: `373bf9897645ee0a3e2f12877e05953cff6551f7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plakar
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plakar
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- plakar
+```suggestion
+```
