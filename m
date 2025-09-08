@@ -1,24 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_pkgs/development/compilers/llvm:_add_replacemen?= =?utf-8?q?t_entrypoint_using_mak=E2=80=A6?=
-Date: Mon, 08 Sep 2025 16:22:15 +0000
-Message-ID: <436350.c3267051297@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 17:54:06 +0000
+Message-ID: <436350.c3267325388@nixpkgs.nixlore.dev>
 In-Reply-To: <436350@nixpkgs.nixlore.dev>
 References: <436350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436350#issuecomment-3267051297
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436350#issuecomment-3267325388
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The big whitespace diff makes it hard to tell; is it just overriding the inputs so that the overrides only happen at the top level? If so it seems reasonable to me.
+Yeah, that looks good to me, and adding it to this PR seems like a good fix.
 
-I've split it into two parts to make it easier to view and attempted to minimize the number of touched lines.
+I’m curious why you need the `builtins.toString` – does this somehow make `postPatch` become `null` sometimes or something?
 
-- use overrideScope 5f06b99683a29192d0213b051b4181be443bb5b1
-  - clang-unwrapped: continue to filter out and reapply patch instead of dropping now that the scope issues are fixed, note this should be removed shortly
-  - compiler-rt-libc: pass incorrect libllvm to compiler-rt-libc to avoid rebuilding
-- nix fmt 1071572b1387d175753d516d1f3bbf2945ad3838
-
-If it's possible to structure this so nixfmt doesn't want to indent everything further and avoid the reformat commit that would be nice, I couldn't figure it out.
+I have no idea why `nixfmt` wants to split the function on another line. It seems to only happen because there’s two parameters? A very silly thing you could do would be `overrideLlvmPackagesRocm = f: llvmPackagesRocm.overrideScope (final: prev: f { inherit final prev; });` and then `overrideLlvmPackagesRocm (scope: … scope.final … scope.prev …)`. But actually, I think squashing these two commits shouldn’t be too bad, because you can choose “ignore whitespace” and it should give more or less the same result. Still, it’s unfortunate for `git blame` and so on. cc @NixOS/nix-formatting
