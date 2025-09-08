@@ -1,46 +1,38 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] snipe-it: 8.2.1 -> 8.3.0
-Date: Mon, 08 Sep 2025 13:30:18 +0000
-Message-ID: <441207.patch.c2a692634646@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] lunatask: 2.1.5 -> 2.1.6
+Date: Mon, 08 Sep 2025 13:30:19 +0000
+Message-ID: <441207.patch.d2500226b2ec@nixpkgs.nixlore.dev>
 In-Reply-To: <441207@nixpkgs.nixlore.dev>
 References: <441207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/c2a6926346465765503606aa6d868a797fb106c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/d2500226b2ec4b321bc7b5573d88070de17609b4
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/grokability/snipe-it/releases/tag/v8.3.0
-Full changelog: https://github.com/grokability/snipe-it/compare/v8.2.1...v8.3.0
-
-(cherry picked from commit 7db7de10f184227c6da2df295544b774972ae579)
+(cherry picked from commit ebb973af59b7896af27f8efa0ccfeb96e2489e47)
 ---
- pkgs/by-name/sn/snipe-it/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lu/lunatask/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
-index 546ddca2587c..cadbb3207ce7 100644
---- a/pkgs/by-name/sn/snipe-it/package.nix
-+++ b/pkgs/by-name/sn/snipe-it/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
+index 364250a0e5ac..e8c032584482 100644
+--- a/pkgs/by-name/lu/lunatask/package.nix
++++ b/pkgs/by-name/lu/lunatask/package.nix
+@@ -6,12 +6,12 @@
+ }:
  
- php84.buildComposerProject2 (finalAttrs: {
-   pname = "snipe-it";
--  version = "8.2.1";
-+  version = "8.3.0";
+ let
+-  version = "2.1.5";
++  version = "2.1.6";
+   pname = "lunatask";
  
-   src = fetchFromGitHub {
-     owner = "grokability";
-     repo = "snipe-it";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-l0FiZZbzY49y2Q5WcCZwJD8YlQbBrOXJkMo7fMlSHxg=";
-+    hash = "sha256-YeedBSpEzdMOPpbwqEFpVtMY4hnnN/Sb/XB1YNDnDNc=";
+   src = fetchurl {
+     url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
+-    hash = "sha256-kuf3NE7or7zCcefShhKzVoCX7WsnHwtleZRafKYhWrM=";
++    hash = "sha256-XgCixgusRsDaO29mqfXGW+hHQDnmw+nIXEXyR6L3y3Y=";
    };
  
--  vendorHash = "sha256-+FUEBZdGu+wC9LW2UWz1wM4PZnJdTAxZU0kRkCzgjJE=";
-+  vendorHash = "sha256-32TbhVhfi8i9jwBQ2gpeb7sLmrtHQXSjlaVVdgFdaxs=";
- 
-   postInstall = ''
-     snipe_it_out="$out/share/php/snipe-it"
+   appimageContents = appimageTools.extract {
