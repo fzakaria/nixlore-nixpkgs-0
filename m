@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvas-smb: 22.5.6 -> 22.5.10
-Date: Mon, 08 Sep 2025 19:47:24 +0000
-Message-ID: <441260.c3267709844@nixpkgs.nixlore.dev>
-In-Reply-To: <441260@nixpkgs.nixlore.dev>
-References: <441260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers/scripts/haskell/exclude.nu: init
+Date: Mon, 08 Sep 2025 19:47:47 +0000
+Message-ID: <441204.c3267711041@nixpkgs.nixlore.dev>
+In-Reply-To: <441204@nixpkgs.nixlore.dev>
+References: <441204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441260#issuecomment-3267709844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441204#issuecomment-3267711041
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> What if you continue running the process so that those get moved to `excluded.yaml` too, until there are no such packages? i.e., simulating what would happen if you made the script look at reverse dependencies. How much more gets dropped?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This would not change anything. The packages you are thinking about were already considered in `transitive-broken.yaml` - and my script goes through these as well.
 
-Command: `nixpkgs-review pr 441260`
-Commit: `1c4e5f50f076b1de002ad3f85330b82ebeea54ad`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openvas-smb
+My comment about "this does not consider reverse dependencies" is specifically targeted at what @maralorn and I talked about when we discussed this initially - sorry I should have made that more clear. The original idea was to essentially only drop leaf packages (and then do *this* recursively until fix point), so that everything that is still needed by another package will stay. But as I outlined above, this *is* kind of pointless, because this will just keep dependencies for packages that are broken anyway.
