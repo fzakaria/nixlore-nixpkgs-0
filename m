@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermostLatest: 10.11.2 -> 10.12.0
-Date: Mon, 08 Sep 2025 22:02:16 +0000
-Message-ID: <441316.patch.55a87e76bc4e@nixpkgs.nixlore.dev>
-In-Reply-To: <441316@nixpkgs.nixlore.dev>
-References: <441316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apispec: 6.8.2 -> 6.8.3
+Date: Mon, 08 Sep 2025 22:02:17 +0000
+Message-ID: <441291.c3268167577@nixpkgs.nixlore.dev>
+In-Reply-To: <441291@nixpkgs.nixlore.dev>
+References: <441291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441316/commits/55a87e76bc4ead2f143bbb15ad0b41500ca248c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441291#issuecomment-3268167577
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermostLatest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index cdf9b2a73fc6..72f9a283389f 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -11,10 +11,10 @@ mattermost.override {
-     # and make sure the version regex is up to date here.
-     # Ensure you also check ../mattermost/package.nix for ESR releases.
-     regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
--    version = "10.11.2";
--    srcHash = "sha256-lqMdH7jvnO6Z+dP+DHbxeM4iHU6EoJ3/bx8t/oJau0Q=";
-+    version = "10.12.0";
-+    srcHash = "sha256-oVZlXprw0NddHrtx1g2WRoGm1ATq/pqncD0mewN12nw=";
-     vendorHash = "sha256-Lqa463LLy41aaRbrtJFclfOj55vLjK4pWFAFLzX3TJE=";
--    npmDepsHash = "sha256-p9dq31qw0EZDQIl2ysKE38JgDyLA6XvSv+VtHuRh+8A=";
-+    npmDepsHash = "sha256-O9iX6hnwkEHK0kkHqWD6RYXqoSEW6zs+utiYHnt54JY=";
-     lockfileOverlay = ''
-       unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
-     '';
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441291`
+Commit: `bc3b02509c8be092151057e158cc4e7714e9fb0a`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- apache-airflow
+- apache-airflow.dist
+
+  :white_check_mark: 20 packages built:
+
+- localstack
+- localstack.dist
+- python312Packages.aiohttp-apispec
+- python312Packages.aiohttp-apispec.dist
+- python312Packages.apispec
+- python312Packages.apispec-webframeworks
+- python312Packages.apispec-webframeworks.dist
+- python312Packages.apispec.dist
+- python312Packages.pyipv8
+- python312Packages.pyipv8.dist
+- python313Packages.aiohttp-apispec
+- python313Packages.aiohttp-apispec.dist
+- python313Packages.apispec
+- python313Packages.apispec-webframeworks
+- python313Packages.apispec-webframeworks.dist
+- python313Packages.apispec.dist
+- python313Packages.pyipv8
+- python313Packages.pyipv8.dist
+- tribler
+- tribler.dist
