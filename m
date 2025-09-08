@@ -1,13 +1,13 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kiwix: update qt5 to qt6
-Date: Mon, 08 Sep 2025 12:21:51 +0000
-Message-ID: <438901.rc2330077151@nixpkgs.nixlore.dev>
-In-Reply-To: <438901.patch.edcb807891c7@nixpkgs.nixlore.dev>
-References: <438901@nixpkgs.nixlore.dev> <438901.patch.edcb807891c7@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 12:49:53 +0000
+Message-ID: <438901.rc2330151013@nixpkgs.nixlore.dev>
+In-Reply-To: <438901.rc2330077151@nixpkgs.nixlore.dev>
+References: <438901@nixpkgs.nixlore.dev> <438901.rc2330077151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438901#discussion_r2330077151
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438901#discussion_r2330151013
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      qtimageformats
 > +    wrapQtAppsHook
 
-This should be in `nativeBuildInputs`, according to the manual.
+Indeed. Fix up this and it looks like it'll be set to go.
