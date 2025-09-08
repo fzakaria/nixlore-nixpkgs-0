@@ -1,23 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
-Date: Mon, 08 Sep 2025 06:13:04 +0000
-Message-ID: <431612.rc2329233409@nixpkgs.nixlore.dev>
-In-Reply-To: <431612.rc2261289785@nixpkgs.nixlore.dev>
-References: <431612@nixpkgs.nixlore.dev> <431612.rc2261289785@nixpkgs.nixlore.dev>
+Subject: Re: Where should DLLs be installed?
+Date: Mon, 08 Sep 2025 13:59:48 +0000
+Message-ID: <431820.c3266473171@nixpkgs.nixlore.dev>
+In-Reply-To: <431820@nixpkgs.nixlore.dev>
+References: <431820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2329233409
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431820#issuecomment-3266473171
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
-> @@ -17,9 +17,12 @@
->    withParmetis ? false, # default to false due to unfree license
->    withPtScotch ? mpiSupport,
->  }:
-> +
-> +assert mpiSupport -> !stdenv.hostPlatform.isMusl;
+There is a lot of discussion here about how. Symlinks (which would imply dropping all support for Windows older than Win 10), patching every package, writing wrappers around each application, or hooks (I don't know how that delay load hook would work when I zip up these files and ship them to a Windows user?). All of that on top of post-install scripts that move the files around. I can't speak to all code, but I know the applications I use do not ever call LoadLibrary directly. So if there is patching to be done it wouldn't be at their level but somewhere in what the linker is generating.
 
-@LordGrimmaul are you still working on this pull request. I think reducing the closure size of scotch and it's downstream packages is a good point. However, we have some arguments about the static build that blocks this pr. Can we go first with making withPtScotch optional in scotch and set if default to false. If you are not against, I will open a seperate pr resolving this.
+But it doesn't seem the question of why has been answered. Why should all of this effort be expended just to move files into subdirectories that you think are correct? What makes that solution superior to a Windows build than sticking with what their systems are familiar with? All of these proposals are significantly complex and introduce a significant amount of error points that should be justified by some benefit. What are those benefits? Adhering to Unix filesystem layouts doesn't seem like it's a benefit to the end Windows system, and the location of the files does not appear to affect anyone using nixpkgs outside of the cross-build MinGW targets. So I'm still unclear on why all of this effort should be undertaken.
