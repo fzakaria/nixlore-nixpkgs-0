@@ -1,21 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tesseract: fix passthru override
-Date: Mon, 08 Sep 2025 05:23:09 +0000
-Message-ID: <440938.r3194989615@nixpkgs.nixlore.dev>
-In-Reply-To: <440938@nixpkgs.nixlore.dev>
-References: <440938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] lixPackageSets.lix_2_93: 2.93.2 -> 2.93.3
+Date: Mon, 08 Sep 2025 05:37:40 +0000
+Message-ID: <440880.r3195022907@nixpkgs.nixlore.dev>
+In-Reply-To: <440880@nixpkgs.nixlore.dev>
+References: <440880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440938#pullrequestreview-3194989615
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440880#pullrequestreview-3195022907
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-nit: `//` is right associative and extremely low precedence... so these are redundant. At least for the multiline ones, removing them might make the nesting shallower and improve readability.
+Not sure what could be not to like about this. :)
 
-https://nix.dev/manual/nix/2.28/language/operators
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Reviewed-by: dwt <dwt@users.noreply.github.com>
