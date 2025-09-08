@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cp2k: split outputs
-Date: Mon, 08 Sep 2025 22:14:15 +0000
-Message-ID: <441016.r3198345226@nixpkgs.nixlore.dev>
-In-Reply-To: <441016@nixpkgs.nixlore.dev>
-References: <441016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyquerylist: use tagged version
+Date: Mon, 08 Sep 2025 22:27:28 +0000
+Message-ID: <440901.c3268232030@nixpkgs.nixlore.dev>
+In-Reply-To: <440901@nixpkgs.nixlore.dev>
+References: <440901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441016#pullrequestreview-3198345226
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440901#issuecomment-3268232030
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+oh my god you're right ignore me
