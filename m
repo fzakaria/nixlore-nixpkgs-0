@@ -1,27 +1,17 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iocaine: init at 2.5.1
-Date: Mon, 08 Sep 2025 11:02:52 +0000
-Message-ID: <441137.rc2329901220@nixpkgs.nixlore.dev>
-In-Reply-To: <441137.rc2329868123@nixpkgs.nixlore.dev>
-References: <441137@nixpkgs.nixlore.dev> <441137.rc2329868123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocamlPackages.conan: init at 0.0.6
+Date: Mon, 08 Sep 2025 11:03:43 +0000
+Message-ID: <441127.c3265774463@nixpkgs.nixlore.dev>
+In-Reply-To: <441127@nixpkgs.nixlore.dev>
+References: <441127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441137#discussion_r2329901220
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441127#issuecomment-3265774463
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/io/iocaine/package.nix b/pkgs/by-name/io/iocaine/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    rev = "${pname}-${version}";
-> +    hash = "sha256-213QLpGBKSsT9r8O27PyMom5+OGPz0VtRBevxswISZA=";
-> +  };
-> +
-> +  cargoHash = "sha256-EgPGDlJX/m+v3f/tGIO+saGHoYrtiWLZuMlXEvsgnxE=";
-> +
-> +  meta = {
-> +    description = "The deadliest poison known to AI";
+> Is `ocamlPackages` excluded from hydra
 
-Fixed.
+Yes, #406555 aims to change that.
