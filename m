@@ -1,30 +1,21 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextcloud31Packages.apps.recognize: delete temporary build artifacts to remove build time only dependencies from closure
-Date: Mon, 08 Sep 2025 19:56:27 +0000
-Message-ID: <441292.patch.3325f3ad9fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <441292@nixpkgs.nixlore.dev>
-References: <441292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers/scripts/haskell/exclude.nu: init
+Date: Mon, 08 Sep 2025 19:58:10 +0000
+Message-ID: <441204.c3267743558@nixpkgs.nixlore.dev>
+In-Reply-To: <441204@nixpkgs.nixlore.dev>
+References: <441204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441292/commits/3325f3ad9fa0d4643e3cfd41227adab4b65cbf12
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441204#issuecomment-3267743558
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/packages/apps/recognize.nix | 1 +
- 1 file changed, 1 insertion(+)
+> I guess there would not be more than one additional step to reach fixed point because the transitively‐broken criterion already catches the whole tree, though.
 
-diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-index 502d592af4c4..c0deead18dd4 100644
---- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
-+++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-@@ -99,6 +99,7 @@ stdenv.mkDerivation rec {
-     export CPPFLAGS="-I${lib.getDev nodejs}/include/node -Ideps/include"
-     cd node_modules/@tensorflow/tfjs-node
-     node-pre-gyp install --prefer-offline --build-from-source --nodedir=${nodejs}
-+    rm -r ./build-tmp-napi-v*/
-     cd -
- 
-     # Test tfjs returns exit code 0
+Yeah, I see what you mean. Your second step would essentially be: "broken and missing a dependency" compared to "broken and outdated for 5 years" what we did in the first pass.
+
+> Or is the idea that they might stop depending on those packages that have been dead for years?
+
+Yes, precisely that was my thought. Whatever cutoff in time we take, the assumption is "not updated within X == dead". The flip side is, that if there was a "recent enough" update, we consider it a possible outcome that the package will be updated in any form. *one* of the updates could be the removal of an old, outdated, broken dependency. If that's the case, i would like to catch these packages automatically, by running `unbreak.nu` on them eventually. I can only run that on the broken, but not excluded, packages.
