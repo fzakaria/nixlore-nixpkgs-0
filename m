@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcd_3_4: remove
-Date: Mon, 08 Sep 2025 18:15:15 +0000
-Message-ID: <435349.c3267393438@nixpkgs.nixlore.dev>
-In-Reply-To: <435349@nixpkgs.nixlore.dev>
-References: <435349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.cypari: build gmp and pari separately
+Date: Mon, 08 Sep 2025 18:44:10 +0000
+Message-ID: <435440.c3267484593@nixpkgs.nixlore.dev>
+In-Reply-To: <435440@nixpkgs.nixlore.dev>
+References: <435440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435349#issuecomment-3267393438
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435440#issuecomment-3267484593
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we'd have to hold off until patroni (or any of the python bindings available) becomes compatible with newer versions of etcd. Depends on how long that will take though. But IMO we can wait until the next release in november with this PR.
+Good idea, I was thinking of building pari with nix but I wasn't sure how. Cypari doesn't build anymore but I see you have a pull request to fix it.
