@@ -1,15 +1,30 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 2.2.2 -> 2.2.3
-Date: Mon, 08 Sep 2025 21:40:16 +0000
-Message-ID: <440561.c3268116546@nixpkgs.nixlore.dev>
-In-Reply-To: <440561@nixpkgs.nixlore.dev>
-References: <440561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apophenia: init at 1.0
+Date: Mon, 08 Sep 2025 22:12:00 +0000
+Message-ID: <440621.rc2331488000@nixpkgs.nixlore.dev>
+In-Reply-To: <440621.patch.44118d7a9ea1@nixpkgs.nixlore.dev>
+References: <440621@nixpkgs.nixlore.dev> <440621.patch.44118d7a9ea1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440561#issuecomment-3268116546
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440621#discussion_r2331488000
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/ap/apophenia/package.nix b/pkgs/by-name/ap/apophenia/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  gsl,
+> +  sqlite,
+> +  lib,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+This rec is not used
+```suggestion
+stdenv.mkDerivation {
+```
