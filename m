@@ -1,44 +1,55 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sd-switch: 0.5.5 -> 0.6.0
-Date: Mon, 08 Sep 2025 14:47:07 +0000
-Message-ID: <441220.patch.9e8ad95d8e44@nixpkgs.nixlore.dev>
-In-Reply-To: <441220@nixpkgs.nixlore.dev>
-References: <441220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] jetbrains: 2025.1.2 -> 2025.2
+Date: Mon, 08 Sep 2025 14:47:08 +0000
+Message-ID: <441221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441220/commits/9e8ad95d8e44ab4dfab119fbb02ec94721a824cd
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441221
+X-GitHub-Login: oskardotglobal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sd-switch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Manual backport of #431088 (and #419026). The primary reason for this is that [2025.1.5 included a fix for the Rust plugin allowing use of a Rust compiler newer than June 2025 again](https://youtrack.jetbrains.com/issue/RUST-18090/False-positive-E0277-with-nightly-rust).
 
-diff --git a/pkgs/by-name/sd/sd-switch/package.nix b/pkgs/by-name/sd/sd-switch/package.nix
-index ce45c53e8900..72eebfbef610 100644
---- a/pkgs/by-name/sd/sd-switch/package.nix
-+++ b/pkgs/by-name/sd/sd-switch/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "0.5.5";
-+  version = "0.6.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "sd-switch";
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage {
-     owner = "~rycee";
-     repo = "sd-switch";
-     rev = version;
--    hash = "sha256-hhT7w76bQe5USHGOQ6Rg8XEW+4JIccAXkfGj86id/Ec=";
-+    hash = "sha256-IZ2tyQzWa2Uk002P9jCiaIV3huRiFdTe8eYXVQPBBJI=";
-   };
- 
--  cargoHash = "sha256-88jNiOYEikqnY69Bceaz32rQHN9BOy2/r4LiOiqsR4Y=";
-+  cargoHash = "sha256-ExQPCA8sAZVE5uB1KUnq6PXGhG1IZjzM9eFwYW3oJtE=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441221
+base-commit: 9d1fa9fa266631335618373f8faad570df6f9ede
