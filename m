@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] audacious-plugins: 4.5 -> 4.5.1
-Date: Mon, 08 Sep 2025 07:15:17 +0000
-Message-ID: <441049.r3195253304@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 07:15:27 +0000
+Message-ID: <441049.merged.1757315727@nixpkgs.nixlore.dev>
 In-Reply-To: <441049@nixpkgs.nixlore.dev>
 References: <441049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441049#pullrequestreview-3195253304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441049
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as dd63f385746de2760d885e43206e7e4be3ffdb66.
