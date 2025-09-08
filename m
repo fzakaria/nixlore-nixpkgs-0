@@ -1,37 +1,231 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccin-sddm: fix background path substitution
-Date: Mon, 08 Sep 2025 17:15:04 +0000
-Message-ID: <441255.patch.7cce073bd302@nixpkgs.nixlore.dev>
-In-Reply-To: <441255@nixpkgs.nixlore.dev>
-References: <441255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-09-08
+Date: Mon, 08 Sep 2025 17:15:23 +0000
+Message-ID: <441232.c3267214406@nixpkgs.nixlore.dev>
+In-Reply-To: <441232@nixpkgs.nixlore.dev>
+References: <441232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441255/commits/7cce073bd3025f8ef5c3ce346e2fff901be77972
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441232#issuecomment-3267214406
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Upstream changed the `CustomBackground` configuration option to use
-  `"backgrounds/wall.png"` instead of `"backgrounds/wall.jpg"`.
+## `nixpkgs-review` result
 
-- See: https://github.com/catppuccin/sddm/commit/f5418099#diff-e121ebe3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Resolves: https://github.com/NixOS/nixpkgs/issues/441194
+Command: `nixpkgs-review pr 441232`
+Commit: `b3c85cd49e239688b4dc69a729b022600a4dba1d`
+
 ---
- pkgs/by-name/ca/catppuccin-sddm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ca/catppuccin-sddm/package.nix b/pkgs/by-name/ca/catppuccin-sddm/package.nix
-index 9af2b6d7ac3e..132dd25c84bf 100644
---- a/pkgs/by-name/ca/catppuccin-sddm/package.nix
-+++ b/pkgs/by-name/ca/catppuccin-sddm/package.nix
-@@ -64,7 +64,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     ${lib.optionalString (background != null) ''
-       substituteInPlace $configFile \
--        --replace-fail 'Background="backgrounds/wall.jpg"' 'Background="${background}"' \
-+        --replace-fail 'Background="backgrounds/wall.png"' 'Background="${background}"' \
-         --replace-fail 'CustomBackground="false"' 'CustomBackground="true"'
-     ''}
- 
+  :white_check_mark: 47 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.agda
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.clojure
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.embedded_template
+- vimPlugins.nvim-treesitter-parsers.gap
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.hurl
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.json5
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.rust
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.snakemake
+- vimPlugins.nvim-treesitter-parsers.supercollider
+- vimPlugins.nvim-treesitter-parsers.sway
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.wxml
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 46 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.agda
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.clojure
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.embedded_template
+- vimPlugins.nvim-treesitter-parsers.gap
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.hurl
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.json5
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.rust
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.snakemake
+- vimPlugins.nvim-treesitter-parsers.supercollider
+- vimPlugins.nvim-treesitter-parsers.sway
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.wxml
+- vimPlugins.nvim-treesitter-parsers.xresources
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 47 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.agda
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.clojure
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.embedded_template
+- vimPlugins.nvim-treesitter-parsers.gap
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.hurl
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.json5
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.rust
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.snakemake
+- vimPlugins.nvim-treesitter-parsers.supercollider
+- vimPlugins.nvim-treesitter-parsers.sway
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.wxml
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 47 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.nvim-treesitter-parsers.agda
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.clojure
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.embedded_template
+- vimPlugins.nvim-treesitter-parsers.gap
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.hurl
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.json5
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.rust
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.snakemake
+- vimPlugins.nvim-treesitter-parsers.supercollider
+- vimPlugins.nvim-treesitter-parsers.sway
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.wxml
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.vectorcode-nvim
