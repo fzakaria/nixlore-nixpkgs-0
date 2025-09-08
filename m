@@ -1,15 +1,15 @@
-From: "k-soomro" <k-soomro@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lazyjj: test failed, to rerun pass `--bin lazyjj`
-Date: Mon, 08 Sep 2025 13:07:23 +0000
-Message-ID: <441205.c3266230518@nixpkgs.nixlore.dev>
-In-Reply-To: <441205@nixpkgs.nixlore.dev>
-References: <441205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 10.0.1 -> 11.0.0
+Date: Mon, 08 Sep 2025 13:10:30 +0000
+Message-ID: <441203.r3196473496@nixpkgs.nixlore.dev>
+In-Reply-To: <441203@nixpkgs.nixlore.dev>
+References: <441203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441205#issuecomment-3266230518
-X-GitHub-Login: k-soomro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441203#pullrequestreview-3196473496
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps I should also add that I'm not 100% sure which version of nixpkgs I'm using. Presumably `github:NixOS/nixpkgs` points to the stable branch?
+`meta.license` needs to be updated to `lib.licenses.gpl3Plus` as per https://code.forgejo.org/forgejo/runner/pulls/773
