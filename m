@@ -1,15 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcd_3_4: remove
-Date: Mon, 08 Sep 2025 15:49:24 +0000
-Message-ID: <435349.c3266926504@nixpkgs.nixlore.dev>
-In-Reply-To: <435349@nixpkgs.nixlore.dev>
-References: <435349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m2-planet: 1.11.0 -> 1.12.0
+Date: Mon, 08 Sep 2025 17:52:14 +0000
+Message-ID: <435253.merged.1757353934@nixpkgs.nixlore.dev>
+In-Reply-To: <435253@nixpkgs.nixlore.dev>
+References: <435253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435349#issuecomment-3266926504
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435253
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patroni is a widely used module. How do we make it continue working?
+Merged into master as 523254407ceed8b018d4207388bfaa71b3815713.
