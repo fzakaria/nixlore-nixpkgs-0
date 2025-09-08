@@ -1,24 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [25.05] ollama: 0.11.4 -> 0.11.10
-Date: Mon, 08 Sep 2025 13:29:57 +0000
-Message-ID: <441207.r3196556807@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] element-unwrapped: 1.11.109 -> 1.11.110
+Date: Mon, 08 Sep 2025 13:29:58 +0000
+Message-ID: <441207.patch.b63a14c79386@nixpkgs.nixlore.dev>
 In-Reply-To: <441207@nixpkgs.nixlore.dev>
 References: <441207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207#pullrequestreview-3196556807
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441207/commits/b63a14c793864217bae871ed80658ceb4b37c430
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Release notes: https://github.com/element-hq/element-web/releases/tag/v1.11.110
+Full changelog: https://github.com/element-hq/element-web/compare/v1.11.109...v1.11.110
 
-The PR's base branch is set to `master`, but 8057 commits from the `release-25.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-25.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
-  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 ea475b35acc3322fe481581143ff698e3d46a0a6
-  git push --force-with-lease
-  ```
+(cherry picked from commit 997f41082f28f87e61327e629005d77e9b294c30)
+---
+ pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+index 6df28701db00..e10c1bf0187b 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+@@ -1,7 +1,7 @@
+ {
+-  "version" = "1.11.109";
++  "version" = "1.11.110";
+   "hashes" = {
+-    "webSrcHash" = "sha256-TTpaRMSi5YX95ZwfQA0XVLO52oPCu9VU0+dVylEQwhU=";
+-    "webYarnHash" = "sha256-9HU2k6EX8v3JfPt8HYlLuSnkt7Y12f6AiNXB2e0lDWM=";
++    "webSrcHash" = "sha256-9NOotUTcB2S6SSH620Em0YOwy6mxrWhChqdOZj0Leu0=";
++    "webYarnHash" = "sha256-TimQp6qcgszOuxRUOsN0Ey+pVVUGbEC6aRJ5gYXZ3dg=";
+   };
+ }
