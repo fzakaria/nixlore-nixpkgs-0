@@ -1,32 +1,100 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] anytype: add changelog
-Date: Mon, 08 Sep 2025 02:30:44 +0000
-Message-ID: <441095.patch.8381f7014bef@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] anytype: add custom update script
+Date: Mon, 08 Sep 2025 02:30:45 +0000
+Message-ID: <441095.patch.1de0558391e4@nixpkgs.nixlore.dev>
 In-Reply-To: <441095@nixpkgs.nixlore.dev>
 References: <441095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441095/commits/8381f7014befa2aa3c5c3d3a58c92a39af21236a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441095/commits/1de0558391e42735bf83e0ddadcf031690432ebe
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anytype/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/an/anytype/package.nix |  2 +
+ pkgs/by-name/an/anytype/update.sh   | 61 +++++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+)
+ create mode 100755 pkgs/by-name/an/anytype/update.sh
 
 diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index 29ad4033bed9..e8276155f334 100644
+index e8276155f334..b63dfebf77e2 100644
 --- a/pkgs/by-name/an/anytype/package.nix
 +++ b/pkgs/by-name/an/anytype/package.nix
-@@ -117,6 +117,9 @@ buildNpmPackage (finalAttrs: {
+@@ -114,6 +114,8 @@ buildNpmPackage (finalAttrs: {
+     })
+   ];
+ 
++  passthru.updateScript = ./update.sh;
++
    meta = {
      description = "P2P note-taking tool";
      homepage = "https://anytype.io/";
-+    changelog = "https://community.anytype.io/t/anytype-desktop-${
-+      builtins.replaceStrings [ "." ] [ "-" ] (lib.versions.majorMinor finalAttrs.version)
-+    }-0-released";
-     license = lib.licenses.unfreeRedistributable;
-     mainProgram = "anytype";
-     maintainers = with lib.maintainers; [
+diff --git a/pkgs/by-name/an/anytype/update.sh b/pkgs/by-name/an/anytype/update.sh
+new file mode 100755
+index 000000000000..de3617cb7223
+--- /dev/null
++++ b/pkgs/by-name/an/anytype/update.sh
+@@ -0,0 +1,61 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p common-updater-scripts coreutils curl jq nix-update
++
++set -euo pipefail
++
++anytype_version=null
++release_page=1
++
++# Anytype often has many pre-releases between releases, which can span multiple pages
++while [ "$anytype_version" = 'null' ]; do
++  readarray -t release < <(
++    curl "https://api.github.com/repos/anyproto/anytype-ts/releases?page=$release_page" \
++      ${GITHUB_TOKEN:+--user ":$GITHUB_TOKEN"} \
++      --silent \
++    | jq --raw-output '
++      map(select(
++        (.prerelease == false) and
++        (.tag_name | test("alpha|beta") | not)
++      )) | .[0] | .tag_name, .created_at
++    '
++  )
++  anytype_version=${release[0]//v}
++  anytype_release_date=${release[1]}
++  release_page=$((release_page+1))
++done
++
++if [ "$UPDATE_NIX_OLD_VERSION" = "$anytype_version" ]; then
++  echo "Already up to date!"
++  exit 0
++fi
++
++# https://github.com/anyproto/anytype-ts/blob/v0.49.2/electron/hook/locale.js
++locales_rev=$(
++  curl "https://api.github.com/repos/anyproto/l10n-anytype-ts/commits?until=$anytype_release_date&per_page=1" \
++    ${GITHUB_TOKEN:+--user ":$GITHUB_TOKEN"} \
++    --silent \
++  | jq --raw-output '.[0].sha'
++)
++
++# https://github.com/anyproto/anytype-ts/blob/v0.49.2/update.sh
++middleware_version=$(
++  curl "https://raw.githubusercontent.com/anyproto/anytype-ts/refs/tags/v$anytype_version/middleware.version" \
++    ${GITHUB_TOKEN:+--user ":$GITHUB_TOKEN"} \
++    --silent
++)
++
++# https://github.com/anyproto/anytype-heart/blob/v0.42.4/makefiles/vars.mk#L8
++tantivy_go_version=$(
++  curl "https://raw.githubusercontent.com/anyproto/anytype-heart/refs/tags/v$middleware_version/go.mod" \
++    ${GITHUB_TOKEN:+--user ":$GITHUB_TOKEN"} \
++    --silent \
++  | grep github.com/anyproto/tantivy-go \
++  | cut --delimiter=' ' --field=2
++)
++
++tantivy_go_version=${tantivy_go_version//v}
++
++nix-update tantivy-go --version "$tantivy_go_version" --generate-lockfile
++nix-update anytype-heart --version "$middleware_version"
++update-source-version anytype --ignore-same-version --source-key=locales --rev="$locales_rev"
++nix-update anytype --version "$anytype_version"
