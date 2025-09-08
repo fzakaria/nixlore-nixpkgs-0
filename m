@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "snoweuph" <snoweuph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postfix: add sasl authentication tests
-Date: Mon, 08 Sep 2025 15:07:23 +0000
-Message-ID: <441019.r3196968732@nixpkgs.nixlore.dev>
-In-Reply-To: <441019@nixpkgs.nixlore.dev>
-References: <441019@nixpkgs.nixlore.dev>
+Subject: Re: celeste: Crashes when Trying to connect with WebDav when filling in the Name field
+Date: Mon, 08 Sep 2025 15:16:19 +0000
+Message-ID: <441036.c3266801163@nixpkgs.nixlore.dev>
+In-Reply-To: <441036@nixpkgs.nixlore.dev>
+References: <441036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441019#pullrequestreview-3196968732
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441036#issuecomment-3266801163
+X-GitHub-Login: snoweuph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit messages should use `nixos/tests/postfix`.
+> This seems to be fixed on master
+
+you mean NixPKGs Unstable?
