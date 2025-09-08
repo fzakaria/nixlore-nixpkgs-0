@@ -1,55 +1,76 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "mksafavi" <mksafavi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: add hiprt support
-Date: Mon, 08 Sep 2025 08:03:54 +0000
-Message-ID: <441142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: add hiprt support
+Date: Mon, 08 Sep 2025 08:03:55 +0000
+Message-ID: <441142.patch.f23e31652c7b@nixpkgs.nixlore.dev>
+In-Reply-To: <441142@nixpkgs.nixlore.dev>
+References: <441142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441142/commits/f23e31652c7b7b084204ab8ae7d98ca011a9d544
 X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Closes https://github.com/NixOS/nixpkgs/issues/441120
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bl/blender/package.nix | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 +-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441142
-base-commit: c83b8c4caef9f4813c19b5d4c3ed9fb0251a4dfe
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index 22a805042ff9..3126cc1649b5 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -24,6 +24,7 @@
+   glew,
+   gmp,
+   hipSupport ? false,
++  hiprtSupport ? false,
+   jackaudioSupport ? false,
+   jemalloc,
+   lib,
+@@ -139,6 +140,9 @@ stdenv'.mkDerivation (finalAttrs: {
+     + (lib.optionalString hipSupport ''
+       substituteInPlace extern/hipew/src/hipew.c --replace-fail '"/opt/rocm/hip/lib/libamdhip64.so.${lib.versions.major rocmPackages.clr.version}"' '"${rocmPackages.clr}/lib/libamdhip64.so"'
+       substituteInPlace extern/hipew/src/hipew.c --replace-fail '"opt/rocm/hip/bin"' '"${rocmPackages.clr}/bin"'
++    '')
++    + (lib.optionalString hiprtSupport ''
++      substituteInPlace extern/hipew/src/hiprtew.cc --replace-fail '"libhiprt64.so",' '"${rocmPackages.hiprt}/lib/libhiprt64.so",'
+     '');
+ 
+   env.NIX_CFLAGS_COMPILE = "-I${python3}/include/${python3.libPrefix}";
+@@ -158,6 +162,11 @@ stdenv'.mkDerivation (finalAttrs: {
+     "-DWITH_CODEC_SNDFILE=ON"
+     "-DWITH_CPU_CHECK=OFF"
+     "-DWITH_CYCLES_DEVICE_OPTIX=${if cudaSupport then "ON" else "OFF"}"
++    "-DWITH_CYCLES_DEVICE_HIP=${if hipSupport then "ON" else "OFF"}"
++    "-DWITH_CYCLES_DEVICE_HIPRT=${if hiprtSupport then "ON" else "OFF"}"
++    "-DWITH_CYCLES_HIP_BINARIES=${if hiprtSupport then "ON" else "OFF"}"
++    "-DHIP_ROOT_DIR=${rocmPackages.clr}"
++    "-DHIPRT_INCLUDE_DIR=${rocmPackages.hiprt}/include"
+     "-DWITH_CYCLES_EMBREE=${if embreeSupport then "ON" else "OFF"}"
+     "-DWITH_CYCLES_OSL=OFF"
+     "-DWITH_FFTW3=ON"
+@@ -186,6 +195,9 @@ stdenv'.mkDerivation (finalAttrs: {
+     "-DALEMBIC_INCLUDE_DIR=${lib.getDev alembic}/include"
+     "-DALEMBIC_LIBRARY=${lib.getLib alembic}/lib/libAlembic${stdenv.hostPlatform.extensions.sharedLibrary}"
+   ]
++  ++ lib.optionals hiprtSupport [
++    rocmPackages.hipcc
++  ]
+   ++ lib.optionals waylandSupport [
+     "-DWITH_GHOST_WAYLAND=ON"
+     "-DWITH_GHOST_WAYLAND_DBUS=ON"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fe5094154213..1056b921cfb3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11308,7 +11308,7 @@ with pkgs;
+     python3Packages = python311Packages;
+   };
+ 
+-  blender-hip = blender.override { hipSupport = true; };
++  blender-hip = blender.override { hipSupport = true; hiprtSupport = true;};
+ 
+   blucontrol = callPackage ../applications/misc/blucontrol/wrapper.nix {
+     inherit (haskellPackages) ghcWithPackages;
