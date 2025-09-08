@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: 17.0.0 -> 18.0.0
-Date: Mon, 08 Sep 2025 15:50:06 +0000
-Message-ID: <440944.merged.1757346606@nixpkgs.nixlore.dev>
-In-Reply-To: <440944@nixpkgs.nixlore.dev>
-References: <440944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: make NumPy optional
+Date: Mon, 08 Sep 2025 15:56:47 +0000
+Message-ID: <440966.c3266961163@nixpkgs.nixlore.dev>
+In-Reply-To: <440966@nixpkgs.nixlore.dev>
+References: <440966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440944
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440966#issuecomment-3266961163
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0551664348b99b1e968f94fe6fdbeb82e49540ed.
+This is great, thanks.
