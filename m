@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] why3find: init at 1.2.0
-Date: Tue, 09 Sep 2025 08:25:11 +0000
-Message-ID: <439428.merged.1757406311@nixpkgs.nixlore.dev>
-In-Reply-To: <439428@nixpkgs.nixlore.dev>
-References: <439428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pixelmatch: init at 0.3.0 and fix folium
+Date: Tue, 09 Sep 2025 08:40:49 +0000
+Message-ID: <439528.rc2332538398@nixpkgs.nixlore.dev>
+In-Reply-To: <439528.rc2331223059@nixpkgs.nixlore.dev>
+References: <439528@nixpkgs.nixlore.dev> <439528.rc2331223059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439428
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528#discussion_r2332538398
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38bd2c8c2a3917bc6fb375c3e8c3098226567dd0.
+> diff --git a/pkgs/development/python-modules/pixelmatch/default.nix b/pkgs/development/python-modules/pixelmatch/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  pname = "pixelmatch";
+> +  version = "0.3.0";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/${owner}/${repo}.git";
+
+I don't mind either way, but is there a reason why the explicit version is to be preferred? Convention or something else?
