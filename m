@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] audit: 4.1.1-unstable-2025-08-01 -> 4.1.2, cleanup
-Date: Tue, 09 Sep 2025 16:45:46 +0000
-Message-ID: <441506.closed.1757436346@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 16:45:47 +0000
+Message-ID: <441506.reopened.1757436347@nixpkgs.nixlore.dev>
 In-Reply-To: <441506@nixpkgs.nixlore.dev>
 References: <441506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
