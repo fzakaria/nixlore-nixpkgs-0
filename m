@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ly: fix shell session outputs being piped to syslog
-Date: Mon, 08 Sep 2025 12:33:15 +0000
-Message-ID: <427541.rc2330104356@nixpkgs.nixlore.dev>
-In-Reply-To: <427541.patch.b3f5cd0ba8e7@nixpkgs.nixlore.dev>
-References: <427541@nixpkgs.nixlore.dev> <427541.patch.b3f5cd0ba8e7@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 16:33:28 +0000
+Message-ID: <427541.rc2334184859@nixpkgs.nixlore.dev>
+In-Reply-To: <427541.rc2330104356@nixpkgs.nixlore.dev>
+References: <427541@nixpkgs.nixlore.dev> <427541.rc2330104356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427541#discussion_r2330104356
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427541#discussion_r2334184859
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,5 @@ Content-Transfer-Encoding: 8bit
 > +      machineShell.send_key("ctrl-alt-f1")
 > +      machineShell.sleep(1)
 
-Using sleeps is not that nice as they tend to fail on high load machines as the hydra builders. Can we use some other indicator instead?
+Not that I am aware of. (Well, we could wait for screen content but I think that is overkill when a wait suffices.)
+Aside from that, this sleep is very robust: Switching terminals is not instant, so we need to wait a little bit, but 1 second (in VM time!) is ample to be on the safe side here.
