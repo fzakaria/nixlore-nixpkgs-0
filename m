@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy: add environmentFile option for secrets
-Date: Tue, 09 Sep 2025 09:50:41 +0000
-Message-ID: <441304.merged.1757411441@nixpkgs.nixlore.dev>
-In-Reply-To: <441304@nixpkgs.nixlore.dev>
-References: <441304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy-bin: 1.35.2 -> 1.35.3
+Date: Tue, 09 Sep 2025 09:50:55 +0000
+Message-ID: <441391.c3269858834@nixpkgs.nixlore.dev>
+In-Reply-To: <441391@nixpkgs.nixlore.dev>
+References: <441391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441304
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441391#issuecomment-3269858834
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3ec65dc1e0db8f8c8872dcd6e73e55038e671c0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441391`
+Commit: `28c56ae27f58412485c042cb50359ec3421b9c05`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- envoy-bin
