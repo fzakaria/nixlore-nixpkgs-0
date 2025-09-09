@@ -1,15 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-{devedition,beta}-unwrapped: 143.0b8 -> 143.0b9
-Date: Tue, 09 Sep 2025 16:47:29 +0000
-Message-ID: <441474.merged.1757436449@nixpkgs.nixlore.dev>
-In-Reply-To: <441474@nixpkgs.nixlore.dev>
-References: <441474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] firefox-{devedition,beta}-unwrapped: 143.0b8 -> 143.0b9
+Date: Tue, 09 Sep 2025 16:48:06 +0000
+Message-ID: <441507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441474
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441507
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ab9a9d12ba76f6a544c207e1364da5b3087b77c.
+Bot-based backport to `release-25.05`, triggered by a label in #441474.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441507
+base-commit: 36002b97e3fbf1c9a0a06473315f251a74fc263d
