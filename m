@@ -1,31 +1,26 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/canaille: remove HTTP header X-XSS-Protection
-Date: Tue, 09 Sep 2025 12:32:25 +0000
-Message-ID: <441451.patch.301e5cca9cd6@nixpkgs.nixlore.dev>
-In-Reply-To: <441451@nixpkgs.nixlore.dev>
-References: <441451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: disable zerocallusedregs on loongarch64/riscv64
+Date: Tue, 09 Sep 2025 12:32:26 +0000
+Message-ID: <441249.rc2333384975@nixpkgs.nixlore.dev>
+In-Reply-To: <441249.rc2333249621@nixpkgs.nixlore.dev>
+References: <441249@nixpkgs.nixlore.dev> <441249.rc2333249621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441451/commits/301e5cca9cd670aacfca1c9df0babfd6c37e1bf9
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441249#discussion_r2333384975
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses https://github.com/NixOS/nixpkgs/issues/438800
----
- nixos/modules/services/security/canaille.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+> @@ -23,6 +23,13 @@ let
+>      || (if targets == [ ] then stdenv.hostPlatform.isx86_64 else (builtins.elem "x86_64" targets))
+>      || enableAll;
+>  
+> +  missingZerocallusedregs =
+> +    (
+> +      if targets == [ ] then stdenv.hostPlatform.isLoongArch64 else (builtins.elem "loongarch64" targets)
+> +    )
+> +    || (if targets == [ ] then stdenv.hostPlatform.isRiscV64 else (builtins.elem "riscv64" targets))
 
-diff --git a/nixos/modules/services/security/canaille.nix b/nixos/modules/services/security/canaille.nix
-index c550e955adb7..cda274012743 100644
---- a/nixos/modules/services/security/canaille.nix
-+++ b/nixos/modules/services/security/canaille.nix
-@@ -349,7 +349,6 @@ in
- 
-         add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
-         add_header X-Frame-Options                      "SAMEORIGIN"    always;
--        add_header X-XSS-Protection                     "1; mode=block" always;
-         add_header X-Content-Type-Options               "nosniff"       always;
-         add_header Referrer-Policy                      "same-origin"   always;
-       '';
+How about we introduce `inherit (stdenv) hostPlatform;` and `hasTarget = target: builtins.elem target targets;`?
