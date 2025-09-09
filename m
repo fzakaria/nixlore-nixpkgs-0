@@ -1,44 +1,20 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.testcontainers: 4.12.0 -> 4.13.0
-Date: Tue, 09 Sep 2025 13:28:30 +0000
-Message-ID: <441462.patch.fb8e0844f605@nixpkgs.nixlore.dev>
-In-Reply-To: <441462@nixpkgs.nixlore.dev>
-References: <441462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] epson-inkjet-printer-workforce-840-series: init at 1.0.0
+Date: Tue, 09 Sep 2025 13:30:21 +0000
+Message-ID: <441463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441462/commits/fb8e0844f605144d11e331f28b10a3321aea7b38
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/testcontainers/testcontainers-python/compare/testcontainers-v4.12.0...testcontainers-v4.13.0
+Bot-based backport to `release-25.05`, triggered by a label in #428670.
 
-Changelog:
-https://github.com/testcontainers/testcontainers-python/releases/tag/testcontainers-v4.13.0
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/testcontainers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/testcontainers/default.nix b/pkgs/development/python-modules/testcontainers/default.nix
-index 9858b9081012..e0750a8217fc 100644
---- a/pkgs/development/python-modules/testcontainers/default.nix
-+++ b/pkgs/development/python-modules/testcontainers/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "testcontainers";
--  version = "4.12.0";
-+  version = "4.13.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "testcontainers";
-     repo = "testcontainers-python";
-     tag = "testcontainers-v${version}";
--    hash = "sha256-y1fX2XQeEPNP1NZVYh0RazqA76BJC9doIalMsWS6MY8=";
-+    hash = "sha256-BCtuSMYU0hZ8+CxQfykR2RK/XWwtvRVkxSeV+U3AITA=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/441463
+base-commit: 05a7a7ee1cb7f38d091ac44ea964bc2906883f7f
