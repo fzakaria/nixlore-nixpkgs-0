@@ -1,19 +1,17 @@
-From: "Ezjfc" <Ezjfc@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
-Date: Tue, 09 Sep 2025 08:08:14 +0000
-Message-ID: <436806.c3269436111@nixpkgs.nixlore.dev>
-In-Reply-To: <436806@nixpkgs.nixlore.dev>
-References: <436806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed: 1.21.1 -> 1.22.2
+Date: Tue, 09 Sep 2025 09:14:26 +0000
+Message-ID: <436898.r3200309912@nixpkgs.nixlore.dev>
+In-Reply-To: <436898@nixpkgs.nixlore.dev>
+References: <436898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#issuecomment-3269436111
-X-GitHub-Login: Ezjfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436898#pullrequestreview-3200309912
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-> `description` mentions the term "gacha" but this is not a gacha game. 
-> 
+Approved.
 
-Hi, according to the feature reflected in game of exchanging with "coppers" for a random character (as seen at [4:02 in this video](https://youtu.be/B0j5bYdbyiI?si=gwbpsxr2MG_qg4R2&t=242)), it should be considered a gacha game. Although this did not fully represent the traits of other typical gacha games, the author still stated it to be one in the repository description "the anime gacha bullet hell rhythm game".
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
