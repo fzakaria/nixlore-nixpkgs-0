@@ -1,47 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apko: 0.30.6 -> 0.30.9
-Date: Tue, 09 Sep 2025 14:24:00 +0000
-Message-ID: <441477.patch.a69946a83af8@nixpkgs.nixlore.dev>
-In-Reply-To: <441477@nixpkgs.nixlore.dev>
-References: <441477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchFromSourcehut: allow passthru args
+Date: Tue, 09 Sep 2025 14:25:33 +0000
+Message-ID: <441478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441477/commits/a69946a83af8077b2e95e049a83c8f332455e27e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441478
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apko/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've noticed that the zip/default fetcher overrides the user's passthru args.
 
-diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
-index 7a88fe508045..107379b138f8 100644
---- a/pkgs/by-name/ap/apko/package.nix
-+++ b/pkgs/by-name/ap/apko/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "apko";
--  version = "0.30.6";
-+  version = "0.30.9";
- 
-   src = fetchFromGitHub {
-     owner = "chainguard-dev";
-     repo = "apko";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xzXx+pe1WUe0Bxlig04fwgXF/ewKaehezQk4npJ/zic=";
-+    hash = "sha256-oJ/Tg/9ou1VFL2jILLDJF4kKbNPqCPHwriW6D63MD5M=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorHash = "sha256-snyfsRyNOx6bsz506Nde2ofcBgVQOlNvYGuwFoHKOzI=";
-+  vendorHash = "sha256-rdHpv4al6Hc9q1atE9xLDOiJTV97G0L3wgUHbNhzdms=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I applied the patch to my local nixpkgs where I ran into this problem, and this change seems to fix it for me.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441478
+base-commit: 6d2926ffecd03817ef40f12f3e84b234eb9c8982
