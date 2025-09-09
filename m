@@ -1,27 +1,27 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prek: init at 0.1.6
-Date: Mon, 08 Sep 2025 21:18:05 +0000
-Message-ID: <436754.rc2331403775@nixpkgs.nixlore.dev>
-In-Reply-To: <436754.rc2314619162@nixpkgs.nixlore.dev>
-References: <436754@nixpkgs.nixlore.dev> <436754.rc2314619162@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 06:37:42 +0000
+Message-ID: <436754.rc2332180346@nixpkgs.nixlore.dev>
+In-Reply-To: <436754.patch.00bb68554ede@nixpkgs.nixlore.dev>
+References: <436754@nixpkgs.nixlore.dev> <436754.patch.00bb68554ede@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436754#discussion_r2331403775
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436754#discussion_r2332180346
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
-> @@ -0,0 +1,86 @@
+> @@ -0,0 +1,87 @@
 > [...]
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "prek";
-> +  version = "0.1.5";
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  git,
+> +  python312,
+> +  python313,
+> +}:
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "j178";
-> +    repo = "prek";
-> +    rev = "v${finalAttrs.version}";
+> +rustPlatform.buildRustPackage (rec {
 
-Thanks! I applied this change, and one related one (using `rev` in `meta`).
+How come you changed back from finalAttrs pattern to rec?
