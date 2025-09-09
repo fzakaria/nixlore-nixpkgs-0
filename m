@@ -1,36 +1,75 @@
 From: "Angel Bulfone" <mbulfone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add boomshroom
-Date: Tue, 09 Sep 2025 04:04:01 +0000
-Message-ID: <441378.patch.fa448e59b11f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nitro: init at 0.3
+Date: Tue, 09 Sep 2025 04:04:02 +0000
+Message-ID: <441378.patch.da83d967c347@nixpkgs.nixlore.dev>
 In-Reply-To: <441378@nixpkgs.nixlore.dev>
 References: <441378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441378/commits/fa448e59b11fa7954934a2b52aef5c61fcf827b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441378/commits/da83d967c3477a790a9146399f2b04533462453a
 X-GitHub-Login: boomshroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+[nitro](https://github.com/leahneukirchen/nitro) is a very
+lightweight and portable process supervisor to manage either
+system- or user-level daemons and state, even in constrained
+environments.
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ni/nitro/package.nix | 46 +++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nitro/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7acda00ceae6..617e613e8c33 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3601,6 +3601,13 @@
-     githubId = 103979114;
-     keys = [ { fingerprint = "17C7 95D4 871C 2F87 83C8  053D 0C61 C4E5 907F 76C8"; } ];
-   };
-+  boomshroom = {
-+    name = "Angel Bulfone";
-+    email = "mbulfone@gmail.com";
-+    github = "boomshroom";
-+    githubId = 628488;
-+    keys = [ { fingerprint = "F9BA 86D2 B7AF FFF8 67A1  7313 23AC 71B9 B528 09FB"; } ];
+diff --git a/pkgs/by-name/ni/nitro/package.nix b/pkgs/by-name/ni/nitro/package.nix
+new file mode 100644
+index 000000000000..6041324e2d7c
+--- /dev/null
++++ b/pkgs/by-name/ni/nitro/package.nix
+@@ -0,0 +1,46 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  installShellFiles,
++  lib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "nitro";
++  version = "0.3";
++
++  src = fetchFromGitHub {
++    owner = "leahneukirchen";
++    repo = "nitro";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-RabBawI3qXJwsbHpfuSEBM3n0RQ+Rk7kW8tHHcIIJJI=";
 +  };
-   booniepepper = {
-     name = "J.R. Hill";
-     email = "justin@so.dang.cool";
++
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  # Compile with size optimisations for minimal targets
++  buildFlags = lib.optionalString stdenv.hostPlatform.isStatic "tiny";
++  installPhase = ''
++    runHook preInstall
++    installBin nitro nitroctl
++
++    mv halt.8 nitro-halt.8
++    installManPage nitro.8 nitro-halt.8 nitroctl.1
++    runHook postInstall
++  '';
++
++  meta = {
++    mainProgram = "nitro";
++    description = "Tiny but flexible init system and process supervisor";
++    homepage = "https://github.com/leahneukirchen/nitro";
++    changelog = "https://raw.githubusercontent.com/leahneukirchen/nitro/refs/tags/v${finalAttrs.version}/NEWS.md";
++    maintainers = [ lib.maintainers.boomshroom ];
++    license = lib.licenses.bsd0;
++    platforms = lib.platforms.linux;
++  };
++})
