@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytt: 0.52.0 -> 0.52.1
-Date: Tue, 09 Sep 2025 17:27:49 +0000
-Message-ID: <441334.c3271653352@nixpkgs.nixlore.dev>
-In-Reply-To: <441334@nixpkgs.nixlore.dev>
-References: <441334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qsv: 6.0.1 -> 7.1.0
+Date: Tue, 09 Sep 2025 17:28:43 +0000
+Message-ID: <441403.c3271657002@nixpkgs.nixlore.dev>
+In-Reply-To: <441403@nixpkgs.nixlore.dev>
+References: <441403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441334#issuecomment-3271653352
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441403#issuecomment-3271657002
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441403`
+Commit: `60c86fe75e09cf28106f7293a62fb6323dec084a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qsv
