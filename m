@@ -1,49 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] audit: 4.1.1-unstable-2025-08-01 -> 4.1.2-unstable-2025-09-06
-Date: Tue, 09 Sep 2025 16:45:26 +0000
-Message-ID: <441506.patch.75271d60768e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] audit: enable checks
+Date: Tue, 09 Sep 2025 16:45:27 +0000
+Message-ID: <441506.patch.ef0f4c0c5f7f@nixpkgs.nixlore.dev>
 In-Reply-To: <441506@nixpkgs.nixlore.dev>
 References: <441506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441506/commits/75271d60768ebc13cadf0f6d5ad12e1d10181f3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441506/commits/ef0f4c0c5f7f16254e0c005b87587f326154f045
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/linux-audit/audit-userspace/releases/tag/v4.1.2
 ---
- pkgs/by-name/au/audit/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/au/audit/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-index e33b1116c061..300be8438fd9 100644
+index 300be8438fd9..6fb35c7340ac 100644
 --- a/pkgs/by-name/au/audit/package.nix
 +++ b/pkgs/by-name/au/audit/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "audit";
--  version = "4.1.1-unstable-2025-08-01";
-+  version = "4.1.2-unstable-2025-09-06"; # fixes to non-static builds right after 4.1.2 release
+@@ -36,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace bindings/swig/src/auditswig.i \
+       --replace-fail "/usr/include/linux/audit.h" \
+                      "${linuxHeaders}/include/linux/audit.h"
++  ''
++  + lib.optionalString (enablePython && finalAttrs.finalPackage.doCheck) ''
++    patchShebangs auparse/test/auparse_test.py
+   '';
  
-   src = fetchFromGitHub {
-     owner = "linux-audit";
-     repo = "audit-userspace";
--    rev = "bee5984843d0b38992a369825a87a65fb54b18fc"; # musl fixes, --disable-legacy-actions and --runstatedir support
--    hash = "sha256-l3JHWEHz2xGrYxEvfCUD29W8xm5llUnXwX5hLymRG74=";
-+    rev = "cb13fe75ee2c36d5c525ed9de22aae10dbc8caf4";
-+    hash = "sha256-NX0TWA+LtcZgbM9aQfokWv2rGNAAb3ksGqAH8URAkYM=";
-   };
+   # https://github.com/linux-audit/audit-userspace/issues/474
+@@ -98,6 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
+     bashNonInteractive
+   ];
  
-   postPatch = ''
-@@ -116,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://people.redhat.com/sgrubb/audit/";
-     description = "Audit Library";
--    changelog = "https://github.com/linux-audit/audit-userspace/releases/tag/v4.1.1";
-+    changelog = "https://github.com/linux-audit/audit-userspace/releases/tag/v4.1.2";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ grimmauld ];
-     pkgConfigModules = [
++  doCheck = true;
++
+   postInstall = ''
+     installShellCompletion --bash init.d/audit.bash_completion
+   '';
