@@ -1,62 +1,24 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] tests: recourse into
+Subject: Re: [PATCH 000/100] [Backport 25.05] Ceph 19.2.3
 Date: Tue, 09 Sep 2025 12:17:24 +0000
-Message-ID: <441448.patch.eb884e84e6d7@nixpkgs.nixlore.dev>
+Message-ID: <441448.r3201230674@nixpkgs.nixlore.dev>
 In-Reply-To: <441448@nixpkgs.nixlore.dev>
 References: <441448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441448/commits/eb884e84e6d74f5b004740d33109eae9fb0d70c2
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441448#pullrequestreview-3201230674
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-makes it so nixpkgs-review is running tests
+Changes requested.
 
-(cherry picked from commit ee6ba1c420cff7a641f7b60134bdbe428ae06405)
----
- pkgs/top-level/all-packages.nix    | 2 +-
- pkgs/top-level/packages-config.nix | 3 +++
- pkgs/top-level/release.nix         | 2 --
- 3 files changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2cbc48e26745..8bcf0f91a932 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -119,7 +119,7 @@ with pkgs;
-     You should not evaluate entire Nixpkgs without measures to handle failing packages.
-   '';
- 
--  tests = callPackages ../test { };
-+  tests = lib.recurseIntoAttrs (callPackages ../test { });
- 
-   defaultPkgConfigPackages =
-     # We don't want nix-env -q to enter this, because all of these are aliases.
-diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
-index b0bec1e1495f..bb65f5ecdc2f 100644
---- a/pkgs/top-level/packages-config.nix
-+++ b/pkgs/top-level/packages-config.nix
-@@ -35,5 +35,8 @@
-       # show up in search results or repository tracking services that consume our
-       # packages.json https://github.com/NixOS/nixpkgs/issues/244966
-       minimal-bootstrap = { };
-+
-+      # This makes it so that tests are not appering on search.nixos.org
-+      tests = { };
-     };
- }
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index c1a0038fe0d8..fd9a9af7fbdf 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -416,8 +416,6 @@ let
-           "aarch64-linux"
-         ];
- 
--        tests = packagePlatforms pkgs.tests;
--
-         # Language packages disabled in https://github.com/NixOS/nixpkgs/commit/ccd1029f58a3bb9eca32d81bf3f33cb4be25cc66
- 
-         #emacsPackages = packagePlatforms pkgs.emacsPackages;
+The PR's base branch is set to `master`, but 8044 commits from the `release-25.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-25.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
+  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 2f9605d8d6fb2749c56ff1fccb1a3eb3fdbef9b9
+  git push --force-with-lease
+  ```
