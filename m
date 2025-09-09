@@ -1,17 +1,17 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] firebird_3: 3.0.12 -> 3.0.13
-Date: Tue, 09 Sep 2025 10:07:06 +0000
-Message-ID: <441419.r3200637260@nixpkgs.nixlore.dev>
-In-Reply-To: <441419@nixpkgs.nixlore.dev>
-References: <441419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neocmakelsp: 0.8.23 -> 0.8.25
+Date: Tue, 09 Sep 2025 10:15:29 +0000
+Message-ID: <441315.r3200689065@nixpkgs.nixlore.dev>
+In-Reply-To: <441315@nixpkgs.nixlore.dev>
+References: <441315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441419#pullrequestreview-3200637260
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441315#pullrequestreview-3200689065
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bbenno <bbenno@users.noreply.github.com>
+Reviewed-by: wineee <wineee@users.noreply.github.com>
