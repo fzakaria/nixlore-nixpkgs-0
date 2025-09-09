@@ -1,68 +1,416 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lxd: remove packages and modules
-Date: Tue, 09 Sep 2025 02:51:26 +0000
-Message-ID: <441370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/lxd: remove container and virtual-machine releases
+Date: Tue, 09 Sep 2025 02:51:27 +0000
+Message-ID: <441370.patch.7eef130c2c96@nixpkgs.nixlore.dev>
+In-Reply-To: <441370@nixpkgs.nixlore.dev>
+References: <441370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441370/commits/7eef130c2c9617a629857804cd6b6198fa865da4
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Removed lxd, lxd-ui, raf-canonical and dqlite packages
-- Removed virtualisation.lxd
-- Added release notes and throws linking to migration guide
-- Updated lxd-image-server to test against Incus
-
-I left maintenance of LXD over a year ago. Nobody else has stepped up in that time, even though some expressed interest. Given that Incus support has continued to improve and receive more care, it doesn't make sense to leave LXD in tree rotting when Incus can do the same things.
-
-There have been no maintainers in a year.
-LXD LTS is two point releases behind, with the oldest of those missed being from Jan-2025.
-Virtual machines are broken on unstable and 25.05.
-
-It's had a good run, LXD was added in 16.03! But it's time for us to move on.
-
-Closes https://github.com/NixOS/nixpkgs/pull/399821 https://github.com/NixOS/nixpkgs/issues/440382 https://github.com/NixOS/nixpkgs/issues/383962
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../scripts/lxd/lxd-container-image-inner.nix | 34 -------
+ .../scripts/lxd/lxd-container-image.nix       | 48 ----------
+ .../lxd/lxd-virtual-machine-image-inner.nix   | 34 -------
+ .../scripts/lxd/lxd-virtual-machine-image.nix | 49 ----------
+ nixos/maintainers/scripts/lxd/nix.tpl         |  7 --
+ nixos/modules/rename.nix                      |  5 +
+ .../virtualisation/lxd-virtual-machine.nix    | 56 -----------
+ nixos/release.nix                             | 94 -------------------
+ 8 files changed, 5 insertions(+), 322 deletions(-)
+ delete mode 100644 nixos/maintainers/scripts/lxd/lxd-container-image-inner.nix
+ delete mode 100644 nixos/maintainers/scripts/lxd/lxd-container-image.nix
+ delete mode 100644 nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix
+ delete mode 100644 nixos/maintainers/scripts/lxd/lxd-virtual-machine-image.nix
+ delete mode 100644 nixos/maintainers/scripts/lxd/nix.tpl
+ delete mode 100644 nixos/modules/virtualisation/lxd-virtual-machine.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441370
-base-commit: d0343abf22f163ec7373e15f209831a351d9c567
+diff --git a/nixos/maintainers/scripts/lxd/lxd-container-image-inner.nix b/nixos/maintainers/scripts/lxd/lxd-container-image-inner.nix
+deleted file mode 100644
+index 8c643898b89b..000000000000
+--- a/nixos/maintainers/scripts/lxd/lxd-container-image-inner.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-# Edit this configuration file to define what should be installed on
+-# your system.  Help is available in the configuration.nix(5) man page
+-# and in the NixOS manual (accessible by running ‘nixos-help’).
+-
+-{ modulesPath, ... }:
+-
+-{
+-  imports = [
+-    # Include the default lxd configuration.
+-    "${modulesPath}/virtualisation/lxc-container.nix"
+-    # Include the container-specific autogenerated configuration.
+-    ./lxd.nix
+-  ];
+-
+-  networking = {
+-    dhcpcd.enable = false;
+-    useDHCP = false;
+-    useHostResolvConf = false;
+-  };
+-
+-  systemd.network = {
+-    enable = true;
+-    networks."50-eth0" = {
+-      matchConfig.Name = "eth0";
+-      networkConfig = {
+-        DHCP = "ipv4";
+-        IPv6AcceptRA = true;
+-      };
+-      linkConfig.RequiredForOnline = "routable";
+-    };
+-  };
+-
+-  system.stateVersion = "@stateVersion@"; # Did you read the comment?
+-}
+diff --git a/nixos/maintainers/scripts/lxd/lxd-container-image.nix b/nixos/maintainers/scripts/lxd/lxd-container-image.nix
+deleted file mode 100644
+index 0ccc6308b96b..000000000000
+--- a/nixos/maintainers/scripts/lxd/lxd-container-image.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{ lib, pkgs, ... }:
+-
+-{
+-  imports = [
+-    ../../../modules/virtualisation/lxc-container.nix
+-  ];
+-
+-  virtualisation.lxc.templates.nix = {
+-    enable = true;
+-    target = "/etc/nixos/lxd.nix";
+-    template = ./nix.tpl;
+-    when = [
+-      "create"
+-      "copy"
+-    ];
+-  };
+-
+-  # copy the config for nixos-rebuild
+-  system.activationScripts.config =
+-    let
+-      config = pkgs.replaceVars ./lxd-container-image-inner.nix {
+-        stateVersion = lib.trivial.release;
+-      };
+-    in
+-    ''
+-      if [ ! -e /etc/nixos/configuration.nix ]; then
+-        install -m 0644 -D ${config} /etc/nixos/configuration.nix
+-      fi
+-    '';
+-
+-  networking = {
+-    dhcpcd.enable = false;
+-    useDHCP = false;
+-    useHostResolvConf = false;
+-  };
+-
+-  systemd.network = {
+-    enable = true;
+-    networks."50-eth0" = {
+-      matchConfig.Name = "eth0";
+-      networkConfig = {
+-        DHCP = "ipv4";
+-        IPv6AcceptRA = true;
+-      };
+-      linkConfig.RequiredForOnline = "routable";
+-    };
+-  };
+-}
+diff --git a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix b/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix
+deleted file mode 100644
+index 845838d3249d..000000000000
+--- a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-# Edit this configuration file to define what should be installed on
+-# your system.  Help is available in the configuration.nix(5) man page
+-# and in the NixOS manual (accessible by running ‘nixos-help’).
+-
+-{ modulesPath, ... }:
+-
+-{
+-  imports = [
+-    # Include the default lxd configuration.
+-    "${modulesPath}/virtualisation/lxd-virtual-machine.nix"
+-    # Include the container-specific autogenerated configuration.
+-    ./lxd.nix
+-  ];
+-
+-  networking = {
+-    dhcpcd.enable = false;
+-    useDHCP = false;
+-    useHostResolvConf = false;
+-  };
+-
+-  systemd.network = {
+-    enable = true;
+-    networks."50-enp5s0" = {
+-      matchConfig.Name = "enp5s0";
+-      networkConfig = {
+-        DHCP = "ipv4";
+-        IPv6AcceptRA = true;
+-      };
+-      linkConfig.RequiredForOnline = "routable";
+-    };
+-  };
+-
+-  system.stateVersion = "@stateVersion@"; # Did you read the comment?
+-}
+diff --git a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image.nix b/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image.nix
+deleted file mode 100644
+index 19582e2c0d5d..000000000000
+--- a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib, pkgs, ... }:
+-
+-{
+-  imports = [
+-    ../../../modules/virtualisation/lxd-virtual-machine.nix
+-  ];
+-
+-  virtualisation.lxc.templates.nix = {
+-    enable = true;
+-    target = "/etc/nixos/lxd.nix";
+-    template = ./nix.tpl;
+-    when = [
+-      "create"
+-      "copy"
+-    ];
+-  };
+-
+-  # copy the config for nixos-rebuild
+-  system.activationScripts.config =
+-    let
+-      config = pkgs.replaceVars ./lxd-virtual-machine-image-inner.nix {
+-        stateVersion = lib.trivial.release;
+-      };
+-    in
+-    ''
+-      if [ ! -e /etc/nixos/configuration.nix ]; then
+-        install -m 0644 -D ${config} /etc/nixos/configuration.nix
+-      fi
+-    '';
+-
+-  # Network
+-  networking = {
+-    dhcpcd.enable = false;
+-    useDHCP = false;
+-    useHostResolvConf = false;
+-  };
+-
+-  systemd.network = {
+-    enable = true;
+-    networks."50-enp5s0" = {
+-      matchConfig.Name = "enp5s0";
+-      networkConfig = {
+-        DHCP = "ipv4";
+-        IPv6AcceptRA = true;
+-      };
+-      linkConfig.RequiredForOnline = "routable";
+-    };
+-  };
+-}
+diff --git a/nixos/maintainers/scripts/lxd/nix.tpl b/nixos/maintainers/scripts/lxd/nix.tpl
+deleted file mode 100644
+index 25ae1bc399f2..000000000000
+--- a/nixos/maintainers/scripts/lxd/nix.tpl
++++ /dev/null
+@@ -1,7 +0,0 @@
+-{ lib, config, pkgs, ... }:
+-
+-# WARNING: THIS CONFIGURATION IS AUTOGENERATED AND WILL BE OVERWRITTEN AUTOMATICALLY
+-
+-{
+-  networking.hostName = "{{ container.name }}";
+-}
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index ef91e5c2ac75..a3bf0cfc3fb9 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -369,6 +369,11 @@ in
+     (mkRemovedOptionModule [ "services" "gateone" ] ''
+       The gateone module was removed since the package was removed alongside much other obsolete python 2.
+     '')
++    (mkRemovedOptionModule [ "virtualisation" "lxd" ] ''
++      LXD has been removed from NixOS due to lack of Nixpkgs maintenance.
++      Consider migrating or switching to Incus, or remove from your configuration.
++      https://linuxcontainers.org/incus/docs/main/howto/server_migrate_lxd/
++    '')
+     # Do NOT add any option renames here, see top of the file
+   ];
+ }
+diff --git a/nixos/modules/virtualisation/lxd-virtual-machine.nix b/nixos/modules/virtualisation/lxd-virtual-machine.nix
+deleted file mode 100644
+index 156b69713acd..000000000000
+--- a/nixos/modules/virtualisation/lxd-virtual-machine.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{
+-  config,
+-  lib,
+-  pkgs,
+-  ...
+-}:
+-
+-let
+-  serialDevice = if pkgs.stdenv.hostPlatform.isx86 then "ttyS0" else "ttyAMA0"; # aarch64
+-in
+-{
+-  imports = [
+-    ./lxc-instance-common.nix
+-
+-    ../profiles/qemu-guest.nix
+-  ];
+-
+-  config = {
+-    system.build.qemuImage = import ../../lib/make-disk-image.nix {
+-      inherit pkgs lib config;
+-
+-      partitionTableType = "efi";
+-      format = "qcow2-compressed";
+-      copyChannel = true;
+-    };
+-
+-    fileSystems = {
+-      "/" = {
+-        device = "/dev/disk/by-label/nixos";
+-        autoResize = true;
+-        fsType = "ext4";
+-      };
+-      "/boot" = {
+-        device = "/dev/disk/by-label/ESP";
+-        fsType = "vfat";
+-      };
+-    };
+-
+-    boot.growPartition = true;
+-    boot.loader.systemd-boot.enable = true;
+-
+-    # image building needs to know what device to install bootloader on
+-    boot.loader.grub.device = "/dev/vda";
+-
+-    boot.kernelParams = [
+-      "console=tty1"
+-      "console=${serialDevice}"
+-    ];
+-
+-    services.udev.extraRules = ''
+-      SUBSYSTEM=="cpu", CONST{arch}=="x86-64", TEST=="online", ATTR{online}=="0", ATTR{online}="1"
+-    '';
+-
+-    virtualisation.lxd.agent.enable = lib.mkDefault true;
+-  };
+-}
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 207d76704b5e..f0d9c30185e5 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -434,100 +434,6 @@ rec {
+         )
+       );
+ 
+-  # An image that can be imported into lxd and used for container creation
+-  lxdContainerImage = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (
+-    system:
+-
+-    with import ./.. { inherit system; };
+-
+-    hydraJob (
+-      (import lib/eval-config.nix {
+-        inherit system;
+-        modules = [
+-          configuration
+-          versionModule
+-          ./maintainers/scripts/lxd/lxd-container-image.nix
+-        ];
+-      }).config.system.build.tarball
+-    )
+-
+-  );
+-
+-  lxdContainerImageSquashfs = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (
+-    system:
+-
+-    with import ./.. { inherit system; };
+-
+-    hydraJob (
+-      (import lib/eval-config.nix {
+-        inherit system;
+-        modules = [
+-          configuration
+-          versionModule
+-          ./maintainers/scripts/lxd/lxd-container-image.nix
+-        ];
+-      }).config.system.build.squashfs
+-    )
+-
+-  );
+-
+-  # Metadata for the lxd image
+-  lxdContainerMeta = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (
+-    system:
+-
+-    with import ./.. { inherit system; };
+-
+-    hydraJob (
+-      (import lib/eval-config.nix {
+-        inherit system;
+-        modules = [
+-          configuration
+-          versionModule
+-          ./maintainers/scripts/lxd/lxd-container-image.nix
+-        ];
+-      }).config.system.build.metadata
+-    )
+-
+-  );
+-
+-  # An image that can be imported into lxd and used for container creation
+-  lxdVirtualMachineImage = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (
+-    system:
+-
+-    with import ./.. { inherit system; };
+-
+-    hydraJob (
+-      (import lib/eval-config.nix {
+-        inherit system;
+-        modules = [
+-          configuration
+-          versionModule
+-          ./maintainers/scripts/lxd/lxd-virtual-machine-image.nix
+-        ];
+-      }).config.system.build.qemuImage
+-    )
+-
+-  );
+-
+-  # Metadata for the lxd image
+-  lxdVirtualMachineImageMeta = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (
+-    system:
+-
+-    with import ./.. { inherit system; };
+-
+-    hydraJob (
+-      (import lib/eval-config.nix {
+-        inherit system;
+-        modules = [
+-          configuration
+-          versionModule
+-          ./maintainers/scripts/lxd/lxd-virtual-machine-image.nix
+-        ];
+-      }).config.system.build.metadata
+-    )
+-
+-  );
+-
+   # Ensure that all packages used by the minimal NixOS config end up in the channel.
+   dummy = forAllSystems (
+     system:
