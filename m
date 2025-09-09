@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.langchain-tests: add meta.changelog
-Date: Tue, 09 Sep 2025 21:38:20 +0000
-Message-ID: <441595.patch.b3454e142151@nixpkgs.nixlore.dev>
-In-Reply-To: <441595@nixpkgs.nixlore.dev>
-References: <441595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lazyjj: cleanup, 0.5.0 -> 0.6.0
+Date: Tue, 09 Sep 2025 21:38:46 +0000
+Message-ID: <441579.r3203432026@nixpkgs.nixlore.dev>
+In-Reply-To: <441579@nixpkgs.nixlore.dev>
+References: <441579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441595/commits/b3454e14215117f6ef20d85109352d8b03662afd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441579#pullrequestreview-3203432026
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-tests/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
-index 91ff1432d132..485477679311 100644
---- a/pkgs/development/python-modules/langchain-tests/default.nix
-+++ b/pkgs/development/python-modules/langchain-tests/default.nix
-@@ -81,6 +81,7 @@ buildPythonPackage rec {
-   };
- 
-   meta = {
-+    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${src.tag}";
-     description = "Build context-aware reasoning applications";
-     homepage = "https://github.com/langchain-ai/langchain";
-     license = lib.licenses.mit;
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
