@@ -1,103 +1,91 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] testdisk{,-qt}: 7.1 -> 7.2
-Date: Tue, 09 Sep 2025 12:17:05 +0000
-Message-ID: <441448.patch.2eb5bb508734@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] minizinc: update gecode to 6.3.0
+Date: Tue, 09 Sep 2025 12:17:06 +0000
+Message-ID: <441448.patch.4bdac60bfe32@nixpkgs.nixlore.dev>
 In-Reply-To: <441448@nixpkgs.nixlore.dev>
 References: <441448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441448/commits/2eb5bb508734a5f6a824b82e56dcbf50d3f142c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441448/commits/4bdac60bfe32c41103ae500ddf894c258291dd61
 X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bfa50e7ba6cd7ca539beb329d1196fe0a0fb3ece)
+(cherry picked from commit 737ce9d1930c58a3c4c52eaeda9cab345ad5826b)
 ---
- pkgs/tools/system/testdisk/default.nix       | 19 +++++++++----------
- pkgs/tools/system/testdisk/gcc-14-fixes.diff | 15 ---------------
- 2 files changed, 9 insertions(+), 25 deletions(-)
- delete mode 100644 pkgs/tools/system/testdisk/gcc-14-fixes.diff
+ pkgs/development/tools/minizinc/default.nix    | 18 +++++++++++++++++-
+ .../tools/minizinc/simple-test/default.nix     |  7 ++++---
+ .../tools/minizinc/simple-test/nqueens.mzn     |  9 +++++++++
+ 3 files changed, 30 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/tools/minizinc/simple-test/nqueens.mzn
 
-diff --git a/pkgs/tools/system/testdisk/default.nix b/pkgs/tools/system/testdisk/default.nix
-index ff23b602c00d..b6b9c97afa58 100644
---- a/pkgs/tools/system/testdisk/default.nix
-+++ b/pkgs/tools/system/testdisk/default.nix
-@@ -8,7 +8,7 @@
-   pkg-config,
-   libjpeg,
+diff --git a/pkgs/development/tools/minizinc/default.nix b/pkgs/development/tools/minizinc/default.nix
+index 0a2c19584880..d055b8bf4a38 100644
+--- a/pkgs/development/tools/minizinc/default.nix
++++ b/pkgs/development/tools/minizinc/default.nix
+@@ -13,6 +13,22 @@
    zlib,
--  libewf,
-+  libewf-legacy,
-   enableNtfs ? !stdenv.hostPlatform.isDarwin,
-   ntfs3g ? null,
-   enableExtFs ? !stdenv.hostPlatform.isDarwin,
-@@ -27,16 +27,12 @@ assert enableQt -> qwt != null;
+ }:
  
- (if enableQt then mkDerivation else stdenv.mkDerivation) rec {
-   pname = "testdisk";
--  version = "7.1";
-+  version = "7.2";
-   src = fetchurl {
-     url = "https://www.cgsecurity.org/testdisk-${version}.tar.bz2";
--    sha256 = "1zlh44w67py416hkvw6nrfmjickc2d43v51vcli5p374d5sw84ql";
-+    hash = "sha256-+DQ74gy0ABxdkaLjvNkYOY8Arm2DEIlKWp8v64E8KD8=";
-   };
++let
++  gecode_6_3_0 = gecode.overrideAttrs (_: {
++    version = "6.3.0";
++    src = fetchFromGitHub {
++      owner = "gecode";
++      repo = "gecode";
++      rev = "f7f0d7c273d6844698f01cec8229ebe0b66a016a";
++      hash = "sha256-skf2JEtNkRqEwfHb44WjDGedSygxVuqUixskTozi/5k=";
++    };
++    patches = [ ];
++  });
++in
++let
++  gecode = gecode_6_3_0;
++in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "minizinc";
+   version = "2.9.3";
+@@ -42,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir -p $out/share/minizinc/solvers/
+     jq \
+       '.version = "${gecode.version}"
+-       | .mznlib = "${gecode}/share/gecode/mznlib"
++       | .mznlib = "${gecode}/share/minizinc/gecode/"
+        | .executable = "${gecode}/bin/fzn-gecode"' \
+        ${./gecode.msc} \
+        >$out/share/minizinc/solvers/gecode.msc
+diff --git a/pkgs/development/tools/minizinc/simple-test/default.nix b/pkgs/development/tools/minizinc/simple-test/default.nix
+index ee813e09cf00..377b61be3756 100644
+--- a/pkgs/development/tools/minizinc/simple-test/default.nix
++++ b/pkgs/development/tools/minizinc/simple-test/default.nix
+@@ -12,9 +12,10 @@ stdenv.mkDerivation {
+   dontInstall = true;
  
--  patches = [
--    ./gcc-14-fixes.diff
--  ];
--
-   postPatch = ''
-     substituteInPlace linux/qphotorec.desktop \
-       --replace "/usr" "$out"
-@@ -49,7 +45,7 @@ assert enableQt -> qwt != null;
-     libuuid
-     libjpeg
-     zlib
--    libewf
-+    libewf-legacy
-   ]
-   ++ lib.optional enableNtfs ntfs3g
-   ++ lib.optional enableExtFs e2fsprogs
-@@ -63,7 +59,7 @@ assert enableQt -> qwt != null;
+   buildCommand = ''
+-    minizinc --solver gecode ${./aust.mzn}
+-    minizinc --solver cbc ${./loan.mzn} ${./loan1.dzn}
+-    touch $out
++    mkdir -p $out
++    minizinc --solver gecode ${./aust.mzn} | tee $out/aust.log
++    minizinc --solver gecode ${./nqueens.mzn} | tee $out/nqueens.log
++    minizinc --solver cbc ${./loan.mzn} ${./loan1.dzn} | tee $out/loan.log
+   '';
  
-   env.NIX_CFLAGS_COMPILE = "-Wno-unused";
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://www.cgsecurity.org/wiki/Main_Page";
-     downloadPage = "https://www.cgsecurity.org/wiki/TestDisk_Download";
-     description = "Data recovery utilities";
-@@ -83,6 +79,9 @@ assert enableQt -> qwt != null;
-     '';
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.all;
--    maintainers = with maintainers; [ fgaz ];
-+    maintainers = with lib.maintainers; [
-+      fgaz
-+      ryand56
-+    ];
-   };
- }
-diff --git a/pkgs/tools/system/testdisk/gcc-14-fixes.diff b/pkgs/tools/system/testdisk/gcc-14-fixes.diff
-deleted file mode 100644
-index df4fc9140ead..000000000000
---- a/pkgs/tools/system/testdisk/gcc-14-fixes.diff
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/src/ntfs_io.c b/src/ntfs_io.c
--index 7f57edd..4b718bb 100644
----- a/src/ntfs_io.c
--+++ b/src/ntfs_io.c
--@@ -154,8 +154,8 @@ static int ntfs_device_testdisk_io_stat(struct ntfs_device *dev, struct stat *bu
-- 	return -1;
-- }
-- 
---static int ntfs_device_testdisk_io_ioctl(struct ntfs_device *dev, int request,
---		void *argp)
--+static int ntfs_device_testdisk_io_ioctl(struct ntfs_device *dev,
--+                                         unsigned long request, void *argp)
-- {
-- 	log_warning( "ntfs_device_testdisk_io_ioctl() unimplemented\n");
-- #ifdef ENOTSUP
+   meta.timeout = 10;
+diff --git a/pkgs/development/tools/minizinc/simple-test/nqueens.mzn b/pkgs/development/tools/minizinc/simple-test/nqueens.mzn
+new file mode 100644
+index 000000000000..684702dec11a
+--- /dev/null
++++ b/pkgs/development/tools/minizinc/simple-test/nqueens.mzn
+@@ -0,0 +1,9 @@
++int: n = 8; % The number of queens.
++
++array [1..n] of var 1..n: q;
++
++include "alldifferent.mzn";
++
++constraint alldifferent(q);
++constraint alldifferent(i in 1..n)(q[i] + i);
++constraint alldifferent(i in 1..n)(q[i] - i);
