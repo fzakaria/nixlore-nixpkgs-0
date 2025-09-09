@@ -1,87 +1,53 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: use defaultGemConfig
-Date: Tue, 09 Sep 2025 13:22:13 +0000
-Message-ID: <441440.c3270729873@nixpkgs.nixlore.dev>
-In-Reply-To: <441440@nixpkgs.nixlore.dev>
-References: <441440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbeans: 24 -> 27
+Date: Tue, 09 Sep 2025 13:22:52 +0000
+Message-ID: <441460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441440#issuecomment-3270729873
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441460
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 441440`
-Commit: [`6874e7414cf64f5ea20fdf84abe1b1a748da58cb`](https://github.com/NixOS/nixpkgs/commit/6874e7414cf64f5ea20fdf84abe1b1a748da58cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6874e7414cf64f5ea20fdf84abe1b1a748da58cb..pull/441440/head))
-Merge: [`f5dd5cd00c315e47cdae1f08684152a0be51ad63`](https://github.com/NixOS/nixpkgs/commit/f5dd5cd00c315e47cdae1f08684152a0be51ad63)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/17582586406
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- git-fame
-- github-linguist
-- gitlab
-- gitlab-ee
-- gollum
-- licensed
-- licensee
-- oxidized
-- rubyPackages.rugged (rubyPackages_3_3.rugged)
-- rubyPackages_3_1.rugged
-- rubyPackages_3_2.rugged
-- rubyPackages_3_4.rugged
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- git-fame
-- github-linguist
-- gitlab
-- gitlab-ee
-- gollum
-- licensed
-- licensee
-- oxidized
-- rubyPackages.rugged (rubyPackages_3_3.rugged)
-- rubyPackages_3_1.rugged
-- rubyPackages_3_2.rugged
-- rubyPackages_3_4.rugged
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- git-fame
-- github-linguist
-- gollum
-- licensee
-- rubyPackages.rugged (rubyPackages_3_3.rugged)
-- rubyPackages_3_1.rugged
-- rubyPackages_3_2.rugged
-- rubyPackages_3_4.rugged
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- git-fame
-- github-linguist
-- gollum
-- licensee
-- rubyPackages.rugged (rubyPackages_3_3.rugged)
-- rubyPackages_3_1.rugged
-- rubyPackages_3_2.rugged
-- rubyPackages_3_4.rugged
+GitHub: https://github.com/NixOS/nixpkgs/pull/441460
+base-commit: 1c8d52a3a2f4812bf15898e00ae9a15509faa0a3
