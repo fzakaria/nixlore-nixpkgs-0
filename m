@@ -1,31 +1,38 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] slack: add prince213 to maintainers
-Date: Tue, 09 Sep 2025 12:18:38 +0000
-Message-ID: <441448.patch.b962f24c1a98@nixpkgs.nixlore.dev>
-In-Reply-To: <441448@nixpkgs.nixlore.dev>
-References: <441448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nauty: 2.9.0 -> 2.9.1
+Date: Tue, 09 Sep 2025 12:18:39 +0000
+Message-ID: <441211.c3270452489@nixpkgs.nixlore.dev>
+In-Reply-To: <441211@nixpkgs.nixlore.dev>
+References: <441211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441448/commits/b962f24c1a98265dd1f8ea7e80ed81641a76fb2a
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441211#issuecomment-3270452489
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f19395ed10d2dca99fd945676e60e06fd0a2f371)
----
- pkgs/by-name/sl/slack/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
-index 6259f4dfee21..595a5f809420 100644
---- a/pkgs/by-name/sl/slack/package.nix
-+++ b/pkgs/by-name/sl/slack/package.nix
-@@ -91,6 +91,7 @@ let
-     license = licenses.unfree;
-     maintainers = with maintainers; [
-       mmahut
-+      prince213
-       teutat3s
-     ];
-     platforms = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441211`
+Commit: `165d4527b113c88b2b6249b07e3c618e19312e59`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- giac
+- giac-with-xcas
+- giac.doc
+- nauty
+- nauty.dev
+- normaliz
+- normaliz.dev
+- normaliz.lib
+- polymake
+- sage
+- sageWithDoc
+- scipopt-gcg
