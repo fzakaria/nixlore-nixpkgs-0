@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-gnn: init at 1.0.3
-Date: Tue, 09 Sep 2025 08:58:29 +0000
-Message-ID: <439339.rc2332603974@nixpkgs.nixlore.dev>
-In-Reply-To: <439339.patch.7314ccc3f25e@nixpkgs.nixlore.dev>
-References: <439339@nixpkgs.nixlore.dev> <439339.patch.7314ccc3f25e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-ce: 8.0.12 -> 8.0.13
+Date: Tue, 09 Sep 2025 10:25:53 +0000
+Message-ID: <439456.r3200745113@nixpkgs.nixlore.dev>
+In-Reply-To: <439456@nixpkgs.nixlore.dev>
+References: <439456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439339#discussion_r2332603974
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439456#pullrequestreview-3200745113
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow-gnn/default.nix b/pkgs/development/python-modules/tensorflow-gnn/default.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +  ml-collections,
-> +  sortedcontainers,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "tensorflow-gnn";
-> +  version = "1.0.3";
-> +  format = "wheel";
+Approved.
 
-Did you try building with bazel from source?
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
