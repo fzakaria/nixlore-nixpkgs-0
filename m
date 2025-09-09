@@ -1,56 +1,68 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xen: patch with XSA-472 and XSA-473
-Date: Tue, 09 Sep 2025 13:01:04 +0000
-Message-ID: <441454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xen: patch with XSA-472
+Date: Tue, 09 Sep 2025 13:01:05 +0000
+Message-ID: <441454.patch.2648215258ad@nixpkgs.nixlore.dev>
+In-Reply-To: <441454@nixpkgs.nixlore.dev>
+References: <441454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441454/commits/2648215258ade8d8d7ec33229395f596becae3c3
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://xenbits.xen.org/xsa/advisory-472.html
-https://xenbits.xen.org/xsa/advisory-473.html
+Mutiple vulnerabilities in the Viridian interface
 
-## Things done
+There are multiple issues related to the handling and accessing of guest
+memory pages in the viridian code:
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+ 1. A NULL pointer dereference in the updating of the reference TSC area.
+    This is CVE-2025-27466.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+ 2. A NULL pointer dereference by assuming the SIM page is mapped when
+    a synthetic timer message has to be delivered.  This is
+    CVE-2025-58142.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+ 3. A race in the mapping of the reference TSC page, where a guest can
+    get Xen to free a page while still present in the guest physical to
+    machine (p2m) page tables.  This is CVE-2025-58143.
 
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ pkgs/by-name/xe/xen/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441454
-base-commit: b5f88415ae26f5356e83069d2e0e6f62935a15c8
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+index 9d6de3bcf682..ca36890f5904 100644
+--- a/pkgs/by-name/xe/xen/package.nix
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   testers,
+   fetchgit,
++  fetchpatch,
+   replaceVars,
+ 
+   # Xen
+@@ -184,6 +185,20 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0001-makefile-efi-output-directory.patch
+ 
+     (replaceVars ./0002-scripts-external-executable-calls.patch scriptDeps)
++
++    # XSA 472
++    (fetchpatch {
++      url = "https://xenbits.xen.org/xsa/xsa472-1.patch";
++      hash = "sha256-6k/X7KFno9uBG0mUtJxl7TMavaRs2Xlj9JlW9ai6p0k=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xen.org/xsa/xsa472-2.patch";
++      hash = "sha256-BisdztU9Wa5nIGmHo4IikqYPHdEhBehHaNqj1IuBe6I=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xen.org/xsa/xsa472-3.patch";
++      hash = "sha256-rikOofQeuLNMBkdQS3xzmwh7BlgMOTMSsQcAOEzNOso=";
++    })
+   ];
+ 
+   outputs = [
