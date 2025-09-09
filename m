@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pure-protobuf: 3.1.4 -> 3.1.5
-Date: Tue, 09 Sep 2025 20:13:42 +0000
-Message-ID: <441322.merged.1757448822@nixpkgs.nixlore.dev>
-In-Reply-To: <441322@nixpkgs.nixlore.dev>
-References: <441322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.29.0 -> 0.30.0
+Date: Tue, 09 Sep 2025 20:14:37 +0000
+Message-ID: <441303.merged.1757448877@nixpkgs.nixlore.dev>
+In-Reply-To: <441303@nixpkgs.nixlore.dev>
+References: <441303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441303
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb959a3ef2252eba83a05039d1c0cc7b692dbd6f.
+Merged into master as a2c37beaa0a49e0caab911a3c3c01ea177702926.
