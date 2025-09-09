@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosu: 1.17 -> 1.18
-Date: Tue, 09 Sep 2025 09:55:38 +0000
-Message-ID: <440297.merged.1757411738@nixpkgs.nixlore.dev>
-In-Reply-To: <440297@nixpkgs.nixlore.dev>
-References: <440297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: 7.0.1 -> 7.1
+Date: Tue, 09 Sep 2025 09:57:15 +0000
+Message-ID: <440445.c3269884876@nixpkgs.nixlore.dev>
+In-Reply-To: <440445@nixpkgs.nixlore.dev>
+References: <440445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440297
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440445#issuecomment-3269884876
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2e4f996e6ab31cc4e4549d1bfdc0aebacda5517.
+@7c6f434c thank you for the quick merge/review. Could you please add the backport label to this PR? 
+
+It should be fine to backport to 25.05, as this a minor version update and should not contain any significant breaking changes outside the removal of the ntlm helpers.
