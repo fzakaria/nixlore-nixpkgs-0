@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] baidupcs-go: 3.9.8 -> 3.9.9
-Date: Tue, 09 Sep 2025 02:10:47 +0000
-Message-ID: <441360.patch.ecf5e40026e0@nixpkgs.nixlore.dev>
-In-Reply-To: <441360@nixpkgs.nixlore.dev>
-References: <441360@nixpkgs.nixlore.dev>
+Subject: CI: Do not remove "needs reviewer" tag when only GitHub Actions reviewed
+Date: Tue, 09 Sep 2025 02:10:59 +0000
+Message-ID: <441361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441360/commits/ecf5e40026e0a87ca8cf5414925ed6729df6fc8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441361
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/baidupcs-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+GitHub Actions sometimes post reviews. Such as:
 
-diff --git a/pkgs/by-name/ba/baidupcs-go/package.nix b/pkgs/by-name/ba/baidupcs-go/package.nix
-index 420fd341dd1e..6738a39984ba 100644
---- a/pkgs/by-name/ba/baidupcs-go/package.nix
-+++ b/pkgs/by-name/ba/baidupcs-go/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "baidupcs-go";
--  version = "3.9.8";
-+  version = "3.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "qjfoidnh";
-     repo = "BaiduPCS-Go";
-     rev = "v${version}";
--    hash = "sha256-iQ28wDrkd0mralgsBgCZ+MCkPR7x42tFVqFGNm/m1d0=";
-+    hash = "sha256-x0oEuj8LoR0yUkKOzI27u3AIFVDDV7vMHCqvjENHwv8=";
-   };
- 
-   vendorHash = "sha256-hW+IrzS5+DublQUIIcecL08xoauTjba9qnAtpzNeDXw=";
+https://github.com/NixOS/nixpkgs/blob/9e69fc52e7cf7b9e1faa12631f5104d1969c40a7/ci/github-script/prepare.js#L40-L52
+
+And this will cause the "needs reviewer" tag to be removed:
+
+https://github.com/NixOS/nixpkgs/blob/9e69fc52e7cf7b9e1faa12631f5104d1969c40a7/ci/github-script/labels.js#L95-L110
+
+I think this may not be expected. Example when this happens: https://github.com/NixOS/nixpkgs/pull/371078#event-19575545105
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/441361
