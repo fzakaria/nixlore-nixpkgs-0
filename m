@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] myks: 4.11.2 -> 4.11.3
-Date: Tue, 09 Sep 2025 00:47:42 +0000
-Message-ID: <441348.patch.ceaa65360295@nixpkgs.nixlore.dev>
-In-Reply-To: <441348@nixpkgs.nixlore.dev>
-References: <441348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushellPlugins.*: automatically patch dependencies to support current nushell version
+Date: Tue, 09 Sep 2025 00:55:49 +0000
+Message-ID: <441173.rc2331699617@nixpkgs.nixlore.dev>
+In-Reply-To: <441173.rc2330041129@nixpkgs.nixlore.dev>
+References: <441173@nixpkgs.nixlore.dev> <441173.rc2330041129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441348/commits/ceaa653602957a188545fc00618e43ed23efeb05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441173#discussion_r2331699617
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/myks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+> @@ -22,25 +24,154 @@ lib.makeScope newScope (
+> [...]
+> -              '';
+> -          }
+> -        );
+> +              {
+> +
+> +                cargoDeps = rustPlatform.fetchCargoVendor ({
+> +                  inherit (prev) src;
+> +                  name = "${prev.pname}-${prev.version}";
 
-diff --git a/pkgs/by-name/my/myks/package.nix b/pkgs/by-name/my/myks/package.nix
-index f7794e704c60..90785c4a01bb 100644
---- a/pkgs/by-name/my/myks/package.nix
-+++ b/pkgs/by-name/my/myks/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "myks";
--  version = "4.11.2";
-+  version = "4.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "mykso";
-     repo = "myks";
-     tag = "v${version}";
--    hash = "sha256-T+ur6JSSC71mStc8/HxkGN4tMS4pEvoHBpsYkukYvRQ=";
-+    hash = "sha256-NIcKYlirX110QHB5r8m3g2dZbWyImiFoFQZW0ig5shE=";
-   };
- 
--  vendorHash = "sha256-9dT3Y+d6JNSzVLxB8I0rsVLSPDH4ijeeehX9RWWo7hI=";
-+  vendorHash = "sha256-Tiz9SmEKet2vp8toJrUaby1Jhsh+023bi1NC+WzOrX0=";
- 
-   subPackages = ".";
- 
+prev.name is not available for some reason.
+
+```
+error: attribute 'name' missing
+       at /nix/store/i2srmbli3vkrh11g5islzy5zzm1hxybs-source/pkgs/shells/nushell/plugins/default.nix:27:36:
+           26|               (rustPlatform.fetchCargoVendor ({
+           27|                 inherit (prev) src name;
+             |                                    ^
+           28|                 hash = prev.cargoHash;
+```
