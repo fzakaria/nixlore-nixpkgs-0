@@ -1,15 +1,15 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.kantoku: init at 0.18.3, python313Packages.bentoml: 1.4.19 -> 1.4.23
-Date: Tue, 09 Sep 2025 21:50:22 +0000
-Message-ID: <441568.r3203462326@nixpkgs.nixlore.dev>
-In-Reply-To: <441568@nixpkgs.nixlore.dev>
-References: <441568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-screenrec: 0.1.7 -> 0.2.0
+Date: Tue, 09 Sep 2025 21:52:19 +0000
+Message-ID: <441582.c3272400387@nixpkgs.nixlore.dev>
+In-Reply-To: <441582@nixpkgs.nixlore.dev>
+References: <441582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441568#pullrequestreview-3203462326
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441582#issuecomment-3272400387
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+tested locally with cosmic, seems to work just as fine as ever. merging
