@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chickenPackages.chickenEggs: update
-Date: Tue, 09 Sep 2025 15:04:00 +0000
-Message-ID: <439007.c3271136548@nixpkgs.nixlore.dev>
-In-Reply-To: <439007@nixpkgs.nixlore.dev>
-References: <439007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchRadiclePatch: init
+Date: Tue, 09 Sep 2025 17:05:38 +0000
+Message-ID: <438646.r3202512209@nixpkgs.nixlore.dev>
+In-Reply-To: <438646@nixpkgs.nixlore.dev>
+References: <438646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439007#issuecomment-3271136548
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438646#pullrequestreview-3202512209
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a `nixpkgs-review` bug and should be fixed there.
+Approved.
+
+Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
