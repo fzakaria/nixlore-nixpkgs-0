@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-node-client: 5.3.0 -> 5.4.0
-Date: Tue, 09 Sep 2025 08:26:34 +0000
-Message-ID: <440114.c3269497381@nixpkgs.nixlore.dev>
-In-Reply-To: <440114@nixpkgs.nixlore.dev>
-References: <440114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
+Date: Tue, 09 Sep 2025 08:38:05 +0000
+Message-ID: <440271.c3269543576@nixpkgs.nixlore.dev>
+In-Reply-To: <440271@nixpkgs.nixlore.dev>
+References: <440271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440114#issuecomment-3269497381
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440271#issuecomment-3269543576
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> Bisect says that [1bda5b1](https://github.com/NixOS/nixpkgs/commit/1bda5b199d3bf976e9367ea3c51d854f6e8bcbde) `haskell.compiler.ghc{924,963,984}Binary: remove LLVM‐related dead code` caused eval failures in `master` for `ghc.bootPkgs.GlomeVec`:
+
+#441101 seems to fix this.
