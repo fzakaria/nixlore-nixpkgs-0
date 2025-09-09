@@ -1,211 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LowYieldFire" <LowYieldFire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.19.11 -> 0.21.3
-Date: Tue, 09 Sep 2025 12:37:28 +0000
-Message-ID: <441417.c3270535739@nixpkgs.nixlore.dev>
-In-Reply-To: <441417@nixpkgs.nixlore.dev>
-References: <441417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 0.5.42 -> 0.5.47
+Date: Tue, 09 Sep 2025 12:37:38 +0000
+Message-ID: <441446.rc2333403648@nixpkgs.nixlore.dev>
+In-Reply-To: <441446.rc2333358210@nixpkgs.nixlore.dev>
+References: <441446@nixpkgs.nixlore.dev> <441446.rc2333358210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441417#issuecomment-3270535739
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441446#discussion_r2333403648
+X-GitHub-Login: LowYieldFire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/un/unison-ucm/package.nix b/pkgs/by-name/un/unison-ucm/package.nix
+> @@ -50,9 +50,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    installPhase = ''
+>      mkdir -p $out/{bin,lib}
+> -    mv runtime $out/lib/runtime
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441417`
-Commit: `ccd991eaf9220efb89b4cab65b9d5b87420c6c86`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 185 packages built:
-
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- newelle
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.fastai
-- python312Packages.fastai.dist
-- python312Packages.k-diffusion
-- python312Packages.k-diffusion.dist
-- python312Packages.kokoro
-- python312Packages.kokoro.dist
-- python312Packages.llama-cloud-services
-- python312Packages.llama-cloud-services.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-core
-- python312Packages.llama-index-core.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llama-index-embeddings-ollama
-- python312Packages.llama-index-embeddings-ollama.dist
-- python312Packages.llama-index-embeddings-openai
-- python312Packages.llama-index-embeddings-openai.dist
-- python312Packages.llama-index-graph-stores-nebula
-- python312Packages.llama-index-graph-stores-nebula.dist
-- python312Packages.llama-index-graph-stores-neo4j
-- python312Packages.llama-index-graph-stores-neo4j.dist
-- python312Packages.llama-index-graph-stores-neptune
-- python312Packages.llama-index-graph-stores-neptune.dist
-- python312Packages.llama-index-indices-managed-llama-cloud
-- python312Packages.llama-index-indices-managed-llama-cloud.dist
-- python312Packages.llama-index-legacy
-- python312Packages.llama-index-legacy.dist
-- python312Packages.llama-index-llms-ollama
-- python312Packages.llama-index-llms-ollama.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai-like
-- python312Packages.llama-index-llms-openai-like.dist
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
-- python312Packages.llama-index-node-parser-docling
-- python312Packages.llama-index-node-parser-docling.dist
-- python312Packages.llama-index-readers-database
-- python312Packages.llama-index-readers-database.dist
-- python312Packages.llama-index-readers-docling
-- python312Packages.llama-index-readers-docling.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-json
-- python312Packages.llama-index-readers-json.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-readers-twitter
-- python312Packages.llama-index-readers-twitter.dist
-- python312Packages.llama-index-readers-txtai
-- python312Packages.llama-index-readers-txtai.dist
-- python312Packages.llama-index-readers-weather
-- python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
-- python312Packages.llama-index-vector-stores-milvus
-- python312Packages.llama-index-vector-stores-milvus.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
-- python312Packages.llama-index-vector-stores-qdrant
-- python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.llama-index.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.spacy
-- python312Packages.spacy-curated-transformers
-- python312Packages.spacy-curated-transformers.dist
-- python312Packages.spacy-loggers
-- python312Packages.spacy-loggers.dist
-- python312Packages.spacy-lookups-data
-- python312Packages.spacy-lookups-data.dist
-- python312Packages.spacy-transformers
-- python312Packages.spacy-transformers.dist
-- python312Packages.spacy.dist
-- python312Packages.textacy
-- python312Packages.textacy.dist
-- python312Packages.textnets
-- python312Packages.textnets.dist
-- python312Packages.wandb
-- python312Packages.wandb.dist
-- python313Packages.fastai
-- python313Packages.fastai.dist
-- python313Packages.k-diffusion
-- python313Packages.k-diffusion.dist
-- python313Packages.kokoro
-- python313Packages.kokoro.dist
-- python313Packages.llama-cloud-services
-- python313Packages.llama-cloud-services.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-core
-- python313Packages.llama-index-core.dist
-- python313Packages.llama-index-embeddings-gemini
-- python313Packages.llama-index-embeddings-gemini.dist
-- python313Packages.llama-index-embeddings-google
-- python313Packages.llama-index-embeddings-google.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-ollama.dist
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai.dist
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j.dist
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-graph-stores-neptune.dist
-- python313Packages.llama-index-indices-managed-llama-cloud
-- python313Packages.llama-index-indices-managed-llama-cloud.dist
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-legacy.dist
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-multi-modal-llms-openai
-- python313Packages.llama-index-multi-modal-llms-openai.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-docling
-- python313Packages.llama-index-readers-docling.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-json.dist
-- python313Packages.llama-index-readers-llama-parse
-- python313Packages.llama-index-readers-llama-parse.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-twitter.dist
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-txtai.dist
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-readers-weather.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index.dist
-- python313Packages.llama-parse
-- python313Packages.llama-parse.dist
-- python313Packages.spacy
-- python313Packages.spacy-curated-transformers
-- python313Packages.spacy-curated-transformers.dist
-- python313Packages.spacy-loggers
-- python313Packages.spacy-loggers.dist
-- python313Packages.spacy-lookups-data
-- python313Packages.spacy-lookups-data.dist
-- python313Packages.spacy-transformers
-- python313Packages.spacy-transformers.dist
-- python313Packages.spacy.dist
-- python313Packages.textacy
-- python313Packages.textacy.dist
-- python313Packages.wandb
-- python313Packages.wandb.dist
+Yes, the absence of the runtime was causing the build to fail. I considered wrapping that part of the script in a conditional that checked for the presence of the runtime directory, but decided against it for two reasons: i) it would leave code in the script that is currently not needed for the build and ii) there are currently no plans for the re-introduction of the runtime. With this in mind i made the decision to just remove it, since it can be easily re-introduced should the Unison team decide to pursue a native runtime again at some point in the future.
