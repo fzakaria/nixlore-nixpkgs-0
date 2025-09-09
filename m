@@ -1,33 +1,17 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radio-active: init at 2.9.1
-Date: Tue, 09 Sep 2025 04:04:43 +0000
-Message-ID: <441029.rc2331951168@nixpkgs.nixlore.dev>
-In-Reply-To: <441029.rc2331836539@nixpkgs.nixlore.dev>
-References: <441029@nixpkgs.nixlore.dev> <441029.rc2331836539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-continuwuity: 0.5.0-rc.6 -> 0.5.0-rc.7
+Date: Tue, 09 Sep 2025 04:14:30 +0000
+Message-ID: <440963.c3268806279@nixpkgs.nixlore.dev>
+In-Reply-To: <440963@nixpkgs.nixlore.dev>
+References: <440963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441029#discussion_r2331951168
-X-GitHub-Login: S0AndS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440963#issuecomment-3268806279
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/radio-active/package.nix b/pkgs/by-name/ra/radio-active/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +    pyradios_1-0-2
-> +    zenlog
-> +    requests-cache
-> +    rich
-> +    pick
-> +  ];
-> +
-> +  propagatedBuildInputs = [
+@glasgow-haskell-omelette The reason I used the rocksdb fork is because the rocksdb crate referenced by continuwuity in rc7 requires rocksdb 10.4. It doesn't build with any other version. Since I'd have to change the source anyway, using the fork is as much work as just using any other version.
 
-Thanks for the docs link!  Seems like `substituteInPlace` is where I should put `ffmpeg` dependence (and other run-time dependencies) that ain't from Python?
-
-> - Non-python runtime dependencies should be added via explicit wrapping or patching (using e.g. `substituteInPlace`), rather than through propagation via `dependencies`/`propagatedBuildInputs`, to reduce clutter in `$PATH`.
-
-The other problem of focus now be that swapping `propagatedBuildInputs` with `dependencies` breaks the Home Manager module tests.
-
-I'll give `substituteInPlace` a try when I next boot-up :-)
+And you have the option to not use jemalloc in the module! You can override the package in the module to be `services.matrix-continuwuity.package = pkgs.matrix-continuwuity.override { enableJemalloc = false; }` and it should beuild without jemalloc.
