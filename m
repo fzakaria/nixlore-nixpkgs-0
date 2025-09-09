@@ -1,33 +1,34 @@
-From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] team/bazel: add boltzmannrain
-Date: Tue, 09 Sep 2025 18:37:22 +0000
-Message-ID: <441549.patch.c61952c5417a@nixpkgs.nixlore.dev>
-In-Reply-To: <441549@nixpkgs.nixlore.dev>
-References: <441549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.nvdlib: 0.8.1 -> 0.8.3
+Date: Tue, 09 Sep 2025 18:37:28 +0000
+Message-ID: <441539.c3271859314@nixpkgs.nixlore.dev>
+In-Reply-To: <441539@nixpkgs.nixlore.dev>
+References: <441539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441549/commits/c61952c5417a73db7b57ba547e5a9f74fc1bfd6d
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441539#issuecomment-3271859314
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following the suggestion from `bazel_8` PR
-https://github.com/NixOS/nixpkgs/pull/400941#pullrequestreview-3177427690
-adding myself to Bazel maintainers team
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 214e15b709af..9c9a7a9e121d 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -86,6 +86,7 @@ with lib.maintainers;
-       groodt
-       aherrmann
-       ylecornec
-+      boltzmannrain
-     ];
-     scope = "Bazel build tool & related tools https://bazel.build/";
-     shortName = "Bazel";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441539`
+Commit: `5a6c726111fcdde30e70b9404f0e2b044107aaaf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.avidtools
+- python312Packages.avidtools.dist
+- python312Packages.nvdlib
+- python312Packages.nvdlib.dist
+- python313Packages.avidtools
+- python313Packages.avidtools.dist
+- python313Packages.nvdlib
+- python313Packages.nvdlib.dist
