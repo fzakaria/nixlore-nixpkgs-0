@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "codethief" <codethief@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy: 2.0.42 -> 2.0.43
-Date: Tue, 09 Sep 2025 01:03:12 +0000
-Message-ID: <432948.merged.1757379792@nixpkgs.nixlore.dev>
-In-Reply-To: <432948@nixpkgs.nixlore.dev>
-References: <432948@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox-GuestAdditions: VMSVGA broken again in unstable
+Date: Tue, 09 Sep 2025 01:21:07 +0000
+Message-ID: <432883.c3268534233@nixpkgs.nixlore.dev>
+In-Reply-To: <432883@nixpkgs.nixlore.dev>
+References: <432883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432948
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432883#issuecomment-3268534233
+X-GitHub-Login: codethief
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f2a866501a3817e24347b4fc1020eaaaf53876ec.
+@K900 Does this mean https://github.com/NixOS/nixpkgs/issues/396378 is working for you on NixOS 25.11? Could you elaborate (in that ticket) on the configuration necessary to get things to work?
+
+EDIT: Fixed typo
