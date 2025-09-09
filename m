@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] centrifugo: 6.2.4 -> 6.3.0
-Date: Tue, 09 Sep 2025 20:37:03 +0000
-Message-ID: <441389.merged.1757450223@nixpkgs.nixlore.dev>
-In-Reply-To: <441389@nixpkgs.nixlore.dev>
-References: <441389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.63.1 -> 2.64.1
+Date: Tue, 09 Sep 2025 20:44:11 +0000
+Message-ID: <441479.merged.1757450651@nixpkgs.nixlore.dev>
+In-Reply-To: <441479@nixpkgs.nixlore.dev>
+References: <441479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441479
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f8a63b3d5800a107f6fce1bde984b317b9a6e90.
+Merged into master as 98dd98e3459d35b42efece08a60590634430933f.
