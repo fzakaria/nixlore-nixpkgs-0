@@ -1,15 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord-canary: 0.0.751 -> 0.0.752
-Date: Tue, 09 Sep 2025 15:56:32 +0000
-Message-ID: <441476.merged.1757433392@nixpkgs.nixlore.dev>
-In-Reply-To: <441476@nixpkgs.nixlore.dev>
-References: <441476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] discord-canary: 0.0.751 -> 0.0.752
+Date: Tue, 09 Sep 2025 15:57:22 +0000
+Message-ID: <441496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441476
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441496
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40ae799f1a076e5df247ed3666b33a054f20956b.
+Bot-based backport to `release-25.05`, triggered by a label in #441476.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441496
+base-commit: 05a7a7ee1cb7f38d091ac44ea964bc2906883f7f
