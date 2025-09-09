@@ -1,54 +1,58 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xen: patch with XSA-473
-Date: Tue, 09 Sep 2025 13:01:06 +0000
-Message-ID: <441454.patch.15968113a2e0@nixpkgs.nixlore.dev>
-In-Reply-To: <441454@nixpkgs.nixlore.dev>
-References: <441454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [release-25.05] xen: patch with XSA-472 and XSA-473
+Date: Tue, 09 Sep 2025 13:01:15 +0000
+Message-ID: <441455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441454/commits/15968113a2e0eeb0e75e39000080ada3475c0cb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441455
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch only affects ARM, but it's better than setting ARM as knownVulnerabilities.
+Manual backport of #441454 due to the differences between the Xen builder in 25.05 and 25.11.
 
-Arm issues with page refcounting
+https://xenbits.xen.org/xsa/advisory-472.html
+https://xenbits.xen.org/xsa/advisory-473.html
 
-There are two issues related to the mapping of pages belonging to other
-domains: For one, an assertion is wrong there, where the case actually
-needs handling.  A NULL pointer de-reference could result on a release
-build.  This is CVE-2025-58144.
+## Things done
 
-And then the P2M lock isn't held until a page reference was actually
-obtained (or the attempt to do so has failed).  Otherwise the page can
-not only change type, but even ownership in between, thus allowing
-domain boundaries to be violated.  This is CVE-2025-58145.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/xe/xen/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index ca36890f5904..830de3e1cbc5 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -199,6 +199,16 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xen.org/xsa/xsa472-3.patch";
-       hash = "sha256-rikOofQeuLNMBkdQS3xzmwh7BlgMOTMSsQcAOEzNOso=";
-     })
-+
-+    # XSA 473
-+    (fetchpatch {
-+      url = "https://xenbits.xen.org/xsa/xsa473-1.patch";
-+      hash = "sha256-594tTalWcGJSLj3++4QB/ADkHH1qJNrdvg7FG6kOuB8=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xen.org/xsa/xsa473-2.patch";
-+      hash = "sha256-tGuIGxJFBXbckIruSUeTyrM6GabdIj6Pr3cVxeDvNNY=";
-+    })
-   ];
- 
-   outputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441455
+base-commit: 8cd5ce828d5d1d16feff37340171a98fc3bf6526
