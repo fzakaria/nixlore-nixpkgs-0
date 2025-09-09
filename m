@@ -1,35 +1,23 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tidgi: 0.12.1 -> 0.12.4
-Date: Tue, 09 Sep 2025 16:18:57 +0000
-Message-ID: <441497.c3271416652@nixpkgs.nixlore.dev>
-In-Reply-To: <441497@nixpkgs.nixlore.dev>
-References: <441497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] top-level/aliases: split into files by release
+Date: Tue, 09 Sep 2025 16:22:57 +0000
+Message-ID: <441492.c3271428816@nixpkgs.nixlore.dev>
+In-Reply-To: <441492@nixpkgs.nixlore.dev>
+References: <441492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441497#issuecomment-3271416652
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441492#issuecomment-3271428816
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> My biggest nit to pick: let’s key the files on the release they were added, not removed; `pkgs/top-level/aliases-25.11.nix` and so on. That prevents having to think when adding them, which is far more common than dropping them.
 
-## `nixpkgs-review` result
+That was my first idea, too, but this will make it very annoying to backport things - the file in which you'd need to add an alias would always change. However, with this approach here, backports would use exactly the same files on both branches.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Edit: Also, it will allow better error messages, because we can fill these structured aliases with the info "will be dropped in XX.YY" in one go.
 
-Command: `nixpkgs-review pr 441497`
-Commit: `98c0ebcded7b28576a4f0c48f903be2da6a38f93`
+> I’m also not a fan of how you want to add warnings to `aliases.nix` and then migrate them later, but, future work.
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tidgi
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tidgi
+That's just an intermediate thing right now. I would like to add warnings to the newest drop file (one newer than currently exists - Edit: Or the newest one currently available? Couldn't make my mind up, yet), but I had to stop somewhere reasonable at this stage.
