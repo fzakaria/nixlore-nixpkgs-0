@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: 1.51.0 -> 1.52.0
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-graph-stores-neo4j: 0.5.0 -> 0.5.1
 Date: Tue, 09 Sep 2025 17:33:48 +0000
-Message-ID: <441226.c3271673500@nixpkgs.nixlore.dev>
-In-Reply-To: <441226@nixpkgs.nixlore.dev>
-References: <441226@nixpkgs.nixlore.dev>
+Message-ID: <441472.r3202614125@nixpkgs.nixlore.dev>
+In-Reply-To: <441472@nixpkgs.nixlore.dev>
+References: <441472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441226#issuecomment-3271673500
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441472#pullrequestreview-3202614125
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
