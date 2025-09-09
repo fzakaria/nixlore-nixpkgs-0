@@ -1,65 +1,17 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mmengine: fix broken tests on Darwin
-Date: Tue, 09 Sep 2025 18:09:19 +0000
-Message-ID: <441544.patch.9ed59a18dcbf@nixpkgs.nixlore.dev>
-In-Reply-To: <441544@nixpkgs.nixlore.dev>
-References: <441544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openstack-rs: 0.13.0 -> 0.13.1
+Date: Tue, 09 Sep 2025 18:12:31 +0000
+Message-ID: <441523.r3202737455@nixpkgs.nixlore.dev>
+In-Reply-To: <441523@nixpkgs.nixlore.dev>
+References: <441523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441544/commits/9ed59a18dcbff50e8703c5d76e66c8b111aa2200
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441523#pullrequestreview-3202737455
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mmengine/default.nix       | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mmengine/default.nix b/pkgs/development/python-modules/mmengine/default.nix
-index 52d2ff2a84c7..0217e140b77b 100644
---- a/pkgs/development/python-modules/mmengine/default.nix
-+++ b/pkgs/development/python-modules/mmengine/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchpatch,
-@@ -117,6 +118,18 @@ buildPythonPackage rec {
- 
-     # AttributeError: type object 'MagicMock' has no attribute ...
-     "tests/test_fileio/test_backends/test_petrel_backend.py::TestPetrelBackend"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # RuntimeError: attempt to insert nil object from objects[1]
-+    "tests/test_visualizer/test_visualizer.py::TestVisualizer::test_draw_featmap"
-+    "tests/test_visualizer/test_visualizer.py::TestVisualizer::test_show"
-+
-+    # AssertionError: torch.bfloat16 != torch.float32
-+    "tests/test_runner/test_amp.py::TestAmp::test_autocast"
-+
-+    # ValueError: User specified autocast device_type must be cuda or cpu, but got mps
-+    "tests/test_runner/test_runner.py::TestRunner::test_test"
-+    "tests/test_runner/test_runner.py::TestRunner::test_val"
-   ];
- 
-   disabledTests = [
-@@ -133,8 +146,16 @@ buildPythonPackage rec {
- 
-     # AssertionError: os is not <module 'os' (frozen)>
-     "test_lazy_module"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Fails when max-jobs is set to use fewer processes than cores
-+    # for example `AssertionError: assert 14 == 4`
-+    "test_setup_multi_processes"
-   ];
- 
-+  # torch.distributed.DistNetworkError: The server socket has failed to bind.
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Library for training deep learning models based on PyTorch";
-     homepage = "https://github.com/open-mmlab/mmengine";
+Reviewed-by: Lykos153 <Lykos153@users.noreply.github.com>
