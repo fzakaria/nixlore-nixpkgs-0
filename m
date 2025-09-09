@@ -1,29 +1,22 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitro: init at 0.3
-Date: Tue, 09 Sep 2025 08:46:53 +0000
-Message-ID: <441378.rc2332562770@nixpkgs.nixlore.dev>
-In-Reply-To: <441378.patch.da83d967c347@nixpkgs.nixlore.dev>
-References: <441378@nixpkgs.nixlore.dev> <441378.patch.da83d967c347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: 2025-06-14 -> 2025-09-06
+Date: Tue, 09 Sep 2025 08:48:17 +0000
+Message-ID: <441324.rc2332567139@nixpkgs.nixlore.dev>
+In-Reply-To: <441324.rc2331943795@nixpkgs.nixlore.dev>
+References: <441324@nixpkgs.nixlore.dev> <441324.rc2331943795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441378#discussion_r2332562770
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441324#discussion_r2332567139
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nitro/package.nix b/pkgs/by-name/ni/nitro/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    mainProgram = "nitro";
-> +    description = "Tiny but flexible init system and process supervisor";
-> +    homepage = "https://github.com/leahneukirchen/nitro";
-> +    changelog = "https://raw.githubusercontent.com/leahneukirchen/nitro/refs/tags/v${version}/NEWS.md";
-> +    maintainers = [ lib.maintainers.boomshroom ];
-> +    license = lib.licenses.bsd0;
-> +    platforms = lib.platforms.unix;
-> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -500315,7 +500314,6 @@ self: {
+>          text
+>          yaml
+>        ];
+> -      doCheck = false;
 
-```suggestion
-```
-it's more or less a default value: https://nixos.org/manual/nixpkgs/unstable/#sec-meta-sourceProvenance
+Yes, changed here: https://github.com/NixOS/cabal2nix/commit/5a04e6c4f2f605f6534d412be334c6f980cf0833
