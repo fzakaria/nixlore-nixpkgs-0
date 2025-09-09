@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botamusqiue: fix runtime deps for python313
-Date: Tue, 09 Sep 2025 17:35:48 +0000
-Message-ID: <441525.merged.1757439348@nixpkgs.nixlore.dev>
-In-Reply-To: <441525@nixpkgs.nixlore.dev>
-References: <441525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.238.1 -> 1.239.0
+Date: Tue, 09 Sep 2025 17:36:20 +0000
+Message-ID: <441517.r3202622763@nixpkgs.nixlore.dev>
+In-Reply-To: <441517@nixpkgs.nixlore.dev>
+References: <441517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441525
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441517#pullrequestreview-3202622763
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c1eacae6174c9c951fb4862b7f35a9bbc3547c3.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
