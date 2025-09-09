@@ -1,55 +1,30 @@
-From: "rharish101" <rharish101@users.noreply.github.com>
+From: "Harish Rajagopal" <harish.rajagopals@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/crowdsec: Enable module
-Date: Tue, 09 Sep 2025 22:20:40 +0000
-Message-ID: <441602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/crowdsec: Enable module
+Date: Tue, 09 Sep 2025 22:20:41 +0000
+Message-ID: <441602.patch.5651a8722f37@nixpkgs.nixlore.dev>
+In-Reply-To: <441602@nixpkgs.nixlore.dev>
+References: <441602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441602/commits/5651a8722f37ef555d6bebc40acbcf127e34c907
 X-GitHub-Login: rharish101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CrowdSec module was submitted in #437310, but the module file wasn't included in the list of NixOS modules. This PR fixes that.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441602
-base-commit: 9e8df5834e0a1f99dc7fc0675e7f8de7a0ab3441
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 42147814225b..04edceb457a4 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1446,6 +1446,7 @@
+   ./services/security/certmgr.nix
+   ./services/security/cfssl.nix
+   ./services/security/clamav.nix
++  ./services/security/crowdsec.nix
+   ./services/security/e-imzo.nix
+   ./services/security/endlessh-go.nix
+   ./services/security/endlessh.nix
