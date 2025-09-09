@@ -1,10 +1,12 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swww: 0.10.3 -> 0.11.2
-Date: Tue, 09 Sep 2025 17:55:32 +0000
-Message-ID: <441535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swww: 0.10.3 -> 0.11.2
+Date: Tue, 09 Sep 2025 17:55:33 +0000
+Message-ID: <441535.patch.d8816d3aad15@nixpkgs.nixlore.dev>
+In-Reply-To: <441535@nixpkgs.nixlore.dev>
+References: <441535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441535/commits/d8816d3aad155fdf5c1ff13928d90ead8f6f97c7
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,47 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/LGFae/swww/releases/tag/v0.11.2
 Diff: https://github.com/LGFae/swww/compare/v0.10.3...v0.11.2
-
-Additionally, swww shells out to `pidof` when initializing the cache, see: https://github.com/LGFae/swww/blob/105302a654aad7ee4951fcc143f6470857687c24/common/src/cache.rs#L175, possibly leading to a "Not found" error at runtime, so I've also added `procps` as a runtime dependency.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sw/swww/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441535
-base-commit: 7b38f24f2fe65231f1f957d7259e929acb260c1f
+diff --git a/pkgs/by-name/sw/swww/package.nix b/pkgs/by-name/sw/swww/package.nix
+index 497e9ebf13e6..80c85a72073f 100644
+--- a/pkgs/by-name/sw/swww/package.nix
++++ b/pkgs/by-name/sw/swww/package.nix
+@@ -6,6 +6,8 @@
+   lz4,
+   libxkbcommon,
+   installShellFiles,
++  makeWrapper,
++  procps,
+   scdoc,
+   wayland-protocols,
+   wayland-scanner,
+@@ -13,16 +15,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "swww";
+-  version = "0.10.3";
++  version = "0.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "LGFae";
+     repo = "swww";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GXqXZn29r7ktL01KBzlPZ+9b1fdnAPF8qhsQxhiqAsQ=";
++    hash = "sha256-X2ptpXRo6ps5RxDe5RS7qfTaHWqBbBNw/aSdC2tzUG8=";
+   };
+ 
+-  cargoHash = "sha256-jCjeHeHML8gHtvFcnHbiGL5fZ3LhABhXrcUTQriUDc0=";
++  cargoHash = "sha256-5KZWsdo37NbFFkK8XFc0XI9iwBkpV8KsOaOc0y287Io=";
+ 
+   buildInputs = [
+     lz4
+@@ -36,6 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeBuildInputs = [
+     pkg-config
+     installShellFiles
++    makeWrapper
+     scdoc
+   ];
+ 
+@@ -52,6 +55,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --zsh completions/_swww
+   '';
+ 
++  postFixup = ''
++    for program in $out/bin/*; do
++      wrapProgram $program \
++        --prefix PATH : "${lib.makeBinPath [ procps ]}"
++    done
++  '';
++
+   meta = {
+     description = "Efficient animated wallpaper daemon for wayland, controlled at runtime";
+     homepage = "https://github.com/LGFae/swww";
