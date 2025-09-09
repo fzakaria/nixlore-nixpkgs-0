@@ -1,15 +1,56 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] butane: 0.24.0 -> 0.25.0
-Date: Tue, 09 Sep 2025 18:36:37 +0000
-Message-ID: <441453.c3271856852@nixpkgs.nixlore.dev>
-In-Reply-To: <441453@nixpkgs.nixlore.dev>
-References: <441453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] team/bazel: add boltzmannrain
+Date: Tue, 09 Sep 2025 18:37:21 +0000
+Message-ID: <441549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441453#issuecomment-3271856852
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441549
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-r-ryantm is quick on this one. The tag exists on GitHub, but it doesn’t have a release attached yet, [and the release notes are also still empty](https://github.com/coreos/butane/blob/a87fa70cfa9de213c606ed1c2a7200631deb2027/docs/release-notes.md#upcoming-butane-0260-unreleased). I’ll revisit this in one week and see if upstream is ready.
+Following the suggestion from `bazel_8` PR
+https://github.com/NixOS/nixpkgs/pull/400941#pullrequestreview-3177427690 adding myself to Bazel maintainers team
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441549
+base-commit: c31ddcb0567d46dd00436596a42a91cb50bf779f
