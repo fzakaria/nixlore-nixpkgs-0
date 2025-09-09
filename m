@@ -1,28 +1,19 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggshield: 1.40.0 -> 1.43.0
-Date: Tue, 09 Sep 2025 11:59:11 +0000
-Message-ID: <439303.c3270370026@nixpkgs.nixlore.dev>
-In-Reply-To: <439303@nixpkgs.nixlore.dev>
-References: <439303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-netapp: 13.6.0 -> 13.7.0
+Date: Tue, 09 Sep 2025 12:16:19 +0000
+Message-ID: <439256.r3201224860@nixpkgs.nixlore.dev>
+In-Reply-To: <439256@nixpkgs.nixlore.dev>
+References: <439256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439303#issuecomment-3270370026
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439256#pullrequestreview-3201224860
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Packages failed to be built by r-ryantm, where they built successfully on my machine.
 
-Command: `nixpkgs-review pr 439303`
-Commit: `e96a7d5cb4240f6a5f90b0df5218c6df857ed7c5`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- ggshield
-- ggshield.dist
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
