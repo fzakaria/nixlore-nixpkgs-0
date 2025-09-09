@@ -1,17 +1,25 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: add manual entry
-Date: Mon, 08 Sep 2025 16:57:50 +0000
-Message-ID: <430257.r3197352800@nixpkgs.nixlore.dev>
-In-Reply-To: <430257@nixpkgs.nixlore.dev>
-References: <430257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: Make gccgo look like go
+Date: Tue, 09 Sep 2025 19:26:39 +0000
+Message-ID: <430137.rc2334565311@nixpkgs.nixlore.dev>
+In-Reply-To: <430137@nixpkgs.nixlore.dev>
+References: <430137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430257#pullrequestreview-3197352800
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430137#discussion_r2334565311
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9772,6 +9772,10 @@ with pkgs;
+>      go = buildPackages.go_1_25;
+>    };
+>  
+> +  buildGccGoModule = callPackage ../build-support/go/module.nix {
+> +    go = buildPackages.gccgo;
+> +  };
+> +
 
-Mostly good.  Just need some small changes.
+Why this instead of defining `go = gccgo` globally if Go isn't available? That's what we do for other packages, e.g. udev.  That way there's at least a chance things will work out of the box.
