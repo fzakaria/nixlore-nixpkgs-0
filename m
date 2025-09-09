@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kdePackages: Plasma 6.4.4 -> 6.4.5
-Date: Tue, 09 Sep 2025 14:46:40 +0000
-Message-ID: <441425.rc2333892988@nixpkgs.nixlore.dev>
-In-Reply-To: <441425.patch.483208ee9c45@nixpkgs.nixlore.dev>
-References: <441425@nixpkgs.nixlore.dev> <441425.patch.483208ee9c45@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 14:47:56 +0000
+Message-ID: <441425.rc2333896439@nixpkgs.nixlore.dev>
+In-Reply-To: <441425.rc2333892988@nixpkgs.nixlore.dev>
+References: <441425@nixpkgs.nixlore.dev> <441425.rc2333892988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441425#discussion_r2333892988
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441425#discussion_r2333896439
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # FIXME: track this down
 > +  outputs = [ "out" ];
 
-Breaks as in build time or runtime? At least buildtime wise I cannot reproduce this when picking the commit onto master
+The generated cmake files are not pointing at the right output.
