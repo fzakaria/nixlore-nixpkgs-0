@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.tensorflow: 2.19.0 -> 2.20.0
-Date: Tue, 09 Sep 2025 14:46:10 +0000
-Message-ID: <436579.c3271068384@nixpkgs.nixlore.dev>
-In-Reply-To: <436579@nixpkgs.nixlore.dev>
-References: <436579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sillytavern: 1.13.2 -> 1.13.3
+Date: Tue, 09 Sep 2025 15:52:36 +0000
+Message-ID: <436854.c3271327550@nixpkgs.nixlore.dev>
+In-Reply-To: <436854@nixpkgs.nixlore.dev>
+References: <436854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436579#issuecomment-3271068384
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436854#issuecomment-3271327550
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Frigate really needs a more recent protobuf version in onnxruntime, but that breaks other consumers.
+@NixOS/nixpkgs-merge-bot merge
