@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-readers-file: 0.5.2 -> 0.5.4
-Date: Tue, 09 Sep 2025 17:43:07 +0000
-Message-ID: <441530.patch.439e8b21eda5@nixpkgs.nixlore.dev>
-In-Reply-To: <441530@nixpkgs.nixlore.dev>
-References: <441530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow-translate: 3.1.0 -> 4.0.2
+Date: Tue, 09 Sep 2025 17:43:28 +0000
+Message-ID: <441512.rc2334338771@nixpkgs.nixlore.dev>
+In-Reply-To: <441512.rc2334333588@nixpkgs.nixlore.dev>
+References: <441512@nixpkgs.nixlore.dev> <441512.rc2334333588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441530/commits/439e8b21eda5ec09ba7da1198e7ce0b8da89beeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2334338771
+X-GitHub-Login: pillowtrucker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-readers-file/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cr/crow-translate/package.nix b/pkgs/by-name/cr/crow-translate/package.nix
+> @@ -1,69 +1,74 @@
+> [...]
+> -  leptonica,
+> -  libsForQt5,
+> -  qt5,
+> -  tesseract4,
+> -  gst_all_1,
+> -  testers,
+> -}:
+> +{ lib, stdenv, fetchFromGitLab, cmake, extra-cmake-modules, leptonica, qt6
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-file/default.nix b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-index 028cf5eb648d..1f826e9c8a64 100644
---- a/pkgs/development/python-modules/llama-index-readers-file/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-readers-file";
--  version = "0.5.2";
-+  version = "0.5.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_readers_file";
-     inherit version;
--    hash = "sha256-BJ2XGsTJNu2/SDKRW6cSjP7o9erUNSZnkrce3Yf1MFw=";
-+    hash = "sha256-XnZvMll2IuZlKUZBAZFFSK1oN3CgpdK9ye6E6zoRAzI=";
-   };
- 
-   pythonRelaxDeps = [
+is that nixfmt-rfc-style? I guess I had nixfmt-classic set up
