@@ -1,27 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushellPlugins.*: automatically patch dependencies to support current nushell version
-Date: Tue, 09 Sep 2025 15:45:16 +0000
-Message-ID: <441173.rc2334069859@nixpkgs.nixlore.dev>
-In-Reply-To: <441173.patch.16e2b5296cca@nixpkgs.nixlore.dev>
-References: <441173@nixpkgs.nixlore.dev> <441173.patch.16e2b5296cca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 25.08.17.03 -> 25.09.09.02
+Date: Tue, 09 Sep 2025 15:49:02 +0000
+Message-ID: <441441.r3202259522@nixpkgs.nixlore.dev>
+In-Reply-To: <441441@nixpkgs.nixlore.dev>
+References: <441441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441173#discussion_r2334069859
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441441#pullrequestreview-3202259522
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
-> @@ -15,14 +20,77 @@ lib.makeScope newScope (
-> [...]
-> +                    cp $vendorStaging/Cargo.toml $out/Cargo.toml || true
-> +                  '';
-> +                });
-> +
-> +            postPatch = ''
-> +              cp ${final.cargoDeps}/Cargo.lock ./Cargo.lock
-> +              cp ${final.cargoDeps}/Cargo.toml ./Cargo.toml || true
-> +            '';
+Approved.
 
-Why would we have to conditionally copy cargo.toml? In this case it may silently continue after failing to copy Cargo.toml (however that may happen)
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
