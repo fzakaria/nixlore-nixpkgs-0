@@ -1,27 +1,17 @@
-From: "c4patino" <c4patino@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tibia-launcher: init at 15.11.34ee73
-Date: Tue, 09 Sep 2025 13:36:50 +0000
-Message-ID: <440972.rc2333652830@nixpkgs.nixlore.dev>
-In-Reply-To: <440972.rc2331899548@nixpkgs.nixlore.dev>
-References: <440972@nixpkgs.nixlore.dev> <440972.rc2331899548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler.ghc91{0,2}: provide LLVM compatible assembler
+Date: Tue, 09 Sep 2025 13:49:52 +0000
+Message-ID: <440761.c3270838794@nixpkgs.nixlore.dev>
+In-Reply-To: <440761@nixpkgs.nixlore.dev>
+References: <440761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440972#discussion_r2333652830
-X-GitHub-Login: c4patino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440761#issuecomment-3270838794
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tibia-launcher/package.nix b/pkgs/by-name/ti/tibia-launcher/package.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +      name = pname;
-> +      exec = "Tibia";
-> +      icon = "tibia";
-> +      categories = [ "Game" ];
-> +    })
-> +  ];
-> +
-> +  meta = with lib; {
+> Hmm, actually, `with-packages-wrapper.nix` should probably not be doing `inherit (haskellPackages) llvmPackages` and I’m wondering how that didn’t break on my PR.
 
-I think `with lib;` is fine here. Especially since there is a licenses and maintainers call inside meta.
+This feature is mostly for convenience downstream and appears not to be used in Nixpkgs at all. In light of this, I've added a test in #441471.
