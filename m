@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edl: 3.52.1-unstable-2025-07-31 -> 3.52.1-unstable-2025-09-04
-Date: Tue, 09 Sep 2025 02:39:57 +0000
-Message-ID: <440409.c3268652192@nixpkgs.nixlore.dev>
-In-Reply-To: <440409@nixpkgs.nixlore.dev>
-References: <440409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-mcp: init at 1.2.0
+Date: Tue, 09 Sep 2025 02:47:24 +0000
+Message-ID: <440342.c3268662480@nixpkgs.nixlore.dev>
+In-Reply-To: <440342@nixpkgs.nixlore.dev>
+References: <440342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440409#issuecomment-3268652192
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440342#issuecomment-3268662480
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> How about we extract the commit for `mellea`? I'm sorry...I didn't check the open PR to fix the `docling-serve` failure.
+
+No worries, I started #441366 for this. Feel free to review.
