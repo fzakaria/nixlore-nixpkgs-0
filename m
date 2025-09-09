@@ -1,27 +1,104 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: 0.5.0-rc.6 -> 0.5.0-rc.7
-Date: Tue, 09 Sep 2025 04:55:18 +0000
-Message-ID: <440963.rc2332008653@nixpkgs.nixlore.dev>
-In-Reply-To: <440963.rc2331988414@nixpkgs.nixlore.dev>
-References: <440963@nixpkgs.nixlore.dev> <440963.rc2331988414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radio-active: init at 2.9.1
+Date: Tue, 09 Sep 2025 04:56:12 +0000
+Message-ID: <441029.c3268868776@nixpkgs.nixlore.dev>
+In-Reply-To: <441029@nixpkgs.nixlore.dev>
+References: <441029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440963#discussion_r2332008653
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441029#issuecomment-3268868776
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-> @@ -84,6 +147,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +  preCheck = lib.optionalString enableJemalloc ''
-> +    export LD_PRELOAD="${jemalloc}/lib/libjemalloc.so.2"
-> +  '';
-> +
-> +  postInstall = lib.optionalString enableJemalloc ''
-> +    wrapProgram $out/bin/conduwuit \
-> +      --set LD_PRELOAD "${jemalloc}/lib/libjemalloc.so.2"
-> +  '';
+```nix
+{
+  lib,
+  python3Packages,
+  fetchPypi,
+  ffmpeg,
+}:
 
-I think we cannot _not_ have a build time dependency on jemalloc if enabled because the tests need to pass on it.
+let
+  ## https://github.com/deep5050/radio-active/blob/main/requirements.txt
+  pyradios_1-0-2 = python3Packages.pyradios.overrideAttrs (
+    finalAttrs: previousAttrs:
+    let
+      version = "1.0.2";
+    in
+    {
+      inherit version;
+
+      src = previousAttrs.src.override {
+        inherit version;
+        hash = "sha256-O30ExmvWu4spwDytFVPWGjR8w3XSTaWd2Z0LGQibq9g=";
+      };
+    }
+  );
+
+  zenlog =
+    let
+      pname = "zenlog";
+      version = "1.1";
+    in
+    python3Packages.buildPythonPackage {
+      inherit pname version;
+      pyproject = true;
+
+      src = fetchPypi {
+        inherit pname version;
+        hash = "sha256-g0YKhfpySbgAfANoGmoLV1zm/gRDSTidPT1D9Y1Gh94=";
+      };
+
+      build-system = with python3Packages; [ setuptools ];
+
+      dependencies = with python3Packages; [ colorlog ];
+
+      meta = {
+        description = "Python script logging for the lazy";
+        homepage = "https://github.com/ManufacturaInd/python-zenlog";
+        changelog = "https://github.com/ManufacturaInd/python-zenlog/releases/tag/v${version}";
+        license = lib.licenses.gpl3Only;
+      };
+    };
+
+  pname = "radio-active";
+  version = "2.9.1";
+in
+python3Packages.buildPythonApplication {
+  inherit pname version;
+  pyproject = true;
+
+  src = fetchPypi {
+    inherit pname version;
+    hash = "sha256-ABdnGKauuwxMxVHEMIF7VwxTxcriUqs1XRwB1FYcYJY=";
+  };
+
+  postPatch = ''
+    substituteInPlace radioactive/recorder.py \
+      --replace-fail '"ffmpeg",' '"${lib.getExe ffmpeg}",'
+  '';
+
+  build-system = with python3Packages; [ setuptools ];
+
+  dependencies = with python3Packages; [
+    requests
+    urllib3
+    psutil
+    pyradios_1-0-2
+    zenlog
+    requests-cache
+    rich
+    pick
+  ];
+
+  meta = {
+    description = "Play any radios from around the globe right from the terminal";
+    homepage = "https://www.radio-browser.info/";
+    changelog = "https://github.com/deep5050/radio-active/releases/tag/v${version}";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ S0AndS0 ];
+  };
+}
+```
