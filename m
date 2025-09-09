@@ -1,22 +1,34 @@
-From: "smissingham" <smissingham@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Vscode extensions
-Date: Tue, 09 Sep 2025 18:38:55 +0000
-Message-ID: <441298.rc2334453615@nixpkgs.nixlore.dev>
-In-Reply-To: <441298.rc2331331638@nixpkgs.nixlore.dev>
-References: <441298@nixpkgs.nixlore.dev> <441298.rc2331331638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mmengine: fix broken tests on Darwin
+Date: Tue, 09 Sep 2025 18:41:29 +0000
+Message-ID: <441544.c3271870899@nixpkgs.nixlore.dev>
+In-Reply-To: <441544@nixpkgs.nixlore.dev>
+References: <441544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441298#discussion_r2334453615
-X-GitHub-Login: smissingham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441544#issuecomment-3271870899
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -1084,6 +1084,19 @@ let
->          };
->        };
->  
-> +      congyiwu.vscode-jupytext = buildVscodeMarketplaceExtension {
+## `nixpkgs-review` result
 
-Done. Also added some more meta per the README requests, thx for the link
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441544`
+Commit: `9ed59a18dcbff50e8703c5d76e66c8b111aa2200`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
