@@ -1,55 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.azure-mgmt-web: 9.0.0 -> 10.0.0
-Date: Tue, 09 Sep 2025 19:04:42 +0000
-Message-ID: <441557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.azure-mgmt-web: 9.0.0 -> 10.0.0
+Date: Tue, 09 Sep 2025 19:04:43 +0000
+Message-ID: <441557.patch.bbbbd7575777@nixpkgs.nixlore.dev>
+In-Reply-To: <441557@nixpkgs.nixlore.dev>
+References: <441557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441557/commits/bbbbd7575777d75a70d8e224dce3c9e13cb8ff10
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-web_10.0.0/sdk/appservice/azure-mgmt-web/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/azure-mgmt-web/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441557
-base-commit: 598b735e6c992a22ac9f0fa92b2991ec68cf9924
+diff --git a/pkgs/development/python-modules/azure-mgmt-web/default.nix b/pkgs/development/python-modules/azure-mgmt-web/default.nix
+index c830ed879011..4324a3c58524 100644
+--- a/pkgs/development/python-modules/azure-mgmt-web/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-web/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-web";
+-  version = "9.0.0";
++  version = "10.0.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "azure_mgmt_web";
+     inherit version;
+-    hash = "sha256-RFXs07SYV3CFwZBObRcTklTjWLoH/mxINaiRu697BsI=";
++    hash = "sha256-ajK29BsXQxhDkGNqt4HEPe8S/P1t14jzApY10/fWTHs=";
+   };
+ 
+   build-system = [ setuptools ];
