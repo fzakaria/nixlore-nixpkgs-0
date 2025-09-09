@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: 4.1.2 -> 4.2.0
-Date: Tue, 09 Sep 2025 05:47:53 +0000
-Message-ID: <441268.c3268964551@nixpkgs.nixlore.dev>
-In-Reply-To: <441268@nixpkgs.nixlore.dev>
-References: <441268@nixpkgs.nixlore.dev>
+Subject: Re: bluebubbles: pulling non-free dependencies without warning
+Date: Tue, 09 Sep 2025 05:49:47 +0000
+Message-ID: <441250.c3268968002@nixpkgs.nixlore.dev>
+In-Reply-To: <441250@nixpkgs.nixlore.dev>
+References: <441250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441268#issuecomment-3268964551
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441250#issuecomment-3268968002
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/announcing-nh-4-2-0/69109/1
+This wasn't intentional, just something hadn't thought of. It's unavoidable; nixpkgs doesn't require full source compilation and encourages the use of vendor hashes, so there are bound to be a lot of bugs. You can open a pull request to fix this.
