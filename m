@@ -1,22 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] k3s: replace `systemd` with `systemdMinimal`
-Date: Tue, 09 Sep 2025 09:05:47 +0000
-Message-ID: <441287.rc2332629714@nixpkgs.nixlore.dev>
-In-Reply-To: <441287.rc2332506988@nixpkgs.nixlore.dev>
-References: <441287@nixpkgs.nixlore.dev> <441287.rc2332506988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] yt-dlp: 2025.08.27 -> 2025.09.05
+Date: Tue, 09 Sep 2025 09:06:59 +0000
+Message-ID: <441278.merged.1757408819@nixpkgs.nixlore.dev>
+In-Reply-To: <441278@nixpkgs.nixlore.dev>
+References: <441278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441287#discussion_r2332629714
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441278
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
-> @@ -470,7 +466,6 @@ buildGoModule rec {
->          k3s_version = "k3s_" + lib.replaceStrings [ "." ] [ "_" ] (lib.versions.majorMinor version);
->        in
->        lib.mapAttrs (name: value: nixosTests.k3s.${name}.${k3s_version}) nixosTests.k3s;
-> -    tests = passthru.mkTests k3sVersion;
-
-I think I got it, `passthru.tests` is not testing the version but generating the tests for a specific version. Indeed, it shouldn't be removed. I restored it.
+Merged into release-25.05 as d2b0de5297e47ecebcc4338a6893921eb320ec54.
