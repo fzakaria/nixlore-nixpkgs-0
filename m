@@ -1,15 +1,34 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] [Backport release-25.05] rcu: 4.0.24 -> 4.0.26 (#439305)
-Date: Tue, 09 Sep 2025 12:17:47 +0000
-Message-ID: <441448.patch.aad190a112ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] ocamlPackages.systemd: replace `meta.platform` with `meta.platforms`
+Date: Tue, 09 Sep 2025 12:17:48 +0000
+Message-ID: <441448.patch.22d1b9750f96@nixpkgs.nixlore.dev>
 In-Reply-To: <441448@nixpkgs.nixlore.dev>
 References: <441448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441448/commits/aad190a112eed897374bce5cac49a64ae51d038d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441448/commits/22d1b9750f969202adaf9f074e7a9f9f8d0e49c0
 X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit aad190a112eed897374bce5cac49a64ae51d038d is a merge and has no patch of its own.]
+`platform` is not a valid attr in meta an makes check-meta fail
+
+(cherry picked from commit 9494f24765d6f69de6e6bc9a030acebd8195462e)
+---
+ pkgs/development/ocaml-modules/systemd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/systemd/default.nix b/pkgs/development/ocaml-modules/systemd/default.nix
+index f729601d3a74..ce6410a282bd 100644
+--- a/pkgs/development/ocaml-modules/systemd/default.nix
++++ b/pkgs/development/ocaml-modules/systemd/default.nix
+@@ -16,7 +16,7 @@ buildDunePackage {
+   minimalOCamlVersion = "4.06";
+   propagatedBuildInputs = [ systemdLibs ];
+   meta = {
+-    platform = lib.platforms.linux;
++    platforms = lib.platforms.linux;
+     description = "OCaml module for native access to the systemd facilities";
+     license = lib.licenses.lgpl3Only;
+     maintainers = [ lib.maintainers.atagen ];
