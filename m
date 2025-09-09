@@ -1,17 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: respect separateDebugInfo setting
-Date: Tue, 09 Sep 2025 06:09:43 +0000
-Message-ID: <433122.c3269015849@nixpkgs.nixlore.dev>
-In-Reply-To: <433122@nixpkgs.nixlore.dev>
-References: <433122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy: rename from dnscrypt-proxy2
+Date: Tue, 09 Sep 2025 09:00:15 +0000
+Message-ID: <433312.r3200231695@nixpkgs.nixlore.dev>
+In-Reply-To: <433312@nixpkgs.nixlore.dev>
+References: <433312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433122#issuecomment-3269015849
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433312#pullrequestreview-3200231695
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ShamrockLee are you in the Nixpkgs stdenv matrix channel?
+Approved.
 
-I just joined the room. Thanks for inviting.
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
