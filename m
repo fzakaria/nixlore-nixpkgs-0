@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.6.4 -> 0.6.8
-Date: Tue, 09 Sep 2025 09:59:14 +0000
-Message-ID: <441409.merged.1757411954@nixpkgs.nixlore.dev>
-In-Reply-To: <441409@nixpkgs.nixlore.dev>
-References: <441409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoekt: 3.7.2-2-unstable-2025-08-21 -> 3.7.2-2-unstable-2025-09-02
+Date: Tue, 09 Sep 2025 09:59:25 +0000
+Message-ID: <441382.r3200591447@nixpkgs.nixlore.dev>
+In-Reply-To: <441382@nixpkgs.nixlore.dev>
+References: <441382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441409
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441382#pullrequestreview-3200591447
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78f7dfe2588887335291b263f47a104af116006d.
+Approved.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
