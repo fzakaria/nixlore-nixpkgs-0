@@ -1,17 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/limine: fails to run install script when having xen enabled
-Date: Tue, 09 Sep 2025 16:24:58 +0000
-Message-ID: <441473.c3271437026@nixpkgs.nixlore.dev>
-In-Reply-To: <441473@nixpkgs.nixlore.dev>
-References: <441473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.19.11 -> 0.21.3
+Date: Tue, 09 Sep 2025 16:29:18 +0000
+Message-ID: <441417.r3202402165@nixpkgs.nixlore.dev>
+In-Reply-To: <441417@nixpkgs.nixlore.dev>
+References: <441417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441473#issuecomment-3271437026
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441417#pullrequestreview-3202402165
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we know what's causing the issue, it's just one undefined function. 
+Approved.
 
-Expecting a PR from the xen team (fixing this not reverting).
+thanks @GaetanLepage !
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
