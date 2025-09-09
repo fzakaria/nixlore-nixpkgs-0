@@ -1,46 +1,24 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.238.1 -> 1.239.0
-Date: Tue, 09 Sep 2025 17:08:41 +0000
-Message-ID: <441517.patch.0263539380b7@nixpkgs.nixlore.dev>
-In-Reply-To: <441517@nixpkgs.nixlore.dev>
-References: <441517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: replace `systemd` with `systemdLibs`
+Date: Tue, 09 Sep 2025 17:10:04 +0000
+Message-ID: <441288.rc2334263072@nixpkgs.nixlore.dev>
+In-Reply-To: <441288.patch.178c3451771e@nixpkgs.nixlore.dev>
+References: <441288@nixpkgs.nixlore.dev> <441288.patch.178c3451771e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441517/commits/0263539380b726b1a8294d1699e3bc0c987bc3df
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441288#discussion_r2334263072
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasm-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+> @@ -170,7 +170,7 @@ stdenv.mkDerivation rec {
+>        libdbusmenu
+>        wayland
+>      ]
+> -    ++ lib.optional withTTS speechd-minimal
+> +    ++ lib.optionals withTTS [ speechd-minimal ]
 
-diff --git a/pkgs/by-name/wa/wasm-tools/package.nix b/pkgs/by-name/wa/wasm-tools/package.nix
-index 4ec43aa17725..b6fb27dee5aa 100644
---- a/pkgs/by-name/wa/wasm-tools/package.nix
-+++ b/pkgs/by-name/wa/wasm-tools/package.nix
-@@ -6,20 +6,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.238.1";
-+  version = "1.239.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-tools";
-     tag = "v${version}";
--    hash = "sha256-iQeb3MnOIKpYvEGIrEYiBoLuM4LLwKCDw7ub/dPQTxg=";
-+    hash = "sha256-XxP0T3nwhByG4wGknLVUCv38sUyFtEM7jrmVJlujohY=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
- 
--  cargoHash = "sha256-GzdxpO+QvN2QDEBZkdvDbvG+y+mEYHWzdDhH+LH3TFM=";
-+  cargoHash = "sha256-xIfTYJMVP47timzquEYEb9M8BHsj83NjgD44lbzgd+Y=";
-   cargoBuildFlags = [
-     "--package"
-     "wasm-tools"
+Is there a reason why this was changed?
+Makes more sense, so I don't think it's a problem, just seems a bit random.
