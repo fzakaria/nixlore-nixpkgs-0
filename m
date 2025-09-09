@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.jsonargparse: 4.40.2 -> 4.41.0
-Date: Tue, 09 Sep 2025 13:44:41 +0000
-Message-ID: <441470.patch.b86a67bdd4f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.jsonargparse: update changelog enty
+Date: Tue, 09 Sep 2025 13:44:42 +0000
+Message-ID: <441470.patch.9971e539cb94@nixpkgs.nixlore.dev>
 In-Reply-To: <441470@nixpkgs.nixlore.dev>
 References: <441470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441470/commits/b86a67bdd4f62de51d57742a4bcb9ea8e5bea178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441470/commits/9971e539cb94cf46f8913dda60265bd953cad938
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonargparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jsonargparse/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/jsonargparse/default.nix b/pkgs/development/python-modules/jsonargparse/default.nix
-index f1c6e76b41a3..f8071a846e86 100644
+index f8071a846e86..2171f28e2aa7 100644
 --- a/pkgs/development/python-modules/jsonargparse/default.nix
 +++ b/pkgs/development/python-modules/jsonargparse/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "jsonargparse";
--  version = "4.40.2";
-+  version = "4.41.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "omni-us";
-     repo = "jsonargparse";
-     tag = "v${version}";
--    hash = "sha256-3Zs2F46tGcvIF9UOGI/P079BZLJJyEyP9LDPRfvSk4E=";
-+    hash = "sha256-uNgtxQuAkOB651lbPPWQg0p4T8G1dgFbx/EyO/sJSjs=";
+@@ -82,7 +82,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Module to implement minimal boilerplate CLIs derived from various sources";
+     homepage = "https://github.com/omni-us/jsonargparse";
+-    changelog = "https://github.com/omni-us/jsonargparse/blob/v${version}/CHANGELOG.rst";
++    changelog = "https://github.com/omni-us/jsonargparse/blob/${src.tag}/CHANGELOG.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   build-system = [ setuptools ];
