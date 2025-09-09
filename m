@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-markdown: 3.8.0.20250809 -> 3.9.0.20250906
-Date: Tue, 09 Sep 2025 11:28:28 +0000
-Message-ID: <441273.merged.1757417308@nixpkgs.nixlore.dev>
-In-Reply-To: <441273@nixpkgs.nixlore.dev>
-References: <441273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wpa_supplicant: allow duplicate network blocks
+Date: Tue, 09 Sep 2025 11:29:21 +0000
+Message-ID: <441410.c3270262910@nixpkgs.nixlore.dev>
+In-Reply-To: <441410@nixpkgs.nixlore.dev>
+References: <441410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441273
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441410#issuecomment-3270262910
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c2bdbe4c8dd98d261542083a5ee4a942a02e96.
+Can you please stop posting these reports? nixpkgs-review is useless on a NixOS module change, it doesn't run any test.
+
+> if I use psk_nixos_test for the external password name along side the original dummy password, the tests would fail because wpa_supplicant would fail to authenticate
+
+The external password mechanism is far from well tested, it's likely you hit a bug.
+You should report this upstream.
