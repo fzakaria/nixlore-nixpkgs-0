@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crow-translate: 3.1.0 -> 4.0.2
-Date: Tue, 09 Sep 2025 18:29:10 +0000
-Message-ID: <441512.rc2334433826@nixpkgs.nixlore.dev>
-In-Reply-To: <441512.patch.c158b6865ff5@nixpkgs.nixlore.dev>
-References: <441512@nixpkgs.nixlore.dev> <441512.patch.c158b6865ff5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gale: 1.9.5 -> 1.9.6
+Date: Tue, 09 Sep 2025 18:29:11 +0000
+Message-ID: <441392.merged.1757442551@nixpkgs.nixlore.dev>
+In-Reply-To: <441392@nixpkgs.nixlore.dev>
+References: <441392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2334433826
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441392
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crow-translate/package.nix b/pkgs/by-name/cr/crow-translate/package.nix
-> @@ -5,65 +5,92 @@
-> [...]
->      gst-plugins-base
->      gst-plugins-good
->      gst-plugins-bad
-> +    gst-libav
->    ]);
-> +  postInstall = ''
-> +    # Install espeak-ng data files for PiperTTS
-> +    if [ -d "espeak_ng-install/share/espeak-ng-data" ]; then
-
-Am I right that `espeak_ng-install/share/espeak-ng-data` doesn't exist only if `WITH_PIPER_TTS=OFF`?
+Merged into master as c31ddcb0567d46dd00436596a42a91cb50bf779f.
