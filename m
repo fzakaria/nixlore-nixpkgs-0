@@ -1,37 +1,27 @@
-From: "skoove" <zie@skoove.dev>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vintagestory: 1.21.0 -> 1.21.1
-Date: Tue, 09 Sep 2025 23:47:27 +0000
-Message-ID: <441613.patch.2917a17f8585@nixpkgs.nixlore.dev>
-In-Reply-To: <441613@nixpkgs.nixlore.dev>
-References: <441613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paq: 1.1.1 -> 1.2.0
+Date: Tue, 09 Sep 2025 23:50:17 +0000
+Message-ID: <441604.c3272663312@nixpkgs.nixlore.dev>
+In-Reply-To: <441604@nixpkgs.nixlore.dev>
+References: <441604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441613/commits/2917a17f858571a074fe82c0d515c4673ece50ca
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441604#issuecomment-3272663312
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b04f942cf745f4e43ce772a692b68bdd1315524)
----
- pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index dec4ab0b33b3..51d14ea5bdc1 100644
---- a/pkgs/by-name/vi/vintagestory/package.nix
-+++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vintagestory";
--  version = "1.21.0";
-+  version = "1.21.1";
- 
-   src = fetchurl {
-     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${version}.tar.gz";
--    hash = "sha256-90YQOur7UhXxDBkGLSMnXQK7iQ6+Z8Mqx9PEG6FEXBs=";
-+    hash = "sha256-6b0IXzTawRWdm2blOpMAIDqzzv/S7O3c+5k7xOhRFvI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441604`
+Commit: `e6c2a6cd6463523cce9eb2eee41c88d77349ccac`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- paq
