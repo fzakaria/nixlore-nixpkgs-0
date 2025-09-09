@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddnet 19.3 -> 19.4
-Date: Tue, 09 Sep 2025 20:09:38 +0000
-Message-ID: <441430.merged.1757448578@nixpkgs.nixlore.dev>
-In-Reply-To: <441430@nixpkgs.nixlore.dev>
-References: <441430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytibber: 0.31.6 -> 0.32.0
+Date: Tue, 09 Sep 2025 20:10:00 +0000
+Message-ID: <441279.r3203120010@nixpkgs.nixlore.dev>
+In-Reply-To: <441279@nixpkgs.nixlore.dev>
+References: <441279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441430
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441279#pullrequestreview-3203120010
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40aa0976ec09c63e115ad6b389f5d17186da136c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
