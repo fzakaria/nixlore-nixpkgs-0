@@ -1,66 +1,28 @@
-From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kmein@posteo.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wa-crypt-tools: init at 0.1.0
-Date: Tue, 09 Sep 2025 18:59:17 +0000
-Message-ID: <441555.patch.62f279f6caea@nixpkgs.nixlore.dev>
-In-Reply-To: <441555@nixpkgs.nixlore.dev>
-References: <441555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] top-level/aliases: split into files by release
+Date: Tue, 09 Sep 2025 19:06:10 +0000
+Message-ID: <441492.c3271947027@nixpkgs.nixlore.dev>
+In-Reply-To: <441492@nixpkgs.nixlore.dev>
+References: <441492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441555/commits/62f279f6caea9fd5cb654a3a4cf20877dbc3d2b3
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441492#issuecomment-3271947027
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wa-crypt-tools/package.nix | 41 ++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/wa/wa-crypt-tools/package.nix
+> That was my first idea, too, but this will make it very annoying to backport things - the file in which you'd need to add an alias would always change. However, with this approach here, backports would use exactly the same files on both branches.
 
-diff --git a/pkgs/by-name/wa/wa-crypt-tools/package.nix b/pkgs/by-name/wa/wa-crypt-tools/package.nix
-new file mode 100644
-index 000000000000..2ab58fbb6441
---- /dev/null
-+++ b/pkgs/by-name/wa/wa-crypt-tools/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  python3Packages,
-+  lib,
-+  versionCheckHook,
-+  fetchPypi,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "wa-crypt-tools";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "wa_crypt_tools";
-+    inherit version;
-+    hash = "sha256-E/k2lKxlBxUDnfbeELHBi3sML3T+BQJ3zPHh4hGviJ4=";
-+  };
-+
-+  build-system = [
-+    python3Packages.setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    python3Packages.javaobj-py3
-+    python3Packages.pycryptodomex
-+    python3Packages.protobuf5
-+  ];
-+
-+  # The program does not provide a --version flag.
-+  dontVersionCheck = true;
-+
-+  pythonRelaxDeps = [ "protobuf" ];
-+
-+  meta = {
-+    description = "Manage WhatsApp .crypt12, .crypt14 and .crypt15 files";
-+    mainProgram = "wadecrypt";
-+    homepage = "https://github.com/ElDavoo/wa-crypt-tools";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ kmein ];
-+  };
-+}
+Usually you shouldn’t be backporting an alias like that, though? Like, for instance, we should *not* backport an alias that adds a warning to a stable branch. For things like renames, it actually makes sense to have an “aliases added in 25.11” file on the 25.05 branch, that explicitly *omits* the warning on 25.05, because the release is lower than when the deprecation period started.
+
+> Another approach entirely: If we provide the various `mkAlias` functions discussed in #441108, then maybe aliases should just be in `by-name` as:
+> 
+> ```nix
+> { mkRenameAlias, renamed-package }:
+> mkRenameAlias "25.11" renamed-package
+> ```
+
+With my idea, they’d be under `__aliases`, not the top level, so I guess we’d need an `aliases-by-name` type thing? It would be nice for avoiding merge conflicts, at least (see also: release notes).
+
+You actually want to use a string for the rename, because the warning/`throw` should tell people the attribute path, and you can’t infer that from the package value in the general case.
