@@ -1,119 +1,57 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chezmoi: 2.64.0 -> 2.65.0
-Date: Tue, 09 Sep 2025 18:32:50 +0000
-Message-ID: <441547.patch.f043d4e4ffae@nixpkgs.nixlore.dev>
-In-Reply-To: <441547@nixpkgs.nixlore.dev>
-References: <441547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mitmproxy-macos: reuse meta attribute from mitmproxy-rs
+Date: Tue, 09 Sep 2025 18:33:03 +0000
+Message-ID: <441548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441547/commits/f043d4e4ffae1619f773c871cbf8b18ce1310759
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441548
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chezmoi/package.nix | 89 ++++++++++++++---------------
- 1 file changed, 43 insertions(+), 46 deletions(-)
+Similar to mitmproxy-linux subpackage let's reuse changelog,license,maintainers.
 
-diff --git a/pkgs/by-name/ch/chezmoi/package.nix b/pkgs/by-name/ch/chezmoi/package.nix
-index 9a76c0b696ee..d179311b21cd 100644
---- a/pkgs/by-name/ch/chezmoi/package.nix
-+++ b/pkgs/by-name/ch/chezmoi/package.nix
-@@ -1,53 +1,50 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo125Module,
-   fetchFromGitHub,
-   installShellFiles,
- }:
- 
--let
--  argset = {
--    pname = "chezmoi";
--    version = "2.64.0";
--
--    src = fetchFromGitHub {
--      owner = "twpayne";
--      repo = "chezmoi";
--      rev = "v${argset.version}";
--      hash = "sha256-MiIZfT2ax5LszSboXOtDp0hOpOJ8gXqeBTXyoacl+BY=";
--    };
--
--    vendorHash = "sha256-LVq++K5ElXeArEpXLnSxg+8D9XJoXCHozOPeJrFbDRE=";
--
--    nativeBuildInputs = [
--      installShellFiles
--    ];
--
--    ldflags = [
--      "-s"
--      "-w"
--      "-X main.version=${argset.version}"
--      "-X main.builtBy=nixpkgs"
--    ];
--
--    doCheck = false;
--
--    postInstall = ''
--      installShellCompletion --bash --name chezmoi.bash completions/chezmoi-completion.bash
--      installShellCompletion --fish completions/chezmoi.fish
--      installShellCompletion --zsh completions/chezmoi.zsh
--    '';
--
--    subPackages = [ "." ];
--
--    meta = {
--      homepage = "https://www.chezmoi.io/";
--      description = "Manage your dotfiles across multiple machines, securely";
--      changelog = "https://github.com/twpayne/chezmoi/releases/tag/${argset.src.rev}";
--      license = lib.licenses.mit;
--      mainProgram = "chezmoi";
--      maintainers = with lib.maintainers; [ ];
--    };
-+buildGo125Module (finalAttrs: {
-+  pname = "chezmoi";
-+  version = "2.65.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "twpayne";
-+    repo = "chezmoi";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-neUltKkmNUtTajTwfWIIM9sJfDSXuAqJT3uLq6vR5NE=";
-+  };
-+
-+  vendorHash = "sha256-NQ7k9bydAJDOGRX3bvRGkX5FuU8Va1IjUa6h0JEiLzo=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  subPackages = [ "." ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+    "-X main.builtBy=nixpkgs"
-+  ];
-+
-+  doCheck = false;
-+
-+  postInstall = ''
-+    installShellCompletion --bash --name chezmoi.bash completions/chezmoi-completion.bash
-+    installShellCompletion --fish completions/chezmoi.fish
-+    installShellCompletion --zsh completions/chezmoi.zsh
-+  '';
-+
-+  meta = {
-+    description = "Manage your dotfiles across multiple machines, securely";
-+    homepage = "https://www.chezmoi.io/";
-+    changelog = "https://github.com/twpayne/chezmoi/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-+    mainProgram = "chezmoi";
-   };
--in
--buildGoModule argset
-+})
+Effective change is removing myself from mitmproxy-macos maintainers, I haven't been involved or contributing a lot since a while ago. At the same time there is activity supported by current mitmproxy-rs maintainers and just documenting it sounds fair.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441548
+base-commit: 3d7287b584a45c35602fe52fdb2c6a8f121e38ec
