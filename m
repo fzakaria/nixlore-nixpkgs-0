@@ -1,57 +1,31 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/canaille: remove HTTP header X-XSS-Protection
-Date: Tue, 09 Sep 2025 12:32:24 +0000
-Message-ID: <441451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/canaille: remove HTTP header X-XSS-Protection
+Date: Tue, 09 Sep 2025 12:32:25 +0000
+Message-ID: <441451.patch.301e5cca9cd6@nixpkgs.nixlore.dev>
+In-Reply-To: <441451@nixpkgs.nixlore.dev>
+References: <441451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441451/commits/301e5cca9cd670aacfca1c9df0babfd6c37e1bf9
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Addresses https://github.com/NixOS/nixpkgs/issues/438800
-
-Canaille is broken on nixos-unstable (I'm working on a fix), but I tested the change by backporting it to 25.05.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/security/canaille.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441451
-base-commit: 2cee23fbbff250f3b156853fc6090c2e7c990f9e
+diff --git a/nixos/modules/services/security/canaille.nix b/nixos/modules/services/security/canaille.nix
+index c550e955adb7..cda274012743 100644
+--- a/nixos/modules/services/security/canaille.nix
++++ b/nixos/modules/services/security/canaille.nix
+@@ -349,7 +349,6 @@ in
+ 
+         add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+         add_header X-Frame-Options                      "SAMEORIGIN"    always;
+-        add_header X-XSS-Protection                     "1; mode=block" always;
+         add_header X-Content-Type-Options               "nosniff"       always;
+         add_header Referrer-Policy                      "same-origin"   always;
+       '';
