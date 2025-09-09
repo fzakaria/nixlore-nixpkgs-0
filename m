@@ -1,42 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] habitat: 1.6.1244 -> 1.6.1245
-Date: Tue, 09 Sep 2025 17:17:49 +0000
-Message-ID: <441521.patch.6a2bfdf02a2f@nixpkgs.nixlore.dev>
-In-Reply-To: <441521@nixpkgs.nixlore.dev>
-References: <441521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] zipline: 4.3.0 -> 4.3.1
+Date: Tue, 09 Sep 2025 17:18:06 +0000
+Message-ID: <441515.c3271619743@nixpkgs.nixlore.dev>
+In-Reply-To: <441515@nixpkgs.nixlore.dev>
+References: <441515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441521/commits/6a2bfdf02a2fa8dc837b832e23490e14c7f0c857
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441515#issuecomment-3271619743
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/habitat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/habitat/package.nix b/pkgs/by-name/ha/habitat/package.nix
-index d43f99862d36..882ec4cbe1df 100644
---- a/pkgs/by-name/ha/habitat/package.nix
-+++ b/pkgs/by-name/ha/habitat/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "habitat";
--  version = "1.6.1244";
-+  version = "1.6.1245";
- 
-   src = fetchFromGitHub {
-     owner = "habitat-sh";
-     repo = "habitat";
-     rev = version;
--    hash = "sha256-BNrBhDNR8sIafC9mgfL+1Q8c6BbjpFgLBElusydY/2o=";
-+    hash = "sha256-n2ylJSCXPnnPHadfZaRS/3vxtnvkXhiTzCyObK7hmEk=";
-   };
- 
--  cargoHash = "sha256-U4m3KzlU7XambNdwsdFuI5QPv2Fkm7Dwe264SRdHLak=";
-+  cargoHash = "sha256-JMIAHupv3da71j5ID5ZR0mD7ZLLj4ktIs0aQrdWi3jU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 441515 -a zipline.tests`
+Commit: [`4cfb1f0de6712941d6cde2a8c9c3a454cdaaa19c`](https://github.com/NixOS/nixpkgs/commit/4cfb1f0de6712941d6cde2a8c9c3a454cdaaa19c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4cfb1f0de6712941d6cde2a8c9c3a454cdaaa19c..pull/441515/head))
+Merge: [`f99f70fc9876cffcbbce97d8de62f3bddf9a561a`](https://github.com/NixOS/nixpkgs/commit/f99f70fc9876cffcbbce97d8de62f3bddf9a561a)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17590150921
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-441515-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/2m750rg74vxvjh4vq0l5x0flb0diy08v-zipline-4.3.1 \
+  /nix/store/ij0z71ch22dc6al09za0vxqx8hawxqz8-vm-test-run-zipline
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-441515-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/vd0ah5ilkc5072nb5a1wyj5lkyvdbz6g-zipline-4.3.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zipline
+- zipline.tests.zipline
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zipline
+
+  :grey_question: 1 package not supported by the current system:
+
+- zipline.tests.zipline
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
