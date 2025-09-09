@@ -1,58 +1,51 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tests.haskell.ghcWithPackages: verify -fllvm works with useLLVM
-Date: Tue, 09 Sep 2025 13:47:28 +0000
-Message-ID: <441471.patch.d1bc568af243@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tests.haskell.ghcWithPackages.regression-224542: make cross aware
+Date: Tue, 09 Sep 2025 13:47:29 +0000
+Message-ID: <441471.patch.49ac23d75d42@nixpkgs.nixlore.dev>
 In-Reply-To: <441471@nixpkgs.nixlore.dev>
 References: <441471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441471/commits/d1bc568af24346f8af5d50277c58679c9e40c71c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441471/commits/49ac23d75d420c9f9d27dcfbeb30971f1a760de4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this test also succeeds in pkgsCross though using a stdenv
-with cc is crucial, since its setup hooks are required for -lgmp to work.
+Obviously, we can't run GHCi of a cross-compiler, but respecting targetPrefix
+will give a more helpful error message:
 
-Maybe this is something we should look at for GHC again, maybe we can
-add extra entries to the package db, so it passes the necessary -L flags
-by itself?
+    <command line>: not built for interactive use
 ---
- pkgs/test/haskell/ghcWithPackages/default.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/test/haskell/ghcWithPackages/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/test/haskell/ghcWithPackages/default.nix b/pkgs/test/haskell/ghcWithPackages/default.nix
-index c31721b9531e..e1140ae0b482 100644
+index e1140ae0b482..aedcac0d2c91 100644
 --- a/pkgs/test/haskell/ghcWithPackages/default.nix
 +++ b/pkgs/test/haskell/ghcWithPackages/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   runCommand,
-+  runCommandCC,
-   haskellPackages,
- }:
+@@ -22,16 +22,19 @@ lib.recurseIntoAttrs {
  
-@@ -45,4 +46,21 @@ lib.recurseIntoAttrs {
- 
-         touch $out
-       '';
-+
-+  use-llvm =
+   # See: https://github.com/NixOS/nixpkgs/pull/224542
+   regression-224542 =
 +    let
-+      ghc = (haskellPackages.ghcWithPackages.override { useLLVM = true; }) (_: [ ]);
++      ghc = haskellPackages.ghcWithPackages (hsPkgs: [
++        hsPkgs.hspec
++      ]);
 +    in
-+    runCommandCC "ghc-with-packages-use-llvm"
-+      {
-+        nativeBuildInputs = [ ghc ];
-+      }
-+      ''
-+        echo 'main = pure ()' > test.hs
-+        # -ddump-llvm is unnecessary, but nice for visual feedback in the build log
-+        ${ghc.targetPrefix}ghc --make -fllvm -keep-llvm-files -ddump-llvm test.hs
-+        # Did we actually use the LLVM backend?
-+        test -f test.ll
-+        touch $out
-+      '';
- }
+     runCommand "regression-224542"
+       {
+-        buildInputs = [
+-          (haskellPackages.ghcWithPackages (hsPkgs: [
+-            hsPkgs.hspec
+-          ]))
++        nativeBuildInputs = [
++          ghc
+         ];
+       }
+       ''
+-        ghc --interactive \
++        ${ghc.targetPrefix}ghc --interactive \
+           -Werror=unrecognised-warning-flags \
+           -Werror=missed-extra-shared-lib \
+           2>&1 \
