@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sillytavern: 1.13.2 -> 1.13.3
-Date: Tue, 09 Sep 2025 15:52:47 +0000
-Message-ID: <436854.c3271328176@nixpkgs.nixlore.dev>
-In-Reply-To: <436854@nixpkgs.nixlore.dev>
-References: <436854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: init at 0.1.6
+Date: Tue, 09 Sep 2025 15:56:14 +0000
+Message-ID: <436754.c3271338620@nixpkgs.nixlore.dev>
+In-Reply-To: <436754@nixpkgs.nixlore.dev>
+References: <436754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436854#issuecomment-3271328176
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436754#issuecomment-3271338620
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@marcusramberg I think this PR is ready for review. `nixpkgs-review` passes on linux, but fails on darwin. On darwin and linux, `nix-build -A prek .` passes.
