@@ -1,26 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] limine: disable zerocallusedregs on loongarch64/riscv64
-Date: Tue, 09 Sep 2025 12:32:26 +0000
-Message-ID: <441249.rc2333384975@nixpkgs.nixlore.dev>
-In-Reply-To: <441249.rc2333249621@nixpkgs.nixlore.dev>
-References: <441249@nixpkgs.nixlore.dev> <441249.rc2333249621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: add converted OpenVINO SSDLite MobileNetV2 model
+Date: Tue, 09 Sep 2025 12:32:48 +0000
+Message-ID: <441384.c3270515016@nixpkgs.nixlore.dev>
+In-Reply-To: <441384@nixpkgs.nixlore.dev>
+References: <441384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441249#discussion_r2333384975
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441384#issuecomment-3270515016
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-> @@ -23,6 +23,13 @@ let
->      || (if targets == [ ] then stdenv.hostPlatform.isx86_64 else (builtins.elem "x86_64" targets))
->      || enableAll;
->  
-> +  missingZerocallusedregs =
-> +    (
-> +      if targets == [ ] then stdenv.hostPlatform.isLoongArch64 else (builtins.elem "loongarch64" targets)
-> +    )
-> +    || (if targets == [ ] then stdenv.hostPlatform.isRiscV64 else (builtins.elem "riscv64" targets))
-
-How about we introduce `inherit (stdenv) hostPlatform;` and `hasTarget = target: builtins.elem target targets;`?
+Yeah, so this looks like AI generated slob to me. I sent a PR with what is probably the correct conversion method.
