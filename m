@@ -1,27 +1,34 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lazyjj: cleanup, 0.5.0 -> 0.6.0
-Date: Tue, 09 Sep 2025 21:42:18 +0000
-Message-ID: <441579.rc2334882505@nixpkgs.nixlore.dev>
-In-Reply-To: <441579.patch.165dbafc0d1b@nixpkgs.nixlore.dev>
-References: <441579@nixpkgs.nixlore.dev> <441579.patch.165dbafc0d1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.kantoku: init at 0.18.3, python313Packages.bentoml: 1.4.19 -> 1.4.23
+Date: Tue, 09 Sep 2025 21:49:12 +0000
+Message-ID: <441568.rc2334895865@nixpkgs.nixlore.dev>
+In-Reply-To: <441568.patch.bd56cefe0df1@nixpkgs.nixlore.dev>
+References: <441568@nixpkgs.nixlore.dev> <441568.patch.bd56cefe0df1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441579#discussion_r2334882505
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441568#discussion_r2334895865
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lazyjj/package.nix b/pkgs/by-name/la/lazyjj/package.nix
-> @@ -1,41 +1,51 @@
+> diff --git a/pkgs/development/python-modules/kantoku/default.nix b/pkgs/development/python-modules/kantoku/default.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> -
-> -  passthru.tests.version = testers.testVersion { package = lazyjj; };
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
+> +  nativeBuildInputs = [
+> +    gevent
+> +    mock
+> +    pytest-cov-stub
+> +    pytestCheckHook
+> +    pyyaml
 > +  ];
-> +  versionCheckProgramArg = "--version";
-> +  # TODO: re-enable when updating to the next stable version
-> +  doInstallCheck = false;
+> +
 
-so the tests don't pass, even after switching to the pre-release rev? :/
+```suggestion
+    pyyaml
+  ];
+
+  nativeCheckInputs = [ pytestCheckHook ];
+```
+
+Please use the test runner with the `nativeCheckInputs` attribute.
