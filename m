@@ -1,15 +1,15 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: mark as broken
-Date: Mon, 08 Sep 2025 19:20:09 +0000
-Message-ID: <437151.closed.1757359209@nixpkgs.nixlore.dev>
-In-Reply-To: <437151@nixpkgs.nixlore.dev>
-References: <437151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis+qgis-ltr: fix top level package pname
+Date: Tue, 09 Sep 2025 07:47:33 +0000
+Message-ID: <437112.c3269362460@nixpkgs.nixlore.dev>
+In-Reply-To: <437112@nixpkgs.nixlore.dev>
+References: <437112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437151
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437112#issuecomment-3269362460
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yup LGTM! Thanks :-)
