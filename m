@@ -1,15 +1,21 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunwind: 1.8.2 -> 1.8.3
-Date: Tue, 09 Sep 2025 11:54:03 +0000
-Message-ID: <440237.merged.1757418843@nixpkgs.nixlore.dev>
-In-Reply-To: <440237@nixpkgs.nixlore.dev>
-References: <440237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsLLVM.linuxPackages: kernel module fixes
+Date: Tue, 09 Sep 2025 12:16:11 +0000
+Message-ID: <440075.r3201224022@nixpkgs.nixlore.dev>
+In-Reply-To: <440075@nixpkgs.nixlore.dev>
+References: <440075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440237
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440075#pullrequestreview-3201224022
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d6829e974681b189aea1f4243222522842a88af4.
+Approved.
+
+Considering nvidia-settings and nvidia-persistenced can be disabled by options, it seems to me plausible to fix them in another PR.
+
+I have users using nvidia from this PR without issues.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
