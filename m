@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "f0rdprefect" <f0rdprefect@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdk-sdk: 0.33.1 -> 0.34.0
-Date: Tue, 09 Sep 2025 12:54:08 +0000
-Message-ID: <439104.merged.1757422448@nixpkgs.nixlore.dev>
-In-Reply-To: <439104@nixpkgs.nixlore.dev>
-References: <439104@nixpkgs.nixlore.dev>
+Subject: Re: ptouch-driver: wrong values in generated PPDs
+Date: Tue, 09 Sep 2025 16:51:11 +0000
+Message-ID: <439287.c3271519492@nixpkgs.nixlore.dev>
+In-Reply-To: <439287@nixpkgs.nixlore.dev>
+References: <439287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439104
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439287#issuecomment-3271519492
+X-GitHub-Login: f0rdprefect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5019bc43503703f1d8829904fa9819582b79af3d.
+I would try and see if the Tarball gives a different result and based on that file a bug upstream or look closer...
