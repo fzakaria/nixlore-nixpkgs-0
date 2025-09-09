@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "smissingham" <smissingham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blurhash: 1.1.4 -> 1.1.5
-Date: Tue, 09 Sep 2025 18:37:33 +0000
-Message-ID: <441223.merged.1757443053@nixpkgs.nixlore.dev>
-In-Reply-To: <441223@nixpkgs.nixlore.dev>
-References: <441223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Vscode extensions
+Date: Tue, 09 Sep 2025 18:38:55 +0000
+Message-ID: <441298.rc2334453615@nixpkgs.nixlore.dev>
+In-Reply-To: <441298.rc2331331638@nixpkgs.nixlore.dev>
+References: <441298@nixpkgs.nixlore.dev> <441298.rc2331331638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441223
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441298#discussion_r2334453615
+X-GitHub-Login: smissingham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7814af8f2e8a702956dd20f05fb8e6c86594367.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1084,6 +1084,19 @@ let
+>          };
+>        };
+>  
+> +      congyiwu.vscode-jupytext = buildVscodeMarketplaceExtension {
+
+Done. Also added some more meta per the README requests, thx for the link
