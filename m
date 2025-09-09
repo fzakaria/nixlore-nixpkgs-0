@@ -1,17 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate: add converted OpenVINO SSDLite MobileNetV2 model
-Date: Tue, 09 Sep 2025 10:38:38 +0000
-Message-ID: <441384.c3270070607@nixpkgs.nixlore.dev>
-In-Reply-To: <441384@nixpkgs.nixlore.dev>
-References: <441384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] firebird_3: 3.0.12 -> 3.0.13
+Date: Tue, 09 Sep 2025 10:39:22 +0000
+Message-ID: <441419.c3270073440@nixpkgs.nixlore.dev>
+In-Reply-To: <441419@nixpkgs.nixlore.dev>
+References: <441419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441384#issuecomment-3270070607
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441419#issuecomment-3270073440
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mweinelt I've tested this change with Frigate 0.15.2 on stable, because with Frigate 0.16.0 on unstable I'm not able to login (neither on existing nor fresh installations), which is probably an issue with the nixpkgs service or package, because I don't see any issues for Frigate itself.
+## `nixpkgs-review` result
 
-The unstable package also requires the unstable module and I assume that's what you missed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441419`
+Commit: `339d62782656f03e02edbe31d8c4a184e48a442f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- fileshelter
+- firebird (firebird_4)
+- firebird_3
+- flamerobin
+- lms
+- wt (wt4)
