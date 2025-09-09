@@ -1,25 +1,28 @@
-From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solana-cli: 1.18.26 -> 2.3.8
-Date: Tue, 09 Sep 2025 12:36:46 +0000
-Message-ID: <440865.rc2333400627@nixpkgs.nixlore.dev>
-In-Reply-To: <440865.rc2328925643@nixpkgs.nixlore.dev>
-References: <440865@nixpkgs.nixlore.dev> <440865.rc2328925643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] oxidized: fix ssh support
+Date: Tue, 09 Sep 2025 12:50:02 +0000
+Message-ID: <440925.rc2333454139@nixpkgs.nixlore.dev>
+In-Reply-To: <440925.rc2330211339@nixpkgs.nixlore.dev>
+References: <440925@nixpkgs.nixlore.dev> <440925.rc2330211339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440865#discussion_r2333400627
-X-GitHub-Login: JacoMalan1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440925#discussion_r2333454139
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
-> @@ -36,37 +38,26 @@
->    ],
->  }:
->  let
-> -  version = "1.18.26";
-> -  hash = "sha256-sJ0Zn5GMi64/S8zqomL/dYRVW8SOQWsP+bpcdatJC0A=";
-> -  rocksdb = rocksdb_8_3;
-> +  version = "3.0.0";
+> diff --git a/pkgs/by-name/ox/oxidized/package.nix b/pkgs/by-name/ox/oxidized/package.nix
+> @@ -16,14 +27,58 @@ bundlerApp {
+>      "oxs"
+>    ];
+>  
+> -  passthru.updateScript = bundlerUpdateScript "oxidized";
+> +  gemConfig = {
 
-Done
+Hi, 
+
+I've been wondering for several weeks what the best method was to fix the problem. So i found this solution. 
+Thank you a lot for sharing your solution. 
+
+Best Regards
