@@ -1,120 +1,86 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vips: 8.16.1 -> 8.17.1
-Date: Tue, 09 Sep 2025 00:35:12 +0000
-Message-ID: <441343.patch.e424a2978d0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] immich: 1.140.1 -> 1.142.0
+Date: Tue, 09 Sep 2025 00:35:13 +0000
+Message-ID: <441343.patch.5456b77d6c28@nixpkgs.nixlore.dev>
 In-Reply-To: <441343@nixpkgs.nixlore.dev>
 References: <441343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441343/commits/e424a2978d0e43e78a21823b00a0d4269cce71ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441343/commits/5456b77d6c28c848d394b2a1c2164ce19de5ec95
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libvips/libvips/compare/refs/tags/v8.16.1...refs/tags/v8.17.1
+Diff: https://github.com/immich-app/immich/compare/v1.140.1...v1.142.0
 
-Changelog: https://github.com/libvips/libvips/blob/refs/tags/v8.17.1/ChangeLog
+Changelog: https://github.com/immich-app/immich/releases/tag/v1.141.1
+           https://github.com/immich-app/immich/releases/tag/v1.142.0
 ---
- pkgs/by-name/vi/vips/package.nix | 28 ++++++++++++++++++----------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ pkgs/by-name/im/immich-cli/package.nix |  2 +-
+ pkgs/by-name/im/immich/package.nix     | 12 ++++--------
+ 2 files changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
-index 71fdca158aa0..58fd0b0a1607 100644
---- a/pkgs/by-name/vi/vips/package.nix
-+++ b/pkgs/by-name/vi/vips/package.nix
-@@ -5,8 +5,8 @@
+diff --git a/pkgs/by-name/im/immich-cli/package.nix b/pkgs/by-name/im/immich-cli/package.nix
+index 092f2a9fe1ad..1214221f6e48 100644
+--- a/pkgs/by-name/im/immich-cli/package.nix
++++ b/pkgs/by-name/im/immich-cli/package.nix
+@@ -12,7 +12,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "immich-cli";
+-  version = "2.2.86";
++  version = "2.2.89";
+   inherit (immich) src pnpmDeps;
  
-   # Native build inputs
-   docbook-xsl-nons,
-+  gi-docgen,
-   gobject-introspection,
--  gtk-doc,
-   meson,
-   ninja,
-   pkg-config,
-@@ -52,7 +52,7 @@
+   postPatch = ''
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index 5fd4926b2caa..7cbd38cb7945 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -34,7 +34,7 @@
+ }:
+ let
+   pnpm = pnpm_10;
+-  version = "1.140.1";
++  version = "1.142.0";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vips";
--  version = "8.16.1";
-+  version = "8.17.1";
+   esbuild' = buildPackages.esbuild.override {
+     buildGoModule =
+@@ -108,14 +108,14 @@ let
+     owner = "immich-app";
+     repo = "immich";
+     tag = "v${version}";
+-    hash = "sha256-Bo9wFP0u39aoaNjc8K4Im3HRGZR/TLrDB7+UDAhV1xA=";
++    hash = "sha256-0nStZuSnb8tJ0+Y247MHitmMURl8vTuPLAhUm+OHctE=";
+   };
  
-   outputs = [
-     "bin"
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libvips";
-     repo = "libvips";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F2ymfvqwuCtNtFIOLgXvqRWATSMaeV7EQKYyQalCNfc=";
-+    hash = "sha256-Sc2BWdQIgL/dI0zfbEQVCs3+1QBrLE7BsE3uFHe9C/c=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
-@@ -74,6 +74,10 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = pnpm.fetchDeps {
+     pname = "immich";
+     inherit version src;
+     fetcherVersion = 2;
+-    hash = "sha256-DIcUKuU+ToRh/kSLcs4ZEHy7zhFir2nlbRx+/kMagrA=";
++    hash = "sha256-aYG5SpFZxhbz32YAdP39RYwn2GV+mFWhddd4IFuPuz8=";
+   };
+ 
+   web = stdenv.mkDerivation {
+@@ -146,10 +146,6 @@ let
+       runHook postInstall
      '';
    };
- 
-+  postPatch = ''
-+    patchShebangs .
-+  '';
-+
-   nativeBuildInputs = [
-     docbook-xsl-nons
-     gobject-introspection
-@@ -82,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-   ]
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) [
--    gtk-doc
-+    gi-docgen
+-
+-  vips' = vips.overrideAttrs (prev: {
+-    mesonFlags = prev.mesonFlags ++ [ "-Dtiff=disabled" ];
+-  });
+ in
+ stdenv.mkDerivation {
+   pname = "immich";
+@@ -186,7 +182,7 @@ stdenv.mkDerivation {
+     pango
+     pixman
+     # Required for sharp
+-    vips'
++    vips
    ];
  
-   buildInputs = [
-@@ -128,10 +132,14 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonEnable "introspection" withIntrospection)
-   ]
-   ++ lib.optional (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) (
--    lib.mesonBool "gtk_doc" true
-+    lib.mesonBool "docs" true
-   )
-   ++ lib.optional (imagemagick == null) (lib.mesonEnable "magick" false);
- 
-+  postFixup = ''
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
-+
-   passthru = {
-     tests = {
-       pkg-config = testers.hasPkgConfigModules {
-@@ -145,17 +153,17 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = nix-update-script {
-       extraArgs = [
-         "--version-regex"
--        "v([0-9.]+)"
-+        "^v([0-9.]+)$"
-       ];
-     };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     changelog = "https://github.com/libvips/libvips/blob/${finalAttrs.src.rev}/ChangeLog";
-     homepage = "https://www.libvips.org/";
-     description = "Image processing system for large images";
--    license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [
-+    license = lib.licenses.lgpl2Plus;
-+    maintainers = with lib.maintainers; [
-       kovirobi
-       anthonyroussel
-     ];
-@@ -163,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "vips"
-       "vips-cpp"
-     ];
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
-     mainProgram = "vips";
-   };
- })
+   env.SHARP_FORCE_GLOBAL_LIBVIPS = 1;
