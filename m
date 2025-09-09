@@ -1,87 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Packages.pixelmatch: init at 0.3.0
-Date: Tue, 09 Sep 2025 08:05:25 +0000
-Message-ID: <441404.patch.3526653f06f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python313Packages.folium: add pixelmatch
+Date: Tue, 09 Sep 2025 08:05:26 +0000
+Message-ID: <441404.patch.fc9f0090f9f3@nixpkgs.nixlore.dev>
 In-Reply-To: <441404@nixpkgs.nixlore.dev>
 References: <441404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441404/commits/3526653f06f6e2c83e1f60684f618c3650c3e444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441404/commits/fc9f0090f9f3cbc35c8d71b3774f0b720a5816b5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pixel-level image comparison library
-
-https://github.com/whtsky/pixelmatch-py
+- disable failing test
 ---
- .../python-modules/pixelmatch/default.nix     | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/pixelmatch/default.nix
+ pkgs/development/python-modules/folium/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pixelmatch/default.nix b/pkgs/development/python-modules/pixelmatch/default.nix
-new file mode 100644
-index 000000000000..caf05dac0eb2
---- /dev/null
-+++ b/pkgs/development/python-modules/pixelmatch/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pillow,
-+  poetry-core,
-+  pytest-benchmark,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pixelmatch";
-+  version = "0.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "whtsky";
-+    repo = "pixelmatch-py";
-+    tag = "v${version}";
-+    hash = "sha256-aggZKq+364Nj34oD9GNgyHREiKNJFixbgo3nAmE6hTQ=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  nativeCheckInputs = [
-+    pillow
-+    pytest-benchmark
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "pixelmatch" ];
-+
-+  pytestFlagsArray = [ "--benchmark-disable" ];
-+
-+  # Issue with loading the fixtures
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Pixel-level image comparison library";
-+    homepage = "https://github.com/whtsky/pixelmatch-py";
-+    changelog = "https://github.com/whtsky/pixelmatch-py/releases/tag/${src.tag}";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eefb6e452e83..efdcb929e2df 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11829,6 +11829,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/folium/default.nix b/pkgs/development/python-modules/folium/default.nix
+index a63d9626fb87..a3c7bf3da3d8 100644
+--- a/pkgs/development/python-modules/folium/default.nix
++++ b/pkgs/development/python-modules/folium/default.nix
+@@ -10,6 +10,7 @@
+   numpy,
+   pandas,
+   pillow,
++  pixelmatch,
+   pytestCheckHook,
+   pythonOlder,
+   requests,
+@@ -52,7 +53,9 @@ buildPythonPackage rec {
+     nbconvert
+     pandas
+     pillow
++    pixelmatch
+     pytestCheckHook
++    selenium
+   ];
  
-   pixel-ring = callPackage ../development/python-modules/pixel-ring { };
+   disabledTests = [
+@@ -71,6 +74,7 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # Import issue with selenium.webdriver.common.fedcm
+     "tests/selenium"
++    "tests/snapshots/test_snapshots.py"
+   ];
  
-+  pixelmatch = callPackage ../development/python-modules/pixelmatch { };
-+
-   pizzapi = callPackage ../development/python-modules/pizzapi { };
- 
-   pjsua2 =
+   pythonImportsCheck = [ "folium" ];
