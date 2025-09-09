@@ -1,34 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "pathob" <pathob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kdePackages.marble: unsplit outputs
-Date: Tue, 09 Sep 2025 10:42:57 +0000
-Message-ID: <441425.patch.483208ee9c45@nixpkgs.nixlore.dev>
-In-Reply-To: <441425@nixpkgs.nixlore.dev>
-References: <441425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: add converted OpenVINO SSDLite MobileNetV2 model
+Date: Tue, 09 Sep 2025 10:43:37 +0000
+Message-ID: <441384.c3270089492@nixpkgs.nixlore.dev>
+In-Reply-To: <441384@nixpkgs.nixlore.dev>
+References: <441384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441425/commits/483208ee9c4584b0fdc2a53f7c39b1601e36cd7e
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441384#issuecomment-3270089492
+X-GitHub-Login: pathob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is kind of a hack but OK for now.
----
- pkgs/kde/gear/marble/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> Nice work. I think we should factor it out into a dedicated package and also not inline the python code for maintainability.
+> 
+> Ideally we could make this opt-in for openvino users that way. The way frigate bundles things upstream is honestly a bit annoying.
 
-diff --git a/pkgs/kde/gear/marble/default.nix b/pkgs/kde/gear/marble/default.nix
-index 9c3723815d51..797868c5fc26 100644
---- a/pkgs/kde/gear/marble/default.nix
-+++ b/pkgs/kde/gear/marble/default.nix
-@@ -21,6 +21,10 @@
- mkKdeDerivation {
-   pname = "marble";
- 
-+  # breaks with split outputs
-+  # FIXME: track this down
-+  outputs = [ "out" ];
-+
-   extraNativeBuildInputs = [
-     perl
-     pkg-config
+As I said, unfortunately it's not working. And I don't find any documentation how to replace the old API's with the new ones :(
