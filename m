@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: allow setuptools_rust 1.12
-Date: Tue, 09 Sep 2025 19:20:26 +0000
-Message-ID: <441513.merged.1757445626@nixpkgs.nixlore.dev>
-In-Reply-To: <441513@nixpkgs.nixlore.dev>
-References: <441513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2025-07-23T15-54-02Z -> 2025-09-07T16-13-09Z
+Date: Tue, 09 Sep 2025 19:23:29 +0000
+Message-ID: <441336.c3271995961@nixpkgs.nixlore.dev>
+In-Reply-To: <441336@nixpkgs.nixlore.dev>
+References: <441336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441513
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441336#issuecomment-3271995961
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 1e8549025a81572bee9d1519b5382b7415ca59d8.
+> > since this triggers numerous rebuilds, consider rebasing on `staging` and switch the PR to it in Github WebUI as well
+> 
+> but the previous pull request goes to the master branch. #439429
+
+This was my mistake. I think staging is the right place now that arrow-cpp depends on minio.
