@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] talosctl: 1.10.7 -> 1.11.0
-Date: Tue, 09 Sep 2025 16:39:23 +0000
-Message-ID: <440870.merged.1757435963@nixpkgs.nixlore.dev>
-In-Reply-To: <440870@nixpkgs.nixlore.dev>
-References: <440870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cirrus-cli: 0.150.0 -> 0.153.3
+Date: Tue, 09 Sep 2025 17:34:24 +0000
+Message-ID: <440804.c3271676115@nixpkgs.nixlore.dev>
+In-Reply-To: <440804@nixpkgs.nixlore.dev>
+References: <440804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440870
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440804#issuecomment-3271676115
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46d02bfd84a573f06473895358b50ea09b1d28c9.
+@NixOS/nixpkgs-merge-bot merge
