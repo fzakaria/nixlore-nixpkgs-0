@@ -1,17 +1,17 @@
-From: "clarkadamp" <clarkadamp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/sqm: Add smart queue management scripts
-Date: Mon, 08 Sep 2025 22:52:57 +0000
-Message-ID: <438127.c3268279871@nixpkgs.nixlore.dev>
-In-Reply-To: <438127@nixpkgs.nixlore.dev>
-References: <438127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] fix geph compilation issue and update to v0.2.82
+Date: Tue, 09 Sep 2025 03:02:31 +0000
+Message-ID: <438248.c3268683094@nixpkgs.nixlore.dev>
+In-Reply-To: <438248@nixpkgs.nixlore.dev>
+References: <438248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438127#issuecomment-3268279871
-X-GitHub-Login: clarkadamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438248#issuecomment-3268683094
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the next steps here?  The `x86_64-darwin` have been queued for 2 weeks now.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This is my first non-trivial contribution, so maybe I am missing something.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5849
