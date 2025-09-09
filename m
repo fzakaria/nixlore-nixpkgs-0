@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: enable hardware video decode & improve wayland experience.
-Date: Tue, 09 Sep 2025 08:32:51 +0000
-Message-ID: <432832.c3269520257@nixpkgs.nixlore.dev>
-In-Reply-To: <432832@nixpkgs.nixlore.dev>
-References: <432832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdbm: 1.25 -> 1.26
+Date: Tue, 09 Sep 2025 20:34:28 +0000
+Message-ID: <432586.r3203196282@nixpkgs.nixlore.dev>
+In-Reply-To: <432586@nixpkgs.nixlore.dev>
+References: <432586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432832#issuecomment-3269520257
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432586#pullrequestreview-3203196282
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cursor-tool` file is a elf
+Approved.
+
+`stdenv` builds fine on Darwin.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
