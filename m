@@ -1,15 +1,17 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dxvk: setup_dxvk.sh needs update to account for removed DLLs
-Date: Tue, 09 Sep 2025 05:00:55 +0000
-Message-ID: <441253.closed.1757394055@nixpkgs.nixlore.dev>
-In-Reply-To: <441253@nixpkgs.nixlore.dev>
-References: <441253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] container: 0.3.0 -> 0.4.1
+Date: Tue, 09 Sep 2025 05:03:07 +0000
+Message-ID: <441254.r3199218999@nixpkgs.nixlore.dev>
+In-Reply-To: <441254@nixpkgs.nixlore.dev>
+References: <441254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441253
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441254#pullrequestreview-3199218999
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
