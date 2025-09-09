@@ -1,8 +1,8 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdl3: 3.2.20 -> 3.2.22
-Date: Tue, 09 Sep 2025 17:31:27 +0000
-Message-ID: <441516.closed.1757439087@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 17:31:30 +0000
+Message-ID: <441516.reopened.1757439090@nixpkgs.nixlore.dev>
 In-Reply-To: <441516@nixpkgs.nixlore.dev>
 References: <441516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
