@@ -1,38 +1,39 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nauty: 2.9.0 -> 2.9.1
+Subject: [PATCH 099/100] slack: copy entire .app on darwin
 Date: Tue, 09 Sep 2025 12:18:39 +0000
-Message-ID: <441211.c3270452489@nixpkgs.nixlore.dev>
-In-Reply-To: <441211@nixpkgs.nixlore.dev>
-References: <441211@nixpkgs.nixlore.dev>
+Message-ID: <441448.patch.d1b3b3cec523@nixpkgs.nixlore.dev>
+In-Reply-To: <441448@nixpkgs.nixlore.dev>
+References: <441448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441211#issuecomment-3270452489
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441448/commits/d1b3b3cec523a9d360b257b97126877297dfe3d3
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441211`
-Commit: `165d4527b113c88b2b6249b07e3c618e19312e59`
-
+(cherry picked from commit a78e39d566663dcf12ec07ee4eaf38f803b7171d)
 ---
-### `x86_64-linux`
+ pkgs/by-name/sl/slack/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 12 packages built:
-
-- giac
-- giac-with-xcas
-- giac.doc
-- nauty
-- nauty.dev
-- normaliz
-- normaliz.dev
-- normaliz.lib
-- polymake
-- sage
-- sageWithDoc
-- scipopt-gcg
+diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
+index 595a5f809420..443f8ffcf78b 100644
+--- a/pkgs/by-name/sl/slack/package.nix
++++ b/pkgs/by-name/sl/slack/package.nix
+@@ -228,12 +228,12 @@ let
+ 
+     nativeBuildInputs = [ undmg ];
+ 
+-    sourceRoot = "Slack.app";
++    sourceRoot = ".";
+ 
+     installPhase = ''
+       runHook preInstall
+-      mkdir -p $out/Applications/Slack.app
+-      cp -R . $out/Applications/Slack.app
++      mkdir -p $out/Applications
++      cp -a Slack.app $out/Applications
+       runHook postInstall
+     '';
+   };
