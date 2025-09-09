@@ -1,15 +1,15 @@
-From: "fauxmight" <fauxmight@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: webull-desktop: Various UI glitches
-Date: Mon, 08 Sep 2025 22:33:47 +0000
-Message-ID: <426675.c3268247143@nixpkgs.nixlore.dev>
-In-Reply-To: <426675@nixpkgs.nixlore.dev>
-References: <426675@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: digikam
+Date: Tue, 09 Sep 2025 10:10:53 +0000
+Message-ID: <426836.closed.1757412653@nixpkgs.nixlore.dev>
+In-Reply-To: <426836@nixpkgs.nixlore.dev>
+References: <426836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426675#issuecomment-3268247143
-X-GitHub-Login: fauxmight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426836
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@musjj I do not have a fix for this issue. I see exactly the symptoms you describe but I have not nailed down what dependency (I agree that this is the likely cause) is missing.
+Closed.
