@@ -1,40 +1,46 @@
 From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/ifstate: add upstream initrd networking targets
-Date: Tue, 09 Sep 2025 19:13:50 +0000
-Message-ID: <441561.patch.bc846d64d206@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/ifstate: remove initrd default dependencies
+Date: Tue, 09 Sep 2025 19:13:51 +0000
+Message-ID: <441561.patch.f3f9a71af66b@nixpkgs.nixlore.dev>
 In-Reply-To: <441561@nixpkgs.nixlore.dev>
 References: <441561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441561/commits/bc846d64d206486da543074aac859d1c74dffd4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441561/commits/f3f9a71af66bcb79b710821c09c95bc8a73e1dbf
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ifstate.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ nixos/modules/services/networking/ifstate.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/nixos/modules/services/networking/ifstate.nix b/nixos/modules/services/networking/ifstate.nix
-index c697aaff9bc5..ef4a132ea2ed 100644
+index ef4a132ea2ed..f7a8222fdaaa 100644
 --- a/nixos/modules/services/networking/ifstate.nix
 +++ b/nixos/modules/services/networking/ifstate.nix
-@@ -254,6 +254,17 @@ in
-             )
-           ];
+@@ -176,6 +176,11 @@ in
+           "network.target"
+         ];
  
-+          # https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/networkd.nix#L3444
-+          additionalUpstreamUnits = [
-+            "network-online.target"
-+            "network-pre.target"
-+            "network.target"
-+            "nss-lookup.target"
-+            "nss-user-lookup.target"
-+            "remote-fs-pre.target"
-+            "remote-fs.target"
-+          ];
++        unitConfig = {
++          # Avoid default dependencies like "basic.target", which prevents ifstate from starting before luks is unlocked.
++          DefaultDependencies = "no";
++        };
 +
-           services.ifstate-initrd = {
-             description = "IfState initrd";
+         # mount is always available on nixos, avoid adding additional store paths to the closure
+         path = [ "/run/wrappers" ];
  
+@@ -291,6 +296,11 @@ in
+               "network.target"
+             ];
+ 
++            unitConfig = {
++              # Avoid default dependencies like "basic.target", which prevents ifstate from starting before luks is unlocked.
++              DefaultDependencies = "no";
++            };
++
+             # mount is always available on nixos, avoid adding additional store paths to the closure
+             # https://github.com/NixOS/nixpkgs/blob/2b8e2457ebe576ebf41ddfa8452b5b07a8d493ad/nixos/modules/system/boot/systemd/initrd.nix#L550-L551
+             path = [
