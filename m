@@ -1,31 +1,39 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] rocmPackages.hiprt: fix dynamic loading from wrong lib paths
-Date: Tue, 09 Sep 2025 16:56:07 +0000
-Message-ID: <441511.patch.9e2ef7a8e93d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] blender: add HIP RT support
+Date: Tue, 09 Sep 2025 16:56:08 +0000
+Message-ID: <441511.patch.f425ad63aff0@nixpkgs.nixlore.dev>
 In-Reply-To: <441511@nixpkgs.nixlore.dev>
 References: <441511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441511/commits/9e2ef7a8e93dcff30c4c8a75dd6f5977961c6157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441511/commits/f425ad63aff0af27afd56bb0b24e844cd4c4e02a
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/6/hiprt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/bl/blender/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/rocm-modules/6/hiprt/default.nix b/pkgs/development/rocm-modules/6/hiprt/default.nix
-index 2ba4cd5dcbfe..22622612b0fb 100644
---- a/pkgs/development/rocm-modules/6/hiprt/default.nix
-+++ b/pkgs/development/rocm-modules/6/hiprt/default.nix
-@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index 4d708eed8a1e..e2606a869b68 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -142,6 +142,7 @@ stdenv'.mkDerivation (finalAttrs: {
+     + (lib.optionalString hipSupport ''
+       substituteInPlace extern/hipew/src/hipew.c --replace-fail '"/opt/rocm/hip/lib/libamdhip64.so.${lib.versions.major rocmPackages.clr.version}"' '"${rocmPackages.clr}/lib/libamdhip64.so"'
+       substituteInPlace extern/hipew/src/hipew.c --replace-fail '"opt/rocm/hip/bin"' '"${rocmPackages.clr}/bin"'
++      substituteInPlace extern/hipew/src/hiprtew.cc --replace-fail '"/opt/rocm/lib/libhiprt64.so"' '"${rocmPackages.hiprt}/lib/libhiprt64.so"'
+     '');
  
-   postPatch = ''
-     g++ contrib/easy-encryption/cl.cpp -o contrib/easy-encryption/bin/linux/ee64 #replacing prebuilt binary
-+    substituteInPlace contrib/Orochi/contrib/hipew/src/hipew.cpp --replace-fail '"/opt/rocm/hip/lib/' '"${clr}/lib'
-+    substituteInPlace hiprt/hiprt_libpath.h --replace-fail '"/opt/rocm/hip/lib/' '"${clr}/lib/'
-   '';
- 
-   nativeBuildInputs = [
+   env.NIX_CFLAGS_COMPILE = "-I${python3}/include/${python3.libPrefix}";
+@@ -195,6 +196,8 @@ stdenv'.mkDerivation (finalAttrs: {
+     "-DWITH_CYCLES_CUDA_BINARIES=ON"
+   ]
+   ++ lib.optionals hipSupport [
++    "-DHIPRT_INCLUDE_DIR=${rocmPackages.hiprt}/include"
++    "-DWITH_CYCLES_DEVICE_HIPRT=ON"
+     "-DWITH_CYCLES_HIP_BINARIES=ON"
+   ]
+   ++ lib.optionals waylandSupport [
