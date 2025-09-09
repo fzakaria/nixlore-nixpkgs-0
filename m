@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "puppe" <puppe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-08-30
-Date: Tue, 09 Sep 2025 20:31:44 +0000
-Message-ID: <438642.merged.1757449904@nixpkgs.nixlore.dev>
-In-Reply-To: <438642@nixpkgs.nixlore.dev>
-References: <438642@nixpkgs.nixlore.dev>
+Subject: Re: tailscale: Build failure with portlist tests on NixOS 25.05 - "seek /proc/net/tcp: illegal seek"
+Date: Tue, 09 Sep 2025 21:33:37 +0000
+Message-ID: <438765.c3272347376@nixpkgs.nixlore.dev>
+In-Reply-To: <438765@nixpkgs.nixlore.dev>
+References: <438765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438642
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438765#issuecomment-3272347376
+X-GitHub-Login: puppe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1779f9e0d8b45d88d7525665dd4d2a5b65041248.
+Just a heads-up for anyone who, like me, never had to build a kernel before. If you apply the [kernel patch](https://github.com/tailscale/tailscale/issues/16966#issuecomment-3246030218), you will need a lot of space in `/tmp` to build the kernel. For me it was about 27 GB. [Apparently that's normal](https://discourse.nixos.org/t/kernel-build-uses-more-than-16-gb-of-space/69107).
