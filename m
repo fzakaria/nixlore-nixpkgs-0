@@ -1,63 +1,26 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.neurokit2: add pywavelets
-Date: Tue, 09 Sep 2025 11:47:51 +0000
-Message-ID: <441406.c3270319279@nixpkgs.nixlore.dev>
-In-Reply-To: <441406@nixpkgs.nixlore.dev>
-References: <441406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: disable zerocallusedregs on loongarch64/riscv64
+Date: Tue, 09 Sep 2025 11:53:12 +0000
+Message-ID: <441249.rc2333249621@nixpkgs.nixlore.dev>
+In-Reply-To: <441249.patch.3b2a2eb1ce94@nixpkgs.nixlore.dev>
+References: <441249@nixpkgs.nixlore.dev> <441249.patch.3b2a2eb1ce94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441406#issuecomment-3270319279
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441249#discussion_r2333249621
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+> @@ -23,6 +23,13 @@ let
+>      || (if targets == [ ] then stdenv.hostPlatform.isx86_64 else (builtins.elem "x86_64" targets))
+>      || enableAll;
+>  
+> +  missingZerocallusedregs =
+> +    (
+> +      if targets == [ ] then stdenv.hostPlatform.isLoongArch64 else (builtins.elem "loongarch64" targets)
+> +    )
+> +    || (if targets == [ ] then stdenv.hostPlatform.isRiscV64 else (builtins.elem "riscv64" targets))
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 441406`
-Commit: [`c74e3ffcf6a25c4ecccca7f5c1255a46acd3946e`](https://github.com/NixOS/nixpkgs/commit/c74e3ffcf6a25c4ecccca7f5c1255a46acd3946e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c74e3ffcf6a25c4ecccca7f5c1255a46acd3946e..pull/441406/head))
-Merge: [`7dad224abeebd874ba9f4f0de77a8fa77f63d52a`](https://github.com/NixOS/nixpkgs/commit/7dad224abeebd874ba9f4f0de77a8fa77f63d52a)
-
-Logs: https://github.com/genga898/nixpkgs-review-gha/actions/runs/17579100034
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.neurokit2
-- python312Packages.neurokit2.dist
-- python313Packages.neurokit2
-- python313Packages.neurokit2.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.neurokit2
-- python312Packages.neurokit2.dist
-- python313Packages.neurokit2
-- python313Packages.neurokit2.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.neurokit2
-- python312Packages.neurokit2.dist
-- python313Packages.neurokit2
-- python313Packages.neurokit2.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.neurokit2
-- python312Packages.neurokit2.dist
-- python313Packages.neurokit2
-- python313Packages.neurokit2.dist
+Can we simplify this?
