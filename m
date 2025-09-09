@@ -1,12 +1,12 @@
 From: "S0AndS0" <S0AndS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] radio-active: init at 2.9.1
-Date: Tue, 09 Sep 2025 03:37:21 +0000
-Message-ID: <441029.rc2331920210@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 03:48:33 +0000
+Message-ID: <441029.rc2331934274@nixpkgs.nixlore.dev>
 In-Reply-To: <441029.rc2331836539@nixpkgs.nixlore.dev>
 References: <441029@nixpkgs.nixlore.dev> <441029.rc2331836539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441029#discussion_r2331920210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441029#discussion_r2331934274
 X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [
 
-Is this documented somewhere?  It seems to build, and run, so I'm happy to make the change if this is how things are done now x-)
+This change, when propagated, seems to break tests for the `nix-community/home-manager` PR I drafted;
 
-> ...  Again, much of this is based on pre-exisiting code found in the `pythonPackages` set.
+```
+       error: attribute 'dependencies' missing
+       at /nix/store/5kw9s83f8xy4mb73dkid4bglz0a0wwii-source/modules/programs/radio-active.nix:383:47:
+          382|               finalAttrs: previousAttrs: {
+          383|                 dependencies = (withoutFfmpeg previousAttrs.dependencies) ++ [
+             |                                               ^
+          384|                   pkgs.vlc
+```
