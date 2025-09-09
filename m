@@ -1,34 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.nvdlib: 0.8.1 -> 0.8.3
-Date: Tue, 09 Sep 2025 18:37:28 +0000
-Message-ID: <441539.c3271859314@nixpkgs.nixlore.dev>
-In-Reply-To: <441539@nixpkgs.nixlore.dev>
-References: <441539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blurhash: 1.1.4 -> 1.1.5
+Date: Tue, 09 Sep 2025 18:37:33 +0000
+Message-ID: <441223.merged.1757443053@nixpkgs.nixlore.dev>
+In-Reply-To: <441223@nixpkgs.nixlore.dev>
+References: <441223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441539#issuecomment-3271859314
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441223
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441539`
-Commit: `5a6c726111fcdde30e70b9404f0e2b044107aaaf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.avidtools
-- python312Packages.avidtools.dist
-- python312Packages.nvdlib
-- python312Packages.nvdlib.dist
-- python313Packages.avidtools
-- python313Packages.avidtools.dist
-- python313Packages.nvdlib
-- python313Packages.nvdlib.dist
+Merged into master as d7814af8f2e8a702956dd20f05fb8e6c86594367.
