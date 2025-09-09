@@ -1,60 +1,55 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tidgi: use finalAttrs
-Date: Tue, 09 Sep 2025 16:10:35 +0000
-Message-ID: <441497.patch.98c0ebcded7b@nixpkgs.nixlore.dev>
-In-Reply-To: <441497@nixpkgs.nixlore.dev>
-References: <441497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaookctl: init at 0-unstable-2025-08-25
+Date: Tue, 09 Sep 2025 16:11:04 +0000
+Message-ID: <441498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441497/commits/98c0ebcded7b28576a4f0c48f903be2da6a38f93
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441498
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tidgi/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ti/tidgi/package.nix b/pkgs/by-name/ti/tidgi/package.nix
-index c0e3140b7bbf..25799d61b531 100644
---- a/pkgs/by-name/ti/tidgi/package.nix
-+++ b/pkgs/by-name/ti/tidgi/package.nix
-@@ -8,18 +8,19 @@
-   ast-grep,
-   common-updater-scripts,
- }:
--stdenv.mkDerivation rec {
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tidgi";
-   version = "0.12.4";
- 
-   src =
-     {
-       x86_64-darwin = fetchurl {
--        url = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v${version}/TidGi-darwin-x64-${version}.zip";
-+        url = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v${finalAttrs.version}/TidGi-darwin-x64-${finalAttrs.version}.zip";
-         hash = "sha256-nxfnPz2oxsYUsT2Q9ADDxVq5xcJvkNDQTBX8EkGUF4g=";
-       };
-       aarch64-darwin = fetchurl {
--        url = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v${version}/TidGi-darwin-arm64-${version}.zip";
-+        url = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v${finalAttrs.version}/TidGi-darwin-arm64-${finalAttrs.version}.zip";
-         hash = "sha256-bSJFM67+KVECUqjwu1HYipn+zOps1ahNzM721yZL52c=";
-       };
-     }
-@@ -62,7 +63,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    changelog = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/tag/v${version}";
-+    changelog = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/tag/v${finalAttrs.version}";
-     description = "Customizable personal knowledge-base and blogging platform with git as backup manager";
-     homepage = "https://github.com/tiddly-gittly/TidGi-Desktop";
-     license = lib.licenses.mpl20;
-@@ -73,4 +74,4 @@ stdenv.mkDerivation rec {
-     ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
--}
-+})
+Add yaookctl, a toolbox for interacting with Yaook clusters.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441498
+base-commit: d418a13fa2ceaef45a19b7284f6ceff913aec559
