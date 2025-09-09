@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-language-server: Fix build
-Date: Tue, 09 Sep 2025 10:37:37 +0000
-Message-ID: <441171.rc2333004202@nixpkgs.nixlore.dev>
-In-Reply-To: <441171.rc2332999637@nixpkgs.nixlore.dev>
-References: <441171@nixpkgs.nixlore.dev> <441171.rc2332999637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: add converted OpenVINO SSDLite MobileNetV2 model
+Date: Tue, 09 Sep 2025 10:38:38 +0000
+Message-ID: <441384.c3270070607@nixpkgs.nixlore.dev>
+In-Reply-To: <441384@nixpkgs.nixlore.dev>
+References: <441384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441171#discussion_r2333004202
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441384#issuecomment-3270070607
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @mweinelt I've tested this change with Frigate 0.15.2 on stable, because with Frigate 0.16.0 on unstable I'm not able to login (neither on existing nor fresh installations), which is probably an issue with the nixpkgs service or package, because I don't see any issues for Frigate itself.
 
-Also needs a run of `treefmt`.
+The unstable package also requires the unstable module and I assume that's what you missed.
