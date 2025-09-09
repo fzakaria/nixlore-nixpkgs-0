@@ -1,86 +1,49 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: 19.2.2 -> 19.2.3
-Date: Tue, 09 Sep 2025 12:18:34 +0000
-Message-ID: <441449.patch.0cdab8cdfe85@nixpkgs.nixlore.dev>
-In-Reply-To: <441449@nixpkgs.nixlore.dev>
-References: <441449@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] chromium: fix building M140 with Rust <1.89
+Date: Tue, 09 Sep 2025 12:18:35 +0000
+Message-ID: <441448.patch.fd89e235b895@nixpkgs.nixlore.dev>
+In-Reply-To: <441448@nixpkgs.nixlore.dev>
+References: <441448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441449/commits/0cdab8cdfe85cc3aac060e2853fb83655c1a90d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441448/commits/fd89e235b89571ad4a487855596f7e0a091f214c
 X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Removed upstream applied patches.
-* libnbd became a new required dependency:
-  https://github.com/ceph/ceph/commit/5a2c11c579f9a3516c8b532f9d2a79ba2990e03e
+Fixes the following error when building with Rust 1.86:
 
-(cherry picked from commit 6e2e0153b07d8909715b6d2dcae52b2f9c6bad56)
+~~~
+[3590/11530] LINK ./root_store_tool
+FAILED: root_store_tool
+"python3" "../../build/toolchain/gcc_link_wrapper.py" --output="./root_store_tool" [...]
+ld.lld: error: undefined symbol: __rust_no_alloc_shim_is_unstable
+~~~
 ---
- pkgs/tools/filesystems/ceph/default.nix | 22 ++++------------------
- 1 file changed, 4 insertions(+), 18 deletions(-)
+ .../networking/browsers/chromium/common.nix          | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index b8aa3a1b9d61..bd43a24886c8 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -50,6 +50,7 @@
-   kmod,
-   libcap,
-   libcap_ng,
-+  libnbd,
-   libnl,
-   libxml2,
-   lmdb,
-@@ -356,10 +357,10 @@ let
-   );
-   inherit (ceph-python-env.python) sitePackages;
- 
--  version = "19.2.2";
-+  version = "19.2.3";
-   src = fetchurl {
-     url = "https://download.ceph.com/tarballs/ceph-${version}.tar.gz";
--    hash = "sha256-7FD9LJs25VzUCRIBm01Cm3ss1YLTN9YLwPZnHSMd8rs=";
-+    hash = "sha256-zlgp28C81SZbaFJ4yvQk4ZgYz4K/aZqtcISTO8LscSU=";
-   };
- in
- rec {
-@@ -368,14 +369,6 @@ rec {
-     inherit src version;
- 
-     patches = [
--      (fetchpatch2 {
--        name = "ceph-s3select-arrow-18-compat.patch";
--        url = "https://github.com/ceph/s3select/commit/f333ec82e6e8a3f7eb9ba1041d1442b2c7cd0f05.patch";
--        hash = "sha256-21fi5tMIs/JmuhwPYMWtampv/aqAe+EoPAXZLJlOvgo=";
--        stripLen = 1;
--        extraPrefix = "src/s3select/";
--      })
--
-       ./boost-1.85.patch
- 
-       (fetchpatch2 {
-@@ -389,14 +382,6 @@ rec {
-       # * <https://aur.archlinux.org/cgit/aur.git/commit/?h=ceph&id=8c5cc7d8deec002f7596b6d0860859a0a718f12b>
-       # * <https://github.com/ceph/ceph/pull/60999>
-       ./boost-1.86-PyModule.patch
--
--      # TODO: Remove with Ceph >= 19.2.3
--      (fetchpatch2 {
--        name = "ceph-squid-client-disallow-unprivileged-users-to-escalate-root-privileges.patch";
--        url = "https://github.com/ceph/ceph/commit/380da5049e8ea7c35f34022fba24d3e2d4db6dd8.patch?full_index=1";
--        hash = "sha256-hVJ1v/n2YCJLusw+DEyK12MG73sJ/ccwbSc+2pLRxvw=";
--      })
--
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 246914774822..c3cbe65e9ef3 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -533,6 +533,18 @@ let
+       # preventing compilations of chromium with versions below their intended version, not about running the very
+       # exact version or even running a newer version.
+       ./patches/chromium-136-nodejs-assert-minimal-version-instead-of-exact-match.patch
++    ]
++    ++ lib.optionals (chromiumVersionAtLeast "140") [
++      # Fix building with too old Rust (< 1.89)
++      # ld.lld: error: undefined symbol: __rust_no_alloc_shim_is_unstable
++      (fetchpatch {
++        name = "revert-rust-Remove__rust_no_alloc_shim_is_unstable.patch";
++        # https://chromium-review.googlesource.com/c/chromium/src/+/6686150
++        url = "https://chromium.googlesource.com/chromium/src/+/8393b61ba876c8e1614275c97767f9b06b889f48^!?format=TEXT";
++        decode = "base64 -d";
++        revert = true;
++        hash = "sha256-qDrqZKj8b3F0pAiPREDmcXYIEOaFoSIQOkT+lzKJglg=";
++      })
      ];
  
-     nativeBuildInputs = [
-@@ -437,6 +422,7 @@ rec {
-         gtest
-         icu
-         libcap
-+        libnbd
-         libnl
-         libxml2
-         lmdb
+     postPatch =
