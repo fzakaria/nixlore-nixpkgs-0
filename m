@@ -1,40 +1,27 @@
-From: "Heinz Deinhart" <heinz@nix.at>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddnet 19.3 -> 19.4
-Date: Tue, 09 Sep 2025 10:51:03 +0000
-Message-ID: <441430.patch.4810477cf2be@nixpkgs.nixlore.dev>
-In-Reply-To: <441430@nixpkgs.nixlore.dev>
-References: <441430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: 1.21.0 -> 1.21.1
+Date: Tue, 09 Sep 2025 10:51:50 +0000
+Message-ID: <441424.c3270123123@nixpkgs.nixlore.dev>
+In-Reply-To: <441424@nixpkgs.nixlore.dev>
+References: <441424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441430/commits/4810477cf2be4652e412b7eaa26251b7ec10f86b
-X-GitHub-Login: atemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441424#issuecomment-3270123123
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ddnet.org/downloads/#19.4
-https://github.com/ddnet/ddnet/compare/19.3...19.4
----
- pkgs/by-name/dd/ddnet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dd/ddnet/package.nix b/pkgs/by-name/dd/ddnet/package.nix
-index d32acac05923..9b4b930d5ddd 100644
---- a/pkgs/by-name/dd/ddnet/package.nix
-+++ b/pkgs/by-name/dd/ddnet/package.nix
-@@ -32,13 +32,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ddnet";
--  version = "19.3";
-+  version = "19.4";
- 
-   src = fetchFromGitHub {
-     owner = "ddnet";
-     repo = "ddnet";
-     tag = version;
--    hash = "sha256-8mCkzZPdLFGIlOkMiNDOxiQeEHa+k0BX9PMIPbjmW5k=";
-+    hash = "sha256-x/QHTjtFX2j3CA9YAg7c09WTRnW0Y+1keu52RMLSSoA=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441424`
+Commit: `7b04f942cf745f4e43ce772a692b68bdd1315524`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vintagestory
