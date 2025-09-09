@@ -1,53 +1,52 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luaPackages: update on 2025-09-08
-Date: Tue, 09 Sep 2025 04:01:10 +0000
-Message-ID: <441377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luarocks-packages-updater: include lua versions for script
+Date: Tue, 09 Sep 2025 04:01:11 +0000
+Message-ID: <441377.patch.5c031583bb30@nixpkgs.nixlore.dev>
+In-Reply-To: <441377@nixpkgs.nixlore.dev>
+References: <441377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441377/commits/5c031583bb30e51b6e77e610d6958c6dd0683380
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Keep getting failures/errors/etc relating to lua version not available.
+Have just been manually reverting those failed changes, but figure it
+makes more sense to just make the versions available for the updater to
+use, when it's needed.
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ pkgs/by-name/lu/luarocks-packages-updater/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441377
-base-commit: 23322da04de48b1933818b8bcb1470ee687f2139
+diff --git a/pkgs/by-name/lu/luarocks-packages-updater/package.nix b/pkgs/by-name/lu/luarocks-packages-updater/package.nix
+index 003c2b44ab8b..153b371bdcde 100644
+--- a/pkgs/by-name/lu/luarocks-packages-updater/package.nix
++++ b/pkgs/by-name/lu/luarocks-packages-updater/package.nix
+@@ -6,6 +6,11 @@
+   nix-prefetch-scripts,
+   luarocks-nix,
+   pluginupdate,
++  lua5_1,
++  lua5_2,
++  lua5_3,
++  lua5_4,
++  luajit,
+ }:
+ let
+ 
+@@ -13,6 +18,11 @@ let
+     nix
+     nix-prefetch-scripts
+     luarocks-nix
++    lua5_1
++    lua5_2
++    lua5_3
++    lua5_4
++    luajit
+   ];
+ 
+   attrs = builtins.fromTOML (builtins.readFile ./pyproject.toml);
