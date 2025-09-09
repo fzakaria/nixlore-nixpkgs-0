@@ -1,59 +1,67 @@
-From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uradvd: init at 0-unstable-2025-08-16
-Date: Tue, 09 Sep 2025 14:40:33 +0000
-Message-ID: <441481.patch.0ebca7541f59@nixpkgs.nixlore.dev>
-In-Reply-To: <441481@nixpkgs.nixlore.dev>
-References: <441481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] teams/cachix: init
+Date: Tue, 09 Sep 2025 14:45:12 +0000
+Message-ID: <441482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441481/commits/0ebca7541f5900abcb2b17d6a0e1b9cb0f8df512
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441482
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ur/uradvd/package.nix | 34 ++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ur/uradvd/package.nix
+- Adds a `cachix` team whose members are employees of [Cachix](https://cachix.org/).
+- Adds [`sandydoo`](https://github.com/sandydoo) (me) to the maintainers list.
+- Sets the `cachix` team responsible for Cachix-related packages and modules, where possible. The cachix CLI remains under @domenkozar as it's not clear to me whether hackage2nix supports configuring multiple maintainers.
 
-diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
-new file mode 100644
-index 000000000000..a1f22521d654
---- /dev/null
-+++ b/pkgs/by-name/ur/uradvd/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "uradvd";
-+  version = "0-unstable-2025-08-16";
-+
-+  src = fetchFromGitHub {
-+    owner = "freifunk-gluon";
-+    repo = "uradvd";
-+    rev = "b37524dfb0292c425fd61f5bffb3101fb1979264";
-+    hash = "sha256-PyOAt9dTFdHHF7OlHi9BBTjCN2Hmk8BsHkD2rV94ZDM=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D --mode=0755 uradvd -t "$out/bin"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Tiny IPv6 Router Advertisement Daemon";
-+    homepage = "https://github.com/freifunk-gluon/uradvd";
-+    license = lib.licenses.bsd2;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ aiyion ];
-+    mainProgram = "uradvd";
-+  };
-+}
+cc @domenkozar
+
+## Things done
+
+Verified with:
+
+`nix-build lib/tests/maintainers.nix`
+
+and
+
+`nix-build lib/tests/teams.nix`
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441482
+base-commit: 60bfd9f7d412d164545fcd350ab0842417e4aa33
