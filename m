@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 1.14.1 -> 1.14.2
-Date: Tue, 09 Sep 2025 17:27:09 +0000
-Message-ID: <441505.c3271651588@nixpkgs.nixlore.dev>
-In-Reply-To: <441505@nixpkgs.nixlore.dev>
-References: <441505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytt: 0.52.0 -> 0.52.1
+Date: Tue, 09 Sep 2025 17:27:30 +0000
+Message-ID: <441334.c3271652523@nixpkgs.nixlore.dev>
+In-Reply-To: <441334@nixpkgs.nixlore.dev>
+References: <441334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441505#issuecomment-3271651588
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441334#issuecomment-3271652523
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge
