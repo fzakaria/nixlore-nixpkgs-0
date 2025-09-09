@@ -1,15 +1,25 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rssguard: 4.8.5 -> 4.8.6
-Date: Tue, 09 Sep 2025 12:35:20 +0000
-Message-ID: <441018.c3270526359@nixpkgs.nixlore.dev>
-In-Reply-To: <441018@nixpkgs.nixlore.dev>
-References: <441018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-cli: 1.18.26 -> 2.3.8
+Date: Tue, 09 Sep 2025 12:36:46 +0000
+Message-ID: <440865.rc2333400627@nixpkgs.nixlore.dev>
+In-Reply-To: <440865.rc2328925643@nixpkgs.nixlore.dev>
+References: <440865@nixpkgs.nixlore.dev> <440865.rc2328925643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441018#issuecomment-3270526359
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440865#discussion_r2333400627
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
+> @@ -36,37 +38,26 @@
+>    ],
+>  }:
+>  let
+> -  version = "1.18.26";
+> -  hash = "sha256-sJ0Zn5GMi64/S8zqomL/dYRVW8SOQWsP+bpcdatJC0A=";
+> -  rocksdb = rocksdb_8_3;
+> +  version = "3.0.0";
+
+Done
