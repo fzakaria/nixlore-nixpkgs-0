@@ -1,31 +1,29 @@
-From: =?utf-8?q?L=C3=A9ana_=E6=B1=9F?= <leana.jiang+git@icloud.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] doc: mention networking.wireless.networks.<name> new options
-Date: Tue, 09 Sep 2025 08:42:22 +0000
-Message-ID: <441410.patch.aa61310aa78a@nixpkgs.nixlore.dev>
-In-Reply-To: <441410@nixpkgs.nixlore.dev>
-References: <441410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nitro: init at 0.3
+Date: Tue, 09 Sep 2025 08:43:19 +0000
+Message-ID: <441378.rc2332549095@nixpkgs.nixlore.dev>
+In-Reply-To: <441378.patch.da83d967c347@nixpkgs.nixlore.dev>
+References: <441378@nixpkgs.nixlore.dev> <441378.patch.da83d967c347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441410/commits/aa61310aa78a1a0c22d0551aa9de6c4488cd3455
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441378#discussion_r2332549095
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/ni/nitro/package.nix b/pkgs/by-name/ni/nitro/package.nix
+> @@ -0,0 +1,45 @@
+> +{
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  installShellFiles,
+> +  lib,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 0053b51c607c..412ddc6f3a58 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -250,6 +250,8 @@
- 
- - `services.gitea` supports sending notifications with sendmail again. To do this, activate the parameter `services.gitea.mailerUseSendmail` and configure SMTP server.
- 
-+- `networking.wireless.networks.<name>` now has an option to specify SSID, hence allowing duplicated SSID setup. The BSSID option is added along side with this.
-+
- - Revamp of the ACME certificate acquisication and renewal process to help scale systems with lots (100+) of certificates.
- 
-   Units and targets have been reshaped to better support more specific dependency propagation and avoid
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+a bit more obvious to see where attrs come from + allows referencing implicit attrs
