@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_haskellPackages.*:_don=E2=80=99t_depend_on_GHC?= =?utf-8?q?=E2=80=99s_LLVM_version?=
-Date: Tue, 09 Sep 2025 13:19:06 +0000
-Message-ID: <441101.c3270718301@nixpkgs.nixlore.dev>
-In-Reply-To: <441101@nixpkgs.nixlore.dev>
-References: <441101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maa-cli: 0.5.7 -> 0.5.8
+Date: Tue, 09 Sep 2025 14:19:12 +0000
+Message-ID: <441143.r3201873572@nixpkgs.nixlore.dev>
+In-Reply-To: <441143@nixpkgs.nixlore.dev>
+References: <441143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441101#issuecomment-3270718301
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441143#pullrequestreview-3201873572
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed https://github.com/NixOS/nixpkgs/pull/440761#issuecomment-3268787001 here.
+Approved.
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
