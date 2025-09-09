@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroterm: 1.0.8 -> 1.0.9
-Date: Tue, 09 Sep 2025 11:04:45 +0000
-Message-ID: <441397.r3200940836@nixpkgs.nixlore.dev>
-In-Reply-To: <441397@nixpkgs.nixlore.dev>
-References: <441397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 0.61.0 -> 0.62.0
+Date: Tue, 09 Sep 2025 11:08:59 +0000
+Message-ID: <441308.merged.1757416139@nixpkgs.nixlore.dev>
+In-Reply-To: <441308@nixpkgs.nixlore.dev>
+References: <441308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441397#pullrequestreview-3200940836
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441308
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as 9713f07ab5eb9a62effae08c59031127eaee70fa.
