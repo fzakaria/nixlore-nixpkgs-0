@@ -1,73 +1,19 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "Ezjfc" <Ezjfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: init at 0.1.6
-Date: Tue, 09 Sep 2025 07:02:41 +0000
-Message-ID: <436754.rc2332235587@nixpkgs.nixlore.dev>
-In-Reply-To: <436754.rc2332180346@nixpkgs.nixlore.dev>
-References: <436754@nixpkgs.nixlore.dev> <436754.rc2332180346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Tue, 09 Sep 2025 08:08:14 +0000
+Message-ID: <436806.c3269436111@nixpkgs.nixlore.dev>
+In-Reply-To: <436806@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436754#discussion_r2332235587
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#issuecomment-3269436111
+X-GitHub-Login: Ezjfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +  git,
-> +  python312,
-> +  python313,
-> +}:
-> +
-> +rustPlatform.buildRustPackage (rec {
+> 
+> `description` mentions the term "gacha" but this is not a gacha game. 
+> 
 
-Hi @marcusramberg thanks for looking into this PR! I'm seeing some strange errors, completely unrelated to my changes, when trying to run nixpkgs-review on my mac:
-```
-$ nix-env --extra-experimental-features no-url-literals --option system aarch64-darwin -f <nixpkgs> --nix-path nixpkgs=/Users/nknezevi1/.cache/nixpkgs-review/pr-436754-2/nixpkgs nixpkgs-overlays=/tmp/tmpp_kb3wbu -qaP --xml --out-path --show-trace --no-allow-import-from-derivation
-error:
-       … while querying the derivation named 'chicken-glut-1.20'
-
-       … while calling the 'getAttr' builtin
-         at <nix/derivation-internal.nix>:50:17:
-           49|     value = commonAttrs // {
-           50|       outPath = builtins.getAttr outputName strict;
-             |                 ^
-           51|       drvPath = strict.drvPath;
-
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'chicken-glut-1.20'
-         whose name attribute is located at /Users/nknezevi1/.cache/nixpkgs-review/pr-436754-2/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:538:13
-
-       … while evaluating attribute 'CSC_OPTIONS' of derivation 'chicken-glut-1.20'
-         at /Users/nknezevi1/.cache/nixpkgs-review/pr-436754-2/nixpkgs/pkgs/development/compilers/chicken/5/overrides.nix:27:5:
-           26|   addToCscOptions = opt: old: {
-           27|     CSC_OPTIONS = lib.concatStringsSep " " ([ old.CSC_OPTIONS or "" ] ++ lib.toList opt);
-             |     ^
-           28|   };
-
-       … while calling the 'concatStringsSep' builtin
-         at /Users/nknezevi1/.cache/nixpkgs-review/pr-436754-2/nixpkgs/pkgs/development/compilers/chicken/5/overrides.nix:27:19:
-           26|   addToCscOptions = opt: old: {
-           27|     CSC_OPTIONS = lib.concatStringsSep " " ([ old.CSC_OPTIONS or "" ] ++ lib.toList opt);
-             |                   ^
-           28|   };
-
-       … while evaluating a path segment
-         at /Users/nknezevi1/.cache/nixpkgs-review/pr-436754-2/nixpkgs/pkgs/development/compilers/chicken/5/overrides.nix:94:10:
-           93|     // (addToCscOptions [
-           94|       "-I${(lib.getDev pkgs.libglut)}/include"
-             |          ^
-           95|       "-I${(lib.getDev pkgs.libGL)}/include"
-
-       error: cannot coerce null to a string: null
-```
-One quick search in issues suggested that finalAttrs.src.tag could be a culprit, but turns out no. As I was using this PR for testing, these changes seeped in. I've turned it into draft, until I fix all the issues, so you don't waste time.
+Hi, according to the feature reflected in game of exchanging with "coppers" for a random character (as seen at [4:02 in this video](https://youtu.be/B0j5bYdbyiI?si=gwbpsxr2MG_qg4R2&t=242)), it should be considered a gacha game. Although this did not fully represent the traits of other typical gacha games, the author still stated it to be one in the repository description "the anime gacha bullet hell rhythm game".
