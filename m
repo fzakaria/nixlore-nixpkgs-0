@@ -1,24 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] top-level/aliases: split into files by release
-Date: Tue, 09 Sep 2025 17:55:14 +0000
-Message-ID: <441492.c3271733787@nixpkgs.nixlore.dev>
-In-Reply-To: <441492@nixpkgs.nixlore.dev>
-References: <441492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lockbook-desktop: 0.9.26 -> 0.9.27
+Date: Tue, 09 Sep 2025 17:55:17 +0000
+Message-ID: <441534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441492#issuecomment-3271733787
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another approach entirely: If we provide the various `mkAlias` functions discussed in #441108, then maybe aliases should just be in `by-name` as:
+Bot-based backport to `release-25.05`, triggered by a label in #441294.
 
-```nix
-{ mkRenameAlias, renamed-package }:
-mkRenameAlias "25.11" renamed-package
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-This would also be considerably simpler to maintain script-wise, because "delete the whole folder" is rather simple to do, compared to dealing with these comments and replacement and whatnot.
-
-Also, do we really want that huge `alias.nix` file? We should make aliases first-class.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441534
+base-commit: 738253daee38f3ff854e01ad13d63aeda0c7078c
