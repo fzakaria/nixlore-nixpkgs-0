@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.nvdlib: 0.8.1 -> 0.8.3
-Date: Tue, 09 Sep 2025 18:43:17 +0000
-Message-ID: <441539.merged.1757443397@nixpkgs.nixlore.dev>
-In-Reply-To: <441539@nixpkgs.nixlore.dev>
-References: <441539@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.menhir:_20240715_=E2=86=92_202509?= =?utf-8?q?03?=
+Date: Tue, 09 Sep 2025 18:49:45 +0000
+Message-ID: <441484.merged.1757443785@nixpkgs.nixlore.dev>
+In-Reply-To: <441484@nixpkgs.nixlore.dev>
+References: <441484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441539
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441484
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1007de949f7f1f2f05855ea6bf09ebc7fcc3a2fa.
+Merged into master as 5594b66225a55470cf664dfbff1fc26b3980f1a6.
