@@ -1,114 +1,56 @@
-From: "Remy D. Farley" <one-d-wide@protonmail.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/yggdrasil-jumper: support wireguard
-Date: Tue, 09 Sep 2025 14:38:36 +0000
-Message-ID: <441480.patch.893bc2af5d8c@nixpkgs.nixlore.dev>
-In-Reply-To: <441480@nixpkgs.nixlore.dev>
-References: <441480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uradvd: init at 0-unstable-2025-08-16
+Date: Tue, 09 Sep 2025 14:40:31 +0000
+Message-ID: <441481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441480/commits/893bc2af5d8c2680f6d17b041ebe42334cbd1d37
-X-GitHub-Login: one-d-wide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441481
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/one-d-wide/yggdrasil-jumper/releases/tag/v0.4.1
----
- .../services/networking/yggdrasil-jumper.nix  | 40 +++++++++++++++++--
- 1 file changed, 36 insertions(+), 4 deletions(-)
+uradvd is a small IPv6 RA daemon mainly used for Freifunk in Germany.
+https://github.com/freifunk-gluon/uradvd/
 
-diff --git a/nixos/modules/services/networking/yggdrasil-jumper.nix b/nixos/modules/services/networking/yggdrasil-jumper.nix
-index 195d1329ae4b..96d38864875b 100644
---- a/nixos/modules/services/networking/yggdrasil-jumper.nix
-+++ b/nixos/modules/services/networking/yggdrasil-jumper.nix
-@@ -10,11 +10,14 @@ let
-     escapeShellArgs
-     filter
-     hasPrefix
-+    makeBinPath
-     mapAttrsToList
-     mkEnableOption
-     mkIf
-     mkOption
-     mkPackageOption
-+    optional
-+    optionals
-     ;
-   format = pkgs.formats.toml { };
- in
-@@ -55,14 +58,23 @@ in
-           '';
-         };
- 
-+        detectWireguard = mkOption {
-+          type = bool;
-+          default = true;
-+          description = ''
-+            Control whether `settings.wireguard = true` should automatically
-+            provide CAP_NET_ADMIN capability and make the necessary packages
-+            available to Yggdrasil Jumper service.
-+          '';
-+        };
-+
-         settings = mkOption {
-           type = format.type;
-           default = { };
-           example = {
-             listen_port = 9999;
--            whitelist = [
--              "<IPv6 address of a remote node>"
--            ];
-+            whitelist = [ "<IPv6 address of a remote node>" ];
-+            wireguard = true;
-           };
-           description = ''
-             Configuration for Yggdrasil Jumper as a Nix attribute set.
-@@ -114,10 +126,22 @@ in
-     let
-       cfg = config.services.yggdrasil-jumper;
- 
-+      wg = cfg.detectWireguard && (cfg.settings ? wireguard) && cfg.settings.wireguard;
-+      wgExtraPkgs = optionals wg (
-+        with pkgs;
-+        [
-+          iproute2
-+          iptables
-+          wireguard-tools
-+          conntrack-tools
-+        ]
-+      );
-+
-       # Generate, concatenate and validate config file
-       jumperSettings = format.generate "yggdrasil-jumper-settings" cfg.settings;
-       jumperExtraConfig = pkgs.writeText "yggdrasil-jumper-extra-config" cfg.extraConfig;
-       jumperConfig = pkgs.runCommand "yggdrasil-jumper-config" { } ''
-+        export PATH="${makeBinPath wgExtraPkgs}:$PATH"
-         cat ${jumperSettings} ${jumperExtraConfig} \
-           | tee $out \
-           | ${cfg.package}/bin/yggdrasil-jumper --validate --config -
-@@ -158,6 +182,7 @@ in
-         unitConfig.BindsTo = [ "yggdrasil.service" ];
-         wantedBy = [ "multi-user.target" ];
- 
-+        path = wgExtraPkgs;
-         serviceConfig = {
-           User = "yggdrasil";
-           DynamicUser = true;
-@@ -179,9 +204,16 @@ in
-           MemoryDenyWriteExecute = true;
-           ProtectControlGroups = true;
-           ProtectHome = "tmpfs";
--          RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
-+          RestrictAddressFamilies = [
-+            "AF_UNIX"
-+            "AF_INET"
-+            "AF_INET6"
-+          ]
-+          ++ optional wg "AF_NETLINK";
-           RestrictNamespaces = true;
-           RestrictRealtime = true;
-+          AmbientCapabilities = optional wg "CAP_NET_ADMIN";
-+          CapabilityBoundingSet = optional wg "CAP_NET_ADMIN";
-           SystemCallArchitectures = "native";
-           SystemCallFilter = [
-             "@system-service"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441481
+base-commit: fc6467f9dd8e1fe985d3915cf76c18ed9b23b68c
