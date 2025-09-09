@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neomutt: 20250510 -> 20250905
-Date: Tue, 09 Sep 2025 15:15:17 +0000
-Message-ID: <441486.patch.2f729ef07a01@nixpkgs.nixlore.dev>
-In-Reply-To: <441486@nixpkgs.nixlore.dev>
-References: <441486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/calibre-web: fix malformed environment variable
+Date: Tue, 09 Sep 2025 15:16:19 +0000
+Message-ID: <441487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441486/commits/2f729ef07a01ea7c8ce4afb9da5ee682871b8151
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441487
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neomutt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+resolves https://github.com/NixOS/nixpkgs/issues/441359
 
-diff --git a/pkgs/by-name/ne/neomutt/package.nix b/pkgs/by-name/ne/neomutt/package.nix
-index 85922582a1ca..8bea0a768b5f 100644
---- a/pkgs/by-name/ne/neomutt/package.nix
-+++ b/pkgs/by-name/ne/neomutt/package.nix
-@@ -43,13 +43,13 @@ assert lib.warnIf (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "neomutt";
--  version = "20250510";
-+  version = "20250905";
- 
-   src = fetchFromGitHub {
-     owner = "neomutt";
-     repo = "neomutt";
-     tag = finalAttrs.version;
--    hash = "sha256-62J7qyHC3hSgEgTA2zB+BQtZb+5BUXjQEOB3vGZGSNw=";
-+    hash = "sha256-RLyszU2u5jV/o6LrmZFkLx/Wu94Yq3JlXNgpe4agOZI=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441487
+base-commit: 60bfd9f7d412d164545fcd350ab0842417e4aa33
