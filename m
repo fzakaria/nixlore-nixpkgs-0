@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rharish101" <rharish101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karakeep: 0.26.0 -> 0.27.0
-Date: Tue, 09 Sep 2025 22:12:13 +0000
-Message-ID: <441601.patch.d93c762b4780@nixpkgs.nixlore.dev>
-In-Reply-To: <441601@nixpkgs.nixlore.dev>
-References: <441601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/crowdsec: Enable module
+Date: Tue, 09 Sep 2025 22:20:40 +0000
+Message-ID: <441602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441601/commits/d93c762b4780c4f4aca68b0a17c00b23509affac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441602
+X-GitHub-Login: rharish101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/karakeep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The CrowdSec module was submitted in #437310, but the module file wasn't included in the list of NixOS modules. This PR fixes that.
 
-diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
-index f85048581e5c..a7f6288b7746 100644
---- a/pkgs/by-name/ka/karakeep/package.nix
-+++ b/pkgs/by-name/ka/karakeep/package.nix
-@@ -17,13 +17,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "karakeep";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "karakeep-app";
-     repo = "karakeep";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-t5mQmrBrXc1wl5PRCdEHZvIEMxeCokrd0x4YhZU+qE0=";
-+    hash = "sha256-KkRCMS/g+xCQyVh1qB/kf5Seqrn2McYBaUHqKOeigCA=";
-   };
- 
-   patches = [
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     };
- 
-     fetcherVersion = 1;
--    hash = "sha256-8NdYEcslo9dxSyJbNWzO81/MrDLO+QyrhQN1hwM0/j4=";
-+    hash = "sha256-74jLff9v2+qc09b8ArooUX6qpFt2tDNW3ZayHPcDVj0=";
-   };
-   buildPhase = ''
-     runHook preBuild
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441602
+base-commit: 9e8df5834e0a1f99dc7fc0675e7f8de7a0ab3441
