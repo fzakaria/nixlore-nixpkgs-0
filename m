@@ -1,15 +1,27 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.181 -> 580.82.09
-Date: Tue, 09 Sep 2025 16:36:03 +0000
-Message-ID: <439793.c3271473180@nixpkgs.nixlore.dev>
-In-Reply-To: <439793@nixpkgs.nixlore.dev>
-References: <439793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyssh: init at 0.2.0
+Date: Tue, 09 Sep 2025 18:13:54 +0000
+Message-ID: <439626.c3271788287@nixpkgs.nixlore.dev>
+In-Reply-To: <439626@nixpkgs.nixlore.dev>
+References: <439626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439793#issuecomment-3271473180
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439626#issuecomment-3271788287
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winterqt @zackartz you mentioned interesting in testing the next iteration of the nvidia driver; any tests you'd be able to add?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439626`
+Commit: `f509d54658e535bd8ec023a3c0285f7a11da4089`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazyssh
