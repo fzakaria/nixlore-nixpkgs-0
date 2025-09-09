@@ -1,31 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xapp-thumbnailers: init at 1.2.8
-Date: Tue, 09 Sep 2025 17:32:08 +0000
-Message-ID: <428135.rc2334314403@nixpkgs.nixlore.dev>
-In-Reply-To: <428135.patch.b3ad4503a867@nixpkgs.nixlore.dev>
-References: <428135@nixpkgs.nixlore.dev> <428135.patch.b3ad4503a867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 10.0.2 -> 10.1.0
+Date: Tue, 09 Sep 2025 18:07:35 +0000
+Message-ID: <428258.r3202720223@nixpkgs.nixlore.dev>
+In-Reply-To: <428258@nixpkgs.nixlore.dev>
+References: <428258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428135#discussion_r2334314403
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428258#pullrequestreview-3202720223
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xa/xapp-thumbnailers/package.nix b/pkgs/by-name/xa/xapp-thumbnailers/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +  xapp,
-> +
-> +  dcraw,
-> +  gimp,
-> +  libjxl,
-> +  squashfsTools,
-> +
-> +  # Exclude "raw" for now because dcraw is vulnerable.
+Approved.
 
-Why do we then not make a list off formats to disable?
-
-Also we should probably filter them if they are available on the platform, so that aarch64 and darwin works better.
-
-Also I am not a huge fan of having two lists. can we combine them somehow?
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
