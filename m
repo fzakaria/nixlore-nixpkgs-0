@@ -1,35 +1,47 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers/scripts/haskell/exclude.nu: init
-Date: Tue, 09 Sep 2025 10:05:41 +0000
-Message-ID: <441204.c3269921931@nixpkgs.nixlore.dev>
-In-Reply-To: <441204@nixpkgs.nixlore.dev>
-References: <441204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wpa_supplicant: allow duplicate network blocks
+Date: Tue, 09 Sep 2025 10:06:05 +0000
+Message-ID: <441410.c3269923674@nixpkgs.nixlore.dev>
+In-Reply-To: <441410@nixpkgs.nixlore.dev>
+References: <441410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441204#issuecomment-3269921931
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441410#issuecomment-3269923674
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right, “is there any automated process for unexcluding a package?” was going to be one of my next questions. Though I question how useful it is to spend build resources on building the same dead things over and over.
+## `nixpkgs-review` result
 
-I guess that script could be written to check the hackage API first and only rebuild a package when it had a recent update.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> You could look at it another way: if there are packages that we don’t consider “dead” that depend on other packages that we consider “dead and broken”, then it’s more likely that those “dead and broken” packages are broken because of a problem on our end, since other people are still using them (at least more recently than would count as “dead”). Thus we could exclude those packages from exclusion. OTOH, the fact that they’re broken in Nixpkgs is an indicator that Nixpkgs users don’t care about it, but it feels worth mentioning since you’re using Hackage releases as part of the metric to begin with. The more aggressive you make the timeline for being “dead”, the more this makes sense, I think.
+Command: `nixpkgs-review pr 441410`
+Commit: [`5d5a03cb2dcc32daa742909dd141be3562c7b5fd`](https://github.com/NixOS/nixpkgs/commit/5d5a03cb2dcc32daa742909dd141be3562c7b5fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d5a03cb2dcc32daa742909dd141be3562c7b5fd..pull/441410/head))
+Merge: [`4ecc75bc2cd42187c15f49a830c2aa2d45e27243`](https://github.com/NixOS/nixpkgs/commit/4ecc75bc2cd42187c15f49a830c2aa2d45e27243)
 
-I see your point. I think that just means that we should make it rather easy / obvious for the user what to do when they hit such a package.
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/17578945764
 
-I think we should:
-- Set these packages to `null` without aliases.
-- Add a `throw` alias for them, when these are enabled. The message would tell the user that this package first needs to be included, before they can use it.
-- Add a script to automatically unexclude packages when they were updated.
+---
+### `x86_64-linux`
 
-I think we can keep things simple and keep the unbreak.nu script as is. Just adding an "unexclude" step to the new script to remove things when they had been updated should work out fine. These would become "not broken" at first. If they pass in hydra, all good. If they fail to build, they will be marked broken at the end of the next cycle.
+  :fast_forward: 2 packages blacklisted:
 
-With these mechanisms in place, I think we can be very aggressive with removal.
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-Although we'll have to consider that we might have marked some packages as broken, because they are *on the default GHC version*. We do have older versions in tree, though. Packages might build fine there and be used downstream that way by explicitly unbreaking them. I'd argue that this is likely not a problem, though:
-- With the dropping of many older GHC versions, this becomes less of a thing.
-- We only guarantee the package set to build on the default version anyway. Everything else is unsupported.
-- We'd actually want bugfixes to be upstreamed to us and not just used as overlays - so this actually creates incentive to do so, I'd say.
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
