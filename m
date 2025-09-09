@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] replace-workspace-values.py: fix missing key exception
-Date: Tue, 09 Sep 2025 20:01:32 +0000
-Message-ID: <439487.c3272094776@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 21:47:33 +0000
+Message-ID: <439487.r3203459451@nixpkgs.nixlore.dev>
 In-Reply-To: <439487@nixpkgs.nixlore.dev>
 References: <439487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439487#issuecomment-3272094776
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439487#pullrequestreview-3203459451
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5850
+Thanks!
+
+I assume you ran black on this -- could you split that into a separate commit?
+
+Also, could you add a test for this (under `pkgs/build-support/rust/test/import-cargo-lock`)?
