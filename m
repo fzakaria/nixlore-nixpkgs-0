@@ -1,15 +1,19 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.tuxedo-drivers: 4.14.0 -> 4.15.4
-Date: Tue, 09 Sep 2025 09:40:06 +0000
-Message-ID: <441147.c3269807944@nixpkgs.nixlore.dev>
-In-Reply-To: <441147@nixpkgs.nixlore.dev>
-References: <441147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.safetensors: add fsspec
+Date: Tue, 09 Sep 2025 09:41:33 +0000
+Message-ID: <441390.c3269817284@nixpkgs.nixlore.dev>
+In-Reply-To: <441390@nixpkgs.nixlore.dev>
+References: <441390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441147#issuecomment-3269807944
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441390#issuecomment-3269817284
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ill or someone else will PR this after this gets merged ^^
+> The main motivation for using `torch-bin` is to avoid lengthy compiles of magma with cuda.
+
+The [nix-community cache](https://wiki.nixos.org/wiki/CUDA#Setting_up_CUDA_Binary_Cache) is supposed to serve this kind of packages with `cudaSupport` enabled. However, I had several cache misses lately.
+
+CC @ConnorBaker @SomeoneSerge
