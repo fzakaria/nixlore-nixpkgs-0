@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade-unstable: 3.2.7-unstable-2025-08-19 -> 3.2.7-unstable-2025-09-03
-Date: Tue, 09 Sep 2025 10:32:31 +0000
-Message-ID: <441338.c3270047532@nixpkgs.nixlore.dev>
-In-Reply-To: <441338@nixpkgs.nixlore.dev>
-References: <441338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-language-server: Fix build
+Date: Tue, 09 Sep 2025 10:36:20 +0000
+Message-ID: <441171.rc2332999637@nixpkgs.nixlore.dev>
+In-Reply-To: <441171.patch.b503007d8409@nixpkgs.nixlore.dev>
+References: <441171@nixpkgs.nixlore.dev> <441171.patch.b503007d8409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441338#issuecomment-3270047532
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441171#discussion_r2332999637
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+
+Please rebase and re-create hackage-packages.nix - there are still left-overs from #441179 in there, which show up in nixpkgs-review results.
