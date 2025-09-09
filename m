@@ -1,17 +1,19 @@
-From: "dsg22" <dsg22@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve-utils: Add attr for fixups on the resholved derivation
-Date: Tue, 09 Sep 2025 19:48:43 +0000
-Message-ID: <439997.c3272062132@nixpkgs.nixlore.dev>
-In-Reply-To: <439997@nixpkgs.nixlore.dev>
-References: <439997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glim: init at 0.2.1
+Date: Tue, 09 Sep 2025 20:38:17 +0000
+Message-ID: <439631.c3272193610@nixpkgs.nixlore.dev>
+In-Reply-To: <439631@nixpkgs.nixlore.dev>
+References: <439631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439997#issuecomment-3272062132
-X-GitHub-Login: dsg22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439631#issuecomment-3272193610
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I agree that naming is better :)
+The error "Lazy instance has previously been poisoned" is from the [`Lazy`](https://docs.rs/once_cell/latest/once_cell/sync/struct.Lazy.html) type in the `once_cell` being used to lazy initialize and share access to the `Theme` type ... I think.
 
-I updated the PR with the changes just now.
+https://github.com/junkdog/glim/blob/cd53dae9985c16c49172ad0583fc2e4e2fe223dc/src/theme.rs#L139-L142
+
+Why it enters this `panic!` on `aarch64-darwin` is unclear to me.
