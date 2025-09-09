@@ -1,28 +1,31 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] top-level/aliases: split into files by release
-Date: Tue, 09 Sep 2025 19:06:10 +0000
-Message-ID: <441492.c3271947027@nixpkgs.nixlore.dev>
-In-Reply-To: <441492@nixpkgs.nixlore.dev>
-References: <441492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiovodafone: 1.1.0 -> 1.2.1
+Date: Tue, 09 Sep 2025 19:09:22 +0000
+Message-ID: <441552.c3271956705@nixpkgs.nixlore.dev>
+In-Reply-To: <441552@nixpkgs.nixlore.dev>
+References: <441552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441492#issuecomment-3271947027
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441552#issuecomment-3271956705
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That was my first idea, too, but this will make it very annoying to backport things - the file in which you'd need to add an alias would always change. However, with this approach here, backports would use exactly the same files on both branches.
+## `nixpkgs-review` result
 
-Usually you shouldn’t be backporting an alias like that, though? Like, for instance, we should *not* backport an alias that adds a warning to a stable branch. For things like renames, it actually makes sense to have an “aliases added in 25.11” file on the 25.05 branch, that explicitly *omits* the warning on 25.05, because the release is lower than when the deprecation period started.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Another approach entirely: If we provide the various `mkAlias` functions discussed in #441108, then maybe aliases should just be in `by-name` as:
-> 
-> ```nix
-> { mkRenameAlias, renamed-package }:
-> mkRenameAlias "25.11" renamed-package
-> ```
+Command: `nixpkgs-review pr 441552`
+Commit: `ee003b6725a3ed659757012d967b5eaf90343dcf`
 
-With my idea, they’d be under `__aliases`, not the top level, so I guess we’d need an `aliases-by-name` type thing? It would be nice for avoiding merge conflicts, at least (see also: release notes).
+---
+### `x86_64-linux`
 
-You actually want to use a string for the rename, because the warning/`throw` should tell people the attribute path, and you can’t infer that from the package value in the general case.
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.vodafone_station
+- python312Packages.aiovodafone
+- python312Packages.aiovodafone.dist
+- python313Packages.aiovodafone
+- python313Packages.aiovodafone.dist
