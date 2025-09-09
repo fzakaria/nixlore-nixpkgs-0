@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazyssh: init at 0.2.0
-Date: Tue, 09 Sep 2025 18:13:54 +0000
-Message-ID: <439626.c3271788287@nixpkgs.nixlore.dev>
-In-Reply-To: <439626@nixpkgs.nixlore.dev>
-References: <439626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabby-terminal: init at 1.0.230
+Date: Tue, 09 Sep 2025 18:44:29 +0000
+Message-ID: <439818.c3271879740@nixpkgs.nixlore.dev>
+In-Reply-To: <439818@nixpkgs.nixlore.dev>
+References: <439818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439626#issuecomment-3271788287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439818#issuecomment-3271879740
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439626`
-Commit: `f509d54658e535bd8ec023a3c0285f7a11da4089`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lazyssh
+By the way, if you want, I can add myself as a maintainer. I just don't use tabby much.
