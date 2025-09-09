@@ -1,65 +1,49 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] audit: 4.1.1-unstable-2025-08-01 -> 4.1.2, cleanup
-Date: Tue, 09 Sep 2025 16:45:25 +0000
-Message-ID: <441506@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] audit: 4.1.1-unstable-2025-08-01 -> 4.1.2-unstable-2025-09-06
+Date: Tue, 09 Sep 2025 16:45:26 +0000
+Message-ID: <441506.patch.75271d60768e@nixpkgs.nixlore.dev>
+In-Reply-To: <441506@nixpkgs.nixlore.dev>
+References: <441506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441506/commits/75271d60768ebc13cadf0f6d5ad12e1d10181f3d
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Release Notes for 4.1.2: https://github.com/linux-audit/audit-userspace/releases/tag/v4.1.2
-- the default audisp socket path was changed, so the default in nix was adjusted accordingly. This allows removing the dependency on `systemd-tmpfiles-setup.service`
-- adjusted the audit test to look for the new socket path
-- adjusted opensnitch to use the new socket path
-- set `doCheck = true` (required patching a `#! /usr/bin/env` shebang)
-- disabled static build by default (was enabled to allow tests of audit internals to build, but these will now automatically be disabled if static is disabled, thanks to a patch upstream)
-- enabled python bindings on cross, disabled them on static (makes little sense, wouldn't be importable)
-- added audit to the python package set so it can be imported on all python3 versions
-- cleaned up passthru tests
-- added `pythonImportsCheckHook`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Release notes: https://github.com/linux-audit/audit-userspace/releases/tag/v4.1.2
 ---
+ pkgs/by-name/au/audit/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441506
-base-commit: 83413ceb781ef03b5d4efb9b48c22c6782ee7d55
+diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
+index e33b1116c061..300be8438fd9 100644
+--- a/pkgs/by-name/au/audit/package.nix
++++ b/pkgs/by-name/au/audit/package.nix
+@@ -23,13 +23,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "audit";
+-  version = "4.1.1-unstable-2025-08-01";
++  version = "4.1.2-unstable-2025-09-06"; # fixes to non-static builds right after 4.1.2 release
+ 
+   src = fetchFromGitHub {
+     owner = "linux-audit";
+     repo = "audit-userspace";
+-    rev = "bee5984843d0b38992a369825a87a65fb54b18fc"; # musl fixes, --disable-legacy-actions and --runstatedir support
+-    hash = "sha256-l3JHWEHz2xGrYxEvfCUD29W8xm5llUnXwX5hLymRG74=";
++    rev = "cb13fe75ee2c36d5c525ed9de22aae10dbc8caf4";
++    hash = "sha256-NX0TWA+LtcZgbM9aQfokWv2rGNAAb3ksGqAH8URAkYM=";
+   };
+ 
+   postPatch = ''
+@@ -116,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://people.redhat.com/sgrubb/audit/";
+     description = "Audit Library";
+-    changelog = "https://github.com/linux-audit/audit-userspace/releases/tag/v4.1.1";
++    changelog = "https://github.com/linux-audit/audit-userspace/releases/tag/v4.1.2";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ grimmauld ];
+     pkgConfigModules = [
