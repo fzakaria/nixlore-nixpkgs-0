@@ -1,42 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fabric-ai: 1.4.301 -> 1.4.308
-Date: Tue, 09 Sep 2025 02:25:38 +0000
-Message-ID: <441363.patch.eff8d5bd568c@nixpkgs.nixlore.dev>
-In-Reply-To: <441363@nixpkgs.nixlore.dev>
-References: <441363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushellPlugins.*: automatically patch dependencies to support current nushell version
+Date: Tue, 09 Sep 2025 02:27:44 +0000
+Message-ID: <441173.c3268635836@nixpkgs.nixlore.dev>
+In-Reply-To: <441173@nixpkgs.nixlore.dev>
+References: <441173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441363/commits/eff8d5bd568c2e11fafd7a4b277f90b81ebf8d0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441173#issuecomment-3268635836
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fabric-ai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fabric-ai/package.nix b/pkgs/by-name/fa/fabric-ai/package.nix
-index 7a93d0f59de4..b8782e5ff239 100644
---- a/pkgs/by-name/fa/fabric-ai/package.nix
-+++ b/pkgs/by-name/fa/fabric-ai/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "fabric-ai";
--  version = "1.4.301";
-+  version = "1.4.308";
- 
-   src = fetchFromGitHub {
-     owner = "danielmiessler";
-     repo = "fabric";
-     tag = "v${version}";
--    hash = "sha256-sSsDgyG6ZW/xDO/VOPTMuSs5O8tbPvCW3d2DkjlZPiI=";
-+    hash = "sha256-BCHxuQPM1mYkUyxpISunSqqmFJFTOkZ512DguOSCe34=";
-   };
- 
--  vendorHash = "sha256-3FVOHHNTshg+NKi7zo0ia7xKCaSF0FDatQQQUKaKaXQ=";
-+  vendorHash = "sha256-vZeRA949KhZy2KcKK9LtkrITmH+QLHzWi0bmnu1zYH4=";
- 
-   # Fabric introduced plugin tests that fail in the nix build sandbox.
-   doCheck = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 441173`
+Commit: [`e54a24c7377f4a96c78d3885c9b034f185dc5fb7`](https://github.com/NixOS/nixpkgs/commit/e54a24c7377f4a96c78d3885c9b034f185dc5fb7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e54a24c7377f4a96c78d3885c9b034f185dc5fb7..pull/441173/head))
+Merge: [`379c2e9d41aaad0709fed107846c6715f4054645`](https://github.com/NixOS/nixpkgs/commit/379c2e9d41aaad0709fed107846c6715f4054645)
+
+Logs: https://github.com/timon-schelling/run-nixpkgs-review/actions/runs/17568684242
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- nushellPlugins.net
+
+  :white_check_mark: 11 packages built:
+
+- nushellPlugins.dbus
+- nushellPlugins.desktop_notifications
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.hcl
+- nushellPlugins.highlight
+- nushellPlugins.polars
+- nushellPlugins.query
+- nushellPlugins.semver
+- nushellPlugins.skim
+- nushellPlugins.units
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- nushellPlugins.net
+
+  :white_check_mark: 11 packages built:
+
+- nushellPlugins.dbus
+- nushellPlugins.desktop_notifications
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.hcl
+- nushellPlugins.highlight
+- nushellPlugins.polars
+- nushellPlugins.query
+- nushellPlugins.semver
+- nushellPlugins.skim
+- nushellPlugins.units
