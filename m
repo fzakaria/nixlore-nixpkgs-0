@@ -1,56 +1,54 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tflint: 0.58.1 -> 0.59.1
-Date: Wed, 10 Sep 2025 11:57:00 +0000
-Message-ID: <441748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tflint: 0.58.1 -> 0.59.1
+Date: Wed, 10 Sep 2025 11:57:01 +0000
+Message-ID: <441748.patch.ed8c7e0abbc0@nixpkgs.nixlore.dev>
+In-Reply-To: <441748@nixpkgs.nixlore.dev>
+References: <441748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441748/commits/ed8c7e0abbc0af47983f496483e95cd2e4f69e03
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/terraform-linters/tflint/releases/tag/v0.59.1
-https://github.com/terraform-linters/tflint/compare/v0.58.1...v0.59.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tf/tflint/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441748
-base-commit: 0cadc7de94c376c80819b4fb412078ecf5924ed3
+diff --git a/pkgs/by-name/tf/tflint/package.nix b/pkgs/by-name/tf/tflint/package.nix
+index 45dc9d696097..dcb1ebc37310 100644
+--- a/pkgs/by-name/tf/tflint/package.nix
++++ b/pkgs/by-name/tf/tflint/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo125Module,
+   fetchFromGitHub,
+   runCommand,
+   makeWrapper,
+@@ -11,19 +11,19 @@
+ 
+ let
+   pname = "tflint";
+-  version = "0.58.1";
++  version = "0.59.1";
+ in
+-buildGoModule {
++buildGo125Module {
+   inherit pname version;
+ 
+   src = fetchFromGitHub {
+     owner = "terraform-linters";
+     repo = "tflint";
+     tag = "v${version}";
+-    hash = "sha256-1SuNcqU8JtMypoltbNBZHZZi78jvbbAD+nmj2v8NU5g=";
++    hash = "sha256-tE8h0sAKCJEZzZqUAcgyVWVRXdG3F7F1Vh7Je0+0Xeg=";
+   };
+ 
+-  vendorHash = "sha256-8sHiCEtVs+rUnmJ9NPYJJcr4sDlFaEWklE3JaoXEu9w=";
++  vendorHash = "sha256-KVKxtH/Hgxe7We3K8ArovsRDPz6a2wEfQ8Zx3ScCo74=";
+ 
+   doCheck = false;
+ 
