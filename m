@@ -1,51 +1,132 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/39] python3Packages.comfyui-workflow-templates: properly provide templates
-Date: Wed, 10 Sep 2025 17:58:35 +0000
-Message-ID: <441841.patch.03d50bce4eee@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/39] comfyui: 0.15.1 -> 0.16.4
+Date: Wed, 10 Sep 2025 17:58:36 +0000
+Message-ID: <441841.patch.9216109f31a7@nixpkgs.nixlore.dev>
 In-Reply-To: <441841@nixpkgs.nixlore.dev>
 References: <441841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/03d50bce4eeef4fcce51db60d83572e4fc332355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/9216109f31a772130ac215211c93a2a341e1013d
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/comfyanonymous/ComfyUI/compare/v0.15.1...v0.16.4
 ---
- .../comfyui-workflow-templates/default.nix           | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/comfyui/package.nix | 82 ++++++++++++++++-------------
+ 1 file changed, 44 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
-index 955439811165..b8b28401999d 100644
---- a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
-+++ b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
-@@ -21,10 +21,18 @@ let
-     inherit version src;
-     pyproject = true;
+diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
+index c788dbbd2de5..9d05256108dd 100644
+--- a/pkgs/by-name/co/comfyui/package.nix
++++ b/pkgs/by-name/co/comfyui/package.nix
+@@ -4,14 +4,17 @@
+   fetchFromGitHub,
+   makeWrapper,
  
--    build-system = [ setuptools ];
-+    build-system = [
-+      setuptools
-+    ];
+-  additionalDependencies ? [],
++  additionalDependencies ? [ ],
  
-     sourceRoot = "${src.name}/packages/${subdir}";
+   callPackage,
+ }:
  
-+  # TODO: just copying all templates to all subpackages for now
-+  # don't really want to provide nx javascript tool and faff about
-+  postInstall = ''
-+    cp -r ../../templates $out/${python.sitePackages}/comfyui_workflow_templates_${subdir}/
-+  '';
-+
-     pythonImportsCheck = [ "comfyui_workflow_templates_${subdir}" ];
++let
++  inherit (python3Packages.torch) cudaSupport;
++in
+ python3Packages.buildPythonApplication rec {
+   pname = "comfyui";
+-  version = "0.15.1";
++  version = "0.16.4";
+   # wrapping the source since it's designed to be ran by hand
+   # as `python ./main.py`
+   format = "other";
+@@ -20,7 +23,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "comfyanonymous";
+     repo = "ComfyUI";
+     rev = "v${version}";
+-    hash = "sha256-u24WmS9JgKqPvAv+wEIp/OgO5TurTc8dmpHoHC4pWIU=";
++    hash = "sha256-wPPsXQytzpb7gSzE4dUT5JME/q03Z2g6pk9RidHNy8A=";
+   };
  
-     meta = {
-@@ -67,7 +75,7 @@ buildPythonPackage rec {
+   patches = [
+@@ -33,41 +36,44 @@ python3Packages.buildPythonApplication rec {
  
-   # TODO: identify why this isn't already included by setuptools
-   postInstall = ''
--    mv ./templates $out/${python.sitePackages}/comfyui_workflow_templates/
-+    cp -r ./templates $out/${python.sitePackages}/comfyui_workflow_templates/
-   '';
+   dontBuild = true;
  
-   meta = {
+-  dependencies = with python3Packages; [
+-    aiohttp
+-    alembic
+-    av
+-    comfy-aimdo
+-    comfy-kitchen
+-    comfyui-embedded-docs
+-    comfyui-frontend-package
+-    comfyui-workflow-templates
+-    einops
+-    glfw
+-    kornia
+-    numpy
+-    pillow
+-    psutil
+-    pydantic
+-    pydantic-settings
+-    pyopengl
+-    pyyaml
+-    requests
+-    safetensors
+-    scipy
+-    sentencepiece
+-    soundfile
+-    spandrel
+-    sqlalchemy
+-    tokenizers
+-    torch
+-    torchaudio
+-    torchsde
+-    torchvision
+-    tqdm
+-    transformers
+-    yarl
+-  ] ++ additionalDependencies;
++  dependencies =
++    with python3Packages;
++    [
++      aiohttp
++      alembic
++      av
++      comfy-aimdo
++      comfyui-embedded-docs
++      comfyui-frontend-package
++      comfyui-workflow-templates
++      einops
++      glfw
++      kornia
++      numpy
++      pillow
++      psutil
++      pydantic
++      pydantic-settings
++      pyopengl
++      pyyaml
++      requests
++      safetensors
++      scipy
++      sentencepiece
++      soundfile
++      spandrel
++      sqlalchemy
++      tokenizers
++      torch
++      torchaudio
++      torchsde
++      torchvision
++      tqdm
++      transformers
++      yarl
++    ]
++    ++ lib.optional cudaSupport comfy-kitchen
++    ++ additionalDependencies;
+ 
+   installPhase = ''
+     runHook preInstall
