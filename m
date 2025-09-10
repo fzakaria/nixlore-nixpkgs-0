@@ -1,57 +1,78 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tarantool: 2.10.4 -> 3.5.0
-Date: Wed, 10 Sep 2025 15:01:57 +0000
-Message-ID: <441797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tarantool: 2.10.4 -> 3.5.0
+Date: Wed, 10 Sep 2025 15:01:58 +0000
+Message-ID: <441797.patch.5bf19e9c5e97@nixpkgs.nixlore.dev>
+In-Reply-To: <441797@nixpkgs.nixlore.dev>
+References: <441797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441797/commits/5bf19e9c5e97978c1c2ffe0572d875e9b5983181
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tarantool/tarantool/blob/3.5.0/changelogs/3.5.0.md
-https://github.com/tarantool/tarantool/releases/tag/3.5.0
-https://github.com/tarantool/tarantool/compare/2.10.4...3.5.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/tarantool/tarantool/compare/2.10.4...3.5.0
 ---
+ pkgs/by-name/ta/tarantool/package.nix | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441797
-base-commit: 677eada98b8917ed58fd13d9251522e4ccb7da3a
+diff --git a/pkgs/by-name/ta/tarantool/package.nix b/pkgs/by-name/ta/tarantool/package.nix
+index f61eeae0247d..52dbb70b3387 100644
+--- a/pkgs/by-name/ta/tarantool/package.nix
++++ b/pkgs/by-name/ta/tarantool/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  autoreconfHook,
+   cmake,
+   zlib,
+   openssl,
+@@ -15,16 +16,24 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tarantool";
+-  version = "2.10.4";
++  version = "3.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tarantool";
+     repo = "tarantool";
+     tag = version;
+-    hash = "sha256-yCRU5IxC6gNS+O2KYtKWjFk35EHkBnnzWy5UnyuB9f4=";
++    hash = "sha256-NU+0R07Qrnew7+HeeJu6QnGfktEXFRxSZFwl48vjGZE=";
+     fetchSubmodules = true;
+   };
+ 
++  postPatch = ''
++    cat <<'EOF' > third_party/luajit/test/cmake/GetLinuxDistro.cmake
++    macro(GetLinuxDistro output)
++      set(''${output} linux)
++    endmacro()
++    EOF
++  '';
++
+   buildInputs = [
+     nghttp2
+     git
+@@ -37,7 +46,18 @@ stdenv.mkDerivation rec {
+ 
+   nativeCheckInputs = [ gbenchmark ];
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    autoreconfHook
++    cmake
++  ];
++
++  preAutoreconf = ''
++    pushd third_party/libunwind
++  '';
++
++  postAutoreconf = ''
++    popd
++  '';
+ 
+   cmakeBuildType = "RelWithDebInfo";
+ 
