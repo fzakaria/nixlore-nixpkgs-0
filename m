@@ -1,31 +1,51 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notation: remove aaronjheng from maintainers
-Date: Wed, 10 Sep 2025 00:56:02 +0000
-Message-ID: <441631.patch.43eaa20bf845@nixpkgs.nixlore.dev>
-In-Reply-To: <441631@nixpkgs.nixlore.dev>
-References: <441631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.3.4 -> 0.4.0
+Date: Wed, 10 Sep 2025 01:02:47 +0000
+Message-ID: <441629.c3272837564@nixpkgs.nixlore.dev>
+In-Reply-To: <441629@nixpkgs.nixlore.dev>
+References: <441629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441631/commits/43eaa20bf84538361a96977c3d856931cb7d485e
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441629#issuecomment-3272837564
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/notation/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/notation/package.nix b/pkgs/by-name/no/notation/package.nix
-index 93127ccb8def..48ec6c69596c 100644
---- a/pkgs/by-name/no/notation/package.nix
-+++ b/pkgs/by-name/no/notation/package.nix
-@@ -49,7 +49,7 @@ buildGoModule (finalAttrs: {
-     description = "CLI tool to sign and verify OCI artifacts and container images";
-     homepage = "https://notaryproject.dev/";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ aaronjheng ];
-+    maintainers = with lib.maintainers; [ ];
-     mainProgram = "notation";
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 441629`
+Commit: [`d8af4e8c0ff82dab6ba3239e08e7ce54c8b84f78`](https://github.com/NixOS/nixpkgs/commit/d8af4e8c0ff82dab6ba3239e08e7ce54c8b84f78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8af4e8c0ff82dab6ba3239e08e7ce54c8b84f78..pull/441629/head))
+Merge: [`98197cffc7c2beabef7689afbec88a03b52a2bd3`](https://github.com/NixOS/nixpkgs/commit/98197cffc7c2beabef7689afbec88a03b52a2bd3)
+
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/17599694080
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
