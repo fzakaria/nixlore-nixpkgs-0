@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karabiner-elements: 15.4.0 -> 15.5.0
-Date: Wed, 10 Sep 2025 20:12:31 +0000
-Message-ID: <434075.merged.1757535151@nixpkgs.nixlore.dev>
-In-Reply-To: <434075@nixpkgs.nixlore.dev>
-References: <434075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.60.0 -> 2.61.1
+Date: Wed, 10 Sep 2025 20:54:20 +0000
+Message-ID: <434073.c3276514204@nixpkgs.nixlore.dev>
+In-Reply-To: <434073@nixpkgs.nixlore.dev>
+References: <434073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434075
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434073#issuecomment-3276514204
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10600b39a2e5e6135b06e8cac1cf54aaa126ec17.
+> https://gitlab.gnome.org/GNOME/librsvg/-/tags/2.61.1
+
+Good catch! Updated to `2.61.1`.
