@@ -1,43 +1,36 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] spirv-tools: 1.4.321.0 -> 1.4.321.0-unstable-2025-06-25
-Date: Wed, 10 Sep 2025 15:58:12 +0000
-Message-ID: <441808.patch.6e4008fe94e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] spirv-llvm-translator: unmark broken for LLVM 21
+Date: Wed, 10 Sep 2025 15:58:13 +0000
+Message-ID: <441808.patch.14181d999fd1@nixpkgs.nixlore.dev>
 In-Reply-To: <441808@nixpkgs.nixlore.dev>
 References: <441808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441808/commits/6e4008fe94e8ac4ff46ade1a1d4a97841ee49ae2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441808/commits/14181d999fd187bba034680a1e871544715b3bd9
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build with the updated headers.
 ---
- pkgs/by-name/sp/spirv-tools/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/sp/spirv-llvm-translator/package.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
-index f158e801d2dd..f0b6ec2362b1 100644
---- a/pkgs/by-name/sp/spirv-tools/package.nix
-+++ b/pkgs/by-name/sp/spirv-tools/package.nix
-@@ -9,13 +9,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spirv-tools";
--  version = "1.4.321.0";
-+  version = "1.4.321.0-unstable-2025-06-25";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
--    rev = "vulkan-sdk-${version}";
--    hash = "sha256-yAdd/mXY8EJnE0vCu0n/aVxMH9059T/7cAdB9nP1vQQ=";
-+    # The SPIRV-Headers release for Vulkan SDK 1.4.321.0 is missing
-+    # a PR required for LLVM 21 support in SPIRV-LLVM-Translator;
-+    # return to the `vulkan-sdk-*` tags on the next stable release.
-+    rev = "28a883ba4c67f58a9540fb0651c647bb02883622";
-+    hash = "sha256-yRzpEBGyTr9oovsh3TUnJsR/luHNAPkotcJFWh7R1Fc=";
+diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
+index 603c99035382..7fab99fbb4b6 100644
+--- a/pkgs/by-name/sp/spirv-llvm-translator/package.nix
++++ b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
+@@ -133,13 +133,5 @@ stdenv.mkDerivation {
+     license = licenses.ncsa;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ gloaming ];
+-
+-    # For the LLVM 21 build some commits to spirv-headers
+-    # are required that didn't make it into the final release of 1.4.321
+-    # For example: 9e3836d Add SPV_INTEL_function_variants
+-    # Once spirv-headers are released again and updated on nixpkgs,
+-    # this will switch over to the nixpkgs version and should no
+-    # longer be broken.
+-    broken = llvmMajor == "21" && lib.versionOlder spirv-headers.version "1.4.322";
    };
- 
-   # The cmake options are sufficient for turning on static building, but not
+ }
