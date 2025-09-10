@@ -1,27 +1,21 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] railway: 4.6.3 -> 4.7.3
-Date: Wed, 10 Sep 2025 20:59:07 +0000
-Message-ID: <441859.c3276534340@nixpkgs.nixlore.dev>
-In-Reply-To: <441859@nixpkgs.nixlore.dev>
-References: <441859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.makeOverridable: propagate .override
+Date: Wed, 10 Sep 2025 20:59:21 +0000
+Message-ID: <441853.c3276535057@nixpkgs.nixlore.dev>
+In-Reply-To: <441853@nixpkgs.nixlore.dev>
+References: <441853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441859#issuecomment-3276534340
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441853#issuecomment-3276535057
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Well yes, but how do you integrate a multi-version package with a builder function into by-name?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I see these options:
+- A default package with `.override`-able function args, or
+- A builder function as a separate top-level attribute, which takes these things as arguments and is called explicitly from the versioned attributes.
 
-Command: `nixpkgs-review pr 441859`
-Commit: `d75369c892b2b366339df1c1a35cbda7e6f1116a`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- railway
+Even if you use the builder function, it will end up the same - you need to deal with two `callPackage` calls and thus two `.override` layers.
