@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ostui: init at 1.0.4
-Date: Wed, 10 Sep 2025 06:47:41 +0000
-Message-ID: <440684.c3273533461@nixpkgs.nixlore.dev>
-In-Reply-To: <440684@nixpkgs.nixlore.dev>
-References: <440684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: allow to specify http_external_url for http_file_share module
+Date: Wed, 10 Sep 2025 07:31:20 +0000
+Message-ID: <440660.c3273691528@nixpkgs.nixlore.dev>
+In-Reply-To: <440660@nixpkgs.nixlore.dev>
+References: <440660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#issuecomment-3273533461
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440660#issuecomment-3273691528
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to merge this later today, yet I'd like to see at least one of the maintainers.passthru.tests succeeded
+@toastal @mirror230469
