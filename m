@@ -1,17 +1,15 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cup-docker,cup-docker-noserver: hardcode pname, migrate .override to by-name
-Date: Mon, 08 Sep 2025 13:59:55 +0000
-Message-ID: <426967.r3196685000@nixpkgs.nixlore.dev>
-In-Reply-To: <426967@nixpkgs.nixlore.dev>
-References: <426967@nixpkgs.nixlore.dev>
+Subject: Re: [tracking] Superfluous definition of CMAKE_BUILD_TYPE
+Date: Wed, 10 Sep 2025 19:59:40 +0000
+Message-ID: <427019.c3276328663@nixpkgs.nixlore.dev>
+In-Reply-To: <427019@nixpkgs.nixlore.dev>
+References: <427019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426967#pullrequestreview-3196685000
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427019#issuecomment-3276328663
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>
+`bolt-launcher` will be fixed after #441862 is merged.
