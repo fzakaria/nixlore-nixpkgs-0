@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-pinyin-zhwiki: 20250731 -> 20250823; rime-zhwiki: 20240909 -> 20250823
-Date: Wed, 10 Sep 2025 20:27:40 +0000
-Message-ID: <441767.r3207705170@nixpkgs.nixlore.dev>
-In-Reply-To: <441767@nixpkgs.nixlore.dev>
-References: <441767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.makeOverridable: propagate .override
+Date: Wed, 10 Sep 2025 20:27:48 +0000
+Message-ID: <441853.c3276400176@nixpkgs.nixlore.dev>
+In-Reply-To: <441853@nixpkgs.nixlore.dev>
+References: <441853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441767#pullrequestreview-3207705170
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441853#issuecomment-3276400176
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> now a lot of packages will need to expose things like `src`, `version`, `hash` or something like that
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I suspect not: most packages aren’t generic builders made to build arbitrary things vaguely related to the thing they’re packaging. Rather, the cases where something so low‐level would be needed needed are precisely the cases where the choice between a multi‐version package, a generic builder function, and a vendored derivation should be made.
