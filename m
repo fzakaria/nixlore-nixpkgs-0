@@ -1,29 +1,103 @@
-From: "michelealbrigo" <michelealbrigo@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: canon-cups-ufr2: error when processing prints
-Date: Wed, 10 Sep 2025 11:53:52 +0000
-Message-ID: <440634.c3274615909@nixpkgs.nixlore.dev>
-In-Reply-To: <440634@nixpkgs.nixlore.dev>
-References: <440634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ostui: init at 1.0.4
+Date: Wed, 10 Sep 2025 12:03:10 +0000
+Message-ID: <440684.c3274644831@nixpkgs.nixlore.dev>
+In-Reply-To: <440684@nixpkgs.nixlore.dev>
+References: <440684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440634#issuecomment-3274615909
-X-GitHub-Login: michelealbrigo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#issuecomment-3274644831
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Which printer is that? You're accessing the printer over the network? I only have access to an iR1022 and an iR2022, both via USB, so my test coverage is pretty limited.
-> 
-> If something doesn't work without a good error message, it's usually because the driver tries to `dlopen()` some extra library that we didn't add to the dependencies, or access some file that is in an unusual location on NixOS.
-> 
-> Do you have a non-NixOS Linux system from which printing with the same driver works correctly? If so, try running `opensnoop` from bcc while printing a page and compare the output from NixOS and non-NixOS. That could help us find the missing file or library.
-> 
-> The log output you're seeing is a normal status message and not an error. The driver starts multiple processes that convert the files to a raster format (via ghostscript) and then send the raster data to the printer. The raster conversion is probably working fine, but the process sending the data is probably failing. I wouldn't be surprised if printing via USB worked. since that is working for me.
+## `nixpkgs-review` result
 
-Ok, now I have a Debian 12 working and a Nixos unstable not working, both with their version of opensnoop (slight difference between the two, but shouldn't matter for our case).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I do not know the process name to filter opensnoop's output (which is very noisy), so I've tried to keep it on for a short time and run it as `opensnoop -x -n ufr2`. I see many more failures on nixos than on debian all of them with FD = -1 and ERR = 2. It almost looks like it's pointing to a different/nonexistent generation of Nixos, like if it didn't "get the memo" that the files it needs are now at a different path.
+Command: `nixpkgs-review pr 440684`
+Commit: [`c67c893c70e3169bec25c01e61b3f9ee559c57e9`](https://github.com/NixOS/nixpkgs/commit/c67c893c70e3169bec25c01e61b3f9ee559c57e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c67c893c70e3169bec25c01e61b3f9ee559c57e9..pull/440684/head))
+Merge: [`62f0d6e3550b93ad20f6b9c666d871ccf1e22eda`](https://github.com/NixOS/nixpkgs/commit/62f0d6e3550b93ad20f6b9c666d871ccf1e22eda)
 
-Let me know if the attached file rings any bell, and if you want me to provide some more specific output (this was the output of the above command line, right across cups trying to print a test page from the web UI at port 631), on Nixos.
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17612776522
 
-[opensnoop-ufr2.txt](https://github.com/user-attachments/files/22254109/opensnoop-ufr2.txt)
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- ostui
+
+---
+
+Error logs: `x86_64-darwin`
+
+ostui
+<pre>rdx    0x434c4e47432b2b00
+rdi    0x1
+rsi    0x1
+rbp    0x31055c4e0
+rsp    0x31055b8d8
+r8     0x31055be18
+r9     0xffffff80
+r10    0x7ff802934694
+r11    0xf20
+r12    0x31055c478
+r13    0x7ff8026b80c0
+r14    0x31055be18
+r15    0x3
+rip    0x20019008070c10
+rflags 0x202
+cs     0x2b
+fs     0x0
+gs     0x0
+FAIL	ser1.net/ostui	29.148s
+FAIL</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- ostui
+
+---
+
+Error logs: `aarch64-darwin`
+
+ostui
+<pre>r16     0x148
+r17     0x20c165fa8
+r18     0x0
+r19     0x6
+r20     0x103
+r21     0x20b115fe0
+r22     0x208af8000
+r23     0x1367051c0
+r24     0x0
+r25     0x208e7cd38
+r26     0xc00000020c90e558
+r27     0x208e7cd38
+r28     0x16d7fc020
+r29     0x16d7fab60
+lr      0x19d00688c
+sp      0x16d7fab40
+pc      0x19cfcd388
+fault   0x19cfcd388
+FAIL	ser1.net/ostui	0.367s
+FAIL</pre>
