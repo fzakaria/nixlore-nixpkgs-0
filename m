@@ -1,27 +1,15 @@
-From: "wrrrzr" <wrrrzr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/readline: init
-Date: Wed, 10 Sep 2025 18:53:58 +0000
-Message-ID: <441801.rc2337632771@nixpkgs.nixlore.dev>
-In-Reply-To: <441801.rc2337443733@nixpkgs.nixlore.dev>
-References: <441801@nixpkgs.nixlore.dev> <441801.rc2337443733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.countryguess: 0.4.5 -> 0.4.7
+Date: Wed, 10 Sep 2025 18:54:20 +0000
+Message-ID: <441844.c3276151274@nixpkgs.nixlore.dev>
+In-Reply-To: <441844@nixpkgs.nixlore.dev>
+References: <441844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441801#discussion_r2337632771
-X-GitHub-Login: wrrrzr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441844#issuecomment-3276151274
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/readline.nix b/nixos/modules/programs/readline.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +      '';
-> +    };
-> +
-> +    rhel = lib.mkOption {
-> +      type = lib.types.bool;
-> +      default = true;
-> +      example = false;
-> +      description = "Use borrowed from CentOS config.";
-
-How i can state? Like add this info to `description`?
+`python313Packages.aiobtclientapi` is already broken on `master`.
