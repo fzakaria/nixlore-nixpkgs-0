@@ -1,30 +1,17 @@
-From: "rdesaintleger" <rdesaintleger@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-networkd: Bridge member VLAN configurations lead to segfault
-Date: Wed, 10 Sep 2025 12:32:34 +0000
-Message-ID: <439240.c3274757158@nixpkgs.nixlore.dev>
-In-Reply-To: <439240@nixpkgs.nixlore.dev>
-References: <439240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordvpn: init at 4.2.0 (package only)
+Date: Wed, 10 Sep 2025 13:13:01 +0000
+Message-ID: <439308.c3274930742@nixpkgs.nixlore.dev>
+In-Reply-To: <439308@nixpkgs.nixlore.dev>
+References: <439308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439240#issuecomment-3274757158
-X-GitHub-Login: rdesaintleger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439308#issuecomment-3274930742
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround, previous systemd from unstable channel (version 257.7) can be activated using the following snippet in configuration.nix:
-```
-  # to make this work, use the following command (followed by nix-channel --update) before nixos-rebuild
-  # nix-channel --add https://nixos.org/channels/nixos-unstable nixos-unstable
-  nixpkgs.config = {
-    allowUnfree = true;
-    packageOverrides = pkgs: {
-      unstable = import <nixos-unstable> {
-        config = config.nixpkgs.config;
-      };
-    };
-  };
+> Any idea what’s up with GitHub wanting approval for one workflow? (Not that it’s asking, but why it’s not telling me which one!)
 
-  systemd.package = pkgs.unstable.systemd;
-```
-This will allow to wait for systemd to be updated in the nixos-25.05 channel. Once stable channel has fixed systemd, remove this snippet
+Yeah, it never tells you which one. When that thing appears, you'll have to double check that there is no workflow being *added* in that PR. If there is none, then this is about `.github/workflows/review-dismissed.yml` / `.github/workflows/dismissed-review.yml`. I.e. it only comes up for PRs from "first time" contributors (don't ask me how GitHub defines "first time" here) and only when there was a dismissed review. Entirely harmless and won't change much if accepted or not (except when there's a new workflow introduced in the PR; but that's not the case here).
