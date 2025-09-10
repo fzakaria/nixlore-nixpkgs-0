@@ -1,33 +1,27 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xapp-thumbnailers: init at 1.2.8
-Date: Wed, 10 Sep 2025 06:27:45 +0000
-Message-ID: <428135.rc2335688739@nixpkgs.nixlore.dev>
-In-Reply-To: <428135.rc2334314403@nixpkgs.nixlore.dev>
-References: <428135@nixpkgs.nixlore.dev> <428135.rc2334314403@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 06:32:00 +0000
+Message-ID: <428135.c3273496895@nixpkgs.nixlore.dev>
+In-Reply-To: <428135@nixpkgs.nixlore.dev>
+References: <428135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428135#discussion_r2335688739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428135#issuecomment-3273496895
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xa/xapp-thumbnailers/package.nix b/pkgs/by-name/xa/xapp-thumbnailers/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +  xapp,
-> +
-> +  dcraw,
-> +  gimp,
-> +  libjxl,
-> +  squashfsTools,
-> +
-> +  # Exclude "raw" for now because dcraw is vulnerable.
+## `nixpkgs-review` result
 
-> aarch64 is fully supported, darwin is not supported at all due to `xapp`. That's also why I set `meta.platforms` to `lib.platforms.linux`. Or are you saying we should do some kind of automatic filtering based on some attribute of the dependencies?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-We should just inherit `xapp.meta.platforms` then.
+Command: `nixpkgs-review pr 428135`
+Commit: `43e8192e2f87ca9f03337ec9fadc3af080452128`
 
-> Having `disabledThumbnailers` and `allThumbnailers` now at least reduces the redundancy between them to "raw". Not sure how we could reasonably combine them, though, to be honest. Let me know if you have anything specific in mind.
+---
+### `aarch64-linux`
 
-Just have `enabledThumbnailers` as an argument, that will contain a list of what to enable.
+  :white_check_mark: 1 package built:
+
+- xapp-thumbnailers
