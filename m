@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sebkiro" <sebkiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackit-cli: 0.40.1 -> 0.41.0
-Date: Wed, 10 Sep 2025 17:06:12 +0000
-Message-ID: <441609.merged.1757523972@nixpkgs.nixlore.dev>
-In-Reply-To: <441609@nixpkgs.nixlore.dev>
-References: <441609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/patroni: fix documentation link for settings and add example
+Date: Wed, 10 Sep 2025 17:06:14 +0000
+Message-ID: <441713.c3275782817@nixpkgs.nixlore.dev>
+In-Reply-To: <441713@nixpkgs.nixlore.dev>
+References: <441713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441609
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441713#issuecomment-3275782817
+X-GitHub-Login: sebkiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b95e6eb5acd5a0bf32aa463e256de2b47b6a6390.
+Ah, alright. So in the future for modules i should use the `nixos/` prefix for commit/PRs, correct?
+
+And should I change the PR title now or is it fine for this instance?
