@@ -1,194 +1,101 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "zackw" <zackw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: replace `systemd` with `systemdLibs`
-Date: Wed, 10 Sep 2025 20:14:04 +0000
-Message-ID: <441282.c3276365206@nixpkgs.nixlore.dev>
-In-Reply-To: <441282@nixpkgs.nixlore.dev>
-References: <441282@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: extra-utils (part of boot/stage-1) with xfs root partition
+Date: Wed, 10 Sep 2025 20:42:54 +0000
+Message-ID: <441269.c3276439665@nixpkgs.nixlore.dev>
+In-Reply-To: <441269@nixpkgs.nixlore.dev>
+References: <441269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441282#issuecomment-3276365206
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441269#issuecomment-3276439665
+X-GitHub-Login: zackw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> You always want to use nixos-25.05 as release-* is the equivalent of master to to nixos-unstable
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks. This needs to be documented much more prominently.  release-* *looks like* the name of a release branch, it's an easy mistake to make.
 
-Command: `nixpkgs-review pr 441282`
-Commit: `fb4f042147831e9fc362f9001d11c9ebc592a1d9`
+> I cannot reproduce this locally with nixos-25.05 nor with release-25.05
 
----
-### `x86_64-linux`
+I see the exact same failure here even after switching the flake input to nixos-25.05 and clearing out and verifying my local store.  Here is a step-by-step procedure.
+```
+$ nix store gc
+1601 store paths deleted, 7058.15 MiB freed
+$ nix store verify --all
+path '/nix/store/y2zh06pccwcvz43xwgd8mr8pbqflkqww-nss-cacert-3.107' is untrusted
+$ ls -dl /nix/store/*extra-utils*
+ls: cannot access '/nix/store/*extra-utils*': No such file or directory
+$ rm flake.lock
+$ cat flake.nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+  };
+  outputs = { self, nixpkgs, ... }: {
+    nixosConfigurations.demo = nixpkgs.lib.nixosSystem {
+      modules = [{
+        system.stateVersion = "25.05";
+        nix.registry.nixpkgs.flake = nixpkgs;
+        nixpkgs.hostPlatform = "x86_64-linux";
+        boot.loader.grub.device = "nodev";
 
-  :x: 6 packages failed to build:
+        fileSystems."/" = {
+          device = "/dev/sda1";
+          fsType = "xfs";
+        };
+      }];
+    };
+  };
+}
+$ nix build "path:${PWD}#nixosConfigurations.demo.config.system.build.toplevel"
+warning: creating lock file '[REDACTED]/flake.lock':
+• Added input 'nixpkgs':
+    'github:nixos/nixpkgs/d179d77c139e0a3f5c416477f7747e9d6b7ec315' (2025-09-09)
+error: builder for '/nix/store/7n9rlgkdwqp7492f79qnh6kvjhzq2jdy-extra-utils.drv' failed with exit code 1;
+       last 25 log lines:
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libmount.so.1...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libcrypto.so.3...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libpam.so.0...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libseccomp.so.2...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libm.so.6...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libattr.so.1...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libdl.so.2...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libpthread.so.0...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libaudit.so.1...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libcap-ng.so.0...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libresolv.so.2...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libdevmapper.so.1.02...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libudev.so.1...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libext2fs.so.2...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libcom_err.so.2...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libuuid.so.1...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libe2p.so.2...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libzstd.so.1...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/liblzma.so.5...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libsystemd.so.0...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/libaio.so.1...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/librt.so.1...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/liburcu.so.8...
+       > patching /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/lib/liburcu-common.so.8...
+       > testing patched programs...
+       For full logs, run 'nix log /nix/store/7n9rlgkdwqp7492f79qnh6kvjhzq2jdy-extra-utils.drv'.
+error: 1 dependencies of derivation '/nix/store/287s3njfy5298v4hnwjrcv4ad8hi68jr-stage-1-init.sh.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/wdr7fw9p446dqf00bqrf1db48k0x9x38-link-units.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/7w67minhk9mpb8graf7qjh30ar02w7ks-udev-rules.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/1dmhb0a271y7153ad95cdjn9sk381m6x-initrd-linux-6.12.45.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/9bwvcvfzqmnzcg2ypmrnylanl0pj4isc-closure-info.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/3mb21gi209p0pqjg6g7ahbjlrxj7pmrr-boot.json.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/xwxq3f7bc80923gpcxdr593nnqkgq6s3-nixos-system-nixos-25.05.20250909.d179d77.drv' failed to build
 
-- alot
-- alot.dist
-- cp2k
-- haskellPackages.trexio-hs
-- meli
-- mozart2
+$ head -n1 /nix/store/xg844kk2mgkhbnzsj8zp1ng70nbb0sx6-xfsprogs-6.13.0-bin/bin/fsck.xfs \
+           /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/bin/fsck.xfs
+==> /nix/store/xg844kk2mgkhbnzsj8zp1ng70nbb0sx6-xfsprogs-6.13.0-bin/bin/fsck.xfs <==
+#!/nix/store/cfqbabpc7xwg8akbcchqbq3cai6qq2vs-bash-5.2p37/bin/sh -f
 
-  :white_check_mark: 89 packages built:
+==> /nix/store/b438x0wbpnf0z3imr7cfklfmcyrpd1sm-extra-utils/bin/fsck.xfs <==
+#!/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bash-5.2p37/bin/sh -f
+```
+In case it helps, I'm attaching the flake.lock that that "nix build" command generated.
 
-- aerc
-- afew
-- afew.dist
-- afew.doc
-- afew.man
-- agda (agdaPackages.agda)
-- agdaPackages._1lab
-- agdaPackages.agda-categories
-- agdaPackages.agda-prelude
-- agdaPackages.cubical
-- agdaPackages.cubical-mini
-- agdaPackages.functional-linear-algebra
-- agdaPackages.generics
-- agdaPackages.standard-library
-- astroid
-- auctex
-- auctex.tex
-- cflow
-- cscope
-- easycrypt
-- emacs (emacs30)
-- emacs-gtk (emacs30-gtk3)
-- emacs-lsp-booster
-- emacs-nox (emacs30-nox)
-- emacs-pgtk (emacs30-pgtk)
-- emacspeak
-- framac
-- haskellPackages.Agda
-- haskellPackages.Agda.bin
-- haskellPackages.Agda.data
-- haskellPackages.Agda.doc
-- haskellPackages.agda2hs
-- haskellPackages.agda2hs.data
-- haskellPackages.agda2hs.doc
-- haskellPackages.notmuch
-- haskellPackages.notmuch.doc
-- idutils
-- knot-dns
-- knot-dns.bin
-- knot-dns.dev
-- knot-resolver
-- knot-resolver.dev
-- lbdb
-- lieer
-- lieer.dist
-- mu
-- mu.mu4e
-- muchsync
-- mujmap
-- neomutt
-- notifymuch
-- notifymuch.dist
-- notmuch
-- notmuch-addrlookup
-- notmuch-mailmover
-- notmuch.bindingconfig
-- notmuch.emacs
-- notmuch.info
-- notmuch.man
-- notmuch.vim (vimPlugins.notmuch-vim, vimPlugins.notmuch-vim.bindingconfig, vimPlugins.notmuch-vim.emacs, vimPlugins.notmuch-vim.info, vimPlugins.notmuch-vim.man, vimPlugins.notmuch-vim.vim)
-- ovn
-- prometheus-knot-exporter
-- prometheus-knot-exporter.dist
-- pycflow2dot (python313Packages.pycflow2dot)
-- pycflow2dot.dist (python313Packages.pycflow2dot.dist)
-- python312Packages.libknot
-- python312Packages.libknot.dist
-- python312Packages.notmuch
-- python312Packages.notmuch.dist
-- python312Packages.notmuch2
-- python312Packages.notmuch2.dist
-- python312Packages.pycflow2dot
-- python312Packages.pycflow2dot.dist
-- python313Packages.libknot
-- python313Packages.libknot.dist
-- python313Packages.notmuch
-- python313Packages.notmuch.dist
-- python313Packages.notmuch2
-- python313Packages.notmuch2.dist
-- rtags
-- supercollider_scel
-- trexio
-- trexio.dev
-- tuntox
-- vpp
-- why3
-- why3.dev
-- xdp-tools
-- xdp-tools.lib
-
----
-
-Error logs: `x86_64-linux`
-
-haskellPackages.trexio-hs
-<pre>      amplitude.single:          OK (1.18s)
-          ✓ &lt;interactive&gt; passed 100 tests.
-  3D
-    Sparse
-      mo_2e_int.eri_lr_cholesky: OK (21.53s)
-          ✓ &lt;interactive&gt; passed 100 tests.
-  4D
-    mo_2e_int.eri:               OK (24.66s)
-        ✓ &lt;interactive&gt; passed 100 tests.
-  6D
-    amplitude.triple:            OK (18.94s)
-        ✓ &lt;interactive&gt; passed 100 tests.
-  8D
-    amplitude.quadruple:         OK (25.90s)
-        ✓ &lt;interactive&gt; passed 100 tests.
-
-3 out of 15 tests failed (95.01s)
-Test suite trexio-test: FAIL
-Test suite logged to: dist/test/trexio-hs-0.1.0-trexio-test.log
-0 of 1 test suites (0 of 1 test cases) passed.</pre>
-
-meli
-<pre>test terminal::screen::tests::test_skip_rows ... ok
-test terminal::screen::tests::test_skip_rows_from_end ... ok
-test terminal::screen::tests::test_align_inside_area ... ok
-test types::helpers::tests::test_file_delete_on_drop ... ok
-test conf::tests::test_conf_theme_parsing ... ok
-test terminal::tests::test_terminal_osc8_print ... ok
-test terminal::screen::tests::test_take_rows ... ok
-test types::segment_tree::tests::test_segment_tree ... ok
-test types::tests::test_rate_limit ... ok
-test terminal::screen::tests::test_take_cols ... ok
-test version_migrations::tests::test_version_migrations_version_map ... ok
-test version_migrations::tests::test_version_migrations_returns_correct_migration ... ok
-test types::helpers::tests::test_file_sanitize_filename ... ok
-test types::helpers::tests::test_file_invalid_path ... ok
-test conf::tests::test_conf_theme_key_values ... ok
-test version_migrations::tests::test_version_migrations_ignores_newer_version ... ok
-error: test failed, to rerun pass `-p meli --lib`
-
-Caused by:
-  process didn&#x27;t exit successfully: `/build/source/target/x86_64-unknown-linux-gnu/release/deps/meli-122bd262b0d1ecb7 --skip=test_cli_subcommands` (signal: 11, SIGSEGV: invalid memory reference)</pre>
-
-mozart2
-<pre>[ 19%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/CodeStore.ozf
-[ 19%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/Compiler.ozf
-[ 20%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/Core.ozf
-[ 20%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/ForLoop.ozf
-[ 20%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/GroundZip.ozf
-[ 22%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/Lexer.ozf
-[ 22%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/ListComprehension.ozf
-[ 23%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/Macro.ozf
-[ 23%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/NewAssembler.ozf
-[ 23%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/Parser.ozf
-[ 24%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/PEG.ozf
-[ 25%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/Preprocessor.ozf
-[ 25%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/PrintName.ozf
-[ 26%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/StaticAnalysis.ozf
-[ 26%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/Unnester.ozf
-[ 27%] (stage 0) /build/mozart2-2.0.1-Source/build/lib/stage0/x-oz/system/WhileLoop.ozf
-[ 27%] Linking CXX static library libmozartvm.a
-[ 27%] Built target mozartvm
-[ 27%] Built target library_stage_0
-make: *** [Makefile:166: all] Error 2</pre>
+[flake.lock](https://github.com/user-attachments/files/22262907/flake.lock.txt)
