@@ -1,19 +1,50 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.gruvbox: unstable-2022-04-19 -> 2.0.1
-Date: Wed, 10 Sep 2025 16:14:05 +0000
-Message-ID: <441723.c3275631218@nixpkgs.nixlore.dev>
-In-Reply-To: <441723@nixpkgs.nixlore.dev>
-References: <441723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musl: add powerpc-linux to meta.platforms
+Date: Wed, 10 Sep 2025 16:19:08 +0000
+Message-ID: <441811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441723#issuecomment-3275631218
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441811
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, welcome to Nixpkgs! A few points:
+## Things done
 
-- Commit and PR title should both be `tmuxPlugins.gruvbox: unstable-2022-04-19 -> unstable-2025-09-10`. (see the [documentation for that](https://github.com/nixos/nixpkgs/blob/master/pkgs/README.md#commit-conventions))
-- Not all packages have tests, so there's none to run here. In that case you don't have to (and shouldn't because it may cause confusion IMO) check the "nixos tests" and "package tests" checkboxes. But generally, you can just run `nix-build -A foopackage.passthru.tests` if applicable.
-- `nixpkgs-review pr 441723` works fine on my end. You may have to authenticate your github account if you are getting ratelimited through the github cli with `gh auth login`. `nixpkgs-review` will then pick up your token automatically and fetch eval results that way. If nothing works, you can always resort to `nixpkgs-review rev HEAD`, but that requires a full clone and a lot of available memory (upwards of 13GiB), so I'd understand why you wouldn't do that.
+- Built on platform:
+  - [x] x86_64-linux -> powerpc-linux `pkgsCross.ppc32.musl`
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441811
+base-commit: 5dda9c563786f75330e644377b404badc0670059
