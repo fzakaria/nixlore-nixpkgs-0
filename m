@@ -1,39 +1,80 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/39] python3Packages.comfy-kitchen: 0.2.7 -> 0.2.10
-Date: Wed, 10 Sep 2025 17:58:45 +0000
-Message-ID: <441841.patch.f14f97268c2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/39] python3Packages.comfyui-frontend-package: 1.42.2 -> 1.47.1
+Date: Wed, 10 Sep 2025 17:58:46 +0000
+Message-ID: <441841.patch.eec72702a898@nixpkgs.nixlore.dev>
 In-Reply-To: <441841@nixpkgs.nixlore.dev>
 References: <441841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/f14f97268c2c0396da63b17f852fae8914d93f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/eec72702a898196bb22e73e9b038e0c76e444063
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/comfy-kitchen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../comfyui-frontend-package/default.nix      | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/comfy-kitchen/default.nix b/pkgs/development/python-modules/comfy-kitchen/default.nix
-index 519c34a7aaef..17eb59835e5d 100644
---- a/pkgs/development/python-modules/comfy-kitchen/default.nix
-+++ b/pkgs/development/python-modules/comfy-kitchen/default.nix
-@@ -18,14 +18,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "comfy-kitchen";
--  version = "0.2.7";
-+  version = "0.2.10";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/comfyui-frontend-package/default.nix b/pkgs/development/python-modules/comfyui-frontend-package/default.nix
+index dd3f05e80553..db1f99f90293 100644
+--- a/pkgs/development/python-modules/comfyui-frontend-package/default.nix
++++ b/pkgs/development/python-modules/comfyui-frontend-package/default.nix
+@@ -6,12 +6,12 @@
  
-   src = fetchFromGitHub {
+   pnpmConfigHook,
+   fetchPnpmDeps,
+-  pnpm_10,
+-  nodejs-slim, # don't need npm
++  pnpm_11,
++  nodejs-slim_26, # don't need npm
+ }:
+ buildPythonPackage rec {
+   pname = "comfyui-frontend-package";
+-  version = "1.42.2";
++  version = "1.47.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
      owner = "Comfy-Org";
-     repo = "comfy-kitchen";
-     tag = "v${version}";
--    hash = "sha256-v0xNWBn/FiRsPYe1ayVI8jRouhrEcITxMTJYJ773+/s=";
-+    hash = "sha256-sMuA6EiB+kwbThpcdmfRA23DKRw5WMV57MD2ThEK4sk=";
+     repo = "ComfyUI_frontend";
+     rev = "v${version}";
+-    hash = "sha256-2aPnZf9sCx1oi/kiN4XPretV8Zhz2KJFw5vvXnBpUv4=";
++    hash = "sha256-P+TA9NYi5vZK4NGdBmzpWQJcNffb3KCVIZGcQLlUpvk=";
    };
-   build-system = [
-     setuptools
+ 
+   # used by setup.py
+@@ -33,23 +33,23 @@ buildPythonPackage rec {
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit pname version src;
+-    fetcherVersion = 2;
+-    hash = "sha256-jt7uv86j7KGpS8IqZz/T6HFLzvcNh9aOvVoSHxRR91M=";
++    fetcherVersion = 3;
++    hash = "sha256-r1QnfLcVGFSC+YRyfbNmj9dVfX8X7aBo6Uhxh/jGIdY=";
+   };
+ 
+   nativeBuildInputs = [
+-    nodejs-slim
+-    pnpm_10
++    nodejs-slim_26
++    pnpm_11
+     pnpmConfigHook
+   ];
+ 
+   # bypass useless nx
+   # also switch to a non-interactive reporter to avoid logging spam
+-  postPatch = ''
+-    substituteInPlace ./package.json \
+-      --replace-fail "nx build" "vite build" \
+-      --replace-fail "nx run test" "vitest run --reporter=basic"
+-  '';
++  # postPatch = ''
++  #   substituteInPlace ./package.json \
++  #     --replace-fail "nx build" "vite build" \
++  #     --replace-fail "nx run test" "vitest run --reporter=basic"
++  # '';
+ 
+   preBuild = ''
+     pnpm run build
