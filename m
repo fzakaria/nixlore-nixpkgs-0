@@ -1,15 +1,17 @@
-From: "stapelberg" <stapelberg@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3lock, i3status: enable separateDebugInfo (for symbols/sources in gdb)
-Date: Wed, 10 Sep 2025 06:53:12 +0000
-Message-ID: <440916.c3273552561@nixpkgs.nixlore.dev>
-In-Reply-To: <440916@nixpkgs.nixlore.dev>
-References: <440916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indilib, indi-3rdparty: 2.1.4 -> 2.1.5.1
+Date: Wed, 10 Sep 2025 07:19:02 +0000
+Message-ID: <440785.r3204781270@nixpkgs.nixlore.dev>
+In-Reply-To: <440785@nixpkgs.nixlore.dev>
+References: <440785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440916#issuecomment-3273552561
-X-GitHub-Login: stapelberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440785#pullrequestreview-3204781270
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @malyn, do you have a minute to approve this PR or should I find somebody else? :) Thanks!
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
