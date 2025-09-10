@@ -1,41 +1,48 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/39] comfyui: 0.3.64 -> 0.15.1
-Date: Wed, 10 Sep 2025 17:58:25 +0000
-Message-ID: <441841.patch.690aae81fe09@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/39] update comfy custom nodes
+Date: Wed, 10 Sep 2025 17:58:26 +0000
+Message-ID: <441841.patch.26eaf5b1145b@nixpkgs.nixlore.dev>
 In-Reply-To: <441841@nixpkgs.nixlore.dev>
 References: <441841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/690aae81fe09bced6196022171de1c7652dbb277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/26eaf5b1145b214a75ea83dd7138658fa3dd53e9
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/comfyanonymous/ComfyUI/compare/v0.3.64...v0.15.1
 ---
- pkgs/by-name/co/comfyui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
-index 84f4f9f7d300..8322222f9283 100644
---- a/pkgs/by-name/co/comfyui/package.nix
-+++ b/pkgs/by-name/co/comfyui/package.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix b/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
+index f16ac9dbaa10..5f6c12b080cc 100644
+--- a/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
++++ b/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
+@@ -7,18 +7,22 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "comfyui";
--  version = "0.3.64";
-+  version = "0.15.1";
-   # wrapping the source since it's designed to be ran by hand
-   # as `python ./main.py`
-   format = "other";
-@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "comfyanonymous";
-     repo = "ComfyUI";
-     rev = "v${version}";
--    hash = "sha256-p0u2rZZ3AHn8InGWzu5sTTnYuYSINnDFnzuPgjqSLGw=";
-+    hash = "sha256-u24WmS9JgKqPvAv+wEIp/OgO5TurTc8dmpHoHC4pWIU=";
+ mkComfyuiNode rec {
+   pname = "comfyui-gguf";
+-  version = "2.0.0-unstable-2025-09-14";
++  version = "2.0.0-unstable-2026-01-12";
+ 
+   src = fetchFromGitHub {
+     owner = "city96";
+     repo = "ComfyUI-GGUF";
+-    rev = "be2a08330d7ec232d684e50ab938870d7529471e";
+-    hash = "sha256-NtpoLwlcMXeVCffZmQeHKDl9hM6gCBprdnhHblrWQ20=";
++    rev = "6ea2651e7df66d7585f6ffee804b20e92fb38b8a";
++    hash = "sha256-/ZwecgxTTMo9J1whdEJci8lEkOy/yP+UmjbpOAA3BvU=";
    };
  
-   patches = [
+   banditSkipChecks = [
+     # LOW - some basic asserts for object types
+     "B101"
++    # LOW - try_except_continue
++    "B112"
++    # LOW - hardcoded_password_string - several false positives
++    "B105"
+   ];
+ 
+   propagatedBuildInputs = [
