@@ -1,36 +1,27 @@
-From: "Emily" <vcs@emily.moe>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] spirv-llvm-translator: unmark broken for LLVM 21
-Date: Wed, 10 Sep 2025 15:58:13 +0000
-Message-ID: <441808.patch.14181d999fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <441808@nixpkgs.nixlore.dev>
-References: <441808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.hass-swipe-navigation: init at 1.15.6
+Date: Wed, 10 Sep 2025 16:03:02 +0000
+Message-ID: <441805.c3275594400@nixpkgs.nixlore.dev>
+In-Reply-To: <441805@nixpkgs.nixlore.dev>
+References: <441805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441808/commits/14181d999fd187bba034680a1e871544715b3bd9
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441805#issuecomment-3275594400
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spirv-llvm-translator/package.nix | 8 --------
- 1 file changed, 8 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-index 603c99035382..7fab99fbb4b6 100644
---- a/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-+++ b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-@@ -133,13 +133,5 @@ stdenv.mkDerivation {
-     license = licenses.ncsa;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ gloaming ];
--
--    # For the LLVM 21 build some commits to spirv-headers
--    # are required that didn't make it into the final release of 1.4.321
--    # For example: 9e3836d Add SPV_INTEL_function_variants
--    # Once spirv-headers are released again and updated on nixpkgs,
--    # this will switch over to the nixpkgs version and should no
--    # longer be broken.
--    broken = llvmMajor == "21" && lib.versionOlder spirv-headers.version "1.4.322";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441805`
+Commit: `267680899449b0c58751f2326a2c1908038eca10`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.hass-swipe-navigation
