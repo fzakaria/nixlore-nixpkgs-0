@@ -1,72 +1,58 @@
-From: =?utf-8?q?Fausto_N=C3=BA=C3=B1ez_Alberro?= <fausto.nunez@mailbox.org>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli: fix file collisions
-Date: Tue, 09 Sep 2025 23:59:24 +0000
-Message-ID: <441616.patch.f75695404d28@nixpkgs.nixlore.dev>
-In-Reply-To: <441616@nixpkgs.nixlore.dev>
-References: <441616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fex: 2508.1 -> 2509
+Date: Wed, 10 Sep 2025 00:04:56 +0000
+Message-ID: <441617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441616/commits/f75695404d2835582bd1d1132e71a8b3ab0b7f30
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441617
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multiple Node.js packages in nixpkgs create file collisions when installed together in home-manager or system profiles. Specifically:
+Changelog:
 
-- `gemini-cli` vs `eslint`: collision on `lib/node_modules/eslint/conf/default-cli-options.js`
-- `gemini-cli` vs `angular-language-server`: collision on `lib/node_modules/semver/README.md` (with permission differences: 0555 vs 0444)
+- [GitHub release (full changes)](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2509)
+- [Website blog post](https://fex-emu.com/FEX-2509/)
 
-This occurs because these packages install their bundled dependencies directly to `$out/lib/node_modules/`, causing path conflicts when multiple packages provide the same transitive dependencies.
+## Things done
 
-The issue stems from packages copying their entire `node_modules` directory to a shared location (`$out/lib/node_modules/`) rather than isolating their dependencies in package-specific directories.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Before:
-```nix
-cp -r node_modules "$out/lib/"
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-After:
-```nix
-cp -r node_modules "$out/share/gemini-cli/"
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-This is probably counterproductive in some ways (would ideally share deps?) but at least this fix allows these packages to coexist.
-
-(cherry picked from commit 1aff5d6e7ee4d833cea31763f0297fca2b53e1f5)
 ---
- pkgs/by-name/ge/gemini-cli/package.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 4c97ca163669..fb3dff40e078 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -36,20 +36,16 @@ buildNpmPackage (finalAttrs: {
- 
-   installPhase = ''
-     runHook preInstall
-+    mkdir -p $out/{bin,share/gemini-cli}
- 
--    mkdir -p "$out/lib"
-+    cp -r node_modules $out/share/gemini-cli/
- 
--    cp -r node_modules "$out/lib/"
--
--    rm -f "$out/lib/node_modules/@google/gemini-cli"
--    rm -f "$out/lib/node_modules/@google/gemini-cli-core"
--
--    cp -r packages/cli "$out/lib/node_modules/@google/gemini-cli"
--    cp -r packages/core "$out/lib/node_modules/@google/gemini-cli-core"
--
--    mkdir -p "$out/bin"
--    ln -s ../lib/node_modules/@google/gemini-cli/dist/index.js "$out/bin/gemini"
-+    rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli
-+    rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli-core
-+    cp -r packages/cli $out/share/gemini-cli/node_modules/@google/gemini-cli
-+    cp -r packages/core $out/share/gemini-cli/node_modules/@google/gemini-cli-core
- 
-+    ln -s $out/share/gemini-cli/node_modules/@google/gemini-cli/dist/index.js $out/bin/gemini
-     runHook postInstall
-   '';
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441617
+base-commit: ac9aea21d7b1a644bb95ea301e19c61f3a27f319
