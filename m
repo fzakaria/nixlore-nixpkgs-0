@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hiawatha: drop
-Date: Wed, 10 Sep 2025 13:06:53 +0000
-Message-ID: <441645.r3206081098@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 13:06:58 +0000
+Message-ID: <441645.merged.1757509618@nixpkgs.nixlore.dev>
 In-Reply-To: <441645@nixpkgs.nixlore.dev>
 References: <441645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441645#pullrequestreview-3206081098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441645
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 8b54da409f8d94a88c33e87104a1d7a094c136f3.
