@@ -1,39 +1,71 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tennix: add updateScript
-Date: Wed, 10 Sep 2025 13:05:05 +0000
-Message-ID: <441765.patch.7ecfdc75ce02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tennix: 1.3.1 -> 1.3.4
+Date: Wed, 10 Sep 2025 13:05:06 +0000
+Message-ID: <441765.patch.e001018a9faf@nixpkgs.nixlore.dev>
 In-Reply-To: <441765@nixpkgs.nixlore.dev>
 References: <441765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441765/commits/7ecfdc75ce0282ce0ba3cfb473d49d8dab39b3b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441765/commits/e001018a9faf2f477a3599b2fb5904c7d564fe89
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/tennix/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/te/tennix/package.nix | 26 ++++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/te/tennix/package.nix b/pkgs/by-name/te/tennix/package.nix
-index 11bdb0bc78c0..ba66588faee3 100644
+index ba66588faee3..c4afda044c87 100644
 --- a/pkgs/by-name/te/tennix/package.nix
 +++ b/pkgs/by-name/te/tennix/package.nix
-@@ -9,6 +9,7 @@
-   SDL_ttf,
-   SDL_net,
+@@ -3,34 +3,36 @@
+   stdenv,
+   fetchgit,
+   which,
+-  SDL,
+-  SDL_mixer,
+-  SDL_image,
+-  SDL_ttf,
+-  SDL_net,
++  SDL2,
++  SDL2_gfx,
++  SDL2_mixer,
++  SDL2_image,
++  SDL2_ttf,
++  SDL2_net,
    python3,
-+  gitUpdater,
+   gitUpdater,
  }:
  
  stdenv.mkDerivation rec {
-@@ -40,6 +41,8 @@ stdenv.mkDerivation rec {
-     runHook postConfigure
-   '';
+   pname = "tennix";
+-  version = "1.3.1";
++  version = "1.3.4";
  
-+  passthru.updateScript = gitUpdater { rev-prefix = "tennix-"; };
-+
-   meta = with lib; {
-     homepage = "https://icculus.org/tennix/";
-     description = "Classic Championship Tour 2011";
+   src = fetchgit {
+     url = "git://repo.or.cz/tennix.git";
+     tag = "tennix-${version}";
+-    hash = "sha256-U5+S1jEeg+7gdM1++dln6ePTqxZu2Zt0oUrH3DIlkgk=";
++    hash = "sha256-siGfnpZPMYMTgYzaPVhNXEuA/OSWmEl891cLhvgGr7o=";
+   };
+ 
+   nativeBuildInputs = [ which ];
+ 
+   buildInputs = [
+     python3
+-    SDL
+-    SDL_mixer
+-    SDL_image
+-    SDL_ttf
+-    SDL_net
++    SDL2
++    SDL2_gfx
++    SDL2_mixer
++    SDL2_image
++    SDL2_ttf
++    SDL2_net
+   ];
+ 
+   configurePhase = ''
