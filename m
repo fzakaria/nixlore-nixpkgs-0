@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lazyjj: cleanup, 0.5.0 -> 0.6.0
-Date: Wed, 10 Sep 2025 09:52:35 +0000
-Message-ID: <441579.merged.1757497955@nixpkgs.nixlore.dev>
-In-Reply-To: <441579@nixpkgs.nixlore.dev>
-References: <441579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/canaille: remove HTTP header X-XSS-Protection
+Date: Wed, 10 Sep 2025 09:53:25 +0000
+Message-ID: <441591.merged.1757498005@nixpkgs.nixlore.dev>
+In-Reply-To: <441591@nixpkgs.nixlore.dev>
+References: <441591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441579
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441591
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18f5239049ac09289c3423ba9d0b10a8918f986e.
+Merged into release-25.05 as cbb4caa191bb07b182af85b4271a8d546a5650d9.
