@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tile38: 1.36.1 -> 1.36.2
-Date: Wed, 10 Sep 2025 19:55:48 +0000
-Message-ID: <441422.merged.1757534148@nixpkgs.nixlore.dev>
-In-Reply-To: <441422@nixpkgs.nixlore.dev>
-References: <441422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] last-resort: 16.000 -> 17.000
+Date: Wed, 10 Sep 2025 19:57:03 +0000
+Message-ID: <441514.r3207626140@nixpkgs.nixlore.dev>
+In-Reply-To: <441514@nixpkgs.nixlore.dev>
+References: <441514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441422
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441514#pullrequestreview-3207626140
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 682a24be09992bd1908d28c9fa11538c8b0f13fc.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
