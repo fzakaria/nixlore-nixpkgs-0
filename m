@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmg-wayland: 0.7.9 -> 0.8.0
-Date: Wed, 10 Sep 2025 13:31:43 +0000
-Message-ID: <441772.patch.e35a21d5750e@nixpkgs.nixlore.dev>
-In-Reply-To: <441772@nixpkgs.nixlore.dev>
-References: <441772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5-pinyin-zhwiki: 20250731 -> 20250823; rime-zhwiki: 20240909 -> 20250823
+Date: Wed, 10 Sep 2025 13:33:31 +0000
+Message-ID: <441767.c3275008131@nixpkgs.nixlore.dev>
+In-Reply-To: <441767@nixpkgs.nixlore.dev>
+References: <441767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441772/commits/e35a21d5750e424e531ddc0c15a113d7b313bb0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441767#issuecomment-3275008131
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rm/rmg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
-index f5def5581181..d1b4b79a0301 100644
---- a/pkgs/by-name/rm/rmg/package.nix
-+++ b/pkgs/by-name/rm/rmg/package.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rmg";
--  version = "0.7.9";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "Rosalie241";
-     repo = "RMG";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RPjt79kDBgA8hxhDAZUU+xMuDcAMoxDhWt6NpTFHeMI=";
-+    hash = "sha256-XMYHzPE5h9gD1fpN8b5YwOpY5zYCsYYQnof2MHDHa3E=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441767`
+Commit: `94f30739d23f62ee3d6f021bd8ff8cc2f4c455e9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fcitx5-pinyin-zhwiki
+- rime-zhwiki
