@@ -1,17 +1,17 @@
-From: "harvidsen" <harvidsen@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltalake: 0.25.5 -> 1.1.2
-Date: Wed, 10 Sep 2025 08:57:07 +0000
-Message-ID: <440208.r3205160992@nixpkgs.nixlore.dev>
-In-Reply-To: <440208@nixpkgs.nixlore.dev>
-References: <440208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs.glut: fix eval on darwin
+Date: Wed, 10 Sep 2025 13:15:58 +0000
+Message-ID: <440201.c3274941464@nixpkgs.nixlore.dev>
+In-Reply-To: <440201@nixpkgs.nixlore.dev>
+References: <440201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440208#pullrequestreview-3205160992
-X-GitHub-Login: harvidsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440201#issuecomment-3274941464
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No objections to reverting in principle, but we should somehow progress on nixpkgs-review's side, too.
 
-Reviewed-by: harvidsen <harvidsen@users.noreply.github.com>
+The problem I see is that nixpkgs-review with local eval is also used for r-ryantm PRs. So if updates are blocked / produce only "failing to build" reviews, that's bad.
