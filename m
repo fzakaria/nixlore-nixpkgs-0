@@ -1,36 +1,36 @@
 From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fcitx5-pinyin-zhwiki: 20250731 -> 20250823
-Date: Wed, 10 Sep 2025 13:11:31 +0000
-Message-ID: <441767.patch.58869cbc1679@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rime-zhwiki: 20240909 -> 20250823
+Date: Wed, 10 Sep 2025 13:11:32 +0000
+Message-ID: <441767.patch.94f30739d23f@nixpkgs.nixlore.dev>
 In-Reply-To: <441767@nixpkgs.nixlore.dev>
 References: <441767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441767/commits/58869cbc167922808c2ce4566c2a588dc46dc51e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441767/commits/94f30739d23f62ee3d6f021bd8ff8cc2f4c455e9
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fc/fcitx5-pinyin-zhwiki/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ri/rime-zhwiki/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fc/fcitx5-pinyin-zhwiki/package.nix b/pkgs/by-name/fc/fcitx5-pinyin-zhwiki/package.nix
-index 41a4240bea3f..809f255647ad 100644
---- a/pkgs/by-name/fc/fcitx5-pinyin-zhwiki/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-pinyin-zhwiki/package.nix
-@@ -6,11 +6,11 @@
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "fcitx5-pinyin-zhwiki";
-   version = "0.2.5";
--  date = "20250731";
-+  date = "20250823";
- 
+diff --git a/pkgs/by-name/ri/rime-zhwiki/package.nix b/pkgs/by-name/ri/rime-zhwiki/package.nix
+index 95fba1f22899..1aaf9b2db16f 100644
+--- a/pkgs/by-name/ri/rime-zhwiki/package.nix
++++ b/pkgs/by-name/ri/rime-zhwiki/package.nix
+@@ -5,10 +5,10 @@
+ }:
+ stdenvNoCC.mkDerivation {
+   pname = "rime-zhwiki";
+-  version = "20240909";
++  version = "20250823";
    src = fetchurl {
-     url = "https://github.com/felixonmars/fcitx5-pinyin-zhwiki/releases/download/${finalAttrs.version}/zhwiki-${finalAttrs.date}.dict";
--    hash = "sha256-pS2fVLfihJGgKA1XsW1x0VanfhjHgDGtsqedpmvdUnE=";
-+    hash = "sha256-cD0FKxPvdQfcrfR/Fh4aNb+pK/IFiFLyvg8LhnYI+vs=";
+-    url = "https://github.com/felixonmars/fcitx5-pinyin-zhwiki/releases/download/0.2.5/zhwiki-20240909.dict.yaml";
+-    hash = "sha256-ZQ8orW7jEbPtOEvYYxdnTJGTwdXVZBEWjUMYR93vOCE=";
++    url = "https://github.com/felixonmars/fcitx5-pinyin-zhwiki/releases/download/0.2.5/zhwiki-20250823.dict.yaml";
++    hash = "sha256-on8oYS/5K24R1wWhsz276B6hA7rHVd124uFHx2Ent70=";
    };
  
    dontUnpack = true;
