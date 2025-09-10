@@ -1,158 +1,183 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/39] comfyui: init at 0.3.59
-Date: Wed, 10 Sep 2025 17:58:13 +0000
-Message-ID: <441841.patch.d720e2bcdb96@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/39] comfy custom nodes poc
+Date: Wed, 10 Sep 2025 17:58:14 +0000
+Message-ID: <441841.patch.753390ef3c65@nixpkgs.nixlore.dev>
 In-Reply-To: <441841@nixpkgs.nixlore.dev>
 References: <441841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/d720e2bcdb96a903faff538c0c7a22846b7fa782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/753390ef3c65159a7f82bde186de79f0569bb1aa
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../make-custom_nodes-if-not-exists.patch     |  19 ++++
- pkgs/by-name/co/comfyui/package.nix           | 106 ++++++++++++++++++
- 2 files changed, 125 insertions(+)
- create mode 100644 pkgs/by-name/co/comfyui/make-custom_nodes-if-not-exists.patch
- create mode 100644 pkgs/by-name/co/comfyui/package.nix
+ pkgs/by-name/co/comfyui/node-builder.nix      | 40 +++++++++++
+ .../by-name/co/comfyui/nodes/comfyui-gguf.nix | 71 +++++++++++++++++++
+ pkgs/by-name/co/comfyui/package.nix           | 13 +++-
+ 3 files changed, 123 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/co/comfyui/node-builder.nix
+ create mode 100644 pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
 
-diff --git a/pkgs/by-name/co/comfyui/make-custom_nodes-if-not-exists.patch b/pkgs/by-name/co/comfyui/make-custom_nodes-if-not-exists.patch
+diff --git a/pkgs/by-name/co/comfyui/node-builder.nix b/pkgs/by-name/co/comfyui/node-builder.nix
 new file mode 100644
-index 000000000000..aa59f7d98e0e
+index 000000000000..a4cc3ce5ae5b
 --- /dev/null
-+++ b/pkgs/by-name/co/comfyui/make-custom_nodes-if-not-exists.patch
-@@ -0,0 +1,19 @@
-+diff --git a/folder_paths.py b/folder_paths.py
-+index f110d832..46609b44 100644
-+--- a/folder_paths.py
-++++ b/folder_paths.py
-+@@ -103,6 +103,14 @@ if not os.path.exists(input_directory):
-+     except:
-+         logging.error("Failed to create input directory")
-+ 
-++custom_nodes_paths, _ = folder_names_and_paths["custom_nodes"]
-++for directory in custom_nodes_paths:
-++    if not os.path.exists(directory):
-++        try:
-++            os.makedirs(directory)
-++        except:
-++            logging.error(f"Failed to create custom_nodes directory: {directory}")
-++
-+ def set_output_directory(output_dir: str) -> None:
-+     global output_directory
-+     output_directory = output_dir
-diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
-new file mode 100644
-index 000000000000..9ec3bbf9be99
---- /dev/null
-+++ b/pkgs/by-name/co/comfyui/package.nix
-@@ -0,0 +1,106 @@
++++ b/pkgs/by-name/co/comfyui/node-builder.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  makeWrapper,
++  pythonPackages,
++  stdenvNoCC,
++
++  bandit,
 +}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "comfyui";
-+  version = "0.3.59";
-+  # wrapping the source since it's designed to be ran by hand
-+  # as `python ./main.py`
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "comfyanonymous";
-+    repo = "ComfyUI";
-+    rev = "v${version}";
-+    hash = "sha256-ySh1nDMYPtV3OclODEPlq09VXEVO4DxDhRpKg6OMkkY=";
-+  };
-+
-+  patches = [
-+    # makes usage of `comfyui` cli with altered base-dir mostly painless
-+    # https://github.com/comfyanonymous/ComfyUI/pull/9803
-+    ./make-custom_nodes-if-not-exists.patch
-+  ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
++{
++  pname,
++  banditSkipChecks ? [],
++  ...
++}@attrs:
++stdenvNoCC.mkDerivation (oa: attrs // {
++  pname = "comfyui-node-${pname}";
 +
 +  dontBuild = true;
 +
-+  dependencies = with python3Packages; [
-+    aiohttp
-+    alembic
-+    av
-+    comfyui-embedded-docs
-+    comfyui-frontend-package
-+    comfyui-workflow-templates
-+    einops
-+    kornia
-+    numpy
-+    pillow
-+    psutil
-+    pydantic
-+    pydantic-settings
-+    pyyaml
-+    safetensors
-+    scipy
-+    sentencepiece
-+    soundfile
-+    spandrel
-+    sqlalchemy
-+    tokenizers
-+    torch
-+    torchaudio
-+    torchsde
-+    torchvision
-+    tqdm
-+    transformers
-+    yarl
++  nativeCheckInputs = [
++    bandit
 +  ];
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++
++    bandit -r . ${lib.optionalString (banditSkipChecks != []) "-s ${lib.concatStringsSep "," banditSkipChecks}"}
++
++    runHook postCheck
++  '';
 +
 +  installPhase = ''
 +    runHook preInstall
-+    mkdir -p $out/{bin,opt/comfyui}
-+    # Copy the app files
-+    cp -r ./ $out/opt/comfyui/
++
++    mkdir -p $out/${pythonPackages.python.sitePackages}/custom_nodes/
++    cd ..
++    mv ${oa.src.name} $out/${pythonPackages.python.sitePackages}/custom_nodes/${pname}
 +
 +    runHook postInstall
 +  '';
++})
+diff --git a/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix b/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
+new file mode 100644
+index 000000000000..f16ac9dbaa10
+--- /dev/null
++++ b/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkComfyuiNode,
++  python3Packages,
++}:
 +
-+  # create our executable `comfyui`
-+  # since the nix store is read-only we provide a sensible default alternative
-+  # for --base-dir and --database-url, putting contents within $XDG_DATA_HOME/comfyui
-+  # if the same flags are defined later those values will take precedence
-+  #
-+  # users will still need to specify different launch options if
-+  # "Torch not compiled with CUDA enabled"
-+  # --cpu should always work but would be undesirable as a default
-+  postFixup = ''
-+    makeWrapper ${python3Packages.python.interpreter} $out/bin/comfyui \
-+      --add-flags "$out/opt/comfyui/main.py" \
-+      --add-flags '--base-dir "''${XDG_DATA_HOME:-$HOME/.local/share}/comfyui"' \
-+      --add-flags '--database-url "sqlite:////''${XDG_DATA_HOME:-$HOME/.local/share}/comfyui/user/comfyui.db"' \
-+      --prefix PYTHONPATH : "$PYTHONPATH"
-+  '';
++mkComfyuiNode rec {
++  pname = "comfyui-gguf";
++  version = "2.0.0-unstable-2025-09-14";
 +
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
++  src = fetchFromGitHub {
++    owner = "city96";
++    repo = "ComfyUI-GGUF";
++    rev = "be2a08330d7ec232d684e50ab938870d7529471e";
++    hash = "sha256-NtpoLwlcMXeVCffZmQeHKDl9hM6gCBprdnhHblrWQ20=";
++  };
 +
-+    "$out"/bin/comfyui --help
++  banditSkipChecks = [
++    # LOW - some basic asserts for object types
++    "B101"
++  ];
 +
-+    runHook postInstallCheck
-+  '';
++  propagatedBuildInputs = [
++    python3Packages.gguf
++  ];
 +
 +  meta = {
-+    description = "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface";
-+    homepage = "https://github.com/comfyanonymous/ComfyUI";
-+    license = lib.licenses.gpl3Only;
++    description = "GGUF Quantization support for native ComfyUI models";
++    homepage = "https://github.com/city96/ComfyUI-GGUF/";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      jk
 +    ];
-+    mainProgram = "comfyui";
 +  };
 +}
++
++# {
++#   lib,
++#   buildPythonPackage,
++#   fetchFromGitHub,
++
++#   setuptools,
++
++#   unittestCheckHook,
++# }:
++
++# buildPythonPackage rec {
++#   pname = "comfyui-gguf";
++#   version = "2.0.0-unstable-2025-09-14";
++#   pyproject = true;
++
++#   src = fetchFromGitHub {
++#     owner = "city96";
++#     repo = "ComfyUI-GGUF";
++#     rev = "be2a08330d7ec232d684e50ab938870d7529471e";
++#     hash = "sha256-NtpoLwlcMXeVCffZmQeHKDl9hM6gCBprdnhHblrWQ20=";
++#   };
++#   build-system = [ setuptools ];
++
++#   pythonImportsCheck = [ "comfyui_gguf" ];
++
++#   meta = {
++#     description = "Embedded documentation for ComfyUI nodes";
++#     homepage = "https://github.com/Comfy-Org/embedded-docs/";
++#     license = lib.licenses.gpl3Only;
++#     maintainers = with lib.maintainers; [
++#       jk
++#     ];
++#   };
++# }
+diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
+index 9ec3bbf9be99..af917d35e643 100644
+--- a/pkgs/by-name/co/comfyui/package.nix
++++ b/pkgs/by-name/co/comfyui/package.nix
+@@ -3,6 +3,10 @@
+   python3Packages,
+   fetchFromGitHub,
+   makeWrapper,
++
++  additionalDependencies ? [],
++
++  callPackage,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -58,7 +62,7 @@ python3Packages.buildPythonApplication rec {
+     tqdm
+     transformers
+     yarl
+-  ];
++  ] ++ additionalDependencies;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -94,6 +98,13 @@ python3Packages.buildPythonApplication rec {
+     runHook postInstallCheck
+   '';
+ 
++  # python3Packages.
++  passthru.plugins.comfyui-gguf = callPackage ./nodes/comfyui-gguf.nix {
++    mkComfyuiNode = passthru.mkComfyuiNode;
++    # pythonPackages = python3Packages;
++  };
++  passthru.mkComfyuiNode = callPackage ./node-builder.nix { pythonPackages = python3Packages; };
++
+   meta = {
+     description = "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface";
+     homepage = "https://github.com/comfyanonymous/ComfyUI";
