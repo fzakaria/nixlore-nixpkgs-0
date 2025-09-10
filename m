@@ -1,17 +1,22 @@
-From: "andershus" <andershus@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltalake: 0.25.5 -> 1.1.2
-Date: Wed, 10 Sep 2025 05:45:24 +0000
-Message-ID: <440208.r3204509892@nixpkgs.nixlore.dev>
-In-Reply-To: <440208@nixpkgs.nixlore.dev>
-References: <440208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rofi: 1.7.9.1 -> 2.0.0
+Date: Wed, 10 Sep 2025 07:44:39 +0000
+Message-ID: <440189.rc2335868597@nixpkgs.nixlore.dev>
+In-Reply-To: <440189.rc2335256503@nixpkgs.nixlore.dev>
+References: <440189@nixpkgs.nixlore.dev> <440189.rc2335256503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440208#pullrequestreview-3204509892
-X-GitHub-Login: andershus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440189#discussion_r2335868597
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -137,6 +137,10 @@
+>  
+>  - `pulsemeeter` has been updated to `2.0.0`. The configuration file from older versions has to be deleted. For more information and instructions see the [v2.0.0 changelog entry](https://github.com/theRealCarneiro/pulsemeeter/releases/tag/v2.0.0).
+>  
+> +- `rofi` has been updated to `2.0.0`. `rofi-wayland` and `rofi-wayland-unwrapped` have been merged into `rofi` and `rofi-unwrapped` respectively. For more information and instructions see the [v2.0.0 changelog entry](https://github.com/davatorium/rofi/releases/tag/2.0.0).
 
-Reviewed-by: andershus <andershus@users.noreply.github.com>
+Well we still have need a note about the renames, don't you think ?
