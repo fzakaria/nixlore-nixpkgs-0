@@ -1,29 +1,30 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "rdesaintleger" <rdesaintleger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pixelmatch: init at 0.3.0 and fix folium
-Date: Wed, 10 Sep 2025 12:03:55 +0000
-Message-ID: <439528.rc2336531437@nixpkgs.nixlore.dev>
-In-Reply-To: <439528.rc2331223059@nixpkgs.nixlore.dev>
-References: <439528@nixpkgs.nixlore.dev> <439528.rc2331223059@nixpkgs.nixlore.dev>
+Subject: Re: systemd-networkd: Bridge member VLAN configurations lead to segfault
+Date: Wed, 10 Sep 2025 12:32:34 +0000
+Message-ID: <439240.c3274757158@nixpkgs.nixlore.dev>
+In-Reply-To: <439240@nixpkgs.nixlore.dev>
+References: <439240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528#discussion_r2336531437
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439240#issuecomment-3274757158
+X-GitHub-Login: rdesaintleger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pixelmatch/default.nix b/pkgs/development/python-modules/pixelmatch/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  pname = "pixelmatch";
-> +  version = "0.3.0";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.7";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/${owner}/${repo}.git";
+As a workaround, previous systemd from unstable channel (version 257.7) can be activated using the following snippet in configuration.nix:
+```
+  # to make this work, use the following command (followed by nix-channel --update) before nixos-rebuild
+  # nix-channel --add https://nixos.org/channels/nixos-unstable nixos-unstable
+  nixpkgs.config = {
+    allowUnfree = true;
+    packageOverrides = pkgs: {
+      unstable = import <nixos-unstable> {
+        config = config.nixpkgs.config;
+      };
+    };
+  };
 
-Something related: https://github.com/NixOS/nixpkgs/issues/277994
-
-> Just because two things are somehow connected, this connection should not necessarily be converted into the code
+  systemd.package = pkgs.unstable.systemd;
+```
+This will allow to wait for systemd to be updated in the nixos-25.05 channel. Once stable channel has fixed systemd, remove this snippet
