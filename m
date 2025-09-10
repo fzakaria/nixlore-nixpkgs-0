@@ -1,48 +1,77 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/39] update comfy custom nodes
-Date: Wed, 10 Sep 2025 17:58:26 +0000
-Message-ID: <441841.patch.26eaf5b1145b@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/39] python3Packages.comfyui-workflow-templates: include subackages
+Date: Wed, 10 Sep 2025 17:58:27 +0000
+Message-ID: <441841.patch.b7c910484a93@nixpkgs.nixlore.dev>
 In-Reply-To: <441841@nixpkgs.nixlore.dev>
 References: <441841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/26eaf5b1145b214a75ea83dd7138658fa3dd53e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/b7c910484a93b344fb6438484e373c2443848408
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../comfyui-workflow-templates/default.nix    | 41 ++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix b/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
-index f16ac9dbaa10..5f6c12b080cc 100644
---- a/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
-+++ b/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
-@@ -7,18 +7,22 @@
+diff --git a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
+index 66cbb73989c2..a537163c5819 100644
+--- a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
++++ b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
+@@ -6,6 +6,45 @@
  
- mkComfyuiNode rec {
-   pname = "comfyui-gguf";
--  version = "2.0.0-unstable-2025-09-14";
-+  version = "2.0.0-unstable-2026-01-12";
- 
-   src = fetchFromGitHub {
-     owner = "city96";
-     repo = "ComfyUI-GGUF";
--    rev = "be2a08330d7ec232d684e50ab938870d7529471e";
--    hash = "sha256-NtpoLwlcMXeVCffZmQeHKDl9hM6gCBprdnhHblrWQ20=";
-+    rev = "6ea2651e7df66d7585f6ffee804b20e92fb38b8a";
-+    hash = "sha256-/ZwecgxTTMo9J1whdEJci8lEkOy/yP+UmjbpOAA3BvU=";
+   setuptools,
+ }:
++let
++  version = "0.9.4";
++  src = fetchFromGitHub {
++    owner = "Comfy-Org";
++    repo = "workflow_templates";
++    rev = "v${version}";
++    hash = "sha256-d78HMrQtKzUHGsYfaaJbIrIe/FhV3VBxFR4g8cQC5vE=";
++  };
++
++  # TODO: cleanup, de-dupe
++  mkWorkflow = suffix: subdir: buildPythonPackage rec {
++    pname = "comfyui-workflow-templates-${suffix}";
++    inherit version src;
++    pyproject = true;
++
++    build-system = [ setuptools ];
++
++    sourceRoot = "${src.name}/packages/${subdir}";
++
++    pythonImportsCheck = [ "comfyui_workflow_templates_${subdir}" ];
++
++    meta = {
++      # description = "Official front-end implementation of ComfyUI";
++      # homepage = "https://github.com/Comfy-Org/ComfyUI_frontend/";
++      license = lib.licenses.gpl3Only;
++      maintainers = with lib.maintainers; [
++        jk
++      ];
++    };
++  };
++
++  subPackages = {
++    "core" = mkWorkflow "core" "core";
++    "media_api" = mkWorkflow "media_api" "media_api";
++    "media_image" = mkWorkflow "media_image" "media_image";
++    "media_video" = mkWorkflow "media_video" "media_video";
++    "media_other" = mkWorkflow "media_other" "media_other";
++  };
++in
+ buildPythonPackage rec {
+   pname = "comfyui-workflow-templates";
+   version = "0.9.4";
+@@ -18,7 +57,7 @@ buildPythonPackage rec {
+     hash = "sha256-d78HMrQtKzUHGsYfaaJbIrIe/FhV3VBxFR4g8cQC5vE=";
    };
  
-   banditSkipChecks = [
-     # LOW - some basic asserts for object types
-     "B101"
-+    # LOW - try_except_continue
-+    "B112"
-+    # LOW - hardcoded_password_string - several false positives
-+    "B105"
-   ];
+-  build-system = [ setuptools ];
++  build-system = [ setuptools ] ++ lib.attrValues subPackages;
  
-   propagatedBuildInputs = [
+   pythonImportsCheck = [ "comfyui_workflow_templates" ];
+ 
