@@ -1,45 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libapparmor: init from pkgs.libapparmor
-Date: Wed, 10 Sep 2025 13:14:35 +0000
-Message-ID: <437919.c3274936492@nixpkgs.nixlore.dev>
-In-Reply-To: <437919@nixpkgs.nixlore.dev>
-References: <437919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libkkc: drop
+Date: Wed, 10 Sep 2025 13:36:03 +0000
+Message-ID: <437721.rc2336793579@nixpkgs.nixlore.dev>
+In-Reply-To: <437721.rc2335730485@nixpkgs.nixlore.dev>
+References: <437721@nixpkgs.nixlore.dev> <437721.rc2335730485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437919#issuecomment-3274936492
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437721#discussion_r2336793579
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2540,53 +2540,55 @@ with pkgs;
+> [...]
+> -    typing-booster = callPackage ../tools/inputmethods/ibus-engines/ibus-typing-booster/wrapper.nix {
+> -      typing-booster = ibus-engines.typing-booster-unwrapped;
+> +      typing-booster = callPackage ../tools/inputmethods/ibus-engines/ibus-typing-booster/wrapper.nix {
+> +        typing-booster = ibus-engines.typing-booster-unwrapped;
+> +      };
+> +    }
+> +    // lib.optionalAttrs config.allowAliases {
+> +      kkc = throw "ibus-engines.kkc has been removed as it depending on libkkc which was removed"; # added 2025-08-28
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 437919`
-Commit: [`6fceaa2ad5fb40a7b0dbed1fba92dce1988f3f55`](https://github.com/NixOS/nixpkgs/commit/6fceaa2ad5fb40a7b0dbed1fba92dce1988f3f55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fceaa2ad5fb40a7b0dbed1fba92dce1988f3f55..pull/437919/head))
-Merge: [`df8d6af35472112304f6bf9bc90f00a10ab0306a`](https://github.com/NixOS/nixpkgs/commit/df8d6af35472112304f6bf9bc90f00a10ab0306a)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17614682197
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python312Packages.libapparmor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python312Packages.libapparmor
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Wouldn't "depended" be more grammatically correct in this case?
