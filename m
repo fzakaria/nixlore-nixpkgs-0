@@ -1,55 +1,37 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "ljxfstorm" <ljxf.storm@live.cn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gemini-cli-bin: 0.3.4 -> 0.4.0
-Date: Wed, 10 Sep 2025 00:50:28 +0000
-Message-ID: <441629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gemini-cli-bin: 0.3.4 -> 0.4.0
+Date: Wed, 10 Sep 2025 00:50:29 +0000
+Message-ID: <441629.patch.de2e30208340@nixpkgs.nixlore.dev>
+In-Reply-To: <441629@nixpkgs.nixlore.dev>
+References: <441629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441629/commits/de2e302083401cc79872092f6a2570bc3c00fb5d
 X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/google-gemini/gemini-cli/releases/tag/v0.4.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441629
-base-commit: f9e9d45a64c8ff4e9906260804a1679a28819b4e
+diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+index 829fc704aed5..a701cc3bf434 100644
+--- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
++++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+@@ -12,11 +12,11 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gemini-cli-bin";
+-  version = "0.3.4";
++  version = "0.4.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/${owner}/${repo}/releases/download/v${finalAttrs.version}/${asset}";
+-    hash = "sha256-aVcizpbzV1hPsuMSGRxgMGXTyF+0yBqGk7EwPnKFDyQ=";
++    hash = "sha256-5uPzphiVsqczo3XOVrT0c0Y9hkFRUsyaORPRgJSqpck=";
+   };
+ 
+   phases = [
