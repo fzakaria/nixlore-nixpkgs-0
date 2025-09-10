@@ -1,15 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lixPackageSets.lix_2_9{1,2}: drop
-Date: Sat, 06 Sep 2025 13:19:54 +0000
-Message-ID: <426260.c3262145511@nixpkgs.nixlore.dev>
-In-Reply-To: <426260@nixpkgs.nixlore.dev>
-References: <426260@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 19:05:59 +0000
+Message-ID: <426260.rc2337660693@nixpkgs.nixlore.dev>
+In-Reply-To: <426260.rc2215085278@nixpkgs.nixlore.dev>
+References: <426260@nixpkgs.nixlore.dev> <426260.rc2215085278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#issuecomment-3262145511
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#discussion_r2337660693
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, you can’t really evaluate NixOS anyway since whether evaluation succeeds or fails depends on the exact configuration. Checking the hashes of all the tests would work, I guess, but it’s expensive. A reactive approach seems more viable to me. It’s still nice to catch hash‐compatibility breaks when it’s convenient, though.
+> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+> @@ -262,10 +194,7 @@ lib.makeExtensible (self: {
+>    };
+>  
+>    latest = self.lix_2_93;
+> -
+> -  # Note: This is not yet 2.92 because of a non-deterministic `curl` error.
+> -  # See: https://git.lix.systems/lix-project/lix/issues/662
+> -  stable = self.lix_2_91;
+> +  stable = self.lix_2_92;
+
+This is done.
