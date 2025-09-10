@@ -1,27 +1,15 @@
-From: "jpinz" <jpinz@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.hass-swipe-navigation: init at 1.15.6
-Date: Wed, 10 Sep 2025 15:44:44 +0000
-Message-ID: <441805.c3275536040@nixpkgs.nixlore.dev>
-In-Reply-To: <441805@nixpkgs.nixlore.dev>
-References: <441805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.craft-parts: fix builds on aarch64
+Date: Wed, 10 Sep 2025 15:46:53 +0000
+Message-ID: <441792.c3275543220@nixpkgs.nixlore.dev>
+In-Reply-To: <441792@nixpkgs.nixlore.dev>
+References: <441792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441805#issuecomment-3275536040
-X-GitHub-Login: jpinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441792#issuecomment-3275543220
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441805`
-Commit: `267680899449b0c58751f2326a2c1908038eca10`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-lovelace-modules.hass-swipe-navigation
+Thanks @SuperSandro2000!
