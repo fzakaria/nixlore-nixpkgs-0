@@ -1,36 +1,30 @@
 From: "Amaan Qureshi" <contact@amaanq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add amaanq
-Date: Wed, 10 Sep 2025 20:26:49 +0000
-Message-ID: <441877.patch.80743f96d91c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tree-sitter: add amaanq as maintainer
+Date: Wed, 10 Sep 2025 20:26:50 +0000
+Message-ID: <441877.patch.a920ea986291@nixpkgs.nixlore.dev>
 In-Reply-To: <441877@nixpkgs.nixlore.dev>
 References: <441877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441877/commits/80743f96d91c18e1e2172cb02000684004877b0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441877/commits/a920ea9862916ab99d7beddd385f95b1f4db3e23
 X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/tools/parsing/tree-sitter/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4c763e3d157c..119fba03aef6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1341,6 +1341,13 @@
-     githubId = 373;
-     name = "Alexandre Girard Davila";
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index 499942477a8e..542d0ac8be25 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -270,6 +270,7 @@ rustPlatform.buildRustPackage {
+     maintainers = with lib.maintainers; [
+       Profpatsch
+       uncenter
++      amaanq
+     ];
    };
-+  amaanq = {
-+    email = "contact@amaanq.com";
-+    github = "amaanq";
-+    githubId = 29718261;
-+    matrix = "@amaan:amaanq.com";
-+    name = "Amaan Qureshi";
-+  };
-   amadaluzia = {
-     email = "amad@atl.tools";
-     github = "amadaluzia";
+ }
