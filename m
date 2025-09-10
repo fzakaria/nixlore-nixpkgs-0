@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {fcitx5-pinyin,rime}-moegirl: 20250810 -> 20250909
-Date: Wed, 10 Sep 2025 20:28:09 +0000
-Message-ID: <441763.r3207706365@nixpkgs.nixlore.dev>
-In-Reply-To: <441763@nixpkgs.nixlore.dev>
-References: <441763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1457 -> 3.0.1458
+Date: Wed, 10 Sep 2025 20:28:49 +0000
+Message-ID: <441757.r3207707844@nixpkgs.nixlore.dev>
+In-Reply-To: <441757@nixpkgs.nixlore.dev>
+References: <441757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441763#pullrequestreview-3207706365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441757#pullrequestreview-3207707844
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
