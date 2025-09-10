@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc902Binary.apply-refact: fix the eval
-Date: Wed, 10 Sep 2025 08:26:31 +0000
-Message-ID: <441567.merged.1757492791@nixpkgs.nixlore.dev>
-In-Reply-To: <441567@nixpkgs.nixlore.dev>
-References: <441567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.macos: 7.1.0 -> 7.2.0
+Date: Wed, 10 Sep 2025 08:32:56 +0000
+Message-ID: <441686.merged.1757493176@nixpkgs.nixlore.dev>
+In-Reply-To: <441686@nixpkgs.nixlore.dev>
+References: <441686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441567
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441686
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42f292a5c3c55f72d149f9d34086480cb6ac9fd6.
+Merged into master as 44db1a463367bb8a4aefffc0d64af34a77343d93.
