@@ -1,55 +1,56 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "wrrrzr" <wrrrzr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.craft-parts: fix builds on aarch64
-Date: Wed, 10 Sep 2025 15:17:04 +0000
-Message-ID: <441792.c3275431847@nixpkgs.nixlore.dev>
-In-Reply-To: <441792@nixpkgs.nixlore.dev>
-References: <441792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/readline: init
+Date: Wed, 10 Sep 2025 15:17:09 +0000
+Message-ID: <441801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441792#issuecomment-3275431847
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441801
+X-GitHub-Login: wrrrzr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add `programs.readline` in NixOS.
+Based on [home-manager module](https://github.com/nix-community/home-manager/blob/86402a17b6c67b07c5536354da5d56c14196de46/modules/programs/readline.nix).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 441792`
-Commit: [`d8a422c296b6d589c7be3da6ac6c78f6d8045eec`](https://github.com/NixOS/nixpkgs/commit/d8a422c296b6d589c7be3da6ac6c78f6d8045eec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8a422c296b6d589c7be3da6ac6c78f6d8045eec..pull/441792/head))
-Merge: [`7009bffb288b39ad1a2f6393cd7017d3cf27e69d`](https://github.com/NixOS/nixpkgs/commit/7009bffb288b39ad1a2f6393cd7017d3cf27e69d)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17618230651
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-parts
-- python312Packages.craft-parts.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-parts
-- python313Packages.craft-parts.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441801
+base-commit: ba66239feb0e5d4d258ba11cda74ec24d0da0ead
