@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gemini-cli: fix file collisions
-Date: Wed, 10 Sep 2025 17:04:26 +0000
-Message-ID: <441616.merged.1757523866@nixpkgs.nixlore.dev>
-In-Reply-To: <441616@nixpkgs.nixlore.dev>
-References: <441616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.hass-swipe-navigation: init at 1.15.6
+Date: Wed, 10 Sep 2025 17:04:36 +0000
+Message-ID: <441805.merged.1757523876@nixpkgs.nixlore.dev>
+In-Reply-To: <441805@nixpkgs.nixlore.dev>
+References: <441805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441616
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441805
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as fa5aaade831145bce2d35cae7a2a2e750fe249ed.
+Merged into master as eeb2bb3d2f252620bd37c916f874304b1a5f9554.
