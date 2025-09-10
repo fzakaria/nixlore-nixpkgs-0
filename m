@@ -1,50 +1,149 @@
-From: "botnk" <github-botnk@korz.dev>
+From: "quartz" <weirdrock@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.202.7 -> 0.202.8
+Subject: [PATCH 1/2] bluej: 5.2.0 -> 5.5.0
 Date: Wed, 10 Sep 2025 01:30:06 +0000
-Message-ID: <441638.patch.59cf39c4eeaf@nixpkgs.nixlore.dev>
-In-Reply-To: <441638@nixpkgs.nixlore.dev>
-References: <441638@nixpkgs.nixlore.dev>
+Message-ID: <441639.patch.00f8cac10b81@nixpkgs.nixlore.dev>
+In-Reply-To: <441639@nixpkgs.nixlore.dev>
+References: <441639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441638/commits/59cf39c4eeaf93044e07275844b3704a18799897
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441639/commits/00f8cac10b818ec9accfd7805527d68e19b9f4e8
+X-GitHub-Login: weirdrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zed-industries/zed/releases/tag/v0.202.8
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bl/bluej/package.nix | 86 ++++++++++++++++++++++---------
+ 1 file changed, 62 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index eb5b67bad57f..9c32e3b9c508 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -99,7 +99,7 @@ let
+diff --git a/pkgs/by-name/bl/bluej/package.nix b/pkgs/by-name/bl/bluej/package.nix
+index 7d71ce926e62..96d767e2d4da 100644
+--- a/pkgs/by-name/bl/bluej/package.nix
++++ b/pkgs/by-name/bl/bluej/package.nix
+@@ -2,59 +2,97 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  openjdk17,
+-  openjfx17,
++  makeDesktopItem,
++  copyDesktopItems,
++  unzip,
++  openjdk21,
++  openjfx21,
+   glib,
+-  dpkg,
++  gsettings-desktop-schemas,
++  gtk3,
+   wrapGAppsHook3,
++  imagemagick,
++  nix-update-script,
+ }:
+ let
+-  openjdk = openjdk17.override {
++  openjdk = openjdk21.override {
+     enableJavaFX = true;
+-    openjfx_jdk = openjfx17.override { withWebKit = true; };
++    openjfx_jdk = openjfx21.override { withWebKit = true; };
+   };
  in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.202.7";
-+  version = "0.202.8";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "bluej";
+-  version = "5.2.0";
++  version = "5.5.0";
  
-   outputs = [
-     "out"
-@@ -112,7 +112,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0Ro/8d0EAb44SrPp34tpLLA8LDPiddzZiwZzQhJrjQ8=";
-+    hash = "sha256-x8dUIdIwYnbAKol9ooIDDARGvmusmzcMU6qn1+WTFwg=";
+   src = fetchurl {
+-    # We use the deb here. First instinct might be to go for the "generic" JAR
+-    # download, but that is actually a graphical installer that is much harder
+-    # to unpack than the deb.
+-    url = "https://www.bluej.org/download/files/BlueJ-linux-${
+-      builtins.replaceStrings [ "." ] [ "" ] version
+-    }.deb";
+-    sha256 = "sha256-sOT86opMa9ytxJlfURIsD06HiP+j+oz3lQ0DqmLV1wE=";
++    url = "https://github.com/k-pet-group/BlueJ-Greenfoot/releases/download/BLUEJ-RELEASE-${finalAttrs.version}/BlueJ-generic-${finalAttrs.version}.jar";
++    sha256 = "sha256-UClhTH/9oFfhjYsScBvmD4cKZUJwuAsiyRTiVkPAV0o=";
    };
  
-   patches = [
-@@ -143,7 +143,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         --replace-fail '$CARGO_ABOUT_VERSION' '${cargo-about.version}'
-     '';
- 
--  cargoHash = "sha256-ehFq0e5G+3242nMHFIDFXVhZCyjwxfMckjhKQ7Iwbu0=";
-+  cargoHash = "sha256-kdFTcyv0UHfMB23PoxMad23MGltJJ6mkrofcHpwsIJA=";
- 
++  unpackPhase = ''
++    runHook preUnpack
++
++    unzip -d jar ${finalAttrs.src}
++    unzip -d dist jar/bluej-dist.jar
++
++    runHook postUnpack
++  '';
++
++  sourceRoot = "dist";
++
    nativeBuildInputs = [
-     cmake
+-    dpkg
+     wrapGAppsHook3
++    copyDesktopItems
++    imagemagick
++    unzip
++  ];
++  buildInputs = [
++    glib
++    gtk3
+   ];
+-  buildInputs = [ glib ];
+ 
+   dontWrapGApps = true;
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "BlueJ";
++      desktopName = "BlueJ";
++      exec = "BlueJ";
++      icon = "bluej";
++      comment = "A simple powerful Java IDE";
++      categories = [
++        "Application"
++        "Development"
++      ];
++    })
++  ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out
+-    cp -r usr/* $out
++    mkdir -p $out/lib
++
++    cp -r ./lib $out/lib/bluej
+ 
+-    rm -r $out/share/bluej/jdk
+-    rm -r $out/share/bluej/javafx
+-    rm -r $out/share/bluej/javafx-*.jar
++    mkdir -p $out/share/icons/hicolor/{16x16,32x32,48x48,64x64,128x128,256x256}/apps
++
++    for dimension in 16x16 32x32 48x48 64x64 128x128 256x256; do
++      magick convert ./icons/bluej-icon-512-embossed.png -geometry $dimension\
++        $out/share/icons/hicolor/$dimension/apps/bluej.png
++    done
+ 
+     makeWrapper ${openjdk}/bin/java $out/bin/bluej \
+       "''${gappsWrapperArgs[@]}" \
+-      --add-flags "-Dawt.useSystemAAFontSettings=gasp -Xmx512M \
++      --suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}/ \
++      --add-flags "-Dawt.useSystemAAFontSettings=on \
+                    --add-opens javafx.graphics/com.sun.glass.ui=ALL-UNNAMED \
+-                   -cp $out/share/bluej/boot.jar bluej.Boot"
++                   -cp $out/lib/bluej/boot.jar bluej.Boot"
+ 
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Simple integrated development environment for Java";
+     homepage = "https://www.bluej.org/";
+@@ -68,4 +106,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+   };
+ 
+-}
++})
