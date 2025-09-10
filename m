@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nordvpn: init at 4.2.0 (package only)
-Date: Wed, 10 Sep 2025 13:13:01 +0000
-Message-ID: <439308.c3274930742@nixpkgs.nixlore.dev>
-In-Reply-To: <439308@nixpkgs.nixlore.dev>
-References: <439308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: allow canbus_uuid instead of serial
+Date: Wed, 10 Sep 2025 13:18:17 +0000
+Message-ID: <439218.r3206128058@nixpkgs.nixlore.dev>
+In-Reply-To: <439218@nixpkgs.nixlore.dev>
+References: <439218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439308#issuecomment-3274930742
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439218#pullrequestreview-3206128058
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any idea what’s up with GitHub wanting approval for one workflow? (Not that it’s asking, but why it’s not telling me which one!)
+It looks like this changes the assertion, but doesn't change the `firmwareFlasher` that this assertion is intended for.
 
-Yeah, it never tells you which one. When that thing appears, you'll have to double check that there is no workflow being *added* in that PR. If there is none, then this is about `.github/workflows/review-dismissed.yml` / `.github/workflows/dismissed-review.yml`. I.e. it only comes up for PRs from "first time" contributors (don't ask me how GitHub defines "first time" here) and only when there was a dismissed review. Entirely harmless and won't change much if accepted or not (except when there's a new workflow introduced in the PR; but that's not the case here).
+@dguibert Have you tried running the generated `klipper-flash-${mcu}` binary? It looks like it wouldn't work. You might not have it enabled though (with `enableKlipperFlash = true`), maybe this assertion needs to be focused to only fail if it is enabled?
+
+I'm not too sure how this module was intended to be setup either though, so I'll ping @cab404.
