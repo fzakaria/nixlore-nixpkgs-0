@@ -1,78 +1,37 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tarantool: 2.10.4 -> 3.5.0
-Date: Wed, 10 Sep 2025 15:01:58 +0000
-Message-ID: <441797.patch.5bf19e9c5e97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tarantool: remove with lib
+Date: Wed, 10 Sep 2025 15:01:59 +0000
+Message-ID: <441797.patch.90c943be35ec@nixpkgs.nixlore.dev>
 In-Reply-To: <441797@nixpkgs.nixlore.dev>
 References: <441797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441797/commits/5bf19e9c5e97978c1c2ffe0572d875e9b5983181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441797/commits/90c943be35ec0e71631115f7b63fbdb77a31a10e
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tarantool/tarantool/compare/2.10.4...3.5.0
 ---
- pkgs/by-name/ta/tarantool/package.nix | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/tarantool/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tarantool/package.nix b/pkgs/by-name/ta/tarantool/package.nix
-index f61eeae0247d..52dbb70b3387 100644
+index 52dbb70b3387..33e5e3cd7386 100644
 --- a/pkgs/by-name/ta/tarantool/package.nix
 +++ b/pkgs/by-name/ta/tarantool/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  autoreconfHook,
-   cmake,
-   zlib,
-   openssl,
-@@ -15,16 +16,24 @@
+@@ -66,11 +66,11 @@ stdenv.mkDerivation rec {
+     "-DTARANTOOL_VERSION=${version}.builtByNix" # expects the commit hash as well
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "tarantool";
--  version = "2.10.4";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "tarantool";
-     repo = "tarantool";
-     tag = version;
--    hash = "sha256-yCRU5IxC6gNS+O2KYtKWjFk35EHkBnnzWy5UnyuB9f4=";
-+    hash = "sha256-NU+0R07Qrnew7+HeeJu6QnGfktEXFRxSZFwl48vjGZE=";
-     fetchSubmodules = true;
+-  meta = with lib; {
++  meta = {
+     description = "In-memory computing platform consisting of a database and an application server";
+     homepage = "https://www.tarantool.io/";
+-    license = licenses.bsd2;
++    license = lib.licenses.bsd2;
+     mainProgram = "tarantool";
+-    maintainers = with maintainers; [ dit7ya ];
++    maintainers = with lib.maintainers; [ dit7ya ];
    };
- 
-+  postPatch = ''
-+    cat <<'EOF' > third_party/luajit/test/cmake/GetLinuxDistro.cmake
-+    macro(GetLinuxDistro output)
-+      set(''${output} linux)
-+    endmacro()
-+    EOF
-+  '';
-+
-   buildInputs = [
-     nghttp2
-     git
-@@ -37,7 +46,18 @@ stdenv.mkDerivation rec {
- 
-   nativeCheckInputs = [ gbenchmark ];
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    cmake
-+  ];
-+
-+  preAutoreconf = ''
-+    pushd third_party/libunwind
-+  '';
-+
-+  postAutoreconf = ''
-+    popd
-+  '';
- 
-   cmakeBuildType = "RelWithDebInfo";
- 
+ }
