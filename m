@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jpinz" <jpinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesos-dns: 0.9.3 -> 0.9.4
-Date: Wed, 10 Sep 2025 16:52:09 +0000
-Message-ID: <441820.patch.b666b3a4ca58@nixpkgs.nixlore.dev>
-In-Reply-To: <441820@nixpkgs.nixlore.dev>
-References: <441820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.hass-swipe-navigation: init at 1.15.6
+Date: Wed, 10 Sep 2025 16:53:08 +0000
+Message-ID: <441805.c3275746468@nixpkgs.nixlore.dev>
+In-Reply-To: <441805@nixpkgs.nixlore.dev>
+References: <441805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441820/commits/b666b3a4ca5890fe9249c48130f9f7e886bff4fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441805#issuecomment-3275746468
+X-GitHub-Login: jpinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mesos-dns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/mesos-dns/package.nix b/pkgs/by-name/me/mesos-dns/package.nix
-index ecd23ade69ad..cb9babdb6c16 100644
---- a/pkgs/by-name/me/mesos-dns/package.nix
-+++ b/pkgs/by-name/me/mesos-dns/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mesos-dns";
--  version = "0.9.3";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "m3scluster";
-     repo = "mesos-dns";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/zcjQ2AxZ17rAxrRmfztj5gH1pu2QswJgaCE022FieU=";
-+    hash = "sha256-InUuEJjfZTRToCGiC3QYDK7UY8vje0T8RQ2YElIkb2w=";
-   };
- 
--  vendorHash = "sha256-TSw6ui5nGHRJiT/W+iszKA0rtgUIf73yDJaHkUgqowk=";
-+  vendorHash = "sha256-l1y3CaGG1ykJnGit81D+E+jB4RUYneQzRMTvOPCH+jk=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441805`
+Commit: `60eea0131549e52f57a56ec054913494f502fda8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.swipe-navigation
