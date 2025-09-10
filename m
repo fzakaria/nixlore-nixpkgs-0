@@ -1,43 +1,32 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] envoy-bin: 1.34.6 -> 1.34.7
-Date: Wed, 10 Sep 2025 17:34:07 +0000
-Message-ID: <441833.patch.240c979e17dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] envoy-bin: add katexochen as maintainer
+Date: Wed, 10 Sep 2025 17:34:08 +0000
+Message-ID: <441833.patch.eddbbb387b0a@nixpkgs.nixlore.dev>
 In-Reply-To: <441833@nixpkgs.nixlore.dev>
 References: <441833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441833/commits/240c979e17dc443961e5f8898045911976133dac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441833/commits/eddbbb387b0aa84bdff063a0a87e0a8ee6b138e2
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/envoyproxy/envoy/releases/tag/v1.34.7
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
+(cherry picked from commit 0476bcbb8d12e1263f3a9d294eeb3810a22b5138)
 ---
- pkgs/by-name/en/envoy-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/en/envoy-bin/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/en/envoy-bin/package.nix b/pkgs/by-name/en/envoy-bin/package.nix
-index 5c9881b7f6ba..3b14182d852f 100644
+index 3b14182d852f..2df899d1ff08 100644
 --- a/pkgs/by-name/en/envoy-bin/package.nix
 +++ b/pkgs/by-name/en/envoy-bin/package.nix
-@@ -8,7 +8,7 @@
-   versionCheckHook,
- }:
- let
--  version = "1.34.6";
-+  version = "1.34.7";
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "envoy-bin is not available for ${system}.";
- 
-@@ -21,8 +21,8 @@ let
- 
-   hash =
-     {
--      aarch64-linux = "sha256-X9Kkqe1uA45qB/vM/g6kBIKFJL+8nNEUqqMr9yKrE60=";
--      x86_64-linux = "sha256-XeM+Ve8WxQCiHoS3y7qj4WrBSdT1ESVUbUQIy+ctIG8=";
-+      aarch64-linux = "sha256-98z5pbXHE9coOiCLCOl7oHcWiMhYrYKi+38HzlyT4Fo=";
-+      x86_64-linux = "sha256-T4X7Cm57UH5Kx3YT+TPTt/kLcHKqZDImQuiMmvu0q0s=";
-     }
-     .${system} or throwSystem;
- in
+@@ -67,6 +67,7 @@ stdenv.mkDerivation {
+     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+     maintainers = with lib.maintainers; [
+       adamcstephens
++      katexochen
+     ];
+     mainProgram = "envoy";
+     platforms = [
