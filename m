@@ -1,52 +1,29 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spawn_fcgi: 1.6.4 -> 1.6.6
-Date: Wed, 10 Sep 2025 23:08:05 +0000
-Message-ID: <441884.r3208100855@nixpkgs.nixlore.dev>
-In-Reply-To: <441884@nixpkgs.nixlore.dev>
-References: <441884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unsloth: add CUDA tests using GPU
+Date: Wed, 10 Sep 2025 23:08:24 +0000
+Message-ID: <441728.rc2338113028@nixpkgs.nixlore.dev>
+In-Reply-To: <441728.patch.88ff1cfbec14@nixpkgs.nixlore.dev>
+References: <441728@nixpkgs.nixlore.dev> <441728.patch.88ff1cfbec14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441884#pullrequestreview-3208100855
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441728#discussion_r2338113028
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
+> @@ -89,6 +91,19 @@ buildPythonPackage rec {
+> [...]
+> +  propagatedBuildInputs = [ stdenv.cc.cc ];
+> +
+> +  postInstall = ''
+> +    # Provide a C/C++ compiler to Triton's runtime JIT.
+> +    # A .pth file executes at interpreter startup and sets env only if not already set.
+> +    cat > $out/${python.sitePackages}/_unsloth_cc.pth <<'PY'
+> +import os
+> +os.environ.setdefault("CC", "${stdenv.cc.cc}/bin/cc")
 
-## `nixpkgs-review` result
+Interesting trick, but may lead to surprising behaviour? The environment variable would be set automatically for all python processes if unsloth is merely part (possibly unused) of their closure
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441884`
-Commit: `fcf0e05ada0f6e183e3c22f512b87e698e81fe48`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spawn_fcgi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spawn_fcgi
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- spawn_fcgi
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- spawn_fcgi
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Also from my reading of https://docs.python.org/3/library/site.html, only the lines actually beginning with `import` are "executed", so you probably meant to split by `;`?
