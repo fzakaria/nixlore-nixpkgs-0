@@ -1,37 +1,38 @@
 From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fcitx5-pinyin-moegirl: 20250810 -> 20250909
-Date: Wed, 10 Sep 2025 12:57:24 +0000
-Message-ID: <441763.patch.582b0e8a3ad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rime-moegirl: 20250810 -> 20250909
+Date: Wed, 10 Sep 2025 12:57:25 +0000
+Message-ID: <441763.patch.c759d1568079@nixpkgs.nixlore.dev>
 In-Reply-To: <441763@nixpkgs.nixlore.dev>
 References: <441763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441763/commits/582b0e8a3ad2c9320cb401199b77dffcbe1e9c5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441763/commits/c759d15680791be8985a22e450bea0f2fb35ea23
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/outloudvi/mw2fcitx/compare/20250810...20250909
+
+Changelog: https://github.com/outloudvi/mw2fcitx/releases/tag/20250909
 ---
- pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix | 4 ++--
+ pkgs/by-name/ri/rime-moegirl/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix b/pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix
-index 7b0d3adb4292..6aee2d5d8ff6 100644
---- a/pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/by-name/ri/rime-moegirl/package.nix b/pkgs/by-name/ri/rime-moegirl/package.nix
+index af12a31c0bf1..d599fab6c184 100644
+--- a/pkgs/by-name/ri/rime-moegirl/package.nix
++++ b/pkgs/by-name/ri/rime-moegirl/package.nix
+@@ -5,10 +5,10 @@
  }:
  stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "fcitx5-pinyin-moegirl";
+   pname = "rime-moegirl";
 -  version = "20250810";
 +  version = "20250909";
- 
    src = fetchurl {
-     url = "https://github.com/outloudvi/mw2fcitx/releases/download/${finalAttrs.version}/moegirl.dict";
--    hash = "sha256-PuuW43+uu9Vasy33KW1IKb2uK2mh8M/V9fVCVp1QZl0=";
-+    hash = "sha256-wtMLjgHb1IRkc0G/R5HDlF+r7/ooR9XxgFth3Lo+7ws=";
+     url = "https://github.com/outloudvi/mw2fcitx/releases/download/${finalAttrs.version}/moegirl.dict.yaml";
+-    hash = "sha256-/Yv/2kigtpNvnWlHYTJBMUlMV5i5toteaLiDJ0kDoZg=";
++    hash = "sha256-wsxtiTOg9/yzdkhTuLwdfLev0MAzXWID96bq1AyJN6k=";
    };
  
    dontUnpack = true;
