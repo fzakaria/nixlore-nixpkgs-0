@@ -1,38 +1,64 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rime-moegirl: 20250810 -> 20250909
-Date: Wed, 10 Sep 2025 12:57:25 +0000
-Message-ID: <441763.patch.c759d1568079@nixpkgs.nixlore.dev>
-In-Reply-To: <441763@nixpkgs.nixlore.dev>
-References: <441763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.mypy-boto3-*: updates
+Date: Wed, 10 Sep 2025 12:57:50 +0000
+Message-ID: <441756.c3274873712@nixpkgs.nixlore.dev>
+In-Reply-To: <441756@nixpkgs.nixlore.dev>
+References: <441756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441763/commits/c759d15680791be8985a22e450bea0f2fb35ea23
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441756#issuecomment-3274873712
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/outloudvi/mw2fcitx/compare/20250810...20250909
+## `nixpkgs-review` result
 
-Changelog: https://github.com/outloudvi/mw2fcitx/releases/tag/20250909
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441756`
+Commit: `d543d075bd82385916b8bf0fde06616ee89cf426`
+
 ---
- pkgs/by-name/ri/rime-moegirl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ri/rime-moegirl/package.nix b/pkgs/by-name/ri/rime-moegirl/package.nix
-index af12a31c0bf1..d599fab6c184 100644
---- a/pkgs/by-name/ri/rime-moegirl/package.nix
-+++ b/pkgs/by-name/ri/rime-moegirl/package.nix
-@@ -5,10 +5,10 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rime-moegirl";
--  version = "20250810";
-+  version = "20250909";
-   src = fetchurl {
-     url = "https://github.com/outloudvi/mw2fcitx/releases/download/${finalAttrs.version}/moegirl.dict.yaml";
--    hash = "sha256-/Yv/2kigtpNvnWlHYTJBMUlMV5i5toteaLiDJ0kDoZg=";
-+    hash = "sha256-wsxtiTOg9/yzdkhTuLwdfLev0MAzXWID96bq1AyJN6k=";
-   };
- 
-   dontUnpack = true;
+  :white_check_mark: 38 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-autoscaling
+- python312Packages.mypy-boto3-autoscaling.dist
+- python312Packages.mypy-boto3-cloudwatch
+- python312Packages.mypy-boto3-cloudwatch.dist
+- python312Packages.mypy-boto3-connect
+- python312Packages.mypy-boto3-connect.dist
+- python312Packages.mypy-boto3-mediapackagev2
+- python312Packages.mypy-boto3-mediapackagev2.dist
+- python312Packages.mypy-boto3-organizations
+- python312Packages.mypy-boto3-organizations.dist
+- python312Packages.mypy-boto3-sagemaker
+- python312Packages.mypy-boto3-sagemaker.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-autoscaling
+- python313Packages.mypy-boto3-autoscaling.dist
+- python313Packages.mypy-boto3-cloudwatch
+- python313Packages.mypy-boto3-cloudwatch.dist
+- python313Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-connect.dist
+- python313Packages.mypy-boto3-mediapackagev2
+- python313Packages.mypy-boto3-mediapackagev2.dist
+- python313Packages.mypy-boto3-organizations
+- python313Packages.mypy-boto3-organizations.dist
+- python313Packages.mypy-boto3-sagemaker
+- python313Packages.mypy-boto3-sagemaker.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist
