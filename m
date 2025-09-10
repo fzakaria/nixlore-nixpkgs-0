@@ -1,92 +1,69 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tet: drop
-Date: Wed, 10 Sep 2025 21:30:13 +0000
-Message-ID: <441896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tet: drop
+Date: Wed, 10 Sep 2025 21:30:14 +0000
+Message-ID: <441896.patch.43cbd2b98bb5@nixpkgs.nixlore.dev>
+In-Reply-To: <441896@nixpkgs.nixlore.dev>
+References: <441896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441896/commits/43cbd2b98bb5c00ac4a0e917c2a3053fc897e24b
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although this builds, it is in a miserable state and hasn't been touched in ~10 years.
-```
-patchelf: wrong ELF type
-patchelf: wrong ELF type
-patchelf: wrong ELF type
-patchelf: wrong ELF type
-patchelf: wrong ELF type
-patchelf: wrong ELF type
-patchelf: wrong ELF type
-patchelf: wrong ELF type
-patchelf: wrong ELF type
-patching script interpreter paths in /nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/scripts/vres: interpreter directive changed from "#!/usr/bin/awk -f" to "/nix/store/03nvbw411p097h6yxjghc33rbcrjfb9d-gawk-5.3.2/bin/awk -f"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/api/src/build_fail_tool: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/api/src/exectool: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/api/src/stest8: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/api/src/cleantool: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/api/src/stest7: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/api/src/buildtool: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/SHELL-API/ts/chmod/chmod-tc.sh: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/SHELL-API/ts/uname/uname-tc.sh: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/SHELL-API/bin/cleantool: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/SHELL-API/bin/install: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/SHELL-API/bin/buildtool: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/contrib/capi/Setup: interpreter directive changed from "#!/bin/sh" to "/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/sh"
-stripping (with command strip and flags -S -p) in  /nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/lib /nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/bin
-/nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8
-```
-```
-In file included from tcc.c:81:
-tcc.c: In function 'main':
-../inc/dtmac.h:489:33: error: implicit declaration of function 'getopt' [-Wimplicit-function-declaration]
-  489 | #  define GETOPT(A, B, C)       getopt((A), (B), (C))
-      |                                 ^~~~~~
-tcc.c:204:21: note: in expansion of macro 'GETOPT'
-```
-```
-zsh: /nix/store/k58l5wv7f6wrihv65bb3n1vsvaxnl464-tet-3.8/bin/tet_start: bad interpreter: /bin/ksh: no such file or directory
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/te/tet/package.nix | 31 -------------------------------
+ pkgs/top-level/aliases.nix      |  1 +
+ 2 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/by-name/te/tet/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441896
-base-commit: d7646760bab4922c2d94b0c34413e8c6a4a37ab9
+diff --git a/pkgs/by-name/te/tet/package.nix b/pkgs/by-name/te/tet/package.nix
+deleted file mode 100644
+index f7bf33c98e13..000000000000
+--- a/pkgs/by-name/te/tet/package.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  fetchurl,
+-  lib,
+-  stdenv,
+-}:
+-
+-stdenv.mkDerivation ({
+-  version = "3.8";
+-  pname = "tet";
+-
+-  src = fetchurl {
+-    url = "http://tetworks.opengroup.org/downloads/38/software/Sources/3.8/tet3.8-src.tar.gz";
+-    sha256 = "1j57hv56df38w249l595b8rsgmsyvjkbysai03a9724gax5jl9av";
+-  };
+-
+-  patchPhase = "chmod +x configure";
+-
+-  configurePhase = "./configure -t lite";
+-
+-  buildPhase = "cd src; make; cd -";
+-
+-  installPhase = "cd src; make install; cd -; cp -vr $PWD $out";
+-
+-  meta = {
+-    description = "Test Environment Toolkit is used in test applications like The Open Group's UNIX Certification program and the Free Standards Group's LSB Certification program";
+-    homepage = "https://tetworks.opengroup.org/Products/tet.htm";
+-    license = lib.licenses.artistic1;
+-    platforms = lib.platforms.unix;
+-    maintainers = [ ];
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 95b404fb3e9a..f79ef88e2f29 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1961,6 +1961,7 @@ mapAliases {
+   postcss-cli = throw "postcss-cli has been removed because it was broken"; # added 2025-03-24
+   postgis = throw "'postgis' has been removed. Use 'postgresqlPackages.postgis' instead."; # Added 2025-07-19
+   tegaki-zinnia-japanese = throw "'tegaki-zinnia-japanese' has been removed due to lack of maintenance"; # Added 2025-09-10
++  tet = throw "'tet' has been removed for lack of maintenance"; # Added 2025-10-12
+   tex-match = throw "'tex-match' has been removed due to lack of maintenance upstream. Consider using 'hieroglyphic' instead"; # Added 2024-09-24
+   texinfo5 = throw "'texinfo5' has been removed from nixpkgs"; # Added 2024-09-10
+   timescaledb = throw "'timescaledb' has been removed. Use 'postgresqlPackages.timescaledb' instead."; # Added 2025-07-19
