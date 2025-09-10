@@ -1,19 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs-macport: 29.4 -> 30.2
-Date: Wed, 10 Sep 2025 22:10:29 +0000
-Message-ID: <440245.r3207974846@nixpkgs.nixlore.dev>
-In-Reply-To: <440245@nixpkgs.nixlore.dev>
-References: <440245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltalake: 0.25.5 -> 1.1.2
+Date: Wed, 10 Sep 2025 23:16:29 +0000
+Message-ID: <440208.r3208132293@nixpkgs.nixlore.dev>
+In-Reply-To: <440208@nixpkgs.nixlore.dev>
+References: <440208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440245#pullrequestreview-3207974846
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440208#pullrequestreview-3208132293
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM.  Could you fix merge conflicts?
+Diff looks good, checked against upstream pyproject.toml - all deps and test flag changes seems to be correct, builds on x86_64-linux.
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
