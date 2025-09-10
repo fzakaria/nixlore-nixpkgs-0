@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.yara-x: 0.15.0 -> 1.5.0
-Date: Wed, 10 Sep 2025 21:18:24 +0000
-Message-ID: <440228.merged.1757539104@nixpkgs.nixlore.dev>
-In-Reply-To: <440228@nixpkgs.nixlore.dev>
-References: <440228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.8.2 -> 0.9.0
+Date: Wed, 10 Sep 2025 21:57:47 +0000
+Message-ID: <440072.merged.1757541467@nixpkgs.nixlore.dev>
+In-Reply-To: <440072@nixpkgs.nixlore.dev>
+References: <440072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440228
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440072
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e6a06ffdbf5e5e9a274658bff60707a965308b53.
+Merged into master as e09e89bc07e70ce67f207dca0d804cc9eb252656.
