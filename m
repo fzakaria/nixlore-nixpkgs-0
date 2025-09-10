@@ -1,30 +1,15 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] transito: depend on libxcb independently of libX11 propagating it
-Date: Wed, 10 Sep 2025 20:02:31 +0000
-Message-ID: <441872.patch.86ce7b0e78c9@nixpkgs.nixlore.dev>
-In-Reply-To: <441872@nixpkgs.nixlore.dev>
-References: <441872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.newrelic: 3.66.0 -> 3.68.0
+Date: Wed, 10 Sep 2025 20:03:16 +0000
+Message-ID: <441563.merged.1757534596@nixpkgs.nixlore.dev>
+In-Reply-To: <441563@nixpkgs.nixlore.dev>
+References: <441563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441872/commits/86ce7b0e78c9d032eb0b5113c4cd396594c07aaa
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441563
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/transito/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/tr/transito/package.nix b/pkgs/by-name/tr/transito/package.nix
-index aabfb8d92745..6104811a22df 100644
---- a/pkgs/by-name/tr/transito/package.nix
-+++ b/pkgs/by-name/tr/transito/package.nix
-@@ -32,6 +32,7 @@ buildGoModule rec {
-     xorg.libX11
-     xorg.libXcursor
-     xorg.libXfixes
-+    xorg.libxcb
-     libGL
-     sqlite
-   ];
+Merged into master as 25a197a5b2e14be6374a1ecf03b8d176333fb9d2.
