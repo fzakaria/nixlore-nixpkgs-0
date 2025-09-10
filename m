@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.urllib3-future: 2.13.907 -> 2.13.908
-Date: Wed, 10 Sep 2025 13:07:07 +0000
-Message-ID: <441766.patch.4829b2852cc3@nixpkgs.nixlore.dev>
-In-Reply-To: <441766@nixpkgs.nixlore.dev>
-References: <441766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hiawatha: drop
+Date: Wed, 10 Sep 2025 13:07:40 +0000
+Message-ID: <441645.c3274908003@nixpkgs.nixlore.dev>
+In-Reply-To: <441645@nixpkgs.nixlore.dev>
+References: <441645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441766/commits/4829b2852cc326df6bec0af66f91e5be2fbdbd27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441645#issuecomment-3274908003
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index 15c374b1a7f5..84c1d9eb6405 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "urllib3-future";
--  version = "2.13.907";
-+  version = "2.13.908";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
-     tag = version;
--    hash = "sha256-JDN37PxeiJhlRFEJ8vkB/2Vt0Xmv0JTpD8LCsVwh3Q4=";
-+    hash = "sha256-0Kvq9RxW/ClHQpnPl3JosTh2r195bpou3dSPmGwTGtY=";
-   };
- 
-   postPatch = ''
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-441645-to-release-25.05 origin/release-25.05
+cd .worktree/backport-441645-to-release-25.05
+git switch --create backport-441645-to-release-25.05
+git cherry-pick -x 439da176f439fd863ed6c3b201020926ca07ae4b
+```
