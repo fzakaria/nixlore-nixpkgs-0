@@ -1,43 +1,43 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] spirv-headers: 1.4.321.0 -> 1.4.321.0-unstable-2025-06-24
-Date: Wed, 10 Sep 2025 15:58:11 +0000
-Message-ID: <441808.patch.aca6b30ddc52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] spirv-tools: 1.4.321.0 -> 1.4.321.0-unstable-2025-06-25
+Date: Wed, 10 Sep 2025 15:58:12 +0000
+Message-ID: <441808.patch.6e4008fe94e8@nixpkgs.nixlore.dev>
 In-Reply-To: <441808@nixpkgs.nixlore.dev>
 References: <441808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441808/commits/aca6b30ddc5222985b3806fd7a00af953e80b241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441808/commits/6e4008fe94e8ac4ff46ade1a1d4a97841ee49ae2
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required for the LLVM 21 bump.
+Fix the build with the updated headers.
 ---
- pkgs/by-name/sp/spirv-headers/package.nix | 9 ++++++---
+ pkgs/by-name/sp/spirv-tools/package.nix | 9 ++++++---
  1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spirv-headers/package.nix b/pkgs/by-name/sp/spirv-headers/package.nix
-index 6a4546588bf3..afa892972360 100644
---- a/pkgs/by-name/sp/spirv-headers/package.nix
-+++ b/pkgs/by-name/sp/spirv-headers/package.nix
-@@ -7,13 +7,16 @@
+diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
+index f158e801d2dd..f0b6ec2362b1 100644
+--- a/pkgs/by-name/sp/spirv-tools/package.nix
++++ b/pkgs/by-name/sp/spirv-tools/package.nix
+@@ -9,13 +9,16 @@
  
  stdenv.mkDerivation rec {
-   pname = "spirv-headers";
+   pname = "spirv-tools";
 -  version = "1.4.321.0";
-+  version = "1.4.321.0-unstable-2025-06-24";
++  version = "1.4.321.0-unstable-2025-06-25";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "SPIRV-Headers";
+     repo = "SPIRV-Tools";
 -    rev = "vulkan-sdk-${version}";
--    hash = "sha256-LRjMy9xtOErbJbMh+g2IKXfmo/hWpegZM72F8E122oY=";
-+    # The release for Vulkan SDK 1.4.321.0 is missing a PR required for
-+    # LLVM 21 support in SPIRV-LLVM-Translator; return to the
-+    # `vulkan-sdk-*` tags on the next stable release.
-+    rev = "9e3836d7d6023843a72ecd3fbf3f09b1b6747a9e";
-+    hash = "sha256-N8NBAkkpOcbgap4loPJJW6E5bjG+TixCh/HN259RyjI=";
+-    hash = "sha256-yAdd/mXY8EJnE0vCu0n/aVxMH9059T/7cAdB9nP1vQQ=";
++    # The SPIRV-Headers release for Vulkan SDK 1.4.321.0 is missing
++    # a PR required for LLVM 21 support in SPIRV-LLVM-Translator;
++    # return to the `vulkan-sdk-*` tags on the next stable release.
++    rev = "28a883ba4c67f58a9540fb0651c647bb02883622";
++    hash = "sha256-yRzpEBGyTr9oovsh3TUnJsR/luHNAPkotcJFWh7R1Fc=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   # The cmake options are sufficient for turning on static building, but not
