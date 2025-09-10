@@ -1,45 +1,17 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] fix geph compilation issue and update to v0.2.82
-Date: Wed, 10 Sep 2025 16:03:06 +0000
-Message-ID: <438248.c3275594586@nixpkgs.nixlore.dev>
-In-Reply-To: <438248@nixpkgs.nixlore.dev>
-References: <438248@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pynitrokey
+Date: Wed, 10 Sep 2025 16:45:18 +0000
+Message-ID: <438287.c3275725447@nixpkgs.nixlore.dev>
+In-Reply-To: <438287@nixpkgs.nixlore.dev>
+References: <438287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438248#issuecomment-3275594586
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438287#issuecomment-3275725447
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+~~Given that mweinelt seems to be on hiatus (removed himself as maintainer from all packages):~~ There is an argument to be made for development environments, non-NixOS systems and the works to be on unstable.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 438248`
-Commit: [`0927abaf60a2e63d9b9a29afe761164cba54a1eb`](https://github.com/NixOS/nixpkgs/commit/0927abaf60a2e63d9b9a29afe761164cba54a1eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0927abaf60a2e63d9b9a29afe761164cba54a1eb..pull/438248/head))
-Merge: [`a91a34a1fee34021633c5cb7d8d8bf9fe98d2811`](https://github.com/NixOS/nixpkgs/commit/a91a34a1fee34021633c5cb7d8d8bf9fe98d2811)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17618554470
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- geph
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- geph
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Celery should theoretically work with click 8.2.1 since its direct dep requirements are `>=8.1.2,<9.0`, maybe it's transitively limited though. Either way this should be fixable upstream.
