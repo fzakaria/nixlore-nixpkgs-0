@@ -1,52 +1,19 @@
-From: "Matteo Pacini" <m+github@matteopacini.me>
+From: "zackw" <zackw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.81.137 -> 1.82.166
-Date: Wed, 10 Sep 2025 23:31:02 +0000
-Message-ID: <441914.patch.9dc171d26cfb@nixpkgs.nixlore.dev>
-In-Reply-To: <441914@nixpkgs.nixlore.dev>
-References: <441914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/stage-1: make "testing patched programs" build output more useful
+Date: Wed, 10 Sep 2025 23:31:27 +0000
+Message-ID: <441915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441914/commits/9dc171d26cfb9720242abcfe4011cd610e910ebb
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441915
+X-GitHub-Login: zackw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Most of the commands executed during the "testing patched programs" phase of the extra-utils build don't produce any output whatsoever.  Therefore, if something goes wrong in that phase, the build log is uninformative.  Mitigate this by adding a `set -x` immediately after the "testing patched programs" message is printed, causing the shell to print an execution trace.  This way we'll at least know _which command_ failed.
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index 3dbc66c6285e..c7e7e1ab0a3c 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
- 
- let
-   pname = "brave";
--  version = "1.81.137";
-+  version = "1.82.166";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-zbnE54nPc7BeoLn6KVVoNTUNpU8Jq7YreIJ2hkFLRm4=";
-+      hash = "sha256-7ZQ9fCDrqlrTUXSCB2m9CIOibiH9pTbB+QlIqbv7XHQ=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-v4sZwRMc54oolkoaH6QH2AIY8Ad8yCYGK3Cf6CBDqPo=";
-+      hash = "sha256-+S1/0W7z4eaF8dJ6aJonlyNW2oE7/eEI1nHy8+JZLwM=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-kPKJVk4Kt2s8fpwlChZiLhnjW6W7fq7SsolEZUx83/c=";
-+      hash = "sha256-QZikEkGo4grM4t7Xb6qFFH408Pnxtlha8Fz79fo1m64=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-GaQ9Tgw5sHJOMdMYYS8Wz7RJn1baKwHGXMCcW0DDDsA=";
-+      hash = "sha256-gL0eJkfFKQkuEECiCYOpsH6Nl7TmpnZoKF/jDfJOb8E=";
-     };
-   };
- 
+I wrote this PR to help me troubleshoot issue #441269. It does not _fix_ that issue, but I believe it is a desirable change in its own right, regardless of the eventual outcome of that issue.  If this PR is accepted I would request that it also be merged to ~at least the 25.05 release branches.~ whichever release branches are still receiving bugfixes at the time it lands.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441915
+base-commit: 5deb415c637db7c8987e8a5cba20a51c5a216ea3
