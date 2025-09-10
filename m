@@ -1,12 +1,12 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] virtualisation/qemu-vm: add support for nix storePaths to virtualisation.diskImage
-Date: Wed, 10 Sep 2025 19:09:55 +0000
-Message-ID: <441851.rc2337668545@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 19:10:10 +0000
+Message-ID: <441851.rc2337668893@nixpkgs.nixlore.dev>
 In-Reply-To: <441851.rc2337666428@nixpkgs.nixlore.dev>
 References: <441851@nixpkgs.nixlore.dev> <441851.rc2337666428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441851#discussion_r2337668545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441851#discussion_r2337668893
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        echo "Detected Nix store disk image, creating writable qcow2 copy at $TMP_DISK_IMAGE"
 > +        ${qemu}/bin/qemu-img create -f qcow2 -b "$NIX_DISK_IMAGE" -F raw "$TMP_DISK_IMAGE"
 
-Having this as `raw` unconditionally is unsafe. IDK if `qemu` can perhaps instead auto-detect?
+Or we can add an option for the backing file format
