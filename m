@@ -1,15 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vllm: fix build failure on Hopper
-Date: Wed, 10 Sep 2025 16:13:45 +0000
-Message-ID: <441776.r3206876497@nixpkgs.nixlore.dev>
-In-Reply-To: <441776@nixpkgs.nixlore.dev>
-References: <441776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.gruvbox: unstable-2022-04-19 -> 2.0.1
+Date: Wed, 10 Sep 2025 16:14:05 +0000
+Message-ID: <441723.c3275631218@nixpkgs.nixlore.dev>
+In-Reply-To: <441723@nixpkgs.nixlore.dev>
+References: <441723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441776#pullrequestreview-3206876497
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441723#issuecomment-3275631218
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-built on x86-64 with CUDA
+Hi, welcome to Nixpkgs! A few points:
+
+- Commit and PR title should both be `tmuxPlugins.gruvbox: unstable-2022-04-19 -> unstable-2025-09-10`. (see the [documentation for that](https://github.com/nixos/nixpkgs/blob/master/pkgs/README.md#commit-conventions))
+- Not all packages have tests, so there's none to run here. In that case you don't have to (and shouldn't because it may cause confusion IMO) check the "nixos tests" and "package tests" checkboxes. But generally, you can just run `nix-build -A foopackage.passthru.tests` if applicable.
+- `nixpkgs-review pr 441723` works fine on my end. You may have to authenticate your github account if you are getting ratelimited through the github cli with `gh auth login`. `nixpkgs-review` will then pick up your token automatically and fetch eval results that way. If nothing works, you can always resort to `nixpkgs-review rev HEAD`, but that requires a full clone and a lot of available memory (upwards of 13GiB), so I'd understand why you wouldn't do that.
