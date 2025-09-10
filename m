@@ -1,41 +1,27 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildGoModule: reference allowGoReference from finalAttrs
-Date: Wed, 10 Sep 2025 17:46:18 +0000
-Message-ID: <441836.patch.1fa17f4fa34f@nixpkgs.nixlore.dev>
-In-Reply-To: <441836@nixpkgs.nixlore.dev>
-References: <441836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ida-free: 9.1 -> 9.2
+Date: Wed, 10 Sep 2025 17:46:27 +0000
+Message-ID: <441821.rc2337491012@nixpkgs.nixlore.dev>
+In-Reply-To: <441821@nixpkgs.nixlore.dev>
+References: <441821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441836/commits/1fa17f4fa34ff00147ac23dd0679b456646987c1
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441821#discussion_r2337491012
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/go/module.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/id/ida-free/package.nix b/pkgs/by-name/id/ida-free/package.nix
+> @@ -21,21 +20,25 @@
+> [...]
+> -    hash = "sha256-DIkxr9yD6yvziO8XHi0jt80189bXueRxmSFyq2LM0cg=";
+> +    url = "https://my.hex-rays.com/dashboard/download-center/installers/release/${version}/ida-free";
+> +    hash = "sha256-CQm9phkqLXhht4UQxooKmhmiGuW3lV8RIJuDrm52aNw=";
+> +    message = ''
+> +      This file must be downloaded from Hex-Rays' website.
+> +      You need to create a (free) account to access the download.
+> +      You can then add the file to your Nix store with:
+> +      nix-prefetch-url file://\$PWD/${name}
 
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 00ba03533e34..b1e1a23eea71 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -250,7 +250,7 @@ lib.extendMkDerivation {
-         ++
-           lib.warnIf (builtins.elem "-trimpath" GOFLAGS)
-             "`-trimpath` is added by default to GOFLAGS by buildGoModule when allowGoReference isn't set to true"
--            (lib.optional (!allowGoReference) "-trimpath");
-+            (lib.optional (!finalAttrs.allowGoReference) "-trimpath");
- 
-       inherit enableParallelBuilding;
- 
-@@ -410,7 +410,8 @@ lib.extendMkDerivation {
- 
-       strictDeps = true;
- 
--      disallowedReferences = lib.optional (!allowGoReference) go;
-+      inherit allowGoReference;
-+      disallowedReferences = lib.optional (!finalAttrs.allowGoReference) go;
- 
-       passthru = {
-         inherit go;
+This should probably be handled by the default output that is already there, it mentions both `nix-store --add-fixed sha256 /path/to/file` and `nix-prefetch-url --type sha256 file:///path/to/file`.
