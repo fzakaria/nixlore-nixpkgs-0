@@ -1,40 +1,50 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/39] python3Packages.comfyui-workflow-templates: 0.1.86 -> 0.1.95
-Date: Wed, 10 Sep 2025 17:58:18 +0000
-Message-ID: <441841.patch.438c69737390@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/39] python3Packages.comfyui-frontend-package: 1.28.2 -> 1.29.1
+Date: Wed, 10 Sep 2025 17:58:19 +0000
+Message-ID: <441841.patch.8f5a20135a36@nixpkgs.nixlore.dev>
 In-Reply-To: <441841@nixpkgs.nixlore.dev>
 References: <441841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/438c6973739047212ba5a9f7750be4dcbf28c139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/8f5a20135a364f6be387c8f349f4201d995e0730
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Comfy-Org/workflow_templates/compare/v0.1.86...v0.1.95
+Diff: https://github.com/Comfy-Org/ComfyUI_frontend/compare/v1.28.2...v1.29.1
 ---
- .../python-modules/comfyui-workflow-templates/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/comfyui-frontend-package/default.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
-index a68aee56f7a8..852208967d40 100644
---- a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
-+++ b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/comfyui-frontend-package/default.nix b/pkgs/development/python-modules/comfyui-frontend-package/default.nix
+index a5c45042ac13..ea855eb3f089 100644
+--- a/pkgs/development/python-modules/comfyui-frontend-package/default.nix
++++ b/pkgs/development/python-modules/comfyui-frontend-package/default.nix
+@@ -9,7 +9,7 @@
  }:
  buildPythonPackage rec {
-   pname = "comfyui-workflow-templates";
--  version = "0.1.86";
-+  version = "0.1.95";
-   pyproject = true;
+   pname = "comfyui-frontend-package";
+-  version = "1.28.2";
++  version = "1.29.1";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.9";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "Comfy-Org";
-     repo = "workflow_templates";
+     repo = "ComfyUI_frontend";
      rev = "v${version}";
--    hash = "sha256-hMoo52yXcycDOQFtQjY/AFHeDgl7V2nsGILSeJ3hR5c=";
-+    hash = "sha256-apEMYNTccMXIQ852Lt/edVNfme8diX20nfUEp9ofgso=";
+-    hash = "sha256-tLjf5TvgrkSK5WVsCUilfHjx6bOOV9mHA7ATqUvgRq8=";
++    hash = "sha256-YBi60kAtbNhAlnv/aEjtYaJI0LE/6HqeB9q6UWGTdSQ=";
    };
  
-   build-system = [ setuptools ];
+   # used by setup.py
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit pname version src;
+     fetcherVersion = 2;
+-    hash = "sha256-lw0HR9JjA08Fy3hemh2gfcWoin5P961kNdwG9tfbwes=";
++    hash = "sha256-H9TiIxNdMfGP6PSClxNjkisb2G0f6AbxV1X9iAZAr1M=";
+   };
+ 
+   nativeBuildInputs = [
