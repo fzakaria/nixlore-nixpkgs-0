@@ -1,19 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-go: 1.36.8 -> 1.36.9
-Date: Wed, 10 Sep 2025 19:58:48 +0000
-Message-ID: <441464.r3207630428@nixpkgs.nixlore.dev>
-In-Reply-To: <441464@nixpkgs.nixlore.dev>
-References: <441464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] habitat: 1.6.1244 -> 1.6.1245
+Date: Wed, 10 Sep 2025 19:59:27 +0000
+Message-ID: <441521.merged.1757534367@nixpkgs.nixlore.dev>
+In-Reply-To: <441521@nixpkgs.nixlore.dev>
+References: <441521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441464#pullrequestreview-3207630428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441521
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`local-ai` already broken.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 44985500390f8474fe7f00d6ab9ce967086c2ebe.
