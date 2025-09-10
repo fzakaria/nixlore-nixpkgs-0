@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: replace `systemd` with `systemdLibs`
-Date: Wed, 10 Sep 2025 21:57:15 +0000
-Message-ID: <441282.merged.1757541435@nixpkgs.nixlore.dev>
-In-Reply-To: <441282@nixpkgs.nixlore.dev>
-References: <441282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.9.1 -> 0.10.0
+Date: Wed, 10 Sep 2025 22:09:04 +0000
+Message-ID: <441191.c3276698353@nixpkgs.nixlore.dev>
+In-Reply-To: <441191@nixpkgs.nixlore.dev>
+References: <441191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441282
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441191#issuecomment-3276698353
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eeff34e3d4f219ce0b37b6046d6355380ce1be9.
+Let's wait for the corresponding `torchrl` release.
