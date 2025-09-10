@@ -1,41 +1,30 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] clementine: remove obsolete parens
-Date: Wed, 10 Sep 2025 15:03:00 +0000
-Message-ID: <441798.patch.897418fed393@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] clementine: add `meta.mainProgram`
+Date: Wed, 10 Sep 2025 15:03:01 +0000
+Message-ID: <441798.patch.3c31a37b908a@nixpkgs.nixlore.dev>
 In-Reply-To: <441798@nixpkgs.nixlore.dev>
 References: <441798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441798/commits/897418fed39305c3bb91aaf6e9c2e5a06a3cbf78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441798/commits/3c31a37b908a639789a3a4c5e417857290a0f3ce
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/clementine/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/clementine/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
-index 90408ce536ee..40f9779f386f 100644
+index 40f9779f386f..7e37db4ba359 100644
 --- a/pkgs/applications/audio/clementine/default.nix
 +++ b/pkgs/applications/audio/clementine/default.nix
-@@ -96,14 +96,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   # gst_plugins needed for setup-hooks
-   ++ gst_plugins
--  ++ lib.optionals (withIpod) [
-+  ++ lib.optionals withIpod [
-     libgpod
-     libplist
-     usbmuxd
-   ]
--  ++ lib.optionals (withMTP) [ libmtp ]
--  ++ lib.optionals (withCD) [ libcdio ]
--  ++ lib.optionals (withCloud) [ sparsehash ];
-+  ++ lib.optionals withMTP [ libmtp ]
-+  ++ lib.optionals withCD [ libcdio ]
-+  ++ lib.optionals withCloud [ sparsehash ];
- 
-   postPatch = ''
-     sed -i src/CMakeLists.txt \
+@@ -136,6 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Multiplatform music player";
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
++    mainProgram = "clementine";
+     maintainers = with lib.maintainers; [ ttuegel ];
+   };
+ })
