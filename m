@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.13.1 -> 1.13.2
-Date: Wed, 10 Sep 2025 22:06:58 +0000
-Message-ID: <441810.merged.1757542018@nixpkgs.nixlore.dev>
-In-Reply-To: <441810@nixpkgs.nixlore.dev>
-References: <441810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.6.8 -> 0.7.1
+Date: Wed, 10 Sep 2025 22:10:17 +0000
+Message-ID: <441842.r3207987355@nixpkgs.nixlore.dev>
+In-Reply-To: <441842@nixpkgs.nixlore.dev>
+References: <441842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441810
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441842#pullrequestreview-3207987355
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c2d50309a09ad4a1a0162658f4366ccc75cf98a.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
