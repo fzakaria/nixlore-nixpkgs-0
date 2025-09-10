@@ -1,78 +1,167 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: boogie
-Date: Wed, 10 Sep 2025 19:09:22 +0000
-Message-ID: <441858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.langchain-tests: 0.3.20 -> 0.3.21
+Date: Wed, 10 Sep 2025 19:09:46 +0000
+Message-ID: <441595.c3276196769@nixpkgs.nixlore.dev>
+In-Reply-To: <441595@nixpkgs.nixlore.dev>
+References: <441595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441858
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441595#issuecomment-3276196769
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 441595`
+Commit: `092896e14297ade94d6def650e7d720b3f102e38`
 
-```
-nix build nixpkgs/master#boogie
-```
+---
+### `aarch64-darwin`
 
-### Can Hydra reproduce this build failure?
+  :x: 8 packages failed to build:
 
-Yes, Hydra can reproduce this build failure.
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
 
-### Link to Hydra build job
+  :white_check_mark: 78 packages built:
 
-https://hydra.nixos.org/build/306616446
-
-### Relevant log output
-
-```console
-error: hash mismatch in fixed-output derivation '/nix/store/w3bb4m7fzqgmh8d510j4rfgilhcpkqkb-source.drv':
-         specified: sha256-OuNzxzcoWrDCmUfQNXEif5wIY+L5jql14231m7nNBe4=
-            got:    sha256-tmcio1GCyfMhjnbBE/pUqYso5HCu4SLHOYx/t0/PZTQ=
-error: 1 dependencies of derivation '/nix/store/wgskvlvxmcj6ifxczl3ibrl3jgl34q1p-Boogie-3.5.5.drv' failed to build
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.0, NixOS, 25.11 (Xantusia), 25.11.20250815.5ad6f5d`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `not found`
-```
-
-### Notify maintainers
-
-@taktoa 
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.langchain-anthropic
+- python312Packages.langchain-anthropic.dist
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-deepseek
+- python312Packages.langchain-deepseek.dist
+- python312Packages.langchain-experimental
+- python312Packages.langchain-experimental.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python312Packages.langchain-google-genai
+- python312Packages.langchain-google-genai.dist
+- python312Packages.langchain-groq
+- python312Packages.langchain-groq.dist
+- python312Packages.langchain-mistralai
+- python312Packages.langchain-mistralai.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-perplexity
+- python312Packages.langchain-perplexity.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-xai
+- python312Packages.langchain-xai.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-google-genai.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mistralai.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-perplexity.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-darwin`
 
+python312Packages.mmengine
+<pre>tests/test_strategies/test_fsdp.py sss                                   [ 85%]
+tests/test_structures/test_data_element.py ..s................           [ 87%]
+tests/test_structures/test_instance_data.py ....                         [ 87%]
+tests/test_structures/test_label_data.py s..                             [ 88%]
+tests/test_structures/test_pixel_data.py ...                             [ 88%]
+tests/test_testing/test_compare.py ...........                           [ 89%]
+tests/test_testing/test_runner_test_case.py .....                        [ 90%]
+tests/test_utils/test_dl_utils/test_get_env.py .                         [ 90%]
+tests/test_utils/test_dl_utils/test_setup_env.py F                       [ 90%]
+tests/test_utils/test_dl_utils/test_time_counter.py ..                   [ 90%]
+tests/test_utils/test_dl_utils/test_torch_ops.py .                       [ 90%]
+tests/test_utils/test_dl_utils/test_trace.py .                           [ 90%]
+tests/test_utils/test_manager.py ...                                     [ 91%]
+tests/test_utils/test_package_utils.py ..                                [ 91%]
+tests/test_utils/test_progressbar.py .ss...                              [ 92%]
+tests/test_utils/test_progressbar_rich.py ...                            [ 92%]
+tests/test_utils/test_timer.py sss                                       [ 92%]
+tests/test_visualizer/test_vis_backend.py .............................. [ 96%]
+......sssssss                                                            [ 97%]
+tests/test_visualizer/test_visualizer.py .........../nix/store/n37pazvby213lpwmnfc77fwmxlwy7i37-pytest-check-hook/nix-support/setup-hook: line 23: 95462 Trace/BPT trap: 5          /nix/store/y6hx9cmhnnypdwqy8i5knrzk9lx88mwv-python3-3.12.11/bin/python3.12 "${flagsArray[@]}"</pre>
 
-### I assert that this issue is relevant for Nixpkgs
+python313Packages.mmengine
+<pre>tests/test_strategies/test_fsdp.py sss                                   [ 85%]
+tests/test_structures/test_data_element.py ..s................           [ 87%]
+tests/test_structures/test_instance_data.py ....                         [ 87%]
+tests/test_structures/test_label_data.py s..                             [ 88%]
+tests/test_structures/test_pixel_data.py ...                             [ 88%]
+tests/test_testing/test_compare.py ...........                           [ 89%]
+tests/test_testing/test_runner_test_case.py .....                        [ 90%]
+tests/test_utils/test_dl_utils/test_get_env.py .                         [ 90%]
+tests/test_utils/test_dl_utils/test_setup_env.py F                       [ 90%]
+tests/test_utils/test_dl_utils/test_time_counter.py ..                   [ 90%]
+tests/test_utils/test_dl_utils/test_torch_ops.py .                       [ 90%]
+tests/test_utils/test_dl_utils/test_trace.py .                           [ 90%]
+tests/test_utils/test_manager.py ...                                     [ 91%]
+tests/test_utils/test_package_utils.py ..                                [ 91%]
+tests/test_utils/test_progressbar.py .ss...                              [ 92%]
+tests/test_utils/test_progressbar_rich.py ...                            [ 92%]
+tests/test_utils/test_timer.py sss                                       [ 92%]
+tests/test_visualizer/test_vis_backend.py .............................. [ 96%]
+......sssssss                                                            [ 97%]
+tests/test_visualizer/test_visualizer.py .........../nix/store/fsxlyz34q3h6q2i8kf3bjq5h66mpip20-pytest-check-hook/nix-support/setup-hook: line 23:  4476 Trace/BPT trap: 5          /nix/store/i8r431v9g2hwh9g0kkp2lrgd426szgnq-python3-3.13.7/bin/python3.13 "${flagsArray[@]}"</pre>
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+### Related PRs
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/441858
+#441544 to fix `mmengine` tests.
