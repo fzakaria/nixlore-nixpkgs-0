@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: correct misplaced environment attribute for systemd service
-Date: Wed, 10 Sep 2025 21:54:13 +0000
-Message-ID: <441902.r3207956148@nixpkgs.nixlore.dev>
-In-Reply-To: <441902@nixpkgs.nixlore.dev>
-References: <441902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyjj: 0.6.0 -> 0.6.1
+Date: Wed, 10 Sep 2025 21:54:17 +0000
+Message-ID: <441880.c3276665231@nixpkgs.nixlore.dev>
+In-Reply-To: <441880@nixpkgs.nixlore.dev>
+References: <441880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441902#pullrequestreview-3207956148
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441880#issuecomment-3276665231
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
-
-Please target `master` instead.
+Tested with nixpkgs-review. Merging. Thanks @GaetanLepage !
