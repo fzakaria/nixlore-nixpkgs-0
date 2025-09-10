@@ -1,30 +1,45 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] home-assistant-custom-components.solis-sensor: remove `jnsgruk` from maintainers
-Date: Wed, 10 Sep 2025 13:47:42 +0000
-Message-ID: <441778.patch.6643c14a2fd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] homepage-dashboard: remove `jnsgruk` from maintainers
+Date: Wed, 10 Sep 2025 13:47:43 +0000
+Message-ID: <441778.patch.9a25139e8b4c@nixpkgs.nixlore.dev>
 In-Reply-To: <441778@nixpkgs.nixlore.dev>
 References: <441778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441778/commits/6643c14a2fd971a7b6e04c377671a75ff81a29ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441778/commits/9a25139e8b4c00204a9bef84ea6df2bbb063d102
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../home-assistant/custom-components/solis-sensor/package.nix   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/homepage-dashboard.nix             | 2 +-
+ pkgs/by-name/ho/homepage-dashboard/package.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix b/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
-index 2f5440bd6051..f5a83ee9965b 100644
---- a/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
-@@ -29,6 +29,6 @@ buildHomeAssistantComponent rec {
-     changelog = "https://github.com/hultenvp/solis-sensor/releases/tag/v${version}";
-     homepage = "https://github.com/hultenvp/solis-sensor";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ jnsgruk ];
-+    maintainers = with maintainers; [ ];
+diff --git a/nixos/tests/homepage-dashboard.nix b/nixos/tests/homepage-dashboard.nix
+index 0866e41ad4bf..35165f650e9d 100644
+--- a/nixos/tests/homepage-dashboard.nix
++++ b/nixos/tests/homepage-dashboard.nix
+@@ -1,7 +1,7 @@
+ { lib, ... }:
+ {
+   name = "homepage-dashboard";
+-  meta.maintainers = with lib.maintainers; [ jnsgruk ];
++  meta.maintainers = with lib.maintainers; [ ];
+ 
+   nodes.machine = _: {
+     services.homepage-dashboard = {
+diff --git a/pkgs/by-name/ho/homepage-dashboard/package.nix b/pkgs/by-name/ho/homepage-dashboard/package.nix
+index acde55ba10f7..6428c52261d6 100644
+--- a/pkgs/by-name/ho/homepage-dashboard/package.nix
++++ b/pkgs/by-name/ho/homepage-dashboard/package.nix
+@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "homepage";
+     homepage = "https://gethomepage.dev";
+     license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ jnsgruk ];
++    maintainers = with lib.maintainers; [ ];
+     platforms = lib.platforms.all;
    };
- }
+ })
