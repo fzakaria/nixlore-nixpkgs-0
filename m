@@ -1,58 +1,118 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib.options.optionAttrSetToDocList: add `visible = "transparent"`
-Date: Wed, 10 Sep 2025 13:54:30 +0000
-Message-ID: <441782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib/tests/misc: add option visibility test
+Date: Wed, 10 Sep 2025 13:54:31 +0000
+Message-ID: <441782.patch.1efdbe8f2f97@nixpkgs.nixlore.dev>
+In-Reply-To: <441782@nixpkgs.nixlore.dev>
+References: <441782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441782/commits/1efdbe8f2f977d94f9770a99a6806531de6c1d81
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It came up in [a](https://github.com/nix-community/nixvim/pull/3670#issuecomment-3273219347) [discussion](https://github.com/nix-community/nixvim/pull/3670#discussion_r2336614883) that there is a way to mark an option as invisible, or an option's sub-options, but not a way to mark an option as invisible _without_ hiding its sub-options.
-
-Technically, you can mark an option as `internal`, and this will have a similar effect. That's because, currently, `optionAttrSetToDocList` will not check `internal` when deciding whether to recurse into sub-options. However that feels like an implementation detail that I'm uncomfortable relying on. According to their docs, `visible` and `internal` have subtly different semantics, too; so I'm uncomfortable using them interchangeably.
-
-This PR expands the test suite to explicitly test how `optionAttrSetToDocList` handles `visible` and `internal`, then adds a new `visible = "transparent"` value. This new value is used to indicate that the option is not visible, but its sub-options are.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-    - [x] `nix-build lib/tests/release.nix`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ lib/tests/misc.nix | 89 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441782
-base-commit: a1b4ee54d5cf4bf97eb67e850ebbdba4156d7a7c
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 9eb887a7b695..92525b8caa40 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -3210,6 +3210,95 @@ runTests {
+     ];
+   };
+ 
++  testDocOptionVisiblity = {
++    expr =
++      let
++        submodule =
++          { lib, ... }:
++          {
++            freeformType = lib.types.attrsOf (
++              lib.types.submodule {
++                options.bar = lib.mkOption { };
++              }
++            );
++            options.foo = lib.mkOption { };
++          };
++
++        module =
++          { lib, ... }:
++          {
++            options = {
++              shallow = lib.mkOption {
++                type = lib.types.submodule submodule;
++                visible = "shallow";
++              };
++              "true" = lib.mkOption {
++                type = lib.types.submodule submodule;
++                visible = true;
++              };
++              "false" = lib.mkOption {
++                type = lib.types.submodule submodule;
++                visible = false;
++              };
++              "internal" = lib.mkOption {
++                type = lib.types.submodule submodule;
++                internal = true;
++              };
++            };
++          };
++
++        options =
++          (evalModules {
++            modules = [ module ];
++          }).options;
++      in
++      pipe options [
++        optionAttrSetToDocList
++        (filter (opt: !(builtins.elem "_module" opt.loc)))
++        (map (
++          opt:
++          nameValuePair opt.name {
++            inherit (opt) visible internal;
++          }
++        ))
++        listToAttrs
++      ];
++    expected = {
++      shallow = {
++        visible = true;
++        internal = false;
++      };
++      "true" = {
++        visible = true;
++        internal = false;
++      };
++      "true.foo" = {
++        visible = true;
++        internal = false;
++      };
++      "true.<name>.bar" = {
++        visible = true;
++        internal = false;
++      };
++      "false" = {
++        visible = false;
++        internal = false;
++      };
++      "internal" = {
++        visible = true;
++        internal = true;
++      };
++      "internal.foo" = {
++        visible = true;
++        internal = false;
++      };
++      "internal.<name>.bar" = {
++        visible = true;
++        internal = false;
++      };
++    };
++  };
++
+   testAttrsWithName = {
+     expr =
+       let
