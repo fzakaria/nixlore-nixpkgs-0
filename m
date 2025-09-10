@@ -1,103 +1,53 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mieru: 3.19.1 -> 3.19.2
-Date: Wed, 10 Sep 2025 13:10:04 +0000
-Message-ID: <441759.c3274916581@nixpkgs.nixlore.dev>
-In-Reply-To: <441759@nixpkgs.nixlore.dev>
-References: <441759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fcitx5-pinyin-zhwiki: 20250731 -> 20250823; rime-zhwiki: 20240909 -> 20250823
+Date: Wed, 10 Sep 2025 13:11:30 +0000
+Message-ID: <441767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441759#issuecomment-3274916581
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441767
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 441759`
-Commit: [`656d03b48ef32d63110f46a4fa0a23dbf2e35787`](https://github.com/NixOS/nixpkgs/commit/656d03b48ef32d63110f46a4fa0a23dbf2e35787) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/656d03b48ef32d63110f46a4fa0a23dbf2e35787..pull/441759/head))
-Merge: [`83695ba4a96601134b0c24ef0768779b85bdb61a`](https://github.com/NixOS/nixpkgs/commit/83695ba4a96601134b0c24ef0768779b85bdb61a)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17614544451
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mieru
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mieru
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- mieru
-
----
-
-Error logs: `x86_64-darwin`
-
-mieru
-<pre>Building subPackage ./pkg/version/updater/updaterpb
-Building subPackage ./test/cmd/exampleapiclient
-Building subPackage ./test/cmd/httpserver
-Building subPackage ./test/cmd/sockshttpclient
-Building subPackage ./test/cmd/socksudpclient
-Building subPackage ./test/cmd/udpserver
-buildPhase completed in 1 minutes 6 seconds
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-ok  	github.com/enfein/mieru/v3/apis/common	0.448s
-ok  	github.com/enfein/mieru/v3/apis/model	0.358s
-ok  	github.com/enfein/mieru/v3/pkg/appctl	0.883s
-ok  	github.com/enfein/mieru/v3/pkg/cipher	0.708s
---- FAIL: TestUnusedTCPPort (0.01s)
-    pick_port_test.go:27: UnusedTCPPort() failed: net.Listen() failed: listen tcp :0: bind: operation not permitted
---- FAIL: TestUnusedUDPPort (0.00s)
-    pick_port_test.go:40: UnusedUDPPort() failed: net.ListenPacket() failed: listen udp :0: bind: operation not permitted
-FAIL
-FAIL	github.com/enfein/mieru/v3/pkg/common	0.416s
-FAIL</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- mieru
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-mieru
-<pre>Building subPackage ./pkg/version/updater
-Building subPackage ./pkg/version/updater/updaterpb
-Building subPackage ./test/cmd/exampleapiclient
-Building subPackage ./test/cmd/httpserver
-Building subPackage ./test/cmd/sockshttpclient
-Building subPackage ./test/cmd/socksudpclient
-Building subPackage ./test/cmd/udpserver
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-ok  	github.com/enfein/mieru/v3/apis/common	0.016s
-ok  	github.com/enfein/mieru/v3/apis/model	0.006s
-ok  	github.com/enfein/mieru/v3/pkg/appctl	0.033s
-ok  	github.com/enfein/mieru/v3/pkg/cipher	0.084s
---- FAIL: TestUnusedTCPPort (0.00s)
-    pick_port_test.go:27: UnusedTCPPort() failed: net.Listen() failed: listen tcp :0: bind: operation not permitted
---- FAIL: TestUnusedUDPPort (0.00s)
-    pick_port_test.go:40: UnusedUDPPort() failed: net.ListenPacket() failed: listen udp :0: bind: operation not permitted
-FAIL
-FAIL	github.com/enfein/mieru/v3/pkg/common	0.007s
-FAIL</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441767
+base-commit: 9f8baab45d64609eee061006777dfb3972cd8d1a
