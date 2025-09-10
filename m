@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.9.1 -> 0.10.0
-Date: Wed, 10 Sep 2025 22:09:04 +0000
-Message-ID: <441191.c3276698353@nixpkgs.nixlore.dev>
-In-Reply-To: <441191@nixpkgs.nixlore.dev>
-References: <441191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix: enableParallelBuilding
+Date: Wed, 10 Sep 2025 22:26:29 +0000
+Message-ID: <441321.r3208016948@nixpkgs.nixlore.dev>
+In-Reply-To: <441321@nixpkgs.nixlore.dev>
+References: <441321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441191#issuecomment-3276698353
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441321#pullrequestreview-3208016948
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait for the corresponding `torchrl` release.
+Approved.
+
+Reviewed-by: bstanderline <bstanderline@users.noreply.github.com>
