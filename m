@@ -1,55 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autobrr: 1.65.0 -> 1.66.1
-Date: Wed, 10 Sep 2025 08:15:07 +0000
-Message-ID: <441706.patch.90faef45660b@nixpkgs.nixlore.dev>
-In-Reply-To: <441706@nixpkgs.nixlore.dev>
-References: <441706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.193.0 -> 3.194.0
+Date: Wed, 10 Sep 2025 08:16:22 +0000
+Message-ID: <441707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441706/commits/90faef45660b13befe34f7ed2e0b0ec9981d5d83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441707
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autobrr/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://github.com/pulumi/pulumi/releases/tag/v3.194.0
 
-diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
-index 2aac3fa194a6..0bf929f6b0c7 100644
---- a/pkgs/by-name/au/autobrr/package.nix
-+++ b/pkgs/by-name/au/autobrr/package.nix
-@@ -13,12 +13,12 @@
- 
- let
-   pname = "autobrr";
--  version = "1.65.0";
-+  version = "1.66.1";
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "autobrr";
-     tag = "v${version}";
--    hash = "sha256-i6F0CMMT/Qn+IUjvJdTkNl+pjqdLwGp+LPbQkYpehuY=";
-+    hash = "sha256-4vfcSkTEFPqQ0r6uLg3o2pa1xcPuWn54+zYpWS/JEKE=";
-   };
- 
-   autobrr-web = stdenvNoCC.mkDerivation {
-@@ -41,7 +41,7 @@ let
-         sourceRoot
-         ;
-       fetcherVersion = 1;
--      hash = "sha256-HH2+FHlDhxNKhYoO/m2nXV87fUqnoC/6L2s6hvkqnyM=";
-+      hash = "sha256-kbLdXF5pAVIha07MCgq1yUShQwxj8xLt2mKzU4NYhwU=";
-     };
- 
-     postBuild = ''
-@@ -61,7 +61,7 @@ buildGoModule rec {
-     src
-     ;
- 
--  vendorHash = "sha256-dgBE80kZOvZdFJ4XP+E+d6IygtI6c1tL//IwhiBPmfY=";
-+  vendorHash = "sha256-hQXXBx4pACKqwG0ctkymZpCv3VLzFx2JCHuKzqumWbg=";
- 
-   preBuild = ''
-     cp -r ${autobrr-web}/* web/dist
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441707
+base-commit: e4e4f231a697fcaa98d46cc1bd88248395055bd5
