@@ -1,45 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "sheevy" <sheevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluej: 5.2.0 -> 5.5.0, add weirdrock as maintainer, remove chvp
-Date: Wed, 10 Sep 2025 17:17:50 +0000
-Message-ID: <441639.c3275820188@nixpkgs.nixlore.dev>
-In-Reply-To: <441639@nixpkgs.nixlore.dev>
-References: <441639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gh-dash: update homepage
+Date: Wed, 10 Sep 2025 17:18:11 +0000
+Message-ID: <441827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441639#issuecomment-3275820188
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441827
+X-GitHub-Login: sheevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Added newly created home page of gh-dash. It's linked from github page, as one can verify here: https://github.com/dlvhdr/gh-dash
 
-Command: `nixpkgs-review pr 441639`
-Commit: [`fa96b456b33ac68d83e85e60ac0ced0c4bebf0ae`](https://github.com/NixOS/nixpkgs/commit/fa96b456b33ac68d83e85e60ac0ced0c4bebf0ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa96b456b33ac68d83e85e60ac0ced0c4bebf0ae..pull/441639/head))
-Merge: [`16c3183f05613617234609eba1d44ef8fa59759b`](https://github.com/NixOS/nixpkgs/commit/16c3183f05613617234609eba1d44ef8fa59759b)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17621302967
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- bluej
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bluej
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/441827
+base-commit: 55bcf335024c4168309e83d6805c4d1ae57cf603
