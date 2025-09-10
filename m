@@ -1,75 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.construct-classes: 0.1.2 -> 0.2.2
-Date: Wed, 10 Sep 2025 18:02:22 +0000
-Message-ID: <441839.c3275986636@nixpkgs.nixlore.dev>
-In-Reply-To: <441839@nixpkgs.nixlore.dev>
-References: <441839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vimPlugins: fix hard depenency on pickers
+Date: Wed, 10 Sep 2025 18:03:07 +0000
+Message-ID: <441802.c3275989006@nixpkgs.nixlore.dev>
+In-Reply-To: <441802@nixpkgs.nixlore.dev>
+References: <441802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441839#issuecomment-3275986636
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441802#issuecomment-3275989006
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Opinions on https://github.com/chrisgrieser/nvim-tinygit?tab=readme-ov-file#installation ?
+> 
+> Looks like they mention that they support multiple pickers, but a specific feature only works with telescope.
+> 
+> > Requirements
+> > ```
+> > nvim 0.10+
+> > A plugin implementing vim.ui.select, such as:
+> >     [snacks.picker](http://github.com/folke/snacks.nvim)
+> >     [mini.pick](http://github.com/echasnovski/mini.pick)
+> >     [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) with [telescope-ui-select](https://github.com/nvim-telescope/telescope-ui-select.nvim)
+> >     [fzf-lua](https://github.com/ibhagwan/fzf-lua)
+> > For interactive staging: [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) (PRs adding support for other pickers are welcome.)
+> > ```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441839`
-Commit: `6713f41eeefe6774974bf740830d8b4d640ba4d4`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- blockstream-electrs
-
-  :white_check_mark: 20 packages built:
-
-- electron-cash
-- electron-cash.dist
-- electrum
-- electrum-grs
-- electrum-grs.dist
-- electrum-ltc
-- electrum-ltc.dist
-- electrum.dist
-- python312Packages.construct-classes
-- python312Packages.construct-classes.dist
-- python312Packages.trezor
-- python312Packages.trezor-agent
-- python312Packages.trezor-agent.dist
-- python312Packages.trezor.dist
-- python313Packages.construct-classes
-- python313Packages.construct-classes.dist
-- trezorctl (python313Packages.trezor)
-- trezor-agent (python313Packages.trezor-agent)
-- trezor-agent.dist (python313Packages.trezor-agent.dist)
-- trezorctl.dist (python313Packages.trezor.dist)
-
----
-
-Error logs: `x86_64-linux`
-
-blockstream-electrs
-<pre>  0.84 | I | daemon.Daemon | stopped
-test test_electrum ... FAILED
-
-failures:
-
----- test_electrum stdout ----
-
-thread &#x27;test_electrum&#x27; panicked at tests/electrum.rs:46:13:
-assertion `left == right` failed
-  left: None
- right: Some(&quot;0.1&quot;)
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-failures:
-    test_electrum
-
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.32s
-
-error: test failed, to rerun pass `--test electrum`</pre>
+If the plugin isn't itself a telescope extension (its main functionality doesn't depend on telescope), then I'd say remove the dependency.
