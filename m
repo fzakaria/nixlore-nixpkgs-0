@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltalake: 0.25.5 -> 1.1.2
-Date: Wed, 10 Sep 2025 23:19:34 +0000
-Message-ID: <440208.merged.1757546374@nixpkgs.nixlore.dev>
-In-Reply-To: <440208@nixpkgs.nixlore.dev>
-References: <440208@nixpkgs.nixlore.dev>
+Subject: Re: firefox: fails to build
+Date: Wed, 10 Sep 2025 23:24:14 +0000
+Message-ID: <440210.c3276835846@nixpkgs.nixlore.dev>
+In-Reply-To: <440210@nixpkgs.nixlore.dev>
+References: <440210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440208
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440210#issuecomment-3276835846
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af1bfc078482fbc11079867cfe2075f45f377962.
+Indeed, then I think this is resolved. If not, feel free to speak up.
