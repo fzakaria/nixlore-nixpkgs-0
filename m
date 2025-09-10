@@ -1,15 +1,15 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pt2-clone: 1.76 -> 1.77
-Date: Wed, 10 Sep 2025 16:35:44 +0000
-Message-ID: <441025.merged.1757522144@nixpkgs.nixlore.dev>
-In-Reply-To: <441025@nixpkgs.nixlore.dev>
-References: <441025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 1.97 -> 1.98
+Date: Wed, 10 Sep 2025 16:37:23 +0000
+Message-ID: <441042.merged.1757522243@nixpkgs.nixlore.dev>
+In-Reply-To: <441042@nixpkgs.nixlore.dev>
+References: <441042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441042
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41e2a1578702cd7501289e0510bfb305beeb944f.
+Merged into master as 0ff58e0fb6aff74d632bb6af61e2e139b5986a01.
