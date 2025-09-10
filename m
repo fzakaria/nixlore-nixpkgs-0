@@ -1,22 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lixPackageSets.lix_2_9{1,2}: drop
-Date: Wed, 10 Sep 2025 20:25:35 +0000
-Message-ID: <426260.rc2337816343@nixpkgs.nixlore.dev>
-In-Reply-To: <426260.rc2337672040@nixpkgs.nixlore.dev>
-References: <426260@nixpkgs.nixlore.dev> <426260.rc2337672040@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 20:25:39 +0000
+Message-ID: <426260.c3276395253@nixpkgs.nixlore.dev>
+In-Reply-To: <426260@nixpkgs.nixlore.dev>
+References: <426260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#discussion_r2337816343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#issuecomment-3276395253
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-> @@ -279,7 +198,6 @@ lib.makeExtensible (self: {
->            self.${version}.lix;
->      in
->      lib.dontRecurseIntoAttrs {
-> -      lix_2_91 = mkAlias "lix_2_91";
-
-Throws in `lib.optionalAttrs config.allowAliases` may be a good idea, yeah.
+Should we make 2.93 the default rather than 2.92? AIUI it fixes perf regressions that 2.92 had or something?
