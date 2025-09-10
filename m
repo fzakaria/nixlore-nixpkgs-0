@@ -1,32 +1,15 @@
-From: "jpinz" <jpinz@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/home-assistant: add themes support
+Subject: Re: [PATCH 0/1] spawn_fcgi: 1.6.4 -> 1.6.6
 Date: Wed, 10 Sep 2025 21:21:53 +0000
-Message-ID: <441878.c3276589879@nixpkgs.nixlore.dev>
-In-Reply-To: <441878@nixpkgs.nixlore.dev>
-References: <441878@nixpkgs.nixlore.dev>
+Message-ID: <441884.c3276589866@nixpkgs.nixlore.dev>
+In-Reply-To: <441884@nixpkgs.nixlore.dev>
+References: <441884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441878#issuecomment-3276589879
-X-GitHub-Login: jpinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441884#issuecomment-3276589866
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441878`
-Commit: `1c8be4defdf27289d465bd8171514cf776b1bb25`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-themes.material-you-theme
+Thanks for catching this, i haven't tested it on darwin :smile:
