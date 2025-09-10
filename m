@@ -1,13 +1,13 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neohtop: fix tauri version mismatch
-Date: Wed, 10 Sep 2025 18:29:01 +0000
-Message-ID: <441436.rc2337581851@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 18:33:44 +0000
+Message-ID: <441436.rc2337591642@nixpkgs.nixlore.dev>
 In-Reply-To: <441436.rc2337284131@nixpkgs.nixlore.dev>
 References: <441436@nixpkgs.nixlore.dev> <441436.rc2337284131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441436#discussion_r2337581851
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441436#discussion_r2337591642
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    ./tauri-version.patch
 > +  ];
 
-Unfortunately, the latest upstream revision and the one that we ship have diverged quite a bit, so the upstream patch version will fail to get applied.
+I see, makes sense.
