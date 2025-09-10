@@ -1,39 +1,35 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] _1password-gui: refactor
-Date: Wed, 10 Sep 2025 18:42:56 +0000
-Message-ID: <441853.patch.274846d9cb1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] glib: disable gobject-introspection temporarily
+Date: Wed, 10 Sep 2025 18:42:57 +0000
+Message-ID: <441853.patch.0d8f836111fa@nixpkgs.nixlore.dev>
 In-Reply-To: <441853@nixpkgs.nixlore.dev>
 References: <441853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441853/commits/274846d9cb1fbd64677e3794c54034c402102dd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441853/commits/0d8f836111fa278cee9e88209b4237d034ef43b4
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now done by lib.makeOverridable already.
+infinite recursion in gobject-introspection/wrapper.nix... have yet to
+figure that out.
 ---
- pkgs/by-name/_1/_1password-gui/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/gl/glib/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/_1/_1password-gui/package.nix b/pkgs/by-name/_1/_1password-gui/package.nix
-index b1f68bf68035..0af3e1f31c27 100644
---- a/pkgs/by-name/_1/_1password-gui/package.nix
-+++ b/pkgs/by-name/_1/_1password-gui/package.nix
-@@ -4,8 +4,6 @@
-   channel ? "stable",
-   fetchurl,
-   lib,
--  # This is only relevant for Linux, so we need to pass it through
--  polkitPolicyOwners ? [ ],
+diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
+index 99e289918ecd..f1ad8dc6f61d 100644
+--- a/pkgs/by-name/gl/glib/package.nix
++++ b/pkgs/by-name/gl/glib/package.nix
+@@ -37,9 +37,7 @@
+   libsysprof-capture,
+   mesonEmulatorHook,
+   withIntrospection ?
+-    stdenv.hostPlatform.emulatorAvailable buildPackages
+-    && lib.meta.availableOn stdenv.hostPlatform gobject-introspection
+-    && stdenv.hostPlatform.isLittleEndian == stdenv.buildPlatform.isLittleEndian,
++    false,
  }:
  
- let
-@@ -63,6 +61,5 @@ else
-       version
-       src
-       meta
--      polkitPolicyOwners
-       ;
-   }
+ assert stdenv.hostPlatform.isLinux -> util-linuxMinimal != null;
