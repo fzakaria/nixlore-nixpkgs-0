@@ -1,17 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fooyin: 0.8.1 -> 0.9.1
-Date: Wed, 10 Sep 2025 12:26:49 +0000
-Message-ID: <434530.r3205924346@nixpkgs.nixlore.dev>
-In-Reply-To: <434530@nixpkgs.nixlore.dev>
-References: <434530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.60.0 -> 2.61.1
+Date: Wed, 10 Sep 2025 14:12:51 +0000
+Message-ID: <434073.c3275177947@nixpkgs.nixlore.dev>
+In-Reply-To: <434073@nixpkgs.nixlore.dev>
+References: <434073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434530#pullrequestreview-3205924346
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434073#issuecomment-3275177947
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zendo <zendo@users.noreply.github.com>
+https://gitlab.gnome.org/GNOME/librsvg/-/tags/2.61.1
