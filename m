@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "poly2it" <poly2it@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: 0.102.1 -> 0.103.0
-Date: Wed, 10 Sep 2025 17:44:43 +0000
-Message-ID: <438098.merged.1757526283@nixpkgs.nixlore.dev>
-In-Reply-To: <438098@nixpkgs.nixlore.dev>
-References: <438098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flashinfer: 0.2.14 -> 0.3.1
+Date: Wed, 10 Sep 2025 18:31:51 +0000
+Message-ID: <438056.c3276082088@nixpkgs.nixlore.dev>
+In-Reply-To: <438056@nixpkgs.nixlore.dev>
+References: <438056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438098
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438056#issuecomment-3276082088
+X-GitHub-Login: poly2it
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e968e5b10f47643a88149fdde0f4e89b90dae529.
+> > Hi, I've been packaging VLLM and ran into this as well. Try this patch on `vllm-flash-attn'`:
+> 
+> Thanks, submitted the fix as #441776
+> 
+> Trying to build it now
+
+You might want to investigate https://github.com/Dao-AILab/flash-attention/pull/1719#discussion_r2157529108 before merging @prusnak.
