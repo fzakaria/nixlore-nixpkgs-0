@@ -1,30 +1,30 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] icloudpd: remove `jnsgruk` from maintainers
-Date: Wed, 10 Sep 2025 13:47:41 +0000
-Message-ID: <441778.patch.802bad314f39@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] home-assistant-custom-components.solis-sensor: remove `jnsgruk` from maintainers
+Date: Wed, 10 Sep 2025 13:47:42 +0000
+Message-ID: <441778.patch.6643c14a2fd9@nixpkgs.nixlore.dev>
 In-Reply-To: <441778@nixpkgs.nixlore.dev>
 References: <441778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441778/commits/802bad314f393a2ca2cbfbef2177e66f31f21022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441778/commits/6643c14a2fd971a7b6e04c377671a75ff81a29ca
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ic/icloudpd/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../home-assistant/custom-components/solis-sensor/package.nix   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
-index 8b9207f64b60..82bc892b5d46 100644
---- a/pkgs/by-name/ic/icloudpd/package.nix
-+++ b/pkgs/by-name/ic/icloudpd/package.nix
-@@ -86,7 +86,6 @@ python3Packages.buildPythonApplication rec {
-     mainProgram = "icloudpd";
-     maintainers = with maintainers; [
-       anpin
--      jnsgruk
-     ];
+diff --git a/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix b/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
+index 2f5440bd6051..f5a83ee9965b 100644
+--- a/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
+@@ -29,6 +29,6 @@ buildHomeAssistantComponent rec {
+     changelog = "https://github.com/hultenvp/solis-sensor/releases/tag/v${version}";
+     homepage = "https://github.com/hultenvp/solis-sensor";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ jnsgruk ];
++    maintainers = with maintainers; [ ];
    };
  }
