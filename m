@@ -1,27 +1,43 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcache-tools: 1.0.8 -> 1.1
-Date: Wed, 10 Sep 2025 19:04:55 +0000
-Message-ID: <441847.rc2337657939@nixpkgs.nixlore.dev>
-In-Reply-To: <441847.patch.86263107aab2@nixpkgs.nixlore.dev>
-References: <441847@nixpkgs.nixlore.dev> <441847.patch.86263107aab2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop hjones2199
+Date: Wed, 10 Sep 2025 19:06:38 +0000
+Message-ID: <441857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441847#discussion_r2337657939
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441857
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bc/bcache-tools/package.nix b/pkgs/by-name/bc/bcache-tools/package.nix
-> @@ -28,34 +26,31 @@ stdenv.mkDerivation rec {
-> [...]
->          -e "/INSTALL.*dracut\/module-setup.sh/d" \
-> -        -e "s/pkg-config/$PKG_CONFIG/" \
-> +        -e "/INSTALL.*probe-bcache/d" \
->          -i Makefile
-> +    # * Remove probe-bcache which is handled by util-linux
-> +    # * Replace bcache-register binary with a write to sysfs
-> +    sed -e "/probe-bcache/d" \
-> +        -e "s@.*bcache-register.*@RUN+=\"${bash}/bin/sh -c 'echo \$tempnode > /sys/fs/bcache/register'\"@" \
+Inactive since 2023.
 
-Does substituteInPlace work here? If so, I think it's preferable, since it has the --replace-fail flag (which detect breakage at build time).
+Dropping according to maintainer guidelines: https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status
+
+@hjones2199 if you'd like to stay a maintainer, please respond within a week.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441857
+base-commit: ed422b9770395c4067b9392c440a67bf17b6943a
