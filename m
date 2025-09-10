@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ostui: init at 1.0.4
-Date: Wed, 10 Sep 2025 15:26:32 +0000
-Message-ID: <440684.c3275469721@nixpkgs.nixlore.dev>
-In-Reply-To: <440684@nixpkgs.nixlore.dev>
-References: <440684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: allow to specify http_external_url for http_file_share module
+Date: Wed, 10 Sep 2025 20:13:59 +0000
+Message-ID: <440660.c3276364976@nixpkgs.nixlore.dev>
+In-Reply-To: <440660@nixpkgs.nixlore.dev>
+References: <440660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#issuecomment-3275469721
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440660#issuecomment-3276364976
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @iedame were you able to sus out what causes the build failures with sandbox enabled on darwin?
-
-Nope, I didn't have time to look into it unfortunately but the logs may help.
+I just realized that `http_file_share` will inherit this config from the global configuration, so it's unnecessary to have it here.
