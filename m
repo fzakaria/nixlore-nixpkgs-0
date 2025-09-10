@@ -1,56 +1,51 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.vllm: fix build failure on Hopper
-Date: Wed, 10 Sep 2025 13:46:01 +0000
-Message-ID: <441776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.vllm: fix build failure on Hopper
+Date: Wed, 10 Sep 2025 13:46:02 +0000
+Message-ID: <441776.patch.363c83fe0eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <441776@nixpkgs.nixlore.dev>
+References: <441776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441776/commits/363c83fe0eb909f743d371193f0bdb67aef2f5b0
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fixes vllm build failure with Hopper
-- see https://github.com/NixOS/nixpkgs/pull/438056#issuecomment-3274838572
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/vllm/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441776
-base-commit: 0cfc179cf3f590303c476fa861cc3a912e6c6cf4
+diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+index b5e4edd75edc..e2c537d977e4 100644
+--- a/pkgs/development/python-modules/vllm/default.nix
++++ b/pkgs/development/python-modules/vllm/default.nix
+@@ -5,6 +5,7 @@
+   buildPythonPackage,
+   pythonAtLeast,
+   fetchFromGitHub,
++  fetchpatch,
+   symlinkJoin,
+   autoAddDriverRunpath,
+ 
+@@ -145,6 +146,20 @@ let
+       hash = "sha256-c7L7WZVVEnXMOTPBoSp7jhkl9d4TA4sj11QvOSWTDIE=";
+     };
+ 
++    patches = [
++      # fix Hopper build failure
++      # https://github.com/Dao-AILab/flash-attention/pull/1719
++      # https://github.com/Dao-AILab/flash-attention/pull/1723
++      (fetchpatch {
++        url = "https://github.com/Dao-AILab/flash-attention/commit/dad67c88d4b6122c69d0bed1cebded0cded71cea.patch";
++        hash = "sha256-JSgXWItOp5KRpFbTQj/cZk+Tqez+4mEz5kmH5EUeQN4=";
++      })
++      (fetchpatch {
++        url = "https://github.com/Dao-AILab/flash-attention/commit/e26dd28e487117ee3e6bc4908682f41f31e6f83a.patch";
++        hash = "sha256-NkCEowXSi+tiWu74Qt+VPKKavx0H9JeteovSJKToK9A=";
++      })
++    ];
++
+     dontConfigure = true;
+ 
+     # vllm-flash-attn normally relies on `git submodule update` to fetch cutlass and composable_kernel
