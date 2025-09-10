@@ -1,46 +1,50 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: 0.6.8 -> 0.7.1
-Date: Wed, 10 Sep 2025 17:58:22 +0000
-Message-ID: <441842.patch.41c91390a391@nixpkgs.nixlore.dev>
-In-Reply-To: <441842@nixpkgs.nixlore.dev>
-References: <441842@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/39] python3Packages.comfyui-frontend-package: 1.29.1 -> 1.41.9
+Date: Wed, 10 Sep 2025 17:58:23 +0000
+Message-ID: <441841.patch.16561d621f81@nixpkgs.nixlore.dev>
+In-Reply-To: <441841@nixpkgs.nixlore.dev>
+References: <441841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441842/commits/41c91390a391dfdb1295775645461c3fbf06c538
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/16561d621f81ab8bfaa54e38351079b8036208a7
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/Comfy-Org/ComfyUI_frontend/compare/v1.29.1...v1.41.9
 ---
- pkgs/by-name/op/opencode/package.nix | 6 +++---
+ .../python-modules/comfyui-frontend-package/default.nix     | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 50eff0923428..4b652eb0f54f 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -22,12 +22,12 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "0.6.8";
-+  version = "0.7.1";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Df4IZGiI42YozCjGNwKTkIcV/atxBsc8j3ust22DN0g=";
-+    hash = "sha256-RU4Qq2xGPOdK/GxHAcAaJYrx31ZhZ/fFuOmvyqqr538=";
+diff --git a/pkgs/development/python-modules/comfyui-frontend-package/default.nix b/pkgs/development/python-modules/comfyui-frontend-package/default.nix
+index ea855eb3f089..1c1d92045a4c 100644
+--- a/pkgs/development/python-modules/comfyui-frontend-package/default.nix
++++ b/pkgs/development/python-modules/comfyui-frontend-package/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ buildPythonPackage rec {
+   pname = "comfyui-frontend-package";
+-  version = "1.29.1";
++  version = "1.41.9";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.9";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Comfy-Org";
+     repo = "ComfyUI_frontend";
+     rev = "v${version}";
+-    hash = "sha256-YBi60kAtbNhAlnv/aEjtYaJI0LE/6HqeB9q6UWGTdSQ=";
++    hash = "sha256-2gr4fOIGYSXZfyTraPgNL7NY2WeDsCvHEKOc31qAb2E=";
    };
  
-   tui = buildGoModule {
-@@ -36,7 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   # used by setup.py
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit pname version src;
+     fetcherVersion = 2;
+-    hash = "sha256-H9TiIxNdMfGP6PSClxNjkisb2G0f6AbxV1X9iAZAr1M=";
++    hash = "sha256-mUE6G0dBwPjzjbITVwNzWQyxyoMiGL2H7VTECUazdsY=";
+   };
  
-     modRoot = "packages/tui";
- 
--    vendorHash = "sha256-8pwVQVraLSE1DRL6IFMlQ/y8HQ8464N/QwAS8Faloq4=";
-+    vendorHash = "sha256-u7jomV6lzr5QMICJ20ED6oAe7euXjsRUjuPl/YiTBfk=";
- 
-     subPackages = [ "cmd/opencode" ];
- 
+   nativeBuildInputs = [
