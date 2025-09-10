@@ -1,36 +1,28 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rime-zhwiki: 20240909 -> 20250823
-Date: Wed, 10 Sep 2025 13:11:32 +0000
-Message-ID: <441767.patch.94f30739d23f@nixpkgs.nixlore.dev>
-In-Reply-To: <441767@nixpkgs.nixlore.dev>
-References: <441767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {fcitx5-pinyin,rime}-moegirl: 20250810 -> 20250909
+Date: Wed, 10 Sep 2025 13:12:25 +0000
+Message-ID: <441763.c3274927983@nixpkgs.nixlore.dev>
+In-Reply-To: <441763@nixpkgs.nixlore.dev>
+References: <441763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441767/commits/94f30739d23f62ee3d6f021bd8ff8cc2f4c455e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441763#issuecomment-3274927983
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-zhwiki/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ri/rime-zhwiki/package.nix b/pkgs/by-name/ri/rime-zhwiki/package.nix
-index 95fba1f22899..1aaf9b2db16f 100644
---- a/pkgs/by-name/ri/rime-zhwiki/package.nix
-+++ b/pkgs/by-name/ri/rime-zhwiki/package.nix
-@@ -5,10 +5,10 @@
- }:
- stdenvNoCC.mkDerivation {
-   pname = "rime-zhwiki";
--  version = "20240909";
-+  version = "20250823";
-   src = fetchurl {
--    url = "https://github.com/felixonmars/fcitx5-pinyin-zhwiki/releases/download/0.2.5/zhwiki-20240909.dict.yaml";
--    hash = "sha256-ZQ8orW7jEbPtOEvYYxdnTJGTwdXVZBEWjUMYR93vOCE=";
-+    url = "https://github.com/felixonmars/fcitx5-pinyin-zhwiki/releases/download/0.2.5/zhwiki-20250823.dict.yaml";
-+    hash = "sha256-on8oYS/5K24R1wWhsz276B6hA7rHVd124uFHx2Ent70=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441763`
+Commit: `c759d15680791be8985a22e450bea0f2fb35ea23`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fcitx5-pinyin-moegirl
+- rime-moegirl
