@@ -1,54 +1,54 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] electron_38-bin: init at 38.0.0
-Date: Wed, 10 Sep 2025 10:17:40 +0000
-Message-ID: <441732.patch.e6f8308a3259@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] electron-chromedriver_38: init at 38.0.0
+Date: Wed, 10 Sep 2025 10:17:41 +0000
+Message-ID: <441732.patch.8ae5d83c16e7@nixpkgs.nixlore.dev>
 In-Reply-To: <441732@nixpkgs.nixlore.dev>
 References: <441732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441732/commits/e6f8308a32598e6c92b68c8bf6df50f85194aaf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441732/commits/8ae5d83c16e7bf4275122f93b3261710290de88c
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/electron/electron/releases/tag/v38.0.0
-(cherry picked from commit d7024793b3a6b6a7b5c86b014a62785fb733ad76)
+(cherry picked from commit 5ec4ede6a6f5bc956de0f83fb70f5b9bcd619a2c)
 ---
- pkgs/development/tools/electron/binary/info.json | 11 +++++++++++
- pkgs/top-level/all-packages.nix                  |  1 +
+ .../development/tools/electron/chromedriver/info.json | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                       |  1 +
  2 files changed, 12 insertions(+)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 41a3452a5e06..3852f3827e7d 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
+diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
+index 26f1f2e26350..c43bea2ad8dd 100644
+--- a/pkgs/development/tools/electron/chromedriver/info.json
++++ b/pkgs/development/tools/electron/chromedriver/info.json
 @@ -53,5 +53,16 @@
-             "x86_64-linux": "83230e0fb8506da154e946579835cf468f05ec3f7ae0fb09a420c54ec129d7ce"
+             "x86_64-linux": "8fc352ffa0bfcc7f977dce3ec066a4a77198c584292ff066b611b6259367bcf4"
          },
          "version": "37.4.0"
 +    },
 +    "38": {
 +        "hashes": {
-+            "aarch64-darwin": "602d669ce7e7e390fecaaf71f6c5feeceb406006d6821a7527b8e77c4153d53a",
-+            "aarch64-linux": "9ba1c9ef80cd7f47e6f9527ab4fed22b21dd049ec09b2d08bda29e9a30179ef9",
-+            "armv7l-linux": "3f91c367fd93cdd09ba5a0e248c9270fc9d60c99f6c1e9bf919d77319d5a7a33",
++            "aarch64-darwin": "ec6dab1e7549f814020a8339515aafa0356ed91f1a130b97af236dcad4143b00",
++            "aarch64-linux": "280d2c2c3a361e1e0ee1ed1c4a51fb0e944233d58ac8d495affe83005381825d",
++            "armv7l-linux": "1ffb7769d1a25f427f752d7bcd368700e4b38ff30808170c92d22130a69b2520",
 +            "headers": "0ncwvag9bfjjbs0s68jzsq53ir2cssgyncx5j14bk4nvkafxz4pg",
-+            "x86_64-darwin": "5e5b03a075285c0000dc0a8b874348594b30603ead61b5581f675303b27879e6",
-+            "x86_64-linux": "f88e48551073b651d7b40e0669ec2efa61095c976368c50b54430eae1f585c8b"
++            "x86_64-darwin": "0a8d9942f94d5aee702fd849edd6b03965bdbdbdb0da4b8e0caa6cd16ca9f482",
++            "x86_64-linux": "2215db7d4517f87b91377a9af7010156184e34f9b75c57b2f9983bb4d6db8b2c"
 +        },
 +        "version": "38.0.0"
      }
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13253379cec4..b965ce07ba08 100644
+index b965ce07ba08..fa37211cb2dd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6955,6 +6955,7 @@ with pkgs;
-     electron_35-bin
-     electron_36-bin
-     electron_37-bin
-+    electron_38-bin
+@@ -6964,6 +6964,7 @@ with pkgs;
+     electron-chromedriver_35
+     electron-chromedriver_36
+     electron-chromedriver_37
++    electron-chromedriver_38
      ;
  
-   inherit (callPackages ../development/tools/electron/chromedriver { })
+   electron_33 = electron_33-bin;
