@@ -1,22 +1,58 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] audit: 4.1.1-unstable-2025-08-01 -> 4.1.2, cleanup
-Date: Wed, 10 Sep 2025 12:50:21 +0000
-Message-ID: <441506.rc2336658161@nixpkgs.nixlore.dev>
-In-Reply-To: <441506.patch.7d5e1d984bc0@nixpkgs.nixlore.dev>
-References: <441506@nixpkgs.nixlore.dev> <441506.patch.7d5e1d984bc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-language-server: Fix build
+Date: Wed, 10 Sep 2025 12:55:23 +0000
+Message-ID: <441171.c3274865631@nixpkgs.nixlore.dev>
+In-Reply-To: <441171@nixpkgs.nixlore.dev>
+References: <441171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441506#discussion_r2336658161
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441171#issuecomment-3274865631
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-> @@ -274,6 +270,7 @@ in
->          DefaultDependencies = false;
->          RefuseManualStop = true;
->          ConditionVirtualization = "!container";
-> +        RuntimeDirectory = "audit";
+## `nixpkgs-review` result
 
-i'll also try switching to using the upstream unit here
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441171`
+Commit: `b503007d8409142ce5e6800f6f800b820925bd17`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- haskell.packages.ghc912.haskell-language-server
+- haskell.packages.ghc94.haskell-language-server
+- haskell.packages.ghc96.haskell-language-server
+- haskell.packages.ghc98.haskell-language-server
+
+  :white_check_mark: 19 packages built:
+
+- fourmolu
+- haskell-language-server
+- haskell.package-list
+- haskellPackages.haskell-language-server (haskell.packages.ghc910.haskell-language-server)
+- haskellPackages.fourmolu
+- haskellPackages.fourmolu.doc
+- haskellPackages.ghcide
+- haskellPackages.ghcide.doc
+- haskellPackages.hls-plugin-api
+- haskellPackages.hls-plugin-api.doc
+- haskellPackages.hls-test-utils
+- haskellPackages.hls-test-utils.doc
+- haskellPackages.ormolu
+- haskellPackages.ormolu.bin
+- haskellPackages.ormolu.doc
+- haskellPackages.stylish-haskell
+- haskellPackages.stylish-haskell.doc
+- ormolu (ormolu.bin)
+- stylish-haskell
+
+---
+
+That's better. It at least fixes the default build, but not the other versions.
+
+Shall we merge this and iterate on the other versions later, @maralorn?
