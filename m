@@ -1,17 +1,15 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "peri4n" <peri4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lovely-injector: fix compilation with rustc 1.89.0
-Date: Wed, 10 Sep 2025 15:32:40 +0000
-Message-ID: <441266.r3206729178@nixpkgs.nixlore.dev>
-In-Reply-To: <441266@nixpkgs.nixlore.dev>
-References: <441266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-language-server: 1.49.0 -> 1.50.0
+Date: Wed, 10 Sep 2025 15:38:57 +0000
+Message-ID: <441264.c3275515243@nixpkgs.nixlore.dev>
+In-Reply-To: <441264@nixpkgs.nixlore.dev>
+References: <441264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441266#pullrequestreview-3206729178
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441264#issuecomment-3275515243
+X-GitHub-Login: peri4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Happy to see somebody getting lovely-injector and by extension Balatro fixed :) I just noticed this and was half-way through trying before finding the PR. Lets just make that fetchpatch URL stable, otherwise lgtm!
+Hi @matt-snider , could you take a look at this? Thx in advance.
