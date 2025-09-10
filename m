@@ -1,17 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/63] COSMIC Beta
-Date: Wed, 10 Sep 2025 14:43:43 +0000
-Message-ID: <440950.c3275306692@nixpkgs.nixlore.dev>
-In-Reply-To: <440950@nixpkgs.nixlore.dev>
-References: <440950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.*: only set LANG if necessary
+Date: Wed, 10 Sep 2025 15:05:15 +0000
+Message-ID: <440746.c3275388635@nixpkgs.nixlore.dev>
+In-Reply-To: <440746@nixpkgs.nixlore.dev>
+References: <440746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950#issuecomment-3275306692
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440746#issuecomment-3275388635
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `"DISABLE_IF_EXISTS=/iso/nix-store.squashfs"` just flag goes at the end or you get an error from `just` in the `installPhase`.
+> I assume sphinx became locale dependent recently?!
 
-I submitted a change upstream, so we can add an environment variable to override it
+I remember having to deal with locales for an update of sphinx in PostgREST's docs build... a year or two ago or so? Can't remember the details anymore.
