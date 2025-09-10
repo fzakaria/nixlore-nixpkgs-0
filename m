@@ -1,28 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: fix local comparison with baseline
-Date: Wed, 10 Sep 2025 14:23:56 +0000
-Message-ID: <441746.rc2336950724@nixpkgs.nixlore.dev>
-In-Reply-To: <441746.rc2336911228@nixpkgs.nixlore.dev>
-References: <441746@nixpkgs.nixlore.dev> <441746.rc2336911228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mattermostLatest: 10.11.2 -> 10.12.0
+Date: Wed, 10 Sep 2025 14:24:01 +0000
+Message-ID: <441656.c3275223037@nixpkgs.nixlore.dev>
+In-Reply-To: <441656@nixpkgs.nixlore.dev>
+References: <441656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441746#discussion_r2336950724
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441656#issuecomment-3275223037
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-> @@ -13,6 +13,8 @@
->    byName ? false,
->  }:
->  let
-> +  combined = builtins.storePath combinedDir;
+## `nixpkgs-review` result
 
-> Sounds like it may not be: with emphasis on _"already existing"_ it sounds like this builtin will not copy to store if the store-object doesn't exist yet (unlike string-interpolation).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-That's my understanding, too. String interpolation would, as part of copying to the store, not follow these symlinks. That's why we end up with symlinks pointing nowhere in the end.
+Command: `nixpkgs-review pr 441656`
+Commit: `43386fced797fd8696802e90d6a6b4492e229733`
 
-> so my follow-up question is why do we want this instead of creating a store-object if one doesn't already exist?
+---
+### `x86_64-linux`
 
-I assume you mean "creating via evaluation" - but the problem is that these things come from different checkouts of nixpkgs, so it's hard to get these into a single evaluation.
+  :white_check_mark: 1 package built:
+
+- mattermostLatest
