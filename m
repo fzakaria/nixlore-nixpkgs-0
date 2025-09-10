@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_bluej_5.2.0_=E2=86=92_5.5.0?=
-Date: Wed, 10 Sep 2025 21:58:59 +0000
-Message-ID: <439382.closed.1757541539@nixpkgs.nixlore.dev>
-In-Reply-To: <439382@nixpkgs.nixlore.dev>
-References: <439382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluej: 5.2.0 -> 5.5.0, change source url
+Date: Wed, 10 Sep 2025 22:09:13 +0000
+Message-ID: <439499.c3276698605@nixpkgs.nixlore.dev>
+In-Reply-To: <439499@nixpkgs.nixlore.dev>
+References: <439499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439382
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439499#issuecomment-3276698605
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I am closing this PR as it is now a duplicate of #441639, which has been merged. Thank you for your contribution!
