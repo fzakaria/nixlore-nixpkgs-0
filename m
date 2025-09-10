@@ -1,17 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "TuringTestTwister" <TuringTestTwister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awslambdaric: unpin autoconf 2.71
-Date: Wed, 10 Sep 2025 17:43:48 +0000
-Message-ID: <440979.r3207212901@nixpkgs.nixlore.dev>
-In-Reply-To: <440979@nixpkgs.nixlore.dev>
-References: <440979@nixpkgs.nixlore.dev>
+Subject: Re: bambu-studio: crash when login to bambu lab cloud
+Date: Wed, 10 Sep 2025 17:51:34 +0000
+Message-ID: <440951.c3275955420@nixpkgs.nixlore.dev>
+In-Reply-To: <440951@nixpkgs.nixlore.dev>
+References: <440951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440979#pullrequestreview-3207212901
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440951#issuecomment-3275955420
+X-GitHub-Login: TuringTestTwister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: austinbutler <austinbutler@users.noreply.github.com>
+This happens with both 2.x as well as the older 1.x versions before the upgrade. Happens on different window managers, so it's not related to a particular WM environment.
