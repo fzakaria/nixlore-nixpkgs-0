@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ci/eval: fix local comparison with baseline
-Date: Wed, 10 Sep 2025 17:29:08 +0000
-Message-ID: <441831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: fix local comparison with baseline
+Date: Wed, 10 Sep 2025 17:29:09 +0000
+Message-ID: <441746.c3275868263@nixpkgs.nixlore.dev>
+In-Reply-To: <441746@nixpkgs.nixlore.dev>
+References: <441746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441746#issuecomment-3275868263
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #441746.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441831
-base-commit: fa5aaade831145bce2d35cae7a2a2e750fe249ed
+Successfully created backport PR for `release-25.05`:
+- #441831
