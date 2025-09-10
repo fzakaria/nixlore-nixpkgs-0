@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.linode: 3.1.1 -> 3.2.0
-Date: Wed, 10 Sep 2025 05:45:54 +0000
-Message-ID: <441677.patch.9d46118433ca@nixpkgs.nixlore.dev>
-In-Reply-To: <441677@nixpkgs.nixlore.dev>
-References: <441677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blacken-docs: 1.19.1 -> 1.20.0
+Date: Wed, 10 Sep 2025 05:53:50 +0000
+Message-ID: <441634.r3204525696@nixpkgs.nixlore.dev>
+In-Reply-To: <441634@nixpkgs.nixlore.dev>
+References: <441634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441677/commits/9d46118433ca71c7cd025254fe0cc21e32d97685
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441634#pullrequestreview-3204525696
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index aa00f5cb9e34..5dd5d5e62bf7 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -768,13 +768,13 @@
-     "vendorHash": "sha256-fP6brpY/wRI1Yjgapzi+FfOci65gxWeOZulXbGdilrE="
-   },
-   "linode": {
--    "hash": "sha256-zqMknrd8W49RijEVn1TlsV3PT1KGmtdAZUE+Gj8AI5g=",
-+    "hash": "sha256-CSxYyKDHYCAZyVQaPabQ/qks4aEIxN/Oc109luEcaXc=",
-     "homepage": "https://registry.terraform.io/providers/linode/linode",
-     "owner": "linode",
-     "repo": "terraform-provider-linode",
--    "rev": "v3.1.1",
-+    "rev": "v3.2.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-ormU5oDUFb0FQK2L6NDGD/GRy4XXuoFTnq6VKSDVtSw="
-+    "vendorHash": "sha256-nRJmUQW9vCmqnVgsw4JGozLbxkVVDYUa0Hot5mA4vaM="
-   },
-   "linuxbox": {
-     "hash": "sha256-svQRz1/PdVLpHoxOam1sfRTwHqgqs4ohJQs3IPMMAM4=",
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
