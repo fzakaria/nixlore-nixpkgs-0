@@ -1,39 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.snowflake-sqlalchemy: 1.7.6 -> 1.7.7
-Date: Wed, 10 Sep 2025 09:07:34 +0000
-Message-ID: <441716.patch.38ac5c74bbb5@nixpkgs.nixlore.dev>
-In-Reply-To: <441716@nixpkgs.nixlore.dev>
-References: <441716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdlfmt: 0.1.3 -> 0.1.4
+Date: Wed, 10 Sep 2025 09:08:38 +0000
+Message-ID: <441689.c3274036498@nixpkgs.nixlore.dev>
+In-Reply-To: <441689@nixpkgs.nixlore.dev>
+References: <441689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441716/commits/38ac5c74bbb523929abe996c118903d6dc73fd6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441689#issuecomment-3274036498
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/snowflake-sqlalchemy/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-index 9f15789497d2..c22613adaf6c 100644
---- a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "snowflake-sqlalchemy";
--  version = "1.7.6";
-+  version = "1.7.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "snowflakedb";
-     repo = "snowflake-sqlalchemy";
-     tag = "v${version}";
--    hash = "sha256-8Q4cqfldSilBpj/1/4u5HRUDT8fD9MPzVGcokYt0dJA=";
-+    hash = "sha256-2JZVG2du6ANzRSfWgzVceQxhwn8tYt9L6vMv2eUlPzM=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 441689`
+Commit: [`90a0ea1747ba421db41c04b10b605954c7dfd066`](https://github.com/NixOS/nixpkgs/commit/90a0ea1747ba421db41c04b10b605954c7dfd066) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90a0ea1747ba421db41c04b10b605954c7dfd066..pull/441689/head))
+Merge: [`cc6446864add6a7ea42caccbc95768471ccead43`](https://github.com/NixOS/nixpkgs/commit/cc6446864add6a7ea42caccbc95768471ccead43)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17608455034
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-441689-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/rkf0fsjkn088khvnzwc11sjgn45x2xqy-kdlfmt-0.1.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-441689-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/rih423zdf370qjizzw27jhf9cmjs03ia-kdlfmt-0.1.4
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-441689-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/xnnzxlll184x5h8icw1gx7c1w19r6jy2-kdlfmt-0.1.4
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-441689-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/wrh6dnaz11ydc41h8bbs92bssy8r1kwj-kdlfmt-0.1.4
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kdlfmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kdlfmt
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- kdlfmt
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- kdlfmt
