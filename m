@@ -1,35 +1,69 @@
 From: "Julian Pinzer" <julian@jpinzer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jpinz
-Date: Wed, 10 Sep 2025 15:39:03 +0000
-Message-ID: <441805.patch.aa0a8a2e4d74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-lovelace-modules.swipe-navigation: init at 1.15.6
+Date: Wed, 10 Sep 2025 15:39:04 +0000
+Message-ID: <441805.patch.60eea0131549@nixpkgs.nixlore.dev>
 In-Reply-To: <441805@nixpkgs.nixlore.dev>
 References: <441805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441805/commits/aa0a8a2e4d74b2a4443e70bf622ce2b3f9117f5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441805/commits/60eea0131549e52f57a56ec054913494f502fda8
 X-GitHub-Login: jpinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../swipe-navigation/package.nix              | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/swipe-navigation/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f918b5c8eddf..4c763e3d157c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12713,6 +12713,12 @@
-     githubId = 954536;
-     name = "Jean-Pierre PRUNARET";
-   };
-+  jpinz = {
-+    email = "nix@jpinzer.me";
-+    github = "jpinz";
-+    githubId = 8357054;
-+    name = "Julian Pinzer";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/swipe-navigation/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/swipe-navigation/package.nix
+new file mode 100644
+index 000000000000..0dd65f13f9e4
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/swipe-navigation/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++}:
++
++buildNpmPackage rec {
++  pname = "swipe-navigation";
++  version = "1.15.6";
++
++  src = fetchFromGitHub {
++    owner = "zanna-37";
++    repo = "hass-swipe-navigation";
++    tag = "v${version}";
++    hash = "sha256-4DiZ52YFgyddD299rAMzBbmFNyv0SHEFK5H7kWRdWlw=";
 +  };
-   jpotier = {
-     email = "jpo.contributes.to.nixos@marvid.fr";
-     github = "jpotier";
++
++  npmDepsHash = "sha256-uRH3OcPK0iWru4ULZq2NwzbWNsGl8+wFP3ZxeFzr2BM=";
++
++  buildPhase = ''
++    runHook preBuild
++
++    npx rollup --config
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp dist/swipe-navigation.js $out
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    changelog = "https://github.com/zanna-37/hass-swipe-navigation/releases/tag/v${version}";
++    description = "Swipe through Home Assistant Dashboard views on mobile";
++    homepage = "https://github.com/zanna-37/hass-swipe-navigation";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jpinz ];
++  };
++}
