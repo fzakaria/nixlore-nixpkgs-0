@@ -1,17 +1,22 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] indilib, indi-3rdparty: 2.1.4 -> 2.1.5.1
-Date: Wed, 10 Sep 2025 07:19:02 +0000
-Message-ID: <440785.r3204781270@nixpkgs.nixlore.dev>
-In-Reply-To: <440785@nixpkgs.nixlore.dev>
-References: <440785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 18.2.5 -> 18.3.1
+Date: Wed, 10 Sep 2025 08:28:50 +0000
+Message-ID: <440734.r3205054951@nixpkgs.nixlore.dev>
+In-Reply-To: <440734@nixpkgs.nixlore.dev>
+References: <440734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440785#pullrequestreview-3204781270
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440734#pullrequestreview-3205054951
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Also deployed on x86_64-linux for testing.
+
+Thanks a lot Leona and Helsinki Systems for providing a fix. :heart:
+I wouldn't have figured it out myself.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
