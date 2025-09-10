@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msmtp: 1.8.30 -> 1.8.31
-Date: Wed, 10 Sep 2025 19:39:14 +0000
-Message-ID: <441863.patch.27a311154f37@nixpkgs.nixlore.dev>
-In-Reply-To: <441863@nixpkgs.nixlore.dev>
-References: <441863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt-launcher: fix superfluous CMAKE
+Date: Wed, 10 Sep 2025 19:44:12 +0000
+Message-ID: <441862.c3276289841@nixpkgs.nixlore.dev>
+In-Reply-To: <441862@nixpkgs.nixlore.dev>
+References: <441862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441863/commits/27a311154f379750f7f1df0a61141bc429ee4d57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441862#issuecomment-3276289841
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ms/msmtp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ms/msmtp/package.nix b/pkgs/by-name/ms/msmtp/package.nix
-index 1a6a3f061f3e..006826e15b94 100644
---- a/pkgs/by-name/ms/msmtp/package.nix
-+++ b/pkgs/by-name/ms/msmtp/package.nix
-@@ -31,13 +31,13 @@
- let
-   inherit (lib) getBin getExe optionals;
- 
--  version = "1.8.30";
-+  version = "1.8.31";
- 
-   src = fetchFromGitHub {
-     owner = "marlam";
-     repo = "msmtp";
-     rev = "msmtp-${version}";
--    hash = "sha256-aM2qId08zvT9LbncCQYHsklbvHVtcZJgr91JTjwpQ/0=";
-+    hash = "sha256-5PWwHyNEpF+eDMmvqJIHGdje70fCH5pLXGi5Jkjg2OA=";
-   };
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 441862`
+Commit: [`468337fed4a26a4967dad493e8569d9281814a3a`](https://github.com/NixOS/nixpkgs/commit/468337fed4a26a4967dad493e8569d9281814a3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/468337fed4a26a4967dad493e8569d9281814a3a..pull/441862/head))
+Merge: [`6979d82614f63f735efe40dfacd2b2c99bc5458a`](https://github.com/NixOS/nixpkgs/commit/6979d82614f63f735efe40dfacd2b2c99bc5458a)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17624927940
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bolt-launcher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bolt-launcher
