@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bash: replace `util-linux` with `util-linuxMinimal`
-Date: Wed, 10 Sep 2025 14:28:49 +0000
-Message-ID: <441781.reopened.1757514529@nixpkgs.nixlore.dev>
-In-Reply-To: <441781@nixpkgs.nixlore.dev>
-References: <441781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joplin-desktop: 3.4.10 -> 3.4.12
+Date: Wed, 10 Sep 2025 14:30:23 +0000
+Message-ID: <441675.r3206465479@nixpkgs.nixlore.dev>
+In-Reply-To: <441675@nixpkgs.nixlore.dev>
+References: <441675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441781
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441675#pullrequestreview-3206465479
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
