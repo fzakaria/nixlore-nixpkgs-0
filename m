@@ -1,102 +1,75 @@
-From: "Shogo Takata" <peshogo@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.bcache: init
-Date: Wed, 10 Sep 2025 18:01:53 +0000
-Message-ID: <441847.patch.86263107aab2@nixpkgs.nixlore.dev>
-In-Reply-To: <441847@nixpkgs.nixlore.dev>
-References: <441847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.construct-classes: 0.1.2 -> 0.2.2
+Date: Wed, 10 Sep 2025 18:02:22 +0000
+Message-ID: <441839.c3275986636@nixpkgs.nixlore.dev>
+In-Reply-To: <441839@nixpkgs.nixlore.dev>
+References: <441839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441847/commits/86263107aab2cedf4a5b23b827f9443d639428b7
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441839#issuecomment-3275986636
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                |  1 +
- nixos/tests/bcache.nix                   | 40 ++++++++++++++++++++++++
- pkgs/by-name/bc/bcache-tools/package.nix |  5 +++
- 3 files changed, 46 insertions(+)
- create mode 100644 nixos/tests/bcache.nix
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index b3d2fbaee8ed..8cfbd55b7738 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -244,6 +244,7 @@ in
-   ayatana-indicators = runTest ./ayatana-indicators.nix;
-   babeld = runTest ./babeld.nix;
-   bazarr = runTest ./bazarr.nix;
-+  bcache = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./bcache.nix;
-   bcachefs = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./bcachefs.nix;
-   beanstalkd = runTest ./beanstalkd.nix;
-   bees = runTest ./bees.nix;
-diff --git a/nixos/tests/bcache.nix b/nixos/tests/bcache.nix
-new file mode 100644
-index 000000000000..651db2e0b3e2
---- /dev/null
-+++ b/nixos/tests/bcache.nix
-@@ -0,0 +1,40 @@
-+{ pkgs, ... }:
-+{
-+  name = "bcache";
-+  meta.maintainers = with pkgs.lib.maintainers; [ pineapplehunter ];
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      virtualisation.emptyDiskImages = [ 4096 ];
-+      networking.hostId = "deadbeef";
-+      boot.supportedFilesystems = [ "ext4" ];
-+      environment.systemPackages = [ pkgs.parted ];
-+    };
-+
-+  testScript = ''
-+    machine.succeed("modprobe bcache")
-+    machine.succeed("bcache version")
-+    machine.succeed("ls /dev")
-+
-+    machine.succeed(
-+        "mkdir /tmp/mnt",
-+        "udevadm settle",
-+        "parted --script /dev/vdb mklabel gpt",
-+        "parted --script /dev/vdb mkpart primary 0% 50% mkpart primary 50% 100%",
-+        "udevadm settle",
-+        "bcache make -C /dev/vdb1",
-+        "bcache make -B /dev/vdb2",
-+        "udevadm settle",
-+        "bcache attach /dev/vdb1 /dev/vdb2",
-+        "bcache set-cachemode /dev/vdb2 writeback",
-+        "udevadm settle",
-+        "bcache show",
-+        "ls /sys/fs/bcache",
-+        "mkfs.ext4 /dev/bcache0",
-+        "mount /dev/bcache0 /tmp/mnt",
-+        "umount /tmp/mnt",
-+        "udevadm settle",
-+    )
-+  '';
-+}
-diff --git a/pkgs/by-name/bc/bcache-tools/package.nix b/pkgs/by-name/bc/bcache-tools/package.nix
-index 0e2e857f60ce..0b20b7d00475 100644
---- a/pkgs/by-name/bc/bcache-tools/package.nix
-+++ b/pkgs/by-name/bc/bcache-tools/package.nix
-@@ -6,6 +6,7 @@
-   util-linux,
-   bash,
-   udevCheckHook,
-+  nixosTests,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -51,6 +52,10 @@ stdenv.mkDerivation rec {
-     mkdir -p "$out/sbin" "$out/lib/udev/rules.d" "$out/share/man/man8"
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) bcache;
-+  };
-+
-   meta = {
-     description = "User-space tools required for bcache (Linux block layer cache)";
-     longDescription = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441839`
+Commit: `6713f41eeefe6774974bf740830d8b4d640ba4d4`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- blockstream-electrs
+
+  :white_check_mark: 20 packages built:
+
+- electron-cash
+- electron-cash.dist
+- electrum
+- electrum-grs
+- electrum-grs.dist
+- electrum-ltc
+- electrum-ltc.dist
+- electrum.dist
+- python312Packages.construct-classes
+- python312Packages.construct-classes.dist
+- python312Packages.trezor
+- python312Packages.trezor-agent
+- python312Packages.trezor-agent.dist
+- python312Packages.trezor.dist
+- python313Packages.construct-classes
+- python313Packages.construct-classes.dist
+- trezorctl (python313Packages.trezor)
+- trezor-agent (python313Packages.trezor-agent)
+- trezor-agent.dist (python313Packages.trezor-agent.dist)
+- trezorctl.dist (python313Packages.trezor.dist)
+
+---
+
+Error logs: `x86_64-linux`
+
+blockstream-electrs
+<pre>  0.84 | I | daemon.Daemon | stopped
+test test_electrum ... FAILED
+
+failures:
+
+---- test_electrum stdout ----
+
+thread &#x27;test_electrum&#x27; panicked at tests/electrum.rs:46:13:
+assertion `left == right` failed
+  left: None
+ right: Some(&quot;0.1&quot;)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    test_electrum
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.32s
+
+error: test failed, to rerun pass `--test electrum`</pre>
