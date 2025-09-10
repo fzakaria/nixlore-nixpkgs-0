@@ -1,54 +1,56 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] electron-chromedriver_38: init at 38.0.0
-Date: Wed, 10 Sep 2025 10:17:41 +0000
-Message-ID: <441732.patch.8ae5d83c16e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gclient2nix: update, fix for electron_38
+Date: Wed, 10 Sep 2025 10:17:42 +0000
+Message-ID: <441732.patch.5a3a53e545aa@nixpkgs.nixlore.dev>
 In-Reply-To: <441732@nixpkgs.nixlore.dev>
 References: <441732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441732/commits/8ae5d83c16e7bf4275122f93b3261710290de88c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441732/commits/5a3a53e545aaf92c9134dc795d3cb98e1fac59e5
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v38.0.0
-(cherry picked from commit 5ec4ede6a6f5bc956de0f83fb70f5b9bcd619a2c)
----
- .../development/tools/electron/chromedriver/info.json | 11 +++++++++++
- pkgs/top-level/all-packages.nix                       |  1 +
- 2 files changed, 12 insertions(+)
+Fixes error:
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 26f1f2e26350..c43bea2ad8dd 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -53,5 +53,16 @@
-             "x86_64-linux": "8fc352ffa0bfcc7f977dce3ec066a4a77198c584292ff066b611b6259367bcf4"
-         },
-         "version": "37.4.0"
-+    },
-+    "38": {
-+        "hashes": {
-+            "aarch64-darwin": "ec6dab1e7549f814020a8339515aafa0356ed91f1a130b97af236dcad4143b00",
-+            "aarch64-linux": "280d2c2c3a361e1e0ee1ed1c4a51fb0e944233d58ac8d495affe83005381825d",
-+            "armv7l-linux": "1ffb7769d1a25f427f752d7bcd368700e4b38ff30808170c92d22130a69b2520",
-+            "headers": "0ncwvag9bfjjbs0s68jzsq53ir2cssgyncx5j14bk4nvkafxz4pg",
-+            "x86_64-darwin": "0a8d9942f94d5aee702fd849edd6b03965bdbdbdb0da4b8e0caa6cd16ca9f482",
-+            "x86_64-linux": "2215db7d4517f87b91377a9af7010156184e34f9b75c57b2f9983bb4d6db8b2c"
-+        },
-+        "version": "38.0.0"
-     }
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b965ce07ba08..fa37211cb2dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6964,6 +6964,7 @@ with pkgs;
-     electron-chromedriver_35
-     electron-chromedriver_36
-     electron-chromedriver_37
-+    electron-chromedriver_38
-     ;
+```
+File "/nix/store/x95xf16qsvblyxgcag1fqmrsqm7px6rk-depot_tools-452fe3b/gclient_eval.py", line 643, in _convert
+    raise ValueError('invalid "and" operand %r (inside %r)' %
+ValueError: invalid "and" operand 'checkout_riscv64' (inside 'checkout_linux and checkout_riscv64 and non_git_source')
+```
+
+(cherry picked from commit 62d173f9c81debc92e341da29bf8a29e8b9ec28b)
+---
+ pkgs/by-name/gc/gclient2nix/gclient2nix.py | 2 +-
+ pkgs/by-name/gc/gclient2nix/package.nix    | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gc/gclient2nix/gclient2nix.py b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
+index 1f0a8081c098..99a341d280b8 100755
+--- a/pkgs/by-name/gc/gclient2nix/gclient2nix.py
++++ b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
+@@ -91,7 +91,7 @@ class Repo:
+                 },
+                 **{
+                 f"checkout_{arch}": True
+-                for arch in ["x64", "arm64", "arm", "x86", "mips", "mips64", "ppc"]
++                for arch in ["x64", "arm64", "arm", "x86", "mips", "mips64", "ppc", "riscv64"]
+                 },
+             },
+             "",
+diff --git a/pkgs/by-name/gc/gclient2nix/package.nix b/pkgs/by-name/gc/gclient2nix/package.nix
+index 7d55d0e234a8..491da0c90bd9 100644
+--- a/pkgs/by-name/gc/gclient2nix/package.nix
++++ b/pkgs/by-name/gc/gclient2nix/package.nix
+@@ -67,8 +67,8 @@ runCommand "gclient2nix"
+     # substitutions
+     depot_tools_checkout = fetchgit {
+       url = "https://chromium.googlesource.com/chromium/tools/depot_tools";
+-      rev = "452fe3be37f78fbecefa1b4b0d359531bcd70d0d";
+-      hash = "sha256-8IiJOm0FLa/u1Vd96tb33Ruj4IUTCeYgBpTk88znhPw=";
++      rev = "fa63ec7437108dcb3a611c6a6c5f3d96771e9581";
++      hash = "sha256-hRIwhIdRF2GbyXbpOdi/lla+/XYM+gKosoK+T+kYYu0=";
+     };
  
-   electron_33 = electron_33-bin;
+     passthru = {
