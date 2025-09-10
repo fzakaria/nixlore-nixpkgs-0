@@ -1,51 +1,55 @@
-From: "ArchercatNEO" <tururu.pompella@gmail.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyliblo3: add patch to fix cython compilation failure
-Date: Wed, 10 Sep 2025 15:17:02 +0000
-Message-ID: <441800.patch.f858a98424d2@nixpkgs.nixlore.dev>
-In-Reply-To: <441800@nixpkgs.nixlore.dev>
-References: <441800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.craft-parts: fix builds on aarch64
+Date: Wed, 10 Sep 2025 15:17:04 +0000
+Message-ID: <441792.c3275431847@nixpkgs.nixlore.dev>
+In-Reply-To: <441792@nixpkgs.nixlore.dev>
+References: <441792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441800/commits/f858a98424d2fe264355f5ba1c572aac4814e02c
-X-GitHub-Login: ArchercatNEO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441792#issuecomment-3275431847
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #437077
-Updating cython from 3.0.12 to 3.1.2 broke pyliblo compilations.
-This patch has already been upstreamed but no official release has been
-made yet.
-Once an official release is made the patch can be removed.
----
- pkgs/development/python-modules/pyliblo3/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyliblo3/default.nix b/pkgs/development/python-modules/pyliblo3/default.nix
-index 0051339f6361..f42af94027e3 100644
---- a/pkgs/development/python-modules/pyliblo3/default.nix
-+++ b/pkgs/development/python-modules/pyliblo3/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   setuptools,
-   python,
-   liblo,
-@@ -20,6 +21,15 @@ buildPythonPackage rec {
-     hash = "sha256-QfwZXkUT4U2Gfbv3rk0F/bze9hwJGn7H8t0X1SWqIuc=";
-   };
- 
-+  patches = [
-+    # https://github.com/NixOS/nixpkgs/issues/437077
-+    (fetchpatch2 {
-+      name = "fix-compilation-for-cython-3.1.2";
-+      url = "https://github.com/gesellkammer/pyliblo3/commit/baa249acf91bcb851aa4e30e53e88728fe0fb0c9.patch?full_index=1";
-+      hash = "sha256-fMKBVIZLBq62khhX40tpaM47nuHB0eqiURIul/4LMig=";
-+    })
-+  ];
-+
-   build-system = [
-     setuptools
-     cython
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 441792`
+Commit: [`d8a422c296b6d589c7be3da6ac6c78f6d8045eec`](https://github.com/NixOS/nixpkgs/commit/d8a422c296b6d589c7be3da6ac6c78f6d8045eec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8a422c296b6d589c7be3da6ac6c78f6d8045eec..pull/441792/head))
+Merge: [`7009bffb288b39ad1a2f6393cd7017d3cf27e69d`](https://github.com/NixOS/nixpkgs/commit/7009bffb288b39ad1a2f6393cd7017d3cf27e69d)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17618230651
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- charmcraft
+- charmcraft.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-parts
+- python312Packages.craft-parts.dist
+- python313Packages.craft-application
+- python313Packages.craft-application.dist
+- python313Packages.craft-parts
+- python313Packages.craft-parts.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
