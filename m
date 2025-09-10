@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gvm-tools: 25.3.2 -> 25.4.0
-Date: Wed, 10 Sep 2025 02:33:51 +0000
-Message-ID: <441648.patch.1b407553f9a7@nixpkgs.nixlore.dev>
-In-Reply-To: <441648@nixpkgs.nixlore.dev>
-References: <441648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hiawatha: drop
+Date: Wed, 10 Sep 2025 02:34:21 +0000
+Message-ID: <441645.c3272982523@nixpkgs.nixlore.dev>
+In-Reply-To: <441645@nixpkgs.nixlore.dev>
+References: <441645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441648/commits/1b407553f9a7d321e1221e9d6191dda36e3296a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441645#issuecomment-3272982523
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gvm-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gvm-tools/default.nix b/pkgs/development/python-modules/gvm-tools/default.nix
-index 209be80956cf..00bf53c9cd2e 100644
---- a/pkgs/development/python-modules/gvm-tools/default.nix
-+++ b/pkgs/development/python-modules/gvm-tools/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "gvm-tools";
--  version = "25.3.2";
-+  version = "25.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
-     repo = "gvm-tools";
-     tag = "v${version}";
--    hash = "sha256-C0LWO9oQ5TgTgSFcxzm5YNhis24uxpenBalwqns2VL0=";
-+    hash = "sha256-d5/oVQxhZGxGXwdGMojGQ4SiMUiQfxgcR2oF5Lq1+RM=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+LGTM
