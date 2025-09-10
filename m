@@ -1,17 +1,19 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.5.18 -> 0.6.0
-Date: Wed, 10 Sep 2025 09:23:45 +0000
-Message-ID: <441560.r3205276873@nixpkgs.nixlore.dev>
-In-Reply-To: <441560@nixpkgs.nixlore.dev>
-References: <441560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: Enable module
+Date: Wed, 10 Sep 2025 09:25:40 +0000
+Message-ID: <441602.r3205285312@nixpkgs.nixlore.dev>
+In-Reply-To: <441602@nixpkgs.nixlore.dev>
+References: <441602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441560#pullrequestreview-3205276873
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441602#pullrequestreview-3205285312
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: psibi <psibi@users.noreply.github.com>
+The code looks great. GG
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
