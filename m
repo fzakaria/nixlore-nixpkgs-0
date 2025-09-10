@@ -1,39 +1,41 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/39] python3Packages.comfyui-embedded-docs: 0.2.6 -> 0.3.0
-Date: Wed, 10 Sep 2025 17:58:20 +0000
-Message-ID: <441841.patch.686d1342107b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/39] comfyui: 0.3.60 -> 0.3.64
+Date: Wed, 10 Sep 2025 17:58:21 +0000
+Message-ID: <441841.patch.cd93ceb54b2c@nixpkgs.nixlore.dev>
 In-Reply-To: <441841@nixpkgs.nixlore.dev>
 References: <441841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/686d1342107b077e827a909aa2d0aea3326f8c66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/cd93ceb54b2c06ba9c29762f01393a50d7c4d098
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/comfyanonymous/ComfyUI/compare/v0.3.60...v0.3.64
 ---
- .../python-modules/comfyui-embedded-docs/default.nix          | 4 ++--
+ pkgs/by-name/co/comfyui/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/comfyui-embedded-docs/default.nix b/pkgs/development/python-modules/comfyui-embedded-docs/default.nix
-index b6b7696afad4..5abb9b9c1582 100644
---- a/pkgs/development/python-modules/comfyui-embedded-docs/default.nix
-+++ b/pkgs/development/python-modules/comfyui-embedded-docs/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
+index b4a538bc6adf..84f4f9f7d300 100644
+--- a/pkgs/by-name/co/comfyui/package.nix
++++ b/pkgs/by-name/co/comfyui/package.nix
+@@ -11,7 +11,7 @@
  
- buildPythonPackage rec {
-   pname = "comfyui-embedded-docs";
--  version = "0.2.6";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   # no tags on github
-   src = fetchPypi {
-     pname = "comfyui_embedded_docs";
-     inherit version;
--    hash = "sha256-ild/PuIWvo3NbAjpZYxvJX/7np6B9A8NNt6bSZJJdWo=";
-+    hash = "sha256-pUUVY0QS98J6ChHwwyiHKJnTeVjrrqv+qfepp03OpnA=";
+ python3Packages.buildPythonApplication rec {
+   pname = "comfyui";
+-  version = "0.3.60";
++  version = "0.3.64";
+   # wrapping the source since it's designed to be ran by hand
+   # as `python ./main.py`
+   format = "other";
+@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "comfyanonymous";
+     repo = "ComfyUI";
+     rev = "v${version}";
+-    hash = "sha256-P4JR10gwxuA5PzfxXzkbbI0UfJfArPGevJ+/ukgYzW4=";
++    hash = "sha256-p0u2rZZ3AHn8InGWzu5sTTnYuYSINnDFnzuPgjqSLGw=";
    };
-   build-system = [ setuptools ];
  
+   patches = [
