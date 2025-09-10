@@ -1,20 +1,27 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: add HIP RT support; improve HIP support; rocmPackages.hiprt: fix wrong lib paths
-Date: Wed, 10 Sep 2025 06:39:01 +0000
-Message-ID: <441511.r3204627629@nixpkgs.nixlore.dev>
-In-Reply-To: <441511@nixpkgs.nixlore.dev>
-References: <441511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-generate: 0.22.1 -> 0.23.5
+Date: Wed, 10 Sep 2025 06:39:36 +0000
+Message-ID: <441526.c3273514236@nixpkgs.nixlore.dev>
+In-Reply-To: <441526@nixpkgs.nixlore.dev>
+References: <441526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441511#pullrequestreview-3204627629
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441526#issuecomment-3273514236
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I think hiprt is working with this. 👍
-I ran some of the blender demo scenes and there's a ~20% performance improvement
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: mksafavi <mksafavi@users.noreply.github.com>
+Command: `nixpkgs-review pr 441526`
+Commit: `203044d91420ba842c73cc035c76c837592a6402`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-generate
