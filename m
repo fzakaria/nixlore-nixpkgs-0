@@ -1,15 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc: fix powerpc-linux cross compilers; lib.systems: add ppc32 target
-Date: Wed, 10 Sep 2025 06:15:07 +0000
-Message-ID: <437113.merged.1757484907@nixpkgs.nixlore.dev>
-In-Reply-To: <437113@nixpkgs.nixlore.dev>
-References: <437113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql-backup: add backupAllExcept option
+Date: Wed, 10 Sep 2025 06:59:44 +0000
+Message-ID: <437170.c3273581298@nixpkgs.nixlore.dev>
+In-Reply-To: <437170@nixpkgs.nixlore.dev>
+References: <437170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437113
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437170#issuecomment-3273581298
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f746cb259a8608c0acb2f146cca4584f3dfade1.
+> We have recently introduced [`pgdumpAllOptions`](https://github.com/NixOS/nixpkgs/pull/438371) and [`pg_dumpall`](https://www.postgresql.org/docs/current/app-pg-dumpall.html) has this option:
+> 
+> > `--exclude-database=pattern`
+> > Do not dump databases whose name matches pattern.
+> 
+> Does that solve it already?
+
+This looks like a better way to do this, thus closing. Feel free to re-open, if you disagree, ofc.
