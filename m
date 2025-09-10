@@ -1,64 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.mypy-boto3-*: updates
-Date: Wed, 10 Sep 2025 12:57:50 +0000
-Message-ID: <441756.c3274873712@nixpkgs.nixlore.dev>
-In-Reply-To: <441756@nixpkgs.nixlore.dev>
-References: <441756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.05] anytype: add custom update script
+Date: Wed, 10 Sep 2025 13:00:17 +0000
+Message-ID: <441753.c3274881779@nixpkgs.nixlore.dev>
+In-Reply-To: <441753@nixpkgs.nixlore.dev>
+References: <441753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441756#issuecomment-3274873712
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441753#issuecomment-3274881779
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 441756`
-Commit: `d543d075bd82385916b8bf0fde06616ee89cf426`
+Command: `nixpkgs-review pr 441753`
+Commit: [`4eb5af0961b3c50d10249548dc9291f28ba7e606`](https://github.com/NixOS/nixpkgs/commit/4eb5af0961b3c50d10249548dc9291f28ba7e606) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4eb5af0961b3c50d10249548dc9291f28ba7e606..pull/441753/head))
+Merge: [`f9a64e40c6c3eb08bd2cd77aae40aaf62fcb1f8d`](https://github.com/NixOS/nixpkgs/commit/f9a64e40c6c3eb08bd2cd77aae40aaf62fcb1f8d)
 
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/17614150539
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-441753-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/g4d2s7c6av8aa5784bsiqa6zi4w1glsz-anytype-heart-0.43.0-rc02 \
+  /nix/store/178vhq9vcm1a9615qv5i8nflwxkxmsvx-anytype-0.49.2 \
+  /nix/store/armavg31dwkx1nwbsgfc2yabkcqh9ybi-tantivy-go-1.0.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-441753-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/kgb50rfky4n89n0vyk4cp9xwvg4m2clq-anytype-0.49.2 \
+  /nix/store/0djmsrdxwxwhhfpigv8qwabygi3091cm-anytype-heart-0.43.0-rc02 \
+  /nix/store/p0sn1spzwaf9i6lndnich86fcgabcgmv-tantivy-go-1.0.4
+```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 38 packages built:
+  :white_check_mark: 3 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-autoscaling
-- python312Packages.mypy-boto3-autoscaling.dist
-- python312Packages.mypy-boto3-cloudwatch
-- python312Packages.mypy-boto3-cloudwatch.dist
-- python312Packages.mypy-boto3-connect
-- python312Packages.mypy-boto3-connect.dist
-- python312Packages.mypy-boto3-mediapackagev2
-- python312Packages.mypy-boto3-mediapackagev2.dist
-- python312Packages.mypy-boto3-organizations
-- python312Packages.mypy-boto3-organizations.dist
-- python312Packages.mypy-boto3-sagemaker
-- python312Packages.mypy-boto3-sagemaker.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-autoscaling
-- python313Packages.mypy-boto3-autoscaling.dist
-- python313Packages.mypy-boto3-cloudwatch
-- python313Packages.mypy-boto3-cloudwatch.dist
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-connect.dist
-- python313Packages.mypy-boto3-mediapackagev2
-- python313Packages.mypy-boto3-mediapackagev2.dist
-- python313Packages.mypy-boto3-organizations
-- python313Packages.mypy-boto3-organizations.dist
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+- anytype
+- anytype-heart
+- tantivy-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- anytype
+- anytype-heart
+- tantivy-go
