@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libkkc: drop
-Date: Wed, 10 Sep 2025 06:51:31 +0000
-Message-ID: <437721.c3273543805@nixpkgs.nixlore.dev>
-In-Reply-To: <437721@nixpkgs.nixlore.dev>
-References: <437721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libapparmor: init from pkgs.libapparmor
+Date: Wed, 10 Sep 2025 13:02:54 +0000
+Message-ID: <437919.r3206062506@nixpkgs.nixlore.dev>
+In-Reply-To: <437919@nixpkgs.nixlore.dev>
+References: <437919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437721#issuecomment-3273543805
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437919#pullrequestreview-3206062506
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like `ibus-engines.kkc` is still referenced in the docs or so and that's why these jobs fail?
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
