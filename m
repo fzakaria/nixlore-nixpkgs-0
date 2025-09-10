@@ -1,17 +1,17 @@
-From: "sebkiro" <sebkiro@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/patroni: fix documentation link for settings and add example
-Date: Wed, 10 Sep 2025 17:06:14 +0000
-Message-ID: <441713.c3275782817@nixpkgs.nixlore.dev>
-In-Reply-To: <441713@nixpkgs.nixlore.dev>
-References: <441713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kafka-python: re-init at 2.3.2
+Date: Wed, 10 Sep 2025 17:07:38 +0000
+Message-ID: <441688.r3207028440@nixpkgs.nixlore.dev>
+In-Reply-To: <441688@nixpkgs.nixlore.dev>
+References: <441688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441713#issuecomment-3275782817
-X-GitHub-Login: sebkiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441688#pullrequestreview-3207028440
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, alright. So in the future for modules i should use the `nixos/` prefix for commit/PRs, correct?
+Changes requested.
 
-And should I change the PR title now or is it fine for this instance?
+Please add `pythonImportsCheck`.
