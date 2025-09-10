@@ -1,34 +1,44 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: add manual entry
-Date: Wed, 10 Sep 2025 15:11:18 +0000
-Message-ID: <430257.rc2337091122@nixpkgs.nixlore.dev>
-In-Reply-To: <430257.rc2330807706@nixpkgs.nixlore.dev>
-References: <430257@nixpkgs.nixlore.dev> <430257.rc2330807706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: Make gccgo look like go
+Date: Wed, 10 Sep 2025 15:20:50 +0000
+Message-ID: <430137.rc2337122050@nixpkgs.nixlore.dev>
+In-Reply-To: <430137.rc2334565311@nixpkgs.nixlore.dev>
+References: <430137@nixpkgs.nixlore.dev> <430137.rc2334565311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430257#discussion_r2337091122
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430137#discussion_r2337122050
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-> @@ -69,6 +69,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->      description = "Extremely fast Python package installer and resolver, written in Rust";
-> +    longDescription = ''
-> +      `uv` manages project dependencies and environments, with support for lockfiles, workspaces, and more.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9772,6 +9772,10 @@ with pkgs;
+>      go = buildPackages.go_1_25;
+>    };
+>  
+> +  buildGccGoModule = callPackage ../build-support/go/module.nix {
+> +    go = buildPackages.gccgo;
+> +  };
 > +
-> +      Due to `uv`'s (over)eager fetching of dynamically-linked Python executables,
-> +      as well as vendoring of dynamically-linked libraries within Python modules distributed via PyPI,
-> +      NixOS users can run into issues when managing Python projects.
-> +      See the Nixpkgs Reference Manual entry for `uv` for information on how to mitigate these issues.
 
-The `ardour/7.nix` package writes the URL out explicitly on its own line and it looks fine.
-https://search.nixos.org/packages?channel=25.05&show=ardour&query=ardour
+I have no strong opinion on this being usable as a separate function, i just figured that'd make it easier to use gccgo for a single package.
+```nix
+pkgs.gotree.override {
+  buildGoModule = pkgs.buildGoModule.override {
+    go = pkgs.gccgo;
+  };
+}
+```
+vs
+```nix
+pkgs.gotree.override {
+  buildGoModule = pkgs.buildGccGoModule;
+}
+```
 
-I recommend 
-```
-See the Nixpkgs Reference Manual entry for `uv` at 
-https://nixos.org/manual/nixpkgs/unstable/#sec-uv.
-```
+(or overlay ig)
+
+> (which I assume we don't)
+
+Iunno if it would maybe make sense to have a gccgo test case somewhere? But ig that could also be done by just overriding `go` of `buildGoModule`.
