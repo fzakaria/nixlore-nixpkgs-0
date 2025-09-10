@@ -1,19 +1,15 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluej: 5.2.0 -> 5.5.0, change source url
-Date: Wed, 10 Sep 2025 03:18:18 +0000
-Message-ID: <439499.c3273069926@nixpkgs.nixlore.dev>
-In-Reply-To: <439499@nixpkgs.nixlore.dev>
-References: <439499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] replace-workspace-values.py: fix missing key exception
+Date: Wed, 10 Sep 2025 05:47:23 +0000
+Message-ID: <439487.c3273405537@nixpkgs.nixlore.dev>
+In-Reply-To: <439487@nixpkgs.nixlore.dev>
+References: <439487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439499#issuecomment-3273069926
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439487#issuecomment-3273405537
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, I didn't see this until now, but simply updating the package didn't fix the GSettings errors for me when creating a project. Do you have a different experience?
-> 
-> I've created #441639 which works for me.
-
-GSettings errors? I wasn't aware of any of those
+Hey @winterqt thanks for the review! Let me know if that works for you.
