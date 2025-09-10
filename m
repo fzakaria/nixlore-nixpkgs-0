@@ -1,30 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages: update on 2025-09-08
-Date: Wed, 10 Sep 2025 10:08:55 +0000
-Message-ID: <441377.c3274254930@nixpkgs.nixlore.dev>
-In-Reply-To: <441377@nixpkgs.nixlore.dev>
-References: <441377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-panel-colorizer: 4.3.2 -> 5.0.0
+Date: Wed, 10 Sep 2025 10:41:54 +0000
+Message-ID: <441421.r3205552166@nixpkgs.nixlore.dev>
+In-Reply-To: <441421@nixpkgs.nixlore.dev>
+References: <441421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441377#issuecomment-3274254930
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441421#pullrequestreview-3205552166
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last failure is `/nix/store/bdhpb11ah5m51rfzslwx23iybygzw6xb-luajit2.1-neotest-5.11.1-1.drv`, which I can't build, even if I try multiple times.
-There is a single test failing:
-```
-Fail    ||      integrated strategy streams output
-            ...-luajit2.1-nvim-nio-1.10.1-1/share/lua/5.1/nio/tests.lua:48: Test task failed with message:
-            The coroutine failed with this message:
-            ...ry.nvim-scm-1-unstable-scm-1/lua/luassert/assertions.lua:115: the 'equals' function requires a minimum of 2 arguments, got: 1
-            stack traceback:
-                [C]: in function 'error'
-                ...lenary.nvim-scm-1-unstable-scm-1/lua/luassert/assert.lua:169: in function 'assert'
-                ...ry.nvim-scm-1-unstable-scm-1/lua/luassert/assertions.lua:115: in function 'callback'
-                ...lenary.nvim-scm-1-unstable-scm-1/lua/luassert/assert.lua:43: in function 'equal'
-                .../source/tests/unit/client/strategies/integrated_spec.lua:58: in function <.../source/tests/unit/client/strategies/integrated_spec.lua:48>
+Approved.
 
-            stack traceback:
-                ...-luajit2.1-nvim-nio-1.10.1-1/share/lua/5.1/nio/tests.lua:48: in function <...-luajit2.1-nvim-nio-1.10.1-1/share/lua/5.1/nio/tests.lua:31>
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
