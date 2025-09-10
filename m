@@ -1,27 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] dokuwiki: apply xss fix
-Date: Wed, 10 Sep 2025 09:29:46 +0000
-Message-ID: <441593.c3274116635@nixpkgs.nixlore.dev>
-In-Reply-To: <441593@nixpkgs.nixlore.dev>
-References: <441593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/patroni: fix documentation link for settings and add example
+Date: Wed, 10 Sep 2025 09:30:32 +0000
+Message-ID: <441713.r3205304667@nixpkgs.nixlore.dev>
+In-Reply-To: <441713@nixpkgs.nixlore.dev>
+References: <441713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441593#issuecomment-3274116635
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441713#pullrequestreview-3205304667
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+looks simple enough. GG
 
-Command: `nixpkgs-review pr 441593`
-Commit: `44f19a926ca198652d3640a2281feff75d3b1164`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dokuwiki
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
