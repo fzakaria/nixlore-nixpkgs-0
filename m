@@ -1,54 +1,60 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "emenel" <emenel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warzone2100: 4.5.5 -> 4.6.0
-Date: Wed, 10 Sep 2025 16:29:01 +0000
-Message-ID: <441814.patch.8abab37e4b1f@nixpkgs.nixlore.dev>
-In-Reply-To: <441814@nixpkgs.nixlore.dev>
-References: <441814@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Processing_4.3.2_=E2=86=92_4.4.7?=
+Date: Wed, 10 Sep 2025 16:29:03 +0000
+Message-ID: <441815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441814/commits/8abab37e4b1fe257b84f78266498d2d2b218401f
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441815
+X-GitHub-Login: emenel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warzone2100/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/wa/warzone2100/package.nix b/pkgs/by-name/wa/warzone2100/package.nix
-index 3dd785a1f9aa..3de1e3c07d47 100644
---- a/pkgs/by-name/wa/warzone2100/package.nix
-+++ b/pkgs/by-name/wa/warzone2100/package.nix
-@@ -27,6 +27,8 @@
-   vulkan-headers,
-   vulkan-loader,
-   shaderc,
-+  protobuf,
-+  libzip,
- 
-   testers,
-   warzone2100,
-@@ -47,11 +49,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname;
--  version = "4.5.5";
-+  version = "4.6.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/warzone2100/releases/${finalAttrs.version}/warzone2100_src.tar.xz";
--    hash = "sha256-B/YbrnIWh+3rYtpId+hQMKA6BTpZPWRRlPxld44EgP8=";
-+    hash = "sha256-kL8dfXN6ku6778Yu3M969ZMGSU5sQm6mp1k+MQKSk48=";
-   };
- 
-   buildInputs = [
-@@ -69,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
-     freetype
-     harfbuzz
-     sqlite
-+    protobuf
-+    libzip
-   ]
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     vulkan-headers
+- Unstable (25.11)
+
+### Package name
+
+Processing
+
+### Upstream version
+
+4.4.7
+
+### Nixpkgs version
+
+4.3.2
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@evan-goode 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/441815
