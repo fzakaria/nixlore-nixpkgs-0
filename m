@@ -1,31 +1,22 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.gruvbox: unstable-2022-04-19 -> 2.0.1
-Date: Wed, 10 Sep 2025 16:34:22 +0000
-Message-ID: <441723.rc2337300616@nixpkgs.nixlore.dev>
-In-Reply-To: <441723.patch.50ba678725f9@nixpkgs.nixlore.dev>
-References: <441723@nixpkgs.nixlore.dev> <441723.patch.50ba678725f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.109 -> 1.0.110
+Date: Wed, 10 Sep 2025 16:34:39 +0000
+Message-ID: <441678.c3275696128@nixpkgs.nixlore.dev>
+In-Reply-To: <441678@nixpkgs.nixlore.dev>
+References: <441678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441723#discussion_r2337300616
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441678#issuecomment-3275696128
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -370,12 +370,12 @@ in
->    gruvbox = mkTmuxPlugin {
->      pluginName = "gruvbox";
->      rtpFilePath = "gruvbox-tpm.tmux";
-> -    version = "unstable-2022-04-19";
-> +    version = "unstable-2025-09-10";
+I don't use vscode and am unfamilar with the extension.  Maybe @xiaoxiangmoe can help?  I don't see any `*.vsix` in the current `claude-code` version.  Maybe they stopped distributing it this way?
 
-another thing: long since this plugin was introduced, versioning standards changed a bit. now you have to prepend a numeric version to `-unstable-DATE`:
-- either the latest tag, if any
-- or 0, if no versioning or it's not good (not alphabetic)
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
-
-given the release tags (https://github.com/egel/tmux-gruvbox/releases), it should be 2.0.1 currently. even just 2.0.1, as the commit is exactly on the tag
-```suggestion
-    version = "2.0.1";
+```
+❯ ls -lh /nix/store/1z2mx25n2smg57nwjj0i20bxn6ccmcbs-claude-code-1.0.110/lib/node_modules/@anthropic-ai/claude-code/vendor/
+total 8.0K
+dr-xr-xr-x 3 root root 4.0K Jan  1  1970 claude-code-jetbrains-plugin
+dr-xr-xr-x 7 root root 4.0K Jan  1  1970 ripgrep
 ```
