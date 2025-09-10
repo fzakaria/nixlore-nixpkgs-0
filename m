@@ -1,19 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Janrupf" <Janrupf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltalake: 0.25.5 -> 1.1.2
-Date: Wed, 10 Sep 2025 23:16:29 +0000
-Message-ID: <440208.r3208132293@nixpkgs.nixlore.dev>
-In-Reply-To: <440208@nixpkgs.nixlore.dev>
-References: <440208@nixpkgs.nixlore.dev>
+Subject: Re: firefox: fails to build
+Date: Wed, 10 Sep 2025 23:17:45 +0000
+Message-ID: <440210.c3276822381@nixpkgs.nixlore.dev>
+In-Reply-To: <440210@nixpkgs.nixlore.dev>
+References: <440210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440208#pullrequestreview-3208132293
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440210#issuecomment-3276822381
+X-GitHub-Login: Janrupf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As far as I can tell firefox should already be included?
 
-Diff looks good, checked against upstream pyproject.toml - all deps and test flag changes seems to be correct, builds on x86_64-linux.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/8d5a0bb193d278c635d9031db75f38919dab0af8/pkgs/top-level/release-cuda.nix#L89 - it also seems after fixing my nix config it is now downloaded instead of being built from source
