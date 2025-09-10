@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.181 -> 580.82.09
-Date: Wed, 10 Sep 2025 19:15:39 +0000
-Message-ID: <439793.c3276213226@nixpkgs.nixlore.dev>
-In-Reply-To: <439793@nixpkgs.nixlore.dev>
-References: <439793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.3.0->1.4.1
+Date: Wed, 10 Sep 2025 20:17:18 +0000
+Message-ID: <439912.merged.1757535438@nixpkgs.nixlore.dev>
+In-Reply-To: <439912@nixpkgs.nixlore.dev>
+References: <439912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439793#issuecomment-3276213226
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439912
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.07 has been working fine for me over the last two days. That fix seems critical enough that we may want to put it in this PR.
+Merged into master as 592791ed7d3f941644effc2cc920007b724e308f.
