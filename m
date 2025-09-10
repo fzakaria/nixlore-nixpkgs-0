@@ -1,26 +1,19 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lixPackageSets.lix_2_9{1,2}: drop
-Date: Wed, 10 Sep 2025 19:05:59 +0000
-Message-ID: <426260.rc2337660693@nixpkgs.nixlore.dev>
-In-Reply-To: <426260.rc2215085278@nixpkgs.nixlore.dev>
-References: <426260@nixpkgs.nixlore.dev> <426260.rc2215085278@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 19:07:06 +0000
+Message-ID: <426260.c3276189322@nixpkgs.nixlore.dev>
+In-Reply-To: <426260@nixpkgs.nixlore.dev>
+References: <426260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#discussion_r2337660693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426260#issuecomment-3276189322
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-> @@ -262,10 +194,7 @@ lib.makeExtensible (self: {
->    };
->  
->    latest = self.lix_2_93;
-> -
-> -  # Note: This is not yet 2.92 because of a non-deterministic `curl` error.
-> -  # See: https://git.lix.systems/lix-project/lix/issues/662
-> -  stable = self.lix_2_91;
-> +  stable = self.lix_2_92;
+This PR is now updated, hopefully, I understood the instructions given by the gentle stewards of this thread.
 
-This is done.
+Please let me know if I missed a memo or something, I tried to update commit messages and body descriptions accordingly.
+
+If I go silent for a while, it's that I'm (super)busy on some other things, feel free to take over my changes and proceed without me.
