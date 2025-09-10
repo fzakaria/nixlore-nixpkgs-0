@@ -1,15 +1,29 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/sshwifty: init module and test
-Date: Wed, 10 Sep 2025 05:52:23 +0000
-Message-ID: <437851.merged.1757483543@nixpkgs.nixlore.dev>
-In-Reply-To: <437851@nixpkgs.nixlore.dev>
-References: <437851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libkkc: drop
+Date: Wed, 10 Sep 2025 06:49:23 +0000
+Message-ID: <437721.rc2335730485@nixpkgs.nixlore.dev>
+In-Reply-To: <437721.patch.689bb003be33@nixpkgs.nixlore.dev>
+References: <437721@nixpkgs.nixlore.dev> <437721.patch.689bb003be33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437851
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437721#discussion_r2335730485
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8abf395995946e9f60c6949109b0565b51a341c4.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2540,53 +2540,55 @@ with pkgs;
+> [...]
+> -    typing-booster = callPackage ../tools/inputmethods/ibus-engines/ibus-typing-booster/wrapper.nix {
+> -      typing-booster = ibus-engines.typing-booster-unwrapped;
+> +      typing-booster = callPackage ../tools/inputmethods/ibus-engines/ibus-typing-booster/wrapper.nix {
+> +        typing-booster = ibus-engines.typing-booster-unwrapped;
+> +      };
+> +    }
+> +    // lib.optionalAttrs config.allowAliases {
+> +      kkc = throw "ibus-engines.kkc has been removed as it depending on libkkc which was removed"; # added 2025-08-28
+
+```suggestion
+      kkc = throw "ibus-engines.kkc has been removed as it was depending on libkkc which was removed"; # added 2025-08-28
+```
