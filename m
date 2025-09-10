@@ -1,19 +1,17 @@
-From: "Baitinq" <Baitinq@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bun: add baseline release
-Date: Wed, 10 Sep 2025 09:46:35 +0000
-Message-ID: <441599.c3274181537@nixpkgs.nixlore.dev>
-In-Reply-To: <441599@nixpkgs.nixlore.dev>
-References: <441599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: unpin from go 1.25
+Date: Wed, 10 Sep 2025 09:46:47 +0000
+Message-ID: <441695.r3205366701@nixpkgs.nixlore.dev>
+In-Reply-To: <441695@nixpkgs.nixlore.dev>
+References: <441695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441599#issuecomment-3274181537
-X-GitHub-Login: Baitinq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441695#pullrequestreview-3205366701
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not just use an override?
+Approved.
 
-This could be an option but i assume there is a significant number of people wanting the baseline package as evidenced by the reactions in the original PR.
-
-Im not familiar with how these decisions are made, but if adding a new package is not ideal, im open to closing this PR and using an override for my own use.
+Reviewed-by: tboerger <tboerger@users.noreply.github.com>
