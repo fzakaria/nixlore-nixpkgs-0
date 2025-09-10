@@ -1,183 +1,40 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/39] comfy custom nodes poc
-Date: Wed, 10 Sep 2025 17:58:14 +0000
-Message-ID: <441841.patch.753390ef3c65@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/39] python3Packages.comfyui-workflow-templates: 0.1.75 -> 0.1.86
+Date: Wed, 10 Sep 2025 17:58:15 +0000
+Message-ID: <441841.patch.3c4b0e0a54ec@nixpkgs.nixlore.dev>
 In-Reply-To: <441841@nixpkgs.nixlore.dev>
 References: <441841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/753390ef3c65159a7f82bde186de79f0569bb1aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/3c4b0e0a54ec23efcb081f6a169f1698b469c423
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/Comfy-Org/workflow_templates/compare/v0.1.75...v0.1.86
 ---
- pkgs/by-name/co/comfyui/node-builder.nix      | 40 +++++++++++
- .../by-name/co/comfyui/nodes/comfyui-gguf.nix | 71 +++++++++++++++++++
- pkgs/by-name/co/comfyui/package.nix           | 13 +++-
- 3 files changed, 123 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/co/comfyui/node-builder.nix
- create mode 100644 pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
+ .../python-modules/comfyui-workflow-templates/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/comfyui/node-builder.nix b/pkgs/by-name/co/comfyui/node-builder.nix
-new file mode 100644
-index 000000000000..a4cc3ce5ae5b
---- /dev/null
-+++ b/pkgs/by-name/co/comfyui/node-builder.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  pythonPackages,
-+  stdenvNoCC,
-+
-+  bandit,
-+}:
-+{
-+  pname,
-+  banditSkipChecks ? [],
-+  ...
-+}@attrs:
-+stdenvNoCC.mkDerivation (oa: attrs // {
-+  pname = "comfyui-node-${pname}";
-+
-+  dontBuild = true;
-+
-+  nativeCheckInputs = [
-+    bandit
-+  ];
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    bandit -r . ${lib.optionalString (banditSkipChecks != []) "-s ${lib.concatStringsSep "," banditSkipChecks}"}
-+
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/${pythonPackages.python.sitePackages}/custom_nodes/
-+    cd ..
-+    mv ${oa.src.name} $out/${pythonPackages.python.sitePackages}/custom_nodes/${pname}
-+
-+    runHook postInstall
-+  '';
-+})
-diff --git a/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix b/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
-new file mode 100644
-index 000000000000..f16ac9dbaa10
---- /dev/null
-+++ b/pkgs/by-name/co/comfyui/nodes/comfyui-gguf.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  mkComfyuiNode,
-+  python3Packages,
-+}:
-+
-+mkComfyuiNode rec {
-+  pname = "comfyui-gguf";
-+  version = "2.0.0-unstable-2025-09-14";
-+
-+  src = fetchFromGitHub {
-+    owner = "city96";
-+    repo = "ComfyUI-GGUF";
-+    rev = "be2a08330d7ec232d684e50ab938870d7529471e";
-+    hash = "sha256-NtpoLwlcMXeVCffZmQeHKDl9hM6gCBprdnhHblrWQ20=";
-+  };
-+
-+  banditSkipChecks = [
-+    # LOW - some basic asserts for object types
-+    "B101"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    python3Packages.gguf
-+  ];
-+
-+  meta = {
-+    description = "GGUF Quantization support for native ComfyUI models";
-+    homepage = "https://github.com/city96/ComfyUI-GGUF/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      jk
-+    ];
-+  };
-+}
-+
-+# {
-+#   lib,
-+#   buildPythonPackage,
-+#   fetchFromGitHub,
-+
-+#   setuptools,
-+
-+#   unittestCheckHook,
-+# }:
-+
-+# buildPythonPackage rec {
-+#   pname = "comfyui-gguf";
-+#   version = "2.0.0-unstable-2025-09-14";
-+#   pyproject = true;
-+
-+#   src = fetchFromGitHub {
-+#     owner = "city96";
-+#     repo = "ComfyUI-GGUF";
-+#     rev = "be2a08330d7ec232d684e50ab938870d7529471e";
-+#     hash = "sha256-NtpoLwlcMXeVCffZmQeHKDl9hM6gCBprdnhHblrWQ20=";
-+#   };
-+#   build-system = [ setuptools ];
-+
-+#   pythonImportsCheck = [ "comfyui_gguf" ];
-+
-+#   meta = {
-+#     description = "Embedded documentation for ComfyUI nodes";
-+#     homepage = "https://github.com/Comfy-Org/embedded-docs/";
-+#     license = lib.licenses.gpl3Only;
-+#     maintainers = with lib.maintainers; [
-+#       jk
-+#     ];
-+#   };
-+# }
-diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
-index 9ec3bbf9be99..af917d35e643 100644
---- a/pkgs/by-name/co/comfyui/package.nix
-+++ b/pkgs/by-name/co/comfyui/package.nix
-@@ -3,6 +3,10 @@
-   python3Packages,
-   fetchFromGitHub,
-   makeWrapper,
-+
-+  additionalDependencies ? [],
-+
-+  callPackage,
+diff --git a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
+index 5e2907a5d493..a68aee56f7a8 100644
+--- a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
++++ b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
+@@ -8,14 +8,14 @@
  }:
+ buildPythonPackage rec {
+   pname = "comfyui-workflow-templates";
+-  version = "0.1.75";
++  version = "0.1.86";
+   pyproject = true;
  
- python3Packages.buildPythonApplication rec {
-@@ -58,7 +62,7 @@ python3Packages.buildPythonApplication rec {
-     tqdm
-     transformers
-     yarl
--  ];
-+  ] ++ additionalDependencies;
+   src = fetchFromGitHub {
+     owner = "Comfy-Org";
+     repo = "workflow_templates";
+     rev = "v${version}";
+-    hash = "sha256-bRoNTH89DvxBWMOYaWdFfftFBlUXnMm8fkFTyOxxIvc=";
++    hash = "sha256-hMoo52yXcycDOQFtQjY/AFHeDgl7V2nsGILSeJ3hR5c=";
+   };
  
-   installPhase = ''
-     runHook preInstall
-@@ -94,6 +98,13 @@ python3Packages.buildPythonApplication rec {
-     runHook postInstallCheck
-   '';
- 
-+  # python3Packages.
-+  passthru.plugins.comfyui-gguf = callPackage ./nodes/comfyui-gguf.nix {
-+    mkComfyuiNode = passthru.mkComfyuiNode;
-+    # pythonPackages = python3Packages;
-+  };
-+  passthru.mkComfyuiNode = callPackage ./node-builder.nix { pythonPackages = python3Packages; };
-+
-   meta = {
-     description = "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface";
-     homepage = "https://github.com/comfyanonymous/ComfyUI";
+   build-system = [ setuptools ];
