@@ -1,15 +1,17 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] epson-inkjet-printer-workforce-840-series: init at 1.0.0
-Date: Wed, 10 Sep 2025 05:07:24 +0000
-Message-ID: <441463.merged.1757480844@nixpkgs.nixlore.dev>
-In-Reply-To: <441463@nixpkgs.nixlore.dev>
-References: <441463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromSourcehut: allow passthru args
+Date: Wed, 10 Sep 2025 05:13:35 +0000
+Message-ID: <441478.r3204447134@nixpkgs.nixlore.dev>
+In-Reply-To: <441478@nixpkgs.nixlore.dev>
+References: <441478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441478#pullrequestreview-3204447134
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 34042177831bc6ebe803dc3b39e97dbb4da831fc.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
