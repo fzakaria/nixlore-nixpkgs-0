@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/various: X-XSS-Protection is set against OWASP recommendation
-Date: Wed, 10 Sep 2025 09:59:50 +0000
-Message-ID: <438800.c3274224615@nixpkgs.nixlore.dev>
-In-Reply-To: <438800@nixpkgs.nixlore.dev>
-References: <438800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passwdqc: fix invalid `$man` directory structure
+Date: Wed, 10 Sep 2025 13:03:40 +0000
+Message-ID: <439042.r3206065784@nixpkgs.nixlore.dev>
+In-Reply-To: <439042@nixpkgs.nixlore.dev>
+References: <439042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438800#issuecomment-3274224615
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439042#pullrequestreview-3206065784
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whoops, sorry. Misclicked.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
