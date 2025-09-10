@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tibia-launcher: init at 15.11.34ee73
-Date: Tue, 09 Sep 2025 23:37:31 +0000
-Message-ID: <440972.rc2335095942@nixpkgs.nixlore.dev>
-In-Reply-To: <440972.rc2331902335@nixpkgs.nixlore.dev>
-References: <440972@nixpkgs.nixlore.dev> <440972.rc2331902335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-cli: 1.18.26 -> 2.3.8
+Date: Wed, 10 Sep 2025 00:14:51 +0000
+Message-ID: <440865.merged.1757463291@nixpkgs.nixlore.dev>
+In-Reply-To: <440865@nixpkgs.nixlore.dev>
+References: <440865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440972#discussion_r2335095942
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440865
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tibia-launcher/package.nix b/pkgs/by-name/ti/tibia-launcher/package.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +          libxslt
-> +          xorg.libxkbfile
-> +        ]);
-> +    }
-> +  );
-> +
-> +  installPhase = ''
-> +    icoFileToHiColorTheme tibia.ico tibia $out
-
-Then there is no need to modify it
+Merged into master as d581d019cf215cd74c9d55824b72e72481df72d2.
