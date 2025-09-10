@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bidsschematools: 1.0.14 -> 1.1.0
-Date: Wed, 10 Sep 2025 19:47:23 +0000
-Message-ID: <440547.merged.1757533643@nixpkgs.nixlore.dev>
-In-Reply-To: <440547@nixpkgs.nixlore.dev>
-References: <440547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
+Date: Wed, 10 Sep 2025 20:09:56 +0000
+Message-ID: <440410.c3276354816@nixpkgs.nixlore.dev>
+In-Reply-To: <440410@nixpkgs.nixlore.dev>
+References: <440410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440547
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3276354816
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aa755122d391ff4b8b3cf0a2c6b17256b4b1449.
+I confirmed that both GHC 9.10.1 and GHC 9.10.2 build fine for both darwin platforms with the slightly changed bootstrap path here.
+
+From my side, this is ready to go.
+
+WDYT, @sternenseemann?
