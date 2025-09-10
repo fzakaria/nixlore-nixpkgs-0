@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dash-bootstrap-components: 2.0.3 -> 2.0.4
-Date: Wed, 10 Sep 2025 18:05:53 +0000
-Message-ID: <441843.c3275996806@nixpkgs.nixlore.dev>
-In-Reply-To: <441843@nixpkgs.nixlore.dev>
-References: <441843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.6.8 -> 0.7.1
+Date: Wed, 10 Sep 2025 18:06:22 +0000
+Message-ID: <441842.c3275998448@nixpkgs.nixlore.dev>
+In-Reply-To: <441842@nixpkgs.nixlore.dev>
+References: <441842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441843#issuecomment-3275996806
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441842#issuecomment-3275998448
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,31 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 441843`
-Commit: `91471f882a267abb0c95fdd60e8d6d16e6161921`
+Command: `nixpkgs-review pr 441842`
+Commit: `41c91390a391dfdb1295775645461c3fbf06c538`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 1 package built:
 
-- contact
-- contact.dist
-- prowler
-- prowler.dist
-- python312Packages.dash-bootstrap-components
-- python312Packages.dash-bootstrap-components.dist
-- python312Packages.dash-bootstrap-templates
-- python312Packages.dash-bootstrap-templates.dist
-- python312Packages.fmpy
-- python312Packages.fmpy.dist
-- python312Packages.meshtastic
-- python312Packages.meshtastic.dist
-- python313Packages.dash-bootstrap-components
-- python313Packages.dash-bootstrap-components.dist
-- python313Packages.dash-bootstrap-templates
-- python313Packages.dash-bootstrap-templates.dist
-- python313Packages.fmpy
-- python313Packages.fmpy.dist
-- python313Packages.meshtastic
-- python313Packages.meshtastic.dist
+- opencode
