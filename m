@@ -1,110 +1,110 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] btcpayserver: 2.1.6 -> 2.2.1
-Date: Wed, 10 Sep 2025 08:57:33 +0000
-Message-ID: <441715.patch.bb17ba9b9841@nixpkgs.nixlore.dev>
-In-Reply-To: <441715@nixpkgs.nixlore.dev>
-References: <441715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.soxr: 0.5.0.post1 -> 1.0.0
+Date: Wed, 10 Sep 2025 09:01:31 +0000
+Message-ID: <441651.c3274005441@nixpkgs.nixlore.dev>
+In-Reply-To: <441651@nixpkgs.nixlore.dev>
+References: <441651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441715/commits/bb17ba9b984150d76363816ccf3270558e7bcb45
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441651#issuecomment-3274005441
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bt/btcpayserver/deps.json   | 36 ++++++------------------
- pkgs/by-name/bt/btcpayserver/package.nix |  4 +--
- 2 files changed, 10 insertions(+), 30 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bt/btcpayserver/deps.json b/pkgs/by-name/bt/btcpayserver/deps.json
-index 1ec7f297a28b..261397ae32da 100644
---- a/pkgs/by-name/bt/btcpayserver/deps.json
-+++ b/pkgs/by-name/bt/btcpayserver/deps.json
-@@ -36,8 +36,8 @@
-   },
-   {
-     "pname": "BIP78.Sender",
--    "version": "0.2.4",
--    "hash": "sha256-4D1894cwcj+Wf7tm+u5cC/H3JdxDSxLz4hHr7ygkqLo="
-+    "version": "0.2.5",
-+    "hash": "sha256-4NoELK+s5nklvsKYYI23fC/h7CaaKiomWl9kSRCyNlE="
-   },
-   {
-     "pname": "BouncyCastle.Cryptography",
-@@ -99,16 +99,6 @@
-     "version": "1.5.8",
-     "hash": "sha256-pISNuSZW/B0MZ5VkW8nHAENTOUoFI+YfvrubD/vh74w="
-   },
--  {
--    "pname": "BTCPayServer.NETCore.Plugins",
--    "version": "1.4.4",
--    "hash": "sha256-1LQGTEK/5NrUIAuWimKJofDth8dsjOZKlGkUsGq+YGY="
--  },
--  {
--    "pname": "BTCPayServer.NETCore.Plugins.Mvc",
--    "version": "1.4.4",
--    "hash": "sha256-VEcPjbwrApQOIqtjbewGjNx7ZFiB4ztVYDwQfWqRtc4="
--  },
-   {
-     "pname": "BTCPayServer.NTag424",
-     "version": "1.0.25",
-@@ -706,23 +696,13 @@
-   },
-   {
-     "pname": "NBitcoin",
--    "version": "7.0.50",
--    "hash": "sha256-l3H70u5OAbd2hevX/yeVBdQyee/dUn5mp4iGvTnTcjk="
--  },
--  {
--    "pname": "NBitcoin",
--    "version": "8.0.13",
--    "hash": "sha256-x7vMEgk5JXfGGNWfoclCwAbnx1mtlgbxl0HC0B/iV2E="
--  },
--  {
--    "pname": "NBitcoin.Altcoins",
--    "version": "3.0.33",
--    "hash": "sha256-0RYmRKcluGwfTEcOEmoREC/9CgECEi7piQZetMXHOxI="
-+    "version": "9.0.0",
-+    "hash": "sha256-FLqOA3Axa2Xyz7MRgXPnbIQHwMcuKqduTJrUt87/W8Q="
-   },
-   {
-     "pname": "NBitcoin.Altcoins",
--    "version": "4.0.8",
--    "hash": "sha256-n1e0BUhXl3D/fn1DbCdbelYfys2fc7+ZABazhUWxzo4="
-+    "version": "5.0.0",
-+    "hash": "sha256-3dPvHLcVvM26NW1MHcZeHkoIFm/ypcpiv+W948ff1ys="
-   },
-   {
-     "pname": "NBitpayClient",
-@@ -731,8 +711,8 @@
-   },
-   {
-     "pname": "NBXplorer.Client",
--    "version": "4.3.9",
--    "hash": "sha256-PSQfKk2kW0O0PB+JyjCaDx/aijNcfdmfj9dzb/fdxl8="
-+    "version": "5.0.5",
-+    "hash": "sha256-vUP1bGd5iw3roNcvG525JV3SnL/6eXIqjvJKxdy+7dY="
-   },
-   {
-     "pname": "NETStandard.Library",
-diff --git a/pkgs/by-name/bt/btcpayserver/package.nix b/pkgs/by-name/bt/btcpayserver/package.nix
-index 66c40a01bf04..4a6b48ac2441 100644
---- a/pkgs/by-name/bt/btcpayserver/package.nix
-+++ b/pkgs/by-name/bt/btcpayserver/package.nix
-@@ -8,13 +8,13 @@
- 
- buildDotnetModule rec {
-   pname = "btcpayserver";
--  version = "2.1.6";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "btcpayserver";
-     repo = "btcpayserver";
-     tag = "v${version}";
--    hash = "sha256-zMCjG8baQeXYLgiSr1jqHxvyeeVDiOZXOq/8MQiggCI=";
-+    hash = "sha256-W6344r+Doz2aiYebeY3+UkFW7dq4aH/GUGqYyxnK4II=";
-   };
- 
-   projectFile = "BTCPayServer/BTCPayServer.csproj";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441651`
+Commit: `4b39b17d9dcce727917440b9399f1cc834ca060d`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- voicevox
+
+  :white_check_mark: 80 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable, python313Packages.beets)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist, python313Packages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc, python313Packages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man, python313Packages.beets.man)
+- exo
+- exo.dist
+- pianotrans
+- pianotrans.dist
+- pitivi
+- python312Packages.beetcamp
+- python312Packages.beetcamp.dist
+- python312Packages.beets
+- python312Packages.beets.dist
+- python312Packages.beets.doc
+- python312Packages.beets.man
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.mistral-common
+- python312Packages.mistral-common.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.soxr
+- python312Packages.soxr.dist
+- python312Packages.tensorflow-datasets
+- python312Packages.tensorflow-datasets.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+- python313Packages.beetcamp
+- python313Packages.beetcamp.dist
+- python313Packages.librosa
+- python313Packages.librosa.dist
+- python313Packages.mistral-common
+- python313Packages.mistral-common.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.piano-transcription-inference
+- python313Packages.piano-transcription-inference.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.soxr
+- python313Packages.soxr.dist
+- python313Packages.tinygrad
+- python313Packages.tinygrad.dist
+- python313Packages.torch-audiomentations
+- python313Packages.torch-audiomentations.dist
+- python313Packages.torchcrepe
+- python313Packages.torchcrepe.dist
+- python313Packages.torchlibrosa
+- python313Packages.torchlibrosa.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- supergee
+- voicevox-engine
+- voicevox-engine.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
