@@ -1,40 +1,46 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/39] python3Packages.comfyui-workflow-templates: 0.1.95 -> 0.9.4
+Subject: [PATCH 1/1] opencode: 0.6.8 -> 0.7.1
 Date: Wed, 10 Sep 2025 17:58:22 +0000
-Message-ID: <441841.patch.41e3e5f286bc@nixpkgs.nixlore.dev>
-In-Reply-To: <441841@nixpkgs.nixlore.dev>
-References: <441841@nixpkgs.nixlore.dev>
+Message-ID: <441842.patch.41c91390a391@nixpkgs.nixlore.dev>
+In-Reply-To: <441842@nixpkgs.nixlore.dev>
+References: <441842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841/commits/41e3e5f286bc63b70b704700dd8e752b0e6500ff
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441842/commits/41c91390a391dfdb1295775645461c3fbf06c538
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Comfy-Org/workflow_templates/compare/v0.1.95...v0.9.4
 ---
- .../python-modules/comfyui-workflow-templates/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/opencode/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
-index 852208967d40..66cbb73989c2 100644
---- a/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
-+++ b/pkgs/development/python-modules/comfyui-workflow-templates/default.nix
-@@ -8,14 +8,14 @@
- }:
- buildPythonPackage rec {
-   pname = "comfyui-workflow-templates";
--  version = "0.1.95";
-+  version = "0.9.4";
-   pyproject = true;
- 
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 50eff0923428..4b652eb0f54f 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -22,12 +22,12 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "0.6.8";
++  version = "0.7.1";
    src = fetchFromGitHub {
-     owner = "Comfy-Org";
-     repo = "workflow_templates";
-     rev = "v${version}";
--    hash = "sha256-apEMYNTccMXIQ852Lt/edVNfme8diX20nfUEp9ofgso=";
-+    hash = "sha256-d78HMrQtKzUHGsYfaaJbIrIe/FhV3VBxFR4g8cQC5vE=";
+     owner = "sst";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Df4IZGiI42YozCjGNwKTkIcV/atxBsc8j3ust22DN0g=";
++    hash = "sha256-RU4Qq2xGPOdK/GxHAcAaJYrx31ZhZ/fFuOmvyqqr538=";
    };
  
-   build-system = [ setuptools ];
+   tui = buildGoModule {
+@@ -36,7 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     modRoot = "packages/tui";
+ 
+-    vendorHash = "sha256-8pwVQVraLSE1DRL6IFMlQ/y8HQ8464N/QwAS8Faloq4=";
++    vendorHash = "sha256-u7jomV6lzr5QMICJ20ED6oAe7euXjsRUjuPl/YiTBfk=";
+ 
+     subPackages = [ "cmd/opencode" ];
+ 
