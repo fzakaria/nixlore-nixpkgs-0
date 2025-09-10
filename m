@@ -1,48 +1,51 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] element-desktop: 1.11.110 -> 1.11.111
-Date: Wed, 10 Sep 2025 12:42:19 +0000
-Message-ID: <441754.patch.0cf5648a9bdf@nixpkgs.nixlore.dev>
-In-Reply-To: <441754@nixpkgs.nixlore.dev>
-References: <441754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joplin-desktop: 3.4.10 -> 3.4.12
+Date: Wed, 10 Sep 2025 12:43:57 +0000
+Message-ID: <441675.c3274815016@nixpkgs.nixlore.dev>
+In-Reply-To: <441675@nixpkgs.nixlore.dev>
+References: <441675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441754/commits/0cf5648a9bdf58e79635c288403639cdc499c0f4
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441675#issuecomment-3274815016
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.11.111
-Full changelog: https://github.com/element-hq/element-desktop/compare/v1.11.110...v1.11.111
----
- pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
- pkgs/by-name/el/element-desktop/package.nix             | 1 -
- 2 files changed, 3 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-index 388357a8954c..5b5d3cf370f4 100644
---- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-+++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-@@ -1,7 +1,7 @@
- {
--  "version" = "1.11.110";
-+  "version" = "1.11.111";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-iWdNiihpU29nek+EQjHmRi7dXadPYYoIt6bhufauKf8=";
--    "desktopYarnHash" = "sha256-l/hclDXT1JeToQPnWFDXU8JSN+oEm5hPYm4OQ7QJONk=";
-+    "desktopSrcHash" = "sha256-QRnMHlq/gBoptJ/0iBdKUXbnR/oLVeA+ybF/0YFVBlo=";
-+    "desktopYarnHash" = "sha256-U+MuOe0N29AFrLCi7Xa9bDW70SmhQqqtjim+x7QAiJg=";
-   };
- }
-diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
-index b00e4dbc3dac..5597133194ba 100644
---- a/pkgs/by-name/el/element-desktop/package.nix
-+++ b/pkgs/by-name/el/element-desktop/package.nix
-@@ -105,7 +105,6 @@ stdenv.mkDerivation (
-       mkdir -p "$out/share/element"
-       ln -s '${element-web}' "$out/share/element/webapp"
-       cp -r '.' "$out/share/element/electron"
--      cp -r './res/img' "$out/share/element"
-       chmod -R "a+w" "$out/share/element/electron/node_modules"
-       rm -rf "$out/share/element/electron/node_modules"
-       cp -r './node_modules' "$out/share/element/electron"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 441675`
+Commit: [`251b7dad5197b62310bb627765b23c435c1e0689`](https://github.com/NixOS/nixpkgs/commit/251b7dad5197b62310bb627765b23c435c1e0689) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/251b7dad5197b62310bb627765b23c435c1e0689..pull/441675/head))
+Merge: [`f72dc86584c07a56fe8d3a82fae616d7ee868624`](https://github.com/NixOS/nixpkgs/commit/f72dc86584c07a56fe8d3a82fae616d7ee868624)
+
+Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/17613283047
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- joplin-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- joplin-desktop
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- joplin-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- joplin-desktop
