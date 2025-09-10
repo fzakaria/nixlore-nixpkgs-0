@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clusterctl: 1.11.0 -> 1.11.1
-Date: Wed, 10 Sep 2025 05:10:28 +0000
-Message-ID: <441671.patch.a714d73cb8f2@nixpkgs.nixlore.dev>
-In-Reply-To: <441671@nixpkgs.nixlore.dev>
-References: <441671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gemini-cli: fix file collisions
+Date: Wed, 10 Sep 2025 05:11:49 +0000
+Message-ID: <441616.r3204443704@nixpkgs.nixlore.dev>
+In-Reply-To: <441616@nixpkgs.nixlore.dev>
+References: <441616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441671/commits/a714d73cb8f2b0d78795440f1e1d56dda381ced4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441616#pullrequestreview-3204443704
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clusterctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/cl/clusterctl/package.nix b/pkgs/by-name/cl/clusterctl/package.nix
-index 166580a926a3..513a07706f9d 100644
---- a/pkgs/by-name/cl/clusterctl/package.nix
-+++ b/pkgs/by-name/cl/clusterctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "clusterctl";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "cluster-api";
-     rev = "v${version}";
--    hash = "sha256-OZhlHLbe/6RYcBos4QeshRq0YDDt/vDvwafV6uyJWr8=";
-+    hash = "sha256-rm88e5GmWpP9lwtVT9mCrQuxilC2R+f73/yHEPbpMsk=";
-   };
- 
--  vendorHash = "sha256-kQ/hbeOoNO+F5NE2ZyEA902YCA/O6KbOrNwv1+tvSJM=";
-+  vendorHash = "sha256-UcvdN9t8+YD3eQ4BdV905xwtaHsHTTisIsqPgZhMCnU=";
- 
-   subPackages = [ "cmd/clusterctl" ];
- 
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
