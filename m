@@ -1,54 +1,54 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <secinia@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mieru: 3.19.1 -> 3.19.2
-Date: Wed, 10 Sep 2025 12:51:08 +0000
-Message-ID: <441759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mieru: 3.19.1 -> 3.19.2
+Date: Wed, 10 Sep 2025 12:51:09 +0000
+Message-ID: <441759.patch.95a11e5a08d7@nixpkgs.nixlore.dev>
+In-Reply-To: <441759@nixpkgs.nixlore.dev>
+References: <441759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441759/commits/95a11e5a08d74dba1507dc7da852680c8e4bb345
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-successor of https://github.com/NixOS/nixpkgs/pull/441747
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mi/mieru/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441759
-base-commit: 662d086257bafe19a57959375cbce2e3f9af32b5
+diff --git a/pkgs/by-name/mi/mieru/package.nix b/pkgs/by-name/mi/mieru/package.nix
+index 141dd691f232..75acc15933e8 100644
+--- a/pkgs/by-name/mi/mieru/package.nix
++++ b/pkgs/by-name/mi/mieru/package.nix
+@@ -1,18 +1,19 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+ }:
+ 
+ buildGoModule rec {
+   pname = "mieru";
+-  version = "3.19.1";
++  version = "3.19.2";
+ 
+   src = fetchFromGitHub {
+     owner = "enfein";
+     repo = "mieru";
+     rev = "v${version}";
+-    hash = "sha256-x8rddxjhmHw7J7majt4qdkXRPsfm8SATFsMxN2stN14=";
++    hash = "sha256-s5e1P9dixcvbCFqNF/dztX93sh63Wiwa052VQ3XVHI4=";
+   };
+ 
+   vendorHash = "sha256-pKcdvP38fZ2KFYNDx6I4TfmnnvWKzFDvz80xMkUojqM=";
+@@ -23,6 +24,9 @@ buildGoModule rec {
+     "-w"
+   ];
+ 
++  # `__darwinAllowLocalNetworking` doesn't help
++  doCkeck = !stdenv.hostPlatform.isDarwin;
++
+   meta = {
+     description = "Socks5 / HTTP / HTTPS proxy to bypass censorship";
+     homepage = "https://github.com/enfein/mieru";
