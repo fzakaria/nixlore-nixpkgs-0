@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtfutil: 0.46.0 -> 0.46.1
-Date: Wed, 10 Sep 2025 21:54:38 +0000
-Message-ID: <441903.patch.9ae0a1e86990@nixpkgs.nixlore.dev>
-In-Reply-To: <441903@nixpkgs.nixlore.dev>
-References: <441903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] browsertrix-crawler: init at 1.12.4
+Date: Wed, 10 Sep 2025 21:55:42 +0000
+Message-ID: <441904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441903/commits/9ae0a1e8699031c6a0557f6bb984d4b0070b49bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441904
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wt/wtfutil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Browsertrix-crawler is a high-fidelity web archiving crawler. It can be used to scrape websites and create WACZ files that can be replayed later using a tool such as [replayweb.page](https://replayweb.page).
+The project provides releases within an OCI container, but this derivation packages the dependencies using Nix instead.
+The upstream GitHub repo can be found [here](https://github.com/webrecorder/browsertrix-crawler).
 
-diff --git a/pkgs/by-name/wt/wtfutil/package.nix b/pkgs/by-name/wt/wtfutil/package.nix
-index a5f366205ce2..dd7839a15793 100644
---- a/pkgs/by-name/wt/wtfutil/package.nix
-+++ b/pkgs/by-name/wt/wtfutil/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "wtfutil";
--  version = "0.46.0";
-+  version = "0.46.1";
- 
-   src = fetchFromGitHub {
-     owner = "wtfutil";
-     repo = "wtf";
-     rev = "v${version}";
--    sha256 = "sha256-05w5OyXlywt4jN0S0kv1GvbxmqZpEGud8PhV5ODCFu8=";
-+    sha256 = "sha256-GLLTI/hxlkt3OvtTWRNdzQ9jzO4xzJV9RruiJUyWD5g=";
-   };
- 
--  vendorHash = "sha256-Vanus0oD11GxuQwwM8EoOLPsjgkQvQMiaHp6fRQZTrQ=";
-+  vendorHash = "sha256-OSoQkBAx0kJKiKq0pRGrkkSowTynw/MJvYSdhd1Jt/k=";
-   proxyVendor = true;
- 
-   doCheck = false;
+The build script is modeled after the [Dockerfile](https://github.com/webrecorder/browsertrix-crawler/blob/main/Dockerfile), including ReplayWebPage version.
+The main deviation is the patch to change the default paths from `/crawls` to `.`, as the binary is not run inside a container.
+Another deviation from the original Dockerfile script is the inclusion of a minor fix that I wrote [here](https://github.com/webrecorder/browsertrix-crawler/issues/881).
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441904
+base-commit: 9a8cf294dfb117593cfeb646316d481645dc6a2c
