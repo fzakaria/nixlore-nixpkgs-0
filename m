@@ -1,55 +1,88 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "Calum MacRae" <hi@cmacr.ae>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] victoriatraces: init at 0.2.0
-Date: Wed, 10 Sep 2025 12:25:19 +0000
-Message-ID: <441750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] victoriatraces: init at 0.2.0
+Date: Wed, 10 Sep 2025 12:25:20 +0000
+Message-ID: <441750.patch.1e1c03fc1fec@nixpkgs.nixlore.dev>
+In-Reply-To: <441750@nixpkgs.nixlore.dev>
+References: <441750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441750/commits/1e1c03fc1fec1e963af1df19a085dfb5f20870f8
 X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a package and service module for [VictoraTraces](https://github.com/VictoriaMetrics/VictoriaTraces)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/victoriatraces/package.nix | 63 ++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/vi/victoriatraces/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441750
-base-commit: 07c84e68d0cc96c693bee25c26e2bf0ae1cbbcff
+diff --git a/pkgs/by-name/vi/victoriatraces/package.nix b/pkgs/by-name/vi/victoriatraces/package.nix
+new file mode 100644
+index 000000000000..6c18d0ca0035
+--- /dev/null
++++ b/pkgs/by-name/vi/victoriatraces/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  nixosTests,
++  withServer ? true,
++  withVtInsert ? false,
++  withVtSelect ? false,
++  withVtStorage ? false,
++  withVtGen ? false,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "VictoriaTraces";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "VictoriaMetrics";
++    repo = "VictoriaTraces";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-b4/ix191xtW2HpczfRbez2gibgGx7jBRm0hvuP/rTpA=";
++  };
++
++  vendorHash = null;
++
++  subPackages =
++    lib.optionals withServer [ "app/victoria-traces" ]
++    ++ lib.optionals withVtInsert [ "app/vtinsert" ]
++    ++ lib.optionals withVtSelect [ "app/vtselect" ]
++    ++ lib.optionals withVtStorage [ "app/vtstorage" ]
++    ++ lib.optionals withVtGen [ "app/vtgen" ];
++
++  postPatch = ''
++    # Allow older go versions
++    substituteInPlace go.mod \
++      --replace-fail "go 1.24.6" "go ${finalAttrs.passthru.go.version}"
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/VictoriaMetrics/VictoriaTraces/lib/buildinfo.Version=${finalAttrs.version}"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  passthru = {
++    tests = {
++      inherit (nixosTests) victoriatraces;
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    homepage = "https://docs.victoriametrics.com/victoriatraces/";
++    description = "Fast open-source observability solution for distributed traces";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ cmacrae ];
++    changelog = "https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/${finalAttrs.src.tag}";
++    mainProgram = "victoria-traces";
++  };
++})
