@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.hass-swipe-navigation: init at 1.15.6
+Subject: =?utf-8?q?Re:_Update_Request:_Processing_4.3.2_=E2=86=92_4.4.7?=
 Date: Wed, 10 Sep 2025 17:04:36 +0000
-Message-ID: <441805.merged.1757523876@nixpkgs.nixlore.dev>
-In-Reply-To: <441805@nixpkgs.nixlore.dev>
-References: <441805@nixpkgs.nixlore.dev>
+Message-ID: <441815.c3275778139@nixpkgs.nixlore.dev>
+In-Reply-To: <441815@nixpkgs.nixlore.dev>
+References: <441815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441805
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441815#issuecomment-3275778139
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeb2bb3d2f252620bd37c916f874304b1a5f9554.
+Notably Processing switched its build system to Gradle in 4.4: https://github.com/processing/processing4/wiki/Changes-in-4.4
