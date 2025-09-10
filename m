@@ -1,56 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.coinmetrics-api-client: 2025.8.15.15 -> 2025.9.9.13
-Date: Wed, 10 Sep 2025 17:42:10 +0000
-Message-ID: <441834.patch.a62e7589bb5f@nixpkgs.nixlore.dev>
-In-Reply-To: <441834@nixpkgs.nixlore.dev>
-References: <441834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: adopt astronomy packages maintained by hjones2199
+Date: Wed, 10 Sep 2025 17:43:36 +0000
+Message-ID: <441835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441834/commits/a62e7589bb5fc3d28404350dd2622f6f30202c1a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441835
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/coinmetrics-api-client/default.nix       | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+I added myself to the maintainers of several astronomy packages maintained by @hjones2199 to adopt them as this maintainer has not been active in the last years
 
-diff --git a/pkgs/development/python-modules/coinmetrics-api-client/default.nix b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-index ca277f60dc4c..a8f6625f0a97 100644
---- a/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-+++ b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-@@ -10,6 +10,7 @@
-   pytestCheckHook,
-   python-dateutil,
-   pythonOlder,
-+  pyyaml,
-   requests,
-   tqdm,
-   typer,
-@@ -18,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "coinmetrics-api-client";
--  version = "2025.8.15.15";
-+  version = "2025.9.9.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -28,7 +29,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "coinmetrics_api_client";
--    hash = "sha256-vk+L6PXygyI0UlO5l3xhw7Gcp5qi6sTH3TFdFAkQGZA=";
-+    hash = "sha256-f5nMzx4oRHDkGAnexT6uamX2wGeEfrqCVBewq+2NxwA=";
-   };
- 
-   pythonRelaxDeps = [ "typer" ];
-@@ -38,6 +39,7 @@ buildPythonPackage rec {
-   dependencies = [
-     orjson
-     python-dateutil
-+    pyyaml
-     requests
-     typer
-     tqdm
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441835
+base-commit: f1b7496b953949d11c2fc4aabde3e5a4662e793c
