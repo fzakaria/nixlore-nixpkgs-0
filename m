@@ -1,27 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [master] haskell.compiler.*: locales are required for build not host
-Date: Wed, 10 Sep 2025 14:27:31 +0000
-Message-ID: <441459.c3275237256@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 14:28:29 +0000
+Message-ID: <441459.c3275240919@nixpkgs.nixlore.dev>
 In-Reply-To: <441459@nixpkgs.nixlore.dev>
 References: <441459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441459#issuecomment-3275237256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441459#issuecomment-3275240919
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441459 --package pkgsStatic.haskellPackages.hello`
-Commit: `e7627649cd09fc054bb05b942de1472423ede814`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pkgsStatic.haskellPackages.hello
+I have another build running for `pkgsMusl.pkgsCross.gnu64.haskellPackages.hello` to double check the reverse path.
