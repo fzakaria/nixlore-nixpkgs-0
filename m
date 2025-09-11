@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.24 -> 0.11.25
-Date: Thu, 11 Sep 2025 23:21:31 +0000
-Message-ID: <442162.merged.1757632891@nixpkgs.nixlore.dev>
-In-Reply-To: <442162@nixpkgs.nixlore.dev>
-References: <442162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chkrootkit: drop
+Date: Thu, 11 Sep 2025 23:24:56 +0000
+Message-ID: <442222.merged.1757633096@nixpkgs.nixlore.dev>
+In-Reply-To: <442222@nixpkgs.nixlore.dev>
+References: <442222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442162
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442222
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25c38e39f384e9bcf4bebf24a55bfb871431a185.
+Merged into master as 43692fb115151c3c201503d230c661630fe5e84d.
