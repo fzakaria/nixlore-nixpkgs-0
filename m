@@ -1,19 +1,31 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunwind: add powerpc-linux to meta.platforms
-Date: Thu, 11 Sep 2025 13:46:42 +0000
-Message-ID: <441816.c3280808183@nixpkgs.nixlore.dev>
-In-Reply-To: <441816@nixpkgs.nixlore.dev>
-References: <441816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] victoriatraces: init at 0.2.0
+Date: Thu, 11 Sep 2025 13:46:59 +0000
+Message-ID: <441750.rc2340953574@nixpkgs.nixlore.dev>
+In-Reply-To: <441750.rc2337472933@nixpkgs.nixlore.dev>
+References: <441750@nixpkgs.nixlore.dev> <441750.rc2337472933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441816#issuecomment-3280808183
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441750#discussion_r2340953574
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While you are here, please add nix-update-script and remove meta = with lib; There is also new 1.8.3 version
+> diff --git a/nixos/modules/services/databases/victoriatraces.nix b/nixos/modules/services/databases/victoriatraces.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +    "-httpAuth.password=file://%d/basic_auth_password"
+> +  ];
+> +in
+> +{
+> +  options.services.victoriatraces = {
+> +    enable = mkEnableOption "VictoriaTraces is an open source distributed traces storage and query engine from VictoriaMetrics";
+> +    package = mkPackageOption pkgs "victoriatraces" { };
+> +    listenAddress = mkOption {
 
-I don't think this is in scope of this PR ~~, but since it's such a small change anyways, I opened a new PR: https://github.com/NixOS/nixpkgs/pull/442039
-I don't think adding an explicit update script is worth it, since r-ryantm will pick it up regardless~~
-libunwind has already been updated on staging
+Soon (TM) https://github.com/NixOS/nixpkgs/pull/440943 btw
+i'd imagine most ppl wanting to change either the listen interface or the port (and it would be more in line with other modules throughout nixos, reducing the double configuration need) but its also trivially possible to support both like
+```
+listenAddress = if cfg.listenAddress != null then cfg.listenAddress else "${cfg.listenInterface}:${cfg.listenPort}";
+```
