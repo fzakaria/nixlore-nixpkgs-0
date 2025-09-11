@@ -1,25 +1,19 @@
-From: "Shringe" <Shringe@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/traccar: Fails to start due to Read-only file system
-Date: Wed, 10 Sep 2025 21:11:01 +0000
-Message-ID: <437817.c3276565114@nixpkgs.nixlore.dev>
-In-Reply-To: <437817@nixpkgs.nixlore.dev>
-References: <437817@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vimPlugins.fzf-lua
+Date: Thu, 11 Sep 2025 07:23:13 +0000
+Message-ID: <437688.c3278819569@nixpkgs.nixlore.dev>
+In-Reply-To: <437688@nixpkgs.nixlore.dev>
+References: <437688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437817#issuecomment-3276565114
-X-GitHub-Login: Shringe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437688#issuecomment-3278819569
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to work around the issue for now with the following configuration. While NixOS was rebuilding I `sudo rm -rf`'ed both `/var/lib/private/traccar` and `/var/lib/traccar/*`.
-```
-# Unstable is currently broken and services.traccar.package does not exist for some reason
-nixpkgs.overlays = [
-  (self: super: {
-    traccar = self.stable.traccar;
-  })
-];
+i am once again running into this build failure.
 
-systemd.services.traccar.serviceConfig.PrivateUsers = mkForce false;
-```
+the cpu is not emulated for the most part in a VM, as such it’s not going to behave meaningfully different from the actual baremetal cpu. and it does  work on some vms as shown above
+
+but indeed it does run on an arm cortex a72. which i would prefer not to use as a build system because it’s slower and uses an sd card as storage
