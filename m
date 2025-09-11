@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: 0-unstable-2025-08-30 -> 0-unstable-2025-09-10
-Date: Thu, 11 Sep 2025 00:33:09 +0000
-Message-ID: <441921.patch.8e4eef39f5c0@nixpkgs.nixlore.dev>
-In-Reply-To: <441921@nixpkgs.nixlore.dev>
-References: <441921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tidal-hifi: 5.20.0 -> 5.20.1
+Date: Thu, 11 Sep 2025 00:33:36 +0000
+Message-ID: <441922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441921/commits/8e4eef39f5c0207ecc1daa4e25cc08f8e3e36f48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441922
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/ppsspp.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+supersides #436982
 
-diff --git a/pkgs/applications/emulators/libretro/cores/ppsspp.nix b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-index 5394356c4928..b4e7026f0166 100644
---- a/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-+++ b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-@@ -13,13 +13,13 @@
- }:
- mkLibretroCore {
-   core = "ppsspp";
--  version = "0-unstable-2025-08-30";
-+  version = "0-unstable-2025-09-10";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
--    rev = "b9a3e939711e007cce6af5930603122c0df91f20";
--    hash = "sha256-eEJeH7tfuIVrlkqGwsoe6RkY7tOEIyUbHSM8xGyZL4o=";
-+    rev = "a240cb24070700fbf73a1522338ebd60011a0daf";
-+    hash = "sha256-A4tqLVmW6Y4boQRf80N0upFS+s6P+TQRXB/i8rg/I4g=";
-     fetchSubmodules = true;
-   };
- 
+Diff: https://github.com/Mastermindzh/tidal-hifi/compare/5.20.0...5.20.1
+
+Changelog: https://github.com/Mastermindzh/tidal-hifi/releases/tag/5.20.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441922
+base-commit: 7c05be024d9aaf7647204b8a456c74b03bd7d808
