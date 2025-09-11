@@ -1,15 +1,28 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: 4.5.5 -> 4.6.0
-Date: Thu, 11 Sep 2025 17:43:43 +0000
-Message-ID: <441814.merged.1757612623@nixpkgs.nixlore.dev>
-In-Reply-To: <441814@nixpkgs.nixlore.dev>
-References: <441814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcpreplay: Fix build after splitting libpcap to multiple outputs
+Date: Thu, 11 Sep 2025 17:44:03 +0000
+Message-ID: <442048.rc2341905876@nixpkgs.nixlore.dev>
+In-Reply-To: <442048.patch.d0a565c182d4@nixpkgs.nixlore.dev>
+References: <442048@nixpkgs.nixlore.dev> <442048.patch.d0a565c182d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442048#discussion_r2341905876
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee941b006026606e007c1810638d999422b0162a.
+> diff --git a/pkgs/by-name/tc/tcpreplay/package.nix b/pkgs/by-name/tc/tcpreplay/package.nix
+> @@ -17,6 +17,13 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ libpcap ];
+>  
+> +  # Allow having different prefix for header files (libpcap) and
+> +  # libraries (libpcap.lib)
+> +  postPatch = ''
+> +    substituteInPlace configure \
+> +      --replace-fail 'ls ''${testdir}/$dir/libpcap' 'ls ${libpcap.lib}/$dir/libpcap'
+
+```suggestion
+      --replace-fail 'ls ''${testdir}/$dir/libpcap' 'ls ${lib.getLib libpcap}/$dir/libpcap'
+```
