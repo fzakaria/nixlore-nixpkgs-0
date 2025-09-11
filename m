@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-swagger-ui-tag: 0.7.1 -> 0.7.2
-Date: Thu, 11 Sep 2025 10:16:34 +0000
-Message-ID: <439630.c3279736039@nixpkgs.nixlore.dev>
-In-Reply-To: <439630@nixpkgs.nixlore.dev>
-References: <439630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maestro: 1.41.0 -> 2.0.2
+Date: Thu, 11 Sep 2025 11:24:09 +0000
+Message-ID: <440049.merged.1757589849@nixpkgs.nixlore.dev>
+In-Reply-To: <440049@nixpkgs.nixlore.dev>
+References: <440049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439630#issuecomment-3279736039
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440049
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@snpschaaf merge not permitted (#305350): 
-pkgs/development/python-modules/mkdocs-swagger-ui-tag/default.nix is not in pkgs/by-name/
+Merged into master as c3c05e75605b2ee54434fdc6452103e4b0bbc36b.
