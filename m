@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: Fix support for multiple flags in CFLAGS_EXTRAS
-Date: Thu, 11 Sep 2025 14:16:32 +0000
-Message-ID: <441438.c3281002172@nixpkgs.nixlore.dev>
-In-Reply-To: <441438@nixpkgs.nixlore.dev>
-References: <441438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wleave: add updateScript; 0.5.1 -> 0.6.2
+Date: Thu, 11 Sep 2025 14:20:56 +0000
+Message-ID: <441309.merged.1757600456@nixpkgs.nixlore.dev>
+In-Reply-To: <441309@nixpkgs.nixlore.dev>
+References: <441309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441438#issuecomment-3281002172
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441309
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you be able to try keeping `makeFlags` and enabling `__structuredAttrs` instead to see if that works?
-
-Works, switched to that instead.
+Merged into master as ccf5573019fb8aab4f744b6fad8769471aad851f.
