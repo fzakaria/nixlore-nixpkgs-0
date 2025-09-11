@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pantheon.elementary-files: 7.1.4 -> 7.1.5
-Date: Thu, 11 Sep 2025 13:51:18 +0000
-Message-ID: <442043.patch.1d17abdb2103@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pantheon.switchboard-plug-network: 8.1.0 -> 8.2.0
+Date: Thu, 11 Sep 2025 13:51:19 +0000
+Message-ID: <442043.patch.db578fdc9015@nixpkgs.nixlore.dev>
 In-Reply-To: <442043@nixpkgs.nixlore.dev>
 References: <442043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442043/commits/1d17abdb210397a23369103f36a70bd451473eed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442043/commits/db578fdc9015c9472b2ed31400d16f567216cba3
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/files/compare/7.1.4...7.1.5
+https://github.com/elementary/switchboard-plug-network/compare/8.1.0...8.2.0
 ---
- pkgs/desktops/pantheon/apps/elementary-files/default.nix | 4 ++--
+ .../pantheon/apps/switchboard-plugs/network/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-index be430278963a..89c4f06872b5 100644
---- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
+index 364cf9f59508..13c8de063acd 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
+@@ -21,13 +21,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-files";
--  version = "7.1.4";
-+  version = "7.1.5";
+   pname = "switchboard-plug-network";
+-  version = "8.1.0";
++  version = "8.2.0";
  
-   outputs = [
-     "out"
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
-     repo = "files";
+     repo = pname;
      rev = version;
--    hash = "sha256-z7LkQ/lc2pv73VBdKRKWUKWemTbX6xMtCmrgqK5QIZw=";
-+    hash = "sha256-fS285BRTP/i50WE4oM+xgoj6cBgas+dQ6WdK9WebURQ=";
+-    hash = "sha256-mTTcavuxnRSBiifFpga14xPReHguvp9wIUS71Djorjk=";
++    hash = "sha256-H43mRPEujs6A4Bk2uC3mP91Hp5I8gojaagoXUT/5eW8=";
    };
  
-   nativeBuildInputs = [
+   patches = [
