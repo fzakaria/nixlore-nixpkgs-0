@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-25.05] xen: patch with XSA-472 and XSA-473
-Date: Thu, 11 Sep 2025 04:17:05 +0000
-Message-ID: <441455.reopened.1757564225@nixpkgs.nixlore.dev>
-In-Reply-To: <441455@nixpkgs.nixlore.dev>
-References: <441455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: replace `systemd` with `systemdLibs`
+Date: Thu, 11 Sep 2025 04:39:56 +0000
+Message-ID: <441282.c3277447950@nixpkgs.nixlore.dev>
+In-Reply-To: <441282@nixpkgs.nixlore.dev>
+References: <441282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441455
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441282#issuecomment-3277447950
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> Why do you think that ?
+
+Sheer ignorance, I’m afraid. Still getting my sea legs in the Nixpkgs ocean. But thankfully @jian-lin has again provided guidance.
