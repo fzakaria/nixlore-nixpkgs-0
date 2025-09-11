@@ -1,35 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] scx.full: 1.0.15 -> 1.0.16
-Date: Thu, 11 Sep 2025 17:28:08 +0000
-Message-ID: <442109.patch.91d80ffd91e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] scx.cscheds: patch build_bpftool meson script explicitly
+Date: Thu, 11 Sep 2025 17:28:09 +0000
+Message-ID: <442109.patch.fdb09883e71c@nixpkgs.nixlore.dev>
 In-Reply-To: <442109@nixpkgs.nixlore.dev>
 References: <442109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442109/commits/91d80ffd91e2bbdf5b9f505bc8b8f00b9f6ba7f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442109/commits/fdb09883e71c20c77fac9b62b0aa31ffc3fe2b21
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6dddf8cc3d5ccd3c882398bfe924d1921a048763)
----
- pkgs/os-specific/linux/scx/version.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Turns out ./patchShebangs wasn't doing its job properly.
+This was verified after running `patchShebangs ./meson-scripts`
+and then `cat ./meson-scripts/build_bpftool`
 
-diff --git a/pkgs/os-specific/linux/scx/version.json b/pkgs/os-specific/linux/scx/version.json
-index ba4efd7bc025..67d5cb1bed11 100644
---- a/pkgs/os-specific/linux/scx/version.json
-+++ b/pkgs/os-specific/linux/scx/version.json
-@@ -1,8 +1,8 @@
- {
-   "scx": {
--    "version": "1.0.15",
--    "hash": "sha256-HZIcJVWb0prkCjoSw7hd4JKve+unWFnfz9bGXZaF6EA=",
--    "cargoHash": "sha256-CRk8vLwSylNM5M9j0iwRbAmzAREUOJAl28BdY2o1zGs="
-+    "version": "1.0.16",
-+    "hash": "sha256-fL8SlwIJOEme3bUTk1huv61jg/2QUWtUFaplM3DmCWI=",
-+    "cargoHash": "sha256-CrQclEsb/Bkoe3SI069vKWiIUepk8f1Tts1MKpgphsM="
-   },
-   "bpftool": {
-     "rev": "183e7010387d1fc9f08051426e9a9fbd5f8d409e",
+(cherry picked from commit 0b14bcb36298f3f5a700843dede751a695ba122f)
+---
+ pkgs/os-specific/linux/scx/scx_cscheds.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/scx/scx_cscheds.nix b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+index 8497ddac1d15..a487493bad5b 100644
+--- a/pkgs/os-specific/linux/scx/scx_cscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+@@ -56,8 +56,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     patchShebangs ./meson-scripts
+     cp ${finalAttrs.fetchBpftool} meson-scripts/fetch_bpftool
+     cp ${finalAttrs.fetchLibbpf} meson-scripts/fetch_libbpf
+-    substituteInPlace meson.build \
+-      --replace-fail '[build_bpftool' "['${lib.getExe bash}', build_bpftool"
++    substituteInPlace ./meson-scripts/build_bpftool \
++      --replace-fail '/bin/bash' '${lib.getExe bash}'
+   '';
+ 
+   nativeBuildInputs = [
