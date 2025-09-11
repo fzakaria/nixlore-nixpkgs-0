@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix: enableParallelBuilding
-Date: Thu, 11 Sep 2025 16:47:32 +0000
-Message-ID: <441321.merged.1757609252@nixpkgs.nixlore.dev>
-In-Reply-To: <441321@nixpkgs.nixlore.dev>
-References: <441321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scx.full: 1.0.15 -> 1.0.16
+Date: Thu, 11 Sep 2025 17:23:09 +0000
+Message-ID: <441495.r3212932264@nixpkgs.nixlore.dev>
+In-Reply-To: <441495@nixpkgs.nixlore.dev>
+References: <441495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441321
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441495#pullrequestreview-3212932264
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14dd3397847eea5a5d5b6a5d302bc377cfbe151e.
+Approved.
+
+Tested.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
