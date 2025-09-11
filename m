@@ -1,12 +1,12 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wa-crypt-tools: init at 0.1.0
-Date: Thu, 11 Sep 2025 16:04:19 +0000
-Message-ID: <441555.rc2341601474@nixpkgs.nixlore.dev>
-In-Reply-To: <441555.patch.62f279f6caea@nixpkgs.nixlore.dev>
-References: <441555@nixpkgs.nixlore.dev> <441555.patch.62f279f6caea@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 16:06:41 +0000
+Message-ID: <441555.rc2341612153@nixpkgs.nixlore.dev>
+In-Reply-To: <441555.rc2341601474@nixpkgs.nixlore.dev>
+References: <441555@nixpkgs.nixlore.dev> <441555.rc2341601474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441555#discussion_r2341601474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441555#discussion_r2341612153
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace pyproject.toml \
 > +      --replace-fail "protobuf >= 5.27.3,< 5.28.0" "protobuf"
 
-btw, does the program function with protobuf v6?
+maybe use [`protobuf5`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/protobuf/5.nix) instead? you'd still need this patch (it's 5.29 currently in Nixpkgs), but at least you'll ensure the major version matches
