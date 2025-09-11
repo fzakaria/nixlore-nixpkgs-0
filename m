@@ -1,21 +1,55 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-client: switch from qt5 to qt6
-Date: Thu, 11 Sep 2025 16:04:08 +0000
-Message-ID: <442070.c3281622427@nixpkgs.nixlore.dev>
-In-Reply-To: <442070@nixpkgs.nixlore.dev>
-References: <442070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.NetSSLeay: patch for split OpenSSL outputs
+Date: Thu, 11 Sep 2025 16:04:27 +0000
+Message-ID: <442074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442070#issuecomment-3281622427
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442074
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Segfaults on trying to add an SSO account.
-```
-Thread 1 ".seafile-applet" hit Breakpoint 1.12, QMessageLogger::fatal (this=this@entry=0x7ffffffec9f0, 
-    msg=msg@entry=0x7fffe5d1f0c8 "Cannot mix incompatible Qt library (%d.%d.%d) with this library (%d.%d.%d)")
-    at /build/qtbase-everywhere-src-6.9.2/src/corelib/global/qlogging.cpp:879
-```
-edit: backtrace at https://gist.github.com/melvyn2/152ea59cd32804f7a189699fff988d09
+The wrapper directory currently used was ending up in the run path of the built library, at least on macOS, leaking the build directory.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442074
+base-commit: e48c3b79c6669852106f976a45fef76bc3566e14
