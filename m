@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hatasmota: 0.10.0 -> 0.10.1
-Date: Thu, 11 Sep 2025 04:17:40 +0000
-Message-ID: <441955.patch.24576b4e3710@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.hatasmota: modernize
+Date: Thu, 11 Sep 2025 04:17:41 +0000
+Message-ID: <441955.patch.0e65cb7d4eb4@nixpkgs.nixlore.dev>
 In-Reply-To: <441955@nixpkgs.nixlore.dev>
 References: <441955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441955/commits/24576b4e371009ab90b8547e2fd05b0f8e408acf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441955/commits/0e65cb7d4eb4b42fccab37c75ebb60322597114e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
-index 640030b8eac2..af0d5c4cce88 100644
+index af0d5c4cce88..6d8f582e0419 100644
 --- a/pkgs/development/python-modules/hatasmota/default.nix
 +++ b/pkgs/development/python-modules/hatasmota/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "hatasmota";
--  version = "0.10.0";
-+  version = "0.10.1";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   version = "0.10.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "emontnemery";
-     repo = "hatasmota";
-     tag = version;
--    hash = "sha256-T4C0lgVKmlHHuVPzrqC3Mm089TfzY2JCZK73be1W5+w=";
-+    hash = "sha256-Be6W7+DMpMXezEQDkEN9+ei7cJXP1bGIURuXlMNyR0Y=";
-   };
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.13";
  
-   build-system = [ setuptools ];
+   src = fetchFromGitHub {
+     owner = "emontnemery";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python module to help parse and construct Tasmota MQTT messages";
+     homepage = "https://github.com/emontnemery/hatasmota";
+-    changelog = "https://github.com/emontnemery/hatasmota/releases/tag/${version}";
++    changelog = "https://github.com/emontnemery/hatasmota/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
