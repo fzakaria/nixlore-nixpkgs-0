@@ -1,15 +1,70 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-client: switch from qt5 to qt6
+Subject: [PATCH 086/100] xcp: fix build on darwin
 Date: Thu, 11 Sep 2025 17:07:48 +0000
-Message-ID: <442070.c3281939080@nixpkgs.nixlore.dev>
-In-Reply-To: <442070@nixpkgs.nixlore.dev>
-References: <442070@nixpkgs.nixlore.dev>
+Message-ID: <442100.patch.82380ebf8662@nixpkgs.nixlore.dev>
+In-Reply-To: <442100@nixpkgs.nixlore.dev>
+References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442070#issuecomment-3281939080
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/82380ebf8662d8403201623d11870b7463c7be49
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the correct qtsvg version is being prepended to the qt variables in the wrapper, perhaps some plugin pulled it in?
+Co-authored-by: Michael Hoang <enzime@users.noreply.github.com>
+---
+ pkgs/by-name/xc/xcp/package.nix | 26 +++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/xc/xcp/package.nix b/pkgs/by-name/xc/xcp/package.nix
+index df3bf25ee049..fe4f5d39bd16 100644
+--- a/pkgs/by-name/xc/xcp/package.nix
++++ b/pkgs/by-name/xc/xcp/package.nix
+@@ -5,6 +5,7 @@
+   acl,
+   nix-update-script,
+   installShellFiles,
++  stdenv,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -22,7 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  checkInputs = [ acl ];
++  checkInputs = lib.optionals stdenv.isLinux [ acl ];
+ 
+   # disable tests depending on special filesystem features
+   checkNoDefaultFeatures = true;
+@@ -35,6 +36,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "test_no_perms"
+   ];
+ 
++  # had concurrency issues on 64 cores, also tests are quite fast compared to build
++  dontUseCargoParallelTests = true;
++  checkFlags = lib.optionals stdenv.isDarwin [
++    # ---- test_socket_file::test_with_parallel_file_driver stdout ----
++    # STDOUT: 12:20:56 [WARN] Socket copy not supported by this OS: /private/tmp/nix-build-xcp-0.24.1.drv-0/source/targ>
++    #
++    # STDERR:
++    #
++    # thread 'test_socket_file::test_with_parallel_file_driver' panicked at tests/common.rs:1149:5:
++    # assertion failed: to.exists()
++    # note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
++    "--skip=test_socket_file::test_with_parallel_file_driver"
++
++    # ---- test_sockets_dir::test_with_parallel_file_driver stdout ----
++    # STDOUT: 12:20:56 [WARN] Socket copy not supported by this OS: /private/tmp/nix-build-xcp-0.24.1.drv-0/source/targ>
++    #
++    # STDERR:
++    #
++    # thread 'test_sockets_dir::test_with_parallel_file_driver' panicked at tests/common.rs:1178:5:
++    # assertion failed: to.exists()
++    "--skip=test_sockets_dir::test_with_parallel_file_driver"
++  ];
++
+   postInstall = ''
+     installShellCompletion --cmd xcp \
+       --bash completions/xcp.bash \
