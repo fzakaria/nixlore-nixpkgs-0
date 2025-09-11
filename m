@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.12.27 -> 0.12.32
-Date: Thu, 11 Sep 2025 12:25:02 +0000
-Message-ID: <441020.merged.1757593502@nixpkgs.nixlore.dev>
-In-Reply-To: <441020@nixpkgs.nixlore.dev>
-References: <441020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.*: only set LANG if necessary
+Date: Thu, 11 Sep 2025 12:55:12 +0000
+Message-ID: <440746.c3280510152@nixpkgs.nixlore.dev>
+In-Reply-To: <440746@nixpkgs.nixlore.dev>
+References: <440746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441020
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440746#issuecomment-3280510152
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2295342ba3440ccd5713ed4ec743a1ef8f8a6556.
+We can cherry pick this onto haskell-updates, but probably only worth it if we have a rebuild anyways.
