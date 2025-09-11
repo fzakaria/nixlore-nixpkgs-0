@@ -1,40 +1,29 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rofi-pass: replace `util-linux` with `util-linuxMinimal`
-Date: Thu, 11 Sep 2025 06:23:01 +0000
-Message-ID: <441977.patch.cb0bf42e7e09@nixpkgs.nixlore.dev>
-In-Reply-To: <441977@nixpkgs.nixlore.dev>
-References: <441977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yandexmusic: init at 5.67.0
+Date: Thu, 11 Sep 2025 06:24:35 +0000
+Message-ID: <441840.rc2338818286@nixpkgs.nixlore.dev>
+In-Reply-To: <441840.rc2337576348@nixpkgs.nixlore.dev>
+References: <441840@nixpkgs.nixlore.dev> <441840.rc2337576348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441977/commits/cb0bf42e7e0960ba9623365c0f8e11af6809f201
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441840#discussion_r2338818286
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pass/rofi-pass.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -17235,6 +17235,12 @@
+>      githubId = 44561540;
+>      name = "Synth Morxemplum";
+>    };
+> +  maxmosk = {
+> +    email = "maximmosk4@gmail.com";
+> +    github = "maxmosk";
+> +    githubId = 89240935;
+> +    name = "Maxim Moskalets";
 
-diff --git a/pkgs/tools/security/pass/rofi-pass.nix b/pkgs/tools/security/pass/rofi-pass.nix
-index 7b323436e0a3..029dfb9cf37c 100644
---- a/pkgs/tools/security/pass/rofi-pass.nix
-+++ b/pkgs/tools/security/pass/rofi-pass.nix
-@@ -5,7 +5,7 @@
-   makeBinaryWrapper,
-   unstableGitUpdater,
-   coreutils,
--  util-linux,
-+  util-linuxMinimal,
-   gnugrep,
-   libnotify,
-   pwgen,
-@@ -67,7 +67,7 @@ stdenv.mkDerivation {
-       libnotify
-       pwgen
-       rofi
--      util-linux
-+      util-linuxMinimal
-     ]
-     ++ lib.optionals (backend == "x11") [
-       (pass.withExtensions (ext: [ ext.pass-otp ]))
+also place it alphabetically:
+```sh
+nix-shell --run "treefmt maintainers/maintainer-list.nix"
+```
