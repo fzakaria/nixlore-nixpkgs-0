@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yandexmusic: init at 5.67.0
-Date: Thu, 11 Sep 2025 09:50:38 +0000
-Message-ID: <441840.r3210341180@nixpkgs.nixlore.dev>
-In-Reply-To: <441840@nixpkgs.nixlore.dev>
-References: <441840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qttools: add desktop files for GUI tools
+Date: Thu, 11 Sep 2025 09:51:56 +0000
+Message-ID: <441994.c3279608157@nixpkgs.nixlore.dev>
+In-Reply-To: <441994@nixpkgs.nixlore.dev>
+References: <441994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441840#pullrequestreview-3210341180
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441994#issuecomment-3279608157
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Should we just wait for the next upstream release?
