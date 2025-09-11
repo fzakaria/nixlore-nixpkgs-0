@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.specfile: 0.36.0 -> 0.37.0
-Date: Thu, 11 Sep 2025 17:43:58 +0000
-Message-ID: <442110.c3282045592@nixpkgs.nixlore.dev>
-In-Reply-To: <442110@nixpkgs.nixlore.dev>
-References: <442110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyworxcloud: 4.1.46 -> 5.0.0
+Date: Thu, 11 Sep 2025 17:44:23 +0000
+Message-ID: <442111.c3282046853@nixpkgs.nixlore.dev>
+In-Reply-To: <442111@nixpkgs.nixlore.dev>
+References: <442111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442110#issuecomment-3282045592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442111#issuecomment-3282046853
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 442110`
-Commit: `2ebfb630e187ee600c9eb917100684ae3d9693ab`
+Command: `nixpkgs-review pr 442111`
+Commit: `c0c80a7cfbb836a75132c6b1876c3c805c2f713f`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 4 packages built:
 
-- pyprojectize
-- pyprojectize.dist
-- python312Packages.specfile
-- python312Packages.specfile.dist
-- python313Packages.specfile
-- python313Packages.specfile.dist
+- python312Packages.pyworxcloud
+- python312Packages.pyworxcloud.dist
+- python313Packages.pyworxcloud
+- python313Packages.pyworxcloud.dist
