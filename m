@@ -1,16 +1,27 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] uradvd: init at 0-unstable-2025-08-16
-Date: Thu, 11 Sep 2025 12:38:46 +0000
-Message-ID: <441481.c3280431178@nixpkgs.nixlore.dev>
-In-Reply-To: <441481@nixpkgs.nixlore.dev>
-References: <441481@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 12:44:38 +0000
+Message-ID: <441481.rc2340673269@nixpkgs.nixlore.dev>
+In-Reply-To: <441481.patch.0ebca7541f59@nixpkgs.nixlore.dev>
+References: <441481@nixpkgs.nixlore.dev> <441481.patch.0ebca7541f59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441481#issuecomment-3280431178
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441481#discussion_r2340673269
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I improve on the install phase?
-There is no make install in the project, but can I mark the artifact I'm interested in installing differently than overwriting the whole phase?
+> diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation {
+```
