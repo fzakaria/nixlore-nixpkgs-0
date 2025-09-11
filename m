@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-alertmanager-receiver: 2025.9.3 -> 2025.9.10
-Date: Thu, 11 Sep 2025 23:48:51 +0000
-Message-ID: <442235.patch.022139ba9621@nixpkgs.nixlore.dev>
-In-Reply-To: <442235@nixpkgs.nixlore.dev>
-References: <442235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: 32.0 -> 32.1
+Date: Thu, 11 Sep 2025 23:48:53 +0000
+Message-ID: <442183.c3282996981@nixpkgs.nixlore.dev>
+In-Reply-To: <442183@nixpkgs.nixlore.dev>
+References: <442183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442235/commits/022139ba9621d3a6b64c4a85e6c8a8397e02203d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442183#issuecomment-3282996981
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-index f774c1a0e6f0..ef2959bba858 100644
---- a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-+++ b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "matrix-alertmanager-receiver";
--  version = "2025.9.3";
-+  version = "2025.9.10";
- 
-   src = fetchFromGitHub {
-     owner = "metio";
-     repo = "matrix-alertmanager-receiver";
-     tag = finalAttrs.version;
--    hash = "sha256-RCWQNUZ8ZsGzsjTyqyr2O814qqV6eTumvLU6tvwi7vU=";
-+    hash = "sha256-8oi/CeoIiv+yIkYqHXIivrd9iC3PfXbB+cELlKABafQ=";
-   };
- 
--  vendorHash = "sha256-xkRL0Cq7vXG3dQeyw0IK74xwRiyC89hvB/2BEGQHCN0=";
-+  vendorHash = "sha256-zYcc2Gtdrh0xgHc/Bj+XQovlazlHpv7Rm+3lbw1ry1g=";
- 
-   env.CGO_ENABLED = "0";
- 
+Looks like a small release, shall we add some reverse dependencies into passthru as smoketests?
