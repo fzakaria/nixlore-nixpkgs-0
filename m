@@ -1,55 +1,91 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.biocframe: init at 0.6.3
-Date: Thu, 11 Sep 2025 19:35:56 +0000
-Message-ID: <442161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.biocframe: init at 0.6.3
+Date: Thu, 11 Sep 2025 19:35:57 +0000
+Message-ID: <442161.patch.15230368f8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <442161@nixpkgs.nixlore.dev>
+References: <442161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442161/commits/15230368f8b5c6c97676add68a1410f913a7335e
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `biocframe`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/biocframe/default.nix      | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/biocframe/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442161
-base-commit: dc2b24b801fc5beb215bc29bfa3dbcbe67d78831
+diff --git a/pkgs/development/python-modules/biocframe/default.nix b/pkgs/development/python-modules/biocframe/default.nix
+new file mode 100644
+index 000000000000..bb6f77f0d68c
+--- /dev/null
++++ b/pkgs/development/python-modules/biocframe/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  pytest-cov-stub,
++  setuptools,
++  setuptools-scm,
++  biocutils,
++  numpy,
++  polars,
++  pandas,
++}:
++
++buildPythonPackage rec {
++  pname = "biocframe";
++  version = "0.6.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "BiocPy";
++    repo = "BiocFrame";
++    tag = "${version}";
++    hash = "sha256-HeXQEVDGrr/oEGqLcKgq2RLDA58sbYtc2O6oEdFxrIw=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    biocutils
++    numpy
++  ];
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++    pandas
++    polars
++  ];
++
++  pythonImportsCheck = [ "biocframe" ];
++
++  meta = {
++    description = "Bioconductor-like data frames";
++    homepage = "https://github.com/BiocPy/BiocFrame";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ b-rodrigues ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dac11ca3e051..b58e465f6bd1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1917,6 +1917,8 @@ self: super: with self; {
+ 
+   binsync = callPackage ../development/python-modules/binsync { };
+ 
++  biocframe = callPackage ../development/python-modules/biocframe { };
++
+   biocutils = callPackage ../development/python-modules/biocutils { };
+ 
+   biom-format = callPackage ../development/python-modules/biom-format { };
