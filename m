@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] questdb: 9.0.2 -> 9.0.3
-Date: Thu, 11 Sep 2025 13:40:46 +0000
-Message-ID: <440209.merged.1757598046@nixpkgs.nixlore.dev>
-In-Reply-To: <440209@nixpkgs.nixlore.dev>
-References: <440209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: 1.20.0 -> 1.22.0, opentelemetry-proto: 1.5.0 -> 1.7.0
+Date: Thu, 11 Sep 2025 14:16:25 +0000
+Message-ID: <440194.merged.1757600185@nixpkgs.nixlore.dev>
+In-Reply-To: <440194@nixpkgs.nixlore.dev>
+References: <440194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440209
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440194
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 029fa6f5f94de3adb1044d4505189a7fadfe6402.
+Merged into master as 825493281b9ff9876541dee675a18f81942eafeb.
