@@ -1,28 +1,30 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lldap-bootstrap: init 0.6.2, lldap: add ensure options
-Date: Mon, 08 Sep 2025 09:46:31 +0000
-Message-ID: <425923.c3265472050@nixpkgs.nixlore.dev>
-In-Reply-To: <425923@nixpkgs.nixlore.dev>
-References: <425923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.click: 8.1.8 -> 8.2.1
+Date: Thu, 11 Sep 2025 22:55:11 +0000
+Message-ID: <425929.c3282881552@nixpkgs.nixlore.dev>
+In-Reply-To: <425929@nixpkgs.nixlore.dev>
+References: <425929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425923#issuecomment-3265472050
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425929#issuecomment-3282881552
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas What do you think of the following behavior. It's not perfect but I think it's the best backwards compatible solution to still expose the bootstrap script while not allowing the user to inadvertently shoot themselves in the foot.
+The lack of click update breaks pynitrokey which updated click in https://github.com/Nitrokey/pynitrokey/commit/0c2c04070d70dee0b5afd105a0ed8db05ecfe0be:
+```
+Traceback (most recent call last):
+  File "/nix/store/lckzgm3zcakb8cn59bhkm8gqc4c0klw5-python3.13-pynitrokey-0.10.0/bin/.nitropy-wrapped", line 6, in <module>
+    from pynitrokey.cli import main
+  File "/nix/store/lckzgm3zcakb8cn59bhkm8gqc4c0klw5-python3.13-pynitrokey-0.10.0/lib/python3.13/site-packages/pynitrokey/cli/__init__.py", line 18, in <module>
+    from pynitrokey.cli.nethsm import nethsm
+  File "/nix/store/lckzgm3zcakb8cn59bhkm8gqc4c0klw5-python3.13-pynitrokey-0.10.0/lib/python3.13/site-packages/pynitrokey/cli/nethsm.py", line 30, in <module>
+    def make_enum_type(enum_cls: EnumMeta) -> click.Choice[Enum]:
+                                              ~~~~~~~~~~~~^^^^^^
+TypeError: type 'Choice' is not subscriptable
+```
+We should either update click or revert 34f9c7ae4fe62935c8480b30ea899d0aee27738b.
+cc @panicgh
 
-1. Move everything under `services.lldap.declarative`.
-1. Have a `declarative.users.enable` and `declarative.groups.enable` boolean options defaulting to `false`.
-1. Have a `declarative.users.mutable` and `declarative.groups.mutable` boolean options defaulting to `false`.
-1. Move the `ensure*` options under respectively `declarative.users.users`, `declarative.groups.groups`, `declarative.users.extraFields` and `declarative.groups.extraGroups`.
-
-The behavior would be the same and independent for `users` and `groups`. Let's take `groups` as example:
-
-If `declarative.groups.enable` is `false` (the default), the evaluation fails if any of `declarative.groups.mutable`, `declarative.groups.groups` or `declarative.groups.extraFields` are not set to their respective default values. The error explains that setting those options can lead to lost data and if the user is sure they want that, they can set the `.enable` option to `true`.
-
-If `declarative.groups.enable` is `true`, then we let them use the `declarative.groups.*` options.
-
-The `declarative.groups.mutable` is the option used if they want both imperative and declarative groups to co-exist. It's the option choosing if groups not managed declaratively should be deleted or not.
+EDIT: Oops, how did I overlook the issue linked right above this? Sorry!
