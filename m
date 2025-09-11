@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
-Date: Thu, 11 Sep 2025 19:21:30 +0000
-Message-ID: <442035.merged.1757618490@nixpkgs.nixlore.dev>
-In-Reply-To: <442035@nixpkgs.nixlore.dev>
-References: <442035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-text-splitters: 0.3.9 -> 0.3.11
+Date: Thu, 11 Sep 2025 19:21:53 +0000
+Message-ID: <441625.c3282338022@nixpkgs.nixlore.dev>
+In-Reply-To: <441625@nixpkgs.nixlore.dev>
+References: <441625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441625#issuecomment-3282338022
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 970b80151416aa1a7a6b2bfa8c898f2392623cd7.
+@phanirithvij  thank you!
