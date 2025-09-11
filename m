@@ -1,17 +1,34 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
-Date: Thu, 11 Sep 2025 18:13:55 +0000
-Message-ID: <442035.c3282130539@nixpkgs.nixlore.dev>
-In-Reply-To: <442035@nixpkgs.nixlore.dev>
-References: <442035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dysk: mark supported on platforms.darwin
+Date: Thu, 11 Sep 2025 18:15:36 +0000
+Message-ID: <441618.c3282136005@nixpkgs.nixlore.dev>
+In-Reply-To: <441618@nixpkgs.nixlore.dev>
+References: <441618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#issuecomment-3282130539
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441618#issuecomment-3282136005
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's put it this way: We could *pretend* to not do IFD in the CI case, because we serialize the steps there anyway (not much difference to what happens in the IFD case, actually, because we have multiple eval / build steps alternating, too). But it's hard, without rewriting the diff + compare parts to not rely on nix code, to avoid IFD for the local evaluation.
+## `nixpkgs-review` result
 
-I don't think it's worthy or relevant goal either. IFD is perfectly fine here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441618`
+Commit: `4178c866077657a19552a30b219f3638c8568e49`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dysk
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dysk
