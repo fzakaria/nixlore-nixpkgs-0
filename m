@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
-Date: Thu, 11 Sep 2025 18:29:07 +0000
-Message-ID: <442017.c3282177214@nixpkgs.nixlore.dev>
-In-Reply-To: <442017@nixpkgs.nixlore.dev>
-References: <442017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.options.optionAttrSetToDocList: add `visible = "transparent"`
+Date: Thu, 11 Sep 2025 18:29:43 +0000
+Message-ID: <441782.merged.1757615383@nixpkgs.nixlore.dev>
+In-Reply-To: <441782@nixpkgs.nixlore.dev>
+References: <441782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-3282177214
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441782
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--GNinja
-@ofborg build aws-lc
-@ofborg build bencode
+Merged into master as 0bdb5c1be2293c66d139bfe6714c509c88412779.
