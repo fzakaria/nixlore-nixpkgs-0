@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] uvwasi: 0.0.21 -> 0.0.23
-Date: Thu, 11 Sep 2025 11:27:40 +0000
-Message-ID: <440604.merged.1757590060@nixpkgs.nixlore.dev>
-In-Reply-To: <440604@nixpkgs.nixlore.dev>
-References: <440604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] EDHM-UI: init at 3.0.46
+Date: Thu, 11 Sep 2025 14:55:30 +0000
+Message-ID: <440557.rc2341281042@nixpkgs.nixlore.dev>
+In-Reply-To: <440557.patch.4dba58270443@nixpkgs.nixlore.dev>
+References: <440557@nixpkgs.nixlore.dev> <440557.patch.4dba58270443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440604
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440557#discussion_r2341281042
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 0ef228213045d2cdb5a169a95d63ded38670b293.
+> diff --git a/pkgs/by-name/ed/edhm-ui/package.nix b/pkgs/by-name/ed/edhm-ui/package.nix
+> @@ -0,0 +1,222 @@
+> [...]
+> +    xorg.libXfixes
+> +    xorg.libXi
+> +    xorg.libXrandr
+> +    xorg.libXrender
+> +    xorg.libXtst
+> +    xorg.libxcb
+> +    xorg.libxshmfence
+> +  ];
+
+Finally: Can you deduplcate these? They should only have to be in either buildInputs, or in runtimeDependencies. The difference is that buildInputs will be picked up by `DT_NEEDED` fields, while `runtimeDependencies` is for items that are not.
