@@ -1,15 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/murmur: Reverse order of allowed address families
-Date: Thu, 11 Sep 2025 11:24:30 +0000
-Message-ID: <441983.c3280060863@nixpkgs.nixlore.dev>
-In-Reply-To: <441983@nixpkgs.nixlore.dev>
-References: <441983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/k3s: use improved error reporting and assertions
+Date: Thu, 11 Sep 2025 11:25:38 +0000
+Message-ID: <441991.r3210878351@nixpkgs.nixlore.dev>
+In-Reply-To: <441991@nixpkgs.nixlore.dev>
+References: <441991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441983#issuecomment-3280060863
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441991#pullrequestreview-3210878351
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tnias Thank you for your review! Well, that's interesting. Let me take a look again and get back.
+Approved.
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
