@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "lopter" <lopter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crates-lsp: init at 0.4.2
-Date: Thu, 11 Sep 2025 19:01:26 +0000
-Message-ID: <442055.r3213263186@nixpkgs.nixlore.dev>
-In-Reply-To: <442055@nixpkgs.nixlore.dev>
-References: <442055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/syncthing: add api key option and fix `override{Folder,Device}s` handling
+Date: Thu, 11 Sep 2025 19:05:36 +0000
+Message-ID: <441818.c3282286046@nixpkgs.nixlore.dev>
+In-Reply-To: <441818@nixpkgs.nixlore.dev>
+References: <441818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442055#pullrequestreview-3213263186
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441818#issuecomment-3282286046
+X-GitHub-Login: lopter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+cc @isabelroses
