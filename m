@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.132 -> 0.0.135
-Date: Thu, 11 Sep 2025 11:47:13 +0000
-Message-ID: <442013.merged.1757591233@nixpkgs.nixlore.dev>
-In-Reply-To: <442013@nixpkgs.nixlore.dev>
-References: <442013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kernel updates for 2025-09-09
+Date: Thu, 11 Sep 2025 11:47:22 +0000
+Message-ID: <441608.c3280170889@nixpkgs.nixlore.dev>
+In-Reply-To: <441608@nixpkgs.nixlore.dev>
+References: <441608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442013
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441608#issuecomment-3280170889
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe89979ad5e8fd233ae0aac0e7e56f465945ae70.
+I tried an independent build of `linux_5_10` on 25.05 (x86_64), and it really does fail with
+```
+FAILED unresolved symbol filp_close
+```
+
+EDIT: I tested on 25.05, because on nixpkgs master this issue appeared closely to merging a staging-next iteration...
