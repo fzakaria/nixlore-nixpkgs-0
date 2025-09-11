@@ -1,32 +1,30 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/gr/grott/package.nix
-Date: Thu, 11 Sep 2025 02:03:40 +0000
-Message-ID: <441941.patch.5a25af257f29@nixpkgs.nixlore.dev>
-In-Reply-To: <441941@nixpkgs.nixlore.dev>
-References: <441941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: reference allowGoReference from finalAttrs
+Date: Thu, 11 Sep 2025 02:04:21 +0000
+Message-ID: <441836.c3277106888@nixpkgs.nixlore.dev>
+In-Reply-To: <441836@nixpkgs.nixlore.dev>
+References: <441836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441941/commits/5a25af257f297c309ee767b395c779cae1daffe7
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441836#issuecomment-3277106888
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: qzylinra <225773816+qzylinra@users.noreply.github.com>
----
- pkgs/by-name/gr/grott/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> [!note]
+> To reduce rebuilds, I got the following nixpkgs-review using `nixpkgs-review rev HEAD --branch $(git merge-base origin/master origin/staging)`
 
-diff --git a/pkgs/by-name/gr/grott/package.nix b/pkgs/by-name/gr/grott/package.nix
-index 7c026ac72ff9..e31379480e03 100644
---- a/pkgs/by-name/gr/grott/package.nix
-+++ b/pkgs/by-name/gr/grott/package.nix
-@@ -6,7 +6,7 @@
- }:
- let
-   version = "2.8.3";
--  versionSuffix = "-master";
-+  versionSuffix = "-unstable-2025-05-27";
- in
- python3Packages.buildPythonApplication {
-   pname = "grott";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package u-root-cmds`
+Commit: `1fa17f4fa34ff00147ac23dd0679b456646987c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- u-root-cmds
