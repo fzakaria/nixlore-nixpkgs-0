@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pitivi: Unable to install using "sudo nixos-rebuild switch"
-Date: Thu, 11 Sep 2025 04:02:48 +0000
-Message-ID: <441923.c3277333195@nixpkgs.nixlore.dev>
-In-Reply-To: <441923@nixpkgs.nixlore.dev>
-References: <441923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.50.1 -> 0.51.0
+Date: Thu, 11 Sep 2025 04:06:04 +0000
+Message-ID: <441803.merged.1757563564@nixpkgs.nixlore.dev>
+In-Reply-To: <441803@nixpkgs.nixlore.dev>
+References: <441803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441923#issuecomment-3277333195
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441803
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That just means you're building the package locally and possibly running out of memory (or your drive is failing).
-
-But you also shouldn't be building it locally. The issue is you're running 24.11 and you should've upgraded back in June to 25.05.
+Merged into master as d691259b2f4858009210bebaefbe1794773dc0af.
