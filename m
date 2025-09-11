@@ -1,58 +1,59 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
-Date: Thu, 11 Sep 2025 14:17:13 +0000
-Message-ID: <442035.rc2341096830@nixpkgs.nixlore.dev>
-In-Reply-To: <442035.rc2340939704@nixpkgs.nixlore.dev>
-References: <442035@nixpkgs.nixlore.dev> <442035.rc2340939704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tcpreplay: Fix build after splitting libpcap to multiple outputs
+Date: Thu, 11 Sep 2025 14:20:39 +0000
+Message-ID: <442048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#discussion_r2341096830
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442048
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-> @@ -13,7 +13,7 @@
->    byName ? false,
->  }:
->  let
-> -  combined = builtins.storePath combinedDir;
-> +  combined = if lib.isPath combinedDir then builtins.storePath combinedDir else combinedDir;
+This fixes recent [build failure](https://hydra.nixos.org/build/307008719).
 
-I guess I'm misunderstanding something here.
+Configure file of tcpreplay expects that libpcap header files and libraries share the same prefix. Since commit [1] (#429972) this is no longer true so we have to patch the configure script.
 
-`./baseline` will be a path, but it is unlikely to be a store path unless the CWD is in the store:
-```
-$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: baseline'
-/home/matt/baseline
+[1]: https://github.com/NixOS/nixpkgs/pull/429972/commits/da89a2d075f2279a09585c1b217b8f7382817339
 
-$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: builtins.isPath baseline'
-true
+## Things done
 
-$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: builtins.storePath baseline'
-error:
-       … while calling the 'storePath' builtin
-         at «string»:1:13:
-            1| {baseline}: builtins.storePath baseline
-             |             ^
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-       error: path '/home/matt/baseline' is not in the Nix store
-```
-It is another thing to say `./baseline` may be a symlink that resolves to a store path - is that what you mean when you say it is assumed to be a store path?
-```
-$ nix-build '<nixpkgs>' -A hello --out-link baseline
-/nix/store/s9p0adfpzarzfa5kcnqhwargfwiq8qmj-hello-2.12.2
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: baseline'
-/home/matt/baseline
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: builtins.isPath baseline'
-true
+---
 
-$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: builtins.storePath baseline'
-"/nix/store/s9p0adfpzarzfa5kcnqhwargfwiq8qmj-hello-2.12.2"
-```
-> We don't have any use-case for non-store paths here.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Then I don't understand what the `else` branch is for. Should it throw?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442048
+base-commit: 40c7c335458e1a4a0a961f684d0395ff59a9b8ac
