@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluebubbles: pulling non-free dependencies without warning
-Date: Thu, 11 Sep 2025 21:29:49 +0000
-Message-ID: <441250.c3282700734@nixpkgs.nixlore.dev>
-In-Reply-To: <441250@nixpkgs.nixlore.dev>
-References: <441250@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: opencpn
+Date: Thu, 11 Sep 2025 23:57:41 +0000
+Message-ID: <441162.closed.1757635061@nixpkgs.nixlore.dev>
+In-Reply-To: <441162@nixpkgs.nixlore.dev>
+References: <441162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441250#issuecomment-3282700734
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441162
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am guessing `sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];` along with a license change to unfree.
+Closed.
