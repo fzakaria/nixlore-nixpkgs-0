@@ -1,17 +1,25 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaction: 2.1.2 -> 2.2.0
-Date: Thu, 11 Sep 2025 09:30:34 +0000
-Message-ID: <432101.c3279497605@nixpkgs.nixlore.dev>
-In-Reply-To: <432101@nixpkgs.nixlore.dev>
-References: <432101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: XDG Base Directory Specification environment variables
+Date: Thu, 11 Sep 2025 10:02:31 +0000
+Message-ID: <432111.rc2339915755@nixpkgs.nixlore.dev>
+In-Reply-To: <432111.patch.d2a37af6c736@nixpkgs.nixlore.dev>
+References: <432111@nixpkgs.nixlore.dev> <432111.patch.d2a37af6c736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432101#issuecomment-3279497605
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#discussion_r2339915755
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ppom0 Is there a specific reason why you're creating the update PRs yourself instead of waiting for [@r-ryantm](https://nix-community.github.io/nixpkgs-update/)? It looks to me like it [would have updated](https://r.ryantm.com/log/reaction/2025-08-09.log) the package one day later but didn't do so because your PR already existed. With the bot in the loop you'd be able to merge it yourself instead of waiting for someone else to merge it.
+> diff --git a/nixos/modules/config/xdg/directories.nix b/nixos/modules/config/xdg/directories.nix
+> @@ -0,0 +1,49 @@
+> +{ config, lib, ... }:
+> +{
+> +  meta = {
+> +    maintainers = lib.maintainers.sandarukasa ++ lib.teams.freedesktop.members;
 
-Thanks for reaction, btw!
+Sorry i didn't notice this one earlier. this should be the last thing
+```suggestion
+    maintainers = [ lib.maintainers.sandarukasa ] ++ lib.teams.freedesktop.members;
+```
