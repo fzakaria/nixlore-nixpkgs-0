@@ -1,25 +1,21 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-client: switch from qt5 to qt6
-Date: Thu, 11 Sep 2025 16:24:19 +0000
-Message-ID: <442070.c3281730274@nixpkgs.nixlore.dev>
-In-Reply-To: <442070@nixpkgs.nixlore.dev>
-References: <442070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify/darwin: add warning to check timestamp
+Date: Thu, 11 Sep 2025 16:25:06 +0000
+Message-ID: <442057.rc2341681736@nixpkgs.nixlore.dev>
+In-Reply-To: <442057.patch.e8f40168fbd0@nixpkgs.nixlore.dev>
+References: <442057@nixpkgs.nixlore.dev> <442057.patch.e8f40168fbd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442070#issuecomment-3281730274
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442057#discussion_r2341681736
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Segfaults on trying to add an SSO account.
-> 
-> ```
-> Thread 1 ".seafile-applet" hit Breakpoint 1.12, QMessageLogger::fatal (this=this@entry=0x7ffffffec9f0, 
->     msg=msg@entry=0x7fffe5d1f0c8 "Cannot mix incompatible Qt library (%d.%d.%d) with this library (%d.%d.%d)")
->     at /build/qtbase-everywhere-src-6.9.2/src/corelib/global/qlogging.cpp:879
-> ```
-> 
-> edit: backtrace at https://gist.github.com/melvyn2/152ea59cd32804f7a189699fff988d09
+> diff --git a/pkgs/by-name/sp/spotify/darwin.nix b/pkgs/by-name/sp/spotify/darwin.nix
+> @@ -17,7 +17,7 @@ stdenv.mkDerivation {
+>      if stdenv.hostPlatform.isAarch64 then
+>        (fetchurl {
+>          url = "https://web.archive.org/web/20250826093914/https://download.scdn.co/SpotifyARM64.dmg";
 
-Will try updating nixos to see if that's why it's pulling in an old qtsvg
+The URL is not always reliable. We probably should add a comment here asking maintainers and reviewers to check if the current timestamp (20250826093914) exists. Otherwise, it will redirect to the closest available version, which might change.
