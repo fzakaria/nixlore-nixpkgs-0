@@ -1,23 +1,57 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/{merge_group,pr}: fail status check explicitly
-Date: Thu, 11 Sep 2025 18:09:14 +0000
-Message-ID: <442118.rc2341959702@nixpkgs.nixlore.dev>
-In-Reply-To: <442118.rc2341950501@nixpkgs.nixlore.dev>
-References: <442118@nixpkgs.nixlore.dev> <442118.rc2341950501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scx.cscheds: patch build_bpftool meson script explicitly
+Date: Thu, 11 Sep 2025 18:10:30 +0000
+Message-ID: <442124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442118#discussion_r2341959702
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442124
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-> @@ -50,6 +52,6 @@ jobs:
->                // Do NOT change the name of this, otherwise the rule will not catch it anymore.
->                // This would prevent all PRs from merging.
->                context: 'no PR failures',
-> -              state: 'success',
-> +              state: JSON.parse(process.env.RESULTS).every(result => result == 'success') ? 'success' : 'error',
+Turns out `patchShebangs` wasn't doing its job properly. This was verified after running `patchShebangs ./meson-scripts` and then `cat ./meson-scripts/build_bpftool`.
 
-I'd rather do that when we get there. I like the failure mode of *not* doing it right now better: When we add such an `if` condition, merges will be prevented. We can *then* figure out what's the thing that we want to do in this case. If we silently proceed - we might not notice and accidentally merge stuff that we didn't intend to.
+Closes https://github.com/NixOS/nixpkgs/issues/441768
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442124
+base-commit: 40c7c335458e1a4a0a961f684d0395ff59a9b8ac
