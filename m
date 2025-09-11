@@ -1,51 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grott: init at 2.8.3
-Date: Thu, 11 Sep 2025 18:49:35 +0000
-Message-ID: <441941.rc2342052479@nixpkgs.nixlore.dev>
-In-Reply-To: <441941.rc2338728825@nixpkgs.nixlore.dev>
-References: <441941@nixpkgs.nixlore.dev> <441941.rc2338728825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crates-lsp: init at 0.4.2
+Date: Thu, 11 Sep 2025 18:49:53 +0000
+Message-ID: <442055.rc2342053026@nixpkgs.nixlore.dev>
+In-Reply-To: <442055.rc2341698629@nixpkgs.nixlore.dev>
+References: <442055@nixpkgs.nixlore.dev> <442055.rc2341698629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441941#discussion_r2342052479
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442055#discussion_r2342053026
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grott/package.nix b/pkgs/by-name/gr/grott/package.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/by-name/cr/crates-lsp/package.nix b/pkgs/by-name/cr/crates-lsp/package.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +  };
 > +
-> +  build-system = [
-> +    python3Packages.setuptools
-> +  ];
+> +  passthru.updateScript = nix-update-script { };
 > +
-> +  postPatch = ''
-> +    cat > pyproject.toml <<'EOF'
+> +  meta = {
+> +    description = " Language Server implementation for Cargo.toml ";
+> +    homepage = "https://github.com/MathiasPius/crates-lsp";
+> +    license = with lib.licenses; [ mit ];
+> +    # See Cargo.toml: workspaces.metadata.dist.targets
 
-Used like:
-
-SomeFile.txt:
-```text
-blah blah blah
-@thingy@
-blah blah blah
-@curl@
-```
-
-foo.nix:
-```nix
-{
-  replaceVars,
-  curl,
-}:
-  replaceVars ./SomeFile.txt { inherit curl; thingy = "bar"; }
-```
-output would be:
-```text
-blah blah blah
-bar
-blah blah blah
-/nix/store/vdl7fgasaimqnkr47xw8vq7alafv9zyx-curl-8.14.1-bin
-```
+it was a leftover from where i copied the package.nix
