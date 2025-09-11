@@ -1,59 +1,111 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] snapcast: 0.30.0 -> 0.32.3
-Date: Thu, 11 Sep 2025 17:07:34 +0000
-Message-ID: <442100.patch.c4e8b70c46a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] indilib, indi-3rdparty: 2.1.4 -> 2.1.5.1
+Date: Thu, 11 Sep 2025 17:07:35 +0000
+Message-ID: <442100.patch.1dcbcdea2527@nixpkgs.nixlore.dev>
 In-Reply-To: <442100@nixpkgs.nixlore.dev>
 References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/c4e8b70c46a804247632c90a1a04c7ec68396d4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/1dcbcdea2527bea14db0c4808a5fba8730336748
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/badaix/snapcast/releases/tag/v0.31.0
-https://github.com/badaix/snapcast/releases/tag/v0.32.0
-https://github.com/badaix/snapcast/releases/tag/v0.32.1
-https://github.com/badaix/snapcast/releases/tag/v0.32.2
-https://github.com/badaix/snapcast/releases/tag/v0.32.3
+Changelogs:
+https://github.com/indilib/indi/releases/tag/v2.1.5
+https://github.com/indilib/indi/releases/tag/v2.1.5.1
+https://github.com/indilib/indi-3rdparty/releases/tag/v2.1.5
+https://github.com/indilib/indi-3rdparty/releases/tag/v2.1.5.1
 ---
- pkgs/applications/audio/snapcast/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../science/astronomy/indilib/default.nix     |  4 +--
+ .../astronomy/indilib/indi-3rdparty.nix       | 28 +++++++++++++------
+ 2 files changed, 21 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/audio/snapcast/default.nix b/pkgs/applications/audio/snapcast/default.nix
-index 9ba36c4b6b5a..67733286cc53 100644
---- a/pkgs/applications/audio/snapcast/default.nix
-+++ b/pkgs/applications/audio/snapcast/default.nix
-@@ -8,6 +8,7 @@
-   asio,
-   avahi,
-   boost,
-+  expat,
-   flac,
-   libogg,
-   libvorbis,
-@@ -23,13 +24,13 @@
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+index f69b2931fe73..7b23f4a00e6f 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/default.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+@@ -22,13 +22,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "snapcast";
--  version = "0.30.0";
-+  version = "0.32.3";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "indilib";
+-  version = "2.1.4";
++  version = "2.1.5.1";
  
    src = fetchFromGitHub {
-     owner = "badaix";
-     repo = "snapcast";
-     rev = "v${version}";
--    hash = "sha256-EJgpZz4PnXfge0rkVH1F7cah+i9AvDJVSUVqL7qChDM=";
-+    hash = "sha256-pGON2Nh7GgcGvMUNI3nWstm5Q9R+VW9eEi4IE6KkFBo=";
+     owner = "indilib";
+     repo = "indi";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ceDuWnIeHTpXyQRXDEQxCDM1pdfz5rEDMyJIcCu6OaM=";
++    hash = "sha256-mbY3iDLRcQ+pis26u6pHzB43ureaKH7KYPkV0CwHU/E=";
    };
  
    nativeBuildInputs = [
-@@ -42,6 +43,7 @@ stdenv.mkDerivation rec {
-     boost
-     asio
-     avahi
-+    expat
-     flac
-     libogg
-     libvorbis
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
+index e7f5a5d6ba48..bf7716531095 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
+@@ -47,7 +47,7 @@ let
+     owner = "indilib";
+     repo = "indi-3rdparty";
+     rev = "v${indilib.version}";
+-    hash = "sha256-zd88QHYhqxAQlzozXZMKXCFWKYqvGsPHhNxmkdexOOE=";
++    hash = "sha256-+WBQdu1iWleHf6xC4SK69y505wqZ36IUM4xnh1fnc6s=";
+   };
+ 
+   buildIndi3rdParty =
+@@ -552,6 +552,14 @@ in
+   indi-astarbox = buildIndi3rdParty {
+     pname = "indi-astarbox";
+     buildInputs = [ indilib ];
++    # TODO patch already upstream, remove with version > 2.1.5.1
++    patches = [
++      (fetchpatch {
++        url = "https://github.com/indilib/indi-3rdparty/commit/c347000ec227a5ef98911aab34c7b08a91509cba.patch";
++        hash = "sha256-M3b4ySoGJRpfNmBaagjDaeEPKqwaVgRUWaQY626SGBI=";
++        stripLen = 1;
++      })
++    ];
+   };
+ 
+   indi-astroasis = buildIndi3rdParty {
+@@ -688,6 +696,7 @@ in
+   indi-fli = buildIndi3rdParty {
+     pname = "indi-fli";
+     buildInputs = [
++      libusb1
+       cfitsio
+       indilib
+       zlib
+@@ -705,6 +714,15 @@ in
+       glib
+       zlib
+     ];
++    # TODO patch already upstream, remove with version > 2.1.5.1
++    patches = [
++      (fetchpatch {
++        url = "https://github.com/indilib/indi-3rdparty/commit/c33c08b50093698e2aa73d73783d96f85df488a9.patch";
++        hash = "sha256-EQ2G9gTexf9FESCAR28f2cwzvH4TOAA8bvyJCxFv/E8=";
++        stripLen = 1;
++      })
++    ];
++
+   };
+ 
+   indi-gphoto = buildIndi3rdParty {
+@@ -972,14 +990,6 @@ in
+   indi-shelyak = buildIndi3rdParty {
+     pname = "indi-shelyak";
+     buildInputs = [ indilib ];
+-
+-    patches = [
+-      (fetchpatch {
+-        url = "https://github.com/indilib/indi-3rdparty/commit/db8106a9a03e0cfb700e02841d46f8b97b5513e0.patch";
+-        hash = "sha256-JJatmu/dxFEni6CdR6QUn7+EiPe18EwE7OmrCT8Nk2c=";
+-        stripLen = 1;
+-      })
+-    ];
+   };
+ 
+   indi-starbook = buildIndi3rdParty {
