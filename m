@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6.qttools: add desktop files for GUI tools
-Date: Thu, 11 Sep 2025 09:01:16 +0000
-Message-ID: <441994.closed.1757581276@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 09:01:18 +0000
+Message-ID: <441994.reopened.1757581278@nixpkgs.nixlore.dev>
 In-Reply-To: <441994@nixpkgs.nixlore.dev>
 References: <441994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
