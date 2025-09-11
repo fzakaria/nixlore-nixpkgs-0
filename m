@@ -1,49 +1,75 @@
-From: "Ayman Bagabas" <ayman.bagabas@gmail.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] perl540Packages.AuthenSASL: 2.1700 -> 2.1900
-Date: Thu, 11 Sep 2025 16:39:19 +0000
-Message-ID: <442086.patch.9aed8bc7ee4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.pybind11: catch -> catch2
+Date: Thu, 11 Sep 2025 16:39:20 +0000
+Message-ID: <442086.patch.4b6a7275c558@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/9aed8bc7ee4e7eada3e98167621f942980c85deb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/4b6a7275c5587c944486cc3379fb6277b363359f
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/432057
----
- pkgs/top-level/perl-packages.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+Upstream use catch2. When we provide catch,
+https://hydra.nixos.org/build/302959038/nixlog/1 says:
+```
+-- Catch not detected. Interpreter tests will be skipped.
+Install Catch headers manually or use `cmake -DDOWNLOAD_CATCH=ON` to fetch them automatically.
+```
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6a549277e486..fa425d494de3 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -2062,21 +2062,14 @@ with self;
+With this, we correctly get:
+```
+-- Building interpreter tests using Catch v2.13.10
+```
+
+And
+```
+All tests passed (1559 assertions in 17 test cases)
+```
+---
+ pkgs/development/python-modules/pybind11/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+index e4ba0f17a025..403e08f41e6c 100644
+--- a/pkgs/development/python-modules/pybind11/default.nix
++++ b/pkgs/development/python-modules/pybind11/default.nix
+@@ -10,7 +10,7 @@
+   boost,
+   eigen,
+   python,
+-  catch,
++  catch2,
+   numpy,
+   pytestCheckHook,
+   libxcrypt,
+@@ -59,6 +59,7 @@ buildPythonPackage rec {
  
-   AuthenSASL = buildPerlPackage {
-     pname = "Authen-SASL";
--    version = "2.1700";
-+    version = "2.1900";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/E/EH/EHUELS/Authen-SASL-2.1700.tar.gz";
--      hash = "sha256-uG1aV2uNOHruJPOfR6VK/RS7ZrCQA9tQZQAfHeA6js4=";
-+      url = "mirror://cpan/authors/id/E/EH/EHUELS/Authen-SASL-2.1900.tar.gz";
-+      hash = "sha256-vjUzpokbLmdxULR5waDUvxHIu+6+0+e466NAU+k5I7A=";
-     };
--    patches = [
--      (fetchurl {
--        name = "CVE-2025-40918.patch";
--        url = "https://security.metacpan.org/patches/A/Authen-SASL/2.1800/CVE-2025-40918-r1.patch";
--        hash = "sha256-2Mk6RoD7tI8V6YFV8gs08LLs0QeMJqwGz/eZ6zXBBpw=";
--      })
--    ];
-     propagatedBuildInputs = [
--      DigestHMAC
-       CryptURandom
-+      DigestHMAC
-     ];
-     meta = {
-       description = "SASL Authentication framework";
+   cmakeFlags = [
+     "-DBoost_INCLUDE_DIR=${lib.getDev boost}/include"
++    "-DCATCH_INCLUDE_DIR=${lib.getDev catch2}/include/catch2"
+     "-DEIGEN3_INCLUDE_DIR=${lib.getDev eigen}/include/eigen3"
+   ]
+   ++ lib.optionals (python.isPy3k && !stdenv.cc.isClang) [ "-DPYBIND11_CXX_STANDARD=-std=c++17" ];
+@@ -76,7 +77,7 @@ buildPythonPackage rec {
+   '';
+ 
+   nativeCheckInputs = [
+-    catch
++    catch2
+     numpy
+     pytestCheckHook
+   ];
+@@ -99,6 +100,10 @@ buildPythonPackage rec {
+     "test_cross_module_exception_translator"
+   ];
+ 
++  postInstallCheck = ''
++    make cpptest
++  '';
++
+   hardeningDisable = lib.optional stdenv.hostPlatform.isMusl "fortify";
+ 
+   meta = with lib; {
