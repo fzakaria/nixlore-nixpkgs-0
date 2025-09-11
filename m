@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-playwright: 0.7.0 -> 0.7.1
-Date: Thu, 11 Sep 2025 20:04:07 +0000
-Message-ID: <442061.merged.1757621047@nixpkgs.nixlore.dev>
-In-Reply-To: <442061@nixpkgs.nixlore.dev>
-References: <442061@nixpkgs.nixlore.dev>
+Subject: Re: anyrun: version 25.9.0 - no search results, plugins don't load
+Date: Thu, 11 Sep 2025 20:05:13 +0000
+Message-ID: <442137.c3282457461@nixpkgs.nixlore.dev>
+In-Reply-To: <442137@nixpkgs.nixlore.dev>
+References: <442137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442061
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442137#issuecomment-3282457461
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67fc789f9946e23754402446454510d121834067.
+Why is that suddenly necessary, and why do the examples not reflect this?
+It's in the same package, anyrun should be able to find it (and did find it until a week ago).
