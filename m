@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-embeddings-gemini: 0.4.0 -> 0.4.1
-Date: Thu, 11 Sep 2025 12:54:25 +0000
-Message-ID: <442028.patch.6157f6fd44bc@nixpkgs.nixlore.dev>
-In-Reply-To: <442028@nixpkgs.nixlore.dev>
-References: <442028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jiratui: init at 1.1.0
+Date: Thu, 11 Sep 2025 12:54:32 +0000
+Message-ID: <442025.rc2340719443@nixpkgs.nixlore.dev>
+In-Reply-To: <442025.patch.5c877f727e1e@nixpkgs.nixlore.dev>
+References: <442025@nixpkgs.nixlore.dev> <442025.patch.5c877f727e1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442028/commits/6157f6fd44bcf2cd825913e531f2d4ea02398e5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442025#discussion_r2340719443
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-embeddings-gemini/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ji/jiratui/package.nix b/pkgs/by-name/ji/jiratui/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    "click"
+> +  ];
+> +
+> +  meta = {
+> +    description = "A Textual User Interface for interacting with Atlassian Jira from your shell";
+> +    homepage = "https://github.com/whyisdifficult/jiratui";
+> +    license = lib.licenses.mit;
+> +  };
 
-diff --git a/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix b/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix
-index 8d09ffdb7126..03db0458f22b 100644
---- a/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix
-+++ b/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-embeddings-gemini";
--  version = "0.4.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_embeddings_gemini";
-     inherit version;
--    hash = "sha256-Cyy89LP4B+J4fbMQmyZyH3VrRSnX7A0U6zGIvS0xPqw=";
-+    hash = "sha256-XkFXYdaRr1i0Ez5GLkxIGIJZcR/hCS2mB2t5jWRUUs0=";
-   };
- 
-   pythonRelaxDeps = [ "google-generativeai" ];
+need maintainer
