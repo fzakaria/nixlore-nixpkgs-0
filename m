@@ -1,39 +1,52 @@
 From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] k3s: use substituteInPlace for killall script
-Date: Thu, 11 Sep 2025 08:04:58 +0000
-Message-ID: <441991.patch.26b75c8f52ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] k3s: use inherit for passthru attributes
+Date: Thu, 11 Sep 2025 08:04:59 +0000
+Message-ID: <441991.patch.689e246b9134@nixpkgs.nixlore.dev>
 In-Reply-To: <441991@nixpkgs.nixlore.dev>
 References: <441991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441991/commits/26b75c8f52aca8dc35e0f313c3a8392bd358057b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441991/commits/689e246b9134a5d54c6ae814f2e622cb97da886c
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/k3s/builder.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ .../networking/cluster/k3s/builder.nix           | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
-index 6bc8e1344881..123747a881be 100644
+index 123747a881be..41dcb8722d34 100644
 --- a/pkgs/applications/networking/cluster/k3s/builder.nix
 +++ b/pkgs/applications/networking/cluster/k3s/builder.nix
-@@ -201,13 +201,9 @@ let
-     sed --quiet '/# --- run the install process --/q;p' ${k3sRepo}/install.sh > install.sh
+@@ -449,12 +449,15 @@ buildGoModule (finalAttrs: {
+   versionCheckProgramArg = "--version";
  
-     # Let killall expect "containerd-shim" in the Nix store
--    to_replace="/data/\[\^/\]\*/bin/containerd-shim"
--    replacement="/nix/store/.*k3s-containerd.*/bin/containerd-shim"
--    changes=$(sed -i "s|$to_replace|$replacement| w /dev/stdout" install.sh)
--    if [ -z "$changes" ]; then
--      echo "failed to replace \"$to_replace\" in k3s installer script (install.sh)"
--      exit 1
--    fi
-+    substituteInPlace install.sh \
-+      --replace-fail '/data/[^/]*/bin/containerd-shim' \
-+        '/nix/store/.*k3s-containerd.*/bin/containerd-shim'
- 
-     remove_matching_line() {
-       line_to_delete=$(grep -n "$1" install.sh | cut -d : -f 1 || true)
+   passthru = {
+-    inherit airgap-images;
+-    k3sCNIPlugins = k3sCNIPlugins;
+-    k3sContainerd = k3sContainerd;
+-    k3sRepo = k3sRepo;
+-    k3sRoot = k3sRoot;
+-    k3sBundle = k3sBundle;
++    inherit
++      airgap-images
++      k3sCNIPlugins
++      k3sContainerd
++      k3sRepo
++      k3sRoot
++      k3sBundle
++      updateScript
++      ;
+     tests =
+       let
+         mkTests =
+@@ -465,7 +468,6 @@ buildGoModule (finalAttrs: {
+           lib.mapAttrs (name: value: nixosTests.k3s.${name}.${k3s_version}) nixosTests.k3s;
+       in
+       mkTests k3sVersion;
+-    updateScript = updateScript;
+     imagesList = throw "k3s.imagesList was removed";
+     airgapImages = throw "k3s.airgapImages was renamed to k3s.airgap-images";
+     airgapImagesAmd64 = throw "k3s.airgapImagesAmd64 was renamed to k3s.airgap-images-amd64-tar-zst";
