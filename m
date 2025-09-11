@@ -1,40 +1,19 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gparted: replace `util-linux` with `util-linuxMinimal`
-Date: Thu, 11 Sep 2025 06:30:59 +0000
-Message-ID: <441979.patch.593da79d490d@nixpkgs.nixlore.dev>
-In-Reply-To: <441979@nixpkgs.nixlore.dev>
-References: <441979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yed: 3.25 -> 3.25.1
+Date: Thu, 11 Sep 2025 06:31:08 +0000
+Message-ID: <441971.c3278412055@nixpkgs.nixlore.dev>
+In-Reply-To: <441971@nixpkgs.nixlore.dev>
+References: <441971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441979/commits/593da79d490dd64d8bd419a028f881071575b3ad
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441971#issuecomment-3278412055
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gparted/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> * disabled automatic updates as we need to use web.archive.org links
 
-diff --git a/pkgs/by-name/gp/gparted/package.nix b/pkgs/by-name/gp/gparted/package.nix
-index 1a59a4a8044c..37948bc4807a 100644
---- a/pkgs/by-name/gp/gparted/package.nix
-+++ b/pkgs/by-name/gp/gparted/package.nix
-@@ -16,7 +16,7 @@
-   gpart,
-   hdparm,
-   procps,
--  util-linux,
-+  util-linuxMinimal,
-   polkit,
-   wrapGAppsHook3,
-   replaceVars,
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-          lib.makeBinPath [
-            gpart
-            hdparm
--           util-linux
-+           util-linuxMinimal
-            procps
-            coreutils
-            gnused
+Why?
+
+Because when I go to the website of the product, I am offered a download for the 3.25.1 version...
