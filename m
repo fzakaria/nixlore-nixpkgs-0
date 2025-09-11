@@ -1,73 +1,158 @@
-From: "winston" <hey@winston.sh>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] ncurses: make `separateDebugInfo` work without broken symlinks
-Date: Thu, 11 Sep 2025 16:38:03 +0000
-Message-ID: <442086.patch.beae49d68ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nlohmann_json: 3.11.3 -> 3.12.0
+Date: Thu, 11 Sep 2025 16:38:04 +0000
+Message-ID: <442086.patch.a250e2a6717e@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/beae49d68ca4bc73fa381eaf0653255a195f0eb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/a250e2a6717e5c68d0a574cecda83275f3419e07
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://github.com/nlohmann/json/releases/tag/v3.12.0
 ---
- pkgs/development/libraries/ncurses/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../make-tests-build-clang-19.diff            | 98 -------------------
+ pkgs/by-name/nl/nlohmann_json/package.nix     | 12 +--
+ 2 files changed, 4 insertions(+), 106 deletions(-)
+ delete mode 100644 pkgs/by-name/nl/nlohmann_json/make-tests-build-clang-19.diff
 
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index bcd3314b515f..16ee5939891d 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "man"
-   ];
-   setOutputFlags = false; # some aren't supported
-+  separateDebugInfo = false;
+diff --git a/pkgs/by-name/nl/nlohmann_json/make-tests-build-clang-19.diff b/pkgs/by-name/nl/nlohmann_json/make-tests-build-clang-19.diff
+deleted file mode 100644
+index ceb869251469..000000000000
+--- a/pkgs/by-name/nl/nlohmann_json/make-tests-build-clang-19.diff
++++ /dev/null
+@@ -1,98 +0,0 @@
+-diff --git a/tests/src/unit-bson.cpp b/tests/src/unit-bson.cpp
+-index 13216f2..fdfc350 100644
+---- a/tests/src/unit-bson.cpp
+-+++ b/tests/src/unit-bson.cpp
+-@@ -621,7 +621,7 @@ TEST_CASE("BSON input/output_adapters")
+-     {
+-         SECTION("std::ostringstream")
+-         {
+--            std::basic_ostringstream<std::uint8_t> ss;
+-+            std::basic_ostringstream<char> ss;
+-             json::to_bson(json_representation, ss);
+-             json j3 = json::from_bson(ss.str());
+-             CHECK(json_representation == j3);
+-diff --git a/tests/src/unit-cbor.cpp b/tests/src/unit-cbor.cpp
+-index be94d2f..2b396b7 100644
+---- a/tests/src/unit-cbor.cpp
+-+++ b/tests/src/unit-cbor.cpp
+-@@ -1881,7 +1881,7 @@ TEST_CASE("single CBOR roundtrip")
+-         {
+-             SECTION("std::ostringstream")
+-             {
+--                std::basic_ostringstream<std::uint8_t> ss;
+-+                std::basic_ostringstream<char> ss;
+-                 json::to_cbor(j1, ss);
+-                 json j3 = json::from_cbor(ss.str());
+-                 CHECK(j1 == j3);
+-diff --git a/tests/src/unit-deserialization.cpp b/tests/src/unit-deserialization.cpp
+-index 3bc161f..e4918b0 100644
+---- a/tests/src/unit-deserialization.cpp
+-+++ b/tests/src/unit-deserialization.cpp
+-@@ -1131,13 +1131,11 @@ TEST_CASE("deserialization")
+-     }
+- }
+- 
+-+
+- TEST_CASE_TEMPLATE("deserialization of different character types (ASCII)", T,
+--                   char, unsigned char, signed char,
+-+                   char,
+-                    wchar_t,
+--                   char16_t, char32_t,
+--                   std::uint8_t, std::int8_t,
+--                   std::int16_t, std::uint16_t,
+--                   std::int32_t, std::uint32_t)
+-+                   char16_t, char32_t)
+- {
+-     std::vector<T> const v = {'t', 'r', 'u', 'e'};
+-     CHECK(json::parse(v) == json(true));
+-@@ -1163,7 +1161,7 @@ TEST_CASE_TEMPLATE("deserialization of different character types (UTF-8)", T,
+- }
+- 
+- TEST_CASE_TEMPLATE("deserialization of different character types (UTF-16)", T,
+--                   char16_t, std::uint16_t)
+-+                   char16_t)
+- {
+-     // a star emoji
+-     std::vector<T> const v = {static_cast<T>('"'), static_cast<T>(0x2b50), static_cast<T>(0xfe0f), static_cast<T>('"')};
+-@@ -1176,7 +1174,7 @@ TEST_CASE_TEMPLATE("deserialization of different character types (UTF-16)", T,
+- }
+- 
+- TEST_CASE_TEMPLATE("deserialization of different character types (UTF-32)", T,
+--                   char32_t, std::uint32_t)
+-+                   char32_t)
+- {
+-     // a star emoji
+-     std::vector<T> const v = {static_cast<T>('"'), static_cast<T>(0x2b50), static_cast<T>(0xfe0f), static_cast<T>('"')};
+-diff --git a/tests/src/unit-msgpack.cpp b/tests/src/unit-msgpack.cpp
+-index 61162af..cfbb1fa 100644
+---- a/tests/src/unit-msgpack.cpp
+-+++ b/tests/src/unit-msgpack.cpp
+-@@ -1604,7 +1604,7 @@ TEST_CASE("single MessagePack roundtrip")
+-         {
+-             SECTION("std::ostringstream")
+-             {
+--                std::basic_ostringstream<std::uint8_t> ss;
+-+                std::basic_ostringstream<char> ss;
+-                 json::to_msgpack(j1, ss);
+-                 json j3 = json::from_msgpack(ss.str());
+-                 CHECK(j1 == j3);
+-diff --git a/tests/src/unit-regression2.cpp b/tests/src/unit-regression2.cpp
+-index fab9aae..98947c5 100644
+---- a/tests/src/unit-regression2.cpp
+-+++ b/tests/src/unit-regression2.cpp
+-@@ -674,6 +674,7 @@ TEST_CASE("regression tests 2")
+-         CHECK(j.dump() == "{}");
+-     }
+- 
+-+#if 0
+- #ifdef JSON_HAS_CPP_20
+- #if __has_include(<span>)
+-     SECTION("issue #2546 - parsing containers of std::byte")
+-@@ -684,6 +685,7 @@ TEST_CASE("regression tests 2")
+-         CHECK(j.dump() == "\"Hello, world!\"");
+-     }
+- #endif
+-+#endif
+- #endif
+- 
+-     SECTION("issue #2574 - Deserialization to std::array, std::pair, and std::tuple with non-default constructable types fails")
+diff --git a/pkgs/by-name/nl/nlohmann_json/package.nix b/pkgs/by-name/nl/nlohmann_json/package.nix
+index 4d07976f3021..c07501a80c14 100644
+--- a/pkgs/by-name/nl/nlohmann_json/package.nix
++++ b/pkgs/by-name/nl/nlohmann_json/package.nix
+@@ -14,24 +14,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nlohmann_json";
+-  version = "3.11.3";
++  version = "3.12.0";
  
-   patches = [
-     # linux-gnuabielfv{1,2} is not in ncurses' list of GNU-ish targets (or smth like that?).
-@@ -57,13 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "nlohmann";
+     repo = "json";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-7F0Jon+1oWL7uqet5i1IgHX0fUw/+z0QwEcA3zs5xHg=";
++    hash = "sha256-cECvDOLxgX7Q9R3IE86Hj9JJUxraDQvhoyPDF03B2CY=";
+   };
  
-   configureFlags = [
-     (lib.withFeature (!enableStatic) "shared")
--    "--without-debug"
-     "--enable-pc-files"
-     "--enable-symlinks"
-     "--with-manpage-format=normal"
-     "--disable-stripping"
-     "--with-versioned-syms"
-   ]
-+  ++ lib.optional (!finalAttrs.separateDebugInfo) "--without-debug"
-   ++ lib.optional unicodeSupport "--enable-widec"
-   ++ lib.optional (!withCxx) "--without-cxx"
-   ++ lib.optional (abiVersion == "5") "--with-abi-version=5"
-@@ -162,12 +163,15 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = false;
- 
--  postFixup =
-+  postInstall =
-     let
-       abiVersion-extension =
-         if stdenv.hostPlatform.isDarwin then "${abiVersion}.$dylibtype" else "$dylibtype.${abiVersion}";
-     in
-+    lib.optionalString (!stdenv.hostPlatform.isCygwin && !enableStatic) ''
-+      rm "$out"/lib/*.a
-     ''
-+    + ''
-       # Determine what suffixes our libraries have
-       suffix="$(awk -F': ' 'f{print $3; f=0} /default library suffix/{f=1}' config.log)"
-     ''
-@@ -241,10 +245,6 @@ stdenv.mkDerivation (finalAttrs: {
-       moveToOutput "bin/infocmp" "$out"
-     '';
- 
--  preFixup = lib.optionalString (!stdenv.hostPlatform.isCygwin && !enableStatic) ''
--    rm "$out"/lib/*.a
--  '';
+-  patches = lib.optionals stdenv.cc.isClang [
+-    # tests fail to compile on clang-19
+-    # https://github.com/nlohmann/json/issues/4490
+-    ./make-tests-build-clang-19.diff
+-  ];
 -
-   # I'm not very familiar with ncurses, but it looks like most of the
-   # exec here will run hard-coded executables. There's one that is
-   # dynamic, but it looks like it only comes from executing a terminfo
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [
++    # .pc file uses INCLUDEDIR as a relative path
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+     "-DJSON_BuildTests=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
+     "-DJSON_FastTests=ON"
+     "-DJSON_MultipleHeaders=ON"
