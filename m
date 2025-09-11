@@ -1,136 +1,143 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] xconsole: refactor and move to pkgs/by-name from xorg namespace
-Date: Thu, 11 Sep 2025 16:39:29 +0000
-Message-ID: <442086.patch.66b276eb0e31@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] libxcb-cursor: refactor, move to pkgs/by-name and rename from xorg.xcbutilcursor
+Date: Thu, 11 Sep 2025 16:39:30 +0000
+Message-ID: <442086.patch.c42021f20047@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/66b276eb0e310d1500b32d3a39dad29154a9ed7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/c42021f200471d5f27977c16b35db856cb281468
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+relevant changes:
+- remove gperf from buildInputs as it does not seem to be needed
 ---
- pkgs/by-name/xc/xconsole/package.nix          | 59 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 48 +--------------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  1 -
+ pkgs/by-name/li/libxcb-cursor/package.nix     | 64 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 48 +-------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
+ pkgs/servers/x11/xorg/overrides.nix           | 10 ---
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 63 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/by-name/xc/xconsole/package.nix
+ 5 files changed, 69 insertions(+), 57 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxcb-cursor/package.nix
 
-diff --git a/pkgs/by-name/xc/xconsole/package.nix b/pkgs/by-name/xc/xconsole/package.nix
+diff --git a/pkgs/by-name/li/libxcb-cursor/package.nix b/pkgs/by-name/li/libxcb-cursor/package.nix
 new file mode 100644
-index 000000000000..0bb173de971b
+index 000000000000..8f8a61d6e5d7
 --- /dev/null
-+++ b/pkgs/by-name/xc/xconsole/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/li/libxcb-cursor/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
-+  wrapWithXFileSearchPathHook,
++  m4,
++  libxcb,
++  libxcb-image,
++  libxcb-render-util,
 +  xorgproto,
-+  libx11,
-+  libxaw,
-+  libxmu,
-+  libxt,
 +  writeScript,
++  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xconsole";
-+  version = "1.1.0";
++  pname = "libxcb-cursor";
++  version = "0.1.5";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/xconsole-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-DHdZeMrN2nbfyLWpcULxRaF30mIg3TB4ZtndYuc5EYk=";
++    url = "mirror://xorg/individual/lib/xcb-util-cursor-${finalAttrs.version}.tar.xz";
++    hash = "sha256-DK+ZsNYJcPgc5Bx7ppTl6q+DMie7LLzbL23JZmpmPFc=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
 +    pkg-config
-+    wrapWithXFileSearchPathHook
++    m4
 +  ];
 +
 +  buildInputs = [
++    libxcb
++    libxcb-image
++    libxcb-render-util
 +    xorgproto
-+    libx11
-+    libxaw
-+    libxmu
-+    libxt
 +  ];
 +
-+  installFlags = [ "appdefaultdir=$(out)/share/X11/app-defaults" ];
++  propagatedBuildInputs = [ libxcb ];
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname ${finalAttrs.pname} \
-+        --url https://xorg.freedesktop.org/releases/individual/app/ \
++      version="$(list-directory-versions --pname xcb-util-cursor \
++        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
 +    '';
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +  };
 +
 +  meta = {
-+    description = "Displays /dev/console messages in an X window";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xconsole";
-+    license = lib.licenses.mitOpenGroup;
-+    mainProgram = "xconsole";
-+    maintainers = [ ];
++    description = "XCB port of libXcursor";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxcb-cursor";
++    license = lib.licenses.x11;
++    maintainers = with lib.maintainers; [ lovek323 ];
++    pkgConfigModules = [ "xcb-cursor" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 5b40a096651e..fffeb944dd18 100644
+index fffeb944dd18..ef7932df6e34 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -66,6 +66,7 @@
-   xbitmaps,
-   xcb-proto,
-   xcmsdb,
-+  xconsole,
-   xcursorgen,
-   xcursor-themes,
-   xdriinfo,
-@@ -120,6 +121,7 @@ self: with self; {
-     xbacklight
-     xbitmaps
-     xcmsdb
-+    xconsole
-     xcursorgen
-     xdriinfo
-     xev
-@@ -2410,52 +2412,6 @@ self: with self; {
+@@ -28,6 +28,7 @@
+   libxau,
+   libxaw,
+   libxcb,
++  libxcb-cursor,
+   libxcb-errors,
+   libxcb-image,
+   libxcb-keysyms,
+@@ -180,6 +181,7 @@ self: with self; {
+   twm = tab-window-manager;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
++  xcbutilcursor = libxcb-cursor;
+   xcbutilerrors = libxcb-errors;
+   xcbutilimage = libxcb-image;
+   xcbutilkeysyms = libxcb-keysyms;
+@@ -2270,52 +2272,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xconsole = callPackage (
+-  xcbutilcursor = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libX11,
--      libXaw,
--      libXmu,
+-      gperf,
+-      libxcb,
+-      xcbutilimage,
+-      xcbutilrenderutil,
 -      xorgproto,
--      libXt,
--      wrapWithXFileSearchPathHook,
+-      m4,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xconsole";
--      version = "1.1.0";
+-      pname = "xcb-util-cursor";
+-      version = "0.1.5";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xconsole-1.1.0.tar.xz";
--        sha256 = "128i77kn5pfrcrw31p90cb97g8a5y5173admr3gpdnndr9w5jxqc";
+-        url = "mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz";
+-        sha256 = "0mrwcrm6djbd5zdvqb5v4wr87bzawnaacyqwwhfghw09ssq9kbqc";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -139,67 +146,82 @@ index 5b40a096651e..fffeb944dd18 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [
 -        pkg-config
--        wrapWithXFileSearchPathHook
+-        m4
 -      ];
 -      buildInputs = [
--        libX11
--        libXaw
--        libXmu
+-        gperf
+-        libxcb
+-        xcbutilimage
+-        xcbutilrenderutil
 -        xorgproto
--        libXt
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ ];
+-        pkgConfigModules = [ "xcb-cursor" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xdm = callPackage (
+   xclock = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 6d6c2b8ae7f8..8a960eed3cb8 100755
+index 8a960eed3cb8..5b5f5d409adf 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -382,6 +382,7 @@ print OUT <<EOF;
-   xbitmaps,
-   xcb-proto,
-   xcmsdb,
-+  xconsole,
-   xcursorgen,
-   xcursor-themes,
-   xdriinfo,
-@@ -436,6 +437,7 @@ self: with self; {
-     xbacklight
-     xbitmaps
-     xcmsdb
-+    xconsole
-     xcursorgen
-     xdriinfo
-     xev
+@@ -58,6 +58,7 @@ $pcMap{"xcb-ewmh"} = "xcbutilwm";
+ $pcMap{"xcb-icccm"} = "xcbutilwm";
+ $pcMap{"xcb-image"} = "xcbutilimage";
+ $pcMap{"xcb-keysyms"} = "xcbutilkeysyms";
++$pcMap{"xcb-cursor"} = "xcbutilcursor";
+ $pcMap{"xcb-proto"} = "xcbproto";
+ $pcMap{"xcb-renderutil"} = "xcbutilrenderutil";
+ $pcMap{"xcb-util"} = "xcbutil";
+@@ -344,6 +345,7 @@ print OUT <<EOF;
+   libxau,
+   libxaw,
+   libxcb,
++  libxcb-cursor,
+   libxcb-errors,
+   libxcb-image,
+   libxcb-keysyms,
+@@ -496,6 +498,7 @@ self: with self; {
+   twm = tab-window-manager;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
++  xcbutilcursor = libxcb-cursor;
+   xcbutilerrors = libxcb-errors;
+   xcbutilimage = libxcb-image;
+   xcbutilkeysyms = libxcb-keysyms;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 70dc600454f2..1d8c23245807 100644
+index 1d8c23245807..c81973b97635 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -848,7 +848,6 @@ self: super:
+@@ -334,16 +334,6 @@ self: super:
  
-   xclock = addMainProgram super.xclock { };
-   xcompmgr = addMainProgram super.xcompmgr { };
--  xconsole = addMainProgram super.xconsole { };
+   xcalc = addMainProgram super.xcalc { };
  
-   xinit =
-     (super.xinit.override {
+-  xcbutilcursor = super.xcbutilcursor.overrideAttrs (attrs: {
+-    outputs = [
+-      "out"
+-      "dev"
+-    ];
+-    meta = attrs.meta // {
+-      maintainers = [ lib.maintainers.lovek323 ];
+-    };
+-  });
+-
+   xf86inputevdev = super.xf86inputevdev.overrideAttrs (attrs: {
+     outputs = [
+       "out"
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 0fa89e4da5cd..cfa76407449e 100644
+index cfa76407449e..b0897329aa6c 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -9,7 +9,6 @@ mirror://xorg/individual/app/x11perf-1.6.1.tar.bz2
- mirror://xorg/individual/app/xcalc-1.1.2.tar.xz
- mirror://xorg/individual/app/xclock-1.1.1.tar.xz
- mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz
--mirror://xorg/individual/app/xconsole-1.1.0.tar.xz
- mirror://xorg/individual/app/xdm-1.1.17.tar.xz
- mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz
- mirror://xorg/individual/app/xeyes-1.3.0.tar.xz
+@@ -124,5 +124,4 @@ mirror://xorg/individual/lib/libXScrnSaver-1.2.4.tar.xz
+ mirror://xorg/individual/lib/libxshmfence-1.3.3.tar.xz
+ mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2
+ mirror://xorg/individual/lib/libXtst-1.2.5.tar.xz
+-mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz
+ mirror://xorg/individual/xserver/xorg-server-21.1.18.tar.xz
