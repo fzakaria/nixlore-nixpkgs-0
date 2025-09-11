@@ -1,40 +1,49 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] amazon-ec2-net-utils: replace `makeWrapper` with `makeBinaryWrapper`
-Date: Thu, 11 Sep 2025 06:16:30 +0000
-Message-ID: <441975.patch.4498c7ac0279@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] amazon-ec2-net-utils: replace `util-linux` with `util-linuxMinimal`
+Date: Thu, 11 Sep 2025 06:16:31 +0000
+Message-ID: <441975.patch.ff4383683528@nixpkgs.nixlore.dev>
 In-Reply-To: <441975@nixpkgs.nixlore.dev>
 References: <441975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441975/commits/4498c7ac02790da7ead97c769235175a1f400db2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441975/commits/ff4383683528d7bf3aa361f24b5f07b80b9b1367
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amazon-ec2-net-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/am/amazon-ec2-net-utils/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/am/amazon-ec2-net-utils/package.nix b/pkgs/by-name/am/amazon-ec2-net-utils/package.nix
-index 090586b09278..097824d5f2d7 100644
+index 097824d5f2d7..7d2ec3384f2f 100644
 --- a/pkgs/by-name/am/amazon-ec2-net-utils/package.nix
 +++ b/pkgs/by-name/am/amazon-ec2-net-utils/package.nix
-@@ -9,7 +9,7 @@
-   gnused,
-   installShellFiles,
-   iproute2,
--  makeWrapper,
-+  makeBinaryWrapper,
+@@ -13,7 +13,7 @@
    nix-update-script,
    systemd,
    udevCheckHook,
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+-  util-linux,
++  util-linuxMinimal,
+ }:
  
-   nativeBuildInputs = [
-     installShellFiles
--    makeWrapper
-+    makeBinaryWrapper
-     udevCheckHook
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir $out
++    mkdir -p $out
+ 
+     for file in bin/*.sh; do
+       install -D -m 755 "$file" $out/bin/$(basename --suffix ".sh" "$file")
+@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+           gnused
+           iproute2
+           systemd
+-          util-linux
++          util-linuxMinimal
+         ]
+       }
  
