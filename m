@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-control-center: 1.28.0 -> 1.28.1
-Date: Thu, 11 Sep 2025 14:14:28 +0000
-Message-ID: <442047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-control-center: 1.28.0 -> 1.28.1
+Date: Thu, 11 Sep 2025 14:14:29 +0000
+Message-ID: <442047.patch.95f844a04205@nixpkgs.nixlore.dev>
+In-Reply-To: <442047@nixpkgs.nixlore.dev>
+References: <442047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442047/commits/95f844a04205578d647f296029317c0d8b032b4f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,66 @@ Content-Transfer-Encoding: 8bit
 https://github.com/mate-desktop/mate-control-center/compare/v1.28.0...v1.28.1
 
 Upstream is (still) experiencing problems releasing tarballs, so switch to fetchFromGitHub for now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/442047
-base-commit: 47a059608c98a709d90687d15942d28f66e0a27d
+ .../mate/mate-control-center/default.nix      | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-control-center/default.nix b/pkgs/desktops/mate/mate-control-center/default.nix
+index cc18019d0332..4a4126538b12 100644
+--- a/pkgs/desktops/mate/mate-control-center/default.nix
++++ b/pkgs/desktops/mate/mate-control-center/default.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
++  autoconf-archive,
++  autoreconfHook,
+   pkg-config,
+   gettext,
+   itstool,
+@@ -21,6 +23,7 @@
+   gtk3,
+   polkit,
+   marco,
++  mate-common,
+   mate-desktop,
+   mate-menus,
+   mate-panel,
+@@ -29,24 +32,31 @@
+   systemd,
+   hicolor-icon-theme,
+   wrapGAppsHook3,
++  yelp-tools,
+   mateUpdateScript,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mate-control-center";
+-  version = "1.28.0";
++  version = "1.28.1";
+ 
+-  src = fetchurl {
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "6/LHBP1SSNwvmDb/KQKIae8p1QVJB8xhVzS2ODp5FLw=";
++  src = fetchFromGitHub {
++    owner = "mate-desktop";
++    repo = "mate-control-center";
++    tag = "v${version}";
++    hash = "sha256-rsEu3Ig6GxqPOvAFOXhkEoXM+etyjWpQWHGOsA+myJs=";
+   };
+ 
+   nativeBuildInputs = [
++    autoconf-archive
++    autoreconfHook
+     pkg-config
+     gettext
+     itstool
+     desktop-file-utils
++    mate-common # mate-common.m4 macros
+     wrapGAppsHook3
++    yelp-tools
+   ];
+ 
+   buildInputs = [
