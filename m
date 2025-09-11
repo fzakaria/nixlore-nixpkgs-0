@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdncheck: 1.1.34 -> 1.1.35
-Date: Thu, 11 Sep 2025 18:40:47 +0000
-Message-ID: <442022.merged.1757616047@nixpkgs.nixlore.dev>
-In-Reply-To: <442022@nixpkgs.nixlore.dev>
-References: <442022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yandexmusic: init at 5.67.0
+Date: Thu, 11 Sep 2025 18:42:45 +0000
+Message-ID: <441840.rc2342038331@nixpkgs.nixlore.dev>
+In-Reply-To: <441840.rc2338644612@nixpkgs.nixlore.dev>
+References: <441840@nixpkgs.nixlore.dev> <441840.rc2338644612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442022
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441840#discussion_r2342038331
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcd2eb23ecfc95047bf964c322ca0fbbbc19e9e7.
+> diff --git a/pkgs/by-name/ya/yandexmusic/package.nix b/pkgs/by-name/ya/yandexmusic/package.nix
+
+Okay, what is the recommended pname?
