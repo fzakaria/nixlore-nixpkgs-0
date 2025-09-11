@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] brave: 1.81.137 -> 1.82.166
-Date: Thu, 11 Sep 2025 07:22:37 +0000
-Message-ID: <441986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.81.137 -> 1.82.166
+Date: Thu, 11 Sep 2025 07:22:38 +0000
+Message-ID: <441914.c3278814343@nixpkgs.nixlore.dev>
+In-Reply-To: <441914@nixpkgs.nixlore.dev>
+References: <441914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441914#issuecomment-3278814343
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #441914.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441986
-base-commit: df466d44c6ebe2c4d97f2c0b0cca8f1218d5a4ca
+Successfully created backport PR for `release-25.05`:
+- #441986
