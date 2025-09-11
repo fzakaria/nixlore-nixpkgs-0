@@ -1,15 +1,27 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: 5.20.0 -> 5.20.1
-Date: Thu, 11 Sep 2025 00:33:57 +0000
-Message-ID: <436982.closed.1757550837@nixpkgs.nixlore.dev>
-In-Reply-To: <436982@nixpkgs.nixlore.dev>
-References: <436982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: init at 0.1.6
+Date: Thu, 11 Sep 2025 06:10:21 +0000
+Message-ID: <436754.rc2338758013@nixpkgs.nixlore.dev>
+In-Reply-To: <436754.patch.00bb68554ede@nixpkgs.nixlore.dev>
+References: <436754@nixpkgs.nixlore.dev> <436754.patch.00bb68554ede@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436982
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436754#discussion_r2338758013
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +    "hook_impl"
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/j178/prek";
+> +    description = "Better `pre-commit`, re-engineered in Rust ";
+> +    changelog = "https://github.com/j178/prek/releases/tag/v${version}";
+> +    license = with lib.licenses; [ mit ];
+
+don't really see any reason to use a with here.
