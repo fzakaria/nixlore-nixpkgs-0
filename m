@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cloudpathlib: 0.21.1 -> 0.22.0
-Date: Thu, 11 Sep 2025 19:48:21 +0000
-Message-ID: <442152.r3213403976@nixpkgs.nixlore.dev>
-In-Reply-To: <442152@nixpkgs.nixlore.dev>
-References: <442152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuspell: move to by-name, add withDict wrapper, finalAttrs
+Date: Thu, 11 Sep 2025 19:49:27 +0000
+Message-ID: <442139.c3282415806@nixpkgs.nixlore.dev>
+In-Reply-To: <442139@nixpkgs.nixlore.dev>
+References: <442139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442152#pullrequestreview-3213403976
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442139#issuecomment-3282415806
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Manually tested `nuspell.withDicts` rebased onto master. :+1:
