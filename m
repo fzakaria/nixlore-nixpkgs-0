@@ -1,15 +1,19 @@
-From: "Leha44581" <Leha44581@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Audiomatch
-Date: Thu, 11 Sep 2025 13:06:29 +0000
-Message-ID: <442026.closed.1757595989@nixpkgs.nixlore.dev>
-In-Reply-To: <442026@nixpkgs.nixlore.dev>
-References: <442026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zapret: fix examples
+Date: Thu, 11 Sep 2025 13:08:35 +0000
+Message-ID: <442014.r3211469965@nixpkgs.nixlore.dev>
+In-Reply-To: <442014@nixpkgs.nixlore.dev>
+References: <442014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442026
-X-GitHub-Login: Leha44581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442014#pullrequestreview-3211469965
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Thanks!
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
