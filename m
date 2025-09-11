@@ -1,27 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.conan: init at 0.0.6
-Date: Thu, 11 Sep 2025 09:55:55 +0000
-Message-ID: <441127.rc2339881192@nixpkgs.nixlore.dev>
-In-Reply-To: <441127.rc2329856625@nixpkgs.nixlore.dev>
-References: <441127@nixpkgs.nixlore.dev> <441127.rc2329856625@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.full: No .desktop files generated
+Date: Thu, 11 Sep 2025 11:09:35 +0000
+Message-ID: <441135.c3279986897@nixpkgs.nixlore.dev>
+In-Reply-To: <441135@nixpkgs.nixlore.dev>
+References: <441135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441127#discussion_r2339881192
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441135#issuecomment-3279986897
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/conan/lwt.nix b/pkgs/development/ocaml-modules/conan/lwt.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  crowbar,
-> +  fmt,
-> +  rresult,
-> +}:
-> +
-> +buildDunePackage {
-> +  pname = "conan-lwt";
-> +  inherit (conan) version src meta;
+https://github.com/NixOS/nixpkgs/pull/441994#issuecomment-3279705976
 
-I think you are right, but your complaint should rather be addressed upstream.
+The fix is included in qt 6.10 which should release in the coming months.
+
+If you want it to work now you can always cherry-pick my commit on top of nixos-25.05 but be aware that this will recompile a lot of packages.
