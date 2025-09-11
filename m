@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-yaml: switch to maintained fork
-Date: Thu, 11 Sep 2025 15:52:35 +0000
-Message-ID: <441864.c3281560445@nixpkgs.nixlore.dev>
-In-Reply-To: <441864@nixpkgs.nixlore.dev>
-References: <441864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.options.optionAttrSetToDocList: add `visible = "transparent"`
+Date: Thu, 11 Sep 2025 15:58:16 +0000
+Message-ID: <441782.c3281591391@nixpkgs.nixlore.dev>
+In-Reply-To: <441782@nixpkgs.nixlore.dev>
+References: <441782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441864#issuecomment-3281560445
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441782#issuecomment-3281591391
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-ci it seems to be stuck in the [merge queue](https://github.com/NixOS/nixpkgs/queue/master) "Waiting for required checks" due to the following failure: https://github.com/NixOS/nixpkgs/actions/runs/17648921025
+> I did notice duplicate and out of date docs in the NixOS manual, but that's also out of scope for this PR.
+
+I did a quick grep for `"shallow"` and didn't find anything, hence why I only touched the nixdoc comments.
+
+Looking closer, there's [`#sec-option-declarations`](https://nixos.org/manual/nixos/unstable/#sec-option-declarations). It seems like `visible` and `internal` are currently undocumented in the manual 👀 
+
+Personally, I'd like to remove the duplication and generate docs for functions like this using [nixdoc](https://github.com/nix-community/nixdoc), like we do for (e.g.) most of `lib`.
