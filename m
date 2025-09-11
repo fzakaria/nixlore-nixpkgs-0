@@ -1,15 +1,15 @@
-From: "HeroGamers" <HeroGamers@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ida-free: 9.1 -> 9.2
-Date: Thu, 11 Sep 2025 12:19:10 +0000
-Message-ID: <441821.closed.1757593150@nixpkgs.nixlore.dev>
-In-Reply-To: <441821@nixpkgs.nixlore.dev>
-References: <441821@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_wemeet_3.19.2.400_=E2=86=92_3.26.10.400?=
+Date: Thu, 11 Sep 2025 12:19:19 +0000
+Message-ID: <441999.c3280329893@nixpkgs.nixlore.dev>
+In-Reply-To: <441999@nixpkgs.nixlore.dev>
+References: <441999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441821
-X-GitHub-Login: HeroGamers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441999#issuecomment-3280329893
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Do you have any clues? Can you post here?
