@@ -1,37 +1,41 @@
-From: "Melody Renata" <me@lovingmelody.io>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] aalib: fix build with clang 19
-Date: Thu, 11 Sep 2025 16:38:20 +0000
-Message-ID: <442086.patch.14c9ad03bffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] sdl3: 3.2.20 -> 3.2.22
+Date: Thu, 11 Sep 2025 16:38:21 +0000
+Message-ID: <442086.patch.221ff9f9d9c3@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/14c9ad03bffb7d971e42ddff4957ba54ed07b191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/221ff9f9d9c323db62c0cc7739f4156cfbb7154e
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Modify `aalib.c` to include `stdlib.h`
-
-fixes #334962
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/aa/aalib/clang.patch | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/sd/sdl3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aa/aalib/clang.patch b/pkgs/by-name/aa/aalib/clang.patch
-index 5f8fa80f387d..2ed572a906f4 100644
---- a/pkgs/by-name/aa/aalib/clang.patch
-+++ b/pkgs/by-name/aa/aalib/clang.patch
-@@ -72,3 +72,11 @@ diff -ur a/src/aatest.c b/src/aatest.c
-  #include "aalib.h"
-  int main(int argc, char **argv)
-  {
-+diff -ur a/src/aalib.c b/src/aalib.c
-+--- a/src/aalib.c   2001-04-26 10:37:31.000000000 -0400
-++++ b/src/aalib.c   2025-06-02 00:52:04.119364652 -0400
-+@@ -1,3 +1,4 @@
-++#include <stdlib.h>
-+ #include <stdio.h>
-+ #include <string.h>
-+ #include <malloc.h>
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index 79a32b745dfb..e703d319ee05 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -62,7 +62,7 @@ assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3";
+-  version = "3.2.20";
++  version = "3.2.22";
+ 
+   outputs = [
+     "lib"
+@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-ESYjTN2prkAeHcTYurZaWeM3RgEKtwCZrt9gSMcOAe0=";
++    hash = "sha256-4jGfw2hNZTGuae2DMLz8xJBtfNu5abIN5GlNIKDOUpw=";
+   };
+ 
+   postPatch =
