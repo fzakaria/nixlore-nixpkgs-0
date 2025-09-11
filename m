@@ -1,15 +1,15 @@
-From: "attoknot" <attoknot@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/sddm: Unable to use other themes than breeze
-Date: Wed, 10 Sep 2025 07:33:52 +0000
-Message-ID: <434963.c3273703297@nixpkgs.nixlore.dev>
-In-Reply-To: <434963@nixpkgs.nixlore.dev>
-References: <434963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] softhsm: fix src to use Github
+Date: Thu, 11 Sep 2025 13:52:53 +0000
+Message-ID: <434683.c3280853231@nixpkgs.nixlore.dev>
+In-Reply-To: <434683@nixpkgs.nixlore.dev>
+References: <434683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434963#issuecomment-3273703297
-X-GitHub-Login: attoknot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434683#issuecomment-3280853231
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try #418223
+@thillix can you rebase?
