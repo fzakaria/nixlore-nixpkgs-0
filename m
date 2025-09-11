@@ -1,17 +1,27 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] asdf-vm: 0.15.0 -> 0.18.0
-Date: Thu, 11 Sep 2025 13:04:27 +0000
-Message-ID: <439567.c3280555030@nixpkgs.nixlore.dev>
-In-Reply-To: <439567@nixpkgs.nixlore.dev>
-References: <439567@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 14:11:24 +0000
+Message-ID: <439567.rc2341069679@nixpkgs.nixlore.dev>
+In-Reply-To: <439567.rc2340741101@nixpkgs.nixlore.dev>
+References: <439567@nixpkgs.nixlore.dev> <439567.rc2340741101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439567#issuecomment-3280555030
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439567#discussion_r2341069679
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @matejc could you please run `nixpkgs-review pr 439567` and also do the actual GitHub review, so I can set the appropriate tag?
+> diff --git a/pkgs/by-name/as/asdf-vm/package.nix b/pkgs/by-name/as/asdf-vm/package.nix
+> @@ -1,96 +1,66 @@
+> [...]
+> +    wrapProgram $out/bin/asdf \
+> +      --set ASDF_DIR $out
+> 
+> -    mkdir -p $out/bin
+> -    makeWrapper $out/share/asdf-vm/bin/asdf $out/bin/asdf \
+> -      --set ASDF_DIR $out/share/asdf-vm
+> +    # Generate and install shell completions
+> +    mkdir -p $out/share/completions
 
-Yeah, sorry for the 5h delay, just needed to get home.
+Good catch :)
