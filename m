@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lcevcdec: 3.3.8 -> 4.0.1
-Date: Thu, 11 Sep 2025 06:12:23 +0000
-Message-ID: <440686.reopened.1757571143@nixpkgs.nixlore.dev>
-In-Reply-To: <440686@nixpkgs.nixlore.dev>
-References: <440686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] uvwasi: 0.0.21 -> 0.0.23
+Date: Thu, 11 Sep 2025 11:27:40 +0000
+Message-ID: <440604.merged.1757590060@nixpkgs.nixlore.dev>
+In-Reply-To: <440604@nixpkgs.nixlore.dev>
+References: <440604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440686
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440604
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into release-25.05 as 0ef228213045d2cdb5a169a95d63ded38670b293.
