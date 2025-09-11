@@ -1,35 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] spdlog: fix build with Catch2 3.9.0
-Date: Thu, 11 Sep 2025 16:38:48 +0000
-Message-ID: <442086.patch.763d53cd3b55@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] maturin: 1.9.3 -> 1.9.4
+Date: Thu, 11 Sep 2025 16:38:49 +0000
+Message-ID: <442086.patch.c776dc77a97b@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/763d53cd3b55b151dce719ce1fbae41b5a43c93f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/c776dc77a97bcbde27c4a0846ed50d98e5a75cdc
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://github.com/PyO3/maturin/blob/v1.9.4/Changelog.md
 ---
- pkgs/by-name/sp/spdlog/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ma/maturin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spdlog/package.nix b/pkgs/by-name/sp/spdlog/package.nix
-index 37e08a8dc5a2..fe23aa839f5f 100644
---- a/pkgs/by-name/sp/spdlog/package.nix
-+++ b/pkgs/by-name/sp/spdlog/package.nix
-@@ -24,6 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-9RhB4GdFjZbCIfMOWWriLAUf9DE/i/+FTXczr0pD0Vg=";
+diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
+index 1a5a7472b87a..7defb66efee7 100644
+--- a/pkgs/by-name/ma/maturin/package.nix
++++ b/pkgs/by-name/ma/maturin/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "maturin";
+-  version = "1.9.3";
++  version = "1.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "PyO3";
+     repo = "maturin";
+     rev = "v${version}";
+-    hash = "sha256-VhL4nKXyONXbxriEHta0vCnWY1j82oDOLoxVigaggSc=";
++    hash = "sha256-dZIcUaHPdXNgzUhSUld2TAKJVfktRahc7OtOwYRlKSQ=";
    };
  
-+  postPatch = ''
-+    # https://github.com/gabime/spdlog/pull/3451
-+    substituteInPlace tests/CMakeLists.txt \
-+      --replace-fail 'COMMAND ''${test_target})' 'COMMAND ''${test_target} --order decl)'
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
-   # Required to build tests, even if they aren't executed
-   buildInputs = [ catch2_3 ];
+-  cargoHash = "sha256-Iom4GoTBFJ9P5UQnYF5JbeQeO2Eh1MwKOwbo+PhgtQM=";
++  cargoHash = "sha256-tmImZOGERNvAI4I8H4nuJAdrMrMyOYza43+SVdyjFNc=";
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     libiconv
