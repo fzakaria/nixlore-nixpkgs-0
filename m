@@ -1,57 +1,47 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virglrenderer: 1.1.1 -> 1.2.0; enable asahi native-context
-Date: Thu, 11 Sep 2025 23:31:34 +0000
-Message-ID: <442231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virglrenderer: 1.1.1 -> 1.2.0; enable asahi native-context
+Date: Thu, 11 Sep 2025 23:31:35 +0000
+Message-ID: <442231.patch.819202321c13@nixpkgs.nixlore.dev>
+In-Reply-To: <442231@nixpkgs.nixlore.dev>
+References: <442231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442231/commits/819202321c132ed7b2d1a230e90ac3d6ddf65f64
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New release of virglrenderer that adds support for asahi native context which is required for the asahi emulation stack among other changes:
-
-- Changelog: https://gitlab.freedesktop.org/virgl/virglrenderer/-/tags/1.2.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/virglrenderer/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442231
-base-commit: 43692fb115151c3c201503d230c661630fe5e84d
+diff --git a/pkgs/by-name/vi/virglrenderer/package.nix b/pkgs/by-name/vi/virglrenderer/package.nix
+index 046c23c10acc..6b63b76552e8 100644
+--- a/pkgs/by-name/vi/virglrenderer/package.nix
++++ b/pkgs/by-name/vi/virglrenderer/package.nix
+@@ -22,14 +22,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "virglrenderer";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "virgl";
+     repo = "virglrenderer";
+     tag = finalAttrs.version;
+-    hash = "sha256-ah6+AAf7B15rPMb4uO873wieT3+gf/5iGH+ZFoZKAAI=";
++    hash = "sha256-5Ok5ctJ3kcBH05URctvZ0hCZA/o59r2KsAOJYoiWMHs=";
+   };
+ 
+   separateDebugInfo = true;
+@@ -67,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+       lib.optionalString nativeContextSupport (
+         lib.concatStringsSep "," [
+           "amdgpu-experimental"
++          "asahi"
+           "msm"
+         ]
+       )
