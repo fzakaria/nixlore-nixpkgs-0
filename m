@@ -1,45 +1,37 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] xfontsel: 1.0.6 -> 1.1.1 & refactor; xorg.xfontsel: drop and alias to top-level xfontsel
-Date: Thu, 11 Sep 2025 16:39:31 +0000
-Message-ID: <442086.patch.6d9e57f91193@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] xmag: refactor and move to pkgs/by-name from xorg namespace
+Date: Thu, 11 Sep 2025 16:39:32 +0000
+Message-ID: <442086.patch.ef9757271ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/6d9e57f911933afb6119f49f83d615f93826d78b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/ef9757271ab35f7b0023500e6c296bee07192bbb
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the license change from smlnj to hpnd is because of
-https://github.com/spdx/license-list-XML/issues/2758
-the spdx license checker tool wrongly recognizes hpnd licenses as smlnj
 ---
- pkgs/by-name/xf/xfontsel/package.nix          | 73 +++++++++++--------
- pkgs/servers/x11/xorg/default.nix             | 50 +------------
+ pkgs/by-name/xm/xmag/package.nix              | 62 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 48 +-------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
  pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 46 insertions(+), 81 deletions(-)
+ 5 files changed, 66 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/xm/xmag/package.nix
 
-diff --git a/pkgs/by-name/xf/xfontsel/package.nix b/pkgs/by-name/xf/xfontsel/package.nix
-index 0b01c7f0cfc6..40197dd67eaf 100644
---- a/pkgs/by-name/xf/xfontsel/package.nix
-+++ b/pkgs/by-name/xf/xfontsel/package.nix
-@@ -1,57 +1,68 @@
--# This program used to come with xorg releases, but now I could only find it
--# at https://www.x.org/releases/individual/.
--# That is why this expression is not inside pkgs.xorg
--
- {
-   lib,
-   stdenv,
-   fetchurl,
--  makeWrapper,
--  xorg,
-   pkg-config,
-+  gettext,
+diff --git a/pkgs/by-name/xm/xmag/package.nix b/pkgs/by-name/xm/xmag/package.nix
+new file mode 100644
+index 000000000000..fee3b821ffb5
+--- /dev/null
++++ b/pkgs/by-name/xm/xmag/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
 +  wrapWithXFileSearchPathHook,
 +  xorgproto,
 +  libx11,
@@ -47,50 +39,33 @@ index 0b01c7f0cfc6..40197dd67eaf 100644
 +  libxmu,
 +  libxt,
 +  writeScript,
- }:
--
--stdenv.mkDerivation rec {
++}:
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "xfontsel";
--  version = "1.0.6";
-+  version = "1.1.1";
- 
-   src = fetchurl {
--    url = "mirror://xorg/individual/app/xfontsel-${version}.tar.bz2";
--    sha256 = "0700lf6hx7dg88wq1yll7zjvf9gbwh06xff20yffkxb289y0pai5";
-+    url = "mirror://xorg/individual/app/xfontsel-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-ekuGZYp3ASU+0P6KZkceVOTKy7pm1yePF1nTs6M6Ask=";
-   };
- 
-   nativeBuildInputs = [
-     pkg-config
--    makeWrapper
-+    gettext
++  pname = "xmag";
++  version = "1.0.8";
++
++  src = fetchurl {
++    url = "mirror://xorg/individual/app/xmag-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Mm08WD15W7U6xgnRROf3+xSZurp+rsFLjmzSMuoGlTI=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    pkg-config
 +    wrapWithXFileSearchPathHook
-   ];
- 
-   buildInputs = [
--    xorg.libX11
--    xorg.libXaw
++  ];
++
++  buildInputs = [
 +    xorgproto
 +    libx11
 +    libxaw
 +    libxmu
 +    libxt
-   ];
- 
--  # Without this, it gets Xmu as a dependency, but without rpath entry
--  NIX_LDFLAGS = "-lXmu";
++  ];
++
 +  installFlags = [ "appdefaultdir=$(out)/share/X11/app-defaults" ];
- 
--  # This will not make xfontsel find its app-defaults, but at least the $out
--  # directory will contain them.
--  # hack: Copying the XFontSel app-defaults file to $HOME makes xfontsel work.
--  installPhase = ''
--    make install appdefaultdir=$out/share/X11/app-defaults
--    wrapProgram $out/bin/xfontsel \
--      --set XAPPLRESDIR $out/share/X11/app-defaults
--  '';
++
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
@@ -101,58 +76,45 @@ index 0b01c7f0cfc6..40197dd67eaf 100644
 +      update-source-version ${finalAttrs.pname} "$version"
 +    '';
 +  };
- 
--  meta = with lib; {
--    homepage = "https://www.x.org/";
++
 +  meta = {
-     description = "Allows testing the fonts available in an X server";
--    mainProgram = "xfontsel";
--    license = with licenses; [
-+    longDescription = ''
-+      xfontsel provides a simple way to display the X11 core protocol fonts known to your X server,
-+      examine samples of each, and retrieve the X Logical Font Description ("XLFD") full name for a
-+      font.
-+    '';
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xfontsel";
++    description = "Utility to display a magnified snapshot of a portion of an X11 screen.";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xmag";
 +    license = with lib.licenses; [
-       x11
--      smlnj
-+      hpnd
-       mit
-     ];
-+    mainProgram = "xfontsel";
-     maintainers = [ ];
--    platforms = platforms.unix;
++      mitOpenGroup
++      x11
++    ];
++    mainProgram = "xmag";
++    maintainers = [ ];
 +    platforms = lib.platforms.unix;
-   };
--}
++  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index ef7932df6e34..ff63004aa9c9 100644
+index ff63004aa9c9..527a6005c0a8 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -72,6 +72,7 @@
-   xcursor-themes,
-   xdriinfo,
-   xev,
-+  xfontsel,
-   xfsinfo,
-   xgamma,
-   xgc,
-@@ -126,6 +127,7 @@ self: with self; {
-     xcursorgen
-     xdriinfo
-     xev
-+    xfontsel
-     xfsinfo
-     xgamma
-     xgc
-@@ -4518,54 +4520,6 @@ self: with self; {
+@@ -83,6 +83,7 @@
+   xlsatoms,
+   xlsclients,
+   xlsfonts,
++  xmag,
+   xmodmap,
+   xorg-cf-files,
+   xorg-docs,
+@@ -137,6 +138,7 @@ self: with self; {
+     xlsatoms
+     xlsclients
+     xlsfonts
++    xmag
+     xmodmap
+     xorgproto
+     xprop
+@@ -4798,52 +4800,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xfontsel = callPackage (
+-  xmag = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -162,17 +124,16 @@ index ef7932df6e34..ff63004aa9c9 100644
 -      libXmu,
 -      xorgproto,
 -      libXt,
--      gettext,
 -      wrapWithXFileSearchPathHook,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xfontsel";
--      version = "1.1.1";
+-      pname = "xmag";
+-      version = "1.0.8";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xfontsel-1.1.1.tar.xz";
--        sha256 = "1j827aiv7lsr2y7jgmv6pb5wmr2l3r3nd2pys0z2a0bpi9jqcjvs";
+-        url = "mirror://xorg/individual/app/xmag-1.0.8.tar.xz";
+-        sha256 = "0clm0vm35lkcir5w3bkypax9j57vyzkl9l89qqxbanvr7mc3qv9j";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -181,7 +142,6 @@ index ef7932df6e34..ff63004aa9c9 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [
 -        pkg-config
--        gettext
 -        wrapWithXFileSearchPathHook
 -      ];
 -      buildInputs = [
@@ -200,49 +160,49 @@ index ef7932df6e34..ff63004aa9c9 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xfs = callPackage (
+   xmessage = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 5b5f5d409adf..7ec123af4f08 100755
+index 7ec123af4f08..9b0efffb3c64 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -389,6 +389,7 @@ print OUT <<EOF;
-   xcursor-themes,
-   xdriinfo,
-   xev,
-+  xfontsel,
-   xfsinfo,
-   xgamma,
-   xgc,
-@@ -443,6 +444,7 @@ self: with self; {
-     xcursorgen
-     xdriinfo
-     xev
-+    xfontsel
-     xfsinfo
-     xgamma
-     xgc
+@@ -400,6 +400,7 @@ print OUT <<EOF;
+   xlsatoms,
+   xlsclients,
+   xlsfonts,
++  xmag,
+   xmodmap,
+   xorg-cf-files,
+   xorg-docs,
+@@ -454,6 +455,7 @@ self: with self; {
+     xlsatoms
+     xlsclients
+     xlsfonts
++    xmag
+     xmodmap
+     xorgproto
+     xprop
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index c81973b97635..2008e132f862 100644
+index 2008e132f862..baa6b5fff705 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -923,7 +923,6 @@ self: super:
-   });
- 
-   xfd = addMainProgram super.xfd { };
--  xfontsel = addMainProgram super.xfontsel { };
-   xfs = addMainProgram super.xfs { };
-   xinput = addMainProgram super.xinput { };
+@@ -928,7 +928,6 @@ self: super:
    xkbevd = addMainProgram super.xkbevd { };
+   xkbprint = addMainProgram super.xkbprint { };
+   xload = addMainProgram super.xload { };
+-  xmag = addMainProgram super.xmag { };
+   xmessage = addMainProgram super.xmessage { };
+   xmore = addMainProgram super.xmore { };
+ 
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index b0897329aa6c..784c787ebbed 100644
+index 784c787ebbed..97d4a6182f02 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -13,7 +13,6 @@ mirror://xorg/individual/app/xdm-1.1.17.tar.xz
- mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz
- mirror://xorg/individual/app/xeyes-1.3.0.tar.xz
- mirror://xorg/individual/app/xfd-1.1.4.tar.xz
--mirror://xorg/individual/app/xfontsel-1.1.1.tar.xz
- mirror://xorg/individual/app/xfs-1.2.2.tar.xz
- mirror://xorg/individual/app/xinit-1.4.4.tar.xz
- mirror://xorg/individual/app/xinput-1.6.4.tar.xz
+@@ -20,7 +20,6 @@ mirror://xorg/individual/app/xkbcomp-1.4.7.tar.xz
+ mirror://xorg/individual/app/xkbevd-1.1.6.tar.xz
+ mirror://xorg/individual/app/xkbprint-1.0.7.tar.xz
+ mirror://xorg/individual/app/xload-1.2.0.tar.xz
+-mirror://xorg/individual/app/xmag-1.0.8.tar.xz
+ mirror://xorg/individual/app/xmessage-1.0.7.tar.xz
+ mirror://xorg/individual/app/xmore-1.0.4.tar.xz
+ mirror://xorg/individual/app/xpr-1.2.0.tar.xz
