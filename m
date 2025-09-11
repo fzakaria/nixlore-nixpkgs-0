@@ -1,15 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: add friedow to apm
-Date: Thu, 11 Sep 2025 09:55:47 +0000
-Message-ID: <441730.merged.1757584547@nixpkgs.nixlore.dev>
-In-Reply-To: <441730@nixpkgs.nixlore.dev>
-References: <441730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs: correct some option defaults
+Date: Thu, 11 Sep 2025 09:56:43 +0000
+Message-ID: <441948.rc2339885268@nixpkgs.nixlore.dev>
+In-Reply-To: <441948.patch.45193d5a8ce2@nixpkgs.nixlore.dev>
+References: <441948@nixpkgs.nixlore.dev> <441948.patch.45193d5a8ce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441730
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441948#discussion_r2339885268
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d33e926c80e6521a55da380a4c4c44a7462af405.
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -253,7 +252,7 @@ in
+>        # Make sure that the final value has all fields for sake of other modules
+>        # referring to this. TODO make `lib.systems` itself use the module system.
+>        apply = lib.systems.elaborate;
+> -      defaultText = lib.literalExpression ''(import "''${nixos}/../lib").lib.systems.examples.aarch64-multiplatform'';
+> +      defaultText = lib.literalExpression ''builtins.currentSystem'';
+
+why not regular `""`?
