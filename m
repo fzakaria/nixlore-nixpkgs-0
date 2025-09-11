@@ -1,17 +1,15 @@
-From: "mark-boute" <mark-boute@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opencpn
-Date: Thu, 11 Sep 2025 15:16:47 +0000
-Message-ID: <441162.c3281358298@nixpkgs.nixlore.dev>
-In-Reply-To: <441162@nixpkgs.nixlore.dev>
-References: <441162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: 0.25.5 -> 0.25.9
+Date: Thu, 11 Sep 2025 15:19:52 +0000
+Message-ID: <441465.c3281377333@nixpkgs.nixlore.dev>
+In-Reply-To: <441465@nixpkgs.nixlore.dev>
+References: <441465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441162#issuecomment-3281358298
-X-GitHub-Login: mark-boute
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441465#issuecomment-3281377333
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [hydra can, infact, reproduce this](https://hydra.nixos.org/build/306791261/nixlog/1)
-
-Thanks, that helped me figure out how to navigate hydra. I updated the issue description.
+https://github.com/p11-glue/p11-kit/releases/tag/0.25.7
