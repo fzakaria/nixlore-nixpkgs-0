@@ -1,224 +1,38 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] floorp: drop
-Date: Thu, 11 Sep 2025 17:07:37 +0000
-Message-ID: <442100.patch.8aa36abc4929@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] scalingo: 1.38.0 -> 1.39.0
+Date: Thu, 11 Sep 2025 17:07:38 +0000
+Message-ID: <442100.patch.6c3573997033@nixpkgs.nixlore.dev>
 In-Reply-To: <442100@nixpkgs.nixlore.dev>
 References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/8aa36abc49295bcfa1fde8776fcfdc526a8aa0f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/6c35739970334ebb9ca82c9e726d90825b77a01f
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be replaced with a -bin build, which becomes necessary due to
-upstream becoming unfeasible to build from source starting with the 12.x
-release line.
-
-An appropriate `throw` is also added, to advise users to upgrade to the
-new -bin variant.
-
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- doc/release-notes/rl-2511.section.md          |  2 +
- nixos/tests/all-tests.nix                     |  4 -
- .../networking/browsers/floorp/default.nix    | 77 -------------------
- .../networking/browsers/floorp/update.sh      | 38 ---------
- pkgs/top-level/aliases.nix                    |  2 +
- pkgs/top-level/all-packages.nix               | 12 ---
- 6 files changed, 4 insertions(+), 131 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/floorp/default.nix
- delete mode 100755 pkgs/applications/networking/browsers/floorp/update.sh
+ pkgs/by-name/sc/scalingo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 494193a145f3..3a09d70d93a5 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -120,6 +120,8 @@
+diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
+index ceed9b6b6f56..b42373486121 100644
+--- a/pkgs/by-name/sc/scalingo/package.nix
++++ b/pkgs/by-name/sc/scalingo/package.nix
+@@ -6,13 +6,13 @@
  
- - `python3Packages.triton` no longer takes an `enableRocm` argument and supports ROCm in all build configurations via runtime binding. In most cases no action will be needed. If triton is unable to find the HIP SDK add `rocmPackages.clr` as a build input or set the environment variable `HIP_PATH="${rocmPackages.clr}"`.
+ buildGoModule rec {
+   pname = "scalingo";
+-  version = "1.38.0";
++  version = "1.39.0";
  
-+- `floorp` has been replaced with a binary build, available as `floorp-bin`. Due to major changes in the upstream project structure and build system, building Floorp from source has become unfeasible. No configuration or state migration is necessary.
-+
- - `inspircd` has been updated to the v4 release series. Please refer to the upstream documentation for [general information](https://docs.inspircd.org/4/overview/#v4-overview) and a list of [breaking changes](https://docs.inspircd.org/4/breaking-changes/).
- 
- - `lima` package now only includes the guest agent for the host's architecture by default. If your guest VM's architecture differs from your Lima host's, you'll need to enable the `lima-additional-guestagents` package by setting `withAdditionalGuestAgents = true` when overriding lima with this input.
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 70de75dc6355..46fa3160cb69 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -559,10 +559,6 @@ in
-   flannel = runTestOn [ "x86_64-linux" ] ./flannel.nix;
-   flaresolverr = runTest ./flaresolverr.nix;
-   flood = runTest ./flood.nix;
--  floorp = runTest {
--    imports = [ ./firefox.nix ];
--    _module.args.firefoxPackage = pkgs.floorp;
--  };
-   fluent-bit = runTest ./fluent-bit.nix;
-   fluentd = runTest ./fluentd.nix;
-   fluidd = runTest ./fluidd.nix;
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-deleted file mode 100644
-index 8587583633e8..000000000000
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ /dev/null
-@@ -1,77 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchFromGitHub,
--  buildMozillaMach,
--  nixosTests,
--}:
--
--(
--  (buildMozillaMach rec {
--    pname = "floorp";
--    packageVersion = "11.30.0";
--    applicationName = "Floorp";
--    binaryName = "floorp";
--    branding = "browser/branding/official";
--    requireSigning = false;
--    allowAddonSideload = true;
--
--    # Must match the contents of `browser/config/version.txt` in the source tree
--    version = "128.14.0";
--
--    src = fetchFromGitHub {
--      owner = "Floorp-Projects";
--      repo = "Floorp";
--      fetchSubmodules = true;
--      rev = "v${packageVersion}";
--      hash = "sha256-4IAN0S9JWjaGXtnRUJz3HqUm+ZWL7KmryLu8ojSXiqg=";
--    };
--
--    extraConfigureFlags = [
--      "--with-app-basename=${applicationName}"
--      "--with-unsigned-addon-scopes=app,system"
--      "--enable-proxy-bypass-protection"
--    ];
--
--    extraPostPatch = ''
--      # Fix .desktop files for PWAs generated by Floorp
--      # The executable path returned by Services.dirsvc.get() is absolute and
--      # thus is the full /nix/store/[..] path. To avoid breaking PWAs with each
--      # update, rely on `floorp` being in $PATH, as before.
--      substituteInPlace floorp/browser/base/content/modules/ssb/LinuxSupport.mjs \
--        --replace-fail 'Services.dirsvc.get("XREExeF",Ci.nsIFile).path' '"floorp"'
--    '';
--
--    updateScript = ./update.sh;
--
--    meta = {
--      description = "Fork of Firefox that seeks balance between versatility, privacy and web openness";
--      homepage = "https://floorp.app/";
--      maintainers = with lib.maintainers; [ christoph-heiss ];
--      platforms = lib.platforms.unix;
--      broken = stdenv.buildPlatform.is32bit;
--      # since Firefox 60, build on 32-bit platforms fails with "out of memory".
--      # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
--      maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
--      license = lib.licenses.mpl20;
--      mainProgram = "floorp";
--    };
--    tests = {
--      inherit (nixosTests) floorp;
--    };
--  }).override
--  {
--    # Upstream build configuration can be found at
--    # .github/workflows/src/linux/shared/mozconfig_linux_base
--    privacySupport = true;
--    webrtcSupport = true;
--    enableOfficialBranding = false;
--    geolocationSupport = true;
--    # https://github.com/NixOS/nixpkgs/issues/418473
--    ltoSupport = false;
--  }
--).overrideAttrs
--  (prev: {
--    MOZ_DATA_REPORTING = "";
--    MOZ_TELEMETRY_REPORTING = "";
--  })
-diff --git a/pkgs/applications/networking/browsers/floorp/update.sh b/pkgs/applications/networking/browsers/floorp/update.sh
-deleted file mode 100755
-index 4f367f29e776..000000000000
---- a/pkgs/applications/networking/browsers/floorp/update.sh
-+++ /dev/null
-@@ -1,38 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl nix-prefetch-github jq gnused
--
--set -e
--
--owner=Floorp-Projects
--repo=Floorp
--dirname="$(dirname "$0")"
--
--updateVersion() {
--    sed -i "s/packageVersion = \"[0-9.]*\";/packageVersion = \"$1\";/g" "$dirname/default.nix"
--}
--
--updateBaseVersion() {
--    local base
--    base=$(curl -s "https://raw.githubusercontent.com/$owner/$repo/v$1/browser/config/version.txt")
--    sed -i "s/version = \"[0-9.]*\";/version = \"$base\";/g" "$dirname/default.nix"
--}
--
--updateHash() {
--    local hash
--    hash=$(nix-prefetch-github --fetch-submodules --rev "v$1" $owner $repo | jq -r .hash)
--    sed -i "s|hash = \"[a-zA-Z0-9\/+-=]*\";|hash = \"$hash\";|g" "$dirname/default.nix"
--}
--
--currentVersion=$(cd "$dirname" && nix eval --raw -f ../../../../.. floorp.version)
--
--latestTag=$(curl -s https://api.github.com/repos/Floorp-Projects/Floorp/releases/latest | jq -r ".tag_name")
--latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
--
--if [[ "$currentVersion" == "$latestVersion" ]]; then
--    echo "Floorp is up-to-date: ${currentVersion}"
--    exit 0
--fi
--
--updateVersion "$latestVersion"
--updateBaseVersion "$latestVersion"
--updateHash "$latestVersion"
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c0a8bebea550..57c8b5c2fd42 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -912,6 +912,8 @@ mapAliases {
-   flashrom-stable = flashprog; # Added 2024-03-01
-   flatbuffers_2_0 = flatbuffers; # Added 2022-05-12
-   flatcam = throw "flatcam has been removed because it is unmaintained since 2022 and doesn't support Python > 3.10"; # Added 2025-01-25
-+  floorp = throw "floorp has been replaced with floorp-bin, as building from upstream sources has become unfeasible starting with version 12.x"; # Added 2025-09-06
-+  floorp-unwrapped = throw "floorp-unwrapped has been replaced with floorp-bin-unwrapped, as building from upstream sources has become unfeasible starting with version 12.x"; # Added 2025-09-06
-   flow-editor = flow-control; # Added 2025-03-05
-   flut-renamer = throw "flut-renamer is unmaintained and has been removed"; # Added 2025-08-26
-   flutter313 = throw "flutter313 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2024-10-05
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b0531700509..2b7ee0a96cd5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11632,18 +11632,6 @@ with pkgs;
-     ];
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "cli";
+     rev = version;
+-    hash = "sha256-+f4bDn5JAjSGjtdwdZjZoKg7lvvIRUug93vdZbb0tJE=";
++    hash = "sha256-5La3k6DXCYpnTgtnHolJ5pL7EPjkO+bXgT48gcRsbsc=";
    };
  
--  floorp-unwrapped = import ../applications/networking/browsers/floorp {
--    inherit
--      stdenv
--      lib
--      fetchFromGitHub
--      buildMozillaMach
--      nixosTests
--      ;
--  };
--
--  floorp = wrapFirefox floorp-unwrapped { };
--
-   formiko =
-     with python3Packages;
-     callPackage ../applications/editors/formiko {
+   vendorHash = null;
