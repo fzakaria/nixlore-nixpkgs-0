@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.smart-open: 7.3.0.post1 -> 7.3.1
-Date: Thu, 11 Sep 2025 19:59:19 +0000
-Message-ID: <442172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.smart-open: 7.3.0.post1 -> 7.3.1
+Date: Thu, 11 Sep 2025 19:59:20 +0000
+Message-ID: <442172.patch.6a31fd68d2ff@nixpkgs.nixlore.dev>
+In-Reply-To: <442172@nixpkgs.nixlore.dev>
+References: <442172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442172/commits/6a31fd68d2ffe8d15cf2aec11dcbabe55722b62b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/RaRe-Technologies/smart_open/compare/v7.3.0.post1...v7.3.1
 
 Changelog: https://github.com/piskvorky/smart_open/releases/tag/v7.3.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/smart-open/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442172
-base-commit: 96b33a3297649b33c286b4c2ae7a27259b37cb99
+diff --git a/pkgs/development/python-modules/smart-open/default.nix b/pkgs/development/python-modules/smart-open/default.nix
+index 4c25a8091069..4a3e57accea5 100644
+--- a/pkgs/development/python-modules/smart-open/default.nix
++++ b/pkgs/development/python-modules/smart-open/default.nix
+@@ -25,7 +25,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "smart-open";
+-  version = "7.3.0.post1";
++  version = "7.3.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     owner = "RaRe-Technologies";
+     repo = "smart_open";
+     tag = "v${version}";
+-    hash = "sha256-79q1uQML7WMHsaKQ7+4JA6LpeysJRA4fFxYVqQFntag=";
++    hash = "sha256-yrJmcwCVjPnkP8931xdb5fsOteBd+d/xEkg1/xahio8=";
+   };
+ 
+   build-system = [
