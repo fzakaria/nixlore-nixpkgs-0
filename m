@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebridge-config-ui-x: 5.4.1 -> 5.6.0
+Subject: [PATCH 03/80] Merge staging-next-25.05 into staging-25.05
 Date: Thu, 11 Sep 2025 18:32:35 +0000
-Message-ID: <442090.r3213172764@nixpkgs.nixlore.dev>
-In-Reply-To: <442090@nixpkgs.nixlore.dev>
-References: <442090@nixpkgs.nixlore.dev>
+Message-ID: <442130.patch.10389606c072@nixpkgs.nixlore.dev>
+In-Reply-To: <442130@nixpkgs.nixlore.dev>
+References: <442130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442090#pullrequestreview-3213172764
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442130/commits/10389606c072a0a8888a24efaf0fad385412087c
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+[nixlore: commit 10389606c072a0a8888a24efaf0fad385412087c is a merge and has no patch of its own.]
