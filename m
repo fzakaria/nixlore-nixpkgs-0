@@ -1,113 +1,163 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] cmake: undo `fixCmakeFiles` changes in CPack
-Date: Thu, 11 Sep 2025 19:52:14 +0000
-Message-ID: <442167.patch.65b61d82e86a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] cmake: undo `fixCmakeFiles` MSYS changes
+Date: Thu, 11 Sep 2025 19:52:15 +0000
+Message-ID: <442167.patch.2177580363a5@nixpkgs.nixlore.dev>
 In-Reply-To: <442167@nixpkgs.nixlore.dev>
 References: <442167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442167/commits/65b61d82e86a5a484ec01aa07c6a975ca6b7cf64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442167/commits/2177580363a5ffbc67c9a6677cadd87efb44a8c6
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t think these were correct.
+If we end up supporting MSYS in Nixpkgs, it would make more sense to
+address this at the root in `FindMSYS.cmake` instead of adding this
+diff noise.
 ---
- .../cm/cmake/remove-impure-search-paths.patch | 72 +------------------
- 1 file changed, 2 insertions(+), 70 deletions(-)
+ .../cm/cmake/remove-impure-search-paths.patch | 117 ------------------
+ 1 file changed, 117 deletions(-)
 
 diff --git a/pkgs/by-name/cm/cmake/remove-impure-search-paths.patch b/pkgs/by-name/cm/cmake/remove-impure-search-paths.patch
-index a92b038614dc..84410a4201d7 100644
+index 84410a4201d7..55883b77abd7 100644
 --- a/pkgs/by-name/cm/cmake/remove-impure-search-paths.patch
 +++ b/pkgs/by-name/cm/cmake/remove-impure-search-paths.patch
-@@ -1829,87 +1829,19 @@ index 8fd408994f..9ee9593f3c 100644
-    else()
-      set(${lang_var_}TOOLKIT_LIBRARY_ROOT "${${lang_var_}TOOLKIT_ROOT}")
-    endif()
--diff --git a/Modules/Internal/CPack/CPackDeb.cmake b/Modules/Internal/CPack/CPackDeb.cmake
--index 873c7bc332..ad0e3fd4b4 100644
----- a/Modules/Internal/CPack/CPackDeb.cmake
--+++ b/Modules/Internal/CPack/CPackDeb.cmake
--@@ -288,7 +288,7 @@
--       endif()
+@@ -526,19 +526,6 @@ index 9c5bc63272..539d3ad10b 100644
+              $ENV{GTKMM_BASEPATH}/lib
+              [HKEY_CURRENT_USER\\SOFTWARE\\gtkmm\\2.4;Path]/lib
+              [HKEY_LOCAL_MACHINE\\SOFTWARE\\gtkmm\\2.4;Path]/lib
+-diff --git a/Modules/FindGnuplot.cmake b/Modules/FindGnuplot.cmake
+-index abbb681551..af1afa032f 100644
+---- a/Modules/FindGnuplot.cmake
+-+++ b/Modules/FindGnuplot.cmake
+-@@ -53,7 +53,7 @@
+-   wgnupl32
+-   PATHS
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+- )
 - 
--       # Split out the debug symbols from the binaries
---      set(_FILE_DBGSYM ${_DBGSYM_ROOT}/usr/lib/debug/.build-id/${_BUILD_ID_START}/${_BUILD_ID_REMAINING}.debug)
--+      set(_FILE_DBGSYM ${_DBGSYM_ROOT}/var/empty/lib/debug/.build-id/${_BUILD_ID_START}/${_BUILD_ID_REMAINING}.debug)
--       get_filename_component(_OUT_DIR "${_FILE_DBGSYM}" DIRECTORY)
--       file(MAKE_DIRECTORY "${CPACK_TEMPORARY_DIRECTORY}/${_OUT_DIR}")
--       execute_process(COMMAND ${CPACK_OBJCOPY_EXECUTABLE} --only-keep-debug "${_FILE}" "${_FILE_DBGSYM}"
--@@ -754,7 +754,7 @@
--   # add ldconfig call in default postrm and postint
--   set(CPACK_ADD_LDCONFIG_CALL 0)
--   # all files in CPACK_DEB_SHARED_OBJECT_FILES have dot at the beginning
---  set(_LDCONF_DEFAULTS "./lib" "./usr/lib")
--+  set(_LDCONF_DEFAULTS "./lib" "./var/empty/lib")
--   foreach(_FILE IN LISTS CPACK_DEB_SHARED_OBJECT_FILES)
--     get_filename_component(_DIR ${_FILE} DIRECTORY)
--     get_filename_component(_PARENT_DIR ${_DIR} DIRECTORY)
- diff --git a/Modules/Internal/CPack/CPackRPM.cmake b/Modules/Internal/CPack/CPackRPM.cmake
--index b733cfe964..566b0d03a2 100644
-+index b733cfe964..90709f48e8 100644
- --- a/Modules/Internal/CPack/CPackRPM.cmake
- +++ b/Modules/Internal/CPack/CPackRPM.cmake
--@@ -238,9 +238,9 @@
--   endif()
+- if (GNUPLOT_EXECUTABLE)
+ diff --git a/Modules/FindIce.cmake b/Modules/FindIce.cmake
+ index 82156747d3..6ce5d9db47 100644
+ --- a/Modules/FindIce.cmake
+@@ -1196,19 +1183,6 @@ index c6ca07b1d8..385622e453 100644
+      DOC ${_doc}
+      )
+  endif()
+-diff --git a/Modules/FindPerl.cmake b/Modules/FindPerl.cmake
+-index 06a2e62d18..daf37e66c1 100644
+---- a/Modules/FindPerl.cmake
+-+++ b/Modules/FindPerl.cmake
+-@@ -43,7 +43,7 @@
 - 
--   if(NOT DEFINED CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST)
---    set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST /etc /etc/init.d /usr /usr/bin
---        /usr/include /usr/lib /usr/libx32 /usr/lib64
---        /usr/share /usr/share/aclocal /usr/share/doc )
--+    set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST /etc /etc/init.d /var/empty /var/empty/bin
--+        /var/empty/include /var/empty/lib /var/empty/libx32 /var/empty/lib64
--+        /var/empty/share /var/empty/share/aclocal /var/empty/share/doc )
--     if(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION)
--       if(CPACK_RPM_PACKAGE_DEBUG)
--         message("CPackRPM:Debug: Adding ${CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION} to builtin omit list.")
--@@ -265,10 +265,10 @@
--   # add man paths that will be compressed
--   # (copied from /usr/lib/rpm/brp-compress - script that does the actual
--   # compressing)
---  list(APPEND MAN_LOCATIONS "/usr/man/man.*" "/usr/man/.*/man.*" "/usr/info.*"
---    "/usr/share/man/man.*" "/usr/share/man/.*/man.*" "/usr/share/info.*"
---    "/usr/kerberos/man.*" "/usr/X11R6/man/man.*" "/usr/lib/perl5/man/man.*"
---    "/usr/share/doc/.*/man/man.*" "/usr/lib/.*/man/man.*")
--+  list(APPEND MAN_LOCATIONS "/var/empty/man/man.*" "/var/empty/man/.*/man.*" "/var/empty/info.*"
--+    "/var/empty/share/man/man.*" "/var/empty/share/man/.*/man.*" "/var/empty/share/info.*"
--+    "/var/empty/kerberos/man.*" "/var/empty/X11R6/man/man.*" "/var/empty/lib/perl5/man/man.*"
--+    "/var/empty/share/doc/.*/man/man.*" "/var/empty/lib/.*/man/man.*")
+- set(PERL_POSSIBLE_BIN_PATHS
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+-   )
 - 
--   if(CPACK_RPM_ADDITIONAL_MAN_DIRS)
--     if(CPACK_RPM_PACKAGE_DEBUG)
- @@ -640,7 +640,7 @@
-    endif()
-  
-    # With debugedit we prepare source files list
- -  find_program(DEBUGEDIT_EXECUTABLE debugedit "/usr/lib/rpm/")
--+  find_program(DEBUGEDIT_EXECUTABLE debugedit "/var/empty/lib/rpm/")
-++  find_program(DEBUGEDIT_EXECUTABLE debugedit)
-    if(NOT DEBUGEDIT_EXECUTABLE)
-      message(FATAL_ERROR "CPackRPM: debugedit binary could not be found!"
-        " Required for debuginfo packaging. See documentation of"
--@@ -751,7 +751,7 @@
--   endif()
+- if(WIN32)
+ diff --git a/Modules/FindPerlLibs.cmake b/Modules/FindPerlLibs.cmake
+ index 330700e183..53f793ccfd 100644
+ --- a/Modules/FindPerlLibs.cmake
+@@ -1558,97 +1532,6 @@ index 954303f3d3..ea5b262290 100644
+            PATH_SUFFIXES lib
+            )
+          if(OGG_LIBRARY)
+-diff --git a/Modules/FindSelfPackers.cmake b/Modules/FindSelfPackers.cmake
+-index dd50ba4697..18bb8e6c00 100644
+---- a/Modules/FindSelfPackers.cmake
+-+++ b/Modules/FindSelfPackers.cmake
+-@@ -44,13 +44,13 @@
+- find_program(SELF_PACKER_FOR_EXECUTABLE
+-   upx
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+- )
 - 
--   if(NOT DEFINED CPACK_RPM_DEBUGINFO_EXCLUDE_DIRS)
---    set(CPACK_RPM_DEBUGINFO_EXCLUDE_DIRS /usr /usr/src /usr/src/debug)
--+    set(CPACK_RPM_DEBUGINFO_EXCLUDE_DIRS /var/empty /var/empty/src /var/empty/src/debug)
--     if(CPACK_RPM_DEBUGINFO_EXCLUDE_DIRS_ADDITION)
--       if(CPACK_RPM_PACKAGE_DEBUG)
--         message("CPackRPM:Debug: Adding ${CPACK_RPM_DEBUGINFO_EXCLUDE_DIRS_ADDITION} to builtin omit list.")
--@@ -1398,7 +1398,7 @@
--       "CPACK_RPM_${CPACK_RPM_PACKAGE_COMPONENT_UPPER}_BUILD_SOURCE_DIRS_PREFIX"
--       "CPACK_RPM_BUILD_SOURCE_DIRS_PREFIX")
--     if(NOT CPACK_RPM_BUILD_SOURCE_DIRS_PREFIX)
---      set(CPACK_RPM_BUILD_SOURCE_DIRS_PREFIX "/usr/src/debug/${CPACK_PACKAGE_FILE_NAME}${CPACK_RPM_PACKAGE_COMPONENT_PART_PATH}")
--+      set(CPACK_RPM_BUILD_SOURCE_DIRS_PREFIX "/var/empty/src/debug/${CPACK_PACKAGE_FILE_NAME}${CPACK_RPM_PACKAGE_COMPONENT_PART_PATH}")
--     endif()
+- find_program(SELF_PACKER_FOR_SHARED_LIB
+-   upx
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+- )
 - 
--     # handle cases where path contains extra slashes (e.g. /a//b/ instead of
- diff --git a/Modules/Platform/ADSP-Determine.cmake b/Modules/Platform/ADSP-Determine.cmake
- index 1588c92687..556415c681 100644
- --- a/Modules/Platform/ADSP-Determine.cmake
+- mark_as_advanced(
+-diff --git a/Modules/FindUnixCommands.cmake b/Modules/FindUnixCommands.cmake
+-index 12f1169c4f..e08646d0c2 100644
+---- a/Modules/FindUnixCommands.cmake
+-+++ b/Modules/FindUnixCommands.cmake
+-@@ -22,7 +22,7 @@
+- find_program(BASH
+-   bash
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+- )
+- mark_as_advanced(
+-   BASH
+-@@ -31,7 +31,7 @@
+- find_program(CP
+-   cp
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+- )
+- mark_as_advanced(
+-   CP
+-@@ -40,7 +40,7 @@
+- find_program(GZIP
+-   gzip
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+- )
+- mark_as_advanced(
+-   GZIP
+-@@ -49,7 +49,7 @@
+- find_program(MV
+-   mv
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+- )
+- mark_as_advanced(
+-   MV
+-@@ -58,7 +58,7 @@
+- find_program(RM
+-   rm
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+- )
+- mark_as_advanced(
+-   RM
+-@@ -70,7 +70,7 @@
+-   gtar
+-   PATH
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+- )
+- mark_as_advanced(
+-   TAR
+-diff --git a/Modules/FindWget.cmake b/Modules/FindWget.cmake
+-index ef63d1eb32..a32b1e0d8e 100644
+---- a/Modules/FindWget.cmake
+-+++ b/Modules/FindWget.cmake
+-@@ -49,7 +49,7 @@
+- find_program(WGET_EXECUTABLE
+-   wget
+-   ${CYGWIN_INSTALL_PATH}/bin
+--  ${MSYS_INSTALL_PATH}/usr/bin
+-+  ${MSYS_INSTALL_PATH}/var/empty/bin
+- )
+- 
+- include(FindPackageHandleStandardArgs)
+ diff --git a/Modules/FindX11.cmake b/Modules/FindX11.cmake
+ index b2f23bd1dd..5e21d9c15a 100644
+ --- a/Modules/FindX11.cmake
