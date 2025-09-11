@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyiceberg: 0.9.1 -> 0.10.0
-Date: Thu, 11 Sep 2025 21:00:24 +0000
-Message-ID: <442181.rc2342330848@nixpkgs.nixlore.dev>
-In-Reply-To: <442181.rc2342311296@nixpkgs.nixlore.dev>
-References: <442181@nixpkgs.nixlore.dev> <442181.rc2342311296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.NetSSLeay: patch for split OpenSSL outputs
+Date: Thu, 11 Sep 2025 21:00:31 +0000
+Message-ID: <442074.c3282618825@nixpkgs.nixlore.dev>
+In-Reply-To: <442074@nixpkgs.nixlore.dev>
+References: <442074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442181#discussion_r2342330848
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442074#issuecomment-3282618825
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyiceberg/default.nix b/pkgs/development/python-modules/pyiceberg/default.nix
-> @@ -170,10 +195,12 @@ buildPythonPackage rec {
-> [...]
-> +    google-cloud-bigquery
->      moto
->      mypy-boto3-glue
->      pandas
->      pyarrow
-> +    pyiceberg-core
->      pyspark
->      pytest-lazy-fixture
-
-Sure, done.
+Er, or rather I would expect a difference from a dropped `/build` if this problem existed on Linux. So I suppose `ExtUtils::MakeMaker` is indeed handling things differently there. Possibly there could be fixes to be made there (we tend to avoid run paths on Darwin anyway), but I lack the Perl expertise to dig into that right now. If this isn't s common pattern for our Perl packages then hopefully the patch is an acceptable solution to this very suboptimal upstream build system :)
