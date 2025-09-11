@@ -1,40 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
-Date: Thu, 11 Sep 2025 18:23:13 +0000
-Message-ID: <442035.rc2341997166@nixpkgs.nixlore.dev>
-In-Reply-To: <442035.patch.b9d4098221f2@nixpkgs.nixlore.dev>
-References: <442035@nixpkgs.nixlore.dev> <442035.patch.b9d4098221f2@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 18:23:51 +0000
+Message-ID: <442035.c3282160112@nixpkgs.nixlore.dev>
+In-Reply-To: <442035@nixpkgs.nixlore.dev>
+References: <442035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#discussion_r2341997166
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#issuecomment-3282160112
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-> @@ -13,7 +13,12 @@
->    byName ? false,
->  }:
->  let
-> -  combined = builtins.storePath combinedDir;
-> +  # Usually we expect a derivation, but when evaluating in multiple separate steps, we pass
+> Ah, yes, absolutely true. My wonder was if the _use_ of IFD made the directories here more likely to encounter strange not-found errors. No evidence for it.
 
-If what @philiptaron is saying about `toDerivation` being unreliable when you try and use its result as an _actual_ derivation is accurate, then my preference shifts back to something like:
-
-
-```suggestion
-  combined = "${if lib.isDerivation combinedDir then combinedDir else lib.toDerivation combinedDir}";
-```
-
-Or
-
-```suggestion
-  combined = if lib.isDerivation combinedDir then "${combinedDir}" else builtins.storePath combinedDir;
-```
-
-As these are explicit about returning a store path rather than a maybe-real/maybe-fake derivation-attrset.
-
-I'm open to counter arguments or a demonstration that `toDerivation` doesn't cause the issues Philip alludes to, though.
-
-(Edit: my comment ended up on the wrong line, so my suggestions are messed up)
+My experiene so far was the opposite: The IFD parts worked even before I made the switch to `storePath` - it was the parts *inside the sandbox* that didn't work. That makes sense, because not creating that dependency didn't make these store paths available to the sandbox. However, the evaluator runs on the host and would always find these in the store, no matter whether dependency or not.
