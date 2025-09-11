@@ -1,49 +1,50 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] xmessage: refactor and move to pkgs/by-name from xorg namespace
-Date: Thu, 11 Sep 2025 16:39:33 +0000
-Message-ID: <442086.patch.efbe35d6904b@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] xmore: refactor and move to pkgs/by-name from xorg namespace
+Date: Thu, 11 Sep 2025 16:39:34 +0000
+Message-ID: <442086.patch.2c83bfe6c3dd@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/efbe35d6904b20294936a5b71f989a8344527755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/2c83bfe6c3dd0f04a296f83a37078bf39e0db2c0
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xm/xmessage/package.nix          | 58 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 42 +-------------
+ pkgs/by-name/xm/xmore/package.nix             | 58 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 44 +-------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
  pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 62 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/xm/xmessage/package.nix
+ 5 files changed, 62 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/xm/xmore/package.nix
 
-diff --git a/pkgs/by-name/xm/xmessage/package.nix b/pkgs/by-name/xm/xmessage/package.nix
+diff --git a/pkgs/by-name/xm/xmore/package.nix b/pkgs/by-name/xm/xmore/package.nix
 new file mode 100644
-index 000000000000..76bb66937226
+index 000000000000..e0c5f289bfd6
 --- /dev/null
-+++ b/pkgs/by-name/xm/xmessage/package.nix
++++ b/pkgs/by-name/xm/xmore/package.nix
 @@ -0,0 +1,58 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
++  wrapWithXFileSearchPathHook,
++  xorgproto,
 +  libxaw,
 +  libxt,
-+  wrapWithXFileSearchPathHook,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xmessage";
-+  version = "1.0.7";
++  pname = "xmore";
++  version = "1.0.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/xmessage-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-cD/Mt6C3ctYdfmA8GJuXOYZqqXuphccnJ1Qg+CmjA1Y=";
++    url = "mirror://xorg/individual/app/xmore-${finalAttrs.version}.tar.xz";
++    hash = "sha256-frVg28HeTkPGT+SRrXOQeinXNMyoKprYLH0/65zbCpo=";
 +  };
 +
 +  strictDeps = true;
@@ -54,6 +55,7 @@ index 000000000000..76bb66937226
 +  ];
 +
 +  buildInputs = [
++    xorgproto
 +    libxaw
 +    libxt
 +  ];
@@ -72,61 +74,60 @@ index 000000000000..76bb66937226
 +  };
 +
 +  meta = {
-+    description = "Display a message or query in a window";
-+    longDescription = ''
-+      xmessage displays a message or query in a window. The user can click on an "okay" button to
-+      dismiss it or can select one of several buttons to answer a question. xmessage can also exit
-+      after a specified time.
-+    '';
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xmessage";
-+    license = lib.licenses.x11;
-+    mainProgram = "xmessage";
++    description = "Plain text display program for the X Window System";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xmore";
++    license = with lib.licenses; [
++      hpndSellVariant
++      mitOpenGroup
++    ];
++    mainProgram = "xmore";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 527a6005c0a8..13465678966e 100644
+index 13465678966e..2ee4595b8b50 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -84,6 +84,7 @@
-   xlsclients,
-   xlsfonts,
+@@ -86,6 +86,7 @@
    xmag,
-+  xmessage,
+   xmessage,
    xmodmap,
++  xmore,
    xorg-cf-files,
    xorg-docs,
-@@ -139,6 +140,7 @@ self: with self; {
-     xlsclients
-     xlsfonts
+   xorgproto,
+@@ -142,6 +143,7 @@ self: with self; {
      xmag
-+    xmessage
+     xmessage
      xmodmap
++    xmore
      xorgproto
      xprop
-@@ -4800,46 +4802,6 @@ self: with self; {
+     xrandr
+@@ -4802,48 +4804,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xmessage = callPackage (
+-  xmore = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      libXaw,
+-      xorgproto,
 -      libXt,
 -      wrapWithXFileSearchPathHook,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xmessage";
--      version = "1.0.7";
+-      pname = "xmore";
+-      version = "1.0.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xmessage-1.0.7.tar.xz";
--        sha256 = "0mh3lclzh82l4wkwg1d9gflnm1irjydihg30gqfxcwmpl2vwqgvh";
+-        url = "mirror://xorg/individual/app/xmore-1.0.4.tar.xz";
+-        sha256 = "16havfffngvx5kc9lam8rhsdfabsj1rsv4g49z346knyq7dn1dby";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -139,6 +140,7 @@ index 527a6005c0a8..13465678966e 100644
 -      ];
 -      buildInputs = [
 -        libXaw
+-        xorgproto
 -        libXt
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
@@ -150,49 +152,49 @@ index 527a6005c0a8..13465678966e 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xmore = callPackage (
+   xorgserver = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 9b0efffb3c64..3e16542014a1 100755
+index 3e16542014a1..a396743a80d5 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -401,6 +401,7 @@ print OUT <<EOF;
-   xlsclients,
-   xlsfonts,
+@@ -403,6 +403,7 @@ print OUT <<EOF;
    xmag,
-+  xmessage,
+   xmessage,
    xmodmap,
++  xmore,
    xorg-cf-files,
    xorg-docs,
-@@ -456,6 +457,7 @@ self: with self; {
-     xlsclients
-     xlsfonts
+   xorgproto,
+@@ -459,6 +460,7 @@ self: with self; {
      xmag
-+    xmessage
+     xmessage
      xmodmap
++    xmore
      xorgproto
      xprop
+     xrandr
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index baa6b5fff705..1e97e386a333 100644
+index 1e97e386a333..2fcde14f9a0f 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
 @@ -928,7 +928,6 @@ self: super:
    xkbevd = addMainProgram super.xkbevd { };
    xkbprint = addMainProgram super.xkbprint { };
    xload = addMainProgram super.xload { };
--  xmessage = addMainProgram super.xmessage { };
-   xmore = addMainProgram super.xmore { };
+-  xmore = addMainProgram super.xmore { };
  
    xpr = addMainProgram super.xpr { };
+ 
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 97d4a6182f02..34003a0dbef1 100644
+index 34003a0dbef1..dae6f6aef699 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -20,7 +20,6 @@ mirror://xorg/individual/app/xkbcomp-1.4.7.tar.xz
  mirror://xorg/individual/app/xkbevd-1.1.6.tar.xz
  mirror://xorg/individual/app/xkbprint-1.0.7.tar.xz
  mirror://xorg/individual/app/xload-1.2.0.tar.xz
--mirror://xorg/individual/app/xmessage-1.0.7.tar.xz
- mirror://xorg/individual/app/xmore-1.0.4.tar.xz
+-mirror://xorg/individual/app/xmore-1.0.4.tar.xz
  mirror://xorg/individual/app/xpr-1.2.0.tar.xz
  mirror://xorg/individual/app/xrdb-1.2.2.tar.xz
+ mirror://xorg/individual/app/xset-1.2.5.tar.xz
