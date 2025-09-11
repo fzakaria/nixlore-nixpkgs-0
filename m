@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalingo: 1.38.0 -> 1.39.0
-Date: Thu, 11 Sep 2025 16:10:46 +0000
-Message-ID: <442054.merged.1757607046@nixpkgs.nixlore.dev>
-In-Reply-To: <442054@nixpkgs.nixlore.dev>
-References: <442054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctest: 2.4.11 -> 2.4.12
+Date: Thu, 11 Sep 2025 16:11:03 +0000
+Message-ID: <441869.rc2341629914@nixpkgs.nixlore.dev>
+In-Reply-To: <441869.rc2338584249@nixpkgs.nixlore.dev>
+References: <441869@nixpkgs.nixlore.dev> <441869.rc2338584249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442054
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441869#discussion_r2341629914
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 781977b26c43229936c4b9f4c605eade8a07c4e5.
+> diff --git a/pkgs/by-name/do/doctest/package.nix b/pkgs/by-name/do/doctest/package.nix
+> @@ -8,28 +8,41 @@
+> [...]
+> +  #
+> +  # * <https://github.com/doctest/doctest/issues/928>
+> +  # * <https://github.com/doctest/doctest/pull/929>
+> +  # * <https://github.com/doctest/doctest/issues/950>
+> +  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
+> +    "-Wno-error=nrvo"
+> +    "-Wno-error=missing-noreturn"
+> +  ];
+
+Weird, since the upstream report for `-Wnrvo` talks about GCC 15. Not worth making conditional, I think.
