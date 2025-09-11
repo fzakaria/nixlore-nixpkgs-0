@@ -1,27 +1,15 @@
-From: "maxmosk" <maxmosk@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yandexmusic: init at 5.67.0
-Date: Thu, 11 Sep 2025 09:27:55 +0000
-Message-ID: <441840.rc2339737827@nixpkgs.nixlore.dev>
-In-Reply-To: <441840.rc2339624927@nixpkgs.nixlore.dev>
-References: <441840@nixpkgs.nixlore.dev> <441840.rc2339624927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtfutil: 0.46.0 -> 0.46.1
+Date: Thu, 11 Sep 2025 09:29:01 +0000
+Message-ID: <441903.c3279489438@nixpkgs.nixlore.dev>
+In-Reply-To: <441903@nixpkgs.nixlore.dev>
+References: <441903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441840#discussion_r2339737827
-X-GitHub-Login: maxmosk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441903#issuecomment-3279489438
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yandexmusic/package.nix b/pkgs/by-name/ya/yandexmusic/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    license = lib.licenses.unfree;
-> +    mainProgram = "yandexmusic";
-> +    maintainers = with lib.maintainers; [
-> +      maxmosk
-> +    ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +    ];
-
-Okay, need me to add any other mainProgram?
+NixOS/nixpkgs-merge-bot merge
