@@ -1,92 +1,46 @@
-From: "nukdokplex" <nukdokplex@nukdokplex.ru>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] lib.mkEUI64Suffix: fix syntax errors and tests
-Date: Thu, 11 Sep 2025 17:07:46 +0000
-Message-ID: <442100.patch.e211db1377d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] rehex: 0.63.2 -> 0.63.3
+Date: Thu, 11 Sep 2025 17:07:47 +0000
+Message-ID: <442100.patch.4b613ffb9ab6@nixpkgs.nixlore.dev>
 In-Reply-To: <442100@nixpkgs.nixlore.dev>
 References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/e211db1377d2d9d53ba0e574d30b70f45e4273a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/4b613ffb9ab61c8f971b625da7d6b010ca58499e
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/network/default.nix |  2 +-
- lib/tests/network.sh    | 50 ++++++++++++++++++++---------------------
- 2 files changed, 26 insertions(+), 26 deletions(-)
+ pkgs/by-name/re/rehex/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/lib/network/default.nix b/lib/network/default.nix
-index 54934b138db0..822abc9abf53 100644
---- a/lib/network/default.nix
-+++ b/lib/network/default.nix
-@@ -85,7 +85,7 @@ in
-         (
-           matches:
-           if matches == null then
--            throw ''"${mac}" is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)''
-+            throw ''"${mac}" is not a valid MAC address (expected 6 octets of hex digits)''
-           else
-             matches
-         )
-diff --git a/lib/tests/network.sh b/lib/tests/network.sh
-index e873ac851fe8..543a75c0f565 100755
---- a/lib/tests/network.sh
-+++ b/lib/tests/network.sh
-@@ -132,30 +132,30 @@ expectSuccess 'mkEUI64Suffix "ffffffffffff"'       '"fdff:ffff:feff:ffff"'
- expectSuccess 'mkEUI64Suffix "00.00.00.00.00.00"'  '"200:00ff:fe00:0000"'
- expectSuccess 'mkEUI64Suffix "000000000000"'       '"200:00ff:fe00:0000"'
+diff --git a/pkgs/by-name/re/rehex/package.nix b/pkgs/by-name/re/rehex/package.nix
+index 2749549d189e..8ef49c0dda68 100644
+--- a/pkgs/by-name/re/rehex/package.nix
++++ b/pkgs/by-name/re/rehex/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   pkg-config,
+   which,
+   zip,
+@@ -21,13 +20,13 @@
  
--expectFailure 'mkEUI64Suffix "123456789AB"'        "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "123456789A"'         "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "123456789"'          "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "12345678"'           "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "1234567"'            "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "123456"'             "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "12345"'              "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "1234"'               "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "123"'                "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "12"'                 "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "1"'                  "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix ""'                   "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "------------"'       "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "............"'       "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "::::::::::::"'       "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "1:2:3:4:5:6"'        "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "0.0.0.0.0.0"'        "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "00:11:-2:AA:BB:CC"'  "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "00:-11:22:AA:BB:CC"' "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "ab:cd:ef:g0:12:34'   "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "AB:CD:EF:G0:12:34'   "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "ab:cd:ef:gh:jk:lm'   "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "AB:CD:EF:GH:JK:LM'   "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "01:23:3a:bc:de:fg"'  "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
--expectFailure 'mkEUI64Suffix "01:23:3A:BC:DE:FG"'  "is not a valid MAC address (expected 6 octets of hex digits with optional delimiters)"
-+expectFailure 'mkEUI64Suffix "123456789AB"'        "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "123456789A"'         "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "123456789"'          "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "12345678"'           "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "1234567"'            "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "123456"'             "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "12345"'              "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "1234"'               "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "123"'                "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "12"'                 "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "1"'                  "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix ""'                   "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "------------"'       "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "............"'       "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "::::::::::::"'       "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "1:2:3:4:5:6"'        "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "0.0.0.0.0.0"'        "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "00:11:-2:AA:BB:CC"'  "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "00:-11:22:AA:BB:CC"' "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "ab:cd:ef:g0:12:34"'  "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "AB:CD:EF:G0:12:34"'  "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "ab:cd:ef:gh:jk:lm"'  "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "AB:CD:EF:GH:JK:LM"'  "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "01:23:3a:bc:de:fg"'  "is not a valid MAC address \(expected 6 octets of hex digits\)"
-+expectFailure 'mkEUI64Suffix "01:23:3A:BC:DE:FG"'  "is not a valid MAC address \(expected 6 octets of hex digits\)"
+ stdenv.mkDerivation rec {
+   pname = "rehex";
+-  version = "0.63.2";
++  version = "0.63.3";
  
- echo >&2 tests ok
+   src = fetchFromGitHub {
+     owner = "solemnwarning";
+     repo = "rehex";
+     tag = version;
+-    hash = "sha256-de92lBnn0tp7Awm6PLJw12GfYohXY9m59XPmw7npvOg=";
++    hash = "sha256-o/ff0V0pMomXRu1DrD/m+M6364NisUI+8+RwryIsSLc=";
+   };
+ 
+   nativeBuildInputs = [
