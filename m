@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wemeet_3.19.2.400_=E2=86=92_3.26.10.400?=
-Date: Thu, 11 Sep 2025 12:31:45 +0000
-Message-ID: <441999.c3280396821@nixpkgs.nixlore.dev>
-In-Reply-To: <441999@nixpkgs.nixlore.dev>
-References: <441999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaralyzer: 1.0.6 -> 1.0.9
+Date: Thu, 11 Sep 2025 12:32:28 +0000
+Message-ID: <441871.rc2340616920@nixpkgs.nixlore.dev>
+In-Reply-To: <441871.patch.14e5736fa9f4@nixpkgs.nixlore.dev>
+References: <441871@nixpkgs.nixlore.dev> <441871.patch.14e5736fa9f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441999#issuecomment-3280396821
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441871#discussion_r2340616920
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the starce log and core file, can get some of the above guesses, but no useful content was found. wemeet also did not output plain text logs. Basically, I have no idea where to start.
+> diff --git a/pkgs/by-name/ya/yaralyzer/package.nix b/pkgs/by-name/ya/yaralyzer/package.nix
+
+Please add nix-update-script
