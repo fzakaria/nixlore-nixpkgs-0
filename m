@@ -1,21 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.options.optionAttrSetToDocList: add `visible = "transparent"`
-Date: Thu, 11 Sep 2025 13:14:03 +0000
-Message-ID: <441782.r3211362840@nixpkgs.nixlore.dev>
-In-Reply-To: <441782@nixpkgs.nixlore.dev>
-References: <441782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiogram: 3.21.0 -> 3.22.0
+Date: Thu, 11 Sep 2025 13:16:05 +0000
+Message-ID: <442033.c3280616172@nixpkgs.nixlore.dev>
+In-Reply-To: <442033@nixpkgs.nixlore.dev>
+References: <442033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441782#pullrequestreview-3211362840
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442033#issuecomment-3280616172
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, and the test is much appreciated.
+## `nixpkgs-review` result
 
-We now cover the whole (self:Bool × children:Bool) space and while arguably that would be a cleaner representation (with children defaulting to the value of self), but I'd prefer to save that refactor for a major revision where we can implement it without evaluation memory overhead (virtually all docs things under a single `mkOption` attr).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I did notice duplicate and out of date docs in the NixOS manual, but that's also out of scope for this PR.
+Command: `nixpkgs-review pr 442033`
+Commit: `81b74f11c3871613d6d7e73580f4a79111441c54`
 
-So just that one suggestion and then I think it's ready for merge.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aiogram
+- python312Packages.aiogram.dist
+- python313Packages.aiogram
+- python313Packages.aiogram.dist
