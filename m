@@ -1,90 +1,202 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] catch: drop
-Date: Thu, 11 Sep 2025 16:39:22 +0000
-Message-ID: <442086.patch.44be276939f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] viewres: refactor and move to pkgs/by-name from xorg namespace
+Date: Thu, 11 Sep 2025 16:39:23 +0000
+Message-ID: <442086.patch.e869ff32e906@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/44be276939f3b5a27cd0ce3d88ff8162b82ff7ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/e869ff32e906a8e41a420acc7b32589eb1673156
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-require:
-- https://github.com/NixOS/nixpkgs/pull/431558
-- https://github.com/NixOS/nixpkgs/pull/435496
 ---
- pkgs/by-name/ca/catch/package.nix | 49 -------------------------------
- pkgs/top-level/aliases.nix        |  1 +
- 2 files changed, 1 insertion(+), 49 deletions(-)
- delete mode 100644 pkgs/by-name/ca/catch/package.nix
+ pkgs/by-name/vi/viewres/package.nix           | 57 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 46 +--------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  2 -
+ pkgs/servers/x11/xorg/tarballs.list           |  1 -
+ 5 files changed, 61 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/vi/viewres/package.nix
 
-diff --git a/pkgs/by-name/ca/catch/package.nix b/pkgs/by-name/ca/catch/package.nix
-deleted file mode 100644
-index 96bb28887d19..000000000000
---- a/pkgs/by-name/ca/catch/package.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchpatch,
--  cmake,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "catch";
--  version = "1.12.2";
--
--  src = fetchFromGitHub {
--    owner = "catchorg";
--    repo = "Catch";
--    rev = "v${version}";
--    sha256 = "1gdp5wm8khn02g2miz381llw3191k7309qj8s3jd6sasj01rhf23";
--  };
--
--  nativeBuildInputs = [ cmake ];
--  cmakeFlags = [ "-DUSE_CPP14=ON" ];
--
--  patches = [
--    # https://github.com/catchorg/Catch2/pull/2151
--    (fetchpatch {
--      url = "https://github.com/catchorg/Catch2/commit/bb6d08323f23a39eb65dd86671e68f4f5d3f2d6c.patch";
--      sha256 = "1vhbzx84nrhhf9zlbl6h5zmg3r5w5v833ihlswsysb9wp2i4isc5";
+diff --git a/pkgs/by-name/vi/viewres/package.nix b/pkgs/by-name/vi/viewres/package.nix
+new file mode 100644
+index 000000000000..5875c008db9a
+--- /dev/null
++++ b/pkgs/by-name/vi/viewres/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  xorgproto,
++  libxaw,
++  libxmu,
++  libxt,
++  wrapWithXFileSearchPathHook,
++  writeScript,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "viewres";
++  version = "1.0.8";
++
++  src = fetchurl {
++    url = "mirror://xorg/individual/app/viewres-${finalAttrs.version}.tar.xz";
++    hash = "sha256-SyIcKxAzkLFmYzYSuav4A2y76QYF29ijfPKjd/orbNI=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapWithXFileSearchPathHook
++  ];
++
++  buildInputs = [
++    xorgproto
++    libxaw
++    libxmu
++    libxt
++  ];
++
++  installFlags = [ "appdefaultdir=$(out)/share/X11/app-defaults" ];
++
++  passthru = {
++    updateScript = writeScript "update-${finalAttrs.pname}" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++        --url https://xorg.freedesktop.org/releases/individual/app/ \
++        | sort -V | tail -n1)"
++      update-source-version ${finalAttrs.pname} "$version"
++    '';
++  };
++
++  meta = {
++    description = "Displays a tree showing the widget class hierarchy of the Athena Widget Set (libxaw)";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/viewres";
++    license = lib.licenses.x11;
++    mainProgram = "viewres";
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index c03863a205d9..1d9777d3036a 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -57,6 +57,7 @@
+   sessreg,
+   transset,
+   util-macros,
++  viewres,
+   xbitmaps,
+   xcb-proto,
+   xcmsdb,
+@@ -107,6 +108,7 @@ self: with self; {
+     pixman
+     sessreg
+     transset
++    viewres
+     xbitmaps
+     xcmsdb
+     xcursorgen
+@@ -2296,50 +2298,6 @@ self: with self; {
+     })
+   ) { };
+ 
+-  # THIS IS A GENERATED FILE.  DO NOT EDIT!
+-  viewres = callPackage (
+-    {
+-      stdenv,
+-      pkg-config,
+-      fetchurl,
+-      libXaw,
+-      libXmu,
+-      xorgproto,
+-      libXt,
+-      wrapWithXFileSearchPathHook,
+-      testers,
+-    }:
+-    stdenv.mkDerivation (finalAttrs: {
+-      pname = "viewres";
+-      version = "1.0.8";
+-      builder = ./builder.sh;
+-      src = fetchurl {
+-        url = "mirror://xorg/individual/app/viewres-1.0.8.tar.xz";
+-        sha256 = "1lkc5gx7g8zjgjixinq50vlvnv03z2mvj4incdkb341k20miq8jb";
+-      };
+-      hardeningDisable = [
+-        "bindnow"
+-        "relro"
+-      ];
+-      strictDeps = true;
+-      nativeBuildInputs = [
+-        pkg-config
+-        wrapWithXFileSearchPathHook
+-      ];
+-      buildInputs = [
+-        libXaw
+-        libXmu
+-        xorgproto
+-        libXt
+-      ];
+-      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-      meta = {
+-        pkgConfigModules = [ ];
+-        platforms = lib.platforms.unix;
+-      };
 -    })
+-  ) { };
 -
--    # Fix glibc-2.34 build
--    (fetchpatch {
--      url = "https://src.fedoraproject.org/rpms/catch1/raw/23276476148a657e7a45ade547f858cbf965a33a/f/catch1-sigstksz.patch";
--      sha256 = "sha256-XSsI3iDEZCUSbozlYWC0y/LZ7qr/5zwACpn1jHKD0yU=";
--    })
--  ];
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   x11perf = callPackage (
+     {
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 9975b4053e15..a11a1251cce4 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -373,6 +373,7 @@ print OUT <<EOF;
+   sessreg,
+   transset,
+   util-macros,
++  viewres,
+   xbitmaps,
+   xcb-proto,
+   xcmsdb,
+@@ -423,6 +424,7 @@ self: with self; {
+     pixman
+     sessreg
+     transset
++    viewres
+     xbitmaps
+     xcmsdb
+     xcursorgen
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index b3d4af551ea7..9212e328bf25 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -325,8 +325,6 @@ self: super:
+   oclock = addMainProgram super.oclock { };
+   smproxy = addMainProgram super.smproxy { };
+ 
+-  viewres = addMainProgram super.viewres { };
 -
--  doCheck = true;
--  checkTarget = "test";
--
--  meta = with lib; {
--    description = "Multi-paradigm automated test framework for C++ and Objective-C (and, maybe, C)";
--    homepage = "http://catch-lib.net";
--    license = licenses.boost;
--    maintainers = with maintainers; [
--      edwtjo
--    ];
--    platforms = with platforms; unix;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c0a8bebea550..c11f33d871cb 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -575,6 +575,7 @@ mapAliases {
-   callPackage_i686 = pkgsi686Linux.callPackage;
-   cargo-asm = throw "'cargo-asm' has been removed due to lack of upstream maintenance. Consider 'cargo-show-asm' as an alternative.";
-   cask = emacs.pkgs.cask; # Added 2022-11-12
-+  catch = throw "catch has been removed. Please upgrade to catch2 or catch2_3"; # Added 2025-08-21
-   catcli = throw "catcli has been superseded by gocatcli"; # Added 2025-04-19
-   canonicalize-jars-hook = stripJavaArchivesHook; # Added 2024-03-17
-   cargo-deps = throw "cargo-deps has been removed as the repository is deleted"; # Added 2024-04-09
+   x11perf = super.x11perf.overrideAttrs (attrs: {
+     buildInputs = attrs.buildInputs ++ [
+       freetype
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index b9f495cf71f5..f5eb2eca0313 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -8,7 +8,6 @@ mirror://xorg/individual/app/oclock-1.0.6.tar.xz
+ mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
+ mirror://xorg/individual/app/smproxy-1.0.8.tar.xz
+ mirror://xorg/individual/app/twm-1.0.13.1.tar.xz
+-mirror://xorg/individual/app/viewres-1.0.8.tar.xz
+ mirror://xorg/individual/app/x11perf-1.6.1.tar.bz2
+ mirror://xorg/individual/app/xauth-1.1.4.tar.xz
+ mirror://xorg/individual/app/xbacklight-1.2.4.tar.xz
