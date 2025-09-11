@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport 25.05] teleport_18: init at 18.1.1; teleport_16: 16.5.13 -> 16.5.15; teleport_17: 17.5.4 -> 17.7.3; teleport_18: 18.1.1 -> 18.2.0
-Date: Thu, 11 Sep 2025 18:05:19 +0000
-Message-ID: <441311.merged.1757613919@nixpkgs.nixlore.dev>
-In-Reply-To: <441311@nixpkgs.nixlore.dev>
-References: <441311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nitro: init at 0.3
+Date: Thu, 11 Sep 2025 18:05:51 +0000
+Message-ID: <441378.c3282106378@nixpkgs.nixlore.dev>
+In-Reply-To: <441378@nixpkgs.nixlore.dev>
+References: <441378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441311
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441378#issuecomment-3282106378
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 10be3a533f0090697fe4d7a9e0c25080f7f64fbc.
+Nah, it's already good as it is. The program is a bit raw rn, anything could change, and that commit wouldn't be cleanly revertable, or some more important stuff might depend on it. The author doesn't plan on supporting Mac anyway
