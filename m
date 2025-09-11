@@ -1,25 +1,15 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uradvd: init at 0-unstable-2025-08-16
-Date: Thu, 11 Sep 2025 12:51:00 +0000
-Message-ID: <441481.rc2340702321@nixpkgs.nixlore.dev>
-In-Reply-To: <441481.rc2340673269@nixpkgs.nixlore.dev>
-References: <441481@nixpkgs.nixlore.dev> <441481.rc2340673269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghcWithPackages: expose targetPrefix; tests.haskell.ghcWithPackages: verify -fllvm works with useLLVM
+Date: Thu, 11 Sep 2025 12:51:27 +0000
+Message-ID: <441471.c3280490856@nixpkgs.nixlore.dev>
+In-Reply-To: <441471@nixpkgs.nixlore.dev>
+References: <441471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441481#discussion_r2340702321
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441471#issuecomment-3280490856
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
-> @@ -0,0 +1,33 @@
-> +{
-> +  stdenv,
-> +  lib,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-
-Ah, I used rec for `pname`, I see :)
+Why does the merge queue think No PR failures has not reported yet while having a green tick on the latest commit?!
