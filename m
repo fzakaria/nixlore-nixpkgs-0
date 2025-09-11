@@ -1,39 +1,60 @@
-From: "Anton Curanz" <anton@curanz.de>
+From: "zerodegress" <zerodegress@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iterm2: 3.5.11 -> 3.5.14
-Date: Thu, 11 Sep 2025 08:13:45 +0000
-Message-ID: <441992.patch.4b8f663634c1@nixpkgs.nixlore.dev>
-In-Reply-To: <441992@nixpkgs.nixlore.dev>
-References: <441992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pyfa_2.63.1_=E2=86=92_2.64.1?=
+Date: Thu, 11 Sep 2025 08:16:02 +0000
+Message-ID: <441993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441992/commits/4b8f663634c1ce9f57ab6164eb5db1aaa601596d
-X-GitHub-Login: linnnus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441993
+X-GitHub-Login: zerodegress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c3fc325e9105ec24db9f839daaba3650774ff82)
----
- pkgs/by-name/it/iterm2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/it/iterm2/package.nix b/pkgs/by-name/it/iterm2/package.nix
-index 2fd490ef1896..b441940fb430 100644
---- a/pkgs/by-name/it/iterm2/package.nix
-+++ b/pkgs/by-name/it/iterm2/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "iterm2";
--  version = "3.5.11";
-+  version = "3.5.14";
- 
-   src = fetchzip {
-     url = "https://iterm2.com/downloads/stable/iTerm2-${
-       lib.replaceStrings [ "." ] [ "_" ] version
-     }.zip";
--    hash = "sha256-vcZL74U9RNjhpIQRUUn6WueYhE/LfLqpb/JgWunY5dI=";
-+    hash = "sha256-cF7gg4kT0z/7Qu7d6AyXpnvrSQ937JbFUgpXw5F4AWE=";
-   };
- 
-   dontFixup = true;
+- Unstable (25.11)
+
+### Package name
+
+pyfa
+
+### Upstream version
+
+2.64.1
+
+### Nixpkgs version
+
+2.63.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ToasterUwU @Daholli @paschoal 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/441993
