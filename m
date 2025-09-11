@@ -1,48 +1,75 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python313Packages.regex: set pyproject = true
-Date: Thu, 11 Sep 2025 16:38:39 +0000
-Message-ID: <442086.patch.ac884f01906e@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.pbr: 6.1.1 -> 7.0.0
+Date: Thu, 11 Sep 2025 16:38:40 +0000
+Message-ID: <442086.patch.890223a35de7@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/ac884f01906e24a07968897c407723588b60bd8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/890223a35de792dc5cc16ec9b0accacb1d37165b
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release: https://github.com/openstack/pbr/releases/tag/7.0.0
+Diff: https://github.com/openstack/pbr/compare/6.1.1...7.0.0
 ---
- pkgs/development/python-modules/regex/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pbr/default.nix |  6 ++----
+ pkgs/development/python-modules/pbr/tests.nix   | 10 +++++-----
+ 2 files changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
-index 6f80c6add76d..4de467cc8a8d 100644
---- a/pkgs/development/python-modules/regex/default.nix
-+++ b/pkgs/development/python-modules/regex/default.nix
-@@ -3,21 +3,21 @@
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
+index ae34740c87af..855f2d028a9a 100644
+--- a/pkgs/development/python-modules/pbr/default.nix
++++ b/pkgs/development/python-modules/pbr/default.nix
+@@ -5,17 +5,16 @@
+   distutils,
    fetchPypi,
-   python,
--  pythonOlder,
-+  setuptools,
+   setuptools,
+-  six,
  }:
  
  buildPythonPackage rec {
-   pname = "regex";
-   version = "2025.7.34";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.6";
-+  pyproject = true;
+   pname = "pbr";
+-  version = "6.1.1";
++  version = "7.0.0";
+   pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
-     hash = "sha256-nq2XZSF6/QSoaCLfzU7SdH3+Qm6IfaQTsV/wrCRX4ho=";
+-    hash = "sha256-k+pyzmmJ6y7tmdD3VyFHT2mtiBKK/e9aw3freXxL92s=";
++    hash = "sha256-z0EnKYcj2vvOOv0Td1zPOIW+XTyENXUbhn+aahC3Gjk=";
    };
  
-+  build-system = [ setuptools ];
-+
+   build-system = [ setuptools ];
+@@ -23,7 +22,6 @@ buildPythonPackage rec {
+   dependencies = [
+     distutils # for distutils.command in pbr/packaging.py
+     setuptools # for pkg_resources
+-    six
+   ];
+ 
+   # check in passthru.tests.pytest to escape infinite recursion with fixtures
+diff --git a/pkgs/development/python-modules/pbr/tests.nix b/pkgs/development/python-modules/pbr/tests.nix
+index c464983fa31a..99b5c7cc3e18 100644
+--- a/pkgs/development/python-modules/pbr/tests.nix
++++ b/pkgs/development/python-modules/pbr/tests.nix
+@@ -43,12 +43,12 @@ buildPythonPackage {
    checkPhase = ''
-     ${python.interpreter} -m unittest
+     stestr run -e <(echo "
+     pbr.tests.test_core.TestCore.test_console_script_develop
+-    pbr.tests.test_core.TestCore.test_console_script_install
+-    pbr.tests.test_wsgi.TestWsgiScripts.test_with_argument
+-    pbr.tests.test_wsgi.TestWsgiScripts.test_wsgi_script_run
++    pbr.tests.functional.test_console_scripts.TestConsoleScripts.test_console_script_install
++    pbr.tests.functional.test_wsgi_scripts.TestWsgiScripts.test_with_argument
++    pbr.tests.functional.test_wsgi_scripts.TestWsgiScripts.test_wsgi_script_run
+     # Tests are failing because of fixture timeouts
+-    pbr.tests.test_packaging.TestPEP517Support.test_pep_517_support
+-    pbr.tests.test_packaging.TestRequirementParsing.test_requirement_parsing
++    pbr.tests.functional.test_pep517.TestPEP517Support.test_pep_517_support
++    pbr.tests.functional.test_requirements.TestRequirementParsing.test_requirement_parsing
+     ")
    '';
+ }
