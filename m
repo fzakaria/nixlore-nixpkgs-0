@@ -1,17 +1,17 @@
-From: "busyboredom" <busyboredom@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.181 -> 580.82.09
-Date: Thu, 11 Sep 2025 15:04:52 +0000
-Message-ID: <439793.c3281290120@nixpkgs.nixlore.dev>
-In-Reply-To: <439793@nixpkgs.nixlore.dev>
-References: <439793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] floorp: drop, replace with floorp-bin; init at 12.1.4
+Date: Thu, 11 Sep 2025 15:19:01 +0000
+Message-ID: <439994.r3212300844@nixpkgs.nixlore.dev>
+In-Reply-To: <439994@nixpkgs.nixlore.dev>
+References: <439994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439793#issuecomment-3281290120
-X-GitHub-Login: busyboredom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439994#pullrequestreview-3212300844
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been on .07 for a few days now. Now on .09 and still no issues. I think it's good.
+Approved.
 
-KDE Wayland, RTX 5060ti.
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
