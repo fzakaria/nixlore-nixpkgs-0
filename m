@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages: Gear 25.08.0 -> 25.08.1
-Date: Thu, 11 Sep 2025 08:30:50 +0000
-Message-ID: <441981.merged.1757579450@nixpkgs.nixlore.dev>
-In-Reply-To: <441981@nixpkgs.nixlore.dev>
-References: <441981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yandexmusic: init at 5.67.0
+Date: Thu, 11 Sep 2025 08:33:45 +0000
+Message-ID: <441840.rc2339450731@nixpkgs.nixlore.dev>
+In-Reply-To: <441840.rc2337576348@nixpkgs.nixlore.dev>
+References: <441840@nixpkgs.nixlore.dev> <441840.rc2337576348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441981
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441840#discussion_r2339450731
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1809fe3b9fbee0944dd597082aff7b8648f3e6e.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -17235,6 +17235,12 @@
+>      githubId = 44561540;
+>      name = "Synth Morxemplum";
+>    };
+> +  maxmosk = {
+> +    email = "maximmosk4@gmail.com";
+> +    github = "maxmosk";
+> +    githubId = 89240935;
+> +    name = "Maxim Moskalets";
+
+Done?
