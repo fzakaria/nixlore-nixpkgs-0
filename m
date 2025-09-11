@@ -1,27 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/{merge_group,pr}: fail status check explicitly
-Date: Thu, 11 Sep 2025 18:12:36 +0000
-Message-ID: <442118.rc2341969257@nixpkgs.nixlore.dev>
-In-Reply-To: <442118.rc2341939778@nixpkgs.nixlore.dev>
-References: <442118@nixpkgs.nixlore.dev> <442118.rc2341939778@nixpkgs.nixlore.dev>
+Subject: Re: pychess: ModuleNotFoundError: No module named 'telnetlib'
+Date: Thu, 11 Sep 2025 18:13:43 +0000
+Message-ID: <442080.c3282129130@nixpkgs.nixlore.dev>
+In-Reply-To: <442080@nixpkgs.nixlore.dev>
+References: <442080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442118#discussion_r2341969257
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442080#issuecomment-3282129130
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-> @@ -29,7 +29,7 @@ jobs:
->    # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
->    # It "needs" all the jobs that should block the Merge Queue.
->    unlock:
-> -    if: github.event_name != 'pull_request'
-> +    if: github.event_name != 'pull_request' && always()
+There is an [upstream issue](https://github.com/pychess/pychess/issues/2299) related to this. It also discusses the option to build from source as apparently upstream has fixed on it `master` but the relevant changes have not yet been included in a release. As far as I can tell there are two viable options,
 
-Ok, I think that answers my question.
+1. Stick with 1.0.5. and pin to Python 3.12
+2. Switch to build from `master`
 
-Following up: I'm not 100% sure how `cancelled()` or `always()` would work with a cancelled or timed out workflow run... I know they don't immediately stop when cancelled manually, but I don't know if they'd reliably wait to run jobs that have an `if: always()`...
-
-Still, running it unreliably is better than reliably not running it. 😅
+The first option is likely the best for the short term while we await a new release. Upstream appears to be active so a request for a new release (with the changes for 3.13+) might be a good idea.
