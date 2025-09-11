@@ -1,29 +1,55 @@
-From: "HeroGamers" <HeroGamers@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ida-free: 9.1 -> 9.2
-Date: Thu, 11 Sep 2025 12:35:03 +0000
-Message-ID: <441821.rc2340629134@nixpkgs.nixlore.dev>
-In-Reply-To: <441821.rc2337491012@nixpkgs.nixlore.dev>
-References: <441821@nixpkgs.nixlore.dev> <441821.rc2337491012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iredis: 1.15.1 -> 1.15.2
+Date: Thu, 11 Sep 2025 12:35:59 +0000
+Message-ID: <441881.c3280417455@nixpkgs.nixlore.dev>
+In-Reply-To: <441881@nixpkgs.nixlore.dev>
+References: <441881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441821#discussion_r2340629134
-X-GitHub-Login: HeroGamers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441881#issuecomment-3280417455
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/id/ida-free/package.nix b/pkgs/by-name/id/ida-free/package.nix
-> @@ -21,21 +20,25 @@
-> [...]
-> -    hash = "sha256-DIkxr9yD6yvziO8XHi0jt80189bXueRxmSFyq2LM0cg=";
-> +    url = "https://my.hex-rays.com/dashboard/download-center/installers/release/${version}/ida-free";
-> +    hash = "sha256-CQm9phkqLXhht4UQxooKmhmiGuW3lV8RIJuDrm52aNw=";
-> +    message = ''
-> +      This file must be downloaded from Hex-Rays' website.
-> +      You need to create a (free) account to access the download.
-> +      You can then add the file to your Nix store with:
-> +      nix-prefetch-url file://\$PWD/${name}
+## `nixpkgs-review` result
 
-That makes sense - I mostly added the message in order to let people know that they have to make an account to download it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Anyway, in my attempt to remove the message from the commit, I amended the commit wrong - but it should be fixed now. I think the force push of the branch closed the PR though (since I wanted to keep the change to a single commit).
+Command: `nixpkgs-review pr 441881`
+Commit: [`448eda7739c94f07ec1b1b54f79114a15bee411a`](https://github.com/NixOS/nixpkgs/commit/448eda7739c94f07ec1b1b54f79114a15bee411a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/448eda7739c94f07ec1b1b54f79114a15bee411a..pull/441881/head))
+Merge: [`9386031934165f4548a155a37573a2cf56ed12bc`](https://github.com/NixOS/nixpkgs/commit/9386031934165f4548a155a37573a2cf56ed12bc)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/17644291576
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- iredis
+- iredis.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- iredis
+- iredis.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- iredis
+- iredis.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- iredis
+- iredis.dist
