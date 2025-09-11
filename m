@@ -1,53 +1,49 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Pranav Tenginkai" <tenginkai@dmz.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kbd: 2.8.0-unstable-2025-08-12 -> 2.9.0
-Date: Thu, 11 Sep 2025 14:00:22 +0000
-Message-ID: <442045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kbd: 2.8.0-unstable-2025-08-12 -> 2.9.0
+Date: Thu, 11 Sep 2025 14:00:23 +0000
+Message-ID: <442045.patch.f03c6ef7ca7f@nixpkgs.nixlore.dev>
+In-Reply-To: <442045@nixpkgs.nixlore.dev>
+References: <442045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442045/commits/f03c6ef7ca7fd418b299a2a5224654341aa2d395
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/kb/kbd/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442045
-base-commit: d834c6e3b51c8751bc24d1bebc5e0cb9b5805f3a
+diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
+index 75e20132fe86..5e89ce36d19b 100644
+--- a/pkgs/by-name/kb/kbd/package.nix
++++ b/pkgs/by-name/kb/kbd/package.nix
+@@ -23,16 +23,16 @@
+   withVlock ? true,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "kbd";
+-  version = "2.8.0-unstable-2025-08-12";
++  version = "2.9.0";
+ 
+   __structuredAttrs = true;
+ 
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git";
+-    rev = "46295167a55643e941c8cdcfd2cb76bd138c851c";
+-    hash = "sha256-m1aVfsEme/BnyJogOPvGcOrSJfli8B/TrGxOm4POt0w=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uUECxFdm/UhoHKLHLFe6/ygCQ+4mrQOZExKl+ReaTNw=";
+   };
+ 
+   # vlock is moved into its own output, since it depends on pam. This
+@@ -146,4 +146,4 @@ stdenv.mkDerivation {
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ davidak ];
+   };
+-}
++})
