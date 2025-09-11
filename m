@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgmq: 1.6.1 -> 1.7.0
-Date: Thu, 11 Sep 2025 17:58:44 +0000
-Message-ID: <442122.patch.3995c1531f69@nixpkgs.nixlore.dev>
-In-Reply-To: <442122@nixpkgs.nixlore.dev>
-References: <442122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/{merge_group,pr}: fail status check explicitly
+Date: Thu, 11 Sep 2025 17:59:23 +0000
+Message-ID: <442118.rc2341939778@nixpkgs.nixlore.dev>
+In-Reply-To: <442118.patch.43a8f20d581f@nixpkgs.nixlore.dev>
+References: <442118@nixpkgs.nixlore.dev> <442118.patch.43a8f20d581f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442122/commits/3995c1531f69e7a327810472b28c57c4180dec82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442118#discussion_r2341939778
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgmq.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+> @@ -29,7 +29,7 @@ jobs:
+>    # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
+>    # It "needs" all the jobs that should block the Merge Queue.
+>    unlock:
+> -    if: github.event_name != 'pull_request'
+> +    if: github.event_name != 'pull_request' && always()
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgmq.nix b/pkgs/servers/sql/postgresql/ext/pgmq.nix
-index 827239f0ae60..03eb8bbed8b6 100644
---- a/pkgs/servers/sql/postgresql/ext/pgmq.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgmq.nix
-@@ -7,13 +7,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgmq";
--  version = "1.6.1";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "tembo-io";
-     repo = "pgmq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ddlExWqAJXijLl9skEkZu5ZH9X+cTreT38pZ3izt8j0=";
-+    hash = "sha256-CnXweDsLO2yE+z1tPADqz54Q1rswsKoUVYbdiZFEbPs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/pgmq-extension";
+`always()` includes "success" and "failed", but it also includes "skipped" and "cancelled".
+
+Is that what we want? Do we want to post a status check if the job/workflow/needed-jobs were skipped or cancelled?
