@@ -1,45 +1,37 @@
-From: "sshine" <sshine@users.noreply.github.com>
+From: "sshine" <simon@simonshine.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terranix: add sshine as maintainer
-Date: Thu, 11 Sep 2025 22:11:59 +0000
-Message-ID: <442211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terranix: add sshine as maintainer
+Date: Thu, 11 Sep 2025 22:12:00 +0000
+Message-ID: <442211.patch.d8b62ae92f60@nixpkgs.nixlore.dev>
+In-Reply-To: <442211@nixpkgs.nixlore.dev>
+References: <442211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442211/commits/d8b62ae92f60a8c53574893acecbf34f5b613c6b
 X-GitHub-Login: sshine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This follows becoming a maintainer:
-
 - terranix/terranix#122
 
 in order to make future releases.
-
-## Things done
-
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/te/terranix/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442211
-base-commit: e1b2366be71501249b5c3db497347e7cb73d0a7e
+diff --git a/pkgs/by-name/te/terranix/package.nix b/pkgs/by-name/te/terranix/package.nix
+index 65f1d715154c..bdac8d56c672 100644
+--- a/pkgs/by-name/te/terranix/package.nix
++++ b/pkgs/by-name/te/terranix/package.nix
+@@ -38,6 +38,9 @@ stdenv.mkDerivation rec {
+     homepage = "https://terranix.org";
+     license = licenses.gpl3;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ mrVanDalo ];
++    maintainers = with maintainers; [
++      mrVanDalo
++      sshine
++    ];
+   };
+ }
