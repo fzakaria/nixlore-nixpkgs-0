@@ -1,61 +1,39 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/k3s: use improved error reporting and assertions
-Date: Thu, 11 Sep 2025 08:04:57 +0000
-Message-ID: <441991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] k3s: use substituteInPlace for killall script
+Date: Thu, 11 Sep 2025 08:04:58 +0000
+Message-ID: <441991.patch.26b75c8f52ac@nixpkgs.nixlore.dev>
+In-Reply-To: <441991@nixpkgs.nixlore.dev>
+References: <441991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441991/commits/26b75c8f52aca8dc35e0f313c3a8392bd358057b
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- use `substituteInPlace` instead of custom `sed` for killall script
-- use inherit for passthru attributes
-- use improved error reporting and assertions (introduced in https://github.com/NixOS/nixpkgs/pull/390996)
-- mark all test scripts as python
-- remove `shutdown()`s at the end of tests
-
-@NixOS/k3s
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/networking/cluster/k3s/builder.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/441991
-base-commit: 542bf15a461c47a83d483f93121460fd6cf425b6
+diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+index 6bc8e1344881..123747a881be 100644
+--- a/pkgs/applications/networking/cluster/k3s/builder.nix
++++ b/pkgs/applications/networking/cluster/k3s/builder.nix
+@@ -201,13 +201,9 @@ let
+     sed --quiet '/# --- run the install process --/q;p' ${k3sRepo}/install.sh > install.sh
+ 
+     # Let killall expect "containerd-shim" in the Nix store
+-    to_replace="/data/\[\^/\]\*/bin/containerd-shim"
+-    replacement="/nix/store/.*k3s-containerd.*/bin/containerd-shim"
+-    changes=$(sed -i "s|$to_replace|$replacement| w /dev/stdout" install.sh)
+-    if [ -z "$changes" ]; then
+-      echo "failed to replace \"$to_replace\" in k3s installer script (install.sh)"
+-      exit 1
+-    fi
++    substituteInPlace install.sh \
++      --replace-fail '/data/[^/]*/bin/containerd-shim' \
++        '/nix/store/.*k3s-containerd.*/bin/containerd-shim'
+ 
+     remove_matching_line() {
+       line_to_delete=$(grep -n "$1" install.sh | cut -d : -f 1 || true)
