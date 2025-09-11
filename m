@@ -1,49 +1,39 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] beeper-bridge-manager: add python3 runtime dependency
-Date: Thu, 11 Sep 2025 17:07:41 +0000
-Message-ID: <442100.patch.50a7c57deebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] snac2: 2.81 -> 2.82
+Date: Thu, 11 Sep 2025 17:07:42 +0000
+Message-ID: <442100.patch.3640346cb48c@nixpkgs.nixlore.dev>
 In-Reply-To: <442100@nixpkgs.nixlore.dev>
 References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/50a7c57deebb390529e8349dc4c27cce6f869b54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/3640346cb48c6137e08b7f2fe8050d5d639427e7
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/beeper-bridge-manager/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/sn/snac2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/be/beeper-bridge-manager/package.nix b/pkgs/by-name/be/beeper-bridge-manager/package.nix
-index 879143264f92..fa3abec3cbb2 100644
---- a/pkgs/by-name/be/beeper-bridge-manager/package.nix
-+++ b/pkgs/by-name/be/beeper-bridge-manager/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  makeWrapper,
-+  python3,
- }:
+diff --git a/pkgs/by-name/sn/snac2/package.nix b/pkgs/by-name/sn/snac2/package.nix
+index 90038ea24f21..a8f7f20c8683 100644
+--- a/pkgs/by-name/sn/snac2/package.nix
++++ b/pkgs/by-name/sn/snac2/package.nix
+@@ -10,14 +10,14 @@
  
- buildGoModule rec {
-@@ -15,8 +17,17 @@ buildGoModule rec {
-     hash = "sha256-bNnansZNshWp70LQQsa6+bS+LJxpCzdTkL2pX+ksrP0=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "snac2";
+-  version = "2.81";
++  version = "2.82";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "grunfink";
+     repo = "snac2";
+     tag = finalAttrs.version;
+-    hash = "sha256-ozK+T8V4KNqNhkLYw4yJd0u56I3wsxl9ctWFmfJplos=";
++    hash = "sha256-iYBxx1QqjK1fsrADIiyAzftpNoH33vKRbjkeppHL39k=";
    };
  
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-   vendorHash = "sha256-yTNUxwnulQ+WbHdQbeNDghH4RPXurQMIgKDyXfrMxG8=";
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/bbctl \
-+      --prefix PATH : ${python3}/bin
-+  '';
-+
-   meta = {
-     description = "Tool for running self-hosted bridges with the Beeper Matrix server";
-     homepage = "https://github.com/beeper/bridge-manager";
+   buildInputs = [
