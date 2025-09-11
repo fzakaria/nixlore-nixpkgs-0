@@ -1,57 +1,35 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_compcert:_3.15_=E2=86=92_3.16?=
-Date: Thu, 11 Sep 2025 05:55:40 +0000
-Message-ID: <441969.patch.e66d69205b47@nixpkgs.nixlore.dev>
-In-Reply-To: <441969@nixpkgs.nixlore.dev>
-References: <441969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blacken-docs: 1.19.1 -> 1.20.0
+Date: Thu, 11 Sep 2025 05:56:07 +0000
+Message-ID: <441634.c3278130314@nixpkgs.nixlore.dev>
+In-Reply-To: <441634@nixpkgs.nixlore.dev>
+References: <441634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441969/commits/e66d69205b4710aeb207e1d586cd1dbb38ab0c55
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441634#issuecomment-3278130314
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/compcert/default.nix | 5 +++++
- pkgs/top-level/coq-packages.nix                   | 4 ++++
- 2 files changed, 9 insertions(+)
+if blacken-docs is breaking nbqa, it's a blocker. because only nbqa depends on it in the repo.
 
-diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
-index fa694b632a03..056c8436b82d 100644
---- a/pkgs/development/coq-modules/compcert/default.nix
-+++ b/pkgs/development/coq-modules/compcert/default.nix
-@@ -40,6 +40,10 @@ let
-     defaultVersion =
-       with lib.versions;
-       lib.switch coq.version [
-+        {
-+          case = range "8.15" "9.0";
-+          out = "3.16";
-+        }
-         {
-           case = range "8.14" "8.20";
-           out = "3.15";
-@@ -68,6 +72,7 @@ let
-       "3.13.1".sha256 = "sha256-ldXbuzVB0Z+UVTd5S4yGSg6oRYiKbXLMmUZcQsJLcns=";
-       "3.14".sha256 = "sha256-QXJMpp/BaPiK5okHeo2rcmXENToXKjB51UqljMHTDgw=";
-       "3.15".sha256 = "sha256-QFTueGZd0hAWUj+c5GZL/AyNpfN4FuJiIzCICmwRXJ8=";
-+      "3.16".sha256 = "sha256-Ep8bcSFs3Cu+lV5qgo89JJU2vh4TTq66Or0c4evo3gM=";
-     };
- 
-     strictDeps = true;
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index f7a41d8a05f4..b219b9aba156 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -227,6 +227,10 @@ let
-             version =
-               with lib.versions;
-               lib.switch self.coq.version [
-+                {
-+                  case = range "8.19" "8.20";
-+                  out = "3.15";
-+                }
-                 {
-                   case = range "8.15" "8.18";
-                   out = "3.13.1";
+```console
+$ rg blacken-docs
+pkgs/top-level/python-packages.nix
+1966:  blacken-docs = callPackage ../development/python-modules/blacken-docs { };
+
+pkgs/top-level/all-packages.nix
+2594:  blacken-docs = with python3Packages; toPythonApplication blacken-docs;
+
+pkgs/by-name/nb/nbqa/package.nix
+35:        blacken-docs
+115:      description = "Run ruff, isort, pyupgrade, mypy, pylint, flake8, black, blacken-docs, and more on Jupyter Notebooks";
+
+pkgs/development/python-modules/blacken-docs/default.nix
+11:  pname = "blacken-docs";
+17:    repo = "blacken-docs";
+29:    homepage = "https://github.com/adamchainz/blacken-docs";
+30:    changelog = "https://github.com/adamchainz/blacken-docs/blob/${src.rev}/CHANGELOG.rst";
+34:    mainProgram = "blacken-docs";
+````
