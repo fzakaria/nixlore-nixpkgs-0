@@ -1,96 +1,56 @@
-From: "polyfloyd" <floyd@polyfloyd.net>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.j2lint: init at 1.2.0
-Date: Thu, 11 Sep 2025 21:34:24 +0000
-Message-ID: <442200.patch.066306ac5e51@nixpkgs.nixlore.dev>
-In-Reply-To: <442200@nixpkgs.nixlore.dev>
-References: <442200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode: 1.103.2 -> 1.104.0, vscodium: 1.103.25610 -> 1.104.06114
+Date: Thu, 11 Sep 2025 21:35:16 +0000
+Message-ID: <442201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442200/commits/066306ac5e512389334f313c8318952262aa92d7
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442201
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/j2lint/default.nix         | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/j2lint/default.nix
+Release notes: https://code.visualstudio.com/updates/v1_104
 
-diff --git a/pkgs/development/python-modules/j2lint/default.nix b/pkgs/development/python-modules/j2lint/default.nix
-new file mode 100644
-index 000000000000..c51312dc24c0
---- /dev/null
-+++ b/pkgs/development/python-modules/j2lint/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  jinja2,
-+  setuptools,
-+  fetchFromGitHub,
-+  rich,
-+  versionCheckHook,
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "j2lint";
-+  version = "1.2.0";
-+  pyproject = true;
-+  src = fetchFromGitHub {
-+    owner = "aristanetworks";
-+    repo = "j2lint";
-+    rev = "v${version}";
-+    hash = "sha256-/3hd2RnyxX4CsqWvsmGB/5QoeQIsFhtG3nntHer0or8=";
-+  };
-+
-+  build-system = [ setuptools ];
-+  dependencies = [
-+    jinja2
-+    rich
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "--version";
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/aristanetworks/j2lint";
-+    description = "Jinja2 Linter CLI";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ polyfloyd ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33c29b27283a..15dd2d40aff8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14881,6 +14881,8 @@ with pkgs;
- 
-   j2cli = with python311Packages; toPythonApplication j2cli;
- 
-+  j2lint = with python3Packages; toPythonApplication j2lint;
-+
-   kmonad = haskellPackages.kmonad.bin;
- 
-   # In general we only want keep the last three minor versions around that
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 70d1d8e7b74f..07348e0ef107 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7319,6 +7319,8 @@ self: super: with self; {
- 
-   j2cli = callPackage ../development/python-modules/j2cli { };
- 
-+  j2lint = callPackage ../development/python-modules/j2lint { };
-+
-   jaconv = callPackage ../development/python-modules/jaconv { };
- 
-   jalali-core = callPackage ../development/python-modules/jalali-core { };
+## Things Done
+Bumped both vscode and vscodium as they are both based on the same release cycle
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442201
+base-commit: 1fb3afef2a83ff33e318d7b38e650e5cc46419f0
