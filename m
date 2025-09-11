@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "boomshroom" <boomshroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: Fix support for multiple flags in CFLAGS_EXTRAS
-Date: Thu, 11 Sep 2025 17:29:51 +0000
-Message-ID: <441438.merged.1757611791@nixpkgs.nixlore.dev>
-In-Reply-To: <441438@nixpkgs.nixlore.dev>
-References: <441438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nitro: init at 0.3
+Date: Thu, 11 Sep 2025 17:40:00 +0000
+Message-ID: <441378.c3282031693@nixpkgs.nixlore.dev>
+In-Reply-To: <441378@nixpkgs.nixlore.dev>
+References: <441378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441438
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441378#issuecomment-3282031693
+X-GitHub-Login: boomshroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7b836bfebcbeb945d1f31d916c1a4f8ba7131562.
+Got a response from upstream. The package previously used the older APIs and even linked [the exact commit where they were switched](https://git.vuxu.org/nitro/commit/?id=33aaf71500edc7fb23fb5b351d8cdfd7f9fa07ca) to use as a downstream patch. Also got a more comprehensive list of targets that support the new APIs then I could find otherwise. Might make a separate PR after this is merged for those changes.
