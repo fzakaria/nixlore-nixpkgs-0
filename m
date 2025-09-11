@@ -1,38 +1,49 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_065/100]_displaycal:_3.9.16_=E2=86=92_3.9.17?=
-Date: Thu, 11 Sep 2025 17:07:27 +0000
-Message-ID: <442100.patch.ad8bd1c5dd60@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] pico-sdk: 2.1.1 -> 2.2.0
+Date: Thu, 11 Sep 2025 17:07:28 +0000
+Message-ID: <442100.patch.d04b59bfe41d@nixpkgs.nixlore.dev>
 In-Reply-To: <442100@nixpkgs.nixlore.dev>
 References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/ad8bd1c5dd6007b0a356f5e95ded9d6d7cdc4c16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/d04b59bfe41da35515883c74abcb9d1e22c26568
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/displaycal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pi/pico-sdk/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/di/displaycal/package.nix b/pkgs/by-name/di/displaycal/package.nix
-index f7466271e41a..0676ddd1142c 100644
---- a/pkgs/by-name/di/displaycal/package.nix
-+++ b/pkgs/by-name/di/displaycal/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/pi/pico-sdk/package.nix b/pkgs/by-name/pi/pico-sdk/package.nix
+index 0835ad2111ca..b478f4914c2a 100644
+--- a/pkgs/by-name/pi/pico-sdk/package.nix
++++ b/pkgs/by-name/pi/pico-sdk/package.nix
+@@ -17,7 +17,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "displaycal";
--  version = "3.9.16";
-+  version = "3.9.17";
-   format = "setuptools";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pico-sdk";
+-  version = "2.1.1";
++  version = "2.2.0";
  
-   src = fetchPypi {
-     pname = "DisplayCAL";
-     inherit version;
--    hash = "sha256-Ozl0RrYJ/oarNddnz+JjQKyRY6ZNvM9sJapqn75X3Mw=";
-+    hash = "sha256-cV8x1Hx+KQUhOOzqw/89QgoZ9+82vhwGrhG13KpE9Vw=";
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+@@ -26,11 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = withSubmodules;
+     hash =
+       if withSubmodules then
+-        "sha256-8ru1uGjs11S2yQ+aRAvzU53K8mreZ+CC3H+ijfctuqg="
++        "sha256-8ubZW6yQnUTYxQqYI6hi7s3kFVQhe5EaxVvHmo93vgk="
+       else
+-        "sha256-epO7yw6/21/ess3vMCkXvXEqAn6/4613zmH/hbaBbUw=";
++        "sha256-hQdEZD84/cnLSzP5Xr9vbOGROQz4BjeVOnvbyhe6rfM=";
    };
  
-   nativeBuildInputs = [
++  cmakeFlags = [
++    (lib.cmakeFeature "PIOASM_VERSION_STRING" finalAttrs.version)
++  ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   # SDK contains libraries and build-system to develop projects for RP2040 chip
