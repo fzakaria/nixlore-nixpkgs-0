@@ -1,17 +1,15 @@
-From: "maxmosk" <maxmosk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yandexmusic: init at 5.67.0
-Date: Thu, 11 Sep 2025 18:42:45 +0000
-Message-ID: <441840.rc2342038331@nixpkgs.nixlore.dev>
-In-Reply-To: <441840.rc2338644612@nixpkgs.nixlore.dev>
-References: <441840@nixpkgs.nixlore.dev> <441840.rc2338644612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.12.11 -> 0.13.0
+Date: Thu, 11 Sep 2025 18:44:09 +0000
+Message-ID: <442009.c3282217924@nixpkgs.nixlore.dev>
+In-Reply-To: <442009@nixpkgs.nixlore.dev>
+References: <442009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441840#discussion_r2342038331
-X-GitHub-Login: maxmosk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442009#issuecomment-3282217924
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yandexmusic/package.nix b/pkgs/by-name/ya/yandexmusic/package.nix
-
-Okay, what is the recommended pname?
+`ruff.tests`  builds fine.
