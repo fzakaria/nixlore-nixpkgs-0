@@ -1,17 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: move python libraries into 'lib' output
-Date: Thu, 11 Sep 2025 12:22:30 +0000
-Message-ID: <438958.r3211209688@nixpkgs.nixlore.dev>
-In-Reply-To: <438958@nixpkgs.nixlore.dev>
-References: <438958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spit: init at 0.1
+Date: Thu, 11 Sep 2025 12:58:09 +0000
+Message-ID: <438953.c3280524437@nixpkgs.nixlore.dev>
+In-Reply-To: <438953@nixpkgs.nixlore.dev>
+References: <438953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438958#pullrequestreview-3211209688
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438953#issuecomment-3280524437
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I guess it should be `platforms = lib.platforms.linux;`...
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Looks like it. I assumed there were polyfills for at least BSD, but doesn't look like it *yet*. The Darwin errors are somwhat incredible since `getentropy` is part of POSIX…
+
+Anyways, let's make it Linux only for now.
