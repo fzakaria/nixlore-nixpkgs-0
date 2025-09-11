@@ -1,52 +1,59 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qttools: add desktop files for GUI tools
-Date: Thu, 11 Sep 2025 08:48:46 +0000
-Message-ID: <441994.patch.8503c157ebfb@nixpkgs.nixlore.dev>
-In-Reply-To: <441994@nixpkgs.nixlore.dev>
-References: <441994@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] maintainers: add `adhityaravi`, `bepri` and `dstathis`
+Date: Thu, 11 Sep 2025 08:50:31 +0000
+Message-ID: <441995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441994/commits/8503c157ebfbcc66970209adcdeb13e20e90e9d1
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441995
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/qt-6/modules/qttools/default.nix        | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qttools/default.nix b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
-index fd68b6fd087e..16728c2d9d3f 100644
---- a/pkgs/development/libraries/qt-6/modules/qttools/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
-@@ -7,6 +7,7 @@
-   qtdeclarative,
-   cups,
-   llvmPackages,
-+  fetchpatch,
-   # clang-based c++ parser for qdoc and lupdate
-   withClang ? false,
- }:
-@@ -22,12 +23,20 @@ qtModule {
-     qtdeclarative
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ cups ];
--  cmakeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+  cmakeFlags = [
-+    "-DQT_INSTALL_XDG_DESKTOP_ENTRIES=ON"
-+  ]
-+  ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-     "-DQt6LinguistTools_DIR=${pkgsBuildBuild.qt6.qttools}/lib/cmake/Qt6LinguistTools"
-     "-DQt6ToolsTools_DIR=${pkgsBuildBuild.qt6.qttools}/lib/cmake/Qt6ToolsTools"
-   ];
-   patches = [
-     ./paths.patch
-+    (fetchpatch {
-+      name = "add-desktop-files.patch";
-+      url = "https://code.qt.io/cgit/qt/qttools.git/patch/?id=9cbd235f7e9dd5baea2f55a6fe1c29a7abd7255b";
-+      hash = "sha256-Plu9Wx7pPxTa0jkNG96gBYb1T0L9VQC5xBoHsVj/NC4=";
-+    })
-   ];
-   env.NIX_CFLAGS_COMPILE = toString [
-     "-DNIX_OUTPUT_OUT=\"${placeholder "out"}\""
+I have been maintaining the suite of Canonical `*craft` tools for a couple of years, and have now identified a team of three people who are willing to share the maintenance of these packages going forward, one of whom is a developer on the upstream team.
+
+This PR removes me as a maintainer, adds @dstathis, @bepri and @adhityaravi as new maintainers, and adds them to the relevant packages.
+
+I intend on assisting this new team going forward as they learn the ropes.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/441995
+base-commit: b1809fe3b9fbee0944dd597082aff7b8648f3e6e
