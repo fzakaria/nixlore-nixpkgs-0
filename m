@@ -1,30 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brush-splat: init at 0.2.0
-Date: Thu, 11 Sep 2025 16:53:07 +0000
-Message-ID: <442003.rc2341767711@nixpkgs.nixlore.dev>
-In-Reply-To: <442003.patch.679309d85d89@nixpkgs.nixlore.dev>
-References: <442003@nixpkgs.nixlore.dev> <442003.patch.679309d85d89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
+Date: Thu, 11 Sep 2025 16:56:12 +0000
+Message-ID: <442035.c3281883360@nixpkgs.nixlore.dev>
+In-Reply-To: <442035@nixpkgs.nixlore.dev>
+References: <442035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442003#discussion_r2341767711
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#issuecomment-3281883360
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/brush-splat/package.nix b/pkgs/by-name/br/brush-splat/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-IvsHYCM/M2hHozzKwovgXpcW1b7MSEGneU62y1k8U9U=";
-> +  };
-> +
-> +  cargoDeps = rustPlatform.fetchCargoVendor {
-> +    inherit (finalAttrs) src;
-> +    hash = "sha256-7cJj5L8ggkBP9SDaYMtY9xIAHVAhi8cTD/0pncUaHbI=";
-> +  };
+> > I have never had good experiences with `lib.toDerivation`, which reliably fails for me with `error: expression did not evaluate to a valid derivation (no 'drvPath' attribute)`.
+> 
+> Yes, that would probably happen when trying to instantiate (?) that thing, I guess. It's just a dummy derivation that this function creates, not a "real" one.
 
-```suggestion
-  cargoHash = "";
-```
-`fetchCargoVendor` is enabled by default now.
+In this case we only use the "derivation" to get its outPath,  so it should be fine that it's a fake derivation.
+
+Although this makes me wonder (again) if we should explicitly use the stringified derivation (i.e. the in-store path) rather than a real/fake derivation attrset?
+
+It feels like we're relying on the assumption that we'll only use the stringified derivation later in the expression. So making that explicit early on feels like a good move.
