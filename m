@@ -1,80 +1,58 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate.mate-control-center: 1.28.0 -> 1.28.1
-Date: Thu, 11 Sep 2025 14:14:29 +0000
-Message-ID: <442047.patch.95f844a04205@nixpkgs.nixlore.dev>
-In-Reply-To: <442047@nixpkgs.nixlore.dev>
-References: <442047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
+Date: Thu, 11 Sep 2025 14:17:13 +0000
+Message-ID: <442035.rc2341096830@nixpkgs.nixlore.dev>
+In-Reply-To: <442035.rc2340939704@nixpkgs.nixlore.dev>
+References: <442035@nixpkgs.nixlore.dev> <442035.rc2340939704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442047/commits/95f844a04205578d647f296029317c0d8b032b4f
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#discussion_r2341096830
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/mate-control-center/compare/v1.28.0...v1.28.1
+> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+> @@ -13,7 +13,7 @@
+>    byName ? false,
+>  }:
+>  let
+> -  combined = builtins.storePath combinedDir;
+> +  combined = if lib.isPath combinedDir then builtins.storePath combinedDir else combinedDir;
 
-Upstream is (still) experiencing problems releasing tarballs, so switch to fetchFromGitHub for now.
----
- .../mate/mate-control-center/default.nix      | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+I guess I'm misunderstanding something here.
 
-diff --git a/pkgs/desktops/mate/mate-control-center/default.nix b/pkgs/desktops/mate/mate-control-center/default.nix
-index cc18019d0332..4a4126538b12 100644
---- a/pkgs/desktops/mate/mate-control-center/default.nix
-+++ b/pkgs/desktops/mate/mate-control-center/default.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-+  autoconf-archive,
-+  autoreconfHook,
-   pkg-config,
-   gettext,
-   itstool,
-@@ -21,6 +23,7 @@
-   gtk3,
-   polkit,
-   marco,
-+  mate-common,
-   mate-desktop,
-   mate-menus,
-   mate-panel,
-@@ -29,24 +32,31 @@
-   systemd,
-   hicolor-icon-theme,
-   wrapGAppsHook3,
-+  yelp-tools,
-   mateUpdateScript,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "mate-control-center";
--  version = "1.28.0";
-+  version = "1.28.1";
- 
--  src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "6/LHBP1SSNwvmDb/KQKIae8p1QVJB8xhVzS2ODp5FLw=";
-+  src = fetchFromGitHub {
-+    owner = "mate-desktop";
-+    repo = "mate-control-center";
-+    tag = "v${version}";
-+    hash = "sha256-rsEu3Ig6GxqPOvAFOXhkEoXM+etyjWpQWHGOsA+myJs=";
-   };
- 
-   nativeBuildInputs = [
-+    autoconf-archive
-+    autoreconfHook
-     pkg-config
-     gettext
-     itstool
-     desktop-file-utils
-+    mate-common # mate-common.m4 macros
-     wrapGAppsHook3
-+    yelp-tools
-   ];
- 
-   buildInputs = [
+`./baseline` will be a path, but it is unlikely to be a store path unless the CWD is in the store:
+```
+$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: baseline'
+/home/matt/baseline
+
+$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: builtins.isPath baseline'
+true
+
+$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: builtins.storePath baseline'
+error:
+       … while calling the 'storePath' builtin
+         at «string»:1:13:
+            1| {baseline}: builtins.storePath baseline
+             |             ^
+
+       error: path '/home/matt/baseline' is not in the Nix store
+```
+It is another thing to say `./baseline` may be a symlink that resolves to a store path - is that what you mean when you say it is assumed to be a store path?
+```
+$ nix-build '<nixpkgs>' -A hello --out-link baseline
+/nix/store/s9p0adfpzarzfa5kcnqhwargfwiq8qmj-hello-2.12.2
+
+$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: baseline'
+/home/matt/baseline
+
+$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: builtins.isPath baseline'
+true
+
+$ nix-instantiate --eval --arg baseline ./baseline --expr '{baseline}: builtins.storePath baseline'
+"/nix/store/s9p0adfpzarzfa5kcnqhwargfwiq8qmj-hello-2.12.2"
+```
+> We don't have any use-case for non-store paths here.
+
+Then I don't understand what the `else` branch is for. Should it throw?
