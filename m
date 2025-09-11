@@ -1,17 +1,27 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.cypari: build gmp and pari separately
-Date: Thu, 11 Sep 2025 15:07:20 +0000
-Message-ID: <435440.c3281305632@nixpkgs.nixlore.dev>
-In-Reply-To: <435440@nixpkgs.nixlore.dev>
-References: <435440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartz-wm: 1.3.1 -> 1.3.2; modernize
+Date: Thu, 11 Sep 2025 18:43:25 +0000
+Message-ID: <435463.rc2342039668@nixpkgs.nixlore.dev>
+In-Reply-To: <435463.rc2335850466@nixpkgs.nixlore.dev>
+References: <435463@nixpkgs.nixlore.dev> <435463.rc2335850466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435440#issuecomment-3281305632
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435463#discussion_r2342039668
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does trying to get this merged before #415184 seem like a sensible idea?
+> diff --git a/pkgs/servers/x11/quartz-wm/default.nix b/pkgs/servers/x11/quartz-wm/default.nix
+> @@ -1,39 +1,47 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "http://xquartz-dl.macosforge.org/src/quartz-wm-${version}.tar.xz";
+> -    sha256 = "1j8zd3p7rhay1s3sxq6anw78k5s59mx44xpqla2ianl62346a5g9";
+> +  version = "1.3.2";
+> +
+> +  src = fetchgit {
+> +    url = "https://gitlab.freedesktop.org/xorg/app/quartz-wm.git";
+> +    tag = "quartz-wm-${finalAttrs.version}";
 
-Yes, I think so.
+The reason why I did not merge this yet was because I did not yet test if the update was working.
