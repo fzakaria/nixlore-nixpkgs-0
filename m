@@ -1,50 +1,17 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goarista: add passthru.updateScript
-Date: Thu, 11 Sep 2025 22:51:03 +0000
-Message-ID: <442223.patch.0e48f6098cc2@nixpkgs.nixlore.dev>
-In-Reply-To: <442223@nixpkgs.nixlore.dev>
-References: <442223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chkrootkit: drop
+Date: Thu, 11 Sep 2025 22:51:43 +0000
+Message-ID: <442222.r3213851100@nixpkgs.nixlore.dev>
+In-Reply-To: <442222@nixpkgs.nixlore.dev>
+References: <442222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442223/commits/0e48f6098cc2213ec697609d77fdd3aa53778680
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442222#pullrequestreview-3213851100
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goarista/package.nix |  2 ++
- pkgs/by-name/go/goarista/update.sh   | 11 +++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100755 pkgs/by-name/go/goarista/update.sh
+Approved.
 
-diff --git a/pkgs/by-name/go/goarista/package.nix b/pkgs/by-name/go/goarista/package.nix
-index fbb9ba440143..cb5de911aad4 100644
---- a/pkgs/by-name/go/goarista/package.nix
-+++ b/pkgs/by-name/go/goarista/package.nix
-@@ -18,6 +18,8 @@ buildGoModule {
- 
-   vendorHash = "sha256-n+P3L3dT2kYuTyI2qX/nrLRgFIUsP3kkwNZmRQ8EFRs=";
- 
-+  passthru.updateScript = ./update.sh;
-+
-   checkFlags =
-     let
-       skippedTests = [
-diff --git a/pkgs/by-name/go/goarista/update.sh b/pkgs/by-name/go/goarista/update.sh
-new file mode 100755
-index 000000000000..900cb5dc9643
---- /dev/null
-+++ b/pkgs/by-name/go/goarista/update.sh
-@@ -0,0 +1,11 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p nix-update gnused
-+
-+set -eou pipefail
-+
-+nix-update pkgs.goarista --version branch
-+
-+# The last github release in 2020 was named ockafka-v0.0.5.
-+# I don't want this in the version name, it's from when Arista
-+# was doing per-package releases in the repo, and not just trunk
-+sed -i 's/ockafka-v0\.0\.5-/0-/' pkgs/by-name/go/goarista/package.nix
+Reviewed-by: colemickens <colemickens@users.noreply.github.com>
