@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
-Date: Thu, 11 Sep 2025 22:44:26 +0000
-Message-ID: <440251.rc2342488361@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 22:44:32 +0000
+Message-ID: <440251.rc2342488475@nixpkgs.nixlore.dev>
 In-Reply-To: <440251.patch.a28fc3713db8@nixpkgs.nixlore.dev>
 References: <440251@nixpkgs.nixlore.dev> <440251.patch.a28fc3713db8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#discussion_r2342488361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#discussion_r2342488475
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/tpm2.nix b/nixos/tests/tpm2.nix
 > @@ -0,0 +1,74 @@
 > [...]
+> +      security.sudo.wheelNeedsPassword = false;
 > +
 > +      security.tpm2 = {
 > +        enable = true;
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +        abrmd.enable = true;
 > +        tctiEnvironment.enable = true;
 > +        tctiEnvironment.interface = "tabrmd";
-> +        fapi.ekCertLess = true;
 
-Is it possible to write a test with this set to the default (`null`)?
+What does this mean?
