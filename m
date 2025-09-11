@@ -1,29 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "thanhhoa214" <thanhhoa214@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nota: 1.0 -> 1.0-unstable-2023-03-01
-Date: Thu, 11 Sep 2025 13:58:28 +0000
-Message-ID: <440815.rc2341015199@nixpkgs.nixlore.dev>
-In-Reply-To: <440815.patch.4d93febf0e30@nixpkgs.nixlore.dev>
-References: <440815@nixpkgs.nixlore.dev> <440815.patch.4d93febf0e30@nixpkgs.nixlore.dev>
+Subject: Re: open-webui: (latest - 0.6.25) fails to launch on aarch64-darwin (MacOS M4 chip)
+Date: Thu, 11 Sep 2025 14:05:39 +0000
+Message-ID: <440824.c3280941304@nixpkgs.nixlore.dev>
+In-Reply-To: <440824@nixpkgs.nixlore.dev>
+References: <440824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440815#discussion_r2341015199
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440824#issuecomment-3280941304
+X-GitHub-Login: thanhhoa214
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nota/package.nix b/pkgs/by-name/no/nota/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "pouyakary";
-> +    repo = "Nota";
-> +    rev = "3548b864e5aa30ffbf1704a79dbb3bd3aab813be";
-> +    hash = "sha256-96T9uxUEV22/vn6aoInG1UPXbzlDHswOSkywkdwsMeY=";
-> +  };
-> +
-> +  sourceRoot = "source/source";
+Yes, thanks @shivaraj-bh  that's true. I am able to install it now but then being stuck at `sudo open-webui serve` (I tried non-sudo but no luck). FMI, I installed it globally on my device detail specific above. Please help, thank you!
+Error log for `open-webui serve`
 
-```suggestion
-  sourceRoot = "${src.name}/source";
-```
+https://github.com/user-attachments/assets/88db040b-00a5-4e39-9c38-c83d1c6fca1b
+
+Error log for `sudo open-webui serve`
+
+https://github.com/user-attachments/assets/3c53ef14-aa1e-46a0-bada-5705f13dc934
