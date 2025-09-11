@@ -1,158 +1,47 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] nlohmann_json: 3.11.3 -> 3.12.0
-Date: Thu, 11 Sep 2025 16:38:04 +0000
-Message-ID: <442086.patch.a250e2a6717e@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.orjson: 3.10.18 -> 3.11.3
+Date: Thu, 11 Sep 2025 16:38:05 +0000
+Message-ID: <442086.patch.51b574d16ec5@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/a250e2a6717e5c68d0a574cecda83275f3419e07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/51b574d16ec5dadc1b99967045a28b41a163e82d
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/nlohmann/json/releases/tag/v3.12.0
+Changelog: https://github.com/ijl/orjson/blob/3.11.3/CHANGELOG.md
 ---
- .../make-tests-build-clang-19.diff            | 98 -------------------
- pkgs/by-name/nl/nlohmann_json/package.nix     | 12 +--
- 2 files changed, 4 insertions(+), 106 deletions(-)
- delete mode 100644 pkgs/by-name/nl/nlohmann_json/make-tests-build-clang-19.diff
+ pkgs/development/python-modules/orjson/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nl/nlohmann_json/make-tests-build-clang-19.diff b/pkgs/by-name/nl/nlohmann_json/make-tests-build-clang-19.diff
-deleted file mode 100644
-index ceb869251469..000000000000
---- a/pkgs/by-name/nl/nlohmann_json/make-tests-build-clang-19.diff
-+++ /dev/null
-@@ -1,98 +0,0 @@
--diff --git a/tests/src/unit-bson.cpp b/tests/src/unit-bson.cpp
--index 13216f2..fdfc350 100644
----- a/tests/src/unit-bson.cpp
--+++ b/tests/src/unit-bson.cpp
--@@ -621,7 +621,7 @@ TEST_CASE("BSON input/output_adapters")
--     {
--         SECTION("std::ostringstream")
--         {
---            std::basic_ostringstream<std::uint8_t> ss;
--+            std::basic_ostringstream<char> ss;
--             json::to_bson(json_representation, ss);
--             json j3 = json::from_bson(ss.str());
--             CHECK(json_representation == j3);
--diff --git a/tests/src/unit-cbor.cpp b/tests/src/unit-cbor.cpp
--index be94d2f..2b396b7 100644
----- a/tests/src/unit-cbor.cpp
--+++ b/tests/src/unit-cbor.cpp
--@@ -1881,7 +1881,7 @@ TEST_CASE("single CBOR roundtrip")
--         {
--             SECTION("std::ostringstream")
--             {
---                std::basic_ostringstream<std::uint8_t> ss;
--+                std::basic_ostringstream<char> ss;
--                 json::to_cbor(j1, ss);
--                 json j3 = json::from_cbor(ss.str());
--                 CHECK(j1 == j3);
--diff --git a/tests/src/unit-deserialization.cpp b/tests/src/unit-deserialization.cpp
--index 3bc161f..e4918b0 100644
----- a/tests/src/unit-deserialization.cpp
--+++ b/tests/src/unit-deserialization.cpp
--@@ -1131,13 +1131,11 @@ TEST_CASE("deserialization")
--     }
-- }
-- 
--+
-- TEST_CASE_TEMPLATE("deserialization of different character types (ASCII)", T,
---                   char, unsigned char, signed char,
--+                   char,
--                    wchar_t,
---                   char16_t, char32_t,
---                   std::uint8_t, std::int8_t,
---                   std::int16_t, std::uint16_t,
---                   std::int32_t, std::uint32_t)
--+                   char16_t, char32_t)
-- {
--     std::vector<T> const v = {'t', 'r', 'u', 'e'};
--     CHECK(json::parse(v) == json(true));
--@@ -1163,7 +1161,7 @@ TEST_CASE_TEMPLATE("deserialization of different character types (UTF-8)", T,
-- }
-- 
-- TEST_CASE_TEMPLATE("deserialization of different character types (UTF-16)", T,
---                   char16_t, std::uint16_t)
--+                   char16_t)
-- {
--     // a star emoji
--     std::vector<T> const v = {static_cast<T>('"'), static_cast<T>(0x2b50), static_cast<T>(0xfe0f), static_cast<T>('"')};
--@@ -1176,7 +1174,7 @@ TEST_CASE_TEMPLATE("deserialization of different character types (UTF-16)", T,
-- }
-- 
-- TEST_CASE_TEMPLATE("deserialization of different character types (UTF-32)", T,
---                   char32_t, std::uint32_t)
--+                   char32_t)
-- {
--     // a star emoji
--     std::vector<T> const v = {static_cast<T>('"'), static_cast<T>(0x2b50), static_cast<T>(0xfe0f), static_cast<T>('"')};
--diff --git a/tests/src/unit-msgpack.cpp b/tests/src/unit-msgpack.cpp
--index 61162af..cfbb1fa 100644
----- a/tests/src/unit-msgpack.cpp
--+++ b/tests/src/unit-msgpack.cpp
--@@ -1604,7 +1604,7 @@ TEST_CASE("single MessagePack roundtrip")
--         {
--             SECTION("std::ostringstream")
--             {
---                std::basic_ostringstream<std::uint8_t> ss;
--+                std::basic_ostringstream<char> ss;
--                 json::to_msgpack(j1, ss);
--                 json j3 = json::from_msgpack(ss.str());
--                 CHECK(j1 == j3);
--diff --git a/tests/src/unit-regression2.cpp b/tests/src/unit-regression2.cpp
--index fab9aae..98947c5 100644
----- a/tests/src/unit-regression2.cpp
--+++ b/tests/src/unit-regression2.cpp
--@@ -674,6 +674,7 @@ TEST_CASE("regression tests 2")
--         CHECK(j.dump() == "{}");
--     }
-- 
--+#if 0
-- #ifdef JSON_HAS_CPP_20
-- #if __has_include(<span>)
--     SECTION("issue #2546 - parsing containers of std::byte")
--@@ -684,6 +685,7 @@ TEST_CASE("regression tests 2")
--         CHECK(j.dump() == "\"Hello, world!\"");
--     }
-- #endif
--+#endif
-- #endif
-- 
--     SECTION("issue #2574 - Deserialization to std::array, std::pair, and std::tuple with non-default constructable types fails")
-diff --git a/pkgs/by-name/nl/nlohmann_json/package.nix b/pkgs/by-name/nl/nlohmann_json/package.nix
-index 4d07976f3021..c07501a80c14 100644
---- a/pkgs/by-name/nl/nlohmann_json/package.nix
-+++ b/pkgs/by-name/nl/nlohmann_json/package.nix
-@@ -14,24 +14,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nlohmann_json";
--  version = "3.11.3";
-+  version = "3.12.0";
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index 91abafd91202..2525586c7f53 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -30,7 +30,7 @@
  
-   src = fetchFromGitHub {
-     owner = "nlohmann";
-     repo = "json";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-7F0Jon+1oWL7uqet5i1IgHX0fUw/+z0QwEcA3zs5xHg=";
-+    hash = "sha256-cECvDOLxgX7Q9R3IE86Hj9JJUxraDQvhoyPDF03B2CY=";
+ buildPythonPackage rec {
+   pname = "orjson";
+-  version = "3.10.18";
++  version = "3.11.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -39,12 +39,12 @@ buildPythonPackage rec {
+     owner = "ijl";
+     repo = "orjson";
+     tag = version;
+-    hash = "sha256-gEShQJrqSFMwc9PreRhbup3yE0RySwJtlgXfhDomiIc=";
++    hash = "sha256-oTrmDYmUHXMKxgxzBIStw7nnWXcyH9ir0ohnbX4bdjU=";
    };
  
--  patches = lib.optionals stdenv.cc.isClang [
--    # tests fail to compile on clang-19
--    # https://github.com/nlohmann/json/issues/4490
--    ./make-tests-build-clang-19.diff
--  ];
--
-   nativeBuildInputs = [ cmake ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-vMuqqUfaYFZ1wC3SZBVF7Wq2OUKd7UkdC8GB93QBq8Y=";
++    hash = "sha256-y6FmK1RR1DAswVoTlnl19CmoYXAco1dY7lpV/KTypzE=";
+   };
  
-   cmakeFlags = [
-+    # .pc file uses INCLUDEDIR as a relative path
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-     "-DJSON_BuildTests=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
-     "-DJSON_FastTests=ON"
-     "-DJSON_MultipleHeaders=ON"
+   nativeBuildInputs = [
