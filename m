@@ -1,42 +1,36 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prs: 0.5.2 -> 0.5.4
-Date: Thu, 11 Sep 2025 20:13:06 +0000
-Message-ID: <442179.patch.69d0dcad9e04@nixpkgs.nixlore.dev>
-In-Reply-To: <442179@nixpkgs.nixlore.dev>
-References: <442179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.msgraph-sdk: 1.40.0 -> 1.44.0
+Date: Thu, 11 Sep 2025 20:13:09 +0000
+Message-ID: <442165.c3282480450@nixpkgs.nixlore.dev>
+In-Reply-To: <442165@nixpkgs.nixlore.dev>
+References: <442165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442179/commits/69d0dcad9e047cf5efd17c9550074d312f53c2a5
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442165#issuecomment-3282480450
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prs/package.nix b/pkgs/by-name/pr/prs/package.nix
-index 042eadab05ee..56cf6a577891 100644
---- a/pkgs/by-name/pr/prs/package.nix
-+++ b/pkgs/by-name/pr/prs/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "prs";
--  version = "0.5.2";
-+  version = "0.5.4";
- 
-   src = fetchFromGitLab {
-     owner = "timvisee";
-     repo = "prs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-W5wNmZWjSsM6Xe50fCpa/aGsJ8PDyh2INs1Oj86et04=";
-+    hash = "sha256-RWquV2apUazgGiwzTc0cMzKNItJOBZDSRMp13k+mhS0=";
-   };
- 
--  cargoHash = "sha256-IRWOY+FudPH2AEUTplwUWKK431x+CRkVF3VXxVWFKeI=";
-+  cargoHash = "sha256-v5jZJQHXxMENJ5EbZjoI4sZ0EpCfVZOkOX442S1TReU=";
- 
-   nativeBuildInputs = [
-     gpgme
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442165`
+Commit: `4402e311e672f567b0b053b9195e319dffed92e9`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- authentik
+
+  :white_check_mark: 6 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python313Packages.msgraph-sdk
+- python313Packages.msgraph-sdk.dist
