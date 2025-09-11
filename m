@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] uradvd: init at 0-unstable-2025-08-16
-Date: Thu, 11 Sep 2025 12:45:22 +0000
-Message-ID: <441481.rc2340676539@nixpkgs.nixlore.dev>
-In-Reply-To: <441481.patch.0ebca7541f59@nixpkgs.nixlore.dev>
-References: <441481@nixpkgs.nixlore.dev> <441481.patch.0ebca7541f59@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 12:49:09 +0000
+Message-ID: <441481.rc2340693695@nixpkgs.nixlore.dev>
+In-Reply-To: <441481.rc2340676539@nixpkgs.nixlore.dev>
+References: <441481@nixpkgs.nixlore.dev> <441481.rc2340676539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441481#discussion_r2340676539
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441481#discussion_r2340693695
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    install -m755 uradvd "$out/bin"
 > +    runHook postInstall
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-
-    install -D --mode=0755 uradvd --target-directory "$out/bin"
-
-    runHook postInstall
-```
+resolved in 0ebca7541f5900abcb2b17d6a0e1b9cb0f8df512
