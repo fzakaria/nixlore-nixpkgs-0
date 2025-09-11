@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcpreplay: 4.5.1 -> 4.5.2
-Date: Thu, 11 Sep 2025 19:24:30 +0000
-Message-ID: <437443.merged.1757618670@nixpkgs.nixlore.dev>
-In-Reply-To: <437443@nixpkgs.nixlore.dev>
-References: <437443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.86.4 -> 1.86.5
+Date: Thu, 11 Sep 2025 23:57:10 +0000
+Message-ID: <437536.c3283015054@nixpkgs.nixlore.dev>
+In-Reply-To: <437536@nixpkgs.nixlore.dev>
+References: <437536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437443
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437536#issuecomment-3283015054
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76f71e2fc93320a1d46e9b3c582e9c45588b706b.
+1.88.1 is out: https://github.com/tailscale/tailscale/releases/tag/v1.88.1
