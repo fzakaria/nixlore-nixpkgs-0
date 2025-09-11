@@ -1,15 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: scx.full
-Date: Thu, 11 Sep 2025 18:18:13 +0000
-Message-ID: <441768.closed.1757614693@nixpkgs.nixlore.dev>
-In-Reply-To: <441768@nixpkgs.nixlore.dev>
-References: <441768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
+Date: Thu, 11 Sep 2025 18:19:11 +0000
+Message-ID: <442035.rc2341988496@nixpkgs.nixlore.dev>
+In-Reply-To: <442035.rc2340939704@nixpkgs.nixlore.dev>
+References: <442035@nixpkgs.nixlore.dev> <442035.rc2340939704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441768
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#discussion_r2341988496
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+> @@ -13,7 +13,7 @@
+>    byName ? false,
+>  }:
+>  let
+> -  combined = builtins.storePath combinedDir;
+> +  combined = if lib.isPath combinedDir then builtins.storePath combinedDir else combinedDir;
+
+I now added explanatory comments, WDYT?
