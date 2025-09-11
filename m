@@ -1,38 +1,31 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] krb5: Fix build with gcc=15
-Date: Thu, 11 Sep 2025 16:38:31 +0000
-Message-ID: <442086.patch.833664601b9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] expect: Fix build with gcc=15
+Date: Thu, 11 Sep 2025 16:38:32 +0000
+Message-ID: <442086.patch.1aeddb52907c@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/833664601b9c402e8614097872ccc30767e95134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/1aeddb52907c65be179ba86a581e393b2114ff8e
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kerberos/krb5.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/tcl-modules/by-name/ex/expect/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index 514fe0155826..c50a9dc47a7a 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -53,8 +53,13 @@ stdenv.mkDerivation rec {
-   # stdenv will take care of overriding bindir, sbindir, etc. such that "out" contains the binaries.
-   prefix = builtins.placeholder "lib";
+diff --git a/pkgs/development/tcl-modules/by-name/ex/expect/package.nix b/pkgs/development/tcl-modules/by-name/ex/expect/package.nix
+index f2d0c6d4bf63..488066b341dc 100644
+--- a/pkgs/development/tcl-modules/by-name/ex/expect/package.nix
++++ b/pkgs/development/tcl-modules/by-name/ex/expect/package.nix
+@@ -52,7 +52,7 @@ tcl.mkTclDerivation rec {
+   strictDeps = true;
  
--  env = lib.optionalAttrs stdenv.hostPlatform.isStatic {
--    NIX_CFLAGS_COMPILE = "-fcommon";
-+  env = {
-+    # The release 1.21.3 is not compatible with c23, which changed the meaning of
-+    #
-+    #     void foo();
-+    #
-+    # declaration.
-+    NIX_CFLAGS_COMPILE = "-std=gnu17" + lib.optionalString stdenv.hostPlatform.isStatic " -fcommon";
+   env = lib.optionalAttrs stdenv.cc.isGNU {
+-    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
++    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types -std=gnu17";
    };
  
-   configureFlags = [
+   hardeningDisable = [ "format" ];
