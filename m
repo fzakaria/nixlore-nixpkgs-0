@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kamailio: 6.0.2 -> 6.0.3
-Date: Thu, 11 Sep 2025 13:12:14 +0000
-Message-ID: <442034.patch.259664ac1da4@nixpkgs.nixlore.dev>
-In-Reply-To: <442034@nixpkgs.nixlore.dev>
-References: <442034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.options.optionAttrSetToDocList: add `visible = "transparent"`
+Date: Thu, 11 Sep 2025 13:14:03 +0000
+Message-ID: <441782.r3211362840@nixpkgs.nixlore.dev>
+In-Reply-To: <441782@nixpkgs.nixlore.dev>
+References: <441782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442034/commits/259664ac1da4a29bb9b7788ea2f30d6bf1357c73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441782#pullrequestreview-3211362840
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kamailio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+LGTM, and the test is much appreciated.
 
-diff --git a/pkgs/by-name/ka/kamailio/package.nix b/pkgs/by-name/ka/kamailio/package.nix
-index 1dfad3ba56d6..088725595cca 100644
---- a/pkgs/by-name/ka/kamailio/package.nix
-+++ b/pkgs/by-name/ka/kamailio/package.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kamailio";
--  version = "6.0.2";
-+  version = "6.0.3";
- 
-   src = fetchurl {
-     url = "https://www.kamailio.org/pub/kamailio/${finalAttrs.version}/src/kamailio-${finalAttrs.version}_src.tar.gz";
--    hash = "sha256-Ax3MhQZJ8cCuGUTZUThiT2XWAGgFIlwjnKqQvao28h0=";
-+    hash = "sha256-ljxwsspk8IAchUnMUbTi8bf05zrp1KcBRcXE1bTaEYQ=";
-   };
- 
-   buildInputs = [
+We now cover the whole (self:Bool × children:Bool) space and while arguably that would be a cleaner representation (with children defaulting to the value of self), but I'd prefer to save that refactor for a major revision where we can implement it without evaluation memory overhead (virtually all docs things under a single `mkOption` attr).
+
+I did notice duplicate and out of date docs in the NixOS manual, but that's also out of scope for this PR.
+
+So just that one suggestion and then I think it's ready for merge.
