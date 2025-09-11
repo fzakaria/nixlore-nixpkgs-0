@@ -1,30 +1,25 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
-Date: Thu, 11 Sep 2025 12:46:21 +0000
-Message-ID: <442017.c3280466557@nixpkgs.nixlore.dev>
-In-Reply-To: <442017@nixpkgs.nixlore.dev>
-References: <442017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.options.optionAttrSetToDocList: add `visible = "transparent"`
+Date: Thu, 11 Sep 2025 12:49:04 +0000
+Message-ID: <441782.rc2340693350@nixpkgs.nixlore.dev>
+In-Reply-To: <441782.patch.6c2044247912@nixpkgs.nixlore.dev>
+References: <441782@nixpkgs.nixlore.dev> <441782.patch.6c2044247912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-3280466557
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441782#discussion_r2340693350
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How important is being able to set :BOOL automatically?
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -113,7 +113,11 @@ rec {
+>        : Optional boolean indicating whether the option is for NixOS developers only.
+>  
+>        `visible`
+> -      : Optional boolean indicating whether the option shows up in the manual. Default: true. Use false to hide the option and any sub-options from submodules. Use "shallow" to hide only sub-options.
+> +      : Optional boolean indicating whether the option shows up in the manual.
 
-The flag would be more human-readable. If `cmakeDefinitionTypes[WITH_FOO]=BOOL` is set, the resulting flag would be `-DWITH_FOO:BOOL=ON` instead of `-DWITH_FOO=1` (or `-DWITH_FOO:BOOL=OFF` instead of `-DWITH_FOO=`)
-
-In the mean time, I'm also considering if we should auto-convert
+```suggestion
+      : Optional, whether the option and/or sub-options show up in the manual.
 ```
-{
-  # WITH_FOO takes, e.g., "auto", true-like, and false-like
-  cmakeDefinitions.WIITH_FOO = true;
-  cmakeDefinitionTypes.WITH_FOO = "STRING";
-}
-```
-
-to `cmakeDefinitions[WITH_FOO]=ON` (instead of  `cmakeDefinitions[WITH_FOO]=""`).
-
-Update: Just implemented the above feature.
