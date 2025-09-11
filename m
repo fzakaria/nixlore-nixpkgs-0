@@ -1,55 +1,48 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] xauth: refactor and move to pkgs/by-name from xorg namespace
-Date: Thu, 11 Sep 2025 16:39:27 +0000
-Message-ID: <442086.patch.856a5bf9172a@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] xbacklight: refactor and move to pkgs/by-name from xorg namespace
+Date: Thu, 11 Sep 2025 16:39:28 +0000
+Message-ID: <442086.patch.61ef6ed4e729@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/856a5bf9172a473d9c11cfebe6b29a5c6e5fd3fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/61ef6ed4e72908cab6eb4a5569c2b02b0a669f43
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-other relevant changes:
-- remove the `doCheck = false` checks don't seem to fail anymore
-- remove the additional preConfigure as it seems to build and run fine
-  on static without
 ---
- pkgs/by-name/xa/xauth/package.nix             | 57 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 44 +-------------
+ pkgs/by-name/xb/xbacklight/package.nix        | 52 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 38 +-------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           | 13 -----
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 61 insertions(+), 56 deletions(-)
- create mode 100644 pkgs/by-name/xa/xauth/package.nix
+ 5 files changed, 56 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/xb/xbacklight/package.nix
 
-diff --git a/pkgs/by-name/xa/xauth/package.nix b/pkgs/by-name/xa/xauth/package.nix
+diff --git a/pkgs/by-name/xb/xbacklight/package.nix b/pkgs/by-name/xb/xbacklight/package.nix
 new file mode 100644
-index 000000000000..c44e008f8b62
+index 000000000000..6edc91a415c4
 --- /dev/null
-+++ b/pkgs/by-name/xa/xauth/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/xb/xbacklight/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
-+  libx11,
-+  libxau,
-+  libxext,
-+  libxmu,
-+  xorgproto,
++  libxcb,
++  libxcb-util,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xauth";
-+  version = "1.1.4";
++  pname = "xbacklight";
++  version = "1.2.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/xauth-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-6TGBQUZK17TcD4VkpYDw0g+XfIWjiMxA1admIGFRxpA=";
++    url = "mirror://xorg/individual/app/xbacklight-${finalAttrs.version}.tar.xz";
++    hash = "sha256-1MMLDm8YyC84dYWnN+47ctRoySeJKwiomMQbwSJI6O4=";
 +  };
 +
 +  strictDeps = true;
@@ -57,11 +50,8 @@ index 000000000000..c44e008f8b62
 +  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [
-+    libx11
-+    libxau
-+    libxext
-+    libxmu
-+    xorgproto
++    libxcb
++    libxcb-util
 +  ];
 +
 +  passthru = {
@@ -76,62 +66,60 @@ index 000000000000..c44e008f8b62
 +  };
 +
 +  meta = {
-+    description = "X authority file utility";
++    description = "Utility to adjust X backlight brightness using RandR extension";
 +    longDescription = ''
-+      The xauth program is used to edit and display the authorization information used in connecting
-+      to the X server.
++      Xbacklight is used to adjust the backlight brightness where supported.
++      It uses the RandR extension to find all outputs on the X server supporting backlight
++      brightness control and changes them all in the same way.
 +    '';
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xauth";
-+    license = lib.licenses.mitOpenGroup;
-+    mainProgram = "xauth";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xbacklight";
++    license = lib.licenses.hpndSellVariant;
++    mainProgram = "xbacklight";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index a1cc8f978351..a9407bf25360 100644
+index a9407bf25360..5b40a096651e 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -61,6 +61,7 @@
-   transset,
+@@ -62,6 +62,7 @@
    util-macros,
    viewres,
-+  xauth,
+   xauth,
++  xbacklight,
    xbitmaps,
    xcb-proto,
    xcmsdb,
-@@ -114,6 +115,7 @@ self: with self; {
-     smproxy
+@@ -116,6 +117,7 @@ self: with self; {
      transset
      viewres
-+    xauth
+     xauth
++    xbacklight
      xbitmaps
      xcmsdb
      xcursorgen
-@@ -2220,48 +2222,6 @@ self: with self; {
+@@ -2222,42 +2224,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xauth = callPackage (
+-  xbacklight = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libX11,
--      libXau,
--      libXext,
--      libXmu,
--      xorgproto,
+-      libxcb,
+-      xcbutil,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xauth";
--      version = "1.1.4";
+-      pname = "xbacklight";
+-      version = "1.2.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xauth-1.1.4.tar.xz";
--        sha256 = "1466a5hj0rm7sm0cr253hmy9f3yjy20aar451zfb9msa8r0q2cg9";
+-        url = "mirror://xorg/individual/app/xbacklight-1.2.4.tar.xz";
+-        sha256 = "1vp890ic26y4k2l0haw94z4nim3j7gp3g9w5flw2zj0qdw70phyl";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -140,11 +128,8 @@ index a1cc8f978351..a9407bf25360 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libX11
--        libXau
--        libXext
--        libXmu
--        xorgproto
+-        libxcb
+-        xcbutil
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
@@ -155,61 +140,49 @@ index a1cc8f978351..a9407bf25360 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xbacklight = callPackage (
+   xcalc = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 0dce51b441f9..7142331ee267 100755
+index 7142331ee267..6d6c2b8ae7f8 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -377,6 +377,7 @@ print OUT <<EOF;
-   transset,
+@@ -378,6 +378,7 @@ print OUT <<EOF;
    util-macros,
    viewres,
-+  xauth,
+   xauth,
++  xbacklight,
    xbitmaps,
    xcb-proto,
    xcmsdb,
-@@ -430,6 +431,7 @@ self: with self; {
-     smproxy
+@@ -432,6 +433,7 @@ self: with self; {
      transset
      viewres
-+    xauth
+     xauth
++    xbacklight
      xbitmaps
      xcmsdb
      xcursorgen
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 280bc8d61dcb..57283a25fca6 100644
+index 57283a25fca6..70dc600454f2 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -846,19 +846,6 @@ self: super:
+@@ -846,7 +846,6 @@ self: super:
      ];
    });
  
--  xauth = super.xauth.overrideAttrs (attrs: {
--    doCheck = false; # fails
--    preConfigure =
--      attrs.preConfigure or ""
--      # missing transitive dependencies
--      + lib.optionalString stdenv.hostPlatform.isStatic ''
--        export NIX_CFLAGS_LINK="$NIX_CFLAGS_LINK -lxcb -lXau -lXdmcp"
--      '';
--    meta = attrs.meta // {
--      mainProgram = "xauth";
--    };
--  });
--
-   xbacklight = addMainProgram super.xbacklight { };
+-  xbacklight = addMainProgram super.xbacklight { };
    xclock = addMainProgram super.xclock { };
    xcompmgr = addMainProgram super.xcompmgr { };
+   xconsole = addMainProgram super.xconsole { };
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 61b4dbc1befb..99eb5ab3076d 100644
+index 99eb5ab3076d..0fa89e4da5cd 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -6,7 +6,6 @@ mirror://xorg/individual/app/iceauth-1.0.10.tar.xz
  mirror://xorg/individual/app/oclock-1.0.6.tar.xz
  mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
  mirror://xorg/individual/app/x11perf-1.6.1.tar.bz2
--mirror://xorg/individual/app/xauth-1.1.4.tar.xz
- mirror://xorg/individual/app/xbacklight-1.2.4.tar.xz
+-mirror://xorg/individual/app/xbacklight-1.2.4.tar.xz
  mirror://xorg/individual/app/xcalc-1.1.2.tar.xz
  mirror://xorg/individual/app/xclock-1.1.1.tar.xz
+ mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz
