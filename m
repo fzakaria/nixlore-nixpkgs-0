@@ -1,31 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pylitterbot: 2024.2.3 -> 2024.2.4
-Date: Thu, 11 Sep 2025 21:33:08 +0000
-Message-ID: <442195.c3282708569@nixpkgs.nixlore.dev>
-In-Reply-To: <442195@nixpkgs.nixlore.dev>
-References: <442195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pymodbus: 3.11.1 -> 3.11.2
+Date: Thu, 11 Sep 2025 21:34:17 +0000
+Message-ID: <442189.c3282711443@nixpkgs.nixlore.dev>
+In-Reply-To: <442189@nixpkgs.nixlore.dev>
+References: <442189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442195#issuecomment-3282708569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442189#issuecomment-3282711443
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 442195`
-Commit: `7cbd2aa998f6f7fc2fe206230f770ec392af6782`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.litterrobot
-- python312Packages.pylitterbot
-- python312Packages.pylitterbot.dist
-- python313Packages.pylitterbot
-- python313Packages.pylitterbot.dist
+Depends on https://github.com/NixOS/nixpkgs/pull/442199
