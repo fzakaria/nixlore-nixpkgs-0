@@ -1,33 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux_5_10: 5.10.243 -> 5.10.244
-Date: Thu, 11 Sep 2025 23:06:37 +0000
-Message-ID: <442227.patch.273ee8268d22@nixpkgs.nixlore.dev>
-In-Reply-To: <442227@nixpkgs.nixlore.dev>
-References: <442227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llama-cpp: require newer apple sdk (fix darwin)
+Date: Thu, 11 Sep 2025 23:10:02 +0000
+Message-ID: <442216.c3282919957@nixpkgs.nixlore.dev>
+In-Reply-To: <442216@nixpkgs.nixlore.dev>
+References: <442216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442227/commits/273ee8268d22a11e6a0b56a7dfeb605793031857
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442216#issuecomment-3282919957
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index a7347ea61449..db8d684b874c 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.243",
--        "hash": "sha256:0f3yv3liyhy01si76asvxrp1kjhv9ldiw7wqp9k2hfbw8ks1xl0m",
-+        "version": "5.10.244",
-+        "hash": "sha256:1h3dqaran5zrfgs0vybwq576yka8s9jirahiy3bb7hpm1763f2i1",
-         "lts": true
-     },
-     "5.4": {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442216 --package llama-cpp.tests`
+Commit: `8e99f421475e3c189a5ef35e5f5f3021a3d4d017`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- llama-cpp.tests.metal
