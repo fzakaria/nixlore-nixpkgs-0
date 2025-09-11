@@ -1,15 +1,17 @@
-From: "zackw" <zackw@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: extra-utils (part of boot/stage-1) with xfs root partition
-Date: Thu, 11 Sep 2025 14:42:22 +0000
-Message-ID: <441269.c3281156258@nixpkgs.nixlore.dev>
-In-Reply-To: <441269@nixpkgs.nixlore.dev>
-References: <441269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snapserver: migrate to settings option
+Date: Thu, 11 Sep 2025 15:02:02 +0000
+Message-ID: <441245.r3212202868@nixpkgs.nixlore.dev>
+In-Reply-To: <441245@nixpkgs.nixlore.dev>
+References: <441245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441269#issuecomment-3281156258
-X-GitHub-Login: zackw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441245#pullrequestreview-3212202868
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed NixOS/patchelf#622.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
