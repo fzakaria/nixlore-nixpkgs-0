@@ -1,51 +1,53 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.12.4 -> 1.12.5
-Date: Thu, 11 Sep 2025 13:56:32 +0000
-Message-ID: <442038.c3280879277@nixpkgs.nixlore.dev>
-In-Reply-To: <442038@nixpkgs.nixlore.dev>
-References: <442038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
+Date: Thu, 11 Sep 2025 13:56:36 +0000
+Message-ID: <442035.rc2341006115@nixpkgs.nixlore.dev>
+In-Reply-To: <442035.rc2340939704@nixpkgs.nixlore.dev>
+References: <442035@nixpkgs.nixlore.dev> <442035.rc2340939704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442038#issuecomment-3280879277
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#discussion_r2341006115
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+> @@ -13,7 +13,7 @@
+>    byName ? false,
+>  }:
+>  let
+> -  combined = builtins.storePath combinedDir;
+> +  combined = if lib.isPath combinedDir then builtins.storePath combinedDir else combinedDir;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> I guess we're relying on some implementation detail of the "evaluates" part?
 
-Command: `nixpkgs-review pr 442038`
-Commit: [`6174e124c9338c491a28ac53e220c2aa8a28fa61`](https://github.com/NixOS/nixpkgs/commit/6174e124c9338c491a28ac53e220c2aa8a28fa61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6174e124c9338c491a28ac53e220c2aa8a28fa61..pull/442038/head))
-Merge: [`a8b46158b7f94ad22eb6bde5dbab89804377f32c`](https://github.com/NixOS/nixpkgs/commit/a8b46158b7f94ad22eb6bde5dbab89804377f32c)
+No, I don't think so. We just rely on... what that thing is supposed to do.
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/17646521102
+We have this:
 
----
-### `x86_64-linux`
+```
+nix-build ci -A eval.full --arg baseline ./baseline
+```
 
-  :white_check_mark: 1 package built:
+`baseline` here is of type path.
 
-- sing-box
+In `eval/default.nix` we have:
 
----
-### `aarch64-linux`
+```nix
+          diff {
+            inherit evalSystem;
+            beforeDir = baseline;
+            afterDir = singleSystem {
+              inherit quickTest evalSystem chunkSize;
+            };
+          }
+```
 
-  :white_check_mark: 1 package built:
+`beforeDir` will be set to that path. But `afterDir` will be set to a derivation (aka an attrset with `type = "derivation"` and various other properties, a "derivation").
 
-- sing-box
+Given that `afterDir` is called "...Dir".. maybe we should change the caller instead and convert this to a path here? (not sure whether that works if we keep the `storePath` for all cases then. Would have to try...
 
----
-### `x86_64-darwin` (sandbox = true)
+> Or are we just saying "if it's a store path, depend on it, otherwise create a store object from it later"? ...If so, I'm not convinced `isPath` covers all edge-cases, since it is also `true` for out-of-store path values.
 
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
+That's fine. If it's *any* path, we are going to assume it's a store path. We don't have any use-case for non-store paths here.
