@@ -1,34 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anyrun: version 25.9.0 - no search results, plugins don't load
-Date: Thu, 11 Sep 2025 19:17:06 +0000
-Message-ID: <442137.c3282325162@nixpkgs.nixlore.dev>
-In-Reply-To: <442137@nixpkgs.nixlore.dev>
-References: <442137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pepit: 0.3.2 -> 0.4.0
+Date: Thu, 11 Sep 2025 19:17:13 +0000
+Message-ID: <442083.merged.1757618233@nixpkgs.nixlore.dev>
+In-Reply-To: <442083@nixpkgs.nixlore.dev>
+References: <442083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442137#issuecomment-3282325162
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442083
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need to install plugins you are going to reference from a config. Could probably be handled in a better way, though. 
-
-
-```nix
-    programs.anyrun = {
-      enable = true;
-      config = {
-        plugins = [
-          "${config.programs.anyrun.package}/lib/libapplications.so"
-          "${config.programs.anyrun.package}/lib/libdictionary.so"
-          "${config.programs.anyrun.package}/lib/librink.so"
-          "${config.programs.anyrun.package}/lib/libshell.so"
-          "${config.programs.anyrun.package}/lib/libsymbols.so"
-          "${config.programs.anyrun.package}/lib/libstdin.so"
-          "${config.programs.anyrun.package}/lib/libtranslate.so"
-          "${config.programs.anyrun.package}/lib/libwebsearch.so"
-
-          anyrun-nixos-options.packages.${system}.default
-        ];
-```
+Merged into master as d199caf25685531fbee0cd842d386a8a79491832.
