@@ -1,19 +1,19 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vintagestory_1.21.1_=E2=86=92_1.21.1-rc.2?=
-Date: Thu, 11 Sep 2025 12:36:11 +0000
-Message-ID: <441964.c3280418260@nixpkgs.nixlore.dev>
-In-Reply-To: <441964@nixpkgs.nixlore.dev>
-References: <441964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/k3s: use improved error reporting and assertions
+Date: Thu, 11 Sep 2025 12:38:42 +0000
+Message-ID: <441991.r3211305682@nixpkgs.nixlore.dev>
+In-Reply-To: <441991@nixpkgs.nixlore.dev>
+References: <441991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441964#issuecomment-3280418260
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441991#pullrequestreview-3211305682
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another option, depending on how comfortable you are with nix, you could just write a local overlay for vintagestory and keep it up to date yourself.
+Approved.
 
-Although I am fully aware this isn't a solution for everyone
+Nice!
 
-https://wiki.nixos.org/wiki/Overlays
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
