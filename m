@@ -1,15 +1,40 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 140.0.7339.80-1 -> 140.0.7339.127-1
-Date: Thu, 11 Sep 2025 22:24:54 +0000
-Message-ID: <442209.merged.1757629494@nixpkgs.nixlore.dev>
-In-Reply-To: <442209@nixpkgs.nixlore.dev>
-References: <442209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyiceberg: 0.9.1 -> 0.10.0
+Date: Thu, 11 Sep 2025 22:25:29 +0000
+Message-ID: <442181.c3282824233@nixpkgs.nixlore.dev>
+In-Reply-To: <442181@nixpkgs.nixlore.dev>
+References: <442181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442209
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442181#issuecomment-3282824233
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e9f3f2bab664f31394bf383c172224ce5d795c0d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442181`
+Commit: `a5c98c8a9bab4f814824d934c5a9c1ab61e4ed03`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- buildstream
+- buildstream.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg-core
+- python312Packages.pyiceberg-core.dist
+- python312Packages.pyiceberg.dist
+- python312Packages.pyroaring
+- python312Packages.pyroaring.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg-core
+- python313Packages.pyiceberg-core.dist
+- python313Packages.pyiceberg.dist
+- python313Packages.pyroaring
+- python313Packages.pyroaring.dist
