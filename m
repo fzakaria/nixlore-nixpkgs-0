@@ -1,15 +1,29 @@
-From: "boomshroom" <boomshroom@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitro: init at 0.3
-Date: Thu, 11 Sep 2025 05:37:32 +0000
-Message-ID: <441378.c3277951746@nixpkgs.nixlore.dev>
-In-Reply-To: <441378@nixpkgs.nixlore.dev>
-References: <441378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaookctl: init at 0-unstable-2025-08-25
+Date: Thu, 11 Sep 2025 06:11:12 +0000
+Message-ID: <441498.rc2338761359@nixpkgs.nixlore.dev>
+In-Reply-To: <441498.patch.2445df419818@nixpkgs.nixlore.dev>
+References: <441498@nixpkgs.nixlore.dev> <441498.patch.2445df419818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441378#issuecomment-3277951746
-X-GitHub-Login: boomshroom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441498#discussion_r2338761359
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. It looks like those functions are a part of [POSIX.1-2024](https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/), which MacOS appears to not implement. Nitro only explicitly targets Linux and NetBSD, though NetBSD support is lacking in the latest release compared to the master branch, and FreeBSD also appears to implement the missing functions. Should I specifically remove darwin from the unix list, or should I limit it to specifically Linux and maybe NetBSD or FreeBSD?
+> diff --git a/pkgs/by-name/ya/yaookctl/package.nix b/pkgs/by-name/ya/yaookctl/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [ "--version=branch" ];
+> +  };
+> +
+> +  meta = {
+> +    homepage = "https://gitlab.com/yaook/yaookctl";
+> +    description = "Toolbox for interacting with Yaook clusters.";
+
+```suggestion
+    description = "Toolbox for interacting with Yaook clusters";
+```
