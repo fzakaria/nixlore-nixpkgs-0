@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svls: 0.2.12 -> 0.2.13
-Date: Thu, 11 Sep 2025 13:32:14 +0000
-Message-ID: <442036.patch.84acad865c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <442036@nixpkgs.nixlore.dev>
-References: <442036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coppwr: 1.6.2 -> 1.7.0
+Date: Thu, 11 Sep 2025 13:36:07 +0000
+Message-ID: <442030.c3280739301@nixpkgs.nixlore.dev>
+In-Reply-To: <442030@nixpkgs.nixlore.dev>
+References: <442030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442036/commits/84acad865c1bd1943a45236b23967a1245ffae2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442030#issuecomment-3280739301
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sv/svls/package.nix b/pkgs/by-name/sv/svls/package.nix
-index 625d41b7ff21..7ec20148fd15 100644
---- a/pkgs/by-name/sv/svls/package.nix
-+++ b/pkgs/by-name/sv/svls/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svls";
--  version = "0.2.12";
-+  version = "0.2.13";
- 
-   src = fetchFromGitHub {
-     owner = "dalance";
-     repo = "svls";
-     rev = "v${version}";
--    sha256 = "sha256-DuwH0qie8SctvOGntljOdTRMGKrNFPycdaFG3QZxihA=";
-+    sha256 = "sha256-kxsB7il2KKjxSUoA+e6tSNQHwGGVO4UB/mAfnDPjb0c=";
-   };
- 
--  cargoHash = "sha256-L+MTU92SUohhQ5Oy2ziU/1f4IxFcrW2JGUSx7iPxl/I=";
-+  cargoHash = "sha256-2SOCv8xeaRVlpJrBd9po5KgNY7ZSraw4UNsE0gRTbLs=";
- 
-   meta = with lib; {
-     description = "SystemVerilog language server";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442030`
+Commit: `a1690f83f55c8328adcd1e58338e2299fdfb1acc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- coppwr
