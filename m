@@ -1,15 +1,17 @@
-From: "vorburger" <vorburger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gemini-cli: A system error occurred: uv_os_get_passwd returned ENOENT
-Date: Thu, 11 Sep 2025 22:46:19 +0000
-Message-ID: <442213.closed.1757630779@nixpkgs.nixlore.dev>
-In-Reply-To: <442213@nixpkgs.nixlore.dev>
-References: <442213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chkrootkit: drop
+Date: Thu, 11 Sep 2025 22:46:37 +0000
+Message-ID: <442222.c3282862458@nixpkgs.nixlore.dev>
+In-Reply-To: <442222@nixpkgs.nixlore.dev>
+References: <442222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442213
-X-GitHub-Login: vorburger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442222#issuecomment-3282862458
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/chkrootkit-reports-basename-date-dirname-echo-and-env-as-infected-on-25-05-live-usb/69245/8
