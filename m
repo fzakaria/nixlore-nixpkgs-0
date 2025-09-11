@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiohttp-client-cache: fix broken tests in 0.13.0
-Date: Thu, 11 Sep 2025 11:38:38 +0000
-Message-ID: <441704.r3210950291@nixpkgs.nixlore.dev>
-In-Reply-To: <441704@nixpkgs.nixlore.dev>
-References: <441704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zapret: mention that `blockcheck` requires `nftables` or `iptables`
+Date: Thu, 11 Sep 2025 11:38:39 +0000
+Message-ID: <442016.c3280127770@nixpkgs.nixlore.dev>
+In-Reply-To: <442016@nixpkgs.nixlore.dev>
+References: <442016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441704#pullrequestreview-3210950291
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442016#issuecomment-3280127770
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://hydra.nixos.org/build/306958607
+btw, why making separate PRs about the same module, if you could make a single PR with multiple commits in it?
