@@ -1,45 +1,44 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] llama-cpp: require newer apple sdk for Metal
-Date: Thu, 11 Sep 2025 22:34:37 +0000
-Message-ID: <442216.patch.070eb31c8c89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] llama-cpp: remove with lib;
+Date: Thu, 11 Sep 2025 22:34:38 +0000
+Message-ID: <442216.patch.94f2a818e865@nixpkgs.nixlore.dev>
 In-Reply-To: <442216@nixpkgs.nixlore.dev>
 References: <442216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442216/commits/070eb31c8c899bcceacc2c45fe66a526ebc39551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442216/commits/94f2a818e8650546d71f56149091546f3efecb65
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest update [1] pulled code that relies on MTLBuffer `gpuaddress`
-property that was added in macOS 13.0+ [2]. Build failed with:
-
-error: property 'gpuAddress' not found on object of type 'id<MTLBuffer>'
-
-[1] https://github.com/NixOS/nixpkgs/pull/438529
-[2] https://developer.apple.com/documentation/metal/mtlbuffer/gpuaddress
 ---
- pkgs/by-name/ll/llama-cpp/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ll/llama-cpp/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 9f9af59cc7de..376ec300c826 100644
+index 376ec300c826..07d7ad0e71b4 100644
 --- a/pkgs/by-name/ll/llama-cpp/package.nix
 +++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -30,6 +30,7 @@
-   metalSupport ? stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 && !openclSupport,
-   vulkanSupport ? false,
-   rpcSupport ? false,
-+  apple-sdk_14,
-   curl,
-   shaderc,
-   vulkan-headers,
-@@ -119,6 +120,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     ++ optionals rocmSupport rocmBuildInputs
-     ++ optionals blasSupport [ blas ]
-     ++ optionals vulkanSupport vulkanBuildInputs
-+    ++ optionals metalSupport [ apple-sdk_14 ]
-     ++ [ curl ];
+@@ -183,17 +183,17 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     ];
+   };
  
-   preConfigure = ''
+-  meta = with lib; {
++  meta = {
+     description = "Inference of Meta's LLaMA model (and others) in pure C/C++";
+     homepage = "https://github.com/ggml-org/llama.cpp";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     mainProgram = "llama";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       dit7ya
+       philiptaron
+       xddxdd
+     ];
+-    platforms = platforms.unix;
++    platforms = lib.platforms.unix;
+     badPlatforms = optionals (cudaSupport || openclSupport) lib.platforms.darwin;
+     broken = metalSupport && !effectiveStdenv.hostPlatform.isDarwin;
+   };
