@@ -1,53 +1,44 @@
 From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] fontconfig: 2.16.2 -> 2.17.1
-Date: Thu, 11 Sep 2025 16:38:52 +0000
-Message-ID: <442086.patch.6c0a79f5915d@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] systemd: 257.8 -> 257.9
+Date: Thu, 11 Sep 2025 16:38:53 +0000
+Message-ID: <442086.patch.6b960f4f197f@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/6c0a79f5915d46765906d6ccc2c2e7a164ede8bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/6b960f4f197fb7714774b16593c61130bc07834c
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/fontconfig/fontconfig/-/compare/2.16.2...2.17.1
+https://github.com/systemd/systemd/compare/v257.8...v257.9
+close #439240 and #440073
 
 Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
- pkgs/development/libraries/fontconfig/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index 5660f553f289..81041136d662 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 32a963e12cd0..e6ea10246310 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -195,7 +195,7 @@ assert withBootloader -> withEfi;
+ let
+   wantCurl = withRemote || withImportd;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fontconfig";
--  version = "2.16.2";
-+  version = "2.17.1";
+-  version = "257.8";
++  version = "257.9";
  
-   outputs = [
-     "bin"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # ref: https://github.com/NixOS/nixpkgs/pull/401037#discussion_r2055430206
-   src = fetchurl {
-     url = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/${finalAttrs.version}/fontconfig-${finalAttrs.version}.tar.xz";
--    hash = "sha256-FluP0qEZhkyHRksjOYbEobwJ77CcZd4cpAzB6F/7d+I=";
-+    hash = "sha256-n1yuk/T//B+8Ba6ZzfxwjNYN/WYS/8BRKCcCXAJvpUE=";
+   # Use the command below to update `releaseTimestamp` on every (major) version
+   # change. More details in the commentary at mesonFlags.
+@@ -215,7 +215,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "systemd";
+     repo = "systemd";
+     rev = "v${version}";
+-    hash = "sha256-XQ+IyRar74qQij96CKClHXW0kkPnGeKUgA8ULiWh5YY=";
++    hash = "sha256-3Ig5TXhK99iOu41k4c5CgC4R3HhBftSAb9UbXvFY6lo=";
    };
  
-   nativeBuildInputs = [
-@@ -54,7 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -i '/check_PROGRAMS += test-crbug1004254/d' test/Makefile.am
- 
-     # Test causes error without patch shebangs.
--    patchShebangs doc/check-whitespace-in-args.py
-+    patchShebangs doc/check-whitespace-in-args.py \
-+      doc/check-missing-doc.py
-   '';
- 
-   configureFlags = [
+   # On major changes, or when otherwise required, you *must* :
