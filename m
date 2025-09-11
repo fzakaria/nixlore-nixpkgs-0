@@ -1,85 +1,44 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/{merge_group,pr}: fail status check explicitly
-Date: Thu, 11 Sep 2025 17:45:40 +0000
-Message-ID: <442118.patch.43a8f20d581f@nixpkgs.nixlore.dev>
-In-Reply-To: <442118@nixpkgs.nixlore.dev>
-References: <442118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.botocore-stubs: 1.40.27 -> 1.40.28, python313Packages.boto3-stubs: 1.40.27 -> 1.40.28
+Date: Thu, 11 Sep 2025 17:46:52 +0000
+Message-ID: <442092.c3282054999@nixpkgs.nixlore.dev>
+In-Reply-To: <442092@nixpkgs.nixlore.dev>
+References: <442092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442118/commits/43a8f20d581f1395f2947810b5bfcb270754b9c1
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442092#issuecomment-3282054999
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the merge queue fails, the workflow currently does not post a
-negative result - and GitHub Actions waits for the status check to time
-out, which takes 60 minutes.
+## `nixpkgs-review` result
 
-This, of course, is a waste of time and resources. By explicitly failing
-the status check, we boot the PR out of the merge queue immediately.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442092`
+Commit: `3aa84996efdf1c9f098894b9de8c550d7dd64cb7`
+
 ---
- .github/workflows/merge-group.yml | 6 ++++--
- .github/workflows/pr.yml          | 6 ++++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-index d95c1e5ea22a..0d21b768f6e0 100644
---- a/.github/workflows/merge-group.yml
-+++ b/.github/workflows/merge-group.yml
-@@ -29,7 +29,7 @@ jobs:
-   # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
-   # It "needs" all the jobs that should block the Merge Queue.
-   unlock:
--    if: github.event_name != 'pull_request'
-+    if: github.event_name != 'pull_request' && always()
-     # Modify this list to add or remove jobs from required status checks.
-     needs:
-       - lint
-@@ -38,6 +38,8 @@ jobs:
-       statuses: write
-     steps:
-       - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-+        env:
-+          RESULTS: ${{ toJSON(needs.*.result) }}
-         with:
-           script: |
-             const { serverUrl, repo, runId, payload } = context
-@@ -50,6 +52,6 @@ jobs:
-               // Do NOT change the name of this, otherwise the rule will not catch it anymore.
-               // This would prevent all PRs from merging.
-               context: 'no PR failures',
--              state: 'success',
-+              state: JSON.parse(process.env.RESULTS).every(result => result == 'success') ? 'success' : 'error',
-               target_url,
-             })
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index 785ebbf9d168..2ff431225502 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -127,7 +127,7 @@ jobs:
-   # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
-   # It "needs" all the jobs that should block merging a PR.
-   unlock:
--    if: github.event_name != 'pull_request'
-+    if: github.event_name != 'pull_request' && always()
-     # Modify this list to add or remove jobs from required status checks.
-     needs:
-       - check
-@@ -139,6 +139,8 @@ jobs:
-       statuses: write
-     steps:
-       - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-+        env:
-+          RESULTS: ${{ toJSON(needs.*.result) }}
-         with:
-           script: |
-             const { serverUrl, repo, runId, payload } = context
-@@ -151,6 +153,6 @@ jobs:
-               // Do NOT change the name of this, otherwise the rule will not catch it anymore.
-               // This would prevent all PRs from merging.
-               context: 'no PR failures',
--              state: 'success',
-+              state: JSON.parse(process.env.RESULTS).every(status => status == 'success') ? 'success' : 'error',
-               target_url,
-             })
+  :white_check_mark: 18 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-payment-cryptography
+- python312Packages.mypy-boto3-payment-cryptography.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-payment-cryptography
+- python313Packages.mypy-boto3-payment-cryptography.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist
