@@ -1,42 +1,40 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] amazon-ec2-utils: add missing phase hooks
-Date: Thu, 11 Sep 2025 06:12:42 +0000
-Message-ID: <441974.patch.42f210235419@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] amazon-ec2-utils: replace `util-linux` with `util-linuxMinimal`
+Date: Thu, 11 Sep 2025 06:12:43 +0000
+Message-ID: <441974.patch.6f08f88e9077@nixpkgs.nixlore.dev>
 In-Reply-To: <441974@nixpkgs.nixlore.dev>
 References: <441974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441974/commits/42f210235419ee0950f663e8ca8f174d76f32eb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441974/commits/6f08f88e907785ba13f6b47280018fb63a1e049d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amazon-ec2-utils/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/am/amazon-ec2-utils/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/am/amazon-ec2-utils/package.nix b/pkgs/by-name/am/amazon-ec2-utils/package.nix
-index 0f31a1b4e8d7..d293d3a0d775 100644
+index d293d3a0d775..13f3f94962e6 100644
 --- a/pkgs/by-name/am/amazon-ec2-utils/package.nix
 +++ b/pkgs/by-name/am/amazon-ec2-utils/package.nix
-@@ -41,7 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+@@ -13,7 +13,7 @@
+   python3,
+   stdenv,
+   udevCheckHook,
+-  util-linux,
++  util-linuxMinimal,
+ }:
  
-   installPhase = ''
--    mkdir $out
-+    runHook preInstall
-+
-+    mkdir -p $out
+ stdenv.mkDerivation (finalAttrs: {
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+         lib.makeBinPath [
+           coreutils
+           curl
+-          util-linux
++          util-linuxMinimal
+         ]
+       }
  
-     for file in {ebsnvme-id,ec2-metadata,ec2nvme-nsid,ec2udev-vbd}; do
-       install -D -m 755 -t $out/bin "$file"
-@@ -83,6 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail /bin/awk ${gawk}/bin/awk
- 
-     installManPage doc/*.8
-+
-+    runHook postInstall
-   '';
- 
-   outputs = [
