@@ -1,15 +1,15 @@
-From: "emenel" <emenel@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Processing_4.3.2_=E2=86=92_4.4.7?=
-Date: Thu, 11 Sep 2025 16:05:23 +0000
-Message-ID: <441815.c3281628746@nixpkgs.nixlore.dev>
-In-Reply-To: <441815@nixpkgs.nixlore.dev>
-References: <441815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-yaml: switch to maintained fork
+Date: Thu, 11 Sep 2025 16:05:30 +0000
+Message-ID: <441864.c3281629640@nixpkgs.nixlore.dev>
+In-Reply-To: <441864@nixpkgs.nixlore.dev>
+References: <441864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441815#issuecomment-3281628746
-X-GitHub-Login: emenel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441864#issuecomment-3281629640
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the existing processing package is also not entirely functional. It installs processing, but many extensions/libraries don't work properly and it isn't setup to easily use with video (gstreamer)... so this package might need some work.
+In this case we save quite a few reruns of all the other jobs behind it, when we just re-run the job.... ah, too late.
