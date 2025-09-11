@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] floorp: drop, replace with floorp-bin; init at 12.1.4
-Date: Thu, 11 Sep 2025 16:10:46 +0000
-Message-ID: <439994.merged.1757607046@nixpkgs.nixlore.dev>
-In-Reply-To: <439994@nixpkgs.nixlore.dev>
-References: <439994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wn: fix build, add missing test deps
+Date: Thu, 11 Sep 2025 17:29:48 +0000
+Message-ID: <439874.merged.1757611788@nixpkgs.nixlore.dev>
+In-Reply-To: <439874@nixpkgs.nixlore.dev>
+References: <439874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439994
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439874
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1ad944ed92015ab7a12a7eb00f795bf4564a669.
+Merged into master as 3fbf1deaea8d8c0c14134a7637317d111327f841.
