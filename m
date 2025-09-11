@@ -1,21 +1,28 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-graphics-compiler: move opencl-clang into the package
-Date: Wed, 10 Sep 2025 23:50:14 +0000
-Message-ID: <440534.r3208205246@nixpkgs.nixlore.dev>
-In-Reply-To: <440534@nixpkgs.nixlore.dev>
-References: <440534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mescc-tools: 1.5.2 -> 1.7.0
+Date: Thu, 11 Sep 2025 06:09:27 +0000
+Message-ID: <440451.c3278239936@nixpkgs.nixlore.dev>
+In-Reply-To: <440451@nixpkgs.nixlore.dev>
+References: <440451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440534#pullrequestreview-3208205246
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440451#issuecomment-3278239936
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM of course, thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I believe that if the compiler works with one runtime it should work with the other, from what I’ve seen about the architecture, or at least I’d expect if it breaks it’ll be the other way around (new compiler violates expectations of the old runtime).
+Command: `nixpkgs-review pr 440451`
+Commit: `89984ee9c8d82bca84d71ad33c3a15d464a1a194`
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- m2-mesoplanet
+- mescc-tools
