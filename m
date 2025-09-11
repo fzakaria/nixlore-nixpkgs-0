@@ -1,15 +1,29 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-06-30 -> 0.1.0-unstable-2025-09-10
-Date: Thu, 11 Sep 2025 01:42:31 +0000
-Message-ID: <441702.c3277076248@nixpkgs.nixlore.dev>
-In-Reply-To: <441702@nixpkgs.nixlore.dev>
-References: <441702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcsnc: init at 0.1.0
+Date: Thu, 11 Sep 2025 01:44:09 +0000
+Message-ID: <441933.rc2338302073@nixpkgs.nixlore.dev>
+In-Reply-To: <441933.patch.8e8fd0cdd5d3@nixpkgs.nixlore.dev>
+References: <441933@nixpkgs.nixlore.dev> <441933.patch.8e8fd0cdd5d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441702#issuecomment-3277076248
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441933#discussion_r2338302073
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some patches have caused build failures, I will fix them today.
+> diff --git a/pkgs/by-name/lr/lrcsnc/package.nix b/pkgs/by-name/lr/lrcsnc/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  pname = "lrcsnc";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Endg4meZer0";
+> +    repo = "lrcsnc";
+> +    tag = "v${finalAttrs.version}";
+> +    sha256 = "sha256-gKb0cTpCPlyvJFthV1csn8HaVcUvXq+KC+nTT5sGhww=";
+
+```suggestion
+    hash = "sha256-gKb0cTpCPlyvJFthV1csn8HaVcUvXq+KC+nTT5sGhww=";
+```
