@@ -1,47 +1,53 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
-Date: Thu, 11 Sep 2025 13:44:34 +0000
-Message-ID: <442035.rc2340939704@nixpkgs.nixlore.dev>
-In-Reply-To: <442035.patch.b9d4098221f2@nixpkgs.nixlore.dev>
-References: <442035@nixpkgs.nixlore.dev> <442035.patch.b9d4098221f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libunwind: 1.8.2 -> 1.8.3
+Date: Thu, 11 Sep 2025 13:45:45 +0000
+Message-ID: <442039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#discussion_r2340939704
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442039
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-> @@ -13,7 +13,7 @@
->    byName ? false,
->  }:
->  let
-> -  combined = builtins.storePath combinedDir;
-> +  combined = if lib.isPath combinedDir then builtins.storePath combinedDir else combinedDir;
+## Things done
 
-The [documentation for `isPath`](https://nix.dev/manual/nix/2.30/language/builtins#builtins-isPath) just states:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-> Return `true` if _e_ evaluates to a path, and `false` otherwise.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I guess we're relying on some implementation detail of the "evaluates" part?
-
-Or are we just saying "if it's a store path, depend on it, otherwise create a store object from it later"? ...If so, I'm not convinced `isPath` covers all edge-cases, since it is also `true` for out-of-store path values.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-What happens in the `else` branch? We keep the original path-value and then later convert it into a store path using string interpolation?
+Add a :+1: [reaction] to [pull requests you find important].
 
-If so, I suspect it'd be clearer to do that explicitly now:
-
-```suggestion
-  combined = if lib.isPath combinedDir then builtins.storePath combinedDir else "${combinedDir}";
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-I also wonder if relying on implementation details, or niche behaviour, justifies an explanatory comment? At least now that the intended behaviour and motivation behind the specific implementation is becoming less obvious.
-
-Based on how many questions I'm asking, I'm clearly not fully understanding why this code is the way it is, yet. So perhaps a comment would help 😁 
-
-(I've commented on this line, but it also applies to the diff in `eval/diff.nix`.)
+GitHub: https://github.com/NixOS/nixpkgs/pull/442039
+base-commit: 22aa9763169f28394f129df6eb9614b394bd52ca
