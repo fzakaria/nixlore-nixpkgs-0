@@ -1,17 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.options.optionAttrSetToDocList: add `visible = "transparent"`
-Date: Thu, 11 Sep 2025 18:23:59 +0000
-Message-ID: <441782.r3213142964@nixpkgs.nixlore.dev>
-In-Reply-To: <441782@nixpkgs.nixlore.dev>
-References: <441782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jiratui: init at 1.1.0
+Date: Thu, 11 Sep 2025 18:26:00 +0000
+Message-ID: <442025.r3213151342@nixpkgs.nixlore.dev>
+In-Reply-To: <442025@nixpkgs.nixlore.dev>
+References: <442025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441782#pullrequestreview-3213142964
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442025#pullrequestreview-3213151342
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Please change all uses of `python3.pkgs` to `python3Packages`.
+
+`python3.pkgs` does not always splice packages correctly. `python3Packages` does.
