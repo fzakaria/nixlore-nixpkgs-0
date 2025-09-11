@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sslh: 2.2.4 -> 2.3.0
-Date: Thu, 11 Sep 2025 11:15:25 +0000
-Message-ID: <441927.r3210821595@nixpkgs.nixlore.dev>
-In-Reply-To: <441927@nixpkgs.nixlore.dev>
-References: <441927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grott: init at 2.8.3
+Date: Thu, 11 Sep 2025 11:16:56 +0000
+Message-ID: <441941.rc2340254717@nixpkgs.nixlore.dev>
+In-Reply-To: <441941.rc2338728825@nixpkgs.nixlore.dev>
+References: <441941@nixpkgs.nixlore.dev> <441941.rc2338728825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441927#pullrequestreview-3210821595
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441941#discussion_r2340254717
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gr/grott/package.nix b/pkgs/by-name/gr/grott/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  };
+> +
+> +  build-system = [
+> +    python3Packages.setuptools
+> +  ];
+> +
+> +  postPatch = ''
+> +    cat > pyproject.toml <<'EOF'
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Then I cannot splice the `${version}` in as easily, and have to use a substitution method. Is there a preferred way people do that in nixpkgs?
