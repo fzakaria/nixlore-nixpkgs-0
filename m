@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/80] qtcreator: 16.0.2 -> 17.0.0
-Date: Thu, 11 Sep 2025 18:33:45 +0000
-Message-ID: <442130.patch.4cb3429d75f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/80] Thunderbird: 142.0 -> 143.0; 142.2.1esr -> 143.3.0esr (#443959)
+Date: Thu, 11 Sep 2025 18:33:46 +0000
+Message-ID: <442130.patch.0e1e61af2bd9@nixpkgs.nixlore.dev>
 In-Reply-To: <442130@nixpkgs.nixlore.dev>
 References: <442130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442130/commits/4cb3429d75f1763224ad913340a6270a2c718796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442130/commits/0e1e61af2bd98378a25d72be62cc884b6f834890
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f5b6e17548e7a55817d7e9df81c542da9da578fb)
----
- pkgs/development/tools/qtcreator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
-index 9e5eb09afb9c..3d0589530d79 100644
---- a/pkgs/development/tools/qtcreator/default.nix
-+++ b/pkgs/development/tools/qtcreator/default.nix
-@@ -32,11 +32,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qtcreator";
--  version = "16.0.2";
-+  version = "17.0.0";
- 
-   src = fetchurl {
-     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
--    hash = "sha256-UWyxZK4XzL8SqUkfqNU+cb22P9jExjn6RkLV1Es32YI=";
-+    hash = "sha256-YW3+pDphYrwajM9EDh32p0uXf8sCjXa3x3mh+43jnow=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit 0e1e61af2bd98378a25d72be62cc884b6f834890 is a merge and has no patch of its own.]
