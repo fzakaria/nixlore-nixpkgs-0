@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "albertlarsan68" <albertlarsan68@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitro: init at 0.3
-Date: Thu, 11 Sep 2025 18:05:51 +0000
-Message-ID: <441378.c3282106378@nixpkgs.nixlore.dev>
-In-Reply-To: <441378@nixpkgs.nixlore.dev>
-References: <441378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p2pool: 4.9.1 -> 4.10.1
+Date: Thu, 11 Sep 2025 18:06:25 +0000
+Message-ID: <441500.r3213077009@nixpkgs.nixlore.dev>
+In-Reply-To: <441500@nixpkgs.nixlore.dev>
+References: <441500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441378#issuecomment-3282106378
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441500#pullrequestreview-3213077009
+X-GitHub-Login: albertlarsan68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah, it's already good as it is. The program is a bit raw rn, anything could change, and that commit wouldn't be cleanly revertable, or some more important stuff might depend on it. The author doesn't plan on supporting Mac anyway
+Approved.
+
+Reviewed-by: albertlarsan68 <albertlarsan68@users.noreply.github.com>
