@@ -1,15 +1,27 @@
-From: "adhityaravi" <adhityaravi@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] maintainers: add `adhityaravi`, `bepri` and `dstathis`
-Date: Thu, 11 Sep 2025 09:26:33 +0000
-Message-ID: <441995.c3279470723@nixpkgs.nixlore.dev>
-In-Reply-To: <441995@nixpkgs.nixlore.dev>
-References: <441995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yandexmusic: init at 5.67.0
+Date: Thu, 11 Sep 2025 09:27:55 +0000
+Message-ID: <441840.rc2339737827@nixpkgs.nixlore.dev>
+In-Reply-To: <441840.rc2339624927@nixpkgs.nixlore.dev>
+References: <441840@nixpkgs.nixlore.dev> <441840.rc2339624927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441995#issuecomment-3279470723
-X-GitHub-Login: adhityaravi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441840#discussion_r2339737827
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 Yup, I agree.
+> diff --git a/pkgs/by-name/ya/yandexmusic/package.nix b/pkgs/by-name/ya/yandexmusic/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    license = lib.licenses.unfree;
+> +    mainProgram = "yandexmusic";
+> +    maintainers = with lib.maintainers; [
+> +      maxmosk
+> +    ];
+> +    platforms = [
+> +      "x86_64-linux"
+> +    ];
+
+Okay, need me to add any other mainProgram?
