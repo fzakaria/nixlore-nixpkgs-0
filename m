@@ -1,17 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ionide.ionide-fsharp: 7.26.6 -> 7.27.0
-Date: Thu, 11 Sep 2025 20:21:58 +0000
-Message-ID: <442119.r3213508594@nixpkgs.nixlore.dev>
-In-Reply-To: <442119@nixpkgs.nixlore.dev>
-References: <442119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nicegui: 2.24.0 -> 2.24.1
+Date: Thu, 11 Sep 2025 20:22:00 +0000
+Message-ID: <442171.c3282510488@nixpkgs.nixlore.dev>
+In-Reply-To: <442171@nixpkgs.nixlore.dev>
+References: <442171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442119#pullrequestreview-3213508594
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442171#issuecomment-3282510488
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442171`
+Commit: `e1eb26db51c51ff7dcf329338be2a80f87ad6642`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.nicegui
+- python312Packages.nicegui-highcharts
+- python312Packages.nicegui-highcharts.dist
+- python312Packages.nicegui.dist
+- python313Packages.nicegui
+- python313Packages.nicegui-highcharts
+- python313Packages.nicegui-highcharts.dist
+- python313Packages.nicegui.dist
