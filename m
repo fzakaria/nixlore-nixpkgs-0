@@ -1,82 +1,40 @@
-From: "Charles Hall" <charles@computer.surgery>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] engage: build/include documentation
-Date: Thu, 11 Sep 2025 17:07:22 +0000
-Message-ID: <442100.patch.c482387936d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] sbomnix: 1.7.2 -> 1.7.3
+Date: Thu, 11 Sep 2025 17:07:23 +0000
+Message-ID: <442100.patch.0df0d9030b95@nixpkgs.nixlore.dev>
 In-Reply-To: <442100@nixpkgs.nixlore.dev>
 References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/c482387936d1a91306228d8cb726ceedb661a10d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/0df0d9030b956a37081d5e0e07a8f4d021db2519
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
- pkgs/by-name/en/engage/package.nix | 40 ++++++++++++++++++++++--------
- 1 file changed, 30 insertions(+), 10 deletions(-)
+ pkgs/by-name/sb/sbomnix/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/en/engage/package.nix b/pkgs/by-name/en/engage/package.nix
-index 426ad3883eaf..59c8c0f59952 100644
---- a/pkgs/by-name/en/engage/package.nix
-+++ b/pkgs/by-name/en/engage/package.nix
-@@ -4,12 +4,22 @@
-   rustPlatform,
-   fetchFromGitLab,
-   stdenv,
-+  mdbook,
- }:
+diff --git a/pkgs/by-name/sb/sbomnix/package.nix b/pkgs/by-name/sb/sbomnix/package.nix
+index 67ae168f0814..51ae36a7c9e8 100644
+--- a/pkgs/by-name/sb/sbomnix/package.nix
++++ b/pkgs/by-name/sb/sbomnix/package.nix
+@@ -29,14 +29,14 @@ in
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "engage";
-   version = "0.2.1";
+ python.pkgs.buildPythonApplication rec {
+   pname = "sbomnix";
+-  version = "1.7.2";
++  version = "1.7.3";
+   pyproject = true;
  
-+  outputs = [
-+    "out"
-+    "doc"
-+  ];
-+
-+  env = {
-+    ENGAGE_DOCS_LINK = "file://${builtins.placeholder "doc"}/share/doc/${finalAttrs.pname}/index.html";
-+  };
-+
-   src = fetchFromGitLab {
-     domain = "gitlab.computer.surgery";
-     owner = "charles";
-@@ -24,16 +34,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     installShellFiles
-   ];
+   src = fetchFromGitHub {
+     owner = "tiiuae";
+     repo = "sbomnix";
+     tag = "v${version}";
+-    hash = "sha256-Vtrxpb6nTTR5a9sFi1NrhEflhPOwv1gt6i7DnggJwMs=";
++    hash = "sha256-eN0dn2TNVEPSfIiJM0NA+HT1l4DnFq1mrSOOUF0h9xY=";
  
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) (
--    "installShellCompletion --cmd engage "
--    + builtins.concatStringsSep " " (
--      builtins.map (shell: "--${shell} <($out/bin/engage completions ${shell})") [
--        "bash"
--        "fish"
--        "zsh"
--      ]
--    )
--  );
-+  checkFlags = [
-+    # Upstream doesn't set `ENGAGE_DOCS_LINK` during tests so the output differs.
-+    "--skip=long_help"
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd engage ${
-+      builtins.concatStringsSep " " (
-+        builtins.map (shell: "--${shell} <($out/bin/engage completions ${shell})") [
-+          "bash"
-+          "zsh"
-+          "fish"
-+        ]
-+      )
-+    }
-+
-+    ${lib.getExe mdbook} build
-+    mkdir -p "$doc/share/doc"
-+    mv public "$doc/share/doc/${finalAttrs.pname}"
-+  '';
- 
-   meta = {
-     description = "Task runner with DAG-based parallelism";
+     # Remove documentation as it contains references to nix store
+     postFetch = ''
