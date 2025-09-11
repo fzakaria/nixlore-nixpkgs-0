@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] hwdata: 0.398 -> 0.399
-Date: Thu, 11 Sep 2025 16:38:07 +0000
-Message-ID: <442086.patch.475fc8aadf30@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] bmake: cmd-interrupt test tries to `SIGINT` make itself, is flaky as a result
+Date: Thu, 11 Sep 2025 16:38:08 +0000
+Message-ID: <442086.patch.b22afe38c63e@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/475fc8aadf30ed175d48a443bd2431f287eb5238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/b22afe38c63e42e2656840a3f084e71983a6be24
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hw/hwdata/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It's not core to the way that `bmake` is used in Nixpkgs; let's turn it off.
 
-diff --git a/pkgs/by-name/hw/hwdata/package.nix b/pkgs/by-name/hw/hwdata/package.nix
-index 729918d9f25d..b0a26d17b091 100644
---- a/pkgs/by-name/hw/hwdata/package.nix
-+++ b/pkgs/by-name/hw/hwdata/package.nix
-@@ -6,13 +6,13 @@
+(cherry picked from commit 000aa76a6b854e8e094c4e1fb8641855d50303ca)
+---
+ pkgs/by-name/bm/bmake/package.nix | 23 +++++++++--------------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/bm/bmake/package.nix b/pkgs/by-name/bm/bmake/package.nix
+index c221957f8f3e..6cdfb11e2954 100644
+--- a/pkgs/by-name/bm/bmake/package.nix
++++ b/pkgs/by-name/bm/bmake/package.nix
+@@ -53,22 +53,17 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hwdata";
--  version = "0.398";
-+  version = "0.399";
+   # Disabled tests:
++  # * cmd-interrupt: tries to `SIGINT` make itself, flaky as a result
+   # * directive-export{,-gmake}: another failure related to TZ variables
+   # * opt-keep-going-indirect: not yet known
+-  # * varmod-localtime: musl doesn't support TZDIR and this test relies on
+-  #   impure, implicit paths
+-  # * interrupt-compat (fails on x86_64-linux building for i686-linux)
+-  env.BROKEN_TESTS = lib.concatStringsSep " " (
+-    [
+-      "directive-export"
+-      "directive-export-gmake"
+-      "opt-keep-going-indirect"
+-      "varmod-localtime"
+-    ]
+-    ++ lib.optionals stdenv.targetPlatform.is32bit [
+-      "interrupt-compat"
+-    ]
+-  );
++  # * varmod-localtime: musl doesn't support TZDIR and this test relies on impure, implicit paths
++  env.BROKEN_TESTS = lib.concatStringsSep " " [
++    "cmd-interrupt"
++    "directive-export"
++    "directive-export-gmake"
++    "opt-keep-going-indirect"
++    "varmod-localtime"
++  ];
  
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-rHpXkltESdfBDZ/dySzPgoLPs3l5jyBfNFaZYlALfnk=";
-+    hash = "sha256-7IhOMl0o5dyevklvOSZrTbNMkMy/Sp/MtxaPdeqpHJg=";
-   };
+   strictDeps = true;
  
-   doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
