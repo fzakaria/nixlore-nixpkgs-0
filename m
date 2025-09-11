@@ -1,19 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Petingoso" <Petingoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.biocutils: init at 0.2.3
-Date: Thu, 11 Sep 2025 16:58:38 +0000
-Message-ID: <442031.r3212835219@nixpkgs.nixlore.dev>
-In-Reply-To: <442031@nixpkgs.nixlore.dev>
-References: <442031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus: add finderHints argument
+Date: Thu, 11 Sep 2025 17:01:08 +0000
+Message-ID: <441721.rc2341807952@nixpkgs.nixlore.dev>
+In-Reply-To: <441721.patch.839a86b3f21f@nixpkgs.nixlore.dev>
+References: <441721@nixpkgs.nixlore.dev> <441721.patch.839a86b3f21f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442031#pullrequestreview-3212835219
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441721#discussion_r2341807952
+X-GitHub-Login: Petingoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ol/olympus/package.nix b/pkgs/by-name/ol/olympus/package.nix
+> @@ -49,6 +50,12 @@ let
+>      else
+>        (wrapper-to-env miniinstallerWrapper);
+>  
+> +  finderHints' =
+> +    if lib.isList finderHints then
+> +      lib.concatMapStringsSep ":" (hint: "${hint}") finderHints
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+maybe `lib.makeSearchPath "" finderHints` as defined [here](https://nixos.org/manual/nixpkgs/stable/#function-library-lib.strings.makeSearchPath)
