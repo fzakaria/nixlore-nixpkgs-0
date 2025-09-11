@@ -1,42 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.msgraph-sdk: 1.40.0 -> 1.44.0
-Date: Thu, 11 Sep 2025 19:51:49 +0000
-Message-ID: <442165.patch.4402e311e672@nixpkgs.nixlore.dev>
-In-Reply-To: <442165@nixpkgs.nixlore.dev>
-References: <442165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify/darwin: add warning to check timestamp
+Date: Thu, 11 Sep 2025 19:51:57 +0000
+Message-ID: <442057.rc2342184726@nixpkgs.nixlore.dev>
+In-Reply-To: <442057.patch.e8f40168fbd0@nixpkgs.nixlore.dev>
+References: <442057@nixpkgs.nixlore.dev> <442057.patch.e8f40168fbd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442165/commits/4402e311e672f567b0b053b9195e319dffed92e9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442057#discussion_r2342184726
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoftgraph/msgraph-sdk-python/compare/v1.40.0...v1.44.0
+> diff --git a/pkgs/by-name/sp/spotify/darwin.nix b/pkgs/by-name/sp/spotify/darwin.nix
+> @@ -14,10 +14,12 @@ stdenv.mkDerivation {
+>    version = "1.2.70.409";
+>  
+>    src =
+> +    # WARNING: This Wayback Machine URL redirects to the closest timestamp.
+> +    # Future maintainers must manually check the timestamp exists.
+>      if stdenv.hostPlatform.isAarch64 then
+>        (fetchurl {
+>          url = "https://web.archive.org/web/20250826093914/https://download.scdn.co/SpotifyARM64.dmg";
 
-Changelog: https://github.com/microsoftgraph/msgraph-sdk-python/blob/v1.44.0/CHANGELOG.md
----
- pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index 9e6ac51e6df8..7704cc1be8c9 100644
---- a/pkgs/development/python-modules/msgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "msgraph-sdk";
--  version = "1.40.0";
-+  version = "1.44.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python";
-     tag = "v${version}";
--    hash = "sha256-qoQbYSFL96ovKKZ3KJAeTtwNRJxHjnmGDbSAZ4lTVNw=";
-+    hash = "sha256-KRB3knoNXN6l38CekzbFhHzwuMI92udzfHLTfTQn6v4=";
-   };
- 
-   build-system = [ flit-core ];
+```suggestion
+        url = "https://web.archive.org/web/20250829211423/https://download.scdn.co/SpotifyARM64.dmg";
+```
+Since we are going at it, might as well change the URL to the exact timestamp for that version.
