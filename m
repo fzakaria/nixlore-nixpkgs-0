@@ -1,30 +1,50 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/80] staging-next-25.05 iteration 4 - 2025-09-11
-Date: Thu, 11 Sep 2025 18:32:32 +0000
-Message-ID: <442130@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/80] php: fix systemdLibs dependency
+Date: Thu, 11 Sep 2025 18:32:33 +0000
+Message-ID: <442130.patch.a090b8b54791@nixpkgs.nixlore.dev>
+In-Reply-To: <442130@nixpkgs.nixlore.dev>
+References: <442130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442130/commits/a090b8b54791fceed86116f11c73f28925427972
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-25.05/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixpkgs/staging-next-25.05/darwin-tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-25.05-small/tested#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-25.05
-  https://hydra.nixos.org/jobset/nixos/staging-next-25.05-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-25.05: https://github.com/NixOS/nixpkgs/pull/436107
-##### Important breakages
-_nothing so far_
-
+(cherry picked from commit 0456b29ff803e9337002fa62113f96fc271f4c95)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/442130
-base-commit: d70f6c35d8d23c6566f327f0d720588a0966576e
+ pkgs/development/interpreters/php/generic.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+index 0a6230e3e2ab..f366bb1a7671 100644
+--- a/pkgs/development/interpreters/php/generic.nix
++++ b/pkgs/development/interpreters/php/generic.nix
+@@ -24,7 +24,7 @@ let
+       libargon2,
+       libxml2,
+       pcre2,
+-      systemd,
++      systemdLibs,
+       system-sendmail,
+       valgrind,
+       xcbuild,
+@@ -58,7 +58,7 @@ let
+       ipv6Support ? true,
+       zendSignalsSupport ? true,
+       zendMaxExecutionTimersSupport ? false,
+-      systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
++      systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+       valgrindSupport ?
+         !stdenv.hostPlatform.isDarwin && lib.meta.availableOn stdenv.hostPlatform valgrind,
+       ztsSupport ? apxs2Support,
+@@ -249,7 +249,7 @@ let
+             # Misc deps
+             ++ lib.optional apxs2Support apacheHttpd
+             ++ lib.optional argon2Support libargon2
+-            ++ lib.optional systemdSupport systemd
++            ++ lib.optional systemdSupport systemdLibs
+             ++ lib.optional valgrindSupport valgrind;
+ 
+           CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++11";
