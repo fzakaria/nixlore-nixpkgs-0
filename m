@@ -1,23 +1,17 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "mark-boute" <mark-boute@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinycdb: 0.80 -> 0.81
-Date: Thu, 11 Sep 2025 15:14:22 +0000
-Message-ID: <441186.rc2341378967@nixpkgs.nixlore.dev>
-In-Reply-To: <441186.rc2341084412@nixpkgs.nixlore.dev>
-References: <441186@nixpkgs.nixlore.dev> <441186.rc2341084412@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: opencpn
+Date: Thu, 11 Sep 2025 15:16:47 +0000
+Message-ID: <441162.c3281358298@nixpkgs.nixlore.dev>
+In-Reply-To: <441162@nixpkgs.nixlore.dev>
+References: <441162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441186#discussion_r2341378967
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441162#issuecomment-3281358298
+X-GitHub-Login: mark-boute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tinycdb/package.nix b/pkgs/by-name/ti/tinycdb/package.nix
-> @@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
->    postInstall = ''
->      mkdir -p $dev/lib $out/bin
->      mv $out/lib/libcdb.a $dev/lib
-> -    rmdir $out/lib
-> +    rm --recursive $out/lib
+> [hydra can, infact, reproduce this](https://hydra.nixos.org/build/306791261/nixlog/1)
 
-There is a file located at `lib/pkgconfig/libcdb.pc`
+Thanks, that helped me figure out how to navigate hydra. I updated the issue description.
