@@ -1,24 +1,19 @@
-From: "Petingoso" <Petingoso@users.noreply.github.com>
+From: "nebkor" <nebkor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olympus: add finderHints argument
-Date: Thu, 11 Sep 2025 17:01:08 +0000
-Message-ID: <441721.rc2341807952@nixpkgs.nixlore.dev>
-In-Reply-To: <441721.patch.839a86b3f21f@nixpkgs.nixlore.dev>
-References: <441721@nixpkgs.nixlore.dev> <441721.patch.839a86b3f21f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jocalsend: 1.6.18033 -> 1.61803398
+Date: Thu, 11 Sep 2025 17:01:26 +0000
+Message-ID: <441985.r3212853512@nixpkgs.nixlore.dev>
+In-Reply-To: <441985@nixpkgs.nixlore.dev>
+References: <441985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441721#discussion_r2341807952
-X-GitHub-Login: Petingoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441985#pullrequestreview-3212853512
+X-GitHub-Login: nebkor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/olympus/package.nix b/pkgs/by-name/ol/olympus/package.nix
-> @@ -49,6 +50,12 @@ let
->      else
->        (wrapper-to-env miniinstallerWrapper);
->  
-> +  finderHints' =
-> +    if lib.isList finderHints then
-> +      lib.concatMapStringsSep ":" (hint: "${hint}") finderHints
+Approved.
 
-maybe `lib.makeSearchPath "" finderHints` as defined [here](https://nixos.org/manual/nixpkgs/stable/#function-library-lib.strings.makeSearchPath)
+LGTM; the version with only one dot is preferred!
+
+Reviewed-by: nebkor <nebkor@users.noreply.github.com>
