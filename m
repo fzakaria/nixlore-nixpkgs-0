@@ -1,15 +1,34 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-client: switch from qt5 to qt6
-Date: Thu, 11 Sep 2025 20:33:08 +0000
-Message-ID: <442070.c3282542954@nixpkgs.nixlore.dev>
-In-Reply-To: <442070@nixpkgs.nixlore.dev>
-References: <442070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.auth0-python: 4.10.0 -> 4.11.0
+Date: Thu, 11 Sep 2025 20:33:47 +0000
+Message-ID: <442154.c3282544690@nixpkgs.nixlore.dev>
+In-Reply-To: <442154@nixpkgs.nixlore.dev>
+References: <442154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442070#issuecomment-3282542954
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442154#issuecomment-3282544690
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the maintainer has recently dropped maintaining the server and module, i assume they also do not really maintain the client. I'll merge this without waiting :+1:
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442154`
+Commit: `93897d2d1b144690a4313c706a41ffce203a334c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.aiobiketrax
+- python312Packages.aiobiketrax.dist
+- python312Packages.auth0-python
+- python312Packages.auth0-python.dist
+- python313Packages.aiobiketrax
+- python313Packages.aiobiketrax.dist
+- python313Packages.auth0-python
+- python313Packages.auth0-python.dist
