@@ -1,57 +1,38 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] bmake: cmd-interrupt test tries to `SIGINT` make itself, is flaky as a result
-Date: Thu, 11 Sep 2025 16:38:08 +0000
-Message-ID: <442086.patch.b22afe38c63e@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] openresolv: 3.16.5 -> 3.17.0
+Date: Thu, 11 Sep 2025 16:38:09 +0000
+Message-ID: <442086.patch.2ccda10af2fb@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/b22afe38c63e42e2656840a3f084e71983a6be24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/2ccda10af2fb4cac712c6fef2d950f24c96c4f96
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not core to the way that `bmake` is used in Nixpkgs; let's turn it off.
-
-(cherry picked from commit 000aa76a6b854e8e094c4e1fb8641855d50303ca)
 ---
- pkgs/by-name/bm/bmake/package.nix | 23 +++++++++--------------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+ pkgs/by-name/op/openresolv/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bm/bmake/package.nix b/pkgs/by-name/bm/bmake/package.nix
-index c221957f8f3e..6cdfb11e2954 100644
---- a/pkgs/by-name/bm/bmake/package.nix
-+++ b/pkgs/by-name/bm/bmake/package.nix
-@@ -53,22 +53,17 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/op/openresolv/package.nix b/pkgs/by-name/op/openresolv/package.nix
+index 752bed7ffb1d..c8ff669f8805 100644
+--- a/pkgs/by-name/op/openresolv/package.nix
++++ b/pkgs/by-name/op/openresolv/package.nix
+@@ -8,13 +8,13 @@
  
-   # Disabled tests:
-+  # * cmd-interrupt: tries to `SIGINT` make itself, flaky as a result
-   # * directive-export{,-gmake}: another failure related to TZ variables
-   # * opt-keep-going-indirect: not yet known
--  # * varmod-localtime: musl doesn't support TZDIR and this test relies on
--  #   impure, implicit paths
--  # * interrupt-compat (fails on x86_64-linux building for i686-linux)
--  env.BROKEN_TESTS = lib.concatStringsSep " " (
--    [
--      "directive-export"
--      "directive-export-gmake"
--      "opt-keep-going-indirect"
--      "varmod-localtime"
--    ]
--    ++ lib.optionals stdenv.targetPlatform.is32bit [
--      "interrupt-compat"
--    ]
--  );
-+  # * varmod-localtime: musl doesn't support TZDIR and this test relies on impure, implicit paths
-+  env.BROKEN_TESTS = lib.concatStringsSep " " [
-+    "cmd-interrupt"
-+    "directive-export"
-+    "directive-export-gmake"
-+    "opt-keep-going-indirect"
-+    "varmod-localtime"
-+  ];
+ stdenv.mkDerivation rec {
+   pname = "openresolv";
+-  version = "3.16.5";
++  version = "3.17.0";
  
-   strictDeps = true;
+   src = fetchFromGitHub {
+     owner = "NetworkConfiguration";
+     repo = "openresolv";
+     rev = "v${version}";
+-    sha256 = "sha256-EkplO5XWWqABzCSrmTxWSxX6PawpcVZAeKZG5l1FTUE=";
++    sha256 = "sha256-blWfUXTBPkAYj5o2/lqAfMV4mOHUW1wpPGiUx93Bfyo=";
+   };
  
+   nativeBuildInputs = [ makeWrapper ];
