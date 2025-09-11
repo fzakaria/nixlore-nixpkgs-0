@@ -1,45 +1,40 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] amazon-ec2-net-utils: use `finalAttrs` pattern
-Date: Thu, 11 Sep 2025 06:16:29 +0000
-Message-ID: <441975.patch.ecaf6c6f362c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] amazon-ec2-net-utils: replace `makeWrapper` with `makeBinaryWrapper`
+Date: Thu, 11 Sep 2025 06:16:30 +0000
+Message-ID: <441975.patch.4498c7ac0279@nixpkgs.nixlore.dev>
 In-Reply-To: <441975@nixpkgs.nixlore.dev>
 References: <441975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441975/commits/ecaf6c6f362c0b69e7174a83dfb26a930e7b5e94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441975/commits/4498c7ac02790da7ead97c769235175a1f400db2
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amazon-ec2-net-utils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/am/amazon-ec2-net-utils/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/am/amazon-ec2-net-utils/package.nix b/pkgs/by-name/am/amazon-ec2-net-utils/package.nix
-index 555240b4d45a..090586b09278 100644
+index 090586b09278..097824d5f2d7 100644
 --- a/pkgs/by-name/am/amazon-ec2-net-utils/package.nix
 +++ b/pkgs/by-name/am/amazon-ec2-net-utils/package.nix
-@@ -16,14 +16,14 @@
-   util-linux,
- }:
+@@ -9,7 +9,7 @@
+   gnused,
+   installShellFiles,
+   iproute2,
+-  makeWrapper,
++  makeBinaryWrapper,
+   nix-update-script,
+   systemd,
+   udevCheckHook,
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "amazon-ec2-net-utils";
-   version = "2.6.0";
+   nativeBuildInputs = [
+     installShellFiles
+-    makeWrapper
++    makeBinaryWrapper
+     udevCheckHook
+   ];
  
-   src = fetchFromGitHub {
-     owner = "amazonlinux";
-     repo = "amazon-ec2-net-utils";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-PtnRgNmVrIGndLjYjXWWx85z4oxjn637iZqXd6OSiQg=";
-   };
- 
-@@ -121,4 +121,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ sielicki ];
-   };
--}
-+})
