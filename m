@@ -1,82 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dairyisscary" <dairyisscary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pymodbus: 3.11.1 -> 3.11.2
-Date: Thu, 11 Sep 2025 21:15:20 +0000
-Message-ID: <442189.c3282660111@nixpkgs.nixlore.dev>
-In-Reply-To: <442189@nixpkgs.nixlore.dev>
-References: <442189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre: 8.7.0 -> 8.10.0
+Date: Thu, 11 Sep 2025 21:17:00 +0000
+Message-ID: <442196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442189#issuecomment-3282660111
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442196
+X-GitHub-Login: dairyisscary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Couple of bugfixes and minor features. The build now has dependencies on `espeak-ng` and `onnxruntime`. I needed to use a recent dev version of `espeak-ng` because `calibre` uses functions, like `espeak_TextToPhonemesWithTerminator`, that are not in nixpkgs' `1.51` version of `espeak-ng` (nor in [the upcoming 1.52](https://github.com/NixOS/nixpkgs/pull/439761), as far as I can tell).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://calibre-ebook.com/whats-new
 
-Command: `nixpkgs-review pr 442189`
-Commit: `9ddd3cb2a966ef2b1a378ccbfe0c6f3aaeb8d46b`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :x: 7 packages failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- expliot
-- expliot.dist
-- home-assistant-component-tests.iskra
-- python312Packages.pyiskra
-- python312Packages.pyiskra.dist
-- python313Packages.pyiskra
-- python313Packages.pyiskra.dist
-
-  :white_check_mark: 20 packages built:
-
-- home-assistant-component-tests.modbus
-- home-assistant-component-tests.smarty
-- home-assistant-component-tests.stiebel_eltron
-- home-assistant-custom-components.solax_modbus
-- python312Packages.pymodbus
-- python312Packages.pymodbus.dist
-- python312Packages.pysmarty2
-- python312Packages.pysmarty2.dist
-- python312Packages.pystiebeleltron
-- python312Packages.pystiebeleltron.dist
-- python312Packages.python-dali
-- python312Packages.python-dali.dist
-- python313Packages.pymodbus
-- python313Packages.pymodbus.dist
-- python313Packages.pysmarty2
-- python313Packages.pysmarty2.dist
-- python313Packages.pystiebeleltron
-- python313Packages.pystiebeleltron.dist
-- python313Packages.python-dali
-- python313Packages.python-dali.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-python312Packages.pyiskra
-<pre>adding &#x27;pyiskra/adapters/__init__.py&#x27;
-adding &#x27;pyiskra/devices/BaseDevice.py&#x27;
-adding &#x27;pyiskra/devices/IMPACT.py&#x27;
-adding &#x27;pyiskra/devices/MeasuringCenter.py&#x27;
-adding &#x27;pyiskra/devices/SmartGateway.py&#x27;
-adding &#x27;pyiskra/devices/WM.py&#x27;
-adding &#x27;pyiskra/devices/__init__.py&#x27;
-adding &#x27;pyiskra-0.1.26.dist-info/METADATA&#x27;
-adding &#x27;pyiskra-0.1.26.dist-info/WHEEL&#x27;
-adding &#x27;pyiskra-0.1.26.dist-info/top_level.txt&#x27;
-adding &#x27;pyiskra-0.1.26.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built pyiskra-0.1.26-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pyiskra-0.1.26-py3-none-any.whl
-  - pymodbus==3.11.1 not satisfied by version 3.11.2</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442196
+base-commit: d08ac9ee72085a288460674d7bff3a09b37c9a80
