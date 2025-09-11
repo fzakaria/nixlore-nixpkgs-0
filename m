@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oniux: 0.6.0 -> 0.6.1
-Date: Thu, 11 Sep 2025 03:53:09 +0000
-Message-ID: <441953.patch.0de0fd15087c@nixpkgs.nixlore.dev>
-In-Reply-To: <441953@nixpkgs.nixlore.dev>
-References: <441953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pico-sdk: 2.1.1 -> 2.2.0
+Date: Thu, 11 Sep 2025 03:57:37 +0000
+Message-ID: <441952.c3277315490@nixpkgs.nixlore.dev>
+In-Reply-To: <441952@nixpkgs.nixlore.dev>
+References: <441952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441953/commits/0de0fd15087c8ebf8cdaf7962d03a019653d6564
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441952#issuecomment-3277315490
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/oniux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/on/oniux/package.nix b/pkgs/by-name/on/oniux/package.nix
-index e5a831835093..1d2beb22012f 100644
---- a/pkgs/by-name/on/oniux/package.nix
-+++ b/pkgs/by-name/on/oniux/package.nix
-@@ -7,17 +7,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oniux";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.torproject.org";
-     owner = "tpo/core";
-     repo = "oniux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KLtII1pO1G9dsmu7Fq+CwvgYfrWCaSRiCs1+VhlU3Ck=";
-+    hash = "sha256-icrNKF9cGPBZPbaGCj2c8OtdP6A14whPoP39zhs4wlo=";
-   };
- 
--  cargoHash = "sha256-tYHGuBEuwrB/gSCWbSKEavlADIYiNpWjOpVQxYgEC+U=";
-+  cargoHash = "sha256-juWtf0aX70xJTx9KpXOATyXARhk7aTaveUFN0OPKrbs=";
- 
-   nativeBuildInputs = [
-     perl
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441952`
+Commit: `5627c11ceb2cf43e623f00c78213f7d010a64a25`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pico-sdk
+- picotool
