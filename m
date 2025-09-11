@@ -1,15 +1,15 @@
-From: "vog" <vog@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard-go: 0.0.20230223 -> 0.0.20250522 and refactorings
-Date: Thu, 11 Sep 2025 10:26:09 +0000
-Message-ID: <440959.c3279780910@nixpkgs.nixlore.dev>
-In-Reply-To: <440959@nixpkgs.nixlore.dev>
-References: <440959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.4.25 -> 0.4.26
+Date: Thu, 11 Sep 2025 11:35:13 +0000
+Message-ID: <440908.merged.1757590513@nixpkgs.nixlore.dev>
+In-Reply-To: <440908@nixpkgs.nixlore.dev>
+References: <440908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440959#issuecomment-3279780910
-X-GitHub-Login: vog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440908
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed a typo in the version number which went unnoticed as the hash of the fixed output derivation didn't change.
+Merged into master as e61f3161b4010513ce74666fa6bad7c55747aef3.
