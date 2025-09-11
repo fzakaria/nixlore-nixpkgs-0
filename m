@@ -1,40 +1,34 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] amazon-ec2-utils: replace `util-linux` with `util-linuxMinimal`
-Date: Thu, 11 Sep 2025 06:12:43 +0000
-Message-ID: <441974.patch.6f08f88e9077@nixpkgs.nixlore.dev>
-In-Reply-To: <441974@nixpkgs.nixlore.dev>
-References: <441974@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_compcert:_3.15_=E2=86=92_3.16?=
+Date: Thu, 11 Sep 2025 06:15:05 +0000
+Message-ID: <441969.c3278285230@nixpkgs.nixlore.dev>
+In-Reply-To: <441969@nixpkgs.nixlore.dev>
+References: <441969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441974/commits/6f08f88e907785ba13f6b47280018fb63a1e049d
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441969#issuecomment-3278285230
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amazon-ec2-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/am/amazon-ec2-utils/package.nix b/pkgs/by-name/am/amazon-ec2-utils/package.nix
-index d293d3a0d775..13f3f94962e6 100644
---- a/pkgs/by-name/am/amazon-ec2-utils/package.nix
-+++ b/pkgs/by-name/am/amazon-ec2-utils/package.nix
-@@ -13,7 +13,7 @@
-   python3,
-   stdenv,
-   udevCheckHook,
--  util-linux,
-+  util-linuxMinimal,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-         lib.makeBinPath [
-           coreutils
-           curl
--          util-linux
-+          util-linuxMinimal
-         ]
-       }
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441969`
+Commit: `e66d69205b4710aeb207e1d586cd1dbb38ab0c55`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- compcert
+- compcert.doc
+- compcert.lib
+- compcert.man
+- coqPackages.compcert
+- coqPackages.compcert.doc
+- coqPackages.compcert.lib
+- coqPackages.compcert.man
