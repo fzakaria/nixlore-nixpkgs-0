@@ -1,19 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm: Drop TLS patch
-Date: Thu, 11 Sep 2025 20:51:08 +0000
-Message-ID: <442132.r3213598405@nixpkgs.nixlore.dev>
-In-Reply-To: <442132@nixpkgs.nixlore.dev>
-References: <442132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: stackage LTS 24.7 -> LTS 24.9
+Date: Thu, 11 Sep 2025 20:51:19 +0000
+Message-ID: <442136.rc2342313218@nixpkgs.nixlore.dev>
+In-Reply-To: <442136.patch.04c4971bc5d1@nixpkgs.nixlore.dev>
+References: <442136@nixpkgs.nixlore.dev> <442136.patch.04c4971bc5d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442132#pullrequestreview-3213598405
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442136#discussion_r2342313218
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+> @@ -76,8 +76,8 @@ in
+>    # Upgrade to accommodate new core library versions, where the authors have
+>    # already made the relevant changes.
+>  
+> -  # 2025-08-10: Tests fail, but fix is not released yet https://github.com/clash-lang/ghc-typelits-natnormalise/issues/89
+> -  ghc-typelits-natnormalise = doDistribute (doJailbreak self.ghc-typelits-natnormalise_0_7_12);
+> +  # 2025-09-11: Tests fail, were fixed in 0.7.12, but Stackage is still at 0.7.10.
+> +  ghc-typelits-natnormalise = doDistribute self.ghc-typelits-natnormalise_0_8_0;
 
-Yay, thank you!
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+This looks potentially risky.
