@@ -1,36 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.types-s3transfer: 0.13.0 -> 0.13.1
-Date: Thu, 11 Sep 2025 18:11:54 +0000
-Message-ID: <442123.c3282123778@nixpkgs.nixlore.dev>
-In-Reply-To: <442123@nixpkgs.nixlore.dev>
-References: <442123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/{merge_group,pr}: fail status check explicitly
+Date: Thu, 11 Sep 2025 18:12:36 +0000
+Message-ID: <442118.rc2341969257@nixpkgs.nixlore.dev>
+In-Reply-To: <442118.rc2341939778@nixpkgs.nixlore.dev>
+References: <442118@nixpkgs.nixlore.dev> <442118.rc2341939778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442123#issuecomment-3282123778
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442118#discussion_r2341969257
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+> @@ -29,7 +29,7 @@ jobs:
+>    # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
+>    # It "needs" all the jobs that should block the Merge Queue.
+>    unlock:
+> -    if: github.event_name != 'pull_request'
+> +    if: github.event_name != 'pull_request' && always()
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ok, I think that answers my question.
 
-Command: `nixpkgs-review pr 442123`
-Commit: `83d4ed3d92e02b2f34d37a67ca69754cae427529`
+Following up: I'm not 100% sure how `cancelled()` or `always()` would work with a cancelled or timed out workflow run... I know they don't immediately stop when cancelled manually, but I don't know if they'd reliably wait to run jobs that have an `if: always()`...
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.types-s3transfer
-- python312Packages.types-s3transfer.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.types-s3transfer
-- python313Packages.types-s3transfer.dist
+Still, running it unreliably is better than reliably not running it. 😅
