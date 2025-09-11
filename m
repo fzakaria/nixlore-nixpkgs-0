@@ -1,19 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
-Date: Thu, 11 Sep 2025 18:17:05 +0000
-Message-ID: <442035.r3213121917@nixpkgs.nixlore.dev>
-In-Reply-To: <442035@nixpkgs.nixlore.dev>
-References: <442035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-embeddings-gemini: 0.4.0 -> 0.4.1
+Date: Thu, 11 Sep 2025 18:17:11 +0000
+Message-ID: <442028.r3213122390@nixpkgs.nixlore.dev>
+In-Reply-To: <442028@nixpkgs.nixlore.dev>
+References: <442028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#pullrequestreview-3213121917
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442028#pullrequestreview-3213122390
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I tested it out locally and this does indeed work.
+Change looks good to me.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
