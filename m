@@ -1,15 +1,15 @@
-From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pynitrokey
-Date: Wed, 10 Sep 2025 23:19:15 +0000
-Message-ID: <438287.c3276826342@nixpkgs.nixlore.dev>
-In-Reply-To: <438287@nixpkgs.nixlore.dev>
-References: <438287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.25.3 -> 3.27.1
+Date: Thu, 11 Sep 2025 04:09:44 +0000
+Message-ID: <438274.merged.1757563784@nixpkgs.nixlore.dev>
+In-Reply-To: <438274@nixpkgs.nixlore.dev>
+References: <438274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438287#issuecomment-3276826342
-X-GitHub-Login: MultisampledNight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438274
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvm I mixed you up with drupol from #435310, apologies
+Merged into master as 49399a1aef82f372a83ce395c64c57c5677f4955.
