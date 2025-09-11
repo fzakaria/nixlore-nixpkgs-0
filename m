@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_pkgs/development/compilers/llvm:_add_replacemen?= =?utf-8?q?t_entrypoint_using_mak=E2=80=A6?=
-Date: Wed, 10 Sep 2025 23:52:02 +0000
-Message-ID: <436350.c3276890903@nixpkgs.nixlore.dev>
-In-Reply-To: <436350@nixpkgs.nixlore.dev>
-References: <436350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmpdclient: 2.23 -> 2.24
+Date: Thu, 11 Sep 2025 06:12:38 +0000
+Message-ID: <436460.c3278264963@nixpkgs.nixlore.dev>
+In-Reply-To: <436460@nixpkgs.nixlore.dev>
+References: <436460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436350#issuecomment-3276890903
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436460#issuecomment-3278264963
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I was even just glancing at that code a few days ago but didn’t realize it seems to do the right thing now. That’s nice. Maybe it’s fine, then.
+cc @doronbehar maintainer for the breaking package
