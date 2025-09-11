@@ -1,12 +1,12 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/22] maintainers: add `adhityaravi`
-Date: Thu, 11 Sep 2025 08:50:32 +0000
-Message-ID: <441995.patch.225d0bcf521f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/22] maintainers: add `bepri`
+Date: Thu, 11 Sep 2025 08:50:33 +0000
+Message-ID: <441995.patch.4b0d830bfcb6@nixpkgs.nixlore.dev>
 In-Reply-To: <441995@nixpkgs.nixlore.dev>
 References: <441995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441995/commits/225d0bcf521f18bfdf3c68f66f1b50c3c7cd250b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441995/commits/4b0d830bfcb6544b06d36ab8aaf9c29bbe71a783
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4c763e3d157c..a29bdef61ade 100644
+index a29bdef61ade..6ccb2ff75af0 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -641,6 +641,12 @@
-     githubId = 8026586;
-     name = "Adrien Faure";
+@@ -3197,6 +3197,12 @@
+     github = "benwis";
+     githubId = 6953353;
    };
-+  adhityaravi = {
-+    email = "adhitya.ravi@canonical.com";
-+    github = "adhityaravi";
-+    githubId = 34714491;
-+    name = "Adhitya Ravi";
++  bepri = {
++    email = "imani.pelton@canonical.com";
++    github = "bepri";
++    githubId = 17732342;
++    name = "Imani Pelton";
 +  };
-   adisbladis = {
-     email = "adisbladis@gmail.com";
-     matrix = "@adis:blad.is";
+   berberman = {
+     email = "berberman@yandex.com";
+     matrix = "@berberman:mozilla.org";
