@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] treewide: remove unneeded CMAKE_BUILD_TYPE from some packages
-Date: Thu, 11 Sep 2025 17:15:01 +0000
-Message-ID: <442086.reopened.1757610901@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 17:15:23 +0000
+Message-ID: <442086.closed.1757610923@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
