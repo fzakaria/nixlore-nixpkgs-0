@@ -1,28 +1,20 @@
-From: "maxmosk" <maxmosk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yandexmusic: init at 5.67.0
-Date: Thu, 11 Sep 2025 09:38:37 +0000
-Message-ID: <441840.rc2339787267@nixpkgs.nixlore.dev>
-In-Reply-To: <441840.rc2339624927@nixpkgs.nixlore.dev>
-References: <441840@nixpkgs.nixlore.dev> <441840.rc2339624927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pyfa: 2.63.1 -> 2.64.1
+Date: Thu, 11 Sep 2025 09:39:07 +0000
+Message-ID: <442004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441840#discussion_r2339787267
-X-GitHub-Login: maxmosk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442004
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yandexmusic/package.nix b/pkgs/by-name/ya/yandexmusic/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    license = lib.licenses.unfree;
-> +    mainProgram = "yandexmusic";
-> +    maintainers = with lib.maintainers; [
-> +      maxmosk
-> +    ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +    ];
+Bot-based backport to `release-25.05`, triggered by a label in #441479.
 
-Thx
-Can you resolve this coversation thread?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442004
+base-commit: df466d44c6ebe2c4d97f2c0b0cca8f1218d5a4ca
