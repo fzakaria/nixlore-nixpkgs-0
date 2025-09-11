@@ -1,15 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ionide.ionide-fsharp: 7.26.6 -> 7.27.0
-Date: Thu, 11 Sep 2025 20:25:10 +0000
-Message-ID: <442119.merged.1757622310@nixpkgs.nixlore.dev>
-In-Reply-To: <442119@nixpkgs.nixlore.dev>
-References: <442119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.elastic-apm: 6.23.0 -> 6.24.0
+Date: Thu, 11 Sep 2025 20:25:12 +0000
+Message-ID: <442159.c3282519674@nixpkgs.nixlore.dev>
+In-Reply-To: <442159@nixpkgs.nixlore.dev>
+References: <442159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442119
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442159#issuecomment-3282519674
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa850b5780ff1311cf3bdcaf439c9936fee15303.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442159`
+Commit: `413cf1955d9f22c5172ca34181a5ddb898fa631e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.elastic-apm
+- python312Packages.elastic-apm.dist
+- python313Packages.elastic-apm
+- python313Packages.elastic-apm.dist
