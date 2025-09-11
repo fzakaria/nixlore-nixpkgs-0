@@ -1,17 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasuite-meet: 0.1.35 -> 0.1.36
-Date: Thu, 11 Sep 2025 19:52:38 +0000
-Message-ID: <441946.r3213417349@nixpkgs.nixlore.dev>
-In-Reply-To: <441946@nixpkgs.nixlore.dev>
-References: <441946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
+Date: Thu, 11 Sep 2025 19:53:06 +0000
+Message-ID: <442017.c3282425866@nixpkgs.nixlore.dev>
+In-Reply-To: <442017@nixpkgs.nixlore.dev>
+References: <442017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441946#pullrequestreview-3213417349
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-3282425866
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ofborg build cmake
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+-GNinja
+@ofborg build aws-lc
+`bencode` currently fails to build on the `master` branch.
+
+Demo application
+@ofborg build bcc
