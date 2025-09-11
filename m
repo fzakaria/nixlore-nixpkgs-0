@@ -1,58 +1,32 @@
-From: "Amaan Qureshi" <contact@amaanq.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] tree-sitter-grammars.tree-sitter-yaml: switch to maintained fork
-Date: Thu, 11 Sep 2025 17:07:52 +0000
-Message-ID: <442100.patch.fb36ca605107@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] erlang_28: 28.0.3 -> 28.0.4
+Date: Thu, 11 Sep 2025 17:07:53 +0000
+Message-ID: <442100.patch.e22ce557f791@nixpkgs.nixlore.dev>
 In-Reply-To: <442100@nixpkgs.nixlore.dev>
 References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/fb36ca605107c7f519b92bec6b0a13a393f158f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/e22ce557f791f20ca612b04f35aad2f8afd2766a
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/erlang/otp/releases/tag/OTP-28.0.4
 ---
- .../tree-sitter/grammars/tree-sitter-yaml.json    | 15 ++++++++-------
- .../tools/parsing/tree-sitter/update.nix          |  2 +-
- 2 files changed, 9 insertions(+), 8 deletions(-)
+ pkgs/development/interpreters/erlang/28.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-yaml.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-yaml.json
-index 94b8ac0f1cf3..a0472d268303 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-yaml.json
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-yaml.json
-@@ -1,13 +1,14 @@
- {
--  "url": "https://github.com/ikatyang/tree-sitter-yaml",
--  "rev": "0e36bed171768908f331ff7dff9d956bae016efb",
--  "date": "2021-05-11T12:47:24+08:00",
--  "path": "/nix/store/7d7m4zs4ydnwbn3xnfm3pvpy7gvkrmg8-tree-sitter-yaml",
--  "sha256": "0wyvjh62zdp5bhd2y8k7k7x4wz952l55i1c8d94rhffsbbf9763f",
--  "hash": "sha256-bpiT3FraOZhJaoiFWAoVJX1O+plnIi8aXOW2LwyU23M=",
-+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-yaml",
-+  "rev": "9632edc32eb86966a482fcb3c9a7f4bb78ae0ddb",
-+  "date": "2025-05-22T16:31:05+03:00",
-+  "path": "/nix/store/rz2zq4cpjgkcnl9b3y0wckcz91a4b7lz-tree-sitter-yaml",
-+  "sha256": "0j03miv56d0sh9cnnrxjxwzwjiypw9pqxpx698f9zjc80mlzyqk7",
-+  "hash": "sha256-Z2L/aQWIyZ8cSqbfjm/i10fJP++yZ2tZgho0U3asA0g=",
-   "fetchLFS": false,
-   "fetchSubmodules": false,
-   "deepClone": false,
-   "fetchTags": false,
--  "leaveDotGit": false
-+  "leaveDotGit": false,
-+  "rootDir": ""
+diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
+index 4160e592aad9..b41d2b0fa31c 100644
+--- a/pkgs/development/interpreters/erlang/28.nix
++++ b/pkgs/development/interpreters/erlang/28.nix
+@@ -1,6 +1,6 @@
+ { mkDerivation }:
+ 
+ mkDerivation {
+-  version = "28.0.3";
+-  sha256 = "sha256-fNuUMJs4nPZF0iptPxrd7xi13CDmLnA348hnyPFgL5Q=";
++  version = "28.0.4";
++  sha256 = "sha256-xJXrV0DfYPLunkIg8jtHZNQYEH278cSeh+uR/vGw18k=";
  }
-diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index 2a499434aa6f..c9518d9f17a8 100644
---- a/pkgs/development/tools/parsing/tree-sitter/update.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -209,7 +209,7 @@ let
-       repo = "tree-sitter-viml";
-     };
-     "tree-sitter-yaml" = {
--      orga = "ikatyang";
-+      orga = "tree-sitter-grammars";
-       repo = "tree-sitter-yaml";
-     };
-     "tree-sitter-zig" = {
