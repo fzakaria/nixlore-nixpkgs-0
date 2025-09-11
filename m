@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.countryguess: 0.4.5 -> 0.4.7
-Date: Thu, 11 Sep 2025 19:45:24 +0000
-Message-ID: <441844.r3213394967@nixpkgs.nixlore.dev>
-In-Reply-To: <441844@nixpkgs.nixlore.dev>
-References: <441844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
+Date: Thu, 11 Sep 2025 19:45:56 +0000
+Message-ID: <442017.c3282406987@nixpkgs.nixlore.dev>
+In-Reply-To: <442017@nixpkgs.nixlore.dev>
+References: <442017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441844#pullrequestreview-3213394967
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-3282406987
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+https://discourse.nixos.org/t/structured-cmakeflags-attrs/6261/5
