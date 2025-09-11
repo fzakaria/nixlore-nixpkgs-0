@@ -1,17 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nrsc5: 1.0 -> 3.0.1
-Date: Thu, 11 Sep 2025 20:09:09 +0000
-Message-ID: <439848.r3213465925@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 20:57:21 +0000
+Message-ID: <439848.merged.1757624241@nixpkgs.nixlore.dev>
 In-Reply-To: <439848@nixpkgs.nixlore.dev>
 References: <439848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439848#pullrequestreview-3213465925
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439848
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+Merged into master as 6a7fc10cab24bd275285b21dd03ad8ee3f0d6de8.
