@@ -1,19 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 2.0.14 -> 2.0.15
-Date: Thu, 11 Sep 2025 14:53:56 +0000
-Message-ID: <441891.r3212133797@nixpkgs.nixlore.dev>
-In-Reply-To: <441891@nixpkgs.nixlore.dev>
-References: <441891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiomatch: init at 0.2.2
+Date: Thu, 11 Sep 2025 14:54:20 +0000
+Message-ID: <442049.r3212124267@nixpkgs.nixlore.dev>
+In-Reply-To: <442049@nixpkgs.nixlore.dev>
+References: <442049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441891#pullrequestreview-3212133797
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442049#pullrequestreview-3212124267
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, VM tests succeeded.
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Changes requested.
