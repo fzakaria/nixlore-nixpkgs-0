@@ -1,38 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.conan: init at 0.0.6
-Date: Thu, 11 Sep 2025 11:50:46 +0000
-Message-ID: <441127.r3211029360@nixpkgs.nixlore.dev>
-In-Reply-To: <441127@nixpkgs.nixlore.dev>
-References: <441127@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_haskellPackages.*:_don=E2=80=99t_depend_on_GHC?= =?utf-8?q?=E2=80=99s_LLVM_version?=
+Date: Thu, 11 Sep 2025 13:15:23 +0000
+Message-ID: <441101.c3280612348@nixpkgs.nixlore.dev>
+In-Reply-To: <441101@nixpkgs.nixlore.dev>
+References: <441101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441127#pullrequestreview-3211029360
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441101#issuecomment-3280612348
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Hmm, wouldn’t it just have a useless LLVM dependency, like `haskellPackages.spaceprobe`? Or is `libraryPkgconfigDepends` special?
 
-I wasn't able to convince nixpkgs-review-gha to review this; as the eval report is empty and passing `-p ocamlPackages` didn't seem to work (maybe it conflicts with other CLI flags passed by the workflow?)
-
-However, I did get nixpkgs-review-gha to _build_ the four new packages manually using `nix build`: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/17642911714
-
-```
-nix build --keep-going -L \
-  github:NixOS/nixpkgs?ref=pull/441127/merge#ocamlPackages.conan \
-  github:NixOS/nixpkgs?ref=pull/441127/merge#ocamlPackages.conan-database \
-  github:NixOS/nixpkgs?ref=pull/441127/merge#ocamlPackages.conan-lwt \
-  github:NixOS/nixpkgs?ref=pull/441127/merge#ocamlPackages.conan-unix
-```
-
-...which built successfully on all platforms.
-
-I've not tested the binaries locally. According to the PR checklist, neither has the author. It'd be great if someone familiar with this tool could do so, but I won't block on it.
-
-It'd also be great if someone had suggestions for `description` or `longDescription` of the `-lwt` and `-unix` package variants. Neither myself nor the author were able to suggest any in this thread: https://github.com/NixOS/nixpkgs/pull/441127#discussion_r2329856625 \
-...Again, this isn't blocking and can be done in a follow up PR, if anyone has suggestions post-merge.
-
-@vbgl is a committer, so I will let them judge whether to merge now or wait for more feedback.
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+I guess it was too late when I was thinking about this and I only considered the other ordering. Restored the commit.
