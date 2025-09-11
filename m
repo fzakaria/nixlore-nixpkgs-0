@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.21.3 -> 1.22.0
-Date: Thu, 11 Sep 2025 13:31:58 +0000
-Message-ID: <441067.merged.1757597518@nixpkgs.nixlore.dev>
-In-Reply-To: <441067@nixpkgs.nixlore.dev>
-References: <441067@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_haskellPackages.*:_don=E2=80=99t_depend_on_GHC?= =?utf-8?q?=E2=80=99s_LLVM_version?=
+Date: Thu, 11 Sep 2025 13:38:36 +0000
+Message-ID: <441101.merged.1757597916@nixpkgs.nixlore.dev>
+In-Reply-To: <441101@nixpkgs.nixlore.dev>
+References: <441101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441067
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441101
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 479caca15121fb48dc48c64e186146d53421e204.
+Merged into master as 14c1ab07ff17b434c16df68d1999e4473aed673f.
