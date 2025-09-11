@@ -1,13 +1,13 @@
-From: "sudoer777" <sudoer777@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spotube: 4.0.2 -> 5.0.0
-Date: Thu, 11 Sep 2025 22:14:29 +0000
-Message-ID: <442180.c3282795562@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 22:18:17 +0000
+Message-ID: <442180.c3282805342@nixpkgs.nixlore.dev>
 In-Reply-To: <442180@nixpkgs.nixlore.dev>
 References: <442180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442180#issuecomment-3282795562
-X-GitHub-Login: sudoer777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442180#issuecomment-3282805342
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -25,4 +25,5 @@ Content-Transfer-Encoding: 8bit
 > 
 > but other features I tested seem to be working
 
-@TomaSajt works for me (aarch64-linux)
+Same error at Browse but everything else seems fine.
+Nice to finally have this released!
