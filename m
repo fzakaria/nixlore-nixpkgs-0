@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.13-pyliblo3
-Date: Thu, 11 Sep 2025 11:44:30 +0000
-Message-ID: <437077.closed.1757591070@nixpkgs.nixlore.dev>
-In-Reply-To: <437077@nixpkgs.nixlore.dev>
-References: <437077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ma: 11 -> 13
+Date: Thu, 11 Sep 2025 13:05:45 +0000
+Message-ID: <437529.merged.1757595945@nixpkgs.nixlore.dev>
+In-Reply-To: <437529@nixpkgs.nixlore.dev>
+References: <437529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437077
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437529
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1ccab0f6368dfa4e6db9c459e53b74905c4ad882.
