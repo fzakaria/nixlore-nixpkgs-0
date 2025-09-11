@@ -1,37 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Reapply "go_1_25: 1.25.0 -> 1.25.1"
-Date: Thu, 11 Sep 2025 16:38:57 +0000
-Message-ID: <442086.patch.956ac2e12bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.simplejson: re-enable darwin tests
+Date: Thu, 11 Sep 2025 16:38:58 +0000
+Message-ID: <442086.patch.58e94c0d1332@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/956ac2e12bcb3459f3fca8e315d373999699d728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/58e94c0d13320d63f950cd12279e9a86f8b0fcb8
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e84ec1a23cdb2494ca871eebc0edf34a00c351da.
 ---
- pkgs/development/compilers/go/1.25.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/simplejson/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
-index 9d7bab15e3ef..e0009073167e 100644
---- a/pkgs/development/compilers/go/1.25.nix
-+++ b/pkgs/development/compilers/go/1.25.nix
-@@ -28,11 +28,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.25.0";
-+  version = "1.25.1";
+diff --git a/pkgs/development/python-modules/simplejson/default.nix b/pkgs/development/python-modules/simplejson/default.nix
+index 398ccd8dd226..31e38d275587 100644
+--- a/pkgs/development/python-modules/simplejson/default.nix
++++ b/pkgs/development/python-modules/simplejson/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+@@ -23,8 +22,6 @@ buildPythonPackage rec {
  
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-S9AekSlyB7+kUOpA1NWpOxtTGl5DhHOyoG4Y4HciciU=";
-+    hash = "sha256-0BDBCc7pTYDv5oHqtGvepJGskGv0ZYPDLp8NuwvRpZQ=";
-   };
+   nativeCheckInputs = [ pytestCheckHook ];
  
-   strictDeps = true;
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+   pythonImportsCheck = [ "simplejson" ];
+ 
+   meta = with lib; {
