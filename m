@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] libtirpc: 1.3.6 -> 1.3.7
-Date: Thu, 11 Sep 2025 16:39:02 +0000
-Message-ID: <442086.patch.dceefe893f9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.sqlalchemy: 2.0.42 -> 2.0.43
+Date: Thu, 11 Sep 2025 16:39:03 +0000
+Message-ID: <442086.patch.9c0cc295f347@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/dceefe893f9b0ab38df34b89a018fb126e263b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/9c0cc295f3471aea4e9943192a367a88fba2dfbe
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_43
 ---
- pkgs/by-name/li/libtirpc/package.nix | 4 ++--
+ pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libtirpc/package.nix b/pkgs/by-name/li/libtirpc/package.nix
-index 1c18d91862d1..b20425cebfd8 100644
---- a/pkgs/by-name/li/libtirpc/package.nix
-+++ b/pkgs/by-name/li/libtirpc/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index 5bc964ff493a..a784a3f7a542 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -44,7 +44,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "libtirpc";
--  version = "1.3.6";
-+  version = "1.3.7";
+ buildPythonPackage rec {
+   pname = "sqlalchemy";
+-  version = "2.0.42";
++  version = "2.0.43";
+   pyproject = true;
  
-   src = fetchurl {
-     url = "http://git.linux-nfs.org/?p=steved/libtirpc.git;a=snapshot;h=refs/tags/libtirpc-${
-       lib.replaceStrings [ "." ] [ "-" ] version
-     };sf=tgz";
--    hash = "sha256-pTUfqnfHOQKCV0svKF/lo4hq1GlD/+YFjXP2CNygx9I=";
-+    hash = "sha256-VGftEr3xzCp8O3oqCjIZozlq599gxN5IsHBRaG37GP4=";
-     name = "${pname}-${version}.tar.gz";
+   disabled = pythonOlder "3.7";
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+     owner = "sqlalchemy";
+     repo = "sqlalchemy";
+     tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-e/DkS9CioMLG/qMOf0//DxMFDTep4xEtCVTp/Hn0Wiw=";
++    hash = "sha256-yZIYcJ6gI1oUsQ/vRd5yz6Tgcl7ARpjxnjZNsfeXinM=";
    };
  
+   postPatch = ''
