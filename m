@@ -1,39 +1,38 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] libgcrypt: 1.11.1 -> 1.11.2
-Date: Thu, 11 Sep 2025 16:39:16 +0000
-Message-ID: <442086.patch.b50193e03355@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] libcbor: 0.12.0 -> 0.13.0
+Date: Thu, 11 Sep 2025 16:39:17 +0000
+Message-ID: <442086.patch.171f801368e3@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/b50193e033557317e548a846862d9b4789d5fdce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/171f801368e331f3c010de49ca7b2d18e0f9f879
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgcrypt.git;a=blob;f=NEWS;hb=refs/tags/libgcrypt-1.11.2
-
-Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
- pkgs/by-name/li/libgcrypt/package.nix | 4 ++--
+ pkgs/by-name/li/libcbor/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgcrypt/package.nix b/pkgs/by-name/li/libgcrypt/package.nix
-index 219ebec7c2d8..3c67b70c3ace 100644
---- a/pkgs/by-name/li/libgcrypt/package.nix
-+++ b/pkgs/by-name/li/libgcrypt/package.nix
-@@ -17,11 +17,11 @@ assert enableCapabilities -> stdenv.hostPlatform.isLinux;
+diff --git a/pkgs/by-name/li/libcbor/package.nix b/pkgs/by-name/li/libcbor/package.nix
+index a38b9cafac55..36472541679d 100644
+--- a/pkgs/by-name/li/libcbor/package.nix
++++ b/pkgs/by-name/li/libcbor/package.nix
+@@ -14,13 +14,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "libgcrypt";
--  version = "1.11.1";
-+  version = "1.11.2";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libcbor";
+-  version = "0.12.0";
++  version = "0.13.0";
  
-   src = fetchurl {
-     url = "mirror://gnupg/libgcrypt/${pname}-${version}.tar.bz2";
--    hash = "sha256-JOkckSOkbFToNx86OiUC8RmPKJP7+/Wa+VvBwhSZsA4=";
-+    hash = "sha256-a6Wd0ZInDowdIt20GgfZXc28Hw+wLQPEtUsjWBQzCqw=";
+   src = fetchFromGitHub {
+     owner = "PJK";
+     repo = "libcbor";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-13iwjc1vrTgBhWRg4vpLmlrEoxA9DSuXIOz4R9cXXEc=";
++    hash = "sha256-ePgVR7VHXWKqOShuAEQG3BJ08W2aZS/vfcPUCqTw7X4=";
    };
  
    outputs = [
