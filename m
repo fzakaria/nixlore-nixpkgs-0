@@ -1,126 +1,23 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.docling-jobkit: 1.2.0 -> 1.5.0
-Date: Thu, 11 Sep 2025 07:04:48 +0000
-Message-ID: <441984.patch.77a88712d343@nixpkgs.nixlore.dev>
-In-Reply-To: <441984@nixpkgs.nixlore.dev>
-References: <441984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yed: 3.25 -> 3.25.1
+Date: Thu, 11 Sep 2025 07:07:33 +0000
+Message-ID: <441971.r3209345781@nixpkgs.nixlore.dev>
+In-Reply-To: <441971@nixpkgs.nixlore.dev>
+References: <441971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441984/commits/77a88712d343b413082bcefa6fb13a9c4c264c2d
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441971#pullrequestreview-3209345781
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/docling-jobkit/default.nix | 39 ++++++++-----------
- .../python-modules/docling-serve/default.nix  |  2 +-
- 2 files changed, 18 insertions(+), 23 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/docling-jobkit/default.nix b/pkgs/development/python-modules/docling-jobkit/default.nix
-index 7cfe20ee9478..fcbbff916315 100644
---- a/pkgs/development/python-modules/docling-jobkit/default.nix
-+++ b/pkgs/development/python-modules/docling-jobkit/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -18,32 +19,26 @@
-   httpx,
- 
-   # optional dependencies
--  tesserocr,
--  rapidocr,
--  onnxruntime,
-   ray,
-+  rq,
-+  msgpack,
- 
-   # tests
-   pytestCheckHook,
-   pytest-asyncio,
-   writableTmpDirAsHomeHook,
--
--  # options
--  withTesserocr ? false,
--  withRapidocr ? false,
--  withRay ? false,
- }:
- 
- buildPythonPackage rec {
-   pname = "docling-jobkit";
--  version = "1.2.0";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "docling-project";
-     repo = "docling-jobkit";
-     tag = "v${version}";
--    hash = "sha256-bLLcMbN6GNpZ8U5Fhyq/XaHawOFcrFrobY7Jtpdm8Qo=";
-+    hash = "sha256-/rFMP5KiWHBsGaA2LVOWP2TkJLVeguIlrmO+JL610hQ=";
-   };
- 
-   build-system = [
-@@ -60,18 +55,14 @@ buildPythonPackage rec {
-     fastparquet
-     pyarrow
-     httpx
--  ]
--  ++ lib.optionals withTesserocr optional-dependencies.tesserocr
--  ++ lib.optionals withRapidocr optional-dependencies.rapidocr
--  ++ lib.optionals withRay optional-dependencies.ray;
-+  ];
- 
-   optional-dependencies = {
--    tesserocr = [ tesserocr ];
--    rapidocr = [
--      rapidocr
--      onnxruntime
--    ];
-     ray = [ ray ];
-+    rq = [
-+      rq
-+      msgpack
-+    ];
-   };
- 
-   pythonRelaxDeps = [
-@@ -89,14 +80,18 @@ buildPythonPackage rec {
-     pytestCheckHook
-     pytest-asyncio
-     writableTmpDirAsHomeHook
--  ];
-+  ]
-+  ++ optional-dependencies.rq;
- 
-   disabledTests = [
-     # requires network access
--    "test_convert_url"
-+    "test_chunk_file"
-     "test_convert_file"
-     "test_convert_warmup"
--
-+    "test_convert_url"
-+    "test_replicated_convert"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Flaky due to comparison with magic object
-     # https://github.com/docling-project/docling-jobkit/issues/45
-     "test_options_validator"
-diff --git a/pkgs/development/python-modules/docling-serve/default.nix b/pkgs/development/python-modules/docling-serve/default.nix
-index bf3ebf1827c0..2867fb5c319a 100644
---- a/pkgs/development/python-modules/docling-serve/default.nix
-+++ b/pkgs/development/python-modules/docling-serve/default.nix
-@@ -57,7 +57,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     docling
--    (docling-jobkit.override { inherit withTesserocr withRapidocr; })
-+    docling-jobkit
-     docling-mcp
-     fastapi
-     httpx
+Ah, just now I see that you didn't actually convert the package to use archive.org! Sorry about that!
+
+Okay, well then...
+
+I guess I'll drop them an email asking whether they can provide a stable download URL for us :wink:
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
