@@ -1,41 +1,155 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] pantheon.elementary-dock: 8.1.2 -> 8.2.0
-Date: Thu, 11 Sep 2025 17:06:34 +0000
-Message-ID: <442100.patch.bd98d02b2df3@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] anubis: 1.21.3 -> 1.22.0
+Date: Thu, 11 Sep 2025 17:06:35 +0000
+Message-ID: <442100.patch.98e3b1e9c24f@nixpkgs.nixlore.dev>
 In-Reply-To: <442100@nixpkgs.nixlore.dev>
 References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/bd98d02b2df3bd805bbb7ae85a126e1d224f52ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/98e3b1e9c24f25e64d562012c2dc68f3d1a674e4
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/dock/compare/8.1.2...8.2.0
----
- pkgs/desktops/pantheon/apps/elementary-dock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The new preact challenge uses go generate and depends on the
+node_modules directory being available. To make things easier and more
+closely to how upstream builds things, I removed the xess package and
+added some, lets be honest to ourselves, hacks to build the new things
+without breaking the FODs.
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
-index a5daf2a75a4d..c06c1412c254 100644
---- a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
-@@ -18,7 +18,7 @@
+Changelog: https://github.com/TecharoHQ/anubis/releases/tag/v1.22.0
+Co-authored-by: Ryan Omasta <git@ryand.ca>
+---
+ pkgs/by-name/an/anubis/package.nix | 63 +++++++++++++++++-------------
+ pkgs/by-name/an/anubis/update.sh   |  8 ----
+ 2 files changed, 35 insertions(+), 36 deletions(-)
+ delete mode 100755 pkgs/by-name/an/anubis/update.sh
+
+diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+index 668fc4973a9e..98ebf26eb7ca 100644
+--- a/pkgs/by-name/an/anubis/package.nix
++++ b/pkgs/by-name/an/anubis/package.nix
+@@ -2,52 +2,44 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  fetchNpmDeps,
+   nixosTests,
+   stdenv,
+-  buildNpmPackage,
+-
++  npmHooks,
++  nodejs,
+   esbuild,
+   brotli,
+   zstd,
++  nix-update-script,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elementary-dock";
--  version = "8.1.2";
-+  version = "8.2.0";
+ buildGoModule (finalAttrs: {
+   pname = "anubis";
+-  version = "1.21.3";
++  version = "1.22.0";
  
-   outputs = [
-     "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "elementary";
-     repo = "dock";
-     rev = finalAttrs.version;
--    hash = "sha256-hZ1xfEBN+pGj0TxNy5dSQrYuba2I0dmXl0p65rU73H4=";
-+    hash = "sha256-aKRWb/xtusb9Q2xq6GdM7WzNSweBqWbYUejQq4Or86s=";
+   src = fetchFromGitHub {
+     owner = "TecharoHQ";
+     repo = "anubis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CMFd9che+D1ot1Iqk0VcJmna0xIqHlRIvNnzYo+q+RU=";
++    hash = "sha256-LOYBl9r00AJljGvlacd506cLeMr8Ndh817/ZIw46Uu0=";
    };
  
-   depsBuildBuild = [ pkg-config ];
+-  vendorHash = "sha256-cWkC3Bqut5h3hHh5tPIPeHMnkwoqKMnG1x40uCtUIwI=";
++  vendorHash = "sha256-/iTAbwYSHTz9SrJ0vrAXsA+3yS0jUreJDF52gju9CgU=";
++
++  npmDeps = fetchNpmDeps {
++    name = "anubis-npm-deps";
++    inherit (finalAttrs) src;
++    hash = "sha256-s+OxVf6Iysobfuo0nAh5qF157opD2sR5D+7awAx6GTs=";
++  };
+ 
+   nativeBuildInputs = [
+     esbuild
+     brotli
+     zstd
+-  ];
+-
+-  xess = buildNpmPackage {
+-    pname = "anubis-xess";
+-    inherit (finalAttrs) version src;
+-
+-    npmDepsHash = "sha256-NJMUXGXcaY8l1WIbvCn+aIknVuagR7X8gRkme9xpYQ0=";
+ 
+-    buildPhase = ''
+-      runHook preBuild
+-      npx postcss ./xess/xess.css -o xess.min.css
+-      runHook postBuild
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-      install -Dm644 xess.min.css $out/xess.min.css
+-      runHook postInstall
+-    '';
+-  };
++    nodejs
++    npmHooks.npmConfigHook
++  ];
+ 
+   subPackages = [ "cmd/anubis" ];
+ 
+@@ -58,20 +50,35 @@ buildGoModule (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ "-extldflags=-static" ];
+ 
++  prePatch = ''
++    # we must forcefully disable the hook when creating the go vendor archive
++    if [[ $name =~ go-modules ]]; then
++      npmConfigHook() { true; }
++    fi
++  '';
++
+   postPatch = ''
+-    patchShebangs ./web/build.sh
++    patchShebangs ./web/build.sh ./lib/challenge/preact/build.sh
+   '';
+ 
+   preBuild = ''
+-    go generate ./... && ./web/build.sh && cp -r ${finalAttrs.xess}/xess.min.css ./xess
++    # do not run when creating go vendor archive
++    if [[ ! $name =~ go-modules ]]; then
++      # https://github.com/TecharoHQ/anubis/blob/main/xess/build.sh
++      npx postcss ./xess/xess.css -o xess/xess.min.css
++      go generate ./...
++      ./web/build.sh
++    fi
+   '';
+ 
+   preCheck = ''
+     export DONT_USE_NETWORK=1
+   '';
+ 
+-  passthru.tests = { inherit (nixosTests) anubis; };
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    tests = { inherit (nixosTests) anubis; };
++    updateScript = nix-update-script { extraArgs = [ "--version-regex=^v(\\d+\\.\\d+\\.\\d+)$" ]; };
++  };
+ 
+   meta = {
+     description = "Weighs the soul of incoming HTTP requests using proof-of-work to stop AI crawlers";
+diff --git a/pkgs/by-name/an/anubis/update.sh b/pkgs/by-name/an/anubis/update.sh
+deleted file mode 100755
+index fa62b90b82cc..000000000000
+--- a/pkgs/by-name/an/anubis/update.sh
++++ /dev/null
+@@ -1,8 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p nix-update
+-
+-set -euo pipefail
+-
+-nix-update anubis --src-only --version-regex='^v(\d+\.\d+\.\d+)$'
+-nix-update anubis.xess --version=skip
+-nix-update anubis --version=skip
