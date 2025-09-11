@@ -1,29 +1,40 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unordered_dense: init at 4.5.0; shader-slang: unvendor unordered_dense
-Date: Thu, 11 Sep 2025 10:44:13 +0000
-Message-ID: <441856.rc2340101710@nixpkgs.nixlore.dev>
-In-Reply-To: <441856.patch.3cf56fb1651e@nixpkgs.nixlore.dev>
-References: <441856@nixpkgs.nixlore.dev> <441856.patch.3cf56fb1651e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/murmur: Reverse order of allowed address families
+Date: Thu, 11 Sep 2025 10:45:56 +0000
+Message-ID: <441983.r3210649253@nixpkgs.nixlore.dev>
+In-Reply-To: <441983@nixpkgs.nixlore.dev>
+References: <441983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441856#discussion_r2340101710
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441983#pullrequestreview-3210649253
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unordered_dense/package.nix b/pkgs/by-name/un/unordered_dense/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    repo = "unordered_dense";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-TfbW+Pu8jKS+2oKldA6sE4Xzt0R+VBPitGv89OWxUjs=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    ninja
+Approved.
 
-This is a header-only library, so I don't think we need to pull in ninja?
+LGTM
 
-Edit: never mind, upstream also uses meson and ninja, so let's keep it
+Built and tested by deploying to my aarch64-linux mumble server and talking between two clients.
+
+---
+
+At first I was concerned about unix sockets listed by lsof, but they seem to be there with and without the change. Not exactily sure what they are, but since they did not change it is probably fine. :)
+
+```
+# nix run nixpkgs#lsof -- -u murmur -a -U
+COMMAND   PID   USER FD   TYPE             DEVICE SIZE/OFF NODE NAME
+mumble-se 975 murmur  1u  unix 0x0000000000000000      0t0 7740 type=STREAM (CONNECTED)
+mumble-se 975 murmur  2u  unix 0x0000000000000000      0t0 7740 type=STREAM (CONNECTED)
+mumble-se 975 murmur  4u  unix 0x0000000000000000      0t0 8465 type=STREAM (CONNECTED)
+mumble-se 975 murmur  5u  unix 0x0000000000000000      0t0 8466 type=STREAM (CONNECTED)
+mumble-se 975 murmur  6u  unix 0x0000000000000000      0t0 8467 type=STREAM (CONNECTED)
+mumble-se 975 murmur  7u  unix 0x0000000000000000      0t0 8468 type=STREAM (CONNECTED)
+mumble-se 975 murmur  8u  unix 0x0000000000000000      0t0 8469 type=STREAM (CONNECTED)
+mumble-se 975 murmur  9u  unix 0x0000000000000000      0t0 8470 type=STREAM (CONNECTED)
+mumble-se 975 murmur 13u  unix 0x0000000000000000      0t0 8474 type=STREAM (CONNECTED)
+mumble-se 975 murmur 14u  unix 0x0000000000000000      0t0 8475 type=STREAM (CONNECTED)
+```
+
+Reviewed-by: tnias <tnias@users.noreply.github.com>
