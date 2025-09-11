@@ -1,68 +1,78 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] zabbix: enableParallelBuilding
-Date: Thu, 11 Sep 2025 17:07:56 +0000
-Message-ID: <442100.patch.ece7471db0a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] tradcpp: 0.5.2 -> 0.5.3
+Date: Thu, 11 Sep 2025 17:07:57 +0000
+Message-ID: <442100.patch.43d0acbc6d43@nixpkgs.nixlore.dev>
 In-Reply-To: <442100@nixpkgs.nixlore.dev>
 References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/ece7471db0a93c9dd8f6a817b2376d8bd89167a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/43d0acbc6d43bf2f7d089598976e0d408eecbd84
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/zabbix/agent.nix  | 2 ++
- pkgs/servers/monitoring/zabbix/proxy.nix  | 2 ++
- pkgs/servers/monitoring/zabbix/server.nix | 4 +++-
- 3 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/tr/tradcpp/aarch64.patch | 12 ------------
+ pkgs/by-name/tr/tradcpp/package.nix   | 20 +++++++++-----------
+ 2 files changed, 9 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/by-name/tr/tradcpp/aarch64.patch
 
-diff --git a/pkgs/servers/monitoring/zabbix/agent.nix b/pkgs/servers/monitoring/zabbix/agent.nix
-index aeae46821891..8266301b77c3 100644
---- a/pkgs/servers/monitoring/zabbix/agent.nix
-+++ b/pkgs/servers/monitoring/zabbix/agent.nix
-@@ -20,6 +20,8 @@ import ./versions.nix (
-       inherit hash;
-     };
+diff --git a/pkgs/by-name/tr/tradcpp/aarch64.patch b/pkgs/by-name/tr/tradcpp/aarch64.patch
+deleted file mode 100644
+index ef7ad9828ace..000000000000
+--- a/pkgs/by-name/tr/tradcpp/aarch64.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff a/config.h b/config.h
+---- a/config.h
+-+++ b/config.h
+-@@ -124,6 +124,8 @@
+- #define CONFIG_CPU "__ppc64__"
+- #elif defined(__ARM__)
+- #define CONFIG_CPU "__ARM__"
+-+#elif defined(__aarch64__)
+-+#define CONFIG_CPU "__aarch64__"
+- #else
+- /* let it go */
+- #endif
+diff --git a/pkgs/by-name/tr/tradcpp/package.nix b/pkgs/by-name/tr/tradcpp/package.nix
+index bba9e0501e90..f3bbd64eec14 100644
+--- a/pkgs/by-name/tr/tradcpp/package.nix
++++ b/pkgs/by-name/tr/tradcpp/package.nix
+@@ -2,26 +2,24 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  autoconf,
++  autoreconfHook,
+ }:
  
-+    enableParallelBuilding = true;
-+
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [
-       libiconv
-diff --git a/pkgs/servers/monitoring/zabbix/proxy.nix b/pkgs/servers/monitoring/zabbix/proxy.nix
-index ef2b02083a52..0abcc99803e7 100644
---- a/pkgs/servers/monitoring/zabbix/proxy.nix
-+++ b/pkgs/servers/monitoring/zabbix/proxy.nix
-@@ -53,6 +53,8 @@ import ./versions.nix (
-       inherit hash;
-     };
+ stdenv.mkDerivation rec {
+   pname = "tradcpp";
+-  version = "0.5.2";
++  version = "0.5.3";
  
-+    enableParallelBuilding = true;
-+
-     nativeBuildInputs = [
-       pkg-config
-     ]
-diff --git a/pkgs/servers/monitoring/zabbix/server.nix b/pkgs/servers/monitoring/zabbix/server.nix
-index 9811448aa169..369d34a5de9f 100644
---- a/pkgs/servers/monitoring/zabbix/server.nix
-+++ b/pkgs/servers/monitoring/zabbix/server.nix
-@@ -48,6 +48,8 @@ import ./versions.nix (
-       inherit hash;
-     };
+   src = fetchurl {
+-    url = "https://ftp.netbsd.org/pub/NetBSD/misc/dholland/${pname}-${version}.tar.gz";
+-    sha256 = "1h2bwxwc13rz3g2236l89hm47f72hn3m4h7wjir3j532kq0m68bc";
++    url = "https://ftp.netbsd.org/pub/NetBSD/misc/dholland/tradcpp-${version}.tar.gz";
++    hash = "sha256-4XufQs90s2DVaRvFn7U/N+QVgcRbdfzWS7ll5eL+TF4=";
+   };
  
-+    enableParallelBuilding = true;
+-  strictDeps = true;
+   # tradcpp only comes with BSD-make Makefile; the patch adds configure support
+-  nativeBuildInputs = [ autoconf ];
+-  preConfigure = "autoconf";
+-  patches = [
+-    ./tradcpp-configure.patch
+-    ./aarch64.patch
+-  ];
++  patches = [ ./tradcpp-configure.patch ];
 +
-     nativeBuildInputs = [
-       autoreconfHook
-       pkg-config
-@@ -59,7 +61,7 @@ import ./versions.nix (
-       libiconv
-       libxml2
-       openssl
--      (if (lib.versions.major version >= "7" && lib.versions.minor version >= "4") then pcre2 else pcre)
-+      (if lib.versionAtLeast version "7.4" then pcre2 else pcre)
-       zlib
-     ]
-     ++ optional odbcSupport unixODBC
++  strictDeps = true;
++
++  nativeBuildInputs = [ autoreconfHook ];
+ 
+   meta = with lib; {
+     description = "Traditional (K&R-style) C macro preprocessor";
