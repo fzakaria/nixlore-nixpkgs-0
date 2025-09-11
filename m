@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brush-splat: init at 0.2.0
-Date: Thu, 11 Sep 2025 20:56:55 +0000
-Message-ID: <442003.c3282609257@nixpkgs.nixlore.dev>
-In-Reply-To: <442003@nixpkgs.nixlore.dev>
-References: <442003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter: add amaanq as maintainer
+Date: Thu, 11 Sep 2025 21:07:18 +0000
+Message-ID: <441877.r3213644462@nixpkgs.nixlore.dev>
+In-Reply-To: <441877@nixpkgs.nixlore.dev>
+References: <441877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442003#issuecomment-3282609257
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441877#pullrequestreview-3213644462
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for adding the suggested snippet.
-Could you please:
-- Add the missing inputs to the derivation arguments (`versionCheckHook` and `nix-update-script`)
-- Squash both commits together
-?
+Approved.
+
+Glad to see upstream maintainer here. Welcome :)
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
