@@ -1,17 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: 2.60.0 -> 2.61.1
-Date: Wed, 10 Sep 2025 20:54:20 +0000
-Message-ID: <434073.c3276514204@nixpkgs.nixlore.dev>
-In-Reply-To: <434073@nixpkgs.nixlore.dev>
-References: <434073@nixpkgs.nixlore.dev>
+Subject: Re: rocmPackages.rocblas: rocblaslt error: Cannot read TensileLibrary_lazy_gfx1100.dat: No such file or directory
+Date: Thu, 11 Sep 2025 15:08:02 +0000
+Message-ID: <434280.c3281309750@nixpkgs.nixlore.dev>
+In-Reply-To: <434280@nixpkgs.nixlore.dev>
+References: <434280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434073#issuecomment-3276514204
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434280#issuecomment-3281309750
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://gitlab.gnome.org/GNOME/librsvg/-/tags/2.61.1
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Good catch! Updated to `2.61.1`.
+https://discourse.nixos.org/t/rocblaslt-not-working-for-pytorch-deepxde/64939/2
