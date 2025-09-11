@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: stackage LTS 24.7 -> LTS 24.9
-Date: Thu, 11 Sep 2025 19:28:44 +0000
-Message-ID: <442136.merged.1757618924@nixpkgs.nixlore.dev>
-In-Reply-To: <442136@nixpkgs.nixlore.dev>
-References: <442136@nixpkgs.nixlore.dev>
+Subject: Re: yt-dlp: dependencies issue
+Date: Thu, 11 Sep 2025 19:28:46 +0000
+Message-ID: <442115.c3282358346@nixpkgs.nixlore.dev>
+In-Reply-To: <442115@nixpkgs.nixlore.dev>
+References: <442115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442136
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442115#issuecomment-3282358346
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 2877c554c39d985062eb3f72eb5243787e7aea02.
+> yt-dlp requires packages such as ffmpeg, atomicparsley and mutagen to work correctly
+
+Unless I'm missing something `ffmpeg`, `atomicparsley` and `mutagen` are already provided by default no?
+
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/yt/yt-dlp/package.nix
