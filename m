@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uv: add manual entry
-Date: Thu, 11 Sep 2025 16:13:28 +0000
-Message-ID: <430257.rc2341638107@nixpkgs.nixlore.dev>
-In-Reply-To: <430257.rc2341629470@nixpkgs.nixlore.dev>
-References: <430257@nixpkgs.nixlore.dev> <430257.rc2341629470@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 17:23:18 +0000
+Message-ID: <430257.rc2341857423@nixpkgs.nixlore.dev>
+In-Reply-To: <430257.rc2341622226@nixpkgs.nixlore.dev>
+References: <430257@nixpkgs.nixlore.dev> <430257.rc2341622226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430257#discussion_r2341638107
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430257#discussion_r2341857423
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/packages/uv.section.md b/doc/packages/uv.section.md
 > @@ -0,0 +1,21 @@
 > [...]
-> +2. Add `programs.nix-ld.enable = true` to your NixOS config. While functional, the previous option is to be preferred, as this is the "works on my machine" option, because redistributing Python projects that use `uv` to another NixOS machine that does not have `nix-ld` enabled will cause the same errors to occur.
 > +
-> +Additionally, there is the issue of modules from PyPI vendoring dynamically-linked libraries, such as `numpy`, which will also fail to work.
-> +This topic is not local to `uv`, but is deserving of documentation nonetheless.
-> +Setting `LD_LIBRARY_PATH` should be the solution of choice here. Either:
+> +`uv` is an extremely fast Python package installer and resolver, written in Rust.
+> +It manages project dependencies and environments, with support for lockfiles, workspaces, and more.
 > +
-> +1. Use `lib.makeLibraryPath` to set `LD_LIBRARY_PATH` from a `shell.nix`, e.g. `LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.openssl pkgs.zlib pkgs.curl ]`
-> +2. Or, if you have already enabled `nix-ld`, then you can set `LD_LIBRARY_PATH` to `NIX_LD_LIBRARY_PATH`. Be aware this is not a silver bullet solution, as this simply provides a list of commonly used libraries, as is shown in `nixos/modules/programs/nix-ld.nix`.
+> +Due to `uv` being unaware that it is running on a NixOS system, by default, it will fetch dynamically-linked Python executables that will fail to run, as NixOS cannot run executables intended for generic Linux environments out of the box.
+> +To learn more on this, please visit
+> +https://nix.dev/guides/faq.html#how-to-run-non-nix-executables
+> +There are two ways to mitigate this:
 
-Or just say "If enabled `nix-ld`", let's try not to mention "you" in both items of the list.  Either way it's better than using "you" in the second item but not in the first one.
+Sure, done.
