@@ -1,39 +1,42 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] apache-orc: add nix-update-script
-Date: Thu, 11 Sep 2025 17:25:00 +0000
-Message-ID: <442105.patch.380f68525399@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] bolt-launcher: remove unneeded cmake flag
+Date: Thu, 11 Sep 2025 17:25:01 +0000
+Message-ID: <442105.patch.42680e6c5139@nixpkgs.nixlore.dev>
 In-Reply-To: <442105@nixpkgs.nixlore.dev>
 References: <442105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442105/commits/380f685253994d0cf367489927fd3aecb4e9b220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442105/commits/42680e6c5139d7046e9a00a4304b55b86e968918
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apache-orc/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/bo/bolt-launcher/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apache-orc/package.nix b/pkgs/by-name/ap/apache-orc/package.nix
-index 8966324b2161..2ae7f323cd4f 100644
---- a/pkgs/by-name/ap/apache-orc/package.nix
-+++ b/pkgs/by-name/ap/apache-orc/package.nix
-@@ -10,6 +10,7 @@
-   snappy,
-   zlib,
-   zstd,
-+  nix-update-script,
- }:
+diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
+index 04678bd953db..95672b2c2813 100644
+--- a/pkgs/by-name/bo/bolt-launcher/package.nix
++++ b/pkgs/by-name/bo/bolt-launcher/package.nix
+@@ -66,10 +66,7 @@ let
+       jdk17
+     ];
  
- let
-@@ -72,6 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ZSTD_ROOT = zstd.dev;
+-    cmakeFlags = [
+-      "-G Ninja"
+-    ]
+-    ++ lib.optionals (stdenv.hostPlatform.isAarch64) [
++    cmakeFlags = lib.optionals (stdenv.hostPlatform.isAarch64) [
+       (lib.cmakeFeature "PROJECT_ARCH" "arm64")
+     ];
+ 
+@@ -159,6 +156,6 @@ buildFHSEnv {
+       iedame
+     ];
+     platforms = lib.platforms.linux;
+-    mainProgram = "${bolt.name}";
++    mainProgram = "bolt-launcher";
    };
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     changelog = "https://github.com/apache/orc/releases/tag/v${finalAttrs.version}";
-     description = "Smallest, fastest columnar storage for Hadoop workloads";
+ }
