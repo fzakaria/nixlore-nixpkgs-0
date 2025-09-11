@@ -1,27 +1,27 @@
 From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vrcx: 2025.08.17 -> 2025.09.10
-Date: Thu, 11 Sep 2025 06:35:59 +0000
-Message-ID: <441739.rc2338870417@nixpkgs.nixlore.dev>
-In-Reply-To: <441739.rc2338052076@nixpkgs.nixlore.dev>
-References: <441739@nixpkgs.nixlore.dev> <441739.rc2338052076@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 06:40:06 +0000
+Message-ID: <441739.rc2338889730@nixpkgs.nixlore.dev>
+In-Reply-To: <441739.rc2338051074@nixpkgs.nixlore.dev>
+References: <441739@nixpkgs.nixlore.dev> <441739.rc2338051074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441739#discussion_r2338870417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441739#discussion_r2338889730
 X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
-> @@ -61,21 +61,23 @@ buildNpmPackage {
+> @@ -12,16 +12,15 @@
 > [...]
-> -    node src-electron/patch-package-version.js
-> +    node ./src-electron/patch-package-version.js
->      npm exec electron-builder -- --dir \
->        -c.electronDist=${electron.dist} \
->        -c.electronVersion=${electron.version}
-> -    node src-electron/patch-node-api-dotnet.js
-> +    node ./src-electron/patch-node-api-dotnet.js
-> +    node ./src-electron/rename-builds.js
+>  
+>    src = fetchFromGitHub {
+>      owner = "vrcx-team";
+>      repo = "VRCX";
+> -    # v2025.08.17 tag didn't bump the version
+> -    rev = "fa10af8acaef6ca23866cee6fc80b1b0b0038ca5";
+> -    hash = "sha256-j/NGym4tGcazDcWtiPqxHbBCbHCkkuysd+cMUPAj6Rc=";
+> +    rev = "b233bbc299fca9a956db387b83d90a4dbba61175";
 
-i saw this rename script was added to vrcx's package.json as a post build thing and added it here without thinking too much about it, but yea this isnt needed for the nix build, i will go ahead and remove it
+given that upstream hasnt always bumped version numbers with the tagged releases i figured it would just be easier to continue using a rev as it might happen again in the next release, but if you feel like it is needed i can change it to using the tag
