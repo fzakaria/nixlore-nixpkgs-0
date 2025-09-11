@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 2.0.14 -> 2.0.15
+Subject: Re: [PATCH 0/1] remnote: 1.20.0 -> 1.20.8
 Date: Thu, 11 Sep 2025 14:59:21 +0000
-Message-ID: <441891.merged.1757602761@nixpkgs.nixlore.dev>
-In-Reply-To: <441891@nixpkgs.nixlore.dev>
-References: <441891@nixpkgs.nixlore.dev>
+Message-ID: <441997.merged.1757602761@nixpkgs.nixlore.dev>
+In-Reply-To: <441997@nixpkgs.nixlore.dev>
+References: <441997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441891
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441997
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7538058ece0fba9745ee08e7c0f1fc5e74a30c03.
+Merged into master as c26f509a40484c3dc6fc3accd447ec45651b2b90.
