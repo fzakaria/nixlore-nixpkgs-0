@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jj-fzf: 0.32.0 -> 0.33.0
-Date: Thu, 11 Sep 2025 02:08:18 +0000
-Message-ID: <441942.patch.2bb08c476961@nixpkgs.nixlore.dev>
-In-Reply-To: <441942@nixpkgs.nixlore.dev>
-References: <441942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beluga: 1.1.2 -> 1.1.3
+Date: Thu, 11 Sep 2025 02:19:34 +0000
+Message-ID: <441690.r3208428945@nixpkgs.nixlore.dev>
+In-Reply-To: <441690@nixpkgs.nixlore.dev>
+References: <441690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441942/commits/2bb08c476961cae813542795ddd84f3d3c93a45d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441690#pullrequestreview-3208428945
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jj/jj-fzf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/jj/jj-fzf/package.nix b/pkgs/by-name/jj/jj-fzf/package.nix
-index 1b48f7688995..a29b23d63d93 100644
---- a/pkgs/by-name/jj/jj-fzf/package.nix
-+++ b/pkgs/by-name/jj/jj-fzf/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jj-fzf";
--  version = "0.32.0";
-+  version = "0.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "tim-janik";
-     repo = "jj-fzf";
-     tag = "v${version}";
--    hash = "sha256-xcPLFrCpncK+RYw7BnT7BR4zfvCYnatIF0YU0wYc3iI=";
-+    hash = "sha256-iVgX2Lu06t1pCQl5ZGgl3+lTv4HAPKbD/83STDtYhdU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
