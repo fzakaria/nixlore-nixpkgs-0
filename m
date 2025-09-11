@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-gvm: 26.5.0 -> 26.6.0
-Date: Thu, 11 Sep 2025 06:35:05 +0000
-Message-ID: <441980.patch.5494b66ab923@nixpkgs.nixlore.dev>
-In-Reply-To: <441980@nixpkgs.nixlore.dev>
-References: <441980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcx: 2025.08.17 -> 2025.09.10
+Date: Thu, 11 Sep 2025 06:35:58 +0000
+Message-ID: <441739.rc2338870364@nixpkgs.nixlore.dev>
+In-Reply-To: <441739.rc2338054035@nixpkgs.nixlore.dev>
+References: <441739@nixpkgs.nixlore.dev> <441739.rc2338054035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441980/commits/5494b66ab9236eea9a62540e7ec38b6e24792d98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441739#discussion_r2338870364
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-gvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
+> @@ -61,21 +61,23 @@ buildNpmPackage {
+> [...]
+>      runHook preInstall
+>  
+>      mkdir -p "$out/share/vrcx"
+>      cp -r build/*-unpacked/resources "$out/share/vrcx/"
+> -    mkdir -p $out/share/vrcx/resources/app.asar.unpacked/build
+> -    cp -r ${backend} "$out/share/vrcx/resources/app.asar.unpacked/build/Electron"
+> +    mkdir -p "$out/share/vrcx/resources/app.asar.unpacked/build/Electron"
+> +    cp -r ${backend}/build/Electron/* "$out/share/vrcx/resources/app.asar.unpacked/build/Electron/"
 
-diff --git a/pkgs/development/python-modules/python-gvm/default.nix b/pkgs/development/python-modules/python-gvm/default.nix
-index 43c241e1abbc..303176669a29 100644
---- a/pkgs/development/python-modules/python-gvm/default.nix
-+++ b/pkgs/development/python-modules/python-gvm/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-gvm";
--  version = "26.5.0";
-+  version = "26.6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
-     repo = "python-gvm";
-     tag = "v${version}";
--    hash = "sha256-9OSL7Li95p79P1+8yViI/pV/nLwuk580/6Be99+DTWU=";
-+    hash = "sha256-n/FYPCJ0Fw2WBLA6dAYUzgwDlol1DRgbCywsvMARTWE=";
-   };
- 
-   build-system = [ poetry-core ];
+For some reason electron was not able to find `VRCX-Electron.cjs`, looking into it i noticed we copied the derivation itself rather than the contents which caused `share/vrcx/resources/app.asar.unpacked/build/Electron/VRCX-Electron.cjs` to not be found since it was in an extra sub folder. this fixes that while also just being a bit more verbose
