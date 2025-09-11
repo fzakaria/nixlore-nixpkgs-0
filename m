@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: Make gccgo look like go
-Date: Wed, 10 Sep 2025 18:36:48 +0000
-Message-ID: <430137.merged.1757529408@nixpkgs.nixlore.dev>
-In-Reply-To: <430137@nixpkgs.nixlore.dev>
-References: <430137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: add manual entry
+Date: Thu, 11 Sep 2025 14:26:50 +0000
+Message-ID: <430257.rc2341149835@nixpkgs.nixlore.dev>
+In-Reply-To: <430257.rc2330823776@nixpkgs.nixlore.dev>
+References: <430257@nixpkgs.nixlore.dev> <430257.rc2330823776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430137
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430257#discussion_r2341149835
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32a023ac5f6dddf7cd3d620f9581a5b714f7ae18.
+> diff --git a/doc/packages/uv.section.md b/doc/packages/uv.section.md
+> @@ -0,0 +1,19 @@
+> [...]
+> +
+> +2. Add `programs.nix-ld.enable = true` to your NixOS config. While functional, the previous option is to be preferred, as this is the "works on my machine" option; redistributing Python projects that use `uv` to another NixOS machine that does not have `nix-ld` enabled will cause the same errors to occur.
+> +
+> +Additionally, there is the issue of modules from PyPI vendoring dynamically-linked libraries, such as `numpy`, which will also fail to work.
+> +This topic is not local to `uv`, but is deserving of documentation nonetheless.
+> +Setting `LD_LIBRARY_PATH` should be the solution of choice here. Either:
+> +
+> +1. Use `lib.makeLibraryPath` to set `LD_LIBRARY_PATH` from a `shell.nix`, e.g. `LD_LIBRARY_PATH=lib.makeLibraryPath [ pkgs.openssl pkgs.zlib pkgs.curl ]`
+
+Done.
