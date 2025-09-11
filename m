@@ -1,19 +1,40 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jiratui: init at 1.1.0
-Date: Thu, 11 Sep 2025 18:26:00 +0000
-Message-ID: <442025.r3213151342@nixpkgs.nixlore.dev>
-In-Reply-To: <442025@nixpkgs.nixlore.dev>
-References: <442025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crates-lsp: init at 0.4.2
+Date: Thu, 11 Sep 2025 18:28:29 +0000
+Message-ID: <442055.rc2342010297@nixpkgs.nixlore.dev>
+In-Reply-To: <442055.patch.4a09f3a1f581@nixpkgs.nixlore.dev>
+References: <442055@nixpkgs.nixlore.dev> <442055.patch.4a09f3a1f581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442025#pullrequestreview-3213151342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442055#discussion_r2342010297
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/cr/crates-lsp/package.nix b/pkgs/by-name/cr/crates-lsp/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "MathiasPius";
+> +    repo = "crates-lsp";
+> +    tag = "v${version}";
+> +    hash = "sha256-s42nWQC2tD7vhQNPdTQNRokwXqeBhELidVYTlos+No0=";
+> +  };
+> +
 
-Please change all uses of `python3.pkgs` to `python3Packages`.
+As it currently is, overrides would not work properly. 
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "crates-lsp";
+  version = "0.4.2";
 
-`python3.pkgs` does not always splice packages correctly. `python3Packages` does.
+  src = fetchFromGitHub {
+    owner = "MathiasPius";
+    repo = "crates-lsp";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-s42nWQC2tD7vhQNPdTQNRokwXqeBhELidVYTlos+No0=";
+  };
+
+```
