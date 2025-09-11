@@ -1,29 +1,27 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kafka-python: re-init at 2.3.2
-Date: Thu, 11 Sep 2025 05:00:26 +0000
-Message-ID: <441688.rc2338571693@nixpkgs.nixlore.dev>
-In-Reply-To: <441688.rc2337360155@nixpkgs.nixlore.dev>
-References: <441688@nixpkgs.nixlore.dev> <441688.rc2337360155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browsertrix-crawler: init at 1.12.4
+Date: Thu, 11 Sep 2025 05:02:08 +0000
+Message-ID: <441904.rc2338575587@nixpkgs.nixlore.dev>
+In-Reply-To: <441904.rc2338565523@nixpkgs.nixlore.dev>
+References: <441904@nixpkgs.nixlore.dev> <441904.rc2338565523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441688#discussion_r2338571693
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441904#discussion_r2338575587
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kafka-python/default.nix b/pkgs/development/python-modules/kafka-python/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/by-name/br/browsertrix-crawler/package.nix b/pkgs/by-name/br/browsertrix-crawler/package.nix
+> @@ -0,0 +1,136 @@
 > [...]
-> +  nativeCheckInputs = [
-> +    pytest-mock
-> +    pytest-timeout
-> +    pytestCheckHook
-> +  ];
-> +  checkInputs = [
-> +    crc32c
-> +  ];
+> +      --set BROWSER_VERSION ${google-chrome.version} \
+> +      --set-default GEOMETRY "1360x1020x16" \
+> +      --set-default VNC_PASS "vncpassw0rd!" \
+> +      --set-default DETACHED_CHILD_PROC "1"
+> +  '';
+> +
+> +  meta = {
+> +    description = "A simplified browser-based crawling system";
 
-Those deps should remain in `checkInputs` and not be merged into `nativeCheckInputs`, right?
-
-It's my understanding that `nativeCheckInputs` is for the tooling that builds the test environment and `checkInputs` is for the deps being used during the testing process.
+I think that tagline is meant as a comparison to Browsertrix proper, which is a Kubernetes application. I'm fine changing this though.
