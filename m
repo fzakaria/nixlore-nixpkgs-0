@@ -1,58 +1,51 @@
-From: "beeb" <703631+beeb@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lintspec: 0.7.1 -> 0.9.0
-Date: Thu, 11 Sep 2025 13:55:45 +0000
-Message-ID: <442044.patch.c97ffa9cafb0@nixpkgs.nixlore.dev>
-In-Reply-To: <442044@nixpkgs.nixlore.dev>
-References: <442044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.12.4 -> 1.12.5
+Date: Thu, 11 Sep 2025 13:56:32 +0000
+Message-ID: <442038.c3280879277@nixpkgs.nixlore.dev>
+In-Reply-To: <442038@nixpkgs.nixlore.dev>
+References: <442038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442044/commits/c97ffa9cafb00f738886cd3cecd3c065a6bdf439
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442038#issuecomment-3280879277
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lintspec/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/lintspec/package.nix b/pkgs/by-name/li/lintspec/package.nix
-index 66a0fc3ca0ea..a785d1f5828e 100644
---- a/pkgs/by-name/li/lintspec/package.nix
-+++ b/pkgs/by-name/li/lintspec/package.nix
-@@ -1,21 +1,31 @@
- {
--  lib,
-   fetchFromGitHub,
-+  installShellFiles,
-+  lib,
-   rustPlatform,
-+  stdenv,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lintspec";
--  version = "0.7.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "beeb";
-     repo = "lintspec";
-     tag = "v${version}";
--    hash = "sha256-TMiUOrDsKXi+d/CbJauo2FT9WEWnztMYqrZZHpS8i7M=";
-+    hash = "sha256-5jNOMAohfzq/S+1LASQh0hvzqdMLQGdPYSb6rcGxmD8=";
-   };
- 
--  cargoHash = "sha256-K8zx+dW6RXcbX2ZqNdfnv7WjbvjA8ZdJBitdDOi8hxE=";
-+  cargoHash = "sha256-m9n9r3SJtGx3/MURmZak2XRCLkmQZU06nPMQpROfvVs=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd lintspec \
-+      --bash <($out/bin/lintspec completions -s bash) \
-+      --fish <($out/bin/lintspec completions -s fish) \
-+      --zsh <($out/bin/lintspec completions -s zsh)
-+  '';
- 
-   meta = {
-     description = "Blazingly fast linter for NatSpec comments in Solidity code";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442038`
+Commit: [`6174e124c9338c491a28ac53e220c2aa8a28fa61`](https://github.com/NixOS/nixpkgs/commit/6174e124c9338c491a28ac53e220c2aa8a28fa61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6174e124c9338c491a28ac53e220c2aa8a28fa61..pull/442038/head))
+Merge: [`a8b46158b7f94ad22eb6bde5dbab89804377f32c`](https://github.com/NixOS/nixpkgs/commit/a8b46158b7f94ad22eb6bde5dbab89804377f32c)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/17646521102
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
