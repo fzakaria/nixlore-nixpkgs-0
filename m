@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: Do not remove bundled-python.
-Date: Thu, 11 Sep 2025 18:57:47 +0000
-Message-ID: <431428.closed.1757617067@nixpkgs.nixlore.dev>
-In-Reply-To: <431428@nixpkgs.nixlore.dev>
-References: <431428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] fmt: fmt_10 -> fmt_11
+Date: Thu, 11 Sep 2025 23:31:21 +0000
+Message-ID: <431227.c3282962874@nixpkgs.nixlore.dev>
+In-Reply-To: <431227@nixpkgs.nixlore.dev>
+References: <431227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431428
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431227#issuecomment-3282962874
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@dotlambda I’ve been testing this with your `spdlog` bump and it has been going well. Do you mind if I add those commits to this PR?
