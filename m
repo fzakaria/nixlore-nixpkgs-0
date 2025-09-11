@@ -1,23 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
-Date: Thu, 11 Sep 2025 18:19:11 +0000
-Message-ID: <442035.rc2341988496@nixpkgs.nixlore.dev>
-In-Reply-To: <442035.rc2340939704@nixpkgs.nixlore.dev>
-References: <442035@nixpkgs.nixlore.dev> <442035.rc2340939704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dissect-qnxfs: 1.0 -> 1.1
+Date: Thu, 11 Sep 2025 18:20:53 +0000
+Message-ID: <441963.r3213134159@nixpkgs.nixlore.dev>
+In-Reply-To: <441963@nixpkgs.nixlore.dev>
+References: <441963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#discussion_r2341988496
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441963#pullrequestreview-3213134159
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-> @@ -13,7 +13,7 @@
->    byName ? false,
->  }:
->  let
-> -  combined = builtins.storePath combinedDir;
-> +  combined = if lib.isPath combinedDir then builtins.storePath combinedDir else combinedDir;
+Approved.
 
-I now added explanatory comments, WDYT?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
