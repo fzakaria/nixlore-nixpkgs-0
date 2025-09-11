@@ -1,51 +1,31 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] expliot: update overrides
-Date: Thu, 11 Sep 2025 21:32:56 +0000
-Message-ID: <442199.patch.cde8ed4c216e@nixpkgs.nixlore.dev>
-In-Reply-To: <442199@nixpkgs.nixlore.dev>
-References: <442199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pylitterbot: 2024.2.3 -> 2024.2.4
+Date: Thu, 11 Sep 2025 21:33:08 +0000
+Message-ID: <442195.c3282708569@nixpkgs.nixlore.dev>
+In-Reply-To: <442195@nixpkgs.nixlore.dev>
+References: <442195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442199/commits/cde8ed4c216e9b59eb05fb06ae40de3297533d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442195#issuecomment-3282708569
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/expliot/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ex/expliot/package.nix b/pkgs/by-name/ex/expliot/package.nix
-index e1d295183ec7..ca03735602ec 100644
---- a/pkgs/by-name/ex/expliot/package.nix
-+++ b/pkgs/by-name/ex/expliot/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  fetchFromGitHub,
-   fetchFromGitLab,
-   python3,
- }:
-@@ -14,6 +15,21 @@ let
-           inherit version;
-           hash = "sha256-cBqMmXXEq8ReXROQarFJ+Vn4EoaRBjRzI6P4msDoKmI=";
-         };
-+        dependencies = oldAttrs.dependencies ++ [
-+          python3.pkgs.attrs
-+          python3.pkgs.colorama
-+        ];
-+        doCheck = false;
-+      });
-+
-+      paho-mqtt = super.paho-mqtt.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.6.1";
-+        src = fetchFromGitHub {
-+          inherit (oldAttrs.src) owner repo;
-+          tag = "v${version}";
-+          hash = "sha256-9nH6xROVpmI+iTKXfwv2Ar1PAmWbEunI3HO0pZyK6Rg=";
-+        };
-+        build-system = with self; [ setuptools ];
-         doCheck = false;
-       });
-     };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442195`
+Commit: `7cbd2aa998f6f7fc2fe206230f770ec392af6782`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.litterrobot
+- python312Packages.pylitterbot
+- python312Packages.pylitterbot.dist
+- python313Packages.pylitterbot
+- python313Packages.pylitterbot.dist
