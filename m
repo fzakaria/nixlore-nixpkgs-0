@@ -1,143 +1,178 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] libxcb-cursor: refactor, move to pkgs/by-name and rename from xorg.xcbutilcursor
-Date: Thu, 11 Sep 2025 16:39:30 +0000
-Message-ID: <442086.patch.c42021f20047@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] xfontsel: 1.0.6 -> 1.1.1 & refactor; xorg.xfontsel: drop and alias to top-level xfontsel
+Date: Thu, 11 Sep 2025 16:39:31 +0000
+Message-ID: <442086.patch.6d9e57f91193@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/c42021f200471d5f27977c16b35db856cb281468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/6d9e57f911933afb6119f49f83d615f93826d78b
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-relevant changes:
-- remove gperf from buildInputs as it does not seem to be needed
+the license change from smlnj to hpnd is because of
+https://github.com/spdx/license-list-XML/issues/2758
+the spdx license checker tool wrongly recognizes hpnd licenses as smlnj
 ---
- pkgs/by-name/li/libxcb-cursor/package.nix     | 64 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 48 +-------------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
- pkgs/servers/x11/xorg/overrides.nix           | 10 ---
+ pkgs/by-name/xf/xfontsel/package.nix          | 73 +++++++++++--------
+ pkgs/servers/x11/xorg/default.nix             | 50 +------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 69 insertions(+), 57 deletions(-)
- create mode 100644 pkgs/by-name/li/libxcb-cursor/package.nix
+ 5 files changed, 46 insertions(+), 81 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxcb-cursor/package.nix b/pkgs/by-name/li/libxcb-cursor/package.nix
-new file mode 100644
-index 000000000000..8f8a61d6e5d7
---- /dev/null
-+++ b/pkgs/by-name/li/libxcb-cursor/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  pkg-config,
-+  m4,
-+  libxcb,
-+  libxcb-image,
-+  libxcb-render-util,
+diff --git a/pkgs/by-name/xf/xfontsel/package.nix b/pkgs/by-name/xf/xfontsel/package.nix
+index 0b01c7f0cfc6..40197dd67eaf 100644
+--- a/pkgs/by-name/xf/xfontsel/package.nix
++++ b/pkgs/by-name/xf/xfontsel/package.nix
+@@ -1,57 +1,68 @@
+-# This program used to come with xorg releases, but now I could only find it
+-# at https://www.x.org/releases/individual/.
+-# That is why this expression is not inside pkgs.xorg
+-
+ {
+   lib,
+   stdenv,
+   fetchurl,
+-  makeWrapper,
+-  xorg,
+   pkg-config,
++  gettext,
++  wrapWithXFileSearchPathHook,
 +  xorgproto,
++  libx11,
++  libxaw,
++  libxmu,
++  libxt,
 +  writeScript,
-+  testers,
-+}:
+ }:
+-
+-stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libxcb-cursor";
-+  version = "0.1.5";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  src = fetchurl {
-+    url = "mirror://xorg/individual/lib/xcb-util-cursor-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-DK+ZsNYJcPgc5Bx7ppTl6q+DMie7LLzbL23JZmpmPFc=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    m4
-+  ];
-+
-+  buildInputs = [
-+    libxcb
-+    libxcb-image
-+    libxcb-render-util
+   pname = "xfontsel";
+-  version = "1.0.6";
++  version = "1.1.1";
+ 
+   src = fetchurl {
+-    url = "mirror://xorg/individual/app/xfontsel-${version}.tar.bz2";
+-    sha256 = "0700lf6hx7dg88wq1yll7zjvf9gbwh06xff20yffkxb289y0pai5";
++    url = "mirror://xorg/individual/app/xfontsel-${finalAttrs.version}.tar.xz";
++    hash = "sha256-ekuGZYp3ASU+0P6KZkceVOTKy7pm1yePF1nTs6M6Ask=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    makeWrapper
++    gettext
++    wrapWithXFileSearchPathHook
+   ];
+ 
+   buildInputs = [
+-    xorg.libX11
+-    xorg.libXaw
 +    xorgproto
-+  ];
-+
-+  propagatedBuildInputs = [ libxcb ];
-+
++    libx11
++    libxaw
++    libxmu
++    libxt
+   ];
+ 
+-  # Without this, it gets Xmu as a dependency, but without rpath entry
+-  NIX_LDFLAGS = "-lXmu";
++  installFlags = [ "appdefaultdir=$(out)/share/X11/app-defaults" ];
+ 
+-  # This will not make xfontsel find its app-defaults, but at least the $out
+-  # directory will contain them.
+-  # hack: Copying the XFontSel app-defaults file to $HOME makes xfontsel work.
+-  installPhase = ''
+-    make install appdefaultdir=$out/share/X11/app-defaults
+-    wrapProgram $out/bin/xfontsel \
+-      --set XAPPLRESDIR $out/share/X11/app-defaults
+-  '';
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname xcb-util-cursor \
-+        --url https://xorg.freedesktop.org/releases/individual/lib/ \
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++        --url https://xorg.freedesktop.org/releases/individual/app/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
 +    '';
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +  };
-+
+ 
+-  meta = with lib; {
+-    homepage = "https://www.x.org/";
 +  meta = {
-+    description = "XCB port of libXcursor";
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxcb-cursor";
-+    license = lib.licenses.x11;
-+    maintainers = with lib.maintainers; [ lovek323 ];
-+    pkgConfigModules = [ "xcb-cursor" ];
+     description = "Allows testing the fonts available in an X server";
+-    mainProgram = "xfontsel";
+-    license = with licenses; [
++    longDescription = ''
++      xfontsel provides a simple way to display the X11 core protocol fonts known to your X server,
++      examine samples of each, and retrieve the X Logical Font Description ("XLFD") full name for a
++      font.
++    '';
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xfontsel";
++    license = with lib.licenses; [
+       x11
+-      smlnj
++      hpnd
+       mit
+     ];
++    mainProgram = "xfontsel";
+     maintainers = [ ];
+-    platforms = platforms.unix;
 +    platforms = lib.platforms.unix;
-+  };
+   };
+-}
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index fffeb944dd18..ef7932df6e34 100644
+index ef7932df6e34..ff63004aa9c9 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -28,6 +28,7 @@
-   libxau,
-   libxaw,
-   libxcb,
-+  libxcb-cursor,
-   libxcb-errors,
-   libxcb-image,
-   libxcb-keysyms,
-@@ -180,6 +181,7 @@ self: with self; {
-   twm = tab-window-manager;
-   utilmacros = util-macros;
-   xcbproto = xcb-proto;
-+  xcbutilcursor = libxcb-cursor;
-   xcbutilerrors = libxcb-errors;
-   xcbutilimage = libxcb-image;
-   xcbutilkeysyms = libxcb-keysyms;
-@@ -2270,52 +2272,6 @@ self: with self; {
+@@ -72,6 +72,7 @@
+   xcursor-themes,
+   xdriinfo,
+   xev,
++  xfontsel,
+   xfsinfo,
+   xgamma,
+   xgc,
+@@ -126,6 +127,7 @@ self: with self; {
+     xcursorgen
+     xdriinfo
+     xev
++    xfontsel
+     xfsinfo
+     xgamma
+     xgc
+@@ -4518,54 +4520,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xcbutilcursor = callPackage (
+-  xfontsel = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      gperf,
--      libxcb,
--      xcbutilimage,
--      xcbutilrenderutil,
+-      libX11,
+-      libXaw,
+-      libXmu,
 -      xorgproto,
--      m4,
+-      libXt,
+-      gettext,
+-      wrapWithXFileSearchPathHook,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xcb-util-cursor";
--      version = "0.1.5";
+-      pname = "xfontsel";
+-      version = "1.1.1";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz";
--        sha256 = "0mrwcrm6djbd5zdvqb5v4wr87bzawnaacyqwwhfghw09ssq9kbqc";
+-        url = "mirror://xorg/individual/app/xfontsel-1.1.1.tar.xz";
+-        sha256 = "1j827aiv7lsr2y7jgmv6pb5wmr2l3r3nd2pys0z2a0bpi9jqcjvs";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -146,82 +181,68 @@ index fffeb944dd18..ef7932df6e34 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [
 -        pkg-config
--        m4
+-        gettext
+-        wrapWithXFileSearchPathHook
 -      ];
 -      buildInputs = [
--        gperf
--        libxcb
--        xcbutilimage
--        xcbutilrenderutil
+-        libX11
+-        libXaw
+-        libXmu
 -        xorgproto
+-        libXt
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ "xcb-cursor" ];
+-        pkgConfigModules = [ ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xclock = callPackage (
+   xfs = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 8a960eed3cb8..5b5f5d409adf 100755
+index 5b5f5d409adf..7ec123af4f08 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -58,6 +58,7 @@ $pcMap{"xcb-ewmh"} = "xcbutilwm";
- $pcMap{"xcb-icccm"} = "xcbutilwm";
- $pcMap{"xcb-image"} = "xcbutilimage";
- $pcMap{"xcb-keysyms"} = "xcbutilkeysyms";
-+$pcMap{"xcb-cursor"} = "xcbutilcursor";
- $pcMap{"xcb-proto"} = "xcbproto";
- $pcMap{"xcb-renderutil"} = "xcbutilrenderutil";
- $pcMap{"xcb-util"} = "xcbutil";
-@@ -344,6 +345,7 @@ print OUT <<EOF;
-   libxau,
-   libxaw,
-   libxcb,
-+  libxcb-cursor,
-   libxcb-errors,
-   libxcb-image,
-   libxcb-keysyms,
-@@ -496,6 +498,7 @@ self: with self; {
-   twm = tab-window-manager;
-   utilmacros = util-macros;
-   xcbproto = xcb-proto;
-+  xcbutilcursor = libxcb-cursor;
-   xcbutilerrors = libxcb-errors;
-   xcbutilimage = libxcb-image;
-   xcbutilkeysyms = libxcb-keysyms;
+@@ -389,6 +389,7 @@ print OUT <<EOF;
+   xcursor-themes,
+   xdriinfo,
+   xev,
++  xfontsel,
+   xfsinfo,
+   xgamma,
+   xgc,
+@@ -443,6 +444,7 @@ self: with self; {
+     xcursorgen
+     xdriinfo
+     xev
++    xfontsel
+     xfsinfo
+     xgamma
+     xgc
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 1d8c23245807..c81973b97635 100644
+index c81973b97635..2008e132f862 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -334,16 +334,6 @@ self: super:
+@@ -923,7 +923,6 @@ self: super:
+   });
  
-   xcalc = addMainProgram super.xcalc { };
- 
--  xcbutilcursor = super.xcbutilcursor.overrideAttrs (attrs: {
--    outputs = [
--      "out"
--      "dev"
--    ];
--    meta = attrs.meta // {
--      maintainers = [ lib.maintainers.lovek323 ];
--    };
--  });
--
-   xf86inputevdev = super.xf86inputevdev.overrideAttrs (attrs: {
-     outputs = [
-       "out"
+   xfd = addMainProgram super.xfd { };
+-  xfontsel = addMainProgram super.xfontsel { };
+   xfs = addMainProgram super.xfs { };
+   xinput = addMainProgram super.xinput { };
+   xkbevd = addMainProgram super.xkbevd { };
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index cfa76407449e..b0897329aa6c 100644
+index b0897329aa6c..784c787ebbed 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -124,5 +124,4 @@ mirror://xorg/individual/lib/libXScrnSaver-1.2.4.tar.xz
- mirror://xorg/individual/lib/libxshmfence-1.3.3.tar.xz
- mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2
- mirror://xorg/individual/lib/libXtst-1.2.5.tar.xz
--mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz
- mirror://xorg/individual/xserver/xorg-server-21.1.18.tar.xz
+@@ -13,7 +13,6 @@ mirror://xorg/individual/app/xdm-1.1.17.tar.xz
+ mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz
+ mirror://xorg/individual/app/xeyes-1.3.0.tar.xz
+ mirror://xorg/individual/app/xfd-1.1.4.tar.xz
+-mirror://xorg/individual/app/xfontsel-1.1.1.tar.xz
+ mirror://xorg/individual/app/xfs-1.2.2.tar.xz
+ mirror://xorg/individual/app/xinit-1.4.4.tar.xz
+ mirror://xorg/individual/app/xinput-1.6.4.tar.xz
