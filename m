@@ -1,79 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.flasgger: run tests
-Date: Thu, 11 Sep 2025 16:38:27 +0000
-Message-ID: <442086.patch.21ac7151511c@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] uv: 0.8.14 -> 0.8.15
+Date: Thu, 11 Sep 2025 16:38:28 +0000
+Message-ID: <442086.patch.ade880c8592c@nixpkgs.nixlore.dev>
 In-Reply-To: <442086@nixpkgs.nixlore.dev>
 References: <442086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/21ac7151511cd8152151c75f0a6e61da304ec968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442086/commits/ade880c8592cf3fae86c3a404f3b4c19c5533111
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/astral-sh/uv/blob/0.8.15/CHANGELOG.md
 ---
- .../python-modules/flasgger/default.nix       | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ pkgs/by-name/uv/uv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flasgger/default.nix b/pkgs/development/python-modules/flasgger/default.nix
-index dab9287e1b3e..1cc0d1fb7648 100644
---- a/pkgs/development/python-modules/flasgger/default.nix
-+++ b/pkgs/development/python-modules/flasgger/default.nix
-@@ -2,12 +2,15 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-+
-+  # build-system
-+  setuptools,
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 0bfb67a0bdc9..366bd98fb7c6 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -18,16 +18,16 @@
  
-   # dependencies
-   flask,
-   jsonschema,
-   mistune,
-+  packaging,
-   pyyaml,
-   six,
-   werkzeug,
-@@ -19,7 +22,7 @@
- buildPythonPackage rec {
-   pname = "flasgger";
-   version = "0.9.7.1";
--  format = "setuptools";
-+  pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uv";
+-  version = "0.8.14";
++  version = "0.8.15";
  
    src = fetchFromGitHub {
-     owner = "flasgger";
-@@ -28,10 +31,13 @@ buildPythonPackage rec {
-     hash = "sha256-ULEf9DJiz/S2wKlb/vjGto8VCI0QDcm0pkU5rlOwtiE=";
+     owner = "astral-sh";
+     repo = "uv";
+     tag = finalAttrs.version;
+-    hash = "sha256-KG6WNaHbrPBasHdSdtWrnvzwMRrvpwukVSIZe3COrUA=";
++    hash = "sha256-et5DHg/0afKJb9rkmlTRJUP6AeueeFw0SXkWPK7L1XU=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     flask
-     jsonschema
-     mistune
-+    packaging
-     pyyaml
-     six
-     werkzeug
-@@ -41,7 +47,14 @@ buildPythonPackage rec {
+-  cargoHash = "sha256-Ow39kxnACXVbEtCPGJJ7SKdTFhYwd9IDPbYAsvNPOKw=";
++  cargoHash = "sha256-XM5fzgpC9wArUKBSNkgzQo7w8NUzzH3PEFoCALbFqhs=";
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  doCheck = false; # missing flex dependency
-+  enabledTestPaths = [
-+    "tests"
-+  ];
-+
-+  disabledTestPaths = [
-+    # missing flex dependency
-+    "tests/test_examples.py"
-+  ];
- 
-   meta = with lib; {
-     description = "Easy OpenAPI specs and Swagger UI for your Flask API";
+   buildInputs = [
+     rust-jemalloc-sys
