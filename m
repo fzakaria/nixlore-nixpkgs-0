@@ -1,51 +1,58 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openomf: 0.8.4 -> 0.8.5
-Date: Thu, 11 Sep 2025 23:54:29 +0000
-Message-ID: <442233.c3283006916@nixpkgs.nixlore.dev>
-In-Reply-To: <442233@nixpkgs.nixlore.dev>
-References: <442233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamlink: 7.5.0 -> 8.0.0
+Date: Thu, 11 Sep 2025 23:54:57 +0000
+Message-ID: <442236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442233#issuecomment-3283006916
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442236
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#442233](https://github.com/NixOS/nixpkgs/pull/442233)
+Changes:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+* https://github.com/streamlink/streamlink/releases/tag/7.6.0
+* https://github.com/streamlink/streamlink/releases/tag/8.0.0
 
-Command: `nixpkgs-review pr 442233`
-Commit: [`2a5db02f8cfb3dd668da7289bde321179aec35aa`](https://github.com/NixOS/nixpkgs/commit/2a5db02f8cfb3dd668da7289bde321179aec35aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a5db02f8cfb3dd668da7289bde321179aec35aa..pull/442233/head))
-Merge: [`26981178c942fab4172f05045bdf00aacede6990`](https://github.com/NixOS/nixpkgs/commit/26981178c942fab4172f05045bdf00aacede6990)
+## Things done
 
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/17660131596
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- openomf
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openomf
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openomf
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- openomf
+GitHub: https://github.com/NixOS/nixpkgs/pull/442236
+base-commit: 58f3722a4888b17377348e1d5dcdc6c543c36638
