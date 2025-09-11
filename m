@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pynitrokey
-Date: Thu, 11 Sep 2025 23:10:44 +0000
-Message-ID: <438287.c3282921143@nixpkgs.nixlore.dev>
-In-Reply-To: <438287@nixpkgs.nixlore.dev>
-References: <438287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcre2: 10.44 -> 10.46
+Date: Thu, 11 Sep 2025 23:53:11 +0000
+Message-ID: <438376.c3283003460@nixpkgs.nixlore.dev>
+In-Reply-To: <438376@nixpkgs.nixlore.dev>
+References: <438376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438287#issuecomment-3282921143
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438376#issuecomment-3283003460
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we don't want to revert https://github.com/NixOS/nixpkgs/commit/34f9c7ae4fe62935c8480b30ea899d0aee27738b, we could update click in `python3Packages`, patch the amqp repl out of celery, and add a top-level `celery` package that uses an overridden version of click and removes said patch.
+Have been building stuff on Darwin with this without issues. Thanks!
