@@ -1,58 +1,40 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] opentelemetry-cpp: 1.20.0 -> 1.22.0, opentelemetry-proto: 1.5.0 -> 1.7.0
-Date: Thu, 11 Sep 2025 17:07:15 +0000
-Message-ID: <442100.patch.94eee0306dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] wleave: add updateScript
+Date: Thu, 11 Sep 2025 17:07:16 +0000
+Message-ID: <442100.patch.43a5c695d674@nixpkgs.nixlore.dev>
 In-Reply-To: <442100@nixpkgs.nixlore.dev>
 References: <442100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/94eee0306dd1d35ebbfb32470c25d6d5de4e4bbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442100/commits/43a5c695d674f496fb0c187c32743c59739eefc5
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
 ---
- pkgs/by-name/op/opentelemetry-cpp/package.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/by-name/wl/wleave/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
-index 0210970b3bd1..ea9ed98849cf 100644
---- a/pkgs/by-name/op/opentelemetry-cpp/package.nix
-+++ b/pkgs/by-name/op/opentelemetry-cpp/package.nix
-@@ -21,19 +21,19 @@ let
-   opentelemetry-proto = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-proto";
--    rev = "v1.5.0";
--    hash = "sha256-PkG0npG3nKQwq6SxWdIliIQ/wrYAOG9qVb26IeVkBfc=";
-+    rev = "v1.7.0";
-+    hash = "sha256-3SFf/7fStrglxcpwEya7hDp8Sr3wBG9OYyBoR78IUgs=";
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opentelemetry-cpp";
--  version = "1.20.0";
-+  version = "1.22.0";
+diff --git a/pkgs/by-name/wl/wleave/package.nix b/pkgs/by-name/wl/wleave/package.nix
+index d656610780dc..f9ffefb4e40d 100644
+--- a/pkgs/by-name/wl/wleave/package.nix
++++ b/pkgs/by-name/wl/wleave/package.nix
+@@ -10,6 +10,7 @@
+   glib,
+   gtk4,
+   gtk4-layer-shell,
++  nix-update-script,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "wleave";
+@@ -62,6 +63,8 @@ rustPlatform.buildRustPackage rec {
+       --zsh <(cat completions/_wleave)
+   '';
  
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-cpp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ibLuHIg01wGYPhLRz+LVYA34WaWzlUlNtg7DSONLe9g=";
-+    hash = "sha256-vprHCexKtXvbiHz7JfuTbVFyLy0VL1s4e/hNyaN3nY0=";
-   };
- 
-   patches = [
-@@ -85,11 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
--  postInstall = ''
--    substituteInPlace $out/lib/cmake/opentelemetry-cpp/opentelemetry-cpp*-target.cmake \
--      --replace-quiet "\''${_IMPORT_PREFIX}/include" "$dev/include"
--  '';
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Wayland-native logout script written in GTK4";
+     homepage = "https://github.com/AMNatty/wleave";
