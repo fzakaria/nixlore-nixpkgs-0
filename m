@@ -1,41 +1,35 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] scx.rustscheds: restore RUSTFLAGS
-Date: Thu, 11 Sep 2025 17:28:07 +0000
-Message-ID: <442109.patch.aed1d6114157@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] scx.full: 1.0.15 -> 1.0.16
+Date: Thu, 11 Sep 2025 17:28:08 +0000
+Message-ID: <442109.patch.91d80ffd91e2@nixpkgs.nixlore.dev>
 In-Reply-To: <442109@nixpkgs.nixlore.dev>
 References: <442109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442109/commits/aed1d6114157fe280057e8f1cdfedcd59921ca12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442109/commits/91d80ffd91e2bbdf5b9f505bc8b8f00b9f6ba7f1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per https://github.com/sched-ext/scx/blob/059ce35c31c5d7906d2886b0e1c235ef5b6f6da4/meson.build#L347-L349
-but linking libbpf is not required, built in rust one should work fine.
-
-See https://github.com/NixOS/nixpkgs/pull/437169/commits/8ec509cc139a8d5e665690fac7794ee277233f4a#r2302122465 and https://github.com/sched-ext/scx/pull/2592
-
-(cherry picked from commit 079b7a006c021a2a378400fe286d1a49830bca46)
+(cherry picked from commit 6dddf8cc3d5ccd3c882398bfe924d1921a048763)
 ---
- pkgs/os-specific/linux/scx/scx_rustscheds.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/os-specific/linux/scx/version.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-index edbdcfef4795..c43bfee59861 100644
---- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-+++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-@@ -30,6 +30,12 @@ rustPlatform.buildRustPackage {
- 
-   env = {
-     BPF_CLANG = lib.getExe llvmPackages.clang;
-+    RUSTFLAGS = lib.concatStringsSep " " [
-+      "-C relocation-model=pic"
-+      "-C link-args=-lelf"
-+      "-C link-args=-lz"
-+      "-C link-args=-lzstd"
-+    ];
-   };
- 
-   hardeningDisable = [
+diff --git a/pkgs/os-specific/linux/scx/version.json b/pkgs/os-specific/linux/scx/version.json
+index ba4efd7bc025..67d5cb1bed11 100644
+--- a/pkgs/os-specific/linux/scx/version.json
++++ b/pkgs/os-specific/linux/scx/version.json
+@@ -1,8 +1,8 @@
+ {
+   "scx": {
+-    "version": "1.0.15",
+-    "hash": "sha256-HZIcJVWb0prkCjoSw7hd4JKve+unWFnfz9bGXZaF6EA=",
+-    "cargoHash": "sha256-CRk8vLwSylNM5M9j0iwRbAmzAREUOJAl28BdY2o1zGs="
++    "version": "1.0.16",
++    "hash": "sha256-fL8SlwIJOEme3bUTk1huv61jg/2QUWtUFaplM3DmCWI=",
++    "cargoHash": "sha256-CrQclEsb/Bkoe3SI069vKWiIUepk8f1Tts1MKpgphsM="
+   },
+   "bpftool": {
+     "rev": "183e7010387d1fc9f08051426e9a9fbd5f8d409e",
