@@ -1,41 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.whirlpool-sixth-sense: 0.21.1 -> 0.21.3
-Date: Thu, 11 Sep 2025 18:48:25 +0000
-Message-ID: <442134.patch.911c2be33227@nixpkgs.nixlore.dev>
-In-Reply-To: <442134@nixpkgs.nixlore.dev>
-References: <442134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pychess: pin to python312Packages
+Date: Thu, 11 Sep 2025 18:51:37 +0000
+Message-ID: <442126.c3282242707@nixpkgs.nixlore.dev>
+In-Reply-To: <442126@nixpkgs.nixlore.dev>
+References: <442126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442134/commits/911c2be33227ea919906e32793da9b428ecdedcf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442126#issuecomment-3282242707
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/abmantis/whirlpool-sixth-sense/compare/0.21.1...0.21.3
----
- .../python-modules/whirlpool-sixth-sense/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Can you backport the patches that fix it? Does seem like there are too many around that issue
 
-diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-index 8969eef524c2..08630cb90c67 100644
---- a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-+++ b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "whirlpool-sixth-sense";
--  version = "0.21.1";
-+  version = "0.21.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "abmantis";
-     repo = "whirlpool-sixth-sense";
-     tag = version;
--    hash = "sha256-uhqDm6BOUX6Ov4580EmBOD4si9BsMvnsvEmA/DbKE7M=";
-+    hash = "sha256-ZZrLqHn/O+Z2XtiCIco5PMEprbi9XeJOBXcEdjTDPDc=";
-   };
- 
-   build-system = [ setuptools ];
+I could try to extract it (edit: the fix appears to be pychess/pychess#2235), but that feels like the wrong approach here.
+
+Upstream only recently started officially displaying Python >= 3.13 support in [c717e5a7afd2842d65a3eb04053daf478d02821d](https://github.com/pychess/pychess/commit/c717e5a7afd2842d65a3eb04053daf478d02821d). As mentioned in the issue, the best approach likely is to ask upstream to cut a new release (with support for >= 3.13) and pin `pychess` to the supported Python version for `1.0.5` until then.
+
+edit: I have created https://github.com/pychess/pychess/issues/2382 for now
