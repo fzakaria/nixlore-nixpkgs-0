@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.miniaudio: use vendorded miniaudio
-Date: Thu, 11 Sep 2025 20:54:06 +0000
-Message-ID: <442186.patch.84143c424b06@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] miniaudio: switch to cmake
+Date: Thu, 11 Sep 2025 20:54:07 +0000
+Message-ID: <442186.patch.48ac9598d5eb@nixpkgs.nixlore.dev>
 In-Reply-To: <442186@nixpkgs.nixlore.dev>
 References: <442186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442186/commits/84143c424b06b7caedcadc0bf20d02f15f60c5aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442186/commits/48ac9598d5ebc64c10b4488a561ef298da51dfcb
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,65 +14,96 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- .../python-modules/miniaudio/default.nix      | 21 +------------------
- pkgs/top-level/python-packages.nix            |  4 +---
- 2 files changed, 2 insertions(+), 23 deletions(-)
+ pkgs/by-name/mi/miniaudio/package.nix | 62 +++++++++++++++++++--------
+ 1 file changed, 45 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/miniaudio/default.nix b/pkgs/development/python-modules/miniaudio/default.nix
-index c8bf9d91a1a7..6d857d248e76 100644
---- a/pkgs/development/python-modules/miniaudio/default.nix
-+++ b/pkgs/development/python-modules/miniaudio/default.nix
-@@ -3,22 +3,10 @@
-   buildPythonPackage,
+diff --git a/pkgs/by-name/mi/miniaudio/package.nix b/pkgs/by-name/mi/miniaudio/package.nix
+index deaae50371e1..852418e7aeca 100644
+--- a/pkgs/by-name/mi/miniaudio/package.nix
++++ b/pkgs/by-name/mi/miniaudio/package.nix
+@@ -3,6 +3,21 @@
+   stdenv,
    fetchFromGitHub,
-   setuptools,
--  miniaudio,
-   cffi,
-   pytestCheckHook,
+   testers,
++
++  cmake,
++  ninja,
++
++  alsa-lib,
++  libjack2,
++  libpulseaudio,
++  libvorbis,
++  opusfile,
++  sndio,
++
++  alsaSupport ? true,
++  pulseSupport ? true,
++  jackSupport ? true,
++  sndioSupport ? true,
  }:
- 
--let
--  # TODO: recheck after 1.59
--  miniaudio' = miniaudio.overrideAttrs (oldAttrs: rec {
--    version = "0.11.16"; # cffi breakage with 0.11.17
--    src = fetchFromGitHub {
--      inherit (oldAttrs.src) owner repo;
--      rev = "refs/tags/${version}";
--      hash = "sha256-POe/dYPJ25RKNGIhaLoqxm9JJ08MrTyHVN4NmaGOdwM=";
--    };
--  });
--in
- buildPythonPackage rec {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "miniaudio";
-   version = "1.61";
-@@ -31,14 +19,7 @@ buildPythonPackage rec {
-     hash = "sha256-H3o2IWGuMqLrJTzQ7w636Ito6f57WBtMXpXXzrZ7UD8=";
+@@ -15,26 +30,39 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ZrfKw5a3AtIER2btCKWhuvygasNaHNf9EURf1Kv96Vc=";
    };
  
--  postPatch = ''
--    rm -r miniaudio
--    ln -s ${miniaudio'} miniaudio
--    substituteInPlace build_ffi_module.py \
--      --replace-fail "miniaudio/stb_vorbis.c" "miniaudio/extras/stb_vorbis.c";
--    substituteInPlace miniaudio.c \
--      --replace-fail "miniaudio/stb_vorbis.c" "miniaudio/extras/stb_vorbis.c";
+-  postInstall = ''
+-    mkdir -p $out/include
+-    mkdir -p $out/lib/pkgconfig
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
+ 
+-    cp $src/miniaudio.h $out/include
+-    ln -s $out/include/miniaudio.h $out
++  buildInputs = [
++    libvorbis
++    opusfile
++  ]
++  ++ lib.optional pulseSupport libpulseaudio
++  ++ lib.optional jackSupport libjack2
++  ++ lib.optional alsaSupport alsa-lib
++  ++ lib.optional sndioSupport sndio;
+ 
+-    cp -r $src/extras $out/
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeBool "MINIAUDIO_NO_RUNTIME_LINKING" true)
++    (lib.cmakeBool "MINIAUDIO_BUILD_TESTS" true)
++    (lib.cmakeBool "MINIAUDIO_BUILD_EXAMPLES" true)
+ 
+-    cat <<EOF >$out/lib/pkgconfig/miniaudio.pc
+-    prefix=$out
+-    includedir=$out/include
++    (lib.cmakeBool "MINIAUDIO_ENABLE_ONLY_SPECIFIC_BACKENDS" true)
++    (lib.cmakeBool "MINIAUDIO_ENABLE_PULSEAUDIO" pulseSupport)
++    (lib.cmakeBool "MINIAUDIO_ENABLE_JACK" jackSupport)
++    (lib.cmakeBool "MINIAUDIO_ENABLE_SNDIO" alsaSupport)
++    (lib.cmakeBool "MINIAUDIO_ENABLE_ALSA" sndioSupport)
++  ];
+ 
+-    Name: miniaudio
+-    Description: An audio playback and capture library in a single source file.
+-    Version: $version
+-    Cflags: -I$out/include
+-    Libs: -lm -lpthread -latomic
+-    EOF
 -  '';
-+  # TODO: Properly unvendor miniaudio c library
++  doCheck = true;
  
-   build-system = [ setuptools ];
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
  
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e7bfc8df7f1..9ca3f3ce7f75 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9329,9 +9329,7 @@ self: super: with self; {
- 
-   minexr = callPackage ../development/python-modules/minexr { };
- 
--  miniaudio = callPackage ../development/python-modules/miniaudio {
--    inherit (pkgs) miniaudio;
--  };
-+  miniaudio = callPackage ../development/python-modules/miniaudio { };
- 
-   minichain = callPackage ../development/python-modules/minichain { };
- 
+@@ -48,6 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     maintainers = [ maintainers.jansol ];
+     pkgConfigModules = [ "miniaudio" ];
+-    platforms = platforms.all;
++    platforms = platforms.linux;
+   };
+ })
