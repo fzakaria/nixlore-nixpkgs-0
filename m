@@ -1,30 +1,48 @@
-From: "Ali Rizvi" <contact@frontear.dev>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-oomd: drop old `After=` dependency
-Date: Thu, 11 Sep 2025 00:04:00 +0000
-Message-ID: <441918.patch.17c2620bc492@nixpkgs.nixlore.dev>
-In-Reply-To: <441918@nixpkgs.nixlore.dev>
-References: <441918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.ovn: fix build
+Date: Thu, 11 Sep 2025 00:07:27 +0000
+Message-ID: <441913.c3276932673@nixpkgs.nixlore.dev>
+In-Reply-To: <441913@nixpkgs.nixlore.dev>
+References: <441913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441918/commits/17c2620bc4923f09f8cbf5061823ad3f0e37de15
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441913#issuecomment-3276932673
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd/oomd.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/system/boot/systemd/oomd.nix b/nixos/modules/system/boot/systemd/oomd.nix
-index 252758c6bcf6..e1599e6c1146 100644
---- a/nixos/modules/system/boot/systemd/oomd.nix
-+++ b/nixos/modules/system/boot/systemd/oomd.nix
-@@ -48,7 +48,6 @@ in
- 
-     systemd.services.systemd-oomd.after = [
-       "swap.target" # TODO: drop after systemd v258
--      "systemd-sysusers.service" # TODO: drop after systemd v257.8
-     ];
-     systemd.services.systemd-oomd.wantedBy = [ "multi-user.target" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441913 --package pkgsStatic.ovn`
+Commit: `ad4761bbb6e9a39927caa6565092e1bfb0e835cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.ovn
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.ovn
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pkgsStatic.ovn
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pkgsStatic.ovn
