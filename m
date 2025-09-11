@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: fix local full eval
-Date: Thu, 11 Sep 2025 18:23:51 +0000
-Message-ID: <442035.c3282160112@nixpkgs.nixlore.dev>
-In-Reply-To: <442035@nixpkgs.nixlore.dev>
-References: <442035@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vintagestory_1.21.1_=E2=86=92_1.21.1-rc.2?=
+Date: Thu, 11 Sep 2025 18:23:54 +0000
+Message-ID: <441964.c3282160206@nixpkgs.nixlore.dev>
+In-Reply-To: <441964@nixpkgs.nixlore.dev>
+References: <441964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442035#issuecomment-3282160112
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441964#issuecomment-3282160206
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, yes, absolutely true. My wonder was if the _use_ of IFD made the directories here more likely to encounter strange not-found errors. No evidence for it.
+> Maybe that would fit better into NUR if you are willing to learn how to package and maintain it (or if someone else is interested): https://github.com/nix-community/NUR
 
-My experiene so far was the opposite: The IFD parts worked even before I made the switch to `storePath` - it was the parts *inside the sandbox* that didn't work. That makes sense, because not creating that dependency didn't make these store paths available to the sandbox. However, the evaluator runs on the host and would always find these in the store, no matter whether dependency or not.
+I could move it into my NUR repo, yes (noted, I'll put it on my backlog 😅 ). But I was originally just doing it separately for grouping purposes because I include a nixos module and partial mods support, so it made more sense to put it all into a single "vintagestory-related" repo.
