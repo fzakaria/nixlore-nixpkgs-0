@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dissect-volume: 3.15 -> 3.16
-Date: Thu, 11 Sep 2025 20:23:17 +0000
-Message-ID: <442174.r3213512515@nixpkgs.nixlore.dev>
-In-Reply-To: <442174@nixpkgs.nixlore.dev>
-References: <442174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nicegui: 2.24.0 -> 2.24.1
+Date: Thu, 11 Sep 2025 20:23:45 +0000
+Message-ID: <442171.r3213514363@nixpkgs.nixlore.dev>
+In-Reply-To: <442171@nixpkgs.nixlore.dev>
+References: <442171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442174#pullrequestreview-3213512515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442171#pullrequestreview-3213514363
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
