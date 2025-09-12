@@ -1,15 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "loispostula" <loispostula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typer{,-slim}: 0.16.0 -> 0.17.4
-Date: Fri, 12 Sep 2025 04:50:38 +0000
-Message-ID: <439057.c3283658017@nixpkgs.nixlore.dev>
-In-Reply-To: <439057@nixpkgs.nixlore.dev>
-References: <439057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-sentry-datasource: fix zipHash
+Date: Fri, 12 Sep 2025 06:04:52 +0000
+Message-ID: <439550.r3214798787@nixpkgs.nixlore.dev>
+In-Reply-To: <439550@nixpkgs.nixlore.dev>
+References: <439550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439057#issuecomment-3283658017
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439550#pullrequestreview-3214798787
+X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving the searxng relax dep commit to a separate PR for master.
+Approved.
+
+Reviewed-by: loispostula <loispostula@users.noreply.github.com>
