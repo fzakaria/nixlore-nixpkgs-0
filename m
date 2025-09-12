@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] complgen: 0.4.0 -> 0.5.0
-Date: Thu, 11 Sep 2025 21:10:09 +0000
-Message-ID: <436490.merged.1757625009@nixpkgs.nixlore.dev>
-In-Reply-To: <436490@nixpkgs.nixlore.dev>
-References: <436490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deark: 1.7.0 -> 1.7.1
+Date: Fri, 12 Sep 2025 01:49:06 +0000
+Message-ID: <436320.c3283352020@nixpkgs.nixlore.dev>
+In-Reply-To: <436320@nixpkgs.nixlore.dev>
+References: <436320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436490
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436320#issuecomment-3283352020
+X-GitHub-Login: zacharyweiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca2a5fa2f6933f6b3984db0f33a30e7cb72d2056.
+@wolfgangwalther Howdy! Sorry for the belated reply, started a new job and this slipped by the wayside. Completely missed the org invite; requesting the invite anew now. Thanks for the ping!
