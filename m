@@ -1,27 +1,23 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] victoriatraces: init at 0.2.0
-Date: Fri, 12 Sep 2025 08:29:49 +0000
-Message-ID: <441750.rc2343423977@nixpkgs.nixlore.dev>
-In-Reply-To: <441750.rc2337472933@nixpkgs.nixlore.dev>
-References: <441750@nixpkgs.nixlore.dev> <441750.rc2337472933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: 0.26.0 -> 0.27.0
+Date: Fri, 12 Sep 2025 08:30:39 +0000
+Message-ID: <441830.r3215386487@nixpkgs.nixlore.dev>
+In-Reply-To: <441830@nixpkgs.nixlore.dev>
+References: <441830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441750#discussion_r2343423977
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441830#pullrequestreview-3215386487
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/victoriatraces.nix b/nixos/modules/services/databases/victoriatraces.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +    "-httpAuth.password=file://%d/basic_auth_password"
-> +  ];
-> +in
-> +{
-> +  options.services.victoriatraces = {
-> +    enable = mkEnableOption "VictoriaTraces is an open source distributed traces storage and query engine from VictoriaMetrics";
-> +    package = mkPackageOption pkgs "victoriatraces" { };
-> +    listenAddress = mkOption {
+Approved.
 
-i think its non-blocking. just something i would personally like to see for consistency
+LGTM!
+
+Nice that we can get rid of a patch :).
+
+I think I'm the only person that cares about the version check (karakeep-cli --version still outputs 0.25.0) so it might be time that we remove it.
+
+Reviewed-by: tetov <tetov@users.noreply.github.com>
