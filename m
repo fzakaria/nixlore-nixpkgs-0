@@ -1,15 +1,15 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: aseprite
-Date: Fri, 12 Sep 2025 20:29:31 +0000
-Message-ID: <442280.closed.1757708971@nixpkgs.nixlore.dev>
-In-Reply-To: <442280@nixpkgs.nixlore.dev>
-References: <442280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.5.3735.66 -> 7.5.3735.74
+Date: Fri, 12 Sep 2025 20:32:16 +0000
+Message-ID: <442398.c3286747057@nixpkgs.nixlore.dev>
+In-Reply-To: <442398@nixpkgs.nixlore.dev>
+References: <442398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442280
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442398#issuecomment-3286747057
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Backport?
