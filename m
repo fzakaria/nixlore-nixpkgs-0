@@ -1,17 +1,17 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "alkasm" <alkasm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: docker-runc
-Date: Fri, 12 Sep 2025 15:35:57 +0000
-Message-ID: <442275.c3285756652@nixpkgs.nixlore.dev>
-In-Reply-To: <442275@nixpkgs.nixlore.dev>
-References: <442275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.conjure-python-client: 3.0.0 -> 3.1.0
+Date: Fri, 12 Sep 2025 15:36:01 +0000
+Message-ID: <442221.r3217295591@nixpkgs.nixlore.dev>
+In-Reply-To: <442221@nixpkgs.nixlore.dev>
+References: <442221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442275#issuecomment-3285756652
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442221#pullrequestreview-3217295591
+X-GitHub-Login: alkasm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks, Alex. I start to wonder if this is now pulled in based on a new dependency based on the timeline of the introduced issue. can investigate further. 
+Approved.
 
-Thanks, @drupol, for taking the time and effort to investigate.
+Reviewed-by: alkasm <alkasm@users.noreply.github.com>
