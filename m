@@ -1,55 +1,94 @@
-From: "ninofaivre" <ninofaivre@users.noreply.github.com>
+From: "6e696e6f" <dev@6e696e6f.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/phpfpm: add support for LoadCredential
-Date: Fri, 12 Sep 2025 11:10:25 +0000
-Message-ID: <442340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/phpfpm: add support for LoadCredential
+Date: Fri, 12 Sep 2025 11:10:26 +0000
+Message-ID: <442340.patch.c57243f2e40c@nixpkgs.nixlore.dev>
+In-Reply-To: <442340@nixpkgs.nixlore.dev>
+References: <442340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442340/commits/c57243f2e40cb0637b8beadeb96d92f3fcfbf8e7
 X-GitHub-Login: ninofaivre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was in need of loading a credential in a PHP-FPM worker. I think this is a reasonable default. A few other services already do the same thing by extending the systemd service on their end. I also added an option to indicate the systemd service name, as a lot of other services need to extend or - refer to (ex: After) - the systemd service. I think it is cleaner to use this option than to forge the name.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [X] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/web-servers/phpfpm/default.nix   | 32 +++++++++++++++++--
+ 1 file changed, 29 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442340
-base-commit: 7f9bf6f84462128090b4ba3a7be6966bbf31b28e
+diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+index 6bfc010bb463..115a04124b88 100644
+--- a/nixos/modules/services/web-servers/phpfpm/default.nix
++++ b/nixos/modules/services/web-servers/phpfpm/default.nix
+@@ -23,12 +23,13 @@ let
+ 
+   fpmCfgFile =
+     pool: poolOpts:
+-    pkgs.writeText "phpfpm-${pool}.conf" ''
++    pkgs.writeText "${poolOpts.systemdServiceName}.conf" ''
+       [global]
+       ${concatStringsSep "\n" (mapAttrsToList (n: v: "${n} = ${toStr v}") cfg.settings)}
+       ${optionalString (cfg.extraConfig != null) cfg.extraConfig}
+ 
+       [${pool}]
++      env[CREDENTIALS_DIRECTORY] = $CREDENTIALS_DIRECTORY
+       ${concatStringsSep "\n" (mapAttrsToList (n: v: "${n} = ${toStr v}") poolOpts.settings)}
+       ${concatStringsSep "\n" (mapAttrsToList (n: v: "env[${n}] = ${toStr v}") poolOpts.phpEnv)}
+       ${optionalString (poolOpts.extraConfig != null) poolOpts.extraConfig}
+@@ -153,6 +154,13 @@ let
+             details on configuration directives.
+           '';
+         };
++
++        systemdServiceName = mkOption {
++          type = types.str;
++          default = "phpfpm-${name}";
++          example = "phpfpm-poolName";
++          readOnly = true;
++        };
+       };
+ 
+       config = {
+@@ -277,7 +285,7 @@ in
+ 
+     systemd.services = mapAttrs' (
+       pool: poolOpts:
+-      nameValuePair "phpfpm-${pool}" {
++      nameValuePair poolOpts.systemdServiceName {
+         description = "PHP FastCGI Process Manager service for pool ${pool}";
+         after = [ "network.target" ];
+         wantedBy = [ "phpfpm.target" ];
+@@ -287,6 +295,24 @@ in
+           let
+             cfgFile = fpmCfgFile pool poolOpts;
+             iniFile = phpIni poolOpts;
++            wrapper = pkgs.writeShellApplication {
++              name = "phpfpm-exec-start-pre";
++              runtimeInputs = with pkgs; [
++                mount
++              ];
++              text = ''
++                if [ -v CREDENTIALS_DIRECTORY ]; then
++                  OLD_CREDENTIALS_DIRECTORY="$CREDENTIALS_DIRECTORY"
++                  export CREDENTIALS_DIRECTORY="/tmp''${CREDENTIALS_DIRECTORY}"
++                  mkdir -p "$CREDENTIALS_DIRECTORY"
++                  mount -t tmpfs -o size=1M,nodev,nosuid,noexec,mode=500,uid="$(id -u "${poolOpts.user}")",gid="$(id -g "${poolOpts.group}")" tmpfs "$CREDENTIALS_DIRECTORY"
++                  cp -r "$OLD_CREDENTIALS_DIRECTORY"/. "$CREDENTIALS_DIRECTORY"
++                  chown -R "${poolOpts.user}:${poolOpts.group}" "$CREDENTIALS_DIRECTORY"
++                fi
++
++                exec ${poolOpts.phpPackage}/bin/php-fpm -y ${cfgFile} -c ${iniFile}
++              '';
++            };
+           in
+           {
+             Slice = "system-phpfpm.slice";
+@@ -297,7 +323,7 @@ in
+             # XXX: We need AF_NETLINK to make the sendmail SUID binary from postfix work
+             RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_NETLINK";
+             Type = "notify";
+-            ExecStart = "${poolOpts.phpPackage}/bin/php-fpm -y ${cfgFile} -c ${iniFile}";
++            ExecStart = lib.getExe wrapper;
+             ExecReload = "${pkgs.coreutils}/bin/kill -USR2 $MAINPID";
+             RuntimeDirectory = "phpfpm";
+             RuntimeDirectoryPreserve = true; # Relevant when multiple processes are running
