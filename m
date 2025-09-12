@@ -1,90 +1,42 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/55] anki: move python libraries into 'lib' output
-Date: Fri, 12 Sep 2025 07:46:33 +0000
-Message-ID: <442290.patch.880a2e9d89d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/55] mpd-discord-rpc: 1.8.1 -> 1.9.0
+Date: Fri, 12 Sep 2025 07:46:34 +0000
+Message-ID: <442290.patch.890d4a1f8aae@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/880a2e9d89d5faedbc6aec11251aeb55dd79a862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/890d4a1f8aaeb905f0d1e9694f28848416ea95fe
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #438598
-
-Anki's packaging got reworked in
-https://github.com/NixOS/nixpkgs/pull/425219, and one of the changes was
-to effectively 'pip install' the anki wheel into $out directly.
-
-This resulted in an output structure of '$out/bin' and '$out/lib', with
-python files in 'lib'.
-
-Per #438598, this can cause conflicts.
-
-Let's split anki into `anki.out` and `anki.lib`, requiring a user to
-specifically include `anki.lib` in their environment in order to hit the
-python conflicts described there.
-
-This seems like the easiest solution, though I'm of course open to any
-better alternatives.
 ---
- pkgs/games/anki/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/by-name/mp/mpd-discord-rpc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index 1f0ac2e22982..0038bffbf2e6 100644
---- a/pkgs/games/anki/default.nix
-+++ b/pkgs/games/anki/default.nix
-@@ -111,6 +111,7 @@ python3Packages.buildPythonApplication rec {
-     "out"
-     "doc"
-     "man"
-+    "lib"
-   ];
+diff --git a/pkgs/by-name/mp/mpd-discord-rpc/package.nix b/pkgs/by-name/mp/mpd-discord-rpc/package.nix
+index c0de27805b6d..431a0677bc31 100644
+--- a/pkgs/by-name/mp/mpd-discord-rpc/package.nix
++++ b/pkgs/by-name/mp/mpd-discord-rpc/package.nix
+@@ -8,16 +8,16 @@
  
-   inherit src;
-@@ -226,7 +227,7 @@ python3Packages.buildPythonApplication rec {
-     # And finally build
-     patchShebangs ./ninja
+ rustPlatform.buildRustPackage rec {
+   pname = "mpd-discord-rpc";
+-  version = "1.8.1";
++  version = "1.9.0";
  
--    export PYTHONPATH=$PYTHONPATH:$PWD/out/pyenv/lib/python${python3.pythonVersion}/site-packages
-+    export PYTHONPATH=$PYTHONPATH:$PWD/out/pyenv/${python3.sitePackages}
-     # Necessary for yarn to not complain about 'corepack'
-     jq 'del(.packageManager)' package.json > package.json.tmp && mv package.json.tmp package.json
-     YARN_BINARY="${lib.getExe noInstallYarn}" PIP_USER=1 \
-@@ -251,7 +252,7 @@ python3Packages.buildPythonApplication rec {
-     in
-     ''
-       runHook preCheck
--      export PYTHONPATH=$PYTHONPATH:$PWD/out/pyenv/lib/python${python3.pythonVersion}/site-packages
-+      export PYTHONPATH=$PYTHONPATH:$PWD/out/pyenv/${python3.sitePackages}
-       HOME=$TMP ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib \
-         pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString}
-       HOME=$TMP ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib:$PWD/pylib:$PWD/out/qt \
-@@ -262,10 +263,13 @@ python3Packages.buildPythonApplication rec {
-   installPhase = ''
-     runHook preInstall
+   src = fetchFromGitHub {
+     owner = "JakeStanger";
+     repo = "mpd-discord-rpc";
+     rev = "v${version}";
+-    hash = "sha256-6PSwfvmGdcxQvmnbloTBWEiz5vbN/RxK4Afq1PgUX94=";
++    hash = "sha256-Aqxh6dVZI59FGFtuyC5KcuaEr2OZL/A4UHSpnthR0Uk=";
+   };
  
--    mkdir -p $out
--    uv pip install out/wheels/*.whl --prefix $out
-+    mkdir -p $lib $out
-+    uv pip install out/wheels/*.whl --prefix $lib
-     # remove non-anki bins from dependencies
--    find $out/bin -type f ! -name "anki*" -delete
-+    find $lib/bin -type f ! -name "anki*" -delete
-+    # and put bin into $out so people can access it. Leave $lib separate to avoid collisions, see
-+    # https://github.com/NixOS/nixpkgs/issues/438598
-+    mv $lib/bin $out/bin
+-  cargoHash = "sha256-ecGhzcaqvTDAvbeWkr/3uXu5GD3NqlgHAiywzHfmsaA=";
++  cargoHash = "sha256-L4hQ1NAzddiPv6DxY8mcMQ6GlRdhIr+LeY9TtFbx3Mw=";
  
-     install -D -t $out/share/applications qt/launcher/lin/anki.desktop
-     install -D -t $doc/share/doc/anki README* LICENSE*
-@@ -280,6 +284,7 @@ python3Packages.buildPythonApplication rec {
-     makeWrapperArgs+=(
-       "''${qtWrapperArgs[@]}"
-       --prefix PATH ':' "${lame}/bin:${mpv-unwrapped}/bin"
-+      --prefix PYTHONPATH ':' "$lib/${python3.sitePackages}"
-     )
-   '';
- 
+   nativeBuildInputs = [
+     pkg-config
