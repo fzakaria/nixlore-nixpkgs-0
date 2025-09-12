@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
-Date: Fri, 12 Sep 2025 15:19:04 +0000
-Message-ID: <442387.c3285697060@nixpkgs.nixlore.dev>
-In-Reply-To: <442387@nixpkgs.nixlore.dev>
-References: <442387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] runc: fix cross-compilation
+Date: Fri, 12 Sep 2025 15:19:55 +0000
+Message-ID: <442372.r3217226662@nixpkgs.nixlore.dev>
+In-Reply-To: <442372@nixpkgs.nixlore.dev>
+References: <442372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#issuecomment-3285697060
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442372#pullrequestreview-3217226662
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also remove some with lib; usages along the way
+Approved.
 
-This will be hard to review, because it will need to be looked through manually...
+LGTM. The derivation also compiles, when SHELL is not set in makeFlags.
 
-You should really split these things up into multiple commits. In this PR you should probably leave all unrelated changes out. The best way for treewides is to provide a script to reproduce the change.
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
