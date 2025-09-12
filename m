@@ -1,55 +1,25 @@
-From: "kilianar" <mail@kilianar.de>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wealthfolio: 1.2.1 -> 1.2.2
-Date: Fri, 12 Sep 2025 08:11:57 +0000
-Message-ID: <442300.patch.907c29cb970a@nixpkgs.nixlore.dev>
-In-Reply-To: <442300@nixpkgs.nixlore.dev>
-References: <442300@nixpkgs.nixlore.dev>
+Subject: Re: davfs2: broken due to neon 0.35.0 upgrade
+Date: Fri, 12 Sep 2025 08:13:25 +0000
+Message-ID: <442298.c3284236441@nixpkgs.nixlore.dev>
+In-Reply-To: <442298@nixpkgs.nixlore.dev>
+References: <442298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442300/commits/907c29cb970a0e4fde220111282be1d791e1b85b
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442298#issuecomment-3284236441
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/afadil/wealthfolio/releases/tag/v1.2.2
----
- pkgs/by-name/we/wealthfolio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Version 1.7.2 [added neon 35 support](https://savannah.nongnu.org/projects/davfs2):
 
-diff --git a/pkgs/by-name/we/wealthfolio/package.nix b/pkgs/by-name/we/wealthfolio/package.nix
-index 2e5049dbbcb9..3a434aa53401 100644
---- a/pkgs/by-name/we/wealthfolio/package.nix
-+++ b/pkgs/by-name/we/wealthfolio/package.nix
-@@ -18,19 +18,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wealthfolio";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "afadil";
-     repo = "wealthfolio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XuZy1D8SMIHGTQ6XY6jFUnVWXvaAXtUBMMPCz8TakSA=";
-+    hash = "sha256-5gzi7yhEI3mq4BKrw+CpyM9TZXZj7JCYNnxR0NTL8VY=";
-   };
- 
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit (finalAttrs) src pname version;
-     fetcherVersion = 1;
--    hash = "sha256-KkTABMrnU122hgYWw7FGRgb22IPK6kWpgIovY1r0DHc=";
-+    hash = "sha256-imExQiPl6sjYD//p788dGYEn+DRs9H8l9sGmCdl5Cic=";
-   };
- 
-   cargoRoot = "src-tauri";
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-918Sr5bVKfvdMrHqLTyUbH0tH52YFcKZCQDRQslAcW4=";
-+    hash = "sha256-OkEMo4j5WmDzU+YhgnOPjplniDJr/taVzji478tgNT8=";
-   };
- 
-   nativeBuildInputs = [
+```
+[davfs 1.7.2 released](https://savannah.nongnu.org/news/?id=10808)
+     posted by [alix82](https://savannah.nongnu.org/users/alix82), Tue 26 Aug 2025 04:45:40 PM UTC
+Add support to libneon 34, 35
+Increase buf read size to 64 (fixes read issue on linux 6.16)
+Allow setting a mount password via DAVFS_PASSWORD
+Introduce sync_on_lookup option (off by default)
+Don't compress man pages
+```
