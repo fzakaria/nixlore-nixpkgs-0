@@ -1,55 +1,45 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Xaw3d: drop imake
-Date: Fri, 12 Sep 2025 16:20:59 +0000
-Message-ID: <442407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Xaw3d: drop imake
+Date: Fri, 12 Sep 2025 16:21:00 +0000
+Message-ID: <442407.patch.b13023b3b935@nixpkgs.nixlore.dev>
+In-Reply-To: <442407@nixpkgs.nixlore.dev>
+References: <442407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442407/commits/b13023b3b9354dd68e220b914335a23cb89b781a
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not used at all...
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xa/Xaw3d/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442407
-base-commit: 26fbfb8061e6354a033f46d99160df7012665f89
+diff --git a/pkgs/by-name/xa/Xaw3d/package.nix b/pkgs/by-name/xa/Xaw3d/package.nix
+index 3f20b207094d..76b8eb880614 100644
+--- a/pkgs/by-name/xa/Xaw3d/package.nix
++++ b/pkgs/by-name/xa/Xaw3d/package.nix
+@@ -2,8 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  imake,
+-  gccmakedep,
+   bison,
+   flex,
+   pkg-config,
+@@ -23,13 +21,10 @@ stdenv.mkDerivation rec {
+     url = "https://www.x.org/releases/individual/lib/libXaw3d-${version}.tar.xz";
+     sha256 = "sha256-pBw+NxNa1hax8ou95wACr788tZow3zQUH4KdMurchkY=";
+   };
+-  dontUseImakeConfigure = true;
+   nativeBuildInputs = [
+     pkg-config
+     bison
+     flex
+-    imake
+-    gccmakedep
+   ];
+   buildInputs = [
+     libXext
