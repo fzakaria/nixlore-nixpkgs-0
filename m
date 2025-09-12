@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hap-python: 4.9.2 -> 5.0.0
-Date: Fri, 12 Sep 2025 04:09:03 +0000
-Message-ID: <441577.merged.1757650143@nixpkgs.nixlore.dev>
-In-Reply-To: <441577@nixpkgs.nixlore.dev>
-References: <441577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.12.0 -> 2.13.0
+Date: Fri, 12 Sep 2025 04:10:01 +0000
+Message-ID: <441607.merged.1757650201@nixpkgs.nixlore.dev>
+In-Reply-To: <441607@nixpkgs.nixlore.dev>
+References: <441607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441607
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e85e5f4e376b01922295575a7e2dfc2e2a1de5f2.
+Merged into master as c10941392128b79c915b0a4d4e5ebdd1fe7a9e25.
