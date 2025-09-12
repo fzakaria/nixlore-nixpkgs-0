@@ -1,27 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crow-translate: 3.1.0 -> 4.0.2
-Date: Fri, 12 Sep 2025 17:38:41 +0000
-Message-ID: <441512.rc2345016445@nixpkgs.nixlore.dev>
-In-Reply-To: <441512.rc2344162180@nixpkgs.nixlore.dev>
-References: <441512@nixpkgs.nixlore.dev> <441512.rc2344162180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.{CpanelJSONXS,JSONXS}: Patches for CVE-2025-40928 and CVE-2025-40929
+Date: Fri, 12 Sep 2025 17:38:45 +0000
+Message-ID: <441228.merged.1757698725@nixpkgs.nixlore.dev>
+In-Reply-To: <441228@nixpkgs.nixlore.dev>
+References: <441228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2345016445
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441228
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crow-translate/package.nix b/pkgs/by-name/cr/crow-translate/package.nix
-> @@ -5,65 +5,86 @@
-> [...]
->      gst-plugins-good
->      gst-plugins-bad
-> +    gst-libav
->    ]);
-> +  postInstall = ''
-> +    substituteInPlace $out/share/applications/org.kde.CrowTranslate.desktop \
-> +      --replace 'Exec=crow' "Exec=$out/bin/crow"
-> +  '';
-
-Can you tell me how to reproduce this?
+Merged into master as 9c6d827f8d4803d2880f052661fad342ebca9c0f.
