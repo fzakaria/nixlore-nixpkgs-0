@@ -1,13 +1,13 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdf2htmlex: init at 0.18.8.rc1
-Date: Fri, 12 Sep 2025 11:40:28 +0000
-Message-ID: <433307.rc2343935089@nixpkgs.nixlore.dev>
+Date: Fri, 12 Sep 2025 11:51:52 +0000
+Message-ID: <433307.rc2343991944@nixpkgs.nixlore.dev>
 In-Reply-To: <433307.rc2343900502@nixpkgs.nixlore.dev>
 References: <433307@nixpkgs.nixlore.dev> <433307.rc2343900502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433307#discussion_r2343935089
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433307#discussion_r2343991944
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchgit {
 > +    url = "https://github.com/pdf2htmlEX/pdf2htmlex.git";
 
-fetchFromGitHub seems try to fetch tarball from release, instead of the one in git
+fetchFromGitHub uses an endpoint to download the archive which is more efficient but it is not using releases.
