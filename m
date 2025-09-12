@@ -1,23 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers/scripts/haskell/exclude.nu: init
-Date: Fri, 12 Sep 2025 19:35:11 +0000
-Message-ID: <441204.c3286591451@nixpkgs.nixlore.dev>
-In-Reply-To: <441204@nixpkgs.nixlore.dev>
-References: <441204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow-translate: 3.1.0 -> 4.0.2
+Date: Fri, 12 Sep 2025 19:44:37 +0000
+Message-ID: <441512.rc2345267291@nixpkgs.nixlore.dev>
+In-Reply-To: <441512.rc2344162180@nixpkgs.nixlore.dev>
+References: <441512@nixpkgs.nixlore.dev> <441512.rc2344162180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441204#issuecomment-3286591451
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2345267291
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * Set these packages to `null` without aliases.
-> 
-> * Add a `throw` alias for them, when these are enabled. The message would tell the user that this package first needs to be included, before they can use it.
-> 
-> * Add a script to automatically unexclude packages when they were updated.
+> diff --git a/pkgs/by-name/cr/crow-translate/package.nix b/pkgs/by-name/cr/crow-translate/package.nix
+> @@ -5,65 +5,86 @@
+> [...]
+>      gst-plugins-good
+>      gst-plugins-bad
+> +    gst-libav
+>    ]);
+> +  postInstall = ''
+> +    substituteInPlace $out/share/applications/org.kde.CrowTranslate.desktop \
+> +      --replace 'Exec=crow' "Exec=$out/bin/crow"
+> +  '';
 
-I did 1 and 2 now. I'm not sure whether the "unexclude" approach would work - because we also excluded packages that are currently transitively broken. That means they might start working again when their broken dependency is updated. But we won't see that fact via the "package was updated on hackage".
+I set up a KDE Plasma VM to test this and I can reproduce the issue. What's interesting is that OCR still seems to be working, despite the permissions error:
 
-Thus, I'll go for the conservative approach here for now: Keep it at 5 years and see where that leads us in practice. It's already huge savings.
+[Screencast From 2025-09-12 20-42-46.webm](https://github.com/user-attachments/assets/1a2d4308-6aca-4ba5-90cc-e8d483a8444e)
+
+But the message can get quite annoying, so I guess we can modify the desktop file, at least as a temporary measure.
