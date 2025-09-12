@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "moinakb001" <moinakb001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.botocore-stubs: 1.40.28 -> 1.40.29
-Date: Fri, 12 Sep 2025 14:00:28 +0000
-Message-ID: <442377.patch.f9d62eaf59ad@nixpkgs.nixlore.dev>
-In-Reply-To: <442377@nixpkgs.nixlore.dev>
-References: <442377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpp: patch CMakeLists.txt so that the AF_XDP plugin builds
+Date: Fri, 12 Sep 2025 14:00:45 +0000
+Message-ID: <442342.rc2344354946@nixpkgs.nixlore.dev>
+In-Reply-To: <442342.rc2344253768@nixpkgs.nixlore.dev>
+References: <442342@nixpkgs.nixlore.dev> <442342.rc2344253768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442377/commits/f9d62eaf59ad73db88dd5c555cd8dd4551bb093c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442342#discussion_r2344354946
+X-GitHub-Login: moinakb001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/vp/vpp/package.nix b/pkgs/by-name/vp/vpp/package.nix
+> @@ -116,7 +111,13 @@ stdenv.mkDerivation rec {
+>      # af_xdp plugin
+>      libelf
+>      libbpf
+> -    xdp-tools'
+> +    xdp-tools
+> +    zlib
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index 82b60c474bad..2d10c44f92da 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.40.28";
-+  version = "1.40.29";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-aGbQa+t4oekxPIKX20xor6UXRYalEVgaH899JLgv5Uc=";
-+    hash = "sha256-MkZp1e17X3Jxvzw+pyCBkbHRg/F9fnM5jxH+9KMf32s=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Zlib is necessary for the af_xdp plugin, it's in the cmakelists. It still compiles because dpdk is included by default and also adds zlib.
