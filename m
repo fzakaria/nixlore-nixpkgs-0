@@ -1,41 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] python313Packages.llama-index-core: 0.13.0.post1 -> 0.14.0
-Date: Fri, 12 Sep 2025 19:03:10 +0000
-Message-ID: <442443.patch.943c21243f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] python312Packages.llama-index-graph-stores-nebula: 0.5.0 -> 0.5.1
+Date: Fri, 12 Sep 2025 19:03:11 +0000
+Message-ID: <442443.patch.71c71dfc431c@nixpkgs.nixlore.dev>
 In-Reply-To: <442443@nixpkgs.nixlore.dev>
 References: <442443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442443/commits/943c21243f6fff790fd33d035086e388b140966a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442443/commits/71c71dfc431c9ed6ad4027013f396c35fd0c0974
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/run-llama/llama_index/blob/v0.14.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../llama-index-graph-stores-nebula/default.nix          | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 688c6238544a..5455af02fd68 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -39,7 +39,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-graph-stores-nebula/default.nix b/pkgs/development/python-modules/llama-index-graph-stores-nebula/default.nix
+index f279ad97093f..fb5f330df72f 100644
+--- a/pkgs/development/python-modules/llama-index-graph-stores-nebula/default.nix
++++ b/pkgs/development/python-modules/llama-index-graph-stores-nebula/default.nix
+@@ -2,23 +2,20 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  hatchling,
+   llama-index-core,
+   nebula3-python,
+-  hatchling,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.13.0.post1";
-+  version = "0.14.0";
+   pname = "llama-index-graph-stores-nebula";
+-  version = "0.5.0";
++  version = "0.5.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     tag = "v${version}";
--    hash = "sha256-X4PDvxynQkHOdhDC5Aqwnr3jSF/83VgbFiDD1M9LOoM=";
-+    hash = "sha256-Vr7IaSfNIcjLV45EtzFhCcWm3gap0CzSekeBmzsyGNA=";
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchPypi {
+     pname = "llama_index_graph_stores_nebula";
+     inherit version;
+-    hash = "sha256-BzArWYZIY1SRl1q48wAdAy+mWoId+lNbcsw9LQmmw7Q=";
++    hash = "sha256-XTW6XrAbWx8DZgoEoOL2rP2WNuQqQO+hcCWpQSj98ks=";
    };
  
-   sourceRoot = "${src.name}/${pname}";
+   build-system = [ hatchling ];
