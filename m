@@ -1,106 +1,51 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: docker-runc
-Date: Fri, 12 Sep 2025 12:33:19 +0000
-Message-ID: <442275.c3285112872@nixpkgs.nixlore.dev>
-In-Reply-To: <442275@nixpkgs.nixlore.dev>
-References: <442275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holos: 0.104.2 -> 0.104.3
+Date: Fri, 12 Sep 2025 12:39:31 +0000
+Message-ID: <442311.c3285133099@nixpkgs.nixlore.dev>
+In-Reply-To: <442311@nixpkgs.nixlore.dev>
+References: <442311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442275#issuecomment-3285112872
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442311#issuecomment-3285133099
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bisected the two commits you mentioned:
-```
-      > make: /nix/store/n6gg1zvcmm8q8357dpfkpsnzhc4xcks5-bash-aarch64-unknown-linux-gnu-5.3p3/bin/bash: No such file or directory
-       > go build -trimpath   -tags "seccomp" -ldflags "-X main.gitCommit= -X main.version= " -o runc .
-       > make: /nix/store/n6gg1zvcmm8q8357dpfkpsnzhc4xcks5-bash-aarch64-unknown-linux-gnu-5.3p3/bin/bash: No such file or directory
-       > make: *** [Makefile:77: runc-bin] Error 127
-       For full logs, run:
-         nix log /nix/store/q57vfn5qk5qz2d5d2dma5kj2572b2bgz-docker-runc-aarch64-unknown-linux-gnu-28.3.3.drv
-error (ignored): error: cannot unlink "/tmp/nix-build-liburcu-aarch64-unknown-linux-gnu-0.15.3.drv-1/build/userspace-rcu-0.15.3": Directory not empty
-error: 1 dependencies of derivation '/nix/store/mm7x7p7qdc74jknnmq2lkd61km3hphfk-docker-aarch64-unknown-linux-gnu-28.3.3.drv' failed to build
-❯
-❯ git bisect bad
-e49f1ccdf2ae5a8903d9fb7797fe73bd8de90785 is the first bad commit
-commit e49f1ccdf2ae5a8903d9fb7797fe73bd8de90785 (HEAD)
-Author: Guanran Wang <guanran928@outlook.com>
-Date:   Thu Sep 4 21:46:08 2025 +0800
+## `nixpkgs-review` result
 
-    pocket-id: 1.9.1 -> 1.10.0
-    
-    Changelog: https://github.com/pocket-id/pocket-id/releases/tag/v1.10.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
- pkgs/by-name/po/pocket-id/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-```
-But I doubt this commit is the one introducing the issue.
+Command: `nixpkgs-review pr 442311`
+Commit: [`264cee1319e566edad07b780742e3c56f53064ee`](https://github.com/NixOS/nixpkgs/commit/264cee1319e566edad07b780742e3c56f53064ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/264cee1319e566edad07b780742e3c56f53064ee..pull/442311/head))
+Merge: [`ff459b03d164213b751623259a37fe70c694fe80`](https://github.com/NixOS/nixpkgs/commit/ff459b03d164213b751623259a37fe70c694fe80)
 
-Therefore, I tried to build your first commit:
-```
-❯ git checkout 8eb28adfa3dc4de28e792e3bf49fcf9007ca8ac9
-Note: switching to '8eb28adfa3dc4de28e792e3bf49fcf9007ca8ac9'.
+Logs: https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/17674281354
 
-You are in 'detached HEAD' state. You can look around, make experimental
-changes and commit them, and you can discard any commits you make in this
-state without impacting any branches by switching back to a branch.
+---
+### `x86_64-linux`
 
-If you want to create a new branch to retain commits you create, you may
-do so (now or later) by using -c with the switch command. Example:
+  :white_check_mark: 1 package built:
 
-  git switch -c <new-branch-name>
+- holos
 
-Or undo this operation with:
+---
+### `aarch64-linux`
 
-  git switch -
+  :white_check_mark: 1 package built:
 
-Turn off this advice by setting config variable advice.detachedHead to false
+- holos
 
-HEAD is now at 8eb28adfa3dc windsurf: 1.12.3 -> 1.12.4 (#440215)
-❯
-❯ nix build .#pkgsCross.aarch64-multiplatform.docker
-error: builder for '/nix/store/q57vfn5qk5qz2d5d2dma5kj2572b2bgz-docker-runc-aarch64-unknown-linux-gnu-28.3.3.drv' failed with exit code 2;
-       last 32 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/lmd3dxv11l4ng65gg8wdflma4xyvg3y5-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > Running phase: buildPhase
-       > patching script interpreter paths in .
-       > ./tests/rootless.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./tests/integration/helpers.bash: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./tests/integration/get-images.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./tests/integration/bootstrap-get-images.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./tests/fuzzing/oss_fuzz_build.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./tests/cmd/seccompagent/gen-seccomp-example-cfg.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./script/setup_host_fedora.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./script/seccomp.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./script/release_sign.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./script/release_build.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./script/prepare-cgroup-v2.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./script/keyring_validate.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./script/keyring_addkey.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./script/check-config.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > ./man/md2man-all.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/4bacfs7zrg714ffffbjp57nsvcz6zfkq-bash-5.3p3/bin/bash"
-       > make: /nix/store/n6gg1zvcmm8q8357dpfkpsnzhc4xcks5-bash-aarch64-unknown-linux-gnu-5.3p3/bin/bash: No such file or directory
-       > make: /nix/store/n6gg1zvcmm8q8357dpfkpsnzhc4xcks5-bash-aarch64-unknown-linux-gnu-5.3p3/bin/bash: No such file or directory
-       > make: /nix/store/n6gg1zvcmm8q8357dpfkpsnzhc4xcks5-bash-aarch64-unknown-linux-gnu-5.3p3/bin/bash: No such file or directory
-       > make: /nix/store/n6gg1zvcmm8q8357dpfkpsnzhc4xcks5-bash-aarch64-unknown-linux-gnu-5.3p3/bin/bash: No such file or directory
-       > make: /nix/store/n6gg1zvcmm8q8357dpfkpsnzhc4xcks5-bash-aarch64-unknown-linux-gnu-5.3p3/bin/bash: No such file or directory
-       > go build -trimpath   -tags "seccomp" -ldflags "-X main.gitCommit= -X main.version= " -o runc .
-       > make: /nix/store/n6gg1zvcmm8q8357dpfkpsnzhc4xcks5-bash-aarch64-unknown-linux-gnu-5.3p3/bin/bash: No such file or directory
-       > make: *** [Makefile:77: runc-bin] Error 127
-       For full logs, run:
-         nix log /nix/store/q57vfn5qk5qz2d5d2dma5kj2572b2bgz-docker-runc-aarch64-unknown-linux-gnu-28.3.3.drv
-error (ignored): error: cannot unlink "/tmp/nix-build-docker-containerd-aarch64-unknown-linux-gnu-28.3.3.drv-3/build": Directory not empty
-error: 1 dependencies of derivation '/nix/store/mm7x7p7qdc74jknnmq2lkd61km3hphfk-docker-aarch64-unknown-linux-gnu-28.3.3.drv' failed to build
+---
+### `x86_64-darwin` (sandbox = true)
 
-nixpkgs [w a | (empty) (no description) r-updates*] took 14s 
-❯ 
-```
-I guess the commit you mentioned is not a good commit.
+  :white_check_mark: 1 package built:
+
+- holos
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- holos
