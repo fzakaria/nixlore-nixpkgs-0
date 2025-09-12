@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers: add `mikatammi` AND add mikatammi as a maintainer to botan-bindings and botan-low
-Date: Fri, 12 Sep 2025 15:35:04 +0000
-Message-ID: <442357.c3285752229@nixpkgs.nixlore.dev>
-In-Reply-To: <442357@nixpkgs.nixlore.dev>
-References: <442357@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: docker-runc
+Date: Fri, 12 Sep 2025 15:35:57 +0000
+Message-ID: <442275.c3285756652@nixpkgs.nixlore.dev>
+In-Reply-To: <442275@nixpkgs.nixlore.dev>
+References: <442275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442357#issuecomment-3285752229
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442275#issuecomment-3285756652
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sweet, thank you for stepping up as a maintainer!
+thanks, Alex. I start to wonder if this is now pulled in based on a new dependency based on the timeline of the introduced issue. can investigate further. 
+
+Thanks, @drupol, for taking the time and effort to investigate.
