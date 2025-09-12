@@ -1,15 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opencpn
-Date: Thu, 11 Sep 2025 23:57:41 +0000
-Message-ID: <441162.closed.1757635061@nixpkgs.nixlore.dev>
-In-Reply-To: <441162@nixpkgs.nixlore.dev>
-References: <441162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lxd: remove packages and modules
+Date: Fri, 12 Sep 2025 01:16:06 +0000
+Message-ID: <441370.rc2342708339@nixpkgs.nixlore.dev>
+In-Reply-To: <441370.patch.ec17e680af31@nixpkgs.nixlore.dev>
+References: <441370@nixpkgs.nixlore.dev> <441370.patch.ec17e680af31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441162
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441370#discussion_r2342708339
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+> @@ -1,283 +0,0 @@
+> -# Systemd services for lxd.
+
+The removed modules should be added to `rename.nix`.
