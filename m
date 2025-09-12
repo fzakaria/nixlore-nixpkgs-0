@@ -1,15 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python.buildEnv: fix venv creation
-Date: Fri, 12 Sep 2025 18:31:00 +0000
-Message-ID: <442206.closed.1757701860@nixpkgs.nixlore.dev>
-In-Reply-To: <442206@nixpkgs.nixlore.dev>
-References: <442206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmsx: patch view operator for gcc14+
+Date: Fri, 12 Sep 2025 18:32:01 +0000
+Message-ID: <442333.c3286424011@nixpkgs.nixlore.dev>
+In-Reply-To: <442333@nixpkgs.nixlore.dev>
+References: <442333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442206
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442333#issuecomment-3286424011
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Or just use the patch here: https://aur.archlinux.org/cgit/aur.git/tree/fix_view_operator.patch?h=openmsx
