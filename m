@@ -1,20 +1,23 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
+Subject: [PATCH 0/1] lib/*: fix docs to use "returns" instead of "return"
 Date: Fri, 12 Sep 2025 14:23:15 +0000
-Message-ID: <442387@nixpkgs.nixlore.dev>
+Message-ID: <442388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442388
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+same as in my last MR #413036 the mistake is done in several places.
+
+- https://github.com/NixOS/nixpkgs/pull/413036#discussion_r2337060300
+
 ## Things done
-Using #413036 
 
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -50,5 +53,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/442387
-base-commit: 2de6ce380fa40066dff65f98fc6aeaa40c1863fb
+GitHub: https://github.com/NixOS/nixpkgs/pull/442388
+base-commit: 098982b6eca9b809cc2f583e733338f5a36b3ad8
