@@ -1,27 +1,36 @@
-From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crow-translate: 3.1.0 -> 4.0.2
-Date: Fri, 12 Sep 2025 19:49:15 +0000
-Message-ID: <441512.rc2345280979@nixpkgs.nixlore.dev>
-In-Reply-To: <441512.rc2344162180@nixpkgs.nixlore.dev>
-References: <441512@nixpkgs.nixlore.dev> <441512.rc2344162180@nixpkgs.nixlore.dev>
+Date: Fri, 12 Sep 2025 19:53:18 +0000
+Message-ID: <441512.rc2345296807@nixpkgs.nixlore.dev>
+In-Reply-To: <441512.patch.c158b6865ff5@nixpkgs.nixlore.dev>
+References: <441512@nixpkgs.nixlore.dev> <441512.patch.c158b6865ff5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2345280979
-X-GitHub-Login: pillowtrucker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2345296807
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/cr/crow-translate/package.nix b/pkgs/by-name/cr/crow-translate/package.nix
-> @@ -5,65 +5,86 @@
+> @@ -5,59 +5,64 @@
 > [...]
->      gst-plugins-good
->      gst-plugins-bad
-> +    gst-libav
->    ]);
+> +    (lib.cmakeBool "WITH_PIPER_TTS" withPiper)
+> +  ];
 > +  postInstall = ''
+> +    grep -v "X-KDE-Shortcuts" $out/share/applications/org.kde.CrowTranslate.desktop > $out/share/applications/org.kde.CrowTranslate-Dev.desktop
+> +    substituteInPlace $out/share/applications/org.kde.CrowTranslate-Dev.desktop \
+> +      --replace 'Exec=crow' "Exec=/home/wrath/crow-flake/crow-translate/build-debug/crow"
 > +    substituteInPlace $out/share/applications/org.kde.CrowTranslate.desktop \
 > +      --replace 'Exec=crow' "Exec=$out/bin/crow"
-> +  '';
 
-It works through the fallback mechanism via the interactive endpoint, but this way we don't get any information about the screen it was actually taken on so we can't adjust dpi calculations, so it's highly discouraged. I wish there was a better way to do this, but this is "simple" on any other distribution where all the desktop files are in one location and writable. I don't think it's a high priority for the kwin guys to add another mechanism for authorization.
+I think you didn't mean to include the dev desktop file, right? Also, could you please add a comment clarifying why we need to do this? that way it's less likely this will be removed by mistake.
+
+```suggestion
+  postInstall = ''
+    substituteInPlace $out/share/applications/org.kde.CrowTranslate.desktop \
+      --replace-fail 'Exec=crow' "Exec=$out/bin/crow"
+  '';
+```
+
+**PS:** you should use `--replace-fail` instead of `--replace`, as the former is more robust in ensuring that changes are made.
