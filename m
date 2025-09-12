@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromSavannah: deprecate
-Date: Thu, 11 Sep 2025 23:42:59 +0000
-Message-ID: <435964.c3282987723@nixpkgs.nixlore.dev>
-In-Reply-To: <435964@nixpkgs.nixlore.dev>
-References: <435964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd-discord-rpc: 1.8.1 -> 1.9.0
+Date: Fri, 12 Sep 2025 10:38:35 +0000
+Message-ID: <435742.merged.1757673515@nixpkgs.nixlore.dev>
+In-Reply-To: <435742@nixpkgs.nixlore.dev>
+References: <435742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435964#issuecomment-3282987723
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435742
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron @jian-lin The dependent changes have all been merged into nixpkgs and CI no longer fails here. I'm ready to discuss how to implement the deprecation.
+Merged into master as bcff50c0aee61b3f5810ac0685022bd574ee5dc5.
