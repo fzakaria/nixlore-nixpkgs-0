@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shogihome: 1.24.3 -> 1.25.0
-Date: Fri, 12 Sep 2025 08:04:07 +0000
-Message-ID: <442295.patch.9417decd4fe5@nixpkgs.nixlore.dev>
-In-Reply-To: <442295@nixpkgs.nixlore.dev>
-References: <442295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gittuf: 0.11.0 -> 0.12.0
+Date: Fri, 12 Sep 2025 08:04:42 +0000
+Message-ID: <442289.c3284210506@nixpkgs.nixlore.dev>
+In-Reply-To: <442289@nixpkgs.nixlore.dev>
+References: <442289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442295/commits/9417decd4fe5efbaf187e18c2adb3e4961d32f45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442289#issuecomment-3284210506
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shogihome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
-index 7e85e0a67fc6..9bb9999e0216 100644
---- a/pkgs/by-name/sh/shogihome/package.nix
-+++ b/pkgs/by-name/sh/shogihome/package.nix
-@@ -22,16 +22,16 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "shogihome";
--  version = "1.24.3";
-+  version = "1.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "sunfish-shogi";
-     repo = "shogihome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-q0d+SKCLtT/gv9mrx0o8qIdWYVwNM2x8/LfRsG4J4rw=";
-+    hash = "sha256-Qa8ykN514Moc/PpBhD/X+mzfclQPp3yiriwTJCtmMA8=";
-   };
- 
--  npmDepsHash = "sha256-mCECqh2iRVD4lsCWYdf15VMuaH8dqpDfWWs/6q4H6Lo=";
-+  npmDepsHash = "sha256-rcrj3dG96oNbmp3cXw1qRJPi1SZdBcG9paAShSfb/0E=";
- 
-   postPatch = ''
-     substituteInPlace package.json \
+@NixOS/nixpkgs-merge-bot merge
