@@ -1,52 +1,25 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/cmake: document cmakeBuildType
-Date: Fri, 12 Sep 2025 10:43:46 +0000
-Message-ID: <442334.patch.b81f3da181ac@nixpkgs.nixlore.dev>
-In-Reply-To: <442334@nixpkgs.nixlore.dev>
-References: <442334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: stackage LTS 24.7 -> LTS 24.9
+Date: Fri, 12 Sep 2025 10:44:38 +0000
+Message-ID: <442136.rc2343818903@nixpkgs.nixlore.dev>
+In-Reply-To: <442136.rc2342313218@nixpkgs.nixlore.dev>
+References: <442136@nixpkgs.nixlore.dev> <442136.rc2342313218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442334/commits/b81f3da181ac2ea47efbd75f1b5bec03a9d0449f
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442136#discussion_r2343818903
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/hooks/cmake.section.md | 8 ++++++++
- doc/redirects.json         | 3 +++
- 2 files changed, 11 insertions(+)
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+> @@ -76,8 +76,8 @@ in
+>    # Upgrade to accommodate new core library versions, where the authors have
+>    # already made the relevant changes.
+>  
+> -  # 2025-08-10: Tests fail, but fix is not released yet https://github.com/clash-lang/ghc-typelits-natnormalise/issues/89
+> -  ghc-typelits-natnormalise = doDistribute (doJailbreak self.ghc-typelits-natnormalise_0_7_12);
+> +  # 2025-09-11: Tests fail, were fixed in 0.7.12, but Stackage is still at 0.7.10.
+> +  ghc-typelits-natnormalise = doDistribute self.ghc-typelits-natnormalise_0_8_0;
 
-diff --git a/doc/hooks/cmake.section.md b/doc/hooks/cmake.section.md
-index 427a03a73986..afaa5b21bcf1 100644
---- a/doc/hooks/cmake.section.md
-+++ b/doc/hooks/cmake.section.md
-@@ -30,6 +30,14 @@ This setting has no tangible effect when running the build in a sandboxed deriva
- 
- The default value is `build`.
- 
-+#### `cmakeBuildType` {#cmake-build-type}
-+
-+Build type of cmake output.
-+
-+Internally populates the `CMAKE_BUILD_TYPE` cmake flag.
-+
-+The default value is `Release`.
-+
- #### `dontUseCmakeConfigure` {#dont-use-cmake-configure}
- 
- When set to true, don't use the predefined `cmakeConfigurePhase`.
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 0442248c3e3e..ee5554d17073 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -2336,6 +2336,9 @@
-   "cmake-build-dir": [
-     "index.html#cmake-build-dir"
-   ],
-+  "cmake-build-type": [
-+    "index.html#cmake-build-type"
-+  ],
-   "dont-use-cmake-configure": [
-     "index.html#dont-use-cmake-configure"
-   ],
+Looks like it. Don't think upgrading all of those to their 0.8.0 versions beyond stackage is worth it yet.
