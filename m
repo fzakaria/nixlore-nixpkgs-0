@@ -1,33 +1,39 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] ovn: skip unstable tests
-Date: Fri, 12 Sep 2025 02:25:56 +0000
-Message-ID: <442257.patch.468cd45f7254@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] ovn: remove explicit gnused check dependency
+Date: Fri, 12 Sep 2025 02:25:57 +0000
+Message-ID: <442257.patch.3fdb462a11c7@nixpkgs.nixlore.dev>
 In-Reply-To: <442257@nixpkgs.nixlore.dev>
 References: <442257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442257/commits/468cd45f7254f4f046e35228cffae677d818bf82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442257/commits/3fdb462a11c7a34f885ef7081898f4e31a1d9fd9
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's part of stdenv.
 ---
- pkgs/by-name/ov/ovn/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/ov/ovn/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/by-name/ov/ovn/package.nix b/pkgs/by-name/ov/ovn/package.nix
-index 8624371c1ea1..bf08bb388996 100644
+index bf08bb388996..f75291ab4fe0 100644
 --- a/pkgs/by-name/ov/ovn/package.nix
 +++ b/pkgs/by-name/ov/ovn/package.nix
-@@ -102,6 +102,10 @@ stdenv.mkDerivation rec {
-     sed -i '/chown -R $INSTALL_USER:$INSTALL_GROUP $ovn_etcdir/d' $out/share/ovn/scripts/ovn-ctl
-   '';
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   autoreconfHook,
+-  gnused,
+   libbpf,
+   libcap_ng,
+   nix-update-script,
+@@ -78,7 +77,6 @@ stdenv.mkDerivation rec {
+   doCheck = true;
  
-+  env = {
-+    SKIP_UNSTABLE = "yes";
-+  };
-+
-   # https://docs.ovn.org/en/latest/topics/testing.html
-   preCheck = ''
-     export TESTSUITEFLAGS="-j$NIX_BUILD_CORES"
+   nativeCheckInputs = [
+-    gnused
+     procps
+   ];
+ 
