@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/55] lomiri.deviceinfo: 0.2.3 -> 0.2.4
-Date: Fri, 12 Sep 2025 07:46:22 +0000
-Message-ID: <442290.patch.dcbbd446b8fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/55] tbb_202{1,2}: add patch to fix powerpc-linux build
+Date: Fri, 12 Sep 2025 07:46:23 +0000
+Message-ID: <442290.patch.4e47386754cd@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/dcbbd446b8fe3d1faa6b56635e30283b5c340225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/4e47386754cda7cbd120e3cc725cadfc51313942
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/development/deviceinfo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tb/tbb_2021/package.nix | 5 +++++
+ pkgs/by-name/tb/tbb_2022/package.nix | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/desktops/lomiri/development/deviceinfo/default.nix b/pkgs/desktops/lomiri/development/deviceinfo/default.nix
-index 22e0b24f416d..aaaeb88e4020 100644
---- a/pkgs/desktops/lomiri/development/deviceinfo/default.nix
-+++ b/pkgs/desktops/lomiri/development/deviceinfo/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/tb/tbb_2021/package.nix b/pkgs/by-name/tb/tbb_2021/package.nix
+index d20f88c6681a..6b6b57cda145 100644
+--- a/pkgs/by-name/tb/tbb_2021/package.nix
++++ b/pkgs/by-name/tb/tbb_2021/package.nix
+@@ -40,6 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://patch-diff.githubusercontent.com/raw/uxlfoundation/oneTBB/pull/1696.patch";
+       hash = "sha256-yjX2FkOK8bz29a/XSA7qXgQw9lxzx8VIgEBREW32NN4=";
+     })
++    # Fix 32-bit PowerPC build
++    (fetchpatch {
++      url = "https://github.com/uxlfoundation/oneTBB/pull/987/commits/c828ae47b8f4bea7736d2f9d05460e2b529c9d7d.patch";
++      hash = "sha256-faNiVdHRIkmavufDHQQ8vHppvdahZ7yhJVL3bOwNTFg=";
++    })
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deviceinfo";
--  version = "0.2.3";
-+  version = "0.2.4";
+   patchFlags = [
+diff --git a/pkgs/by-name/tb/tbb_2022/package.nix b/pkgs/by-name/tb/tbb_2022/package.nix
+index 66b8c9d4a0f0..af24d66d1fde 100644
+--- a/pkgs/by-name/tb/tbb_2022/package.nix
++++ b/pkgs/by-name/tb/tbb_2022/package.nix
+@@ -40,6 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://patch-diff.githubusercontent.com/raw/uxlfoundation/oneTBB/pull/1696.patch";
+       hash = "sha256-yjX2FkOK8bz29a/XSA7qXgQw9lxzx8VIgEBREW32NN4=";
+     })
++    # Fix 32-bit PowerPC build
++    (fetchpatch {
++      url = "https://github.com/uxlfoundation/oneTBB/pull/987/commits/c828ae47b8f4bea7736d2f9d05460e2b529c9d7d.patch";
++      hash = "sha256-faNiVdHRIkmavufDHQQ8vHppvdahZ7yhJVL3bOwNTFg=";
++    })
+   ];
  
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/deviceinfo";
-     rev = finalAttrs.version;
--    hash = "sha256-Tc/jbiEoekudfy9Si6Jy51wYue6cqlMigpDHJtFl64I=";
-+    hash = "sha256-eZQyTRhMRobufPk5AcTY8G718T+/e3teFtqV5kGspxw=";
-   };
- 
-   outputs = [
+   # Fix build with modern gcc
