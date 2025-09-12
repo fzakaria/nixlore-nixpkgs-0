@@ -1,689 +1,543 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libtorch-bin: migrate to by-name
-Date: Fri, 12 Sep 2025 14:20:59 +0000
-Message-ID: <442386.patch.8c94cc467b0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] {dropbox,dropbox-cli}: migrate to by-name
+Date: Fri, 12 Sep 2025 14:21:00 +0000
+Message-ID: <442386.patch.326eed840bcb@nixpkgs.nixlore.dev>
 In-Reply-To: <442386@nixpkgs.nixlore.dev>
 References: <442386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442386/commits/8c94cc467b0fd30a6b676bbac329557b2706e2ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442386/commits/326eed840bcb6baeb84ced65f68a327a181088d6
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/li/libtorch-bin/binary-hashes.nix |  20 +++
- pkgs/by-name/li/libtorch-bin/package.nix      | 134 ++++++++++++++++++
- pkgs/by-name/li/libtorch-bin/prefetch.sh      |  38 +++++
- .../li/libtorch-bin/test/CMakeLists.txt       |   5 +
- pkgs/by-name/li/libtorch-bin/test/default.nix |  64 +++++++++
- pkgs/by-name/li/libtorch-bin/test/test.cpp    |  20 +++
- .../libraries/science/math/libtorch/bin.nix   | 134 ------------------
- .../science/math/libtorch/binary-hashes.nix   |  20 ---
- .../science/math/libtorch/prefetch.sh         |  38 -----
- .../science/math/libtorch/test/CMakeLists.txt |   5 -
- .../science/math/libtorch/test/default.nix    |  64 ---------
- .../science/math/libtorch/test/test.cpp       |  20 ---
- pkgs/top-level/all-packages.nix               |   2 -
- 13 files changed, 281 insertions(+), 283 deletions(-)
- create mode 100644 pkgs/by-name/li/libtorch-bin/binary-hashes.nix
- create mode 100644 pkgs/by-name/li/libtorch-bin/package.nix
- create mode 100755 pkgs/by-name/li/libtorch-bin/prefetch.sh
- create mode 100644 pkgs/by-name/li/libtorch-bin/test/CMakeLists.txt
- create mode 100644 pkgs/by-name/li/libtorch-bin/test/default.nix
- create mode 100644 pkgs/by-name/li/libtorch-bin/test/test.cpp
- delete mode 100644 pkgs/development/libraries/science/math/libtorch/bin.nix
- delete mode 100644 pkgs/development/libraries/science/math/libtorch/binary-hashes.nix
- delete mode 100755 pkgs/development/libraries/science/math/libtorch/prefetch.sh
- delete mode 100644 pkgs/development/libraries/science/math/libtorch/test/CMakeLists.txt
- delete mode 100644 pkgs/development/libraries/science/math/libtorch/test/default.nix
- delete mode 100644 pkgs/development/libraries/science/math/libtorch/test/test.cpp
+ pkgs/applications/networking/dropbox/cli.nix  |  82 -----------
+ .../networking/dropbox/default.nix            | 138 ------------------
+ .../networking/dropbox/fix-cli-paths.patch    |  11 --
+ .../dr/dropbox-cli/fix-cli-paths.patch        |  11 ++
+ pkgs/by-name/dr/dropbox-cli/package.nix       |  82 +++++++++++
+ pkgs/by-name/dr/dropbox/package.nix           | 138 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   4 -
+ 7 files changed, 231 insertions(+), 235 deletions(-)
+ delete mode 100644 pkgs/applications/networking/dropbox/cli.nix
+ delete mode 100644 pkgs/applications/networking/dropbox/default.nix
+ delete mode 100644 pkgs/applications/networking/dropbox/fix-cli-paths.patch
+ create mode 100644 pkgs/by-name/dr/dropbox-cli/fix-cli-paths.patch
+ create mode 100644 pkgs/by-name/dr/dropbox-cli/package.nix
+ create mode 100644 pkgs/by-name/dr/dropbox/package.nix
 
-diff --git a/pkgs/by-name/li/libtorch-bin/binary-hashes.nix b/pkgs/by-name/li/libtorch-bin/binary-hashes.nix
-new file mode 100644
-index 000000000000..94b37ea729a6
---- /dev/null
-+++ b/pkgs/by-name/li/libtorch-bin/binary-hashes.nix
-@@ -0,0 +1,20 @@
-+version:
-+builtins.getAttr version {
-+  "2.9.0" = {
-+    aarch64-darwin-cpu = {
-+      name = "libtorch-macos-arm64-2.9.0.zip";
-+      url = "https://download.pytorch.org/libtorch/cpu/libtorch-macos-arm64-2.9.0.zip";
-+      hash = "sha256-inwzvGPPKK6KVBoMijpXVKV+V3QcmQbBhYdFlZbZ/ho=";
-+    };
-+    x86_64-linux-cpu = {
-+      name = "libtorch-shared-with-deps-2.9.0-cpu.zip";
-+      url = "https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.9.0%2Bcpu.zip";
-+      hash = "sha256-GrfTahXLCOeMQD07+yEU4K6WCbmQMjv0GXc+EMS95e0=";
-+    };
-+    x86_64-linux-cuda = {
-+      name = "libtorch-shared-with-deps-2.9.0-cu130.zip";
-+      url = "https://download.pytorch.org/libtorch/cu130/libtorch-shared-with-deps-2.9.0%2Bcu130.zip";
-+      hash = "sha256-u8l7JIy2rdk6nxv6UxNmFcfOVcpjvZnIEr5CczVNRDQ=";
-+    };
-+  };
-+}
-diff --git a/pkgs/by-name/li/libtorch-bin/package.nix b/pkgs/by-name/li/libtorch-bin/package.nix
-new file mode 100644
-index 000000000000..f0b5a08af427
---- /dev/null
-+++ b/pkgs/by-name/li/libtorch-bin/package.nix
-@@ -0,0 +1,134 @@
-+{
-+  callPackage,
-+  stdenv,
-+  fetchzip,
-+  lib,
-+  llvmPackages,
-+  config,
-+
-+  autoAddDriverRunpath,
-+  autoPatchelfHook,
-+  patchelf,
-+  fixDarwinDylibNames,
-+
-+  cudaSupport ? config.cudaSupport,
-+  cudaPackages_13,
-+  libz,
-+}:
-+
-+let
-+  # The binary libtorch distribution statically links the CUDA
-+  # toolkit. This means that we do not need to provide CUDA to
-+  # this derivation. However, we should ensure on version bumps
-+  # that the CUDA toolkit for `passthru.tests` is still
-+  # up-to-date.
-+  version = "2.9.0";
-+  device = if cudaSupport then "cuda" else "cpu";
-+  srcs = import ./binary-hashes.nix version;
-+  unavailable = throw "libtorch is not available for this platform";
-+in
-+stdenv.mkDerivation {
-+  inherit version;
-+  pname = "libtorch";
-+
-+  src = fetchzip srcs."${stdenv.hostPlatform.system}-${device}" or unavailable;
-+
-+  nativeBuildInputs =
-+    if stdenv.hostPlatform.isDarwin then
-+      [ fixDarwinDylibNames ]
-+    else
-+      [
-+        patchelf
-+        autoPatchelfHook
-+      ]
-+      ++ lib.optionals cudaSupport [ autoAddDriverRunpath ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+  dontStrip = true;
-+
-+  installPhase = ''
-+    # Copy headers and CMake files.
-+    mkdir -p $dev
-+    cp -r include $dev
-+    cp -r share $dev
-+
-+    install -Dm755 -t $out/lib lib/*${stdenv.hostPlatform.extensions.sharedLibrary}*
-+
-+    # We do not care about Java support...
-+    rm -f $out/lib/lib*jni* 2> /dev/null || true
-+
-+    # Fix up library paths for split outputs
-+    substituteInPlace $dev/share/cmake/Torch/TorchConfig.cmake \
-+      --replace \''${TORCH_INSTALL_PREFIX}/lib "$out/lib" \
-+
-+    substituteInPlace \
-+      $dev/share/cmake/Caffe2/Caffe2Targets-release.cmake \
-+      --replace \''${_IMPORT_PREFIX}/lib "$out/lib" \
-+  '';
-+
-+  postFixup =
-+    let
-+      rpath = lib.makeLibraryPath (
-+        [ stdenv.cc.cc ]
-+        ++ lib.optionals cudaSupport [
-+          cudaPackages_13.cuda_cudart # libcuda.so
-+          cudaPackages_13.libcufft
-+          cudaPackages_13.libcurand
-+          cudaPackages_13.libcusolver
-+          cudaPackages_13.libcusparse
-+          libz
-+        ]
-+      );
-+    in
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      find $out/lib -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
-+        echo "setting rpath for $lib..."
-+        patchelf --set-rpath "${rpath}:$out/lib" "$lib"
-+        ${lib.optionalString cudaSupport ''
-+          addDriverRunpath "$lib"
-+        ''}
-+      done
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      for f in $out/lib/*.dylib; do
-+          otool -L $f
-+      done
-+      for f in $out/lib/*.dylib; do
-+        if otool -L $f | grep "@rpath/libomp.dylib" >& /dev/null; then
-+          install_name_tool -change "@rpath/libomp.dylib" ${llvmPackages.openmp}/lib/libomp.dylib $f
-+        fi
-+        install_name_tool -id $out/lib/$(basename $f) $f || true
-+        for rpath in $(otool -L $f | grep rpath | awk '{print $1}');do
-+          install_name_tool -change $rpath $out/lib/$(basename $rpath) $f
-+        done
-+      done
-+      for f in $out/lib/*.dylib; do
-+          otool -L $f
-+      done
-+    '';
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  passthru.tests.cmake = callPackage ./test {
-+    inherit cudaSupport;
-+  };
-+
-+  meta = {
-+    description = "C++ API of the PyTorch machine learning framework";
-+    homepage = "https://pytorch.org/";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    # Includes CUDA and Intel MKL, but redistributions of the binary are not limited.
-+    # https://docs.nvidia.com/cuda/eula/index.html
-+    # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ junjihashimoto ];
-+    platforms = [
-+      "aarch64-darwin"
-+      "x86_64-linux"
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/li/libtorch-bin/prefetch.sh b/pkgs/by-name/li/libtorch-bin/prefetch.sh
-new file mode 100755
-index 000000000000..9b64e2541396
---- /dev/null
-+++ b/pkgs/by-name/li/libtorch-bin/prefetch.sh
-@@ -0,0 +1,38 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p nix-prefetch-scripts
-+
-+set -eou pipefail
-+
-+version=$1
-+
-+bucket="https://download.pytorch.org/libtorch"
-+CUDA_VERSION=cu130
-+
-+url_and_key_list=(
-+  "aarch64-darwin-cpu $bucket/cpu/libtorch-macos-arm64-${version}.zip libtorch-macos-arm64-${version}.zip"
-+  "x86_64-linux-cpu $bucket/cpu/libtorch-shared-with-deps-${version}%2Bcpu.zip libtorch-shared-with-deps-${version}-cpu.zip"
-+  "x86_64-linux-cuda $bucket/${CUDA_VERSION}/libtorch-shared-with-deps-${version}%2B${CUDA_VERSION}.zip libtorch-shared-with-deps-${version}-${CUDA_VERSION}.zip"
-+)
-+
-+hashfile="binary-hashes-$version.nix"
-+echo "  \"$version\" = {" >> $hashfile
-+
-+for url_and_key in "${url_and_key_list[@]}"; do
-+  key=$(echo "$url_and_key" | cut -d' ' -f1)
-+  url=$(echo "$url_and_key" | cut -d' ' -f2)
-+  name=$(echo "$url_and_key" | cut -d' ' -f3)
-+
-+  echo "prefetching ${url}..."
-+  hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 $(nix-prefetch-url --unpack "$url" --name "$name"))
-+
-+  echo "    $key = {" >> $hashfile
-+  echo "      name = \"$name\";" >> $hashfile
-+  echo "      url = \"$url\";" >> $hashfile
-+  echo "      hash = \"$hash\";" >> $hashfile
-+  echo "    };" >> $hashfile
-+
-+  echo
-+done
-+
-+echo "  };" >> $hashfile
-+echo "done."
-diff --git a/pkgs/by-name/li/libtorch-bin/test/CMakeLists.txt b/pkgs/by-name/li/libtorch-bin/test/CMakeLists.txt
-new file mode 100644
-index 000000000000..4e96704a4c17
---- /dev/null
-+++ b/pkgs/by-name/li/libtorch-bin/test/CMakeLists.txt
-@@ -0,0 +1,5 @@
-+cmake_minimum_required(VERSION 3.0)
-+find_package(Torch REQUIRED)
-+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${TORCH_CXX_FLAGS}")
-+add_executable(test test.cpp)
-+target_link_libraries(test "${TORCH_LIBRARIES}")
-diff --git a/pkgs/by-name/li/libtorch-bin/test/default.nix b/pkgs/by-name/li/libtorch-bin/test/default.nix
-new file mode 100644
-index 000000000000..01ae0e7d2c97
---- /dev/null
-+++ b/pkgs/by-name/li/libtorch-bin/test/default.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  stdenv,
-+  cmake,
-+  libtorch-bin,
-+  linkFarm,
-+  symlinkJoin,
-+
-+  cudaSupport,
-+  cudaPackages ? { },
-+}:
-+let
-+  inherit (cudaPackages) cudatoolkit cudnn;
-+
-+  cudatoolkit_joined = symlinkJoin {
-+    name = "${cudatoolkit.name}-unsplit";
-+    paths = [
-+      cudatoolkit.out
-+      cudatoolkit.lib
-+    ];
-+  };
-+
-+  # We do not have access to /run/opengl-driver/lib in the sandbox,
-+  # so use a stub instead.
-+  cudaStub = linkFarm "cuda-stub" [
-+    {
-+      name = "libcuda.so.1";
-+      path = "${cudatoolkit}/lib/stubs/libcuda.so";
-+    }
-+  ];
-+
-+in
-+stdenv.mkDerivation {
-+  pname = "libtorch-test";
-+  version = libtorch-bin.version;
-+
-+  src = lib.fileset.toSource {
-+    root = ./.;
-+    fileset = lib.fileset.unions [
-+      ./CMakeLists.txt
-+      ./test.cpp
-+    ];
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ libtorch-bin ] ++ lib.optionals cudaSupport [ cudnn ];
-+
-+  cmakeFlags = lib.optionals cudaSupport [ "-DCUDA_TOOLKIT_ROOT_DIR=${cudatoolkit_joined}" ];
-+
-+  doCheck = true;
-+
-+  installPhase = ''
-+    touch $out
-+  '';
-+
-+  checkPhase =
-+    lib.optionalString cudaSupport ''
-+      LD_LIBRARY_PATH=${cudaStub}''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH \
-+    ''
-+    + ''
-+      ./test
-+    '';
-+}
-diff --git a/pkgs/by-name/li/libtorch-bin/test/test.cpp b/pkgs/by-name/li/libtorch-bin/test/test.cpp
-new file mode 100644
-index 000000000000..ca238fba521d
---- /dev/null
-+++ b/pkgs/by-name/li/libtorch-bin/test/test.cpp
-@@ -0,0 +1,20 @@
-+#undef NDEBUG
-+#include <cassert>
-+
-+#include <iostream>
-+
-+#include <torch/torch.h>
-+
-+int main() {
-+  torch::Tensor tensor = torch::eye(3);
-+
-+  float checkData[] = {
-+    1, 0, 0,
-+    0, 1, 0,
-+    0, 0, 1
-+  };
-+
-+  torch::Tensor check = torch::from_blob(checkData, {3, 3});
-+
-+  assert(tensor.allclose(check));
-+}
-diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
+diff --git a/pkgs/applications/networking/dropbox/cli.nix b/pkgs/applications/networking/dropbox/cli.nix
 deleted file mode 100644
-index f0b5a08af427..000000000000
---- a/pkgs/development/libraries/science/math/libtorch/bin.nix
+index a166110a5e34..000000000000
+--- a/pkgs/applications/networking/dropbox/cli.nix
 +++ /dev/null
-@@ -1,134 +0,0 @@
+@@ -1,82 +0,0 @@
 -{
--  callPackage,
--  stdenv,
--  fetchzip,
 -  lib,
--  llvmPackages,
--  config,
--
--  autoAddDriverRunpath,
--  autoPatchelfHook,
--  patchelf,
--  fixDarwinDylibNames,
--
--  cudaSupport ? config.cudaSupport,
--  cudaPackages_13,
--  libz,
+-  stdenv,
+-  replaceVars,
+-  autoreconfHook,
+-  pkg-config,
+-  fetchurl,
+-  python3,
+-  dropbox,
+-  gtk4,
+-  nautilus,
+-  gdk-pixbuf,
+-  gobject-introspection,
 -}:
 -
 -let
--  # The binary libtorch distribution statically links the CUDA
--  # toolkit. This means that we do not need to provide CUDA to
--  # this derivation. However, we should ensure on version bumps
--  # that the CUDA toolkit for `passthru.tests` is still
--  # up-to-date.
--  version = "2.9.0";
--  device = if cudaSupport then "cuda" else "cpu";
--  srcs = import ./binary-hashes.nix version;
--  unavailable = throw "libtorch is not available for this platform";
+-  version = "2024.04.17";
+-  dropboxd = "${dropbox}/bin/dropbox";
 -in
 -stdenv.mkDerivation {
+-  pname = "dropbox-cli";
 -  inherit version;
--  pname = "libtorch";
--
--  src = fetchzip srcs."${stdenv.hostPlatform.system}-${device}" or unavailable;
--
--  nativeBuildInputs =
--    if stdenv.hostPlatform.isDarwin then
--      [ fixDarwinDylibNames ]
--    else
--      [
--        patchelf
--        autoPatchelfHook
--      ]
--      ++ lib.optionals cudaSupport [ autoAddDriverRunpath ];
--
--  dontBuild = true;
--  dontConfigure = true;
--  dontStrip = true;
--
--  installPhase = ''
--    # Copy headers and CMake files.
--    mkdir -p $dev
--    cp -r include $dev
--    cp -r share $dev
--
--    install -Dm755 -t $out/lib lib/*${stdenv.hostPlatform.extensions.sharedLibrary}*
--
--    # We do not care about Java support...
--    rm -f $out/lib/lib*jni* 2> /dev/null || true
--
--    # Fix up library paths for split outputs
--    substituteInPlace $dev/share/cmake/Torch/TorchConfig.cmake \
--      --replace \''${TORCH_INSTALL_PREFIX}/lib "$out/lib" \
--
--    substituteInPlace \
--      $dev/share/cmake/Caffe2/Caffe2Targets-release.cmake \
--      --replace \''${_IMPORT_PREFIX}/lib "$out/lib" \
--  '';
--
--  postFixup =
--    let
--      rpath = lib.makeLibraryPath (
--        [ stdenv.cc.cc ]
--        ++ lib.optionals cudaSupport [
--          cudaPackages_13.cuda_cudart # libcuda.so
--          cudaPackages_13.libcufft
--          cudaPackages_13.libcurand
--          cudaPackages_13.libcusolver
--          cudaPackages_13.libcusparse
--          libz
--        ]
--      );
--    in
--    lib.optionalString stdenv.hostPlatform.isLinux ''
--      find $out/lib -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
--        echo "setting rpath for $lib..."
--        patchelf --set-rpath "${rpath}:$out/lib" "$lib"
--        ${lib.optionalString cudaSupport ''
--          addDriverRunpath "$lib"
--        ''}
--      done
--    ''
--    + lib.optionalString stdenv.hostPlatform.isDarwin ''
--      for f in $out/lib/*.dylib; do
--          otool -L $f
--      done
--      for f in $out/lib/*.dylib; do
--        if otool -L $f | grep "@rpath/libomp.dylib" >& /dev/null; then
--          install_name_tool -change "@rpath/libomp.dylib" ${llvmPackages.openmp}/lib/libomp.dylib $f
--        fi
--        install_name_tool -id $out/lib/$(basename $f) $f || true
--        for rpath in $(otool -L $f | grep rpath | awk '{print $1}');do
--          install_name_tool -change $rpath $out/lib/$(basename $rpath) $f
--        done
--      done
--      for f in $out/lib/*.dylib; do
--          otool -L $f
--      done
--    '';
 -
 -  outputs = [
 -    "out"
--    "dev"
+-    "nautilusExtension"
 -  ];
 -
--  passthru.tests.cmake = callPackage ./test {
--    inherit cudaSupport;
+-  src = fetchurl {
+-    url = "https://linux.dropbox.com/packages/nautilus-dropbox-${version}.tar.bz2";
+-    hash = "sha256-pqCYzxaqR0f0CBaseT1Z436K47cIDQswYR1sK4Zj8sE=";
 -  };
+-
+-  strictDeps = true;
+-
+-  patches = [
+-    (replaceVars ./fix-cli-paths.patch {
+-      inherit dropboxd;
+-      # patch context
+-      DESKTOP_FILE_DIR = null;
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    gobject-introspection
+-    gdk-pixbuf
+-    # only for build, the install command also wants to use GTK through introspection
+-    # but we are using Nix for installation so we will not need that.
+-    (python3.withPackages (
+-      ps: with ps; [
+-        docutils
+-        pygobject3
+-      ]
+-    ))
+-  ];
+-
+-  buildInputs = [
+-    python3
+-    gtk4
+-    nautilus
+-  ];
+-
+-  configureFlags = [
+-    "--with-nautilus-extension-dir=${placeholder "nautilusExtension"}/lib/nautilus/extension-4"
+-  ];
+-
+-  makeFlags = [
+-    "EMBLEM_DIR=${placeholder "nautilusExtension"}/share/nautilus-dropbox/emblems"
+-  ];
 -
 -  meta = {
--    description = "C++ API of the PyTorch machine learning framework";
--    homepage = "https://pytorch.org/";
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    # Includes CUDA and Intel MKL, but redistributions of the binary are not limited.
--    # https://docs.nvidia.com/cuda/eula/index.html
--    # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ junjihashimoto ];
--    platforms = [
--      "aarch64-darwin"
--      "x86_64-linux"
--    ];
+-    homepage = "https://www.dropbox.com";
+-    description = "Command line client for the dropbox daemon";
+-    license = lib.licenses.gpl3Plus;
+-    mainProgram = "dropbox";
+-    maintainers = [ ];
+-    # NOTE: Dropbox itself only works on linux, so this is ok.
+-    platforms = lib.platforms.linux;
 -  };
 -}
-diff --git a/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix b/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix
+diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
 deleted file mode 100644
-index 94b37ea729a6..000000000000
---- a/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix
+index ae424918dad6..000000000000
+--- a/pkgs/applications/networking/dropbox/default.nix
 +++ /dev/null
-@@ -1,20 +0,0 @@
--version:
--builtins.getAttr version {
--  "2.9.0" = {
--    aarch64-darwin-cpu = {
--      name = "libtorch-macos-arm64-2.9.0.zip";
--      url = "https://download.pytorch.org/libtorch/cpu/libtorch-macos-arm64-2.9.0.zip";
--      hash = "sha256-inwzvGPPKK6KVBoMijpXVKV+V3QcmQbBhYdFlZbZ/ho=";
--    };
--    x86_64-linux-cpu = {
--      name = "libtorch-shared-with-deps-2.9.0-cpu.zip";
--      url = "https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.9.0%2Bcpu.zip";
--      hash = "sha256-GrfTahXLCOeMQD07+yEU4K6WCbmQMjv0GXc+EMS95e0=";
--    };
--    x86_64-linux-cuda = {
--      name = "libtorch-shared-with-deps-2.9.0-cu130.zip";
--      url = "https://download.pytorch.org/libtorch/cu130/libtorch-shared-with-deps-2.9.0%2Bcu130.zip";
--      hash = "sha256-u8l7JIy2rdk6nxv6UxNmFcfOVcpjvZnIEr5CczVNRDQ=";
--    };
--  };
--}
-diff --git a/pkgs/development/libraries/science/math/libtorch/prefetch.sh b/pkgs/development/libraries/science/math/libtorch/prefetch.sh
-deleted file mode 100755
-index 9b64e2541396..000000000000
---- a/pkgs/development/libraries/science/math/libtorch/prefetch.sh
-+++ /dev/null
-@@ -1,38 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -i bash -p nix-prefetch-scripts
--
--set -eou pipefail
--
--version=$1
--
--bucket="https://download.pytorch.org/libtorch"
--CUDA_VERSION=cu130
--
--url_and_key_list=(
--  "aarch64-darwin-cpu $bucket/cpu/libtorch-macos-arm64-${version}.zip libtorch-macos-arm64-${version}.zip"
--  "x86_64-linux-cpu $bucket/cpu/libtorch-shared-with-deps-${version}%2Bcpu.zip libtorch-shared-with-deps-${version}-cpu.zip"
--  "x86_64-linux-cuda $bucket/${CUDA_VERSION}/libtorch-shared-with-deps-${version}%2B${CUDA_VERSION}.zip libtorch-shared-with-deps-${version}-${CUDA_VERSION}.zip"
--)
--
--hashfile="binary-hashes-$version.nix"
--echo "  \"$version\" = {" >> $hashfile
--
--for url_and_key in "${url_and_key_list[@]}"; do
--  key=$(echo "$url_and_key" | cut -d' ' -f1)
--  url=$(echo "$url_and_key" | cut -d' ' -f2)
--  name=$(echo "$url_and_key" | cut -d' ' -f3)
--
--  echo "prefetching ${url}..."
--  hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 $(nix-prefetch-url --unpack "$url" --name "$name"))
--
--  echo "    $key = {" >> $hashfile
--  echo "      name = \"$name\";" >> $hashfile
--  echo "      url = \"$url\";" >> $hashfile
--  echo "      hash = \"$hash\";" >> $hashfile
--  echo "    };" >> $hashfile
--
--  echo
--done
--
--echo "  };" >> $hashfile
--echo "done."
-diff --git a/pkgs/development/libraries/science/math/libtorch/test/CMakeLists.txt b/pkgs/development/libraries/science/math/libtorch/test/CMakeLists.txt
-deleted file mode 100644
-index 4e96704a4c17..000000000000
---- a/pkgs/development/libraries/science/math/libtorch/test/CMakeLists.txt
-+++ /dev/null
-@@ -1,5 +0,0 @@
--cmake_minimum_required(VERSION 3.0)
--find_package(Torch REQUIRED)
--set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${TORCH_CXX_FLAGS}")
--add_executable(test test.cpp)
--target_link_libraries(test "${TORCH_LIBRARIES}")
-diff --git a/pkgs/development/libraries/science/math/libtorch/test/default.nix b/pkgs/development/libraries/science/math/libtorch/test/default.nix
-deleted file mode 100644
-index 01ae0e7d2c97..000000000000
---- a/pkgs/development/libraries/science/math/libtorch/test/default.nix
-+++ /dev/null
-@@ -1,64 +0,0 @@
+@@ -1,138 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  cmake,
--  libtorch-bin,
--  linkFarm,
--  symlinkJoin,
--
--  cudaSupport,
--  cudaPackages ? { },
+-  lib,
+-  buildFHSEnv,
+-  writeScript,
+-  makeDesktopItem,
 -}:
+-
+-# Dropbox client to bootstrap installation.
+-# The client is self-updating, so the actual version may be newer.
 -let
--  inherit (cudaPackages) cudatoolkit cudnn;
--
--  cudatoolkit_joined = symlinkJoin {
--    name = "${cudatoolkit.name}-unsplit";
--    paths = [
--      cudatoolkit.out
--      cudatoolkit.lib
--    ];
--  };
--
--  # We do not have access to /run/opengl-driver/lib in the sandbox,
--  # so use a stub instead.
--  cudaStub = linkFarm "cuda-stub" [
+-  version =
 -    {
--      name = "libcuda.so.1";
--      path = "${cudatoolkit}/lib/stubs/libcuda.so";
+-      x86_64-linux = "217.4.4417";
+-      i686-linux = "206.3.6386";
 -    }
--  ];
+-    .${stdenv.hostPlatform.system} or "";
 -
--in
--stdenv.mkDerivation {
--  pname = "libtorch-test";
--  version = libtorch-bin.version;
+-  arch =
+-    {
+-      x86_64-linux = "x86_64";
+-      i686-linux = "x86";
+-    }
+-    .${stdenv.hostPlatform.system};
 -
--  src = lib.fileset.toSource {
--    root = ./.;
--    fileset = lib.fileset.unions [
--      ./CMakeLists.txt
--      ./test.cpp
+-  installer = "https://clientupdates.dropboxstatic.com/dbx-releng/client/dropbox-lnx.${arch}-${version}.tar.gz";
+-
+-  desktopItem = makeDesktopItem {
+-    name = "dropbox";
+-    exec = "dropbox";
+-    comment = "Sync your files across computers and to the web";
+-    desktopName = "Dropbox";
+-    genericName = "File Synchronizer";
+-    categories = [
+-      "Network"
+-      "FileTransfer"
 -    ];
+-    startupNotify = false;
+-    icon = "dropbox";
 -  };
+-in
 -
--  nativeBuildInputs = [ cmake ];
+-buildFHSEnv {
+-  inherit version;
+-  pname = "dropbox";
 -
--  buildInputs = [ libtorch-bin ] ++ lib.optionals cudaSupport [ cudnn ];
+-  # The dropbox-cli command `dropbox start` starts the dropbox daemon in a
+-  # separate session, and wants the daemon to outlive the launcher.  Enabling
+-  # `--die-with-parent` defeats this and causes the daemon to exit when
+-  # dropbox-cli exits.
+-  dieWithParent = false;
 -
--  cmakeFlags = lib.optionals cudaSupport [ "-DCUDA_TOOLKIT_ROOT_DIR=${cudatoolkit_joined}" ];
+-  # dropbox-cli (i.e. nautilus-dropbox) needs the PID to confirm dropbox is running.
+-  # Dropbox's internal limit-to-one-instance check also relies on the PID.
+-  unsharePid = false;
 -
--  doCheck = true;
+-  targetPkgs =
+-    pkgs: with pkgs; [
+-      libice
+-      libsm
+-      libx11
+-      libxcomposite
+-      libxdamage
+-      libxext
+-      libxfixes
+-      libxrender
+-      libxmu
+-      libxxf86vm
+-      libGL
+-      libxcb
+-      xkeyboard-config
+-      curl
+-      dbus
+-      firefox-bin
+-      fontconfig
+-      freetype
+-      gcc
+-      glib
+-      gnutar
+-      gtk3
+-      libxml2
+-      libxslt
+-      procps
+-      zlib
+-      libgbm
+-      libxshmfence
+-      libpthread-stubs
+-      libappindicator
+-    ];
 -
--  installPhase = ''
--    touch $out
+-  extraInstallCommands = ''
+-    mkdir -p "$out/share/applications"
+-    cp "${desktopItem}/share/applications/"* $out/share/applications
 -  '';
 -
--  checkPhase =
--    lib.optionalString cudaSupport ''
--      LD_LIBRARY_PATH=${cudaStub}''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH \
--    ''
--    + ''
--      ./test
--    '';
--}
-diff --git a/pkgs/development/libraries/science/math/libtorch/test/test.cpp b/pkgs/development/libraries/science/math/libtorch/test/test.cpp
-deleted file mode 100644
-index ca238fba521d..000000000000
---- a/pkgs/development/libraries/science/math/libtorch/test/test.cpp
-+++ /dev/null
-@@ -1,20 +0,0 @@
--#undef NDEBUG
--#include <cassert>
+-  runScript = writeScript "install-and-start-dropbox" ''
+-    export BROWSER=firefox
 -
--#include <iostream>
+-    set -e
 -
--#include <torch/torch.h>
+-    do_install=
+-    if ! [ -d "$HOME/.dropbox-dist" ]; then
+-        do_install=1
+-    else
+-        installed_version=$(cat "$HOME/.dropbox-dist/VERSION")
+-        latest_version=$(printf "${version}\n$installed_version\n" | sort -rV | head -n 1)
+-        if [ "x$installed_version" != "x$latest_version" ]; then
+-            do_install=1
+-        fi
+-    fi
 -
--int main() {
--  torch::Tensor tensor = torch::eye(3);
+-    if [ -n "$do_install" ]; then
+-        installer=$(mktemp)
+-        # Dropbox is not installed.
+-        # Download and unpack the client. If a newer version is available,
+-        # the client will update itself when run.
+-        curl '${installer}' >"$installer"
+-        pkill dropbox || true
+-        rm -fr "$HOME/.dropbox-dist"
+-        tar -C "$HOME" -x -z -f "$installer"
+-        rm "$installer"
+-    fi
 -
--  float checkData[] = {
--    1, 0, 0,
--    0, 1, 0,
--    0, 0, 1
+-    exec "$HOME/.dropbox-dist/dropboxd" "$@"
+-  '';
+-
+-  meta = {
+-    description = "Online stored folders (daemon version)";
+-    homepage = "https://www.dropbox.com/";
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [ ttuegel ];
+-    platforms = [
+-      "i686-linux"
+-      "x86_64-linux"
+-    ];
+-    mainProgram = "dropbox";
 -  };
--
--  torch::Tensor check = torch::from_blob(checkData, {3, 3});
--
--  assert(tensor.allclose(check));
 -}
+diff --git a/pkgs/applications/networking/dropbox/fix-cli-paths.patch b/pkgs/applications/networking/dropbox/fix-cli-paths.patch
+deleted file mode 100644
+index 84cd8014e1e6..000000000000
+--- a/pkgs/applications/networking/dropbox/fix-cli-paths.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/dropbox.in
+-+++ b/dropbox.in
+-@@ -71,7 +71,7 @@
+- 
+- PARENT_DIR = os.path.expanduser("~")
+- DROPBOX_DIST_PATH = "%s/.dropbox-dist" % PARENT_DIR
+--DROPBOXD_PATH = os.path.join(DROPBOX_DIST_PATH, "dropboxd")
+-+DROPBOXD_PATH = "@dropboxd@"
+- DESKTOP_FILE = "@DESKTOP_FILE_DIR@/dropbox.desktop"
+- 
+- enc = locale.getpreferredencoding()
+diff --git a/pkgs/by-name/dr/dropbox-cli/fix-cli-paths.patch b/pkgs/by-name/dr/dropbox-cli/fix-cli-paths.patch
+new file mode 100644
+index 000000000000..84cd8014e1e6
+--- /dev/null
++++ b/pkgs/by-name/dr/dropbox-cli/fix-cli-paths.patch
+@@ -0,0 +1,11 @@
++--- a/dropbox.in
+++++ b/dropbox.in
++@@ -71,7 +71,7 @@
++ 
++ PARENT_DIR = os.path.expanduser("~")
++ DROPBOX_DIST_PATH = "%s/.dropbox-dist" % PARENT_DIR
++-DROPBOXD_PATH = os.path.join(DROPBOX_DIST_PATH, "dropboxd")
+++DROPBOXD_PATH = "@dropboxd@"
++ DESKTOP_FILE = "@DESKTOP_FILE_DIR@/dropbox.desktop"
++ 
++ enc = locale.getpreferredencoding()
+diff --git a/pkgs/by-name/dr/dropbox-cli/package.nix b/pkgs/by-name/dr/dropbox-cli/package.nix
+new file mode 100644
+index 000000000000..a166110a5e34
+--- /dev/null
++++ b/pkgs/by-name/dr/dropbox-cli/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenv,
++  replaceVars,
++  autoreconfHook,
++  pkg-config,
++  fetchurl,
++  python3,
++  dropbox,
++  gtk4,
++  nautilus,
++  gdk-pixbuf,
++  gobject-introspection,
++}:
++
++let
++  version = "2024.04.17";
++  dropboxd = "${dropbox}/bin/dropbox";
++in
++stdenv.mkDerivation {
++  pname = "dropbox-cli";
++  inherit version;
++
++  outputs = [
++    "out"
++    "nautilusExtension"
++  ];
++
++  src = fetchurl {
++    url = "https://linux.dropbox.com/packages/nautilus-dropbox-${version}.tar.bz2";
++    hash = "sha256-pqCYzxaqR0f0CBaseT1Z436K47cIDQswYR1sK4Zj8sE=";
++  };
++
++  strictDeps = true;
++
++  patches = [
++    (replaceVars ./fix-cli-paths.patch {
++      inherit dropboxd;
++      # patch context
++      DESKTOP_FILE_DIR = null;
++    })
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    gobject-introspection
++    gdk-pixbuf
++    # only for build, the install command also wants to use GTK through introspection
++    # but we are using Nix for installation so we will not need that.
++    (python3.withPackages (
++      ps: with ps; [
++        docutils
++        pygobject3
++      ]
++    ))
++  ];
++
++  buildInputs = [
++    python3
++    gtk4
++    nautilus
++  ];
++
++  configureFlags = [
++    "--with-nautilus-extension-dir=${placeholder "nautilusExtension"}/lib/nautilus/extension-4"
++  ];
++
++  makeFlags = [
++    "EMBLEM_DIR=${placeholder "nautilusExtension"}/share/nautilus-dropbox/emblems"
++  ];
++
++  meta = {
++    homepage = "https://www.dropbox.com";
++    description = "Command line client for the dropbox daemon";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "dropbox";
++    maintainers = [ ];
++    # NOTE: Dropbox itself only works on linux, so this is ok.
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/by-name/dr/dropbox/package.nix b/pkgs/by-name/dr/dropbox/package.nix
+new file mode 100644
+index 000000000000..ae424918dad6
+--- /dev/null
++++ b/pkgs/by-name/dr/dropbox/package.nix
+@@ -0,0 +1,138 @@
++{
++  stdenv,
++  lib,
++  buildFHSEnv,
++  writeScript,
++  makeDesktopItem,
++}:
++
++# Dropbox client to bootstrap installation.
++# The client is self-updating, so the actual version may be newer.
++let
++  version =
++    {
++      x86_64-linux = "217.4.4417";
++      i686-linux = "206.3.6386";
++    }
++    .${stdenv.hostPlatform.system} or "";
++
++  arch =
++    {
++      x86_64-linux = "x86_64";
++      i686-linux = "x86";
++    }
++    .${stdenv.hostPlatform.system};
++
++  installer = "https://clientupdates.dropboxstatic.com/dbx-releng/client/dropbox-lnx.${arch}-${version}.tar.gz";
++
++  desktopItem = makeDesktopItem {
++    name = "dropbox";
++    exec = "dropbox";
++    comment = "Sync your files across computers and to the web";
++    desktopName = "Dropbox";
++    genericName = "File Synchronizer";
++    categories = [
++      "Network"
++      "FileTransfer"
++    ];
++    startupNotify = false;
++    icon = "dropbox";
++  };
++in
++
++buildFHSEnv {
++  inherit version;
++  pname = "dropbox";
++
++  # The dropbox-cli command `dropbox start` starts the dropbox daemon in a
++  # separate session, and wants the daemon to outlive the launcher.  Enabling
++  # `--die-with-parent` defeats this and causes the daemon to exit when
++  # dropbox-cli exits.
++  dieWithParent = false;
++
++  # dropbox-cli (i.e. nautilus-dropbox) needs the PID to confirm dropbox is running.
++  # Dropbox's internal limit-to-one-instance check also relies on the PID.
++  unsharePid = false;
++
++  targetPkgs =
++    pkgs: with pkgs; [
++      libice
++      libsm
++      libx11
++      libxcomposite
++      libxdamage
++      libxext
++      libxfixes
++      libxrender
++      libxmu
++      libxxf86vm
++      libGL
++      libxcb
++      xkeyboard-config
++      curl
++      dbus
++      firefox-bin
++      fontconfig
++      freetype
++      gcc
++      glib
++      gnutar
++      gtk3
++      libxml2
++      libxslt
++      procps
++      zlib
++      libgbm
++      libxshmfence
++      libpthread-stubs
++      libappindicator
++    ];
++
++  extraInstallCommands = ''
++    mkdir -p "$out/share/applications"
++    cp "${desktopItem}/share/applications/"* $out/share/applications
++  '';
++
++  runScript = writeScript "install-and-start-dropbox" ''
++    export BROWSER=firefox
++
++    set -e
++
++    do_install=
++    if ! [ -d "$HOME/.dropbox-dist" ]; then
++        do_install=1
++    else
++        installed_version=$(cat "$HOME/.dropbox-dist/VERSION")
++        latest_version=$(printf "${version}\n$installed_version\n" | sort -rV | head -n 1)
++        if [ "x$installed_version" != "x$latest_version" ]; then
++            do_install=1
++        fi
++    fi
++
++    if [ -n "$do_install" ]; then
++        installer=$(mktemp)
++        # Dropbox is not installed.
++        # Download and unpack the client. If a newer version is available,
++        # the client will update itself when run.
++        curl '${installer}' >"$installer"
++        pkill dropbox || true
++        rm -fr "$HOME/.dropbox-dist"
++        tar -C "$HOME" -x -z -f "$installer"
++        rm "$installer"
++    fi
++
++    exec "$HOME/.dropbox-dist/dropboxd" "$@"
++  '';
++
++  meta = {
++    description = "Online stored folders (daemon version)";
++    homepage = "https://www.dropbox.com/";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ ttuegel ];
++    platforms = [
++      "i686-linux"
++      "x86_64-linux"
++    ];
++    mainProgram = "dropbox";
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c710b9473bd4..6463249e8eb1 100644
+index 6463249e8eb1..16750049b837 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1582,8 +1582,6 @@ with pkgs;
+@@ -10785,10 +10785,6 @@ with pkgs;
+     imlib2 = imlib2Full;
+   };
  
-   libtensorflow = python3.pkgs.tensorflow-build.libtensorflow;
- 
--  libtorch-bin = callPackage ../development/libraries/science/math/libtorch/bin.nix { };
+-  dropbox = callPackage ../applications/networking/dropbox { };
 -
-   behave = with python3Packages; toPythonApplication behave;
+-  dropbox-cli = callPackage ../applications/networking/dropbox/cli.nix { };
+-
+   maestral = with python3Packages; toPythonApplication maestral;
  
-   blockdiag = with python3Packages; toPythonApplication blockdiag;
+   myfitnesspal = with python3Packages; toPythonApplication myfitnesspal;
