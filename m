@@ -1,27 +1,22 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
-Date: Fri, 12 Sep 2025 17:14:57 +0000
-Message-ID: <440251.rc2344967601@nixpkgs.nixlore.dev>
-In-Reply-To: <440251.rc2342488361@nixpkgs.nixlore.dev>
-References: <440251@nixpkgs.nixlore.dev> <440251.rc2342488361@nixpkgs.nixlore.dev>
+Date: Fri, 12 Sep 2025 17:16:42 +0000
+Message-ID: <440251.r3217980247@nixpkgs.nixlore.dev>
+In-Reply-To: <440251@nixpkgs.nixlore.dev>
+References: <440251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#discussion_r2344967601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#pullrequestreview-3217980247
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/tpm2.nix b/nixos/tests/tpm2.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +
-> +      security.tpm2 = {
-> +        enable = true;
-> +        pkcs11.enable = true;
-> +        abrmd.enable = true;
-> +        tctiEnvironment.enable = true;
-> +        tctiEnvironment.interface = "tabrmd";
-> +        fapi.ekCertLess = true;
+Approved.
 
-OK, that's fair.
+I'm approving this and will merge after:
+
+1. Targeting staging (see my comment on how to get the PR's base set up for still running tests.)
+2. Adding the excellent explanations you wrote for me into the code and descriptions themselves. I'll trust your judgement on where they ought to land.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
