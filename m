@@ -1,40 +1,38 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/55] nixos/networking: prefer `types.ints` over `addCheck`
-Date: Fri, 12 Sep 2025 07:46:09 +0000
-Message-ID: <442290.patch.c8fad4b2738b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/55] luau-lsp: 1.53.2 -> 1.53.3
+Date: Fri, 12 Sep 2025 07:46:10 +0000
+Message-ID: <442290.patch.be1b5af4d3b6@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/c8fad4b2738b7ad7a128ab40f4c01dc40f205f39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/be1b5af4d3b641c1ccc26a8e2c1896fdbcdf11f4
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/network-interfaces.nix | 4 ++--
+ pkgs/by-name/lu/luau-lsp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 09b6cec4e7ea..4b7e788bc33b 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -82,7 +82,7 @@ let
-         };
+diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
+index cafedfcd1176..ac4326906653 100644
+--- a/pkgs/by-name/lu/luau-lsp/package.nix
++++ b/pkgs/by-name/lu/luau-lsp/package.nix
+@@ -9,13 +9,13 @@
  
-         prefixLength = mkOption {
--          type = types.addCheck types.int (n: n >= 0 && n <= (if v == 4 then 32 else 128));
-+          type = types.ints.between 0 (if v == 4 then 32 else 128);
-           description = ''
-             Subnet mask of the interface, specified as the number of
-             bits in the prefix (`${if v == 4 then "24" else "64"}`).
-@@ -99,7 +99,7 @@ let
-       };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "luau-lsp";
+-  version = "1.53.2";
++  version = "1.53.3";
  
-       prefixLength = mkOption {
--        type = types.addCheck types.int (n: n >= 0 && n <= (if v == 4 then 32 else 128));
-+        type = types.ints.between 0 (if v == 4 then 32 else 128);
-         description = ''
-           Subnet mask of the network, specified as the number of
-           bits in the prefix (`${if v == 4 then "24" else "64"}`).
+   src = fetchFromGitHub {
+     owner = "JohnnyMorganz";
+     repo = "luau-lsp";
+     tag = finalAttrs.version;
+-    hash = "sha256-7dEYtL+ouvSbQ7B2gcgpwcPSFLIQ4ZYvHXgpFkNilms=";
++    hash = "sha256-JO0RVrixjJWCQTVHIU/rcf78QyIb1rYGXP8+mnTpmvg=";
+     fetchSubmodules = true;
+   };
+ 
