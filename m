@@ -1,15 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crow-translate: 3.1.0 -> 4.0.2
-Date: Fri, 12 Sep 2025 22:09:22 +0000
-Message-ID: <441512.r3218920000@nixpkgs.nixlore.dev>
-In-Reply-To: <441512@nixpkgs.nixlore.dev>
-References: <441512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers/scripts/haskell/exclude.nu: init
+Date: Fri, 12 Sep 2025 23:41:55 +0000
+Message-ID: <441204.rc2345620562@nixpkgs.nixlore.dev>
+In-Reply-To: <441204.patch.c8407c959a0e@nixpkgs.nixlore.dev>
+References: <441204@nixpkgs.nixlore.dev> <441204.patch.c8407c959a0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#pullrequestreview-3218920000
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441204#discussion_r2345620562
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be good, aside from these suggestions. Could you also squash the commits as well? (see [commit convention](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions))
+> diff --git a/maintainers/scripts/haskell/exclude.nu b/maintainers/scripts/haskell/exclude.nu
+> @@ -0,0 +1,43 @@
+> [...]
+> +    let transitive_broken = $transitive_broken_config | open | get dont-distribute-packages
+> +    let stackage = $stackage_config | open | get default-package-overrides | parse "{name} {constraint}"
+> +
+> +    $broken ++ $transitive_broken
+> +    | where ($it not-in $stackage.name)
+> +    | par-each {|package|
+> +        try {
+> +            let updated = http get $"https://hackage.haskell.org/package/($package)/upload-time" | into datetime
+
+It's also worth checking when the last revision was made if any.
