@@ -1,19 +1,20 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abra: init at 0.11.0-beta
-Date: Fri, 12 Sep 2025 07:07:04 +0000
-Message-ID: <441439.r3214993162@nixpkgs.nixlore.dev>
-In-Reply-To: <441439@nixpkgs.nixlore.dev>
-References: <441439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpa_supplicant: patch ext_password_file bug
+Date: Fri, 12 Sep 2025 07:10:28 +0000
+Message-ID: <441467.r3215010447@nixpkgs.nixlore.dev>
+In-Reply-To: <441467@nixpkgs.nixlore.dev>
+References: <441467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441439#pullrequestreview-3214993162
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441467#pullrequestreview-3215010447
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Looks good to me. I run the `wpa_supplicant.tests` locally and everything is ok.
+Does this fix the problem you had with multiple network blocks?
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
