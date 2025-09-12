@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-ptb: 0.0.159 -> 0.0.160
-Date: Fri, 12 Sep 2025 15:58:31 +0000
-Message-ID: <442403.patch.e08f7a53ffe5@nixpkgs.nixlore.dev>
-In-Reply-To: <442403@nixpkgs.nixlore.dev>
-References: <442403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backblaze-b2: 4.4.1 -> 4.4.2
+Date: Fri, 12 Sep 2025 15:59:35 +0000
+Message-ID: <442350.c3285844154@nixpkgs.nixlore.dev>
+In-Reply-To: <442350@nixpkgs.nixlore.dev>
+References: <442350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442403/commits/e08f7a53ffe5f527f110e4a565c338f7da36c9f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442350#issuecomment-3285844154
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index e34e81ff39ee..116df4c1e1a0 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -10,7 +10,7 @@ let
-     if stdenv.hostPlatform.isLinux then
-       {
-         stable = "0.0.108";
--        ptb = "0.0.159";
-+        ptb = "0.0.160";
-         canary = "0.0.752";
-         development = "0.0.85";
-       }
-@@ -30,7 +30,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-Rw3ppCZTuNG+eAB02goLL9yT1ldZhrBD50Tirzuo1CQ=";
-+        hash = "sha256-6Oxy1EYhc7iEXJVjtkOCzfb3deSCdGa5U1UrLLyd6rM=";
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442350`
+Commit: [`84aaffd18cf6e4ac2b1a4216c52816e639c2dcd6`](https://github.com/NixOS/nixpkgs/commit/84aaffd18cf6e4ac2b1a4216c52816e639c2dcd6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84aaffd18cf6e4ac2b1a4216c52816e639c2dcd6..pull/442350/head))
+Merge: [`190404b79b7b296829a9d757513787bd94fa47ee`](https://github.com/NixOS/nixpkgs/commit/190404b79b7b296829a9d757513787bd94fa47ee)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17679338297
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- backblaze-b2
+- backblaze-b2.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- backblaze-b2
+- backblaze-b2.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- backblaze-b2
+- backblaze-b2.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- backblaze-b2
+- backblaze-b2.dist
