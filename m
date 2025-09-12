@@ -1,12 +1,12 @@
 From: "scottstephens" <scottstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
-Date: Fri, 12 Sep 2025 01:40:01 +0000
-Message-ID: <440251.rc2342733573@nixpkgs.nixlore.dev>
-In-Reply-To: <440251.rc2342454351@nixpkgs.nixlore.dev>
-References: <440251@nixpkgs.nixlore.dev> <440251.rc2342454351@nixpkgs.nixlore.dev>
+Date: Fri, 12 Sep 2025 01:44:16 +0000
+Message-ID: <440251.rc2342738727@nixpkgs.nixlore.dev>
+In-Reply-To: <440251.rc2342455597@nixpkgs.nixlore.dev>
+References: <440251@nixpkgs.nixlore.dev> <440251.rc2342455597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#discussion_r2342733573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#discussion_r2342738727
 X-GitHub-Login: scottstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,11 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +      };
 > +
-> +      imaLogFile = lib.mkOption {
+> +      ekFingerprint = lib.mkOption {
 > +        description = ''
-> +          The binary IMA measurements (Integrity Measurement Architecture).
+> +          The fingerprint of the endorsement key.
 > +        '';
-> +        type = lib.types.str;
-> +        default = "/sys/kernel/security/ima/binary_runtime_measurements";
+> +        type = lib.types.nullOr lib.types.str;
+> +        default = null;
 
-I think you just need to have a TPM installed and have TPM support in the kernel you're running.
+No, `null` means that you have chosen not to specify the fingerprint you're expecting the endorsement key to have. You could still have an endorsement key, it just wouldn't get checked to see if it's fingerprint matches a particular value before getting used.
