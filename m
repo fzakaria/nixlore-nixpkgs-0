@@ -1,41 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ISSUE_TEMPLATE/03_bug_report_nixos: remove git blame
-Date: Fri, 12 Sep 2025 17:50:09 +0000
-Message-ID: <442428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ISSUE_TEMPLATE/03_bug_report_nixos: remove git blame
+Date: Fri, 12 Sep 2025 17:50:10 +0000
+Message-ID: <442428.patch.631be7a18e19@nixpkgs.nixlore.dev>
+In-Reply-To: <442428@nixpkgs.nixlore.dev>
+References: <442428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442428/commits/631be7a18e1942090e236425acfcbb066b577ae3
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is annyoing advice. I am getting pinged for stuff that I have zero interest in, just because I do treewides.
-
-cc @eclairevoyant
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is annyoing advice. I am getting pinged for stuff that I have zero
+interest in, just because I do treewides.
 ---
+ .github/ISSUE_TEMPLATE/03_bug_report_nixos.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442428
-base-commit: 9c6d827f8d4803d2880f052661fad342ebca9c0f
+diff --git a/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml b/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
+index de8ac36e467f..4e783e424728 100644
+--- a/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
++++ b/.github/ISSUE_TEMPLATE/03_bug_report_nixos.yml
+@@ -103,7 +103,7 @@ body:
+ 
+         Please note that the maintainer attribute name does not always match the maintainer's GitHub username. If that occurs, try looking in [`maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix) for the maintainer attribute name, and checking if the maintainer has a listed GitHub username.
+ 
+-        If in doubt, check `git blame` for whoever last touched the module, or check the associated package's maintainers. Please add the mentions above the `---` characters.
++        If in doubt, check the associated package's maintainers. Please add the mentions above the `---` characters.
+       value: |2
+ 
+ 
