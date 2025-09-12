@@ -1,27 +1,31 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abra: init at 0.11.0-beta
-Date: Fri, 12 Sep 2025 13:54:08 +0000
-Message-ID: <441439.rc2344338252@nixpkgs.nixlore.dev>
-In-Reply-To: <441439.rc2343193352@nixpkgs.nixlore.dev>
-References: <441439@nixpkgs.nixlore.dev> <441439.rc2343193352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow-translate: 3.1.0 -> 4.0.2
+Date: Fri, 12 Sep 2025 14:23:10 +0000
+Message-ID: <441512.rc2344419885@nixpkgs.nixlore.dev>
+In-Reply-To: <441512.patch.c158b6865ff5@nixpkgs.nixlore.dev>
+References: <441512@nixpkgs.nixlore.dev> <441512.patch.c158b6865ff5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441439#discussion_r2344338252
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2344419885
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ab/abra/package.nix b/pkgs/by-name/ab/abra/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/cr/crow-translate/package.nix b/pkgs/by-name/cr/crow-translate/package.nix
+> @@ -5,65 +5,86 @@
 > [...]
-> +  subPackages = [ "cmd/abra" ];
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.Version=${version}"
-> +  ];
-> +
+> +  kdePackages,
+> +  ffmpeg-headless,
+> +  fmt,
+> +  spdlog,
+> +  onnxruntime,
+> +  bison,
+> +  flex,
+> +  sonic,
 
-Added and upgraded.
+I'm pretty sure that `spdlog`, `fmt`, `sonic` are development dependencies and so we don't need to include them. Don't think `bison` and `flex` are required, either. I disabled all of these and the program still works fine.
+
+```suggestion
+  onnxruntime,
+```
