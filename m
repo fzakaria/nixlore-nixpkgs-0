@@ -1,100 +1,55 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ovn: enable tests
-Date: Fri, 12 Sep 2025 03:31:19 +0000
-Message-ID: <442257.c3283521675@nixpkgs.nixlore.dev>
-In-Reply-To: <442257@nixpkgs.nixlore.dev>
-References: <442257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] lib/modules: add suggestions to invalid option name errors
+Date: Fri, 12 Sep 2025 03:35:45 +0000
+Message-ID: <442263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442257#issuecomment-3283521675
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442263
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This change introduces the suggesting of possible valid option names for a given invalid option, based on the keys of said invalid option's parent attrset. That is, `foo.bar.baz` will only be suggested keys from `foo.bar`, while `(config).baz` will only be suggested keys from the toplevel.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 442257 --package pkgsStatic.ovn`
-Commit: `d78e42babf1fb9df0d86244047fcf1fcb4976c89`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 1 package failed to build:
-
-- pkgsStatic.ovn
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pkgsStatic.ovn
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- pkgsStatic.ovn
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- pkgsStatic.ovn
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-pkgsStatic.ovn
-<pre>ERROR: 1 test was run,
-1 failed unexpectedly.
-## -------------------------- ##
-## testsuite.log was created. ##
-## -------------------------- ##
-
-Please send &#x27;tests/testsuite.log&#x27; and all information you think might help:
-
-   To: &lt;bugs@openvswitch.org&gt;
-   Subject: [ovn 25.09.0] testsuite: 937 failed
-
-You may investigate any problem if you feel able to do so, in which
-case the test suite provides a good starting point.  Its output may
-be found below &#x27;tests/testsuite.dir&#x27;.
-
-make[2]: *** [Makefile:4067: check-local] Error 1
-make[2]: Leaving directory &#x27;/build/source&#x27;
-make[1]: *** [Makefile:3213: check-am] Error 2
-make[1]: Leaving directory &#x27;/build/source&#x27;
-make: *** [Makefile:3215: check] Error 2</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-linux`
-
-pkgsStatic.ovn
-<pre>ERROR: All 4 tests were run,
-1 failed unexpectedly.
-## -------------------------- ##
-## testsuite.log was created. ##
-## -------------------------- ##
-
-Please send &#x27;tests/testsuite.log&#x27; and all information you think might help:
-
-   To: &lt;bugs@openvswitch.org&gt;
-   Subject: [ovn 25.09.0] testsuite: 937 failed
-
-You may investigate any problem if you feel able to do so, in which
-case the test suite provides a good starting point.  Its output may
-be found below &#x27;tests/testsuite.dir&#x27;.
-
-make[2]: *** [Makefile:4067: check-local] Error 1
-make[2]: Leaving directory &#x27;/build/source&#x27;
-make[1]: *** [Makefile:3213: check-am] Error 2
-make[1]: Leaving directory &#x27;/build/source&#x27;
-make: *** [Makefile:3215: check] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/442263
+base-commit: e4556e92af60514f74bbbbca1eb2f9f26e337553
