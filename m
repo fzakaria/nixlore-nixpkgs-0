@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Liamolucko" <Liamolucko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.pdf-meta-edit: replace pdftk program
-Date: Fri, 12 Sep 2025 08:41:25 +0000
-Message-ID: <442282.r3215421257@nixpkgs.nixlore.dev>
-In-Reply-To: <442282@nixpkgs.nixlore.dev>
-References: <442282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.okonomiyaki: mark broken on darwin
+Date: Fri, 12 Sep 2025 08:42:27 +0000
+Message-ID: <442128.c3284334997@nixpkgs.nixlore.dev>
+In-Reply-To: <442128@nixpkgs.nixlore.dev>
+References: <442128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442282#pullrequestreview-3215421257
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442128#issuecomment-3284334997
+X-GitHub-Login: Liamolucko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+There's already a PR open which fixes this: #360519
