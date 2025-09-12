@@ -1,19 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.5.3735.66 -> 7.5.3735.74
-Date: Fri, 12 Sep 2025 15:41:27 +0000
-Message-ID: <442398.r3217331717@nixpkgs.nixlore.dev>
-In-Reply-To: <442398@nixpkgs.nixlore.dev>
-References: <442398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various: migrate packages to by-name
+Date: Fri, 12 Sep 2025 15:45:31 +0000
+Message-ID: <442386.r3217366251@nixpkgs.nixlore.dev>
+In-Reply-To: <442386@nixpkgs.nixlore.dev>
+References: <442386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442398#pullrequestreview-3217331717
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442386#pullrequestreview-3217366251
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Breaks eval (see above) + https://github.com/NixOS/nixpkgs/pull/441586#pullrequestreview-3203463614
