@@ -1,128 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] radicle-ci-broker: init at 0.21.0, radicle-native-ci: init at 0.11.1
-Date: Fri, 12 Sep 2025 22:50:18 +0000
-Message-ID: <436583.c3287039410@nixpkgs.nixlore.dev>
-In-Reply-To: <436583@nixpkgs.nixlore.dev>
-References: <436583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual-universal-directorytree: 1.5.0 -> 1.7.0
+Date: Fri, 12 Sep 2025 23:05:13 +0000
+Message-ID: <436596.merged.1757718313@nixpkgs.nixlore.dev>
+In-Reply-To: <436596@nixpkgs.nixlore.dev>
+References: <436596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436583#issuecomment-3287039410
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436596
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 436583 -a nixosTests.radicle-ci-broker`
-Commit: [`accdfd889dfcbf3f19ebbc64d3b347bc0412f7b7`](https://github.com/NixOS/nixpkgs/commit/accdfd889dfcbf3f19ebbc64d3b347bc0412f7b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/accdfd889dfcbf3f19ebbc64d3b347bc0412f7b7..pull/436583/head))
-Merge: [`5682f9ce819f21e948f898eb94b8eec8d478fec6`](https://github.com/NixOS/nixpkgs/commit/5682f9ce819f21e948f898eb94b8eec8d478fec6)
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17686971358
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-436583-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/qzmqpqkb2y4ss1canhq6pxl7d22pc4la-vm-test-run-radicle-ci-broker \
-  /nix/store/dvf4ahi8qwjs46wx92sai70q74d9k352-radicle-ci-broker-0.20.0 \
-  /nix/store/4vfzph0v32fas99lhwg1avvvcppp927i-radicle-native-ci-0.11.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-436583-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/3yzddmwqbd84ms0zc5wkacvwphvizhix-radicle-ci-broker-0.20.0 \
-  /nix/store/yj3lba1vn1ng67zfvzf3989wqcvb3dzk-radicle-native-ci-0.11.1
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-436583-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/pi51nsjax5png7pw2lwcqysr5683rak0-radicle-ci-broker-0.20.0 \
-  /nix/store/c925651kfsb2z17g34psq2jbqn32ry77-radicle-native-ci-0.11.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-436583-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/0p22fk8559k3hi8n8bzzggnbf29gvmyx-radicle-ci-broker-0.20.0 \
-  /nix/store/vh2p24rdp24j7k23s783sccna390k2jd-radicle-native-ci-0.11.1
-```
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.radicle-ci-broker
-
-  :white_check_mark: 2 packages built:
-
-- radicle-ci-broker
-- radicle-native-ci
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- radicle-ci-broker
-- radicle-native-ci
-
-  :grey_question: 1 package not supported by the current system:
-
-- nixosTests.radicle-ci-broker
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 2 packages built:
-
-- radicle-ci-broker
-- radicle-native-ci
-
-  :grey_question: 1 package not supported by the current system:
-
-- nixosTests.radicle-ci-broker
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 2 packages built:
-
-- radicle-ci-broker
-- radicle-native-ci
-
-  :grey_question: 1 package not supported by the current system:
-
-- nixosTests.radicle-ci-broker
+Merged into master as ab6de70223e1d4c475e0dbac6aaa37fbfdf4d08c.
