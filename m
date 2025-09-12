@@ -1,8 +1,8 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wpa_supplicant: patch ext_password_file bug
-Date: Fri, 12 Sep 2025 07:18:30 +0000
-Message-ID: <441467.closed.1757661510@nixpkgs.nixlore.dev>
+Date: Fri, 12 Sep 2025 07:18:35 +0000
+Message-ID: <441467.reopened.1757661515@nixpkgs.nixlore.dev>
 In-Reply-To: <441467@nixpkgs.nixlore.dev>
 References: <441467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
