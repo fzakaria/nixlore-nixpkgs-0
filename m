@@ -1,61 +1,19 @@
-From: "redshiftltd" <redshiftltd@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tailscale: Build failure with portlist tests on NixOS 25.05 - "seek /proc/net/tcp: illegal seek"
-Date: Fri, 12 Sep 2025 18:26:20 +0000
-Message-ID: <438765.c3286408140@nixpkgs.nixlore.dev>
-In-Reply-To: <438765@nixpkgs.nixlore.dev>
-References: <438765@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lldap: File permissions problem for the new required `ldap_user_pass_file` option
+Date: Fri, 12 Sep 2025 19:33:01 +0000
+Message-ID: <438857.c3286586522@nixpkgs.nixlore.dev>
+In-Reply-To: <438857@nixpkgs.nixlore.dev>
+References: <438857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438765#issuecomment-3286408140
-X-GitHub-Login: redshiftltd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438857#issuecomment-3286586522
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> on what kernel are you on ? (`uname -rv`)
+I had to read the source code, those variables are not greppable. There's a bit of documentation [here](https://github.com/lldap/lldap/blob/c68f9e7cabcaaa894b1a405d7bb4da1e0273fae6/docs/install.md?plain=1#L30-L33):
 
-uname -rv
-6.12.44 #1-NixOS SMP PREEMPT_DYNAMIC Thu Aug 28 14:31:16 UTC 2025
+> Secrets can also be set through a file. The filename should be specified by the variables `LLDAP_JWT_SECRET_FILE` or `LLDAP_KEY_SEED_FILE`, and the file contents are loaded into the respective configuration parameters. Note that `_FILE` variables take precedence.
 
-For reference I ran this, which did not work.
-```
-  #Tailscale
-  services.tailscale = {
-        enable = true;
-       package = pkgs.tailscale.overrideAttrs { doCheck = false; };
-        useRoutingFeatures = "server";
-        extraSetFlags = [
-                "--accept-dns=false"
-                ];
-        };
-```
-rebooted, then this
-
-```
-  #Tailscale
-  services.tailscale = {
-        enable = true;
-       package = pkgs.tailscale.overrideAttrs { doCheck = false; };
-        useRoutingFeatures = "server";
-        extraSetFlags = [
-                "--accept-dns=false"
-                ];
-        };
-```
-
-I just ran `nixos-rebuild switch` with only this instead 
-```
-services.tailscale.package = pkgs.tailscale.overrideAttrs { doCheck = false; };
-```
-then reboot then this
-```
-  #Tailscale
-  services.tailscale = {
-        enable = true;
-        useRoutingFeatures = "server";
-        extraSetFlags = [
-                "--accept-dns=false"
-                ];
-        };
-```
-and things still broke in the same way.
+[This code](https://github.com/lldap/lldap/blob/c68f9e7cabcaaa894b1a405d7bb4da1e0273fae6/server/src/configuration.rs#L530-L534) shows how it forms a `LLDAP_KEY_SEED` env var from the configuration setting `key_seed`. So I guessed the same could be applied in the config file using `key_seed_file`. And [this code](https://github.com/lldap/lldap/blob/c68f9e7cabcaaa894b1a405d7bb4da1e0273fae6/server/src/configuration.rs#L569-L570) shows it filters those env vars only beginning with `LLDAP_`. I just can't find the code which reads from an env var or a file in the server. In the bootstrap it happens [here](https://github.com/lldap/lldap/blob/c68f9e7cabcaaa894b1a405d7bb4da1e0273fae6/scripts/bootstrap.sh#L61-L78).
