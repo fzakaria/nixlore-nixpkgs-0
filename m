@@ -1,31 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysim: unstable-2023-08-13 -> 1.0
-Date: Fri, 12 Sep 2025 10:13:07 +0000
-Message-ID: <442327.patch.74f4e2aec0da@nixpkgs.nixlore.dev>
-In-Reply-To: <442327@nixpkgs.nixlore.dev>
-References: <442327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] twitch-cli: add shell completions
+Date: Fri, 12 Sep 2025 10:15:22 +0000
+Message-ID: <442328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442327/commits/74f4e2aec0dabdfc3316c89bc98f149a40143968
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442328
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysim/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #440014.
 
-diff --git a/pkgs/development/python-modules/pysim/default.nix b/pkgs/development/python-modules/pysim/default.nix
-index 99563f726096..a6642bf197f6 100644
---- a/pkgs/development/python-modules/pysim/default.nix
-+++ b/pkgs/development/python-modules/pysim/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage {
-   pname = "pysim";
--  version = "unstable-2023-08-13";
-+  version = "1.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442328
+base-commit: b41479bdb9d97bb58b29607393228706b04f548c
