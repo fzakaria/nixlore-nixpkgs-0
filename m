@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cariddi: 1.4.2 -> 1.4.3
-Date: Fri, 12 Sep 2025 18:20:06 +0000
-Message-ID: <442434.c3286392723@nixpkgs.nixlore.dev>
-In-Reply-To: <442434@nixpkgs.nixlore.dev>
-References: <442434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] java-service-wrapper: 3.6.2 -> 3.6.3
+Date: Fri, 12 Sep 2025 18:20:29 +0000
+Message-ID: <442244.merged.1757701229@nixpkgs.nixlore.dev>
+In-Reply-To: <442244@nixpkgs.nixlore.dev>
+References: <442244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442434#issuecomment-3286392723
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442244
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 442434`
-Commit: `b04f0348f19b97fea7c9e4031839cf6ce0170f6b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cariddi
+Merged into master as fa4c32446fe2fbf942f5dd02fc601c6838e0a179.
