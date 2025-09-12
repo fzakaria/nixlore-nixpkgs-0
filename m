@@ -1,51 +1,17 @@
-From: "Assistant" <assistant.moetron@gmail.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitch-cli: add shell completions
-Date: Fri, 12 Sep 2025 10:15:23 +0000
-Message-ID: <442328.patch.9dd33108c92e@nixpkgs.nixlore.dev>
-In-Reply-To: <442328@nixpkgs.nixlore.dev>
-References: <442328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 2.0.15 -> 2.0.16 (Fix regression in 2.0.15 preventing any updates)
+Date: Fri, 12 Sep 2025 10:16:40 +0000
+Message-ID: <442316.c3284689017@nixpkgs.nixlore.dev>
+In-Reply-To: <442316@nixpkgs.nixlore.dev>
+References: <442316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442328/commits/9dd33108c92e9bb685d434dd798e1a350a0d1b36
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442316#issuecomment-3284689017
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit da3226176434262cfad48976dde0acfc4c1948bb)
----
- pkgs/by-name/tw/twitch-cli/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+> 2.0.16 was released including this fix. Could you update the PR to simply use that release?
 
-diff --git a/pkgs/by-name/tw/twitch-cli/package.nix b/pkgs/by-name/tw/twitch-cli/package.nix
-index 6d97656a1ffd..9f67ff22c5e3 100644
---- a/pkgs/by-name/tw/twitch-cli/package.nix
-+++ b/pkgs/by-name/tw/twitch-cli/package.nix
-@@ -1,6 +1,8 @@
- {
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-+  installShellFiles,
-   lib,
-   testers,
-   twitch-cli,
-@@ -33,6 +35,18 @@ buildGoModule rec {
-     export HOME=$(mktemp -d)
-   '';
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    $out/bin/twitch-cli completion bash > twitch-cli.bash
-+    $out/bin/twitch-cli completion fish > twitch-cli.fish
-+    $out/bin/twitch-cli completion zsh > _twitch-cli
-+    installShellCompletion --cmd twitch-cli \
-+      --bash twitch-cli.bash \
-+      --fish twitch-cli.fish \
-+      --zsh _twitch-cli
-+  '';
-+
-   __darwinAllowLocalNetworking = true;
- 
-   passthru.tests.version = testers.testVersion {
+yep working on it
