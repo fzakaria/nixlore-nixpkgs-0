@@ -1,41 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250906 -> 1.0.2.20250911
-Date: Fri, 12 Sep 2025 18:01:52 +0000
-Message-ID: <442297.c3286347296@nixpkgs.nixlore.dev>
-In-Reply-To: <442297@nixpkgs.nixlore.dev>
-References: <442297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.pdf-meta-edit: replace pdftk program
+Date: Fri, 12 Sep 2025 18:02:52 +0000
+Message-ID: <442282.merged.1757700172@nixpkgs.nixlore.dev>
+In-Reply-To: <442282@nixpkgs.nixlore.dev>
+References: <442282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442297#issuecomment-3286347296
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442282
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 442297`
-Commit: `a89a657cea526576adc0caddafba0d1861655290`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- python313Packages.checkdmarc
-- python313Packages.checkdmarc.dist
-- python313Packages.publicsuffixlist
-- python313Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+Merged into master as e6c9569c5c4f86d7a52cd686936e51b581d300ff.
