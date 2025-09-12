@@ -1,17 +1,47 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "redshiftltd" <redshiftltd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Fri, 12 Sep 2025 14:58:11 +0000
-Message-ID: <438686.c3285621836@nixpkgs.nixlore.dev>
-In-Reply-To: <438686@nixpkgs.nixlore.dev>
-References: <438686@nixpkgs.nixlore.dev>
+Subject: Re: tailscale: Build failure with portlist tests on NixOS 25.05 - "seek /proc/net/tcp: illegal seek"
+Date: Fri, 12 Sep 2025 15:43:45 +0000
+Message-ID: <438765.c3285790246@nixpkgs.nixlore.dev>
+In-Reply-To: <438765@nixpkgs.nixlore.dev>
+References: <438765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#issuecomment-3285621836
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438765#issuecomment-3285790246
+X-GitHub-Login: redshiftltd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I meant to comment on this PR before it was merged, but failed to allocate the time for it. (Not that I object to it! I think it is a definite overall improvement and any nits I might have relate to parts of our review process we don't really have strong consensus about at present.)
+> To summarise: for end users, you can move forward with:
+> 
+>     1. Override tailscale to disable tests
+> 
+> 
+>       services.tailscale.package = pkgs.tailscale.overrideAttrs { doCheck = false; };
+> 
+>     2. Upgrade to current kernel via rebuild **including reboot**
+> 
+>     3. Remove the override
+> 
+>     4. Rebuild system again
 
-Instead, I ended up writing up a lot of related thoughts about the problems with our review culture and considerations about optimistic merging for Nixpkgs in https://github.com/NixOS/org/issues/122#issuecomment-3285599933. Linking that here to try and trick people into spending comparable amounts of time reading it as I did writing it :)
+This did not work for me. I installed NixOS last week and ran into this issue with getting Tailscale working so my system is fairly new.
+
+After doing steps 1-4 I get this error still:
+
+```
+ok      tailscale.com/packages/deb      0.011s
+--- FAIL: TestGetList (0.00s)
+    portlist_test.go:19: seek /proc/net/tcp: illegal seek
+--- FAIL: TestIgnoreLocallyBoundPorts (0.00s)
+    portlist_test.go:40: seek /proc/net/tcp: illegal seek
+--- FAIL: TestPoller (0.00s)
+    portlist_test.go:61: seek /proc/net/tcp: illegal seek
+FAIL
+FAIL    tailscale.com/portlist  0.005s
+FAIL
+error: builder for '/nix/store/18r5bq5bx8n79mgpv69mnfjq8w7z05b0-tailscale-1.82.5.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/k21khqi7qgcipac9rd34b23576kmz1rr-system-generators.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/izsyj1aacnpxsg33b2rvmdpghlrg3a8c-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/76wa77n8s2crxzk42p34z85mg5b12i6h-nixos-system-plex-25.05.809451.fe83bbdde2cc.drv' failed to build
+```
