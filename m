@@ -1,147 +1,77 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/55] bashate: move to by-name, cleanup, fix
-Date: Fri, 12 Sep 2025 07:46:04 +0000
-Message-ID: <442290.patch.0f254718feb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/55] nixos/postgrey: prefer `types.ints` over `addCheck`
+Date: Fri, 12 Sep 2025 07:46:05 +0000
+Message-ID: <442290.patch.794f12bdfd7c@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/0f254718feb7fc493e485bba2a6060628dc235c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/794f12bdfd7c04b3686d057b9907ff73d2fa1b37
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/bashate/package.nix        | 48 +++++++++++++++++++++
- pkgs/development/tools/bashate/default.nix | 50 ----------------------
- pkgs/top-level/all-packages.nix            |  4 --
- 3 files changed, 48 insertions(+), 54 deletions(-)
- create mode 100644 pkgs/by-name/ba/bashate/package.nix
- delete mode 100644 pkgs/development/tools/bashate/default.nix
+ nixos/modules/services/mail/postgrey.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bashate/package.nix b/pkgs/by-name/ba/bashate/package.nix
-new file mode 100644
-index 000000000000..e405b8f66799
---- /dev/null
-+++ b/pkgs/by-name/ba/bashate/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  fetchPypi,
-+  python3Packages,
-+  versionCheckHook,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "bashate";
-+  version = "2.1.1";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-S6tul3+DBacgU1+Pk/H7QsUh/LxKbCs9PXZx9C8iH0w=";
-+  };
-+
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    babel
-+    pbr
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    fixtures
-+    mock
-+    stestr
-+    testtools
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    stestr run
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [ "bashate" ];
-+
-+  meta = {
-+    description = "Style enforcement for bash programs";
-+    mainProgram = "bashate";
-+    homepage = "https://opendev.org/openstack/bashate";
-+    license = with lib.licenses; [ asl20 ];
-+    maintainers = with lib.maintainers; [ fab ];
-+    teams = [ lib.teams.openstack ];
-+  };
-+}
-diff --git a/pkgs/development/tools/bashate/default.nix b/pkgs/development/tools/bashate/default.nix
-deleted file mode 100644
-index 975e34e30d63..000000000000
---- a/pkgs/development/tools/bashate/default.nix
-+++ /dev/null
-@@ -1,50 +0,0 @@
--{
--  lib,
--  fetchPypi,
--  python3Packages,
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "bashate";
--  version = "2.1.1";
--  pyproject = true;
--
--  disabled = python3Packages.pythonOlder "3.5";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-S6tul3+DBacgU1+Pk/H7QsUh/LxKbCs9PXZx9C8iH0w=";
--  };
--
--  build-system = with python3Packages; [ setuptools ];
--
--  dependencies = with python3Packages; [
--    babel
--    pbr
--    setuptools
--  ];
--
--  nativeCheckInputs = with python3Packages; [
--    fixtures
--    mock
--    stestr
--    testtools
--  ];
--
--  checkPhase = ''
--    runHook preCheck
--    stestr run
--    runHook postCheck
--  '';
--
--  pythonImportsCheck = [ "bashate" ];
--
--  meta = with lib; {
--    description = "Style enforcement for bash programs";
--    mainProgram = "bashate";
--    homepage = "https://opendev.org/openstack/bashate";
--    license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab ];
--    teams = [ teams.openstack ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a90342f12eeb..aaf1618c731d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1612,10 +1612,6 @@ with pkgs;
-     httpServer = true;
-   };
+diff --git a/nixos/modules/services/mail/postgrey.nix b/nixos/modules/services/mail/postgrey.nix
+index 53c54c15c5d0..463757fa8440 100644
+--- a/nixos/modules/services/mail/postgrey.nix
++++ b/nixos/modules/services/mail/postgrey.nix
+@@ -10,9 +10,6 @@ let
  
--  bashate = python3Packages.callPackage ../development/tools/bashate {
--    python3Packages = python311Packages;
--  };
+   cfg = config.services.postgrey;
+ 
+-  natural = with types; addCheck int (x: x >= 0);
+-  natural' = with types; addCheck int (x: x > 0);
 -
-   inherit (callPackages ../tools/security/bitwarden-directory-connector { })
-     bitwarden-directory-connector-cli
-     bitwarden-directory-connector
+   socket =
+     with types;
+     addCheck (either (submodule unixSocket) (submodule inetSocket)) (x: x ? path || x ? port);
+@@ -127,17 +124,17 @@ in
+         description = "Prepend header to greylisted mails; use %%t for seconds delayed due to greylisting, %%v for the version of postgrey, %%d for the date, and %%h for the host";
+       };
+       delay = mkOption {
+-        type = natural;
++        type = ints.unsigned;
+         default = 300;
+         description = "Greylist for N seconds";
+       };
+       maxAge = mkOption {
+-        type = natural;
++        type = ints.unsigned;
+         default = 35;
+         description = "Delete entries from whitelist if they haven't been seen for N days";
+       };
+       retryWindow = mkOption {
+-        type = either str natural;
++        type = either str ints.unsigned;
+         default = 2;
+         example = "12h";
+         description = "Allow N days for the first retry. Use string with appended 'h' to specify time in hours";
+@@ -148,12 +145,12 @@ in
+         description = "Strip the last N bits from IP addresses, determined by IPv4CIDR and IPv6CIDR";
+       };
+       IPv4CIDR = mkOption {
+-        type = natural;
++        type = ints.unsigned;
+         default = 24;
+         description = "Strip N bits from IPv4 addresses if lookupBySubnet is true";
+       };
+       IPv6CIDR = mkOption {
+-        type = natural;
++        type = ints.unsigned;
+         default = 64;
+         description = "Strip N bits from IPv6 addresses if lookupBySubnet is true";
+       };
+@@ -163,7 +160,7 @@ in
+         description = "Store data using one-way hash functions (SHA1)";
+       };
+       autoWhitelist = mkOption {
+-        type = nullOr natural';
++        type = nullOr ints.positive;
+         default = 5;
+         description = "Whitelist clients after successful delivery of N messages";
+       };
