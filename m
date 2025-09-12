@@ -1,46 +1,147 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/55] nixos/{kryoflux,rethinkdb,dsnet}: add missing imports in module-list
-Date: Fri, 12 Sep 2025 07:46:03 +0000
-Message-ID: <442290.patch.4e8cd913afac@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/55] bashate: move to by-name, cleanup, fix
+Date: Fri, 12 Sep 2025 07:46:04 +0000
+Message-ID: <442290.patch.0f254718feb7@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/4e8cd913afacf6d3e8f5d7981f12814c8a8583db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/0f254718feb7fc493e485bba2a6060628dc235c2
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ba/bashate/package.nix        | 48 +++++++++++++++++++++
+ pkgs/development/tools/bashate/default.nix | 50 ----------------------
+ pkgs/top-level/all-packages.nix            |  4 --
+ 3 files changed, 48 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/by-name/ba/bashate/package.nix
+ delete mode 100644 pkgs/development/tools/bashate/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2b9bef2a3004..3bfe8ccb982c 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -81,6 +81,7 @@
-   ./hardware/keyboard/teck.nix
-   ./hardware/keyboard/uhk.nix
-   ./hardware/keyboard/zsa.nix
-+  ./hardware/kryoflux.nix
-   ./hardware/ksm.nix
-   ./hardware/ledger.nix
-   ./hardware/libftdi.nix
-@@ -536,6 +537,7 @@
-   ./services/databases/postgresql.nix
-   ./services/databases/postgrest.nix
-   ./services/databases/redis.nix
-+  ./services/databases/rethinkdb.nix
-   ./services/databases/surrealdb.nix
-   ./services/databases/tigerbeetle.nix
-   ./services/databases/victorialogs.nix
-@@ -1133,6 +1135,7 @@
-   ./services/networking/dnsproxy.nix
-   ./services/networking/doh-proxy-rust.nix
-   ./services/networking/doh-server.nix
-+  ./services/networking/dsnet.nix
-   ./services/networking/easytier.nix
-   ./services/networking/ejabberd.nix
-   ./services/networking/envoy.nix
+diff --git a/pkgs/by-name/ba/bashate/package.nix b/pkgs/by-name/ba/bashate/package.nix
+new file mode 100644
+index 000000000000..e405b8f66799
+--- /dev/null
++++ b/pkgs/by-name/ba/bashate/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  fetchPypi,
++  python3Packages,
++  versionCheckHook,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "bashate";
++  version = "2.1.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-S6tul3+DBacgU1+Pk/H7QsUh/LxKbCs9PXZx9C8iH0w=";
++  };
++
++  build-system = with python3Packages; [ setuptools ];
++
++  dependencies = with python3Packages; [
++    babel
++    pbr
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    fixtures
++    mock
++    stestr
++    testtools
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    stestr run
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "bashate" ];
++
++  meta = {
++    description = "Style enforcement for bash programs";
++    mainProgram = "bashate";
++    homepage = "https://opendev.org/openstack/bashate";
++    license = with lib.licenses; [ asl20 ];
++    maintainers = with lib.maintainers; [ fab ];
++    teams = [ lib.teams.openstack ];
++  };
++}
+diff --git a/pkgs/development/tools/bashate/default.nix b/pkgs/development/tools/bashate/default.nix
+deleted file mode 100644
+index 975e34e30d63..000000000000
+--- a/pkgs/development/tools/bashate/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{
+-  lib,
+-  fetchPypi,
+-  python3Packages,
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "bashate";
+-  version = "2.1.1";
+-  pyproject = true;
+-
+-  disabled = python3Packages.pythonOlder "3.5";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-S6tul3+DBacgU1+Pk/H7QsUh/LxKbCs9PXZx9C8iH0w=";
+-  };
+-
+-  build-system = with python3Packages; [ setuptools ];
+-
+-  dependencies = with python3Packages; [
+-    babel
+-    pbr
+-    setuptools
+-  ];
+-
+-  nativeCheckInputs = with python3Packages; [
+-    fixtures
+-    mock
+-    stestr
+-    testtools
+-  ];
+-
+-  checkPhase = ''
+-    runHook preCheck
+-    stestr run
+-    runHook postCheck
+-  '';
+-
+-  pythonImportsCheck = [ "bashate" ];
+-
+-  meta = with lib; {
+-    description = "Style enforcement for bash programs";
+-    mainProgram = "bashate";
+-    homepage = "https://opendev.org/openstack/bashate";
+-    license = with licenses; [ asl20 ];
+-    maintainers = with maintainers; [ fab ];
+-    teams = [ teams.openstack ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a90342f12eeb..aaf1618c731d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1612,10 +1612,6 @@ with pkgs;
+     httpServer = true;
+   };
+ 
+-  bashate = python3Packages.callPackage ../development/tools/bashate {
+-    python3Packages = python311Packages;
+-  };
+-
+   inherit (callPackages ../tools/security/bitwarden-directory-connector { })
+     bitwarden-directory-connector-cli
+     bitwarden-directory-connector
