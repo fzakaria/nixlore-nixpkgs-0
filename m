@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.{CpanelJSONXS,JSONXS}: Patches for CVE-2025-40928 and CVE-2025-40929
-Date: Fri, 12 Sep 2025 17:16:29 +0000
-Message-ID: <441228.c3286202825@nixpkgs.nixlore.dev>
-In-Reply-To: <441228@nixpkgs.nixlore.dev>
-References: <441228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdsf: remove cargoCheck to fix build failure; 0.10.5 -> 0.10.6
+Date: Fri, 12 Sep 2025 17:21:54 +0000
+Message-ID: <441230.r3218000759@nixpkgs.nixlore.dev>
+In-Reply-To: <441230@nixpkgs.nixlore.dev>
+References: <441230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441228#issuecomment-3286202825
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441230#pullrequestreview-3218000759
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No. You are the perl owners and committers. This does not require me or the security team.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
