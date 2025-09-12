@@ -1,61 +1,102 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] fizz: 2025.04.21.00 -> 2025.09.15.00
-Date: Fri, 12 Sep 2025 20:53:23 +0000
-Message-ID: <442473.patch.279045b5d45c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] mvfst: use `ctestCheckHook`
+Date: Fri, 12 Sep 2025 20:53:24 +0000
+Message-ID: <442473.patch.e18dd731ffa0@nixpkgs.nixlore.dev>
 In-Reply-To: <442473@nixpkgs.nixlore.dev>
 References: <442473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442473/commits/279045b5d45c43875af406ce2b01d04b6ee372f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442473/commits/e18dd731ffa02b6e2594a3dfe64d48c171f77e7e
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebookincubator/fizz/compare/v2025.04.21.00...v2025.09.15.00
-
-Changelog: https://github.com/facebookincubator/fizz/releases/tag/v2025.09.15.00
 ---
- pkgs/by-name/fi/fizz/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/mv/mvfst/package.nix | 53 ++++++++++++++-----------------
+ 1 file changed, 24 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
-index b100518c0e0d..b56562148195 100644
---- a/pkgs/by-name/fi/fizz/package.nix
-+++ b/pkgs/by-name/fi/fizz/package.nix
-@@ -13,6 +13,7 @@
-   zstd,
-   gflags,
-   libevent,
-+  darwinMinVersionHook,
+diff --git a/pkgs/by-name/mv/mvfst/package.nix b/pkgs/by-name/mv/mvfst/package.nix
+index b5e234128340..92159df9499f 100644
+--- a/pkgs/by-name/mv/mvfst/package.nix
++++ b/pkgs/by-name/mv/mvfst/package.nix
+@@ -13,6 +13,8 @@
  
-   folly,
-   libsodium,
-@@ -25,7 +26,7 @@
+   fizz,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fizz";
--  version = "2025.04.21.00";
-+  version = "2025.09.15.00";
++  ctestCheckHook,
++
+   gtest,
  
-   outputs = [
-     "bin"
-@@ -37,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebookincubator";
-     repo = "fizz";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-khaUbxcD8+9zznH0DE/BpweZeDKafTnr4EqPbmOpckU=";
-+    hash = "sha256-8j8Nt8XCbMGui7bELhvP+o8E2bqYobkXLhvZVkzCMzU=";
-   };
- 
-   patches = [
-@@ -56,6 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
-     zstd
-     gflags
-     libevent
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    (darwinMinVersionHook "13.3")
+   nix-update-script,
+@@ -54,6 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
+     fizz
    ];
  
-   propagatedBuildInputs = [
++  nativeCheckInputs = [
++    ctestCheckHook
++  ];
++
+   checkInputs = [
+     gtest
+   ];
+@@ -84,41 +90,30 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  dontUseNinjaCheck = true;
++
+   postPatch = ''
+     # Make sure the libraries the `tperf` binary uses are installed.
+     printf 'install(TARGETS mvfst_test_utils)\n' >> quic/common/test/CMakeLists.txt
+     printf 'install(TARGETS mvfst_dsr_backend)\n' >> quic/dsr/CMakeLists.txt
+   '';
+ 
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    ctest -j $NIX_BUILD_CORES --output-on-failure ${
+-      lib.optionalString stdenv.hostPlatform.isLinux (
+-        lib.escapeShellArgs [
+-          "--exclude-regex"
+-          (lib.concatMapStringsSep "|" (test: "^${lib.escapeRegex test}$") [
+-            "*/QuicClientTransportIntegrationTest.NetworkTest/*"
+-            "*/QuicClientTransportIntegrationTest.FlowControlLimitedTest/*"
+-            "*/QuicClientTransportIntegrationTest.NetworkTestConnected/*"
+-            "*/QuicClientTransportIntegrationTest.SetTransportSettingsAfterStart/*"
+-            "*/QuicClientTransportIntegrationTest.TestZeroRttSuccess/*"
+-            "*/QuicClientTransportIntegrationTest.ZeroRttRetryPacketTest/*"
+-            "*/QuicClientTransportIntegrationTest.NewTokenReceived/*"
+-            "*/QuicClientTransportIntegrationTest.UseNewTokenThenReceiveRetryToken/*"
+-            "*/QuicClientTransportIntegrationTest.TestZeroRttRejection/*"
+-            "*/QuicClientTransportIntegrationTest.TestZeroRttNotAttempted/*"
+-            "*/QuicClientTransportIntegrationTest.TestZeroRttInvalidAppParams/*"
+-            "*/QuicClientTransportIntegrationTest.ChangeEventBase/*"
+-            "*/QuicClientTransportIntegrationTest.ResetClient/*"
+-            "*/QuicClientTransportIntegrationTest.TestStatelessResetToken/*"
+-          ])
+-        ]
+-      )
+-    }
+-
+-    runHook postCheck
+-  '';
++  disabledTests = [
++    "*/QuicClientTransportIntegrationTest.NetworkTest/*"
++    "*/QuicClientTransportIntegrationTest.FlowControlLimitedTest/*"
++    "*/QuicClientTransportIntegrationTest.NetworkTestConnected/*"
++    "*/QuicClientTransportIntegrationTest.SetTransportSettingsAfterStart/*"
++    "*/QuicClientTransportIntegrationTest.TestZeroRttSuccess/*"
++    "*/QuicClientTransportIntegrationTest.ZeroRttRetryPacketTest/*"
++    "*/QuicClientTransportIntegrationTest.NewTokenReceived/*"
++    "*/QuicClientTransportIntegrationTest.UseNewTokenThenReceiveRetryToken/*"
++    "*/QuicClientTransportIntegrationTest.TestZeroRttRejection/*"
++    "*/QuicClientTransportIntegrationTest.TestZeroRttNotAttempted/*"
++    "*/QuicClientTransportIntegrationTest.TestZeroRttInvalidAppParams/*"
++    "*/QuicClientTransportIntegrationTest.ChangeEventBase/*"
++    "*/QuicClientTransportIntegrationTest.ResetClient/*"
++    "*/QuicClientTransportIntegrationTest.TestStatelessResetToken/*"
++  ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
