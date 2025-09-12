@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioairzone: 1.0.0 -> 1.0.1
-Date: Fri, 12 Sep 2025 05:53:00 +0000
-Message-ID: <442146.merged.1757656380@nixpkgs.nixlore.dev>
-In-Reply-To: <442146@nixpkgs.nixlore.dev>
-References: <442146@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: docker-runc
+Date: Fri, 12 Sep 2025 05:58:36 +0000
+Message-ID: <442275.c3283821500@nixpkgs.nixlore.dev>
+In-Reply-To: <442275@nixpkgs.nixlore.dev>
+References: <442275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442146
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442275#issuecomment-3283821500
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db3febbe9694345760424d51f7dd15710a643fe8.
+Why do you think this issue is related to the other one ?
