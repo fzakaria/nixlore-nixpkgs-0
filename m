@@ -1,60 +1,61 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] folly: add patch to install the test certificates
-Date: Fri, 12 Sep 2025 20:53:22 +0000
-Message-ID: <442473.patch.84d47ed869dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] fizz: 2025.04.21.00 -> 2025.09.15.00
+Date: Fri, 12 Sep 2025 20:53:23 +0000
+Message-ID: <442473.patch.279045b5d45c@nixpkgs.nixlore.dev>
 In-Reply-To: <442473@nixpkgs.nixlore.dev>
 References: <442473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442473/commits/84d47ed869dde53a3631375ab1e4dda9d00c6942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442473/commits/279045b5d45c43875af406ce2b01d04b6ee372f1
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/folly/install-test-certs.patch | 18 ++++++++++++++++++
- pkgs/by-name/fo/folly/package.nix              |  5 +++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/fo/folly/install-test-certs.patch
+Diff: https://github.com/facebookincubator/fizz/compare/v2025.04.21.00...v2025.09.15.00
 
-diff --git a/pkgs/by-name/fo/folly/install-test-certs.patch b/pkgs/by-name/fo/folly/install-test-certs.patch
-new file mode 100644
-index 000000000000..59b981d2dbd8
---- /dev/null
-+++ b/pkgs/by-name/fo/folly/install-test-certs.patch
-@@ -0,0 +1,18 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index ecc11a7961..67a2b82b4b 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -489,8 +489,12 @@
-+   ${FOLLY_DIR}/test/DeterministicSchedule.cpp
-+   ${FOLLY_DIR}/json/JsonTestUtil.cpp
-+ )
-++auto_sources(test_certs "*.pem" "${FOLLY_DIR}/io/async/test/certs")
-++install(FILES ${test_certs}
-++  DESTINATION "${LIB_INSTALL_DIR}/folly/test-certs"
-++)
-+ target_compile_definitions(folly_test_util PUBLIC
-+-  FOLLY_CERTS_DIR="${FOLLY_DIR}/io/async/test/certs"
-++  FOLLY_CERTS_DIR="${LIB_INSTALL_DIR}/folly/test-certs"
-+ )
-+ set_property(TARGET folly_test_util PROPERTY VERSION ${PACKAGE_VERSION})
-+ target_link_libraries(folly_test_util
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 48a04df5ce1f..cce2c4aee1c9 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -129,6 +129,11 @@ stdenv.mkDerivation (finalAttrs: {
-   dontUseNinjaCheck = true;
+Changelog: https://github.com/facebookincubator/fizz/releases/tag/v2025.09.15.00
+---
+ pkgs/by-name/fi/fizz/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
+index b100518c0e0d..b56562148195 100644
+--- a/pkgs/by-name/fi/fizz/package.nix
++++ b/pkgs/by-name/fi/fizz/package.nix
+@@ -13,6 +13,7 @@
+   zstd,
+   gflags,
+   libevent,
++  darwinMinVersionHook,
+ 
+   folly,
+   libsodium,
+@@ -25,7 +26,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fizz";
+-  version = "2025.04.21.00";
++  version = "2025.09.15.00";
+ 
+   outputs = [
+     "bin"
+@@ -37,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebookincubator";
+     repo = "fizz";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-khaUbxcD8+9zznH0DE/BpweZeDKafTnr4EqPbmOpckU=";
++    hash = "sha256-8j8Nt8XCbMGui7bELhvP+o8E2bqYobkXLhvZVkzCMzU=";
+   };
  
    patches = [
-+    # Install the certificate files used by `libfolly_test_util` rather
-+    # than leaving a dangling reference to the build directory in the
-+    # `dev` output’s CMake files.
-+    ./install-test-certs.patch
-+
-     # The base template for std::char_traits has been removed in LLVM 19
-     # https://releases.llvm.org/19.1.0/projects/libcxx/docs/ReleaseNotes.html
-     ./char_traits.patch
+@@ -56,6 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
+     zstd
+     gflags
+     libevent
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (darwinMinVersionHook "13.3")
+   ];
+ 
+   propagatedBuildInputs = [
