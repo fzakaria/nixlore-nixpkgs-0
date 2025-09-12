@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "fndov" <fndov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-relay: 2.0.6 -> 2.0.8
-Date: Thu, 11 Sep 2025 06:48:12 +0000
-Message-ID: <433038.closed.1757573292@nixpkgs.nixlore.dev>
-In-Reply-To: <433038@nixpkgs.nixlore.dev>
-References: <433038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulse-visualizer: init at 1.2.2
+Date: Fri, 12 Sep 2025 15:44:15 +0000
+Message-ID: <432723.c3285792073@nixpkgs.nixlore.dev>
+In-Reply-To: <432723@nixpkgs.nixlore.dev>
+References: <432723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433038
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432723#issuecomment-3285792073
+X-GitHub-Login: fndov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS I would like to merge this package soon.
