@@ -1,39 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/55] ffsubsync: 0.4.29 -> 0.4.30
-Date: Fri, 12 Sep 2025 07:46:00 +0000
-Message-ID: <442290.patch.11a2f53f0fcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/55] taplo: add shell completions
+Date: Fri, 12 Sep 2025 07:46:01 +0000
+Message-ID: <442290.patch.39e584f2c5ec@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/11a2f53f0fcd2f05739b96193b62cea8db55c7d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/39e584f2c5ecfc27cd6d3a20f1ca28072d774f8d
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ff/ffsubsync/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Version 0.10.0 of Taplo CLI added the ability to generate completions
+  for shells (see https://github.com/tamasfe/taplo/releases/tag/0.10.0).
 
-diff --git a/pkgs/by-name/ff/ffsubsync/package.nix b/pkgs/by-name/ff/ffsubsync/package.nix
-index b3940c53a01e..773bbd8634e6 100644
---- a/pkgs/by-name/ff/ffsubsync/package.nix
-+++ b/pkgs/by-name/ff/ffsubsync/package.nix
-@@ -7,14 +7,14 @@
+- This commit adds the generated shell completions to the derivation
+  output.
+
+- Resolves https://github.com/NixOS/nixpkgs/issues/440875.
+---
+ pkgs/by-name/ta/taplo/package.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/by-name/ta/taplo/package.nix b/pkgs/by-name/ta/taplo/package.nix
+index 7ce7f2367aa0..c38f2ba1816a 100644
+--- a/pkgs/by-name/ta/taplo/package.nix
++++ b/pkgs/by-name/ta/taplo/package.nix
+@@ -1,10 +1,12 @@
+ {
++  stdenv,
+   lib,
+   rustPlatform,
+   fetchCrate,
+   pkg-config,
+   openssl,
+   withLsp ? true,
++  installShellFiles,
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "ffsubsync";
--  version = "0.4.29";
-+  version = "0.4.30";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+@@ -20,6 +22,7 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-tvijtB5fwOzQnnK/ClIvTbjCcMeqZpXcRdWWKZPIulM=";
  
-   src = fetchFromGitHub {
-     owner = "smacke";
-     repo = "ffsubsync";
-     tag = version;
--    hash = "sha256-XMFobdr/nzr5pXjz/jWa/Pp14ITdbxAce0Iz+5qcBO4=";
-+    hash = "sha256-Px4WaeFn6SS6VUsm0bAKmdVtqQzXX12PRKO1n6UNxdM=";
-   };
+   nativeBuildInputs = [
++    installShellFiles
+     pkg-config
+   ];
  
-   build-system = with python3.pkgs; [ setuptools ];
+@@ -29,6 +32,21 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildFeatures = lib.optional withLsp "lsp";
+ 
++  postInstall =
++    lib.optionalString
++      (
++        stdenv.buildPlatform.canExecute stdenv.hostPlatform
++        &&
++          # Creation of the completions fails on Darwin platforms.
++          !stdenv.hostPlatform.isDarwin
++      )
++      ''
++        installShellCompletion --cmd taplo \
++          --bash <($out/bin/taplo completions bash) \
++          --fish <($out/bin/taplo completions fish) \
++          --zsh <($out/bin/taplo completions zsh)
++      '';
++
+   meta = with lib; {
+     description = "TOML toolkit written in Rust";
+     homepage = "https://taplo.tamasfe.dev";
