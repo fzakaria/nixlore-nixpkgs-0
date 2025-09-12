@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paretosecurity: 0.3.3 -> 0.3.4
-Date: Fri, 12 Sep 2025 17:47:25 +0000
-Message-ID: <442406.c3286315589@nixpkgs.nixlore.dev>
-In-Reply-To: <442406@nixpkgs.nixlore.dev>
-References: <442406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
+Date: Fri, 12 Sep 2025 17:47:39 +0000
+Message-ID: <442387.r3218031536@nixpkgs.nixlore.dev>
+In-Reply-To: <442387@nixpkgs.nixlore.dev>
+References: <442387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442406#issuecomment-3286315589
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#pullrequestreview-3218031536
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Two title case changes slipped in
