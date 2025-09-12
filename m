@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Introduce multiple versions of ZLS
-Date: Fri, 12 Sep 2025 07:15:30 +0000
-Message-ID: <438854.c3284062912@nixpkgs.nixlore.dev>
-In-Reply-To: <438854@nixpkgs.nixlore.dev>
-References: <438854@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lldap: File permissions problem for the new required `ldap_user_pass_file` option
+Date: Fri, 12 Sep 2025 09:31:58 +0000
+Message-ID: <438857.c3284519369@nixpkgs.nixlore.dev>
+In-Reply-To: <438857@nixpkgs.nixlore.dev>
+References: <438857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438854#issuecomment-3284062912
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438857#issuecomment-3284519369
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Now that #435835 is merged, we can make zls_0_15 the default, right?
+@ibizaman Haven't you also had the same issues while trying out the options?
