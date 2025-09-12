@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_haskellPackages.*:_don=E2=80=99t_depend_on_GHC?= =?utf-8?q?=E2=80=99s_LLVM_version?=
-Date: Thu, 11 Sep 2025 13:38:36 +0000
-Message-ID: <441101.merged.1757597916@nixpkgs.nixlore.dev>
-In-Reply-To: <441101@nixpkgs.nixlore.dev>
-References: <441101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taplo: add shell completions
+Date: Fri, 12 Sep 2025 07:05:21 +0000
+Message-ID: <441089.r3214984692@nixpkgs.nixlore.dev>
+In-Reply-To: <441089@nixpkgs.nixlore.dev>
+References: <441089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441101
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441089#pullrequestreview-3214984692
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14c1ab07ff17b434c16df68d1999e4473aed673f.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
