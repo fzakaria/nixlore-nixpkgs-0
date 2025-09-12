@@ -1,29 +1,23 @@
-From: "Leha44581" <Leha44581@users.noreply.github.com>
+From: "TimEnglart" <TimEnglart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiomatch: init at 0.2.2
-Date: Fri, 12 Sep 2025 08:54:41 +0000
-Message-ID: <442049.rc2343505619@nixpkgs.nixlore.dev>
-In-Reply-To: <442049.rc2342574352@nixpkgs.nixlore.dev>
-References: <442049@nixpkgs.nixlore.dev> <442049.rc2342574352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: 0.26.0 -> 0.27.0
+Date: Fri, 12 Sep 2025 09:00:37 +0000
+Message-ID: <441830.c3284394537@nixpkgs.nixlore.dev>
+In-Reply-To: <441830@nixpkgs.nixlore.dev>
+References: <441830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442049#discussion_r2343505619
-X-GitHub-Login: Leha44581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441830#issuecomment-3284394537
+X-GitHub-Login: TimEnglart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/audiomatch/package.nix b/pkgs/by-name/au/audiomatch/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  fetchurl,
-> +  python313Packages
-> +}:
-> +python313Packages.buildPythonPackage {
-> +  version = "0.2.2";
-> +  pname = "audiomatch";
-> +  format = "wheel";
-> +  dependencies = [ chromaprint ];
+Thanks for sorting this update out so fast, I've been keenly waiting for the 0.27.0 release upstream. I have run this on my system and just wanted to confirm if the `start-workers` helper script and and subsequent module's `karakeep-workers` service are still working for you after this update?
 
-The python313Packages.chromaprint is a different library from chromaprint, it's for color output in the terminal, not for audio fingerprinting
+I have been getting `ERR_MODULE_NOT_FOUND` issues around different modules for an assortment of imports as I worked through them, mainly around typescript workspace scoping. Some examples being:
+- `Cannot find package 'server'`
+- `Cannot find package '@karakeep/shared-server'`
 
-I have tested the binary, and it seems to work just fine without explicitly specifying m2r/m2r2 as a dependency
+I don't have much experience with the project, but I did throw together a commit where I resorted to transpiling the worker into js and running it via node. As it appears typescript is not able to resolve the imports in the script's current state.
+ 
+ https://github.com/TimEnglart/nixpkgs/commit/056d7d0edd7a44dad66b96dc2a91fb97a14e31f5
