@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hf-xet: 1.1.9 -> 1.1.10
-Date: Fri, 12 Sep 2025 23:50:29 +0000
-Message-ID: <442490.merged.1757721029@nixpkgs.nixlore.dev>
-In-Reply-To: <442490@nixpkgs.nixlore.dev>
-References: <442490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmsx: patch view operator for gcc14+
+Date: Fri, 12 Sep 2025 23:56:57 +0000
+Message-ID: <442333.c3287177812@nixpkgs.nixlore.dev>
+In-Reply-To: <442333@nixpkgs.nixlore.dev>
+References: <442333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442490
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442333#issuecomment-3287177812
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ca437b4796d049192eb30576a50fef139038c09.
+> Or just use the patch here: https://aur.archlinux.org/cgit/aur.git/tree/fix_view_operator.patch?h=openmsx
+
+That's fair. I thought about that, but subjectively preferred swapping to older gcc over adding a patch file.
