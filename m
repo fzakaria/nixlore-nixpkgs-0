@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gmmlib: 22.8.1 -> 22.8.2
-Date: Fri, 12 Sep 2025 11:57:42 +0000
-Message-ID: <442042.r3216332038@nixpkgs.nixlore.dev>
-In-Reply-To: <442042@nixpkgs.nixlore.dev>
-References: <442042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiogram: 3.21.0 -> 3.22.0
+Date: Fri, 12 Sep 2025 12:03:18 +0000
+Message-ID: <442033.merged.1757678598@nixpkgs.nixlore.dev>
+In-Reply-To: <442033@nixpkgs.nixlore.dev>
+References: <442033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442042#pullrequestreview-3216332038
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442033
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 7825177de326a90aafad173c347a1a6adea16c3e.
