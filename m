@@ -1,27 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.68.0 -> 7.70.0
-Date: Fri, 12 Sep 2025 16:10:54 +0000
-Message-ID: <442176.c3285886196@nixpkgs.nixlore.dev>
-In-Reply-To: <442176@nixpkgs.nixlore.dev>
-References: <442176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebels-in-the-sky: 1.0.30 -> 1.0.31
+Date: Fri, 12 Sep 2025 16:11:02 +0000
+Message-ID: <442266.merged.1757693462@nixpkgs.nixlore.dev>
+In-Reply-To: <442266@nixpkgs.nixlore.dev>
+References: <442266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442176#issuecomment-3285886196
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442266
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 442176`
-Commit: `031b856e4bff7ca414a00bd2d2208ed731852de7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
+Merged into master as 1c64694e613a0cdda1c1ce72a7cdcd66e5ea61f3.
