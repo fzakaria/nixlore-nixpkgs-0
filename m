@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.117 -> 0.118.1
-Date: Fri, 12 Sep 2025 20:40:19 +0000
-Message-ID: <442466.merged.1757709619@nixpkgs.nixlore.dev>
-In-Reply-To: <442466@nixpkgs.nixlore.dev>
-References: <442466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davfs2: 1.7.1 -> 1.7.2
+Date: Fri, 12 Sep 2025 20:40:49 +0000
+Message-ID: <442138.c3286764702@nixpkgs.nixlore.dev>
+In-Reply-To: <442138@nixpkgs.nixlore.dev>
+References: <442138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442466
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442138#issuecomment-3286764702
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23d062dd9900c34e10d9ddaa6deec17345140cdf.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/442301
