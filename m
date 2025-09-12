@@ -1,15 +1,15 @@
-From: "scottstephens" <scottstephens@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
-Date: Fri, 12 Sep 2025 13:40:36 +0000
-Message-ID: <440251.c3285346315@nixpkgs.nixlore.dev>
-In-Reply-To: <440251@nixpkgs.nixlore.dev>
-References: <440251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbw: add optional nushell, powershell, elvish and fig completions
+Date: Fri, 12 Sep 2025 14:01:29 +0000
+Message-ID: <440124.c3285416610@nixpkgs.nixlore.dev>
+In-Reply-To: <440124@nixpkgs.nixlore.dev>
+References: <440124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#issuecomment-3285346315
-X-GitHub-Login: scottstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440124#issuecomment-3285416610
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this will have to be merged to staging because of the rebuild count. Should I go ahead and switch the base branch now or is it better to hold off until we have the code finalized?
+I would recommend not adding the powershell, elvish, and fig bindings until `installShellCompletions` support them. Otherwise there isn't really a point to having them. They will be in the derivation output, but no one will use them unless they really care to manually configure them.
