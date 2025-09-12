@@ -1,30 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
-Date: Fri, 12 Sep 2025 08:24:53 +0000
-Message-ID: <442017.c3284274600@nixpkgs.nixlore.dev>
-In-Reply-To: <442017@nixpkgs.nixlore.dev>
-References: <442017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] victoriatraces: init at 0.2.0
+Date: Fri, 12 Sep 2025 08:27:57 +0000
+Message-ID: <441750.rc2343418387@nixpkgs.nixlore.dev>
+In-Reply-To: <441750.rc2337472933@nixpkgs.nixlore.dev>
+References: <441750@nixpkgs.nixlore.dev> <441750.rc2337472933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-3284274600
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441750#discussion_r2343418387
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can test `bcc` but save rebuilds by building the following expression at the Nixpkgs project root at the tip of this feature branch:
+> diff --git a/nixos/modules/services/databases/victoriatraces.nix b/nixos/modules/services/databases/victoriatraces.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +    "-httpAuth.password=file://%d/basic_auth_password"
+> +  ];
+> +in
+> +{
+> +  options.services.victoriatraces = {
+> +    enable = mkEnableOption "VictoriaTraces is an open source distributed traces storage and query engine from VictoriaMetrics";
+> +    package = mkPackageOption pkgs "victoriatraces" { };
+> +    listenAddress = mkOption {
 
-```nix
-let
-  pkgsBase = (
-    builtins.getFlake
-      "git+file:${toString ./.}?ref=origin/nixos-unstable"
-  ).legacyPackages.${builtins.currentSystem};
-  pkgsChanged = import ./. { };
-in
-pkgsBase.callPackage pkgsChanged.bcc.override {
-  inherit (pkgsChanged) cmake;
-}
-```
-
-It builds on my x86_64-linux NixOS machine (with `--impure --expr`). The specified `cmakeEntries` is included in the printed cmake flags.
+Sure, that could be one approach. Happy to accept the `listenAddress` configuration as it is for now, considering my reasoning above and the fact that it matches the other Victoria* modules? What d'you think? :)
