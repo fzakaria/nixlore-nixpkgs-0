@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: 2.0.2-1 -> 2.0.3
-Date: Fri, 12 Sep 2025 09:51:42 +0000
-Message-ID: <442150.c3284594253@nixpkgs.nixlore.dev>
-In-Reply-To: <442150@nixpkgs.nixlore.dev>
-References: <442150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode: 1.103.2 -> 1.104.0, vscodium: 1.103.25610 -> 1.104.06114
+Date: Fri, 12 Sep 2025 09:52:27 +0000
+Message-ID: <442201.c3284597302@nixpkgs.nixlore.dev>
+In-Reply-To: <442201@nixpkgs.nixlore.dev>
+References: <442201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442150#issuecomment-3284594253
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442201#issuecomment-3284597302
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+The vscode-remote-ssh test is failing [since its introduction](https://github.com/NixOS/nixpkgs/pull/243500#issuecomment-1636642197). For basic functionality the vscodium test is probably more useful (I expect the vscodium.xorg test to pass on x86_64 and aarch64 and vscodium.wayland test to pass [on x86_64](https://github.com/NixOS/nixpkgs/issues/207234))
