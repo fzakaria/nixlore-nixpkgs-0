@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libapparmor: 4.1.1 -> 4.1.2
-Date: Fri, 12 Sep 2025 21:24:25 +0000
-Message-ID: <442481.patch.9c4bd4b4247b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] apparmor-parser: reenable previously skipped tests on musl
+Date: Fri, 12 Sep 2025 21:24:26 +0000
+Message-ID: <442481.patch.6a0d02a121e1@nixpkgs.nixlore.dev>
 In-Reply-To: <442481@nixpkgs.nixlore.dev>
 References: <442481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442481/commits/9c4bd4b4247b74a0dc7ebdec555c6e69af8fcd3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442481/commits/6a0d02a121e1ccb63b7cd43dc14865f7ad596bc2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libapparmor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ap/apparmor-parser/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/by-name/li/libapparmor/package.nix b/pkgs/by-name/li/libapparmor/package.nix
-index 31e499717224..d549f7a83074 100644
---- a/pkgs/by-name/li/libapparmor/package.nix
-+++ b/pkgs/by-name/li/libapparmor/package.nix
-@@ -32,13 +32,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libapparmor";
--  version = "4.1.1";
-+  version = "4.1.2";
+diff --git a/pkgs/by-name/ap/apparmor-parser/package.nix b/pkgs/by-name/ap/apparmor-parser/package.nix
+index aa21b93bf592..ce5379033b8b 100644
+--- a/pkgs/by-name/ap/apparmor-parser/package.nix
++++ b/pkgs/by-name/ap/apparmor-parser/package.nix
+@@ -60,12 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitLab {
-     owner = "apparmor";
-     repo = "apparmor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-f9FgowlV4lZKKuddGCirqbajhIGyTUQc7IFHSvqY6eQ=";
-+    hash = "sha256-CwWNfH2Ykv4e+8ONytdM7J+aItAMVrq0yYrYzRXAe1w=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/libraries/libapparmor";
+   checkTarget = "tests";
  
+-  checkFlags = lib.optionals stdenv.hostPlatform.isMusl [
+-    # equality tests are broken on musl due to different priority values
+-    # https://gitlab.com/apparmor/apparmor/-/issues/513
+-    "-o equality"
+-  ];
+-
+   postCheck = "popd";
+ 
+   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
