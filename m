@@ -1,255 +1,337 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] {gphoto2,gphoto2fs}: migrate to by-name
-Date: Fri, 12 Sep 2025 14:21:01 +0000
-Message-ID: <442386.patch.ccb5cdde64ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] googleearth-pro: migrate to by-name
+Date: Fri, 12 Sep 2025 14:21:02 +0000
+Message-ID: <442386.patch.b319bae36b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <442386@nixpkgs.nixlore.dev>
 References: <442386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442386/commits/ccb5cdde64ceefc84614bcdf3e79848c71823046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442386/commits/b319bae36b5f333f36c28cee734854cc9c025172
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gphoto2/default.nix  | 56 ---------------------
- pkgs/applications/misc/gphoto2/gphotofs.nix | 39 --------------
- pkgs/by-name/gp/gphoto2/package.nix         | 56 +++++++++++++++++++++
- pkgs/by-name/gp/gphoto2fs/package.nix       | 39 ++++++++++++++
- pkgs/top-level/all-packages.nix             |  4 --
- 5 files changed, 95 insertions(+), 99 deletions(-)
- delete mode 100644 pkgs/applications/misc/gphoto2/default.nix
- delete mode 100644 pkgs/applications/misc/gphoto2/gphotofs.nix
- create mode 100644 pkgs/by-name/gp/gphoto2/package.nix
- create mode 100644 pkgs/by-name/gp/gphoto2fs/package.nix
+ .../misc/googleearth-pro/default.nix          | 145 ------------------
+ pkgs/by-name/go/googleearth-pro/package.nix   | 145 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 145 insertions(+), 147 deletions(-)
+ delete mode 100644 pkgs/applications/misc/googleearth-pro/default.nix
+ create mode 100644 pkgs/by-name/go/googleearth-pro/package.nix
 
-diff --git a/pkgs/applications/misc/gphoto2/default.nix b/pkgs/applications/misc/gphoto2/default.nix
+diff --git a/pkgs/applications/misc/googleearth-pro/default.nix b/pkgs/applications/misc/googleearth-pro/default.nix
 deleted file mode 100644
-index 2c5e1483f332..000000000000
---- a/pkgs/applications/misc/gphoto2/default.nix
+index 76722bdeb2e8..000000000000
+--- a/pkgs/applications/misc/googleearth-pro/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  autoreconfHook,
--  pkg-config,
--  gettext,
--  libexif,
--  libgphoto2,
--  libjpeg,
--  libtool,
--  popt,
--  readline,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "gphoto2";
--  version = "2.5.32";
--
--  src = fetchFromGitHub {
--    owner = "gphoto";
--    repo = "gphoto2";
--    rev = "v${version}";
--    sha256 = "sha256-9Tn6CBxZpzPnlyiBYdpQGViT3NEcup6AXT7Z0DqI/vA=";
--  };
--
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--    gettext
--    libtool
--  ];
--
--  buildInputs = [
--    libexif
--    libgphoto2
--    libjpeg
--    popt
--    readline
--  ];
--
--  meta = {
--    description = "Ready to use set of digital camera software applications";
--    longDescription = ''
--
--      A set of command line utilities for manipulating over 1400 different
--      digital cameras. Through libgphoto2, it supports PTP, MTP, and much more..
--
--    '';
--    homepage = "http://www.gphoto.org/";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.unix;
--    maintainers = [ lib.maintainers.jcumming ];
--    mainProgram = "gphoto2";
--  };
--}
-diff --git a/pkgs/applications/misc/gphoto2/gphotofs.nix b/pkgs/applications/misc/gphoto2/gphotofs.nix
-deleted file mode 100644
-index 9232705e06d3..000000000000
---- a/pkgs/applications/misc/gphoto2/gphotofs.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,145 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
--  libtool,
--  pkg-config,
--  libgphoto2,
--  fuse,
+-  freetype,
 -  glib,
--}:
+-  libGL,
+-  libGLU,
+-  libsm,
 -
+-  libxcomposite,
+-  libxi,
+-  libxrender,
+-  libx11,
+-
+-  libxcb,
+-  sqlite,
+-  zlib,
+-  fontconfig,
+-  dpkg,
+-  libproxy,
+-  libxml2_13,
+-  gst_all_1,
+-  dbus,
+-  makeWrapper,
+-
+-  cups,
+-  alsa-lib,
+-
+-  xkeyboard-config,
+-  autoPatchelfHook,
+-  wrapQtAppsHook,
+-}:
+-let
+-  arch =
+-    if stdenv.hostPlatform.system == "x86_64-linux" then
+-      "amd64"
+-    else
+-      throw "Unsupported system ${stdenv.hostPlatform.system} ";
+-in
 -stdenv.mkDerivation rec {
--  pname = "gphoto2fs";
--  version = "0.5.0";
+-  pname = "googleearth-pro";
+-  version = "7.3.6.10201";
+-
 -  src = fetchurl {
--    url = "mirror://sourceforge/gphoto/gphotofs/${version}/gphotofs-0.5.tar.bz2";
--    sha256 = "1k23ncbsbh64r7kz050bg31jqamchyswgg9izhzij758d7gc8vk7";
+-    url = "https://dl.google.com/linux/earth/deb/pool/main/g/google-earth-pro-stable/google-earth-pro-stable_${version}-r0_${arch}.deb";
+-    sha256 = "sha256-LqkXOSfE52+7x+Y0DBjYzvVKO0meytLNHuS/ia88FbI=";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
+-  nativeBuildInputs = [
+-    dpkg
+-    makeWrapper
+-    autoPatchelfHook
+-    wrapQtAppsHook
+-  ];
+-  propagatedBuildInputs = [ xkeyboard-config ];
 -  buildInputs = [
--    libgphoto2
--    fuse
+-    dbus
+-    cups
+-    fontconfig
+-    freetype
 -    glib
--    libtool
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gstreamer
+-    libGL
+-    libGLU
+-    libsm
+-    libx11
+-    libxcomposite
+-    libxi
+-    libxrender
+-    libproxy
+-    libxcb
+-    libxml2_13
+-    sqlite
+-    zlib
+-    alsa-lib
 -  ];
 -
+-  doInstallCheck = true;
+-
+-  dontBuild = true;
+-
+-  unpackPhase = ''
+-    runHook preUnpack
+-
+-    # deb file contains a setuid binary, so 'dpkg -x' doesn't work here
+-    mkdir deb
+-    dpkg --fsys-tarfile $src | tar --extract -C deb
+-
+-    runHook postUnpack
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir $out
+-    mv deb/usr/* $out/
+-    rmdir deb/usr
+-    mv deb/* $out/
+-    rm $out/bin/google-earth-pro $out/opt/google/earth/pro/googleearth
+-
+-    # patch and link googleearth binary
+-    ln -s $out/opt/google/earth/pro/googleearth-bin $out/bin/googleearth-pro
+-
+-    # patch and link gpsbabel binary
+-    ln -s $out/opt/google/earth/pro/gpsbabel $out/bin/gpsbabel
+-
+-    # Add desktop config file and icons
+-    mkdir -p $out/share/{applications,icons/hicolor/{16x16,22x22,24x24,32x32,48x48,64x64,128x128,256x256}/apps,pixmaps}
+-    ln -s $out/opt/google/earth/pro/google-earth-pro.desktop $out/share/applications/google-earth-pro.desktop
+-    sed -i -e "s|Exec=.*|Exec=$out/bin/googleearth-pro|g" $out/opt/google/earth/pro/google-earth-pro.desktop
+-    for size in 16 22 24 32 48 64 128 256; do
+-      ln -s $out/opt/google/earth/pro/product_logo_"$size".png $out/share/icons/hicolor/"$size"x"$size"/apps/google-earth-pro.png
+-    done
+-    ln -s $out/opt/google/earth/pro/product_logo_256.png $out/share/pixmaps/google-earth-pro.png
+-
+-    runHook postInstall
+-  '';
+-
+-  installCheckPhase = ''
+-    $out/bin/gpsbabel -V > /dev/null
+-  '';
+-
+-  # wayland is not supported by Qt included in binary package, so make sure it uses xcb
+-  postFixup = ''
+-    wrapProgram $out/bin/googleearth-pro \
+-      --set QT_QPA_PLATFORM xcb \
+-      --set QT_XKB_CONFIG_ROOT "${xkeyboard-config}/share/X11/xkb"
+-  '';
+-
 -  meta = {
--    description = "Fuse FS to mount a digital camera";
--    mainProgram = "gphotofs";
--    homepage = "http://www.gphoto.org/";
--    maintainers = [ lib.maintainers.raskin ];
+-    description = "World sphere viewer";
+-    homepage = "https://www.google.com/earth/";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [
+-      xddxdd
+-    ];
 -    platforms = lib.platforms.linux;
--    license = with lib.licenses; [
--      lgpl2
--      gpl2
+-    knownVulnerabilities = [
+-      "Includes vulnerable versions of bundled libraries: openssl, ffmpeg, gdal, and proj."
 -    ];
 -  };
 -}
-diff --git a/pkgs/by-name/gp/gphoto2/package.nix b/pkgs/by-name/gp/gphoto2/package.nix
+diff --git a/pkgs/by-name/go/googleearth-pro/package.nix b/pkgs/by-name/go/googleearth-pro/package.nix
 new file mode 100644
-index 000000000000..2c5e1483f332
+index 000000000000..76722bdeb2e8
 --- /dev/null
-+++ b/pkgs/by-name/gp/gphoto2/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  pkg-config,
-+  gettext,
-+  libexif,
-+  libgphoto2,
-+  libjpeg,
-+  libtool,
-+  popt,
-+  readline,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gphoto2";
-+  version = "2.5.32";
-+
-+  src = fetchFromGitHub {
-+    owner = "gphoto";
-+    repo = "gphoto2";
-+    rev = "v${version}";
-+    sha256 = "sha256-9Tn6CBxZpzPnlyiBYdpQGViT3NEcup6AXT7Z0DqI/vA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    gettext
-+    libtool
-+  ];
-+
-+  buildInputs = [
-+    libexif
-+    libgphoto2
-+    libjpeg
-+    popt
-+    readline
-+  ];
-+
-+  meta = {
-+    description = "Ready to use set of digital camera software applications";
-+    longDescription = ''
-+
-+      A set of command line utilities for manipulating over 1400 different
-+      digital cameras. Through libgphoto2, it supports PTP, MTP, and much more..
-+
-+    '';
-+    homepage = "http://www.gphoto.org/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ lib.maintainers.jcumming ];
-+    mainProgram = "gphoto2";
-+  };
-+}
-diff --git a/pkgs/by-name/gp/gphoto2fs/package.nix b/pkgs/by-name/gp/gphoto2fs/package.nix
-new file mode 100644
-index 000000000000..9232705e06d3
---- /dev/null
-+++ b/pkgs/by-name/gp/gphoto2fs/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/go/googleearth-pro/package.nix
+@@ -0,0 +1,145 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  libtool,
-+  pkg-config,
-+  libgphoto2,
-+  fuse,
++  freetype,
 +  glib,
-+}:
++  libGL,
++  libGLU,
++  libsm,
 +
++  libxcomposite,
++  libxi,
++  libxrender,
++  libx11,
++
++  libxcb,
++  sqlite,
++  zlib,
++  fontconfig,
++  dpkg,
++  libproxy,
++  libxml2_13,
++  gst_all_1,
++  dbus,
++  makeWrapper,
++
++  cups,
++  alsa-lib,
++
++  xkeyboard-config,
++  autoPatchelfHook,
++  wrapQtAppsHook,
++}:
++let
++  arch =
++    if stdenv.hostPlatform.system == "x86_64-linux" then
++      "amd64"
++    else
++      throw "Unsupported system ${stdenv.hostPlatform.system} ";
++in
 +stdenv.mkDerivation rec {
-+  pname = "gphoto2fs";
-+  version = "0.5.0";
++  pname = "googleearth-pro";
++  version = "7.3.6.10201";
++
 +  src = fetchurl {
-+    url = "mirror://sourceforge/gphoto/gphotofs/${version}/gphotofs-0.5.tar.bz2";
-+    sha256 = "1k23ncbsbh64r7kz050bg31jqamchyswgg9izhzij758d7gc8vk7";
++    url = "https://dl.google.com/linux/earth/deb/pool/main/g/google-earth-pro-stable/google-earth-pro-stable_${version}-r0_${arch}.deb";
++    sha256 = "sha256-LqkXOSfE52+7x+Y0DBjYzvVKO0meytLNHuS/ia88FbI=";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    dpkg
++    makeWrapper
++    autoPatchelfHook
++    wrapQtAppsHook
++  ];
++  propagatedBuildInputs = [ xkeyboard-config ];
 +  buildInputs = [
-+    libgphoto2
-+    fuse
++    dbus
++    cups
++    fontconfig
++    freetype
 +    glib
-+    libtool
++    gst_all_1.gst-plugins-base
++    gst_all_1.gstreamer
++    libGL
++    libGLU
++    libsm
++    libx11
++    libxcomposite
++    libxi
++    libxrender
++    libproxy
++    libxcb
++    libxml2_13
++    sqlite
++    zlib
++    alsa-lib
 +  ];
 +
++  doInstallCheck = true;
++
++  dontBuild = true;
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    # deb file contains a setuid binary, so 'dpkg -x' doesn't work here
++    mkdir deb
++    dpkg --fsys-tarfile $src | tar --extract -C deb
++
++    runHook postUnpack
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    mv deb/usr/* $out/
++    rmdir deb/usr
++    mv deb/* $out/
++    rm $out/bin/google-earth-pro $out/opt/google/earth/pro/googleearth
++
++    # patch and link googleearth binary
++    ln -s $out/opt/google/earth/pro/googleearth-bin $out/bin/googleearth-pro
++
++    # patch and link gpsbabel binary
++    ln -s $out/opt/google/earth/pro/gpsbabel $out/bin/gpsbabel
++
++    # Add desktop config file and icons
++    mkdir -p $out/share/{applications,icons/hicolor/{16x16,22x22,24x24,32x32,48x48,64x64,128x128,256x256}/apps,pixmaps}
++    ln -s $out/opt/google/earth/pro/google-earth-pro.desktop $out/share/applications/google-earth-pro.desktop
++    sed -i -e "s|Exec=.*|Exec=$out/bin/googleearth-pro|g" $out/opt/google/earth/pro/google-earth-pro.desktop
++    for size in 16 22 24 32 48 64 128 256; do
++      ln -s $out/opt/google/earth/pro/product_logo_"$size".png $out/share/icons/hicolor/"$size"x"$size"/apps/google-earth-pro.png
++    done
++    ln -s $out/opt/google/earth/pro/product_logo_256.png $out/share/pixmaps/google-earth-pro.png
++
++    runHook postInstall
++  '';
++
++  installCheckPhase = ''
++    $out/bin/gpsbabel -V > /dev/null
++  '';
++
++  # wayland is not supported by Qt included in binary package, so make sure it uses xcb
++  postFixup = ''
++    wrapProgram $out/bin/googleearth-pro \
++      --set QT_QPA_PLATFORM xcb \
++      --set QT_XKB_CONFIG_ROOT "${xkeyboard-config}/share/X11/xkb"
++  '';
++
 +  meta = {
-+    description = "Fuse FS to mount a digital camera";
-+    mainProgram = "gphotofs";
-+    homepage = "http://www.gphoto.org/";
-+    maintainers = [ lib.maintainers.raskin ];
++    description = "World sphere viewer";
++    homepage = "https://www.google.com/earth/";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
++      xddxdd
++    ];
 +    platforms = lib.platforms.linux;
-+    license = with lib.licenses; [
-+      lgpl2
-+      gpl2
++    knownVulnerabilities = [
++      "Includes vulnerable versions of bundled libraries: openssl, ffmpeg, gdal, and proj."
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 16750049b837..3eab3344b026 100644
+index 3eab3344b026..4d29198a9a87 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9887,10 +9887,6 @@ with pkgs;
+@@ -9892,8 +9892,6 @@ with pkgs;
  
-   molsketch = libsForQt5.callPackage ../applications/editors/molsketch { };
+   q4wine = kdePackages.callPackage ../applications/misc/q4wine { };
  
--  gphoto2 = callPackage ../applications/misc/gphoto2 { };
+-  googleearth-pro = libsForQt5.callPackage ../applications/misc/googleearth-pro { };
 -
--  gphoto2fs = callPackage ../applications/misc/gphoto2/gphotofs.nix { };
--
-   graphicsmagick_q16 = graphicsmagick.override { quantumdepth = 16; };
-   graphicsmagick-imagemagick-compat = graphicsmagick.imagemagick-compat;
- 
+   gpsbabel-gui = gpsbabel.override {
+     withGUI = true;
+     withDoc = true;
