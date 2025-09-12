@@ -1,39 +1,41 @@
-From: "Nova Hahn" <mail@novahahn.eu>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.pdf-meta-edit: replace pdftk program
-Date: Fri, 12 Sep 2025 07:11:01 +0000
-Message-ID: <442282.patch.9c4d1466bf71@nixpkgs.nixlore.dev>
-In-Reply-To: <442282@nixpkgs.nixlore.dev>
-References: <442282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lock: 1.7.5 -> 1.7.6
+Date: Fri, 12 Sep 2025 07:12:23 +0000
+Message-ID: <442265.c3284054656@nixpkgs.nixlore.dev>
+In-Reply-To: <442265@nixpkgs.nixlore.dev>
+References: <442265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442282/commits/9c4d1466bf715121fcdc0f740bb82867506475b2
-X-GitHub-Login: novahahn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442265#issuecomment-3284054656
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs/elisp-packages/melpa-packages.nix    | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 3fe5a34c27bb..1f38b7b84064 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -1603,6 +1603,16 @@ let
- 
-           pastery = ignoreCompilationError super.pastery; # elisp error
- 
-+          pdf-meta-edit = super.pdf-meta-edit.overrideAttrs (attrs: {
-+            postPatch =
-+              attrs.postPatch or ""
-+              + "\n"
-+              + ''
-+                substituteInPlace pdf-meta-edit.el \
-+                    --replace-fail '(executable-find "pdftk")' '"${lib.getExe pkgs.pdftk}"'
-+              '';
-+          });
-+
-           pgdevenv = ignoreCompilationError super.pgdevenv; # elisp error
- 
-           pinot = ignoreCompilationError super.pinot; # elisp error
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442265`
+Commit: `8e63fa6031824306bdbadaf33137e00be3bf57c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lock
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lock
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lock
