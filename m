@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish: 4.0.2 -> 4.0.6
-Date: Fri, 12 Sep 2025 18:21:11 +0000
-Message-ID: <442360.c3286395419@nixpkgs.nixlore.dev>
-In-Reply-To: <442360@nixpkgs.nixlore.dev>
-References: <442360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.azurerm: 4.42.0 -> 4.44.0
+Date: Fri, 12 Sep 2025 18:21:47 +0000
+Message-ID: <442320.r3218198483@nixpkgs.nixlore.dev>
+In-Reply-To: <442320@nixpkgs.nixlore.dev>
+References: <442320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442360#issuecomment-3286395419
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442320#pullrequestreview-3218198483
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated my results. fishMinimal did in fact build. I've long had issues with the fish plugins on darwin, so avoid them myself but they seem to build in hydra.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
