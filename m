@@ -1,31 +1,35 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] pkgs/top-level/metrics.nix: use the latest Nix version, just like CI
-Date: Fri, 12 Sep 2025 21:11:08 +0000
-Message-ID: <442477.patch.4973d53405fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] pkgs/top-level/metrics.nix: turn off aliases in the evaluation
+Date: Fri, 12 Sep 2025 21:11:09 +0000
+Message-ID: <442477.patch.8ac12754cecb@nixpkgs.nixlore.dev>
 In-Reply-To: <442477@nixpkgs.nixlore.dev>
 References: <442477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442477/commits/4973d53405faece1e5394cc9616fca610641d117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442477/commits/8ac12754cecbfffadeb97178a32584f9342df04b
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This mirrors `ci/eval` and also prevents many warnings from being logged.
 ---
- pkgs/top-level/metrics.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/metrics.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
-index e8ace0e84806..26ef31c4a1d8 100644
+index 26ef31c4a1d8..fe9437572e93 100644
 --- a/pkgs/top-level/metrics.nix
 +++ b/pkgs/top-level/metrics.nix
-@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation {
-   ];
- 
-   nativeBuildInputs = map lib.getBin [
--    pkgs.nix
-+    pkgs.nixVersions.latest
-     pkgs.time
-     pkgs.jq
-   ];
+@@ -201,4 +201,11 @@ stdenvNoCC.mkDerivation {
+     exit_status = "%x";
+     command = "%C";
+   };
++
++  # Don't allow aliases anywhere in Nixpkgs for the metrics.
++  env.NIXPKGS_CONFIG = builtins.toFile "nixpkgs-config.nix" ''
++    {
++      allowAliases = false;
++    }
++  '';
+ }
