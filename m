@@ -1,17 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
-Date: Fri, 12 Sep 2025 17:38:35 +0000
-Message-ID: <442387.rc2345016148@nixpkgs.nixlore.dev>
-In-Reply-To: <442387.r3218031536@nixpkgs.nixlore.dev>
-References: <442387@nixpkgs.nixlore.dev> <442387.r3218031536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] perlPackages.{CpanelJSONXS,JSONXS}: Patches for CVE-2025-40928 and CVE-2025-40929
+Date: Fri, 12 Sep 2025 17:39:38 +0000
+Message-ID: <442425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#discussion_r2345016148
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442425
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+Bot-based backport to `release-25.05`, triggered by a label in #441228.
 
-revert, this one uses title case
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442425
+base-commit: eb8ab3a517f736117ba92cd7b20421b5d2d70852
