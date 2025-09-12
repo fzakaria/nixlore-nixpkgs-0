@@ -1,27 +1,63 @@
-From: "quotejericho" <quotejericho@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mignon-icon-theme: init at 2025-09-05
-Date: Fri, 12 Sep 2025 22:19:05 +0000
-Message-ID: <442488.rc2345527096@nixpkgs.nixlore.dev>
-In-Reply-To: <442488.rc2345513359@nixpkgs.nixlore.dev>
-References: <442488@nixpkgs.nixlore.dev> <442488.rc2345513359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hf-xet: 1.1.9 -> 1.1.10
+Date: Fri, 12 Sep 2025 22:24:25 +0000
+Message-ID: <442490.c3286998252@nixpkgs.nixlore.dev>
+In-Reply-To: <442490@nixpkgs.nixlore.dev>
+References: <442490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442488#discussion_r2345527096
-X-GitHub-Login: quotejericho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442490#issuecomment-3286998252
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mignon-icon-theme/package.nix b/pkgs/by-name/mi/mignon-icon-theme/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  dontDropIconThemeCache = true;
-> +
-> +  meta = with lib; {
-> +    description = "Flat, Pastel, Cute Icons for Linux";
-> +    homepage = "https://github.com/IgorFerreiraMoraes/Mignon-icon-theme";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with maintainers; [ Silk-OT ];
-> +    mainProgram = "mignon-icon-theme";
+## `nixpkgs-review` result
 
-Could you please elaborate? there is not executable besides an install.sh but that's not used with it ported into the installPhase.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442490 -p python312Packages.hf-xet -p python313Packages.hf-xet`
+Commit: [`e7bd3a5094a43d9c2e1d05dc3d217f5fd657092e`](https://github.com/NixOS/nixpkgs/commit/e7bd3a5094a43d9c2e1d05dc3d217f5fd657092e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7bd3a5094a43d9c2e1d05dc3d217f5fd657092e..pull/442490/head))
+Merge: [`c2ec642149fe841688b41807fd58c5b0f04c3a8e`](https://github.com/NixOS/nixpkgs/commit/c2ec642149fe841688b41807fd58c5b0f04c3a8e)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17687065162
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hf-xet
+- python312Packages.hf-xet.dist (python312Packages.hf-xet.dist.dist)
+- python313Packages.hf-xet
+- python313Packages.hf-xet.dist (python313Packages.hf-xet.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hf-xet
+- python312Packages.hf-xet.dist (python312Packages.hf-xet.dist.dist)
+- python313Packages.hf-xet
+- python313Packages.hf-xet.dist (python313Packages.hf-xet.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hf-xet
+- python312Packages.hf-xet.dist (python312Packages.hf-xet.dist.dist)
+- python313Packages.hf-xet
+- python313Packages.hf-xet.dist (python313Packages.hf-xet.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.hf-xet
+- python312Packages.hf-xet.dist (python312Packages.hf-xet.dist.dist)
+- python313Packages.hf-xet
+- python313Packages.hf-xet.dist (python313Packages.hf-xet.dist.dist)
