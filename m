@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] vivaldi: 7.5.3735.66 -> 7.5.3735.74
-Date: Fri, 12 Sep 2025 20:45:32 +0000
-Message-ID: <442470.r3218770245@nixpkgs.nixlore.dev>
-In-Reply-To: <442470@nixpkgs.nixlore.dev>
-References: <442470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2025-07-30 -> 0-unstable-2025-08-14
+Date: Fri, 12 Sep 2025 20:45:45 +0000
+Message-ID: <442469.r3218769491@nixpkgs.nixlore.dev>
+In-Reply-To: <442469@nixpkgs.nixlore.dev>
+References: <442469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442470#pullrequestreview-3218770245
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442469#pullrequestreview-3218769491
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Changes requested.
