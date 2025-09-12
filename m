@@ -1,30 +1,38 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/55] librasterlite2: adopt package under geospatial team maintenance
-Date: Fri, 12 Sep 2025 07:46:48 +0000
-Message-ID: <442290.patch.57efda703c1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/55] helmfile: add updateScript
+Date: Fri, 12 Sep 2025 07:46:49 +0000
+Message-ID: <442290.patch.19b7229ed984@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/57efda703c1a8112ba790538a5b63d6fda4c6414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/19b7229ed9846bdce28630586569afaab83e1492
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/librasterlite2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/he/helmfile/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/li/librasterlite2/package.nix b/pkgs/by-name/li/librasterlite2/package.nix
-index 997e5bde8232..290a22aabc55 100644
---- a/pkgs/by-name/li/librasterlite2/package.nix
-+++ b/pkgs/by-name/li/librasterlite2/package.nix
-@@ -91,6 +91,6 @@ stdenv.mkDerivation rec {
-       mpl11
-     ];
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ sikmir ];
-+    teams = [ teams.geospatial ];
-   };
- }
+diff --git a/pkgs/by-name/he/helmfile/package.nix b/pkgs/by-name/he/helmfile/package.nix
+index c4cadadab1bf..0cd6300c239e 100644
+--- a/pkgs/by-name/he/helmfile/package.nix
++++ b/pkgs/by-name/he/helmfile/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   installShellFiles,
+   makeWrapper,
++  nix-update-script,
+   pluginsDir ? null,
+ }:
+ 
+@@ -45,6 +46,7 @@ buildGo125Module rec {
+         --fish <($out/bin/helmfile completion fish) \
+         --zsh <($out/bin/helmfile completion zsh)
+     '';
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Declarative spec for deploying Helm charts";
