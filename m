@@ -1,64 +1,55 @@
-From: "blenderfreaky" <blenderfreaky@mailbox.org>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emhash: init at 1.0.1
-Date: Fri, 12 Sep 2025 12:17:13 +0000
-Message-ID: <442356.patch.2cd2faedd883@nixpkgs.nixlore.dev>
-In-Reply-To: <442356@nixpkgs.nixlore.dev>
-References: <442356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] maintainers: add `mikatammi` AND add mikatammi as a maintainer to botan-bindings and botan-low
+Date: Fri, 12 Sep 2025 12:19:46 +0000
+Message-ID: <442357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442356/commits/2cd2faedd88375f7b252ba0ad52ca085c2109a0c
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442357
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/em/emhash/package.nix | 39 ++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/em/emhash/package.nix
+Adding myself as a maintainer, so I can add myself as maintainer of some packages, namely haskellPackages.botan-bindings and haskellPackages.botan-low for starters
 
-diff --git a/pkgs/by-name/em/emhash/package.nix b/pkgs/by-name/em/emhash/package.nix
-new file mode 100644
-index 000000000000..8a66cc2f4e7d
---- /dev/null
-+++ b/pkgs/by-name/em/emhash/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  nix-update-script,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "emhash";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ktprime";
-+    repo = "emhash";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dFj/QaGdTJYdcxKlS9tES6OHae8xPMnrG9ccRNM/hi8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  cmakeFlags = [
-+    # By default, it will try to build the benchmark suite,
-+    # but we only care about the headers copied by the install target.
-+    "-DWITH_BENCHMARKS=Off"
-+  ];
-+
-+  passthru.update-script = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/ktprime/emhash";
-+    changelog = "https://github.com/ktprime/emhash/releases/tag/v${finalAttrs.version}";
-+    description = "Fast and memory efficient c++ flat hash map/set";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ blenderfreaky ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442357
+base-commit: 0e03b5669c0f4a8935823d309d3230e57a972321
