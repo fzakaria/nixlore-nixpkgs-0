@@ -1,76 +1,54 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pypy: fix installPhase
-Date: Fri, 12 Sep 2025 08:19:42 +0000
-Message-ID: <442224.c3284256852@nixpkgs.nixlore.dev>
-In-Reply-To: <442224@nixpkgs.nixlore.dev>
-References: <442224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davfs2: 1.7.1 -> 1.7.2
+Date: Fri, 12 Sep 2025 08:19:44 +0000
+Message-ID: <442301.c3284256953@nixpkgs.nixlore.dev>
+In-Reply-To: <442301@nixpkgs.nixlore.dev>
+References: <442301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442224#issuecomment-3284256852
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442301#issuecomment-3284256953
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 442224`
-Commit: [`57cfcfa34d2a9c7050346268a13c03879c6edbd6`](https://github.com/NixOS/nixpkgs/commit/57cfcfa34d2a9c7050346268a13c03879c6edbd6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57cfcfa34d2a9c7050346268a13c03879c6edbd6..pull/442224/head))
-Merge: [`6a2e73b51c8c5212a51ccbeea4a43669d3c25179`](https://github.com/NixOS/nixpkgs/commit/6a2e73b51c8c5212a51ccbeea4a43669d3c25179)
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/17663461505
+Command: `nixpkgs-review pr 442301`
+Commit: `9dd0e1be2c1fe22cc31bde7045d8342b178628b9`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :x: 2 packages failed to build:
 
-- cvs2svn
-- cvs2svn.dist
-- fbpanel
-- pypy (pypy2, pypy27)
-- pypy3 (pypy311)
-- pypy310
-- tests.writers.simple.pypy3NoLibs
+- davfs2
+- tail-tray
 
 ---
-### `aarch64-linux`
 
-  :x: 1 package failed to build:
+Error logs: `x86_64-linux`
 
-- tests.writers.simple.pypy3NoLibs
-
-  :white_check_mark: 6 packages built:
-
-- cvs2svn
-- cvs2svn.dist
-- fbpanel
-- pypy (pypy2, pypy27)
-- pypy3 (pypy311)
-- pypy310
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 6 packages built:
-
-- cvs2svn
-- cvs2svn.dist
-- pypy (pypy2, pypy27)
-- pypy3 (pypy311)
-- pypy310
-- tests.writers.simple.pypy3NoLibs
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 6 packages built:
-
-- cvs2svn
-- cvs2svn.dist
-- pypy (pypy2, pypy27)
-- pypy3 (pypy311)
-- pypy310
-- tests.writers.simple.pypy3NoLibs
+davfs2
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/6yrs8fvy755x06xbz31534pwdj2zy7g9-davfs2-1.7.2.tar.gz
+source root is davfs2-1.7.2
+setting SOURCE_DATE_EPOCH to timestamp 1756223158 of file &quot;davfs2-1.7.2/po/stamp-po&quot;
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/984w7vg6w1v3b2lnyhjw2wd8hs82b3vf-fix-sysconfdir.patch
+patching file etc/Makefile.am
+applying patch /nix/store/vfqa0mckmj3g5z7cbbzvprgs9ymvm9vg-disable-suid.patch
+patching file src/Makefile.am
+applying patch /nix/store/7igi2s24izpwwq3b9kisjscng6vqsvpv-0001-umount_davfs-substitute-ps-command.patch
+patching file src/umount_davfs.c
+Hunk #1 succeeded at 161 with fuzz 1 (offset 4 lines).
+applying patch /nix/store/qnmmqwbpl46i1cmq8g1a2lgcalrnpnsi-0002-Make-sure-that-the-setuid-wrapped-umount-is-invoked.patch
+patching file src/dav_fuse.c
+patching file src/umount_davfs.c
+applying patch /nix/store/zv3npcqaisj94799yibyf5x8ax16534z-neon-34.patch
+patching file configure.ac
+Hunk #1 FAILED at 37.
+1 out of 1 hunk FAILED -- saving rejects to file configure.ac.rej</pre>
