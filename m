@@ -1,30 +1,22 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crow-translate: 3.1.0 -> 4.0.2
-Date: Fri, 12 Sep 2025 20:00:43 +0000
-Message-ID: <441512.rc2345323703@nixpkgs.nixlore.dev>
-In-Reply-To: <441512.patch.c158b6865ff5@nixpkgs.nixlore.dev>
-References: <441512@nixpkgs.nixlore.dev> <441512.patch.c158b6865ff5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: unconditionally set _GNU_SOURCE
+Date: Fri, 12 Sep 2025 20:15:57 +0000
+Message-ID: <441527.c3286707268@nixpkgs.nixlore.dev>
+In-Reply-To: <441527@nixpkgs.nixlore.dev>
+References: <441527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2345323703
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441527#issuecomment-3286707268
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crow-translate/package.nix b/pkgs/by-name/cr/crow-translate/package.nix
-> @@ -5,59 +5,62 @@
-> [...]
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "ONNXRuntime_USE_STATIC" false)
-> +    (lib.cmakeBool "WITH_PIPER_TTS" withPiper)
-> +  ];
-> +  postInstall = ''
-> +    substituteInPlace $out/share/applications/org.kde.CrowTranslate.desktop \
-> +      --replace-fail 'Exec=crow' "Exec=$out/bin/crow"
-> +  '';
+I just tested building `pkgsCross.aarch64-multiplatform-musl.perl` in the perl-updates branch with 5.42 - and it seems to work even without this change.
 
-Sorry, I added this by mistake in my last suggestion.
+```
 
-```suggestion
+❯ ldd result/bin/perl
+        linux-vdso.so.1 (0x0000ffff5418c000)
+        libc.so => /nix/store/klq396x0gbsqk6dzs2zsbyylf79gkd3d-musl-aarch64-unknown-linux-musl-1.2.5/lib/libc.so (0x0000ffff53c90000)
 ```
