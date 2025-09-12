@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/55] gittuf: 0.11.0 -> 0.12.0
-Date: Fri, 12 Sep 2025 07:46:16 +0000
-Message-ID: <442290.patch.8729651a70f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/55] shogihome: 1.24.3 -> 1.25.0
+Date: Fri, 12 Sep 2025 07:46:17 +0000
+Message-ID: <442290.patch.5f1dbfa84fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/8729651a70f28b792dea7264314998de38b3428e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/5f1dbfa84fd0248924d2b30bb9eb7f00d20d757e
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gittuf/package.nix | 6 +++---
+ pkgs/by-name/sh/shogihome/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gittuf/package.nix b/pkgs/by-name/gi/gittuf/package.nix
-index 353f672f1dec..c08531ad2dc3 100644
---- a/pkgs/by-name/gi/gittuf/package.nix
-+++ b/pkgs/by-name/gi/gittuf/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "gittuf";
--  version = "0.11.0";
-+  version = "0.12.0";
+diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
+index 7e85e0a67fc6..9bb9999e0216 100644
+--- a/pkgs/by-name/sh/shogihome/package.nix
++++ b/pkgs/by-name/sh/shogihome/package.nix
+@@ -22,16 +22,16 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "shogihome";
+-  version = "1.24.3";
++  version = "1.25.0";
  
    src = fetchFromGitHub {
-     owner = "gittuf";
-     repo = "gittuf";
-     rev = "v${version}";
--    hash = "sha256-atC9YsffhXvWAQzrIVwOCpcP73HhGa5x19mXm4+yLuU=";
-+    hash = "sha256-/PKbo8LPvU6ZTav9n82mrj2h6z6AyJ225mCH7EfazVU=";
+     owner = "sunfish-shogi";
+     repo = "shogihome";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-q0d+SKCLtT/gv9mrx0o8qIdWYVwNM2x8/LfRsG4J4rw=";
++    hash = "sha256-Qa8ykN514Moc/PpBhD/X+mzfclQPp3yiriwTJCtmMA8=";
    };
  
--  vendorHash = "sha256-SqXwxt6TWPyuwx7gDnEUk5487z3mlYtQ+Cho+lUcN+M=";
-+  vendorHash = "sha256-unj9PpRkfNHWQzeCmcjppMFGAlHNcP0/j9EiGvpRzRc=";
+-  npmDepsHash = "sha256-mCECqh2iRVD4lsCWYdf15VMuaH8dqpDfWWs/6q4H6Lo=";
++  npmDepsHash = "sha256-rcrj3dG96oNbmp3cXw1qRJPi1SZdBcG9paAShSfb/0E=";
  
-   ldflags = [ "-X github.com/gittuf/gittuf/internal/version.gitVersion=${version}" ];
- 
+   postPatch = ''
+     substituteInPlace package.json \
