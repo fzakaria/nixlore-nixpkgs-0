@@ -1,38 +1,47 @@
 From: "Mika Tammi" <mikatammi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add `mikatammi`
-Date: Fri, 12 Sep 2025 12:19:47 +0000
-Message-ID: <442357.patch.995b3858d07c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskellPackages.botan-bindings: add maintainer
+Date: Fri, 12 Sep 2025 12:19:48 +0000
+Message-ID: <442357.patch.4a58ec0a791c@nixpkgs.nixlore.dev>
 In-Reply-To: <442357@nixpkgs.nixlore.dev>
 References: <442357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442357/commits/995b3858d07c31a2d33fafd8466e780006340e73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442357/commits/4a58ec0a791c2065dc9202f60f61f071c1b5579a
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add `mikatammi` to maintainers
+
 Signed-off-by: Mika Tammi <mikatammi@gmail.com>
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 ++
+ pkgs/development/haskell-modules/hackage-packages.nix           | 1 +
+ 2 files changed, 3 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 950479a825bd..495eb98c6ae2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16790,6 +16790,14 @@
-     githubId = 34864484;
-     name = "Mikael Fangel";
-   };
-+  mikatammi = {
-+    email = "mikatammi@gmail.com";
-+    github = "mikatammi";
-+    githubId = 826368;
-+    name = "Mika Tammi";
-+    matrix = "@oak:universumi.fi";
-+    keys = [ { fingerprint = "3606 AD2B 342F 70B3 B306  E724 BF5B DF55 A973 5223"; } ];
-+  };
-   mikecm = {
-     email = "mikecmcleod@gmail.com";
-     github = "MaxwellDupre";
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 310ee2d4619d..ae771b56f435 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -338,6 +338,8 @@ package-maintainers:
+     - tz
+     - weeder
+     - witch
++  mikatammi:
++    - botan-bindings
+   mpscholten:
+     - ihp-hsx
+     - push-notify-apn
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 45910e661c6d..ad21d3db7deb 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -114311,6 +114311,7 @@ self: {
+       libraryPkgconfigDepends = [ botan ];
+       description = "Raw Botan bindings";
+       license = lib.licenses.bsd3;
++      maintainers = [ lib.maintainers.mikatammi ];
+     }
+   ) { botan = null; };
+ 
