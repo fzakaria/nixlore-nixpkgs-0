@@ -1,23 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixpkgs: correct some option defaults
-Date: Fri, 12 Sep 2025 08:21:23 +0000
-Message-ID: <441948.rc2343400583@nixpkgs.nixlore.dev>
-In-Reply-To: <441948.rc2339885268@nixpkgs.nixlore.dev>
-References: <441948@nixpkgs.nixlore.dev> <441948.rc2339885268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcsnc: init at 0.1.0
+Date: Fri, 12 Sep 2025 08:24:15 +0000
+Message-ID: <441933.rc2343407598@nixpkgs.nixlore.dev>
+In-Reply-To: <441933.rc2338302409@nixpkgs.nixlore.dev>
+References: <441933@nixpkgs.nixlore.dev> <441933.rc2338302409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441948#discussion_r2343400583
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441933#discussion_r2343407598
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-> @@ -253,7 +252,7 @@ in
->        # Make sure that the final value has all fields for sake of other modules
->        # referring to this. TODO make `lib.systems` itself use the module system.
->        apply = lib.systems.elaborate;
-> -      defaultText = lib.literalExpression ''(import "''${nixos}/../lib").lib.systems.examples.aarch64-multiplatform'';
-> +      defaultText = lib.literalExpression ''builtins.currentSystem'';
+> diff --git a/pkgs/by-name/lr/lrcsnc/package.nix b/pkgs/by-name/lr/lrcsnc/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-ww+SXy29woGlb120sj1oGb4MIQJzpBCKGpUKYsYxTMk=";
+> +
+> +  ldflags = [ "-X lrcsnc/internal/setup.version=${finalAttrs.version}" ];
+> +
+> +  # The tests try to write to a cache or directory that is read-only
+> +  doCheck = false;
 
-i meant `literalExpression "string"` instead of `literalExpression ''string''`, but whatever
+I don't think it's necessary for this software, and it increases maintenance costs.
