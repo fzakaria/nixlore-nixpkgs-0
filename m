@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc91{0,2}: provide LLVM compatible assembler
-Date: Fri, 12 Sep 2025 10:48:11 +0000
-Message-ID: <440761.merged.1757674091@nixpkgs.nixlore.dev>
-In-Reply-To: <440761@nixpkgs.nixlore.dev>
-References: <440761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/xwayland-satellite: init
+Date: Fri, 12 Sep 2025 16:47:37 +0000
+Message-ID: <440765.rc2344881666@nixpkgs.nixlore.dev>
+In-Reply-To: <440765.patch.cd8207d62fc2@nixpkgs.nixlore.dev>
+References: <440765@nixpkgs.nixlore.dev> <440765.patch.cd8207d62fc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440761
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440765#discussion_r2344881666
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e288ae70d0ab38544dd9bf58338607d7a1e3b136.
+> diff --git a/nixos/modules/services/x11/xwayland-satellite.nix b/nixos/modules/services/x11/xwayland-satellite.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    systemd = {
+> +      packages = [ cfg.package ];
+> +      user.services.xwayland-satellite.wantedBy = [ "graphical-session.target" ];
+
+[Isn't this already configured in the service file?](https://github.com/Supreeeme/xwayland-satellite/blob/970728d0d9d1eada342bb8860af214b601139e58/resources/xwayland-satellite.service#L15) Does it need to be duplicated?
