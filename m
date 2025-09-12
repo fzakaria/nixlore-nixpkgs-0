@@ -1,17 +1,15 @@
-From: "wetisobe" <wetisobe@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.tuxedo-drivers: 4.14.0 -> 4.15.4
-Date: Fri, 12 Sep 2025 04:42:25 +0000
-Message-ID: <441147.c3283639549@nixpkgs.nixlore.dev>
-In-Reply-To: <441147@nixpkgs.nixlore.dev>
-References: <441147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: unconditionally set _GNU_SOURCE
+Date: Fri, 12 Sep 2025 06:07:38 +0000
+Message-ID: <441527.c3283841174@nixpkgs.nixlore.dev>
+In-Reply-To: <441527@nixpkgs.nixlore.dev>
+References: <441527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441147#issuecomment-3283639549
-X-GitHub-Login: wetisobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441527#issuecomment-3283841174
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ideally the commit message for the version bump should probably explain why we need to patch the makefile, but for such a small change it's ok as is I guess
-
-Alright I'll leave it like this for the moment then. Is there anything else I need to do to get this merged?
+We're currently testing 5.42 in perl-updates branch. Could be you please update merge base there and we can include it in the testing?
