@@ -1,17 +1,33 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] maintainers: add `mikatammi` AND add mikatammi as a maintainer to botan-bindings and botan-low
-Date: Fri, 12 Sep 2025 15:14:35 +0000
-Message-ID: <442357.c3285681309@nixpkgs.nixlore.dev>
-In-Reply-To: <442357@nixpkgs.nixlore.dev>
-References: <442357@nixpkgs.nixlore.dev>
+Date: Fri, 12 Sep 2025 15:16:26 +0000
+Message-ID: <442357.rc2344576551@nixpkgs.nixlore.dev>
+In-Reply-To: <442357.patch.717ac3b883c8@nixpkgs.nixlore.dev>
+References: <442357@nixpkgs.nixlore.dev> <442357.patch.717ac3b883c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442357#issuecomment-3285681309
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442357#discussion_r2344576551
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder should I also run some of the scripts under `regenerate-hackage-packages.sh`?
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+> @@ -188,6 +188,10 @@ package-maintainers:
+>      - nvfetcher
+>      - arch-web
+>      - uusi
+> +  botan-bindings:
+> +    - mikatammi
+> +  botan-low:
+> +    - mikatammi
 
-I tried to run `maintainers/scripts/haskell/regenerate-hackage-packages.sh` but I ran into this issue https://github.com/NixOS/nixpkgs/issues/400784 , which I got bypassed by running it with Nix 2.24, but it does not add me as a maintainer into the `pkgs/development/haskell-modules/hackage-packages.nix`
+These are the wrong way around, that's why the script didn't do anything :)
+
+```
+mikatammi:
+- botan-bindings
+- botan-low
+```
+
+etc.
