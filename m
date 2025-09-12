@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-sbom: init at 0.10.0
-Date: Fri, 12 Sep 2025 08:34:09 +0000
-Message-ID: <442296.c3284305747@nixpkgs.nixlore.dev>
-In-Reply-To: <442296@nixpkgs.nixlore.dev>
-References: <442296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: Stop using shortenPerlShebang
+Date: Fri, 12 Sep 2025 08:35:22 +0000
+Message-ID: <442220.c3284310091@nixpkgs.nixlore.dev>
+In-Reply-To: <442220@nixpkgs.nixlore.dev>
+References: <442220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442296#issuecomment-3284305747
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442220#issuecomment-3284310091
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you looked for PRs with the same content? cuz there is one: #431441
+@marcusramberg It would be good to have this be part of the jobset too
