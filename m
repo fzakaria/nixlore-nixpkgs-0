@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.gpsp: 0-unstable-2025-08-21 -> 0-unstable-2025-09-07
-Date: Fri, 12 Sep 2025 04:20:51 +0000
-Message-ID: <442272.patch.e76c6ec9e2aa@nixpkgs.nixlore.dev>
-In-Reply-To: <442272@nixpkgs.nixlore.dev>
-References: <442272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ovn: enable tests
+Date: Fri, 12 Sep 2025 04:22:09 +0000
+Message-ID: <442257.c3283602948@nixpkgs.nixlore.dev>
+In-Reply-To: <442257@nixpkgs.nixlore.dev>
+References: <442257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442272/commits/e76c6ec9e2aaa680c73323a991ad1a8e1cd433b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442257#issuecomment-3283602948
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/gpsp.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/gpsp.nix b/pkgs/applications/emulators/libretro/cores/gpsp.nix
-index 69b64b3705b5..3c1ce017cd7c 100644
---- a/pkgs/applications/emulators/libretro/cores/gpsp.nix
-+++ b/pkgs/applications/emulators/libretro/cores/gpsp.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "gpsp";
--  version = "0-unstable-2025-08-21";
-+  version = "0-unstable-2025-09-07";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "gpsp";
--    rev = "143b0abb02a6ff501757674c9fdf47e0fcd7cbd3";
--    hash = "sha256-XdcoM0hzVvuZZn7kXh1X8HSUGGEm/0Uqh7du7nx4sIE=";
-+    rev = "f7a6a4314697ea5e4821a15aa7110795679f6ade";
-+    hash = "sha256-g63KIeQUvCg9LbixeXF2JRgUEFlzBMctXV8IFqvR0sg=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442257`
+Commit: `c87bf086885c14f53736469fb65d1a69954abbdc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ovn
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ovn
