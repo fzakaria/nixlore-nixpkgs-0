@@ -1,51 +1,55 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhttpd: init at 0-unstable-2025-12-24
-Date: Fri, 12 Sep 2025 08:49:54 +0000
-Message-ID: <442270.c3284358071@nixpkgs.nixlore.dev>
-In-Reply-To: <442270@nixpkgs.nixlore.dev>
-References: <442270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.libXpresent: 1.0.1 -> 1.0.2
+Date: Fri, 12 Sep 2025 08:55:56 +0000
+Message-ID: <442306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442270#issuecomment-3284358071
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442306
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes: https://gitlab.freedesktop.org/xorg/lib/libxpresent/-/compare/libXpresent-1.0.1...libXpresent-1.0.2?from_project_id=725
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 442270`
-Commit: [`8e10d28ce82f197dd3617f6ba54a0285dd82208a`](https://github.com/NixOS/nixpkgs/commit/8e10d28ce82f197dd3617f6ba54a0285dd82208a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e10d28ce82f197dd3617f6ba54a0285dd82208a..pull/442270/head))
-Merge: [`9d937bf98b10ec462c1e41cd6bb3974e7f379b3d`](https://github.com/NixOS/nixpkgs/commit/9d937bf98b10ec462c1e41cd6bb3974e7f379b3d)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/17669285931
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- uhttpd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uhttpd
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- uhttpd
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- uhttpd
+GitHub: https://github.com/NixOS/nixpkgs/pull/442306
+base-commit: e12eaf5d3e4b3135a804598ebb1e76d2efb1634f
