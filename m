@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: copy signatures into container
-Date: Mon, 08 Sep 2025 18:16:14 +0000
-Message-ID: <427694.c3267396351@nixpkgs.nixlore.dev>
-In-Reply-To: <427694@nixpkgs.nixlore.dev>
-References: <427694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gjs: Skip umlaut test that fails on ZFS
+Date: Fri, 12 Sep 2025 20:54:53 +0000
+Message-ID: <427579.c3286796110@nixpkgs.nixlore.dev>
+In-Reply-To: <427579@nixpkgs.nixlore.dev>
+References: <427579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427694#issuecomment-3267396351
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427579#issuecomment-3286796110
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I rebuild the NixOS/nix container to do that verification?
+I have also run into this on one of my hosts. `normalization` is set to `formD`, which implicitly sets `utf8only` to `on`. It comes as no surprise, but the effect isn't restricted to gnome - as long as `gjs` is pulled as a dependency to something it will fail.
+
+Additionally this particular host is on the stable branch of nixpkgs - when a fix is merged a backport would be welcomed
