@@ -1,34 +1,21 @@
-From: "poliorcetics" <poliorcetics@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nushell: 0.106.1 -> 0.107.0, nushellPlugins.*: update
-Date: Fri, 12 Sep 2025 20:13:19 +0000
-Message-ID: <439871.c3286700685@nixpkgs.nixlore.dev>
-In-Reply-To: <439871@nixpkgs.nixlore.dev>
-References: <439871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dell-bios-fan-control: init package and module
+Date: Fri, 12 Sep 2025 20:34:48 +0000
+Message-ID: <439978.r3218741994@nixpkgs.nixlore.dev>
+In-Reply-To: <439978@nixpkgs.nixlore.dev>
+References: <439978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439871#issuecomment-3286700685
-X-GitHub-Login: poliorcetics
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439978#pullrequestreview-3218741994
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'll only approve the package part, as I have no idea how to set up such tools in modules (nor am i super good in systemd unit shenanigans 🙈).
 
-Command: `nixpkgs-review pr 439871`
-Commit: `fde9024da3bb53674ea77115b7575020cc990edc`
+One last request tho: append ` and module` to the title
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- nushell
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.hcl
-- nushellPlugins.polars
-- nushellPlugins.query
-- nushellPlugins.skim
-- tests.writers.simple.nu
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
