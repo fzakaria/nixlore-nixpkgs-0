@@ -1,54 +1,27 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docker_28: 28.3.3 -> 28.4.0
-Date: Fri, 12 Sep 2025 16:05:05 +0000
-Message-ID: <442404.patch.96ccdeb40e11@nixpkgs.nixlore.dev>
-In-Reply-To: <442404@nixpkgs.nixlore.dev>
-References: <442404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 14.15.1 -> 14.16.0
+Date: Fri, 12 Sep 2025 16:06:25 +0000
+Message-ID: <442294.c3285867839@nixpkgs.nixlore.dev>
+In-Reply-To: <442294@nixpkgs.nixlore.dev>
+References: <442294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442404/commits/96ccdeb40e111af6b9c59dd097c62ec8dd3c3085
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442294#issuecomment-3285867839
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/moby/moby/compare/v28.3.3...v28.4.0
-https://github.com/docker/cli/compare/v28.3.3...v28.4.0
+## `nixpkgs-review` result
 
-https://github.com/moby/moby/milestone/208?closed=1
-https://github.com/docker/cli/milestone/151?closed=1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442294`
+Commit: `26d334eed992b37de9065e4f678cb30ef35ef84e`
+
 ---
- .../virtualization/docker/default.nix            | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 6b6e83525a77..85c5d60af109 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -407,18 +407,18 @@ in
- 
-   docker_28 =
-     let
--      version = "28.3.3";
-+      version = "28.4.0";
-     in
-     callPackage dockerGen {
--      version = "28.3.3";
-+      inherit version;
-       cliRev = "v${version}";
--      cliHash = "sha256-+nYpd9VGzzMPcBUfGM7V9MkrslYHDSUlE0vhTqDGc1s=";
-+      cliHash = "sha256-SgePAc+GvjZgymu7VA2whwIFEYAfMVUz9G0ppxeOi7M=";
-       mobyRev = "v${version}";
--      mobyHash = "sha256-3SWjoF4sXVuYxnENq5n6ZzPJx6BQXnyP8VXTQaaUSFA=";
--      runcRev = "v1.2.6";
--      runcHash = "sha256-XMN+YKdQOQeOLLwvdrC6Si2iAIyyHD5RgZbrOHrQE/g=";
--      containerdRev = "v1.7.27";
--      containerdHash = "sha256-H94EHnfW2Z59KcHcbfJn+BipyZiNUvHe50G5EXbrIps=";
-+      mobyHash = "sha256-hiuwdemnjhi/622xGcevG4rTC7C+DyUijE585a9APSM=";
-+      runcRev = "v1.3.0";
-+      runcHash = "sha256-oXoDio3l23Z6UyAhb9oDMo1O4TLBbFyLh9sRWXnfLVY=";
-+      containerdRev = "v1.7.28";
-+      containerdHash = "sha256-vz7RFJkFkMk2gp7bIMx1kbkDFUMS9s0iH0VoyD9A21s=";
-       tiniRev = "v0.19.0";
-       tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-     };
+  :white_check_mark: 1 package built:
+
+- firebase-tools
