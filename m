@@ -1,15 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echidna: 2.2.6 -> 2.2.7
-Date: Fri, 12 Sep 2025 13:21:45 +0000
-Message-ID: <442246.merged.1757683305@nixpkgs.nixlore.dev>
-In-Reply-To: <442246@nixpkgs.nixlore.dev>
-References: <442246@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: docker-runc
+Date: Fri, 12 Sep 2025 13:22:21 +0000
+Message-ID: <442275.c3285286810@nixpkgs.nixlore.dev>
+In-Reply-To: <442275@nixpkgs.nixlore.dev>
+References: <442275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442246
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442275#issuecomment-3285286810
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 866c176130de71890eec8b3c508d9ed02528a3e9.
+@drupol 
+```
+diff --git a/pkgs/by-name/ru/runc/package.nix b/pkgs/by-name/ru/runc/package.nix
+index 70de30901194..d58662f552bf 100644
+--- a/pkgs/by-name/ru/runc/package.nix
++++ b/pkgs/by-name/ru/runc/package.nix
+@@ -10,6 +10,7 @@
+   libseccomp,
+   libselinux,
+   runtimeShell,
++  buildPackages,
+   makeWrapper,
+   nixosTests,
+ }:
+@@ -47,7 +48,7 @@ buildGoModule rec {
+ 
+   makeFlags = [
+     "BUILDTAGS+=seccomp"
+-    "SHELL=${runtimeShell}"
++    "SHELL=${buildPackages.runtimeShell}"
+   ];
+```
+Obviously fix it.
+But I have no idea, if this `$SHELL` used only in build process, and didn't break anything else.
+
+PS I remembering, that I fix something like that in past
