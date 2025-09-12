@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_.git-blame-ignore-revs:_add_treewides_by_=C3=A9?= =?utf-8?q?clairevoyant?=
-Date: Fri, 12 Sep 2025 17:50:43 +0000
-Message-ID: <442392.c3286322637@nixpkgs.nixlore.dev>
-In-Reply-To: <442392@nixpkgs.nixlore.dev>
-References: <442392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.10.1 -> 0.10.3
+Date: Fri, 12 Sep 2025 17:50:59 +0000
+Message-ID: <442410.c3286323177@nixpkgs.nixlore.dev>
+In-Reply-To: <442410@nixpkgs.nixlore.dev>
+References: <442410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442392#issuecomment-3286322637
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442410#issuecomment-3286323177
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest to remove that part in #442428.
+@NixOS/nixpkgs-merge-bot merge
