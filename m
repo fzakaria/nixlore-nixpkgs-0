@@ -1,36 +1,52 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.JSONXS: Patch for CVE-2025-40928
-Date: Fri, 12 Sep 2025 17:39:39 +0000
-Message-ID: <442425.patch.5c66b6215d59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.CpanelJSONXS: Patch for CVE-2025-40929
+Date: Fri, 12 Sep 2025 17:39:40 +0000
+Message-ID: <442425.patch.fe1438c48976@nixpkgs.nixlore.dev>
 In-Reply-To: <442425@nixpkgs.nixlore.dev>
 References: <442425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442425/commits/5c66b6215d59d14da8efeb9fc1e9d1cdb11cafd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442425/commits/fe1438c4897614d9574ac15da704410cebd7d961
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b01a8eb4fdad9ec3037044474fefbd6a66161f0c)
----
- .../perl-modules/JSON-XS-CVE-2025-40928.patch | 31 +++++++++++++++++++
- pkgs/top-level/perl-packages.nix              |  1 +
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/perl-modules/JSON-XS-CVE-2025-40928.patch
+Note that the .patch comments reference the related CVE-2025-40928
+affecting `JSON::XS`, that this module was originally forked from.
 
-diff --git a/pkgs/development/perl-modules/JSON-XS-CVE-2025-40928.patch b/pkgs/development/perl-modules/JSON-XS-CVE-2025-40928.patch
+(cherry picked from commit cb88a6fe753fd90146abc2ea5bd6e7b3b4b56466)
+---
+ .../Cpanel-JSON-XS-CVE-2025-40929.patch       | 47 +++++++++++++++++++
+ pkgs/top-level/perl-packages.nix              |  1 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/Cpanel-JSON-XS-CVE-2025-40929.patch
+
+diff --git a/pkgs/development/perl-modules/Cpanel-JSON-XS-CVE-2025-40929.patch b/pkgs/development/perl-modules/Cpanel-JSON-XS-CVE-2025-40929.patch
 new file mode 100644
-index 000000000000..f1d258c12a3d
+index 000000000000..0f76f7313fde
 --- /dev/null
-+++ b/pkgs/development/perl-modules/JSON-XS-CVE-2025-40928.patch
-@@ -0,0 +1,31 @@
-+--- a/XS.xs	2025-09-06 08:34:51.376455632 -0300
-++++ b/XS.xs	2025-09-06 08:35:30.725873619 -0300
-+@@ -253,16 +253,16 @@
-+   // if we recurse too deep, skip all remaining digits
-+   // to avoid a stack overflow attack
-+   if (expect_false (--maxdepth <= 0))
++++ b/pkgs/development/perl-modules/Cpanel-JSON-XS-CVE-2025-40929.patch
+@@ -0,0 +1,47 @@
++From 5592bfb58eb8d1c8a644e67c9bba795d1384a995 Mon Sep 17 00:00:00 2001
++From: Marc Lehmann <schmorp@schmorp.de>
++Date: Sat, 6 Sep 2025 11:31:36 +0200
++Subject: [PATCH 1/2] fix json_atof_scan1 overflows
++
++with fuzzed overlong numbers. CVE-2025-40928
++Really the comparisons were wrong.
++---
++ XS.xs | 8 ++++----
++ 1 file changed, 4 insertions(+), 4 deletions(-)
++
++diff --git a/XS.xs b/XS.xs
++index 9b1ce2b..94ab0d6 100755
++--- a/XS.xs
+++++ b/XS.xs
++@@ -710,16 +710,16 @@ json_atof_scan1 (const char *s, NV *accum, int *expo, int postdp, int maxdepth)
++   /* if we recurse too deep, skip all remaining digits */
++   /* to avoid a stack overflow attack */
++   if (UNLIKELY(--maxdepth <= 0))
 +-    while (((U8)*s - '0') < 10)
 ++    while ((U8)(*s - '0') < 10)
 +       ++s;
@@ -38,16 +54,16 @@ index 000000000000..f1d258c12a3d
 +   for (;;)
 +     {
 +-      U8 dig = (U8)*s - '0';
-++      U8 dig = *s - '0';
+++      U8 dig = (U8)(*s - '0');
 + 
-+       if (expect_false (dig >= 10))
++       if (UNLIKELY(dig >= 10))
 +         {
 +-          if (dig == (U8)((U8)'.' - (U8)'0'))
 ++          if (dig == (U8)('.' - '0'))
 +             {
 +               ++s;
 +               json_atof_scan1 (s, accum, expo, 1, maxdepth);
-+@@ -282,7 +282,7 @@
++@@ -739,7 +739,7 @@ json_atof_scan1 (const char *s, NV *accum, int *expo, int postdp, int maxdepth)
 +               else if (*s == '+')
 +                 ++s;
 + 
@@ -56,15 +72,18 @@ index 000000000000..f1d258c12a3d
 +                 exp2 = exp2 * 10 + *s++ - '0';
 + 
 +               *expo += neg ? -exp2 : exp2;
++-- 
++2.50.1
++
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0ecfb7c3a6fc..9f8cfaea0711 100644
+index 9f8cfaea0711..c4348a2716c6 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18304,6 +18304,7 @@ with self;
-       url = "mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.03.tar.gz";
-       hash = "sha256-UVU29F8voafojIgkUzdY0BIdJnq5y0U6G1iHyKVrkGg=";
+@@ -6643,6 +6643,7 @@ with self;
+       url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.37.tar.gz";
+       hash = "sha256-wkFhWg4X/3Raqoa79Gam4pzSQFFeZfBqegUBe2GebUs=";
      };
-+    patches = [ ../development/perl-modules/JSON-XS-CVE-2025-40928.patch ];
-     propagatedBuildInputs = [ TypesSerialiser ];
-     buildInputs = [ CanaryStability ];
++    patches = [ ../development/perl-modules/Cpanel-JSON-XS-CVE-2025-40929.patch ];
      meta = {
+       description = "CPanel fork of JSON::XS, fast and correct serializing";
+       license = with lib.licenses; [
