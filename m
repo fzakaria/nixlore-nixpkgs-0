@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Taplo: no shell completions
-Date: Fri, 12 Sep 2025 07:08:59 +0000
-Message-ID: <440875.closed.1757660939@nixpkgs.nixlore.dev>
-In-Reply-To: <440875@nixpkgs.nixlore.dev>
-References: <440875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperftools: 2.17 -> 2.17.2
+Date: Fri, 12 Sep 2025 07:20:37 +0000
+Message-ID: <440835.c3284078025@nixpkgs.nixlore.dev>
+In-Reply-To: <440835@nixpkgs.nixlore.dev>
+References: <440835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440875
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440835#issuecomment-3284078025
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Why hash did not change between versions?
