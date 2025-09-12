@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "ruro" <ruro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] vivaldi: 7.5.3735.66 -> 7.5.3735.74
-Date: Fri, 12 Sep 2025 22:28:54 +0000
-Message-ID: <442470.merged.1757716134@nixpkgs.nixlore.dev>
-In-Reply-To: <442470@nixpkgs.nixlore.dev>
-References: <442470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python.buildEnv: fix venv creation
+Date: Fri, 12 Sep 2025 22:31:35 +0000
+Message-ID: <442206.c3287009263@nixpkgs.nixlore.dev>
+In-Reply-To: <442206@nixpkgs.nixlore.dev>
+References: <442206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442470
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442206#issuecomment-3287009263
+X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e85b5aa112a98805a016bbf6291e726debbc448a.
+@qbisi. Ah, I see. It seems that the `netgen` binary doesn't just call `python` as a binary, it links against `libpythonX.Y.so`. I totally forgot about that use case. So yeah, it looks like we can't get rid of `sitecustomize.py`, because we need the "original" python to be able to "pick up" which `-env` it was started from instead of just relying on `sys.argv[0]` of `*-env/bin/python`. Oh, well.
