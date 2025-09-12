@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-25.05] envoy-bin: 1.34.6 -> 1.34.7
-Date: Fri, 12 Sep 2025 01:13:00 +0000
-Message-ID: <441833.merged.1757639580@nixpkgs.nixlore.dev>
-In-Reply-To: <441833@nixpkgs.nixlore.dev>
-References: <441833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: Enable module
+Date: Fri, 12 Sep 2025 01:19:12 +0000
+Message-ID: <441602.r3214272974@nixpkgs.nixlore.dev>
+In-Reply-To: <441602@nixpkgs.nixlore.dev>
+References: <441602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441833
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441602#pullrequestreview-3214272974
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 61fe302d26a167c238f5cdbe00a7637267746ba2.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
