@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.4.5 -> 2.5.0
-Date: Fri, 12 Sep 2025 14:07:09 +0000
-Message-ID: <441719.c3285436460@nixpkgs.nixlore.dev>
-In-Reply-To: <441719@nixpkgs.nixlore.dev>
-References: <441719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiomatch: init at 0.2.2
+Date: Fri, 12 Sep 2025 15:44:57 +0000
+Message-ID: <442049.c3285794117@nixpkgs.nixlore.dev>
+In-Reply-To: <442049@nixpkgs.nixlore.dev>
+References: <442049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441719#issuecomment-3285436460
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442049#issuecomment-3285794117
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #442366
+This will fail whenever you attempt to do anything that involves chromaprint since it is not patched to run it from the nix store.
