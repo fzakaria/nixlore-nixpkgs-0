@@ -1,15 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "scottstephens" <scottstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mdsf
-Date: Fri, 12 Sep 2025 17:24:44 +0000
-Message-ID: <440134.closed.1757697884@nixpkgs.nixlore.dev>
-In-Reply-To: <440134@nixpkgs.nixlore.dev>
-References: <440134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
+Date: Fri, 12 Sep 2025 19:37:46 +0000
+Message-ID: <440251.rc2345255492@nixpkgs.nixlore.dev>
+In-Reply-To: <440251.rc2342483176@nixpkgs.nixlore.dev>
+References: <440251@nixpkgs.nixlore.dev> <440251.rc2342483176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440134
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#discussion_r2345255492
+X-GitHub-Login: scottstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
+> @@ -166,8 +282,63 @@ in
+> [...]
+> +                if [ "$oldHash" != "$newHash" ]; then
+> +                  echo "TPM udev rules changed, triggering udev"
+> +                  for i in $(seq 0 9); do
+> +                    if [ -e /dev/tpm$i ]; then
+> +                      ${config.systemd.package}/bin/udevadm trigger --name-match=tpm$i --action=change
+> +                      ${config.systemd.package}/bin/udevadm trigger --name-match=tpmrm$i --action=change
+> +                    fi
+> +                  done
+
+I think we can replace this section with a 
+
+```
+udevadm trigger --subsystem-match=tpm
+udevadm trigger --subsystem-match=tpmrm
+```
+which I think I like better than my first idea or your idea. Thoughts?
