@@ -1,71 +1,56 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jawiki-all-titles-in-ns0: 0-unstable-2025-08-01 -> 0-unstable-2025-09-01
-Date: Fri, 12 Sep 2025 16:14:41 +0000
-Message-ID: <442112.c3285904248@nixpkgs.nixlore.dev>
-In-Reply-To: <442112@nixpkgs.nixlore.dev>
-References: <442112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gemini-cli: 0.3.4 -> 0.4.1
+Date: Fri, 12 Sep 2025 16:15:09 +0000
+Message-ID: <442405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442112#issuecomment-3285904248
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442405
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/google-gemini/gemini-cli/releases/tag/v0.4.1
+Move patches to `postPatch` to make updates less manual
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 442112`
-Commit: [`f62ab79f6edd679f9095682ec3437960d9f8393f`](https://github.com/NixOS/nixpkgs/commit/f62ab79f6edd679f9095682ec3437960d9f8393f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f62ab79f6edd679f9095682ec3437960d9f8393f..pull/442112/head))
-Merge: [`505c6152c349530d2fe7bb920e5555159ab1e24c`](https://github.com/NixOS/nixpkgs/commit/505c6152c349530d2fe7bb920e5555159ab1e24c)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/pineapplehunter/nixpkgs-review-gha/actions/runs/17677556662
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-442112-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.s.ihavenojob.work/shogo' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  shogo:dzOG75ufKKljdUzTbGDpTuBmup3/K5RDmr28jb0jHCg=
-  ' \
-  /nix/store/glddbsr3q7z15d2rc4510rq6ay2aa32v-fcitx5-mozc-2.30.5544.102 \
-  /nix/store/aq2gf8n2ni7n4zq3ggvv9y949qd8jd41-mozc-2.30.5544.102
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-442112-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.s.ihavenojob.work/shogo' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  shogo:dzOG75ufKKljdUzTbGDpTuBmup3/K5RDmr28jb0jHCg=
-  ' \
-  /nix/store/m8bpgk4i9hvfdqfl0xh5rn2cbrddkb9f-fcitx5-mozc-2.30.5544.102 \
-  /nix/store/mhnd7rngknvdwbyqd1kzxnzajhh6kwvy-mozc-2.30.5544.102
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fcitx5-mozc-ut
-- mozc-ut (ibus-engines.mozc-ut)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- fcitx5-mozc-ut
-- mozc-ut (ibus-engines.mozc-ut)
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/442405
+base-commit: 3d7287b584a45c35602fe52fdb2c6a8f121e38ec
