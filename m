@@ -1,58 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] python313Packages.llama-index-embeddings-ollama: 0.7.0 -> 0.8.3
-Date: Fri, 12 Sep 2025 19:03:08 +0000
-Message-ID: <442443.patch.648f9731c882@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] python313Packages.llama-index-workflows: 1.3.0 -> 2.1.0
+Date: Fri, 12 Sep 2025 19:03:09 +0000
+Message-ID: <442443.patch.1435115f31a7@nixpkgs.nixlore.dev>
 In-Reply-To: <442443@nixpkgs.nixlore.dev>
 References: <442443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442443/commits/648f9731c8827604a60dd160eae0ede33d07d5a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442443/commits/1435115f31a7106288d069dbfe98714400971c79
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-embeddings-ollama/default.nix             | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/llama-index-workflows/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-embeddings-ollama/default.nix b/pkgs/development/python-modules/llama-index-embeddings-ollama/default.nix
-index e912fba6adca..ec251d79a2de 100644
---- a/pkgs/development/python-modules/llama-index-embeddings-ollama/default.nix
-+++ b/pkgs/development/python-modules/llama-index-embeddings-ollama/default.nix
-@@ -2,15 +2,16 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  hatchling,
-   llama-index-core,
-   ollama,
--  hatchling,
-+  pytest-asyncio,
-   pythonOlder,
- }:
+diff --git a/pkgs/development/python-modules/llama-index-workflows/default.nix b/pkgs/development/python-modules/llama-index-workflows/default.nix
+index 93b494e988c5..5042e55e9679 100644
+--- a/pkgs/development/python-modules/llama-index-workflows/default.nix
++++ b/pkgs/development/python-modules/llama-index-workflows/default.nix
+@@ -10,13 +10,13 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-embeddings-ollama";
--  version = "0.7.0";
-+  version = "0.8.3";
+   pname = "llama-index-workflows";
+-  version = "1.3.0";
++  version = "2.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -18,7 +19,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_embeddings_ollama";
+     pname = "llama_index_workflows";
      inherit version;
--    hash = "sha256-StV3rCFInL4oi/YEytu9s1a9rx9qdC7MG6uN855pOvQ=";
-+    hash = "sha256-yLPQqGDvc/FD0eYy1/iE9BuZqmXDqopvipL2Jj0Q7xU=";
+-    hash = "sha256-nBaI4jfvrThPFkha9xxvlFai622Fv2H/SeVxfxD/KG0=";
++    hash = "sha256-pt13GySd2xIlZTqp7eY2/RNNgF5zaM9999TjUKsE2OA=";
    };
  
-   pythonRelaxDeps = [ "ollama" ];
-@@ -28,6 +29,7 @@ buildPythonPackage rec {
-   dependencies = [
-     llama-index-core
-     ollama
-+    pytest-asyncio
-   ];
- 
-   # Tests are only available in the mono repo
+   pythonRelaxDeps = [ "pydantic" ];
