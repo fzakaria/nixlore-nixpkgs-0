@@ -1,36 +1,42 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] davfs2: 1.7.1 -> 1.7.2
-Date: Fri, 12 Sep 2025 08:15:05 +0000
-Message-ID: <442301.patch.9dd0e1be2c1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] davfs2: remove merged patch
+Date: Fri, 12 Sep 2025 08:15:06 +0000
+Message-ID: <442301.patch.642e0de49db2@nixpkgs.nixlore.dev>
 In-Reply-To: <442301@nixpkgs.nixlore.dev>
 References: <442301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442301/commits/9dd0e1be2c1fe22cc31bde7045d8342b178628b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442301/commits/642e0de49db2fae40ca44c621a290a7acfa0f636
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/davfs2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/da/davfs2/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/by-name/da/davfs2/package.nix b/pkgs/by-name/da/davfs2/package.nix
-index 8fa87ba09566..84d085e0321a 100644
+index 84d085e0321a..a39b9e31b478 100644
 --- a/pkgs/by-name/da/davfs2/package.nix
 +++ b/pkgs/by-name/da/davfs2/package.nix
-@@ -13,11 +13,11 @@
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   autoreconfHook,
+   neon,
+   procps,
+@@ -37,11 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (replaceVars ./0002-Make-sure-that-the-setuid-wrapped-umount-is-invoked.patch {
+       inherit wrapperDir;
+     })
+-    (fetchpatch {
+-      name = "neon-34.patch";
+-      url = "https://github.com/alisarctl/davfs2/commit/2693a9a2656b70a64ee851d5c22a2945d840dcbb.diff";
+-      hash = "sha256-KK+4cjrUrWcyY6F5otNgrZ4BojJ4NiMm/Y1zejCt4Tc=";
+-    })
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "davfs2";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchurl {
-     url = "mirror://savannah/davfs2/davfs2-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-KY7dDGdzy+JY4VUqQxrK6msu7bcIeImnNdrviIX8saw=";
-+    sha256 = "sha256-G9wrsjWp8uVGpqE8VZ7PQ8ZEB+PESX13uOw/YvS4TkY=";
-   };
- 
-   nativeBuildInputs = [
+   configureFlags = [
