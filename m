@@ -1,17 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkosi: update patch to address all calls to ukify
-Date: Fri, 12 Sep 2025 08:40:48 +0000
-Message-ID: <442192.r3215440832@nixpkgs.nixlore.dev>
-In-Reply-To: <442192@nixpkgs.nixlore.dev>
-References: <442192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.pdf-meta-edit: replace pdftk program
+Date: Fri, 12 Sep 2025 08:41:25 +0000
+Message-ID: <442282.r3215421257@nixpkgs.nixlore.dev>
+In-Reply-To: <442282@nixpkgs.nixlore.dev>
+References: <442282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442192#pullrequestreview-3215440832
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442282#pullrequestreview-3215421257
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Changes requested.
