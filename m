@@ -1,42 +1,24 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.12.5 -> 1.12.8
-Date: Fri, 12 Sep 2025 16:39:07 +0000
-Message-ID: <442411.patch.72b9eb3309e9@nixpkgs.nixlore.dev>
-In-Reply-To: <442411@nixpkgs.nixlore.dev>
-References: <442411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.zstd: 0.15.1 -> 0.15.2
+Date: Fri, 12 Sep 2025 16:39:10 +0000
+Message-ID: <442318.c3286016115@nixpkgs.nixlore.dev>
+In-Reply-To: <442318@nixpkgs.nixlore.dev>
+References: <442318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442411/commits/72b9eb3309e96f32b96bfa4dc440f8a6f75cc573
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442318#issuecomment-3286016115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index c9774778ddf5..dce81cd861f2 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
--  version = "1.12.5";
-+  version = "1.12.8";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LTORUt3/Q8eyfMkWjk/ixyRHB8NGvthbIJdcgOR3WaA=";
-+    hash = "sha256-4+t90/oJtg93f+cLc2licyqLsQKy3Vh53gEUmTppPdc=";
-   };
- 
--  vendorHash = "sha256-XoHIxsJaFkC/Qz0+9AXWL+LBiTFUYKDtMqNseruAqZY=";
-+  vendorHash = "sha256-q06yWv0K/BMplGcIlAufx1HiGb4AEJ4UioeAhPoQce0=";
- 
-   tags = [
-     "with_quic"
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-442318-to-release-25.05 origin/release-25.05
+cd .worktree/backport-442318-to-release-25.05
+git switch --create backport-442318-to-release-25.05
+git cherry-pick -x 7446d71b910349aef702048a37fb6cf5e9389497
+```
