@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/services/desktop-managers/plasma6.nix: fwupdmgr should be a required program, but is not.
-Date: Fri, 12 Sep 2025 13:56:35 +0000
-Message-ID: <442349.c3285400850@nixpkgs.nixlore.dev>
-In-Reply-To: <442349@nixpkgs.nixlore.dev>
-References: <442349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microsoft-edge: 139.0.3405.125 -> 140.0.3485.66, add myself to maintainers
+Date: Fri, 12 Sep 2025 13:57:09 +0000
+Message-ID: <442371.merged.1757685429@nixpkgs.nixlore.dev>
+In-Reply-To: <442371@nixpkgs.nixlore.dev>
+References: <442371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442349#issuecomment-3285400850
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442371
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, we can consider enabling this by default.
+Merged into master as cda98a359c8ff5af6d425363e6c69ee9fedde899.
