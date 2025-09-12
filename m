@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_.git-blame-ignore-revs:_add_treewides_by_=C3=A9?= =?utf-8?q?clairevoyant?=
-Date: Fri, 12 Sep 2025 17:45:34 +0000
-Message-ID: <442392.c3286311400@nixpkgs.nixlore.dev>
-In-Reply-To: <442392@nixpkgs.nixlore.dev>
-References: <442392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/*: fix docs to use "returns" instead of "return"
+Date: Fri, 12 Sep 2025 17:46:45 +0000
+Message-ID: <442388.c3286313952@nixpkgs.nixlore.dev>
+In-Reply-To: <442388@nixpkgs.nixlore.dev>
+References: <442388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442392#issuecomment-3286311400
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442388#issuecomment-3286313952
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The existing templates say to check git-blame which is going to get people tagging me in random issues that I am not going to help with (nor am I responsible for).
+> Cherry-picking and applying a function are very similar tasks.
 
-I guess we should change these templates, then? Checking `git blame` really makes no sense to identify a possible maintainer, imho.
+Rhetorical comparisons (like commit messages or cherry-picking) can be interesting, but they aren’t the basis for reference documentation style. For that we agreed to follow Diátaxis, which prescribes descriptive, present-tense statements. That’s also the convention in most major projects (Python, Rust, etc.), so “Returns …” is the clearest and most consistent choice.
 
-(And yes, I am getting pinged for stuff that I have zero interest in as well, so I share your goal)
+[Rust example](https://doc.rust-lang.org/src/core/option.rs.html#626)
