@@ -1,51 +1,27 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdsf: remove cargoCheck to fix build failure; 0.10.5 -> 0.10.6
-Date: Fri, 12 Sep 2025 17:00:15 +0000
-Message-ID: <441230.c3286095197@nixpkgs.nixlore.dev>
-In-Reply-To: <441230@nixpkgs.nixlore.dev>
-References: <441230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow-translate: 3.1.0 -> 4.0.2
+Date: Fri, 12 Sep 2025 17:05:51 +0000
+Message-ID: <441512.rc2344941276@nixpkgs.nixlore.dev>
+In-Reply-To: <441512.rc2344162180@nixpkgs.nixlore.dev>
+References: <441512@nixpkgs.nixlore.dev> <441512.rc2344162180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441230#issuecomment-3286095197
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2344941276
+X-GitHub-Login: pillowtrucker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cr/crow-translate/package.nix b/pkgs/by-name/cr/crow-translate/package.nix
+> @@ -5,65 +5,86 @@
+> [...]
+>      gst-plugins-good
+>      gst-plugins-bad
+> +    gst-libav
+>    ]);
+> +  postInstall = ''
+> +    substituteInPlace $out/share/applications/org.kde.CrowTranslate.desktop \
+> +      --replace 'Exec=crow' "Exec=$out/bin/crow"
+> +  '';
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 441230`
-Commit: [`8568f9ab19f682f9a061ea0f5616efa107f2d81f`](https://github.com/NixOS/nixpkgs/commit/8568f9ab19f682f9a061ea0f5616efa107f2d81f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8568f9ab19f682f9a061ea0f5616efa107f2d81f..pull/441230/head))
-Merge: [`86c65894a410ca6f8e2e3b09edec372fa39f49ea`](https://github.com/NixOS/nixpkgs/commit/86c65894a410ca6f8e2e3b09edec372fa39f49ea)
-
-Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/17556319247
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mdsf
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mdsf
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mdsf
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mdsf
+this part is definitely required for the kwin dbus authorization. It's kind of stupid but it checks the path of the running process against what is in the desktop file and it doesn't accept relative paths
