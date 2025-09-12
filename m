@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/55] libretro.gpsp: 0-unstable-2025-08-21 -> 0-unstable-2025-09-07
-Date: Fri, 12 Sep 2025 07:46:19 +0000
-Message-ID: <442290.patch.b16afd03109b@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/55] libretro.mame2003-plus: 0-unstable-2025-08-26 -> 0-unstable-2025-09-10
+Date: Fri, 12 Sep 2025 07:46:20 +0000
+Message-ID: <442290.patch.c5a99d28352a@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/b16afd03109b0ef40f60023cbe246625fb3c0e3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/c5a99d28352af19c70b63d475a8bc920d3e2241a
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/libretro/cores/gpsp.nix | 6 +++---
+ .../applications/emulators/libretro/cores/mame2003-plus.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/gpsp.nix b/pkgs/applications/emulators/libretro/cores/gpsp.nix
-index 69b64b3705b5..3c1ce017cd7c 100644
---- a/pkgs/applications/emulators/libretro/cores/gpsp.nix
-+++ b/pkgs/applications/emulators/libretro/cores/gpsp.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix b/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
+index 3b9a030f7637..a7cdf4b54b39 100644
+--- a/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
++++ b/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
 @@ -5,13 +5,13 @@
  }:
  mkLibretroCore {
-   core = "gpsp";
--  version = "0-unstable-2025-08-21";
-+  version = "0-unstable-2025-09-07";
+   core = "mame2003-plus";
+-  version = "0-unstable-2025-08-26";
++  version = "0-unstable-2025-09-10";
  
    src = fetchFromGitHub {
      owner = "libretro";
-     repo = "gpsp";
--    rev = "143b0abb02a6ff501757674c9fdf47e0fcd7cbd3";
--    hash = "sha256-XdcoM0hzVvuZZn7kXh1X8HSUGGEm/0Uqh7du7nx4sIE=";
-+    rev = "f7a6a4314697ea5e4821a15aa7110795679f6ade";
-+    hash = "sha256-g63KIeQUvCg9LbixeXF2JRgUEFlzBMctXV8IFqvR0sg=";
+     repo = "mame2003-plus-libretro";
+-    rev = "250d22b0cba0f145c7b958821fa7d1f839f4a37b";
+-    hash = "sha256-jonFTHNuO7w2gypPyjx6DML8vNBIa+9Ur9Fa48WBNq4=";
++    rev = "1e2be6664685efd7805ca19031f279fcaec25e15";
++    hash = "sha256-PhWlrp+ILgBh6GUI+hkWO513dTQqDJIx+n0YZEaNlyw=";
    };
  
    makefile = "Makefile";
