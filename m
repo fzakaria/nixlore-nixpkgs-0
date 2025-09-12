@@ -1,19 +1,17 @@
 From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.utop:_2.15.0_=E2=86=92_2.16.0?=
-Date: Fri, 12 Sep 2025 17:28:34 +0000
-Message-ID: <442419.r3218020470@nixpkgs.nixlore.dev>
-In-Reply-To: <442419@nixpkgs.nixlore.dev>
-References: <442419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron_35-bin: mark as insecure because it's EOL; electron-source.electron_35: remove as it's EOL
+Date: Fri, 12 Sep 2025 17:30:49 +0000
+Message-ID: <442413.r3218027188@nixpkgs.nixlore.dev>
+In-Reply-To: <442413@nixpkgs.nixlore.dev>
+References: <442413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442419#pullrequestreview-3218020470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442413#pullrequestreview-3218027188
 X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
-
-lgtm
 
 Reviewed-by: qxrein <qxrein@users.noreply.github.com>
