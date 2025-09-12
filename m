@@ -1,19 +1,19 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 2.0.15 -> 2.0.16 (Fix regression in 2.0.15 preventing any updates)
-Date: Fri, 12 Sep 2025 15:18:43 +0000
-Message-ID: <442316.c3285695650@nixpkgs.nixlore.dev>
-In-Reply-To: <442316@nixpkgs.nixlore.dev>
-References: <442316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
+Date: Fri, 12 Sep 2025 15:19:04 +0000
+Message-ID: <442387.c3285697060@nixpkgs.nixlore.dev>
+In-Reply-To: <442387@nixpkgs.nixlore.dev>
+References: <442387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442316#issuecomment-3285695650
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#issuecomment-3285697060
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did install firmware with 2.0.15 but only using local cab files, where the regression didn't appear for me.
+> Also remove some with lib; usages along the way
 
-If you want to keep the commit messages in the patches around, you can use something like `git am ~/.../nixpkgs/pkgs/by-name/fw/fwupd/*.patch` on a clean git worktree of 2.0.16 to apply the patches as commits and handle merge conflicts there. Afterwards create updated patch files with `git format-patch -o ~/.../nixpkgs/pkgs/by-name/fw/fwupd -M origin/main` and maybe some more flags depending on how the patch files where created originally.
+This will be hard to review, because it will need to be looked through manually...
 
-Other than that, LGTM.
+You should really split these things up into multiple commits. In this PR you should probably leave all unrelated changes out. The best way for treewides is to provide a script to reproduce the change.
