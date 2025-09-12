@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.okonomiyaki: mark broken on darwin
-Date: Fri, 12 Sep 2025 09:48:46 +0000
-Message-ID: <442128.c3284582743@nixpkgs.nixlore.dev>
-In-Reply-To: <442128@nixpkgs.nixlore.dev>
-References: <442128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: 2.0.2-1 -> 2.0.3
+Date: Fri, 12 Sep 2025 09:51:16 +0000
+Message-ID: <442150.c3284592437@nixpkgs.nixlore.dev>
+In-Reply-To: <442150@nixpkgs.nixlore.dev>
+References: <442150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442128#issuecomment-3284582743
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442150#issuecomment-3284592437
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/NixOS/nixpkgs/pull/442319
+ok this actually crashed on me after a moment of auto skipping text, but i couldn't reproduce it
+so probably ok
