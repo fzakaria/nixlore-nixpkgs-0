@@ -1,15 +1,27 @@
-From: "clay-rip" <clay-rip@users.noreply.github.com>
+From: "quotejericho" <quotejericho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Deno_2.4.5_=E2=86=92_2.5.0?=
-Date: Fri, 12 Sep 2025 22:18:01 +0000
-Message-ID: <442366.closed.1757715481@nixpkgs.nixlore.dev>
-In-Reply-To: <442366@nixpkgs.nixlore.dev>
-References: <442366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mignon-icon-theme: init at 2025-09-05
+Date: Fri, 12 Sep 2025 22:18:24 +0000
+Message-ID: <442488.rc2345525725@nixpkgs.nixlore.dev>
+In-Reply-To: <442488.rc2345512220@nixpkgs.nixlore.dev>
+References: <442488@nixpkgs.nixlore.dev> <442488.rc2345512220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442366
-X-GitHub-Login: clay-rip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442488#discussion_r2345525725
+X-GitHub-Login: quotejericho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/mi/mignon-icon-theme/package.nix b/pkgs/by-name/mi/mignon-icon-theme/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Flat, Pastel, Cute Icons for Linux";
+> +    homepage = "https://github.com/IgorFerreiraMoraes/Mignon-icon-theme";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with maintainers; [ Silk-OT ];
+> +    mainProgram = "mignon-icon-theme";
+> +    platforms = platforms.linux;
+
+Updated to platforms.all, please let me know if this is more apt now.
