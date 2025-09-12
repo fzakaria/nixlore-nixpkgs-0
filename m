@@ -1,16 +1,19 @@
-From: "Nazgand" <Nazgand@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/services/desktop-managers/plasma6.nix: fwupdmgr should be a required program, but is not.
-Date: Fri, 12 Sep 2025 11:59:37 +0000
-Message-ID: <442349.c3285003571@nixpkgs.nixlore.dev>
-In-Reply-To: <442349@nixpkgs.nixlore.dev>
-References: <442349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "pdf2htmlex: init at 0.18.8.rc1"
+Date: Fri, 12 Sep 2025 11:59:52 +0000
+Message-ID: <442351.r3216344656@nixpkgs.nixlore.dev>
+In-Reply-To: <442351@nixpkgs.nixlore.dev>
+References: <442351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442349#issuecomment-3285003571
-X-GitHub-Login: Nazgand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442351#pullrequestreview-3216344656
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is it optional if it is a requirement of KDE?
-If it is optional, KDE should not tell me to report this as an issue, and should simply tell me how to enable fwupd.
+Approved.
+
+fine I'll just move it to my NUR
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
