@@ -1,19 +1,16 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "ItsShamed" <ItsShamed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holos: 0.104.2 -> 0.104.3
-Date: Fri, 12 Sep 2025 12:39:33 +0000
-Message-ID: <442311.r3216489057@nixpkgs.nixlore.dev>
-In-Reply-To: <442311@nixpkgs.nixlore.dev>
-References: <442311@nixpkgs.nixlore.dev>
+Subject: Re: sshfs: `openssh` input should be overridable
+Date: Fri, 12 Sep 2025 12:39:45 +0000
+Message-ID: <442332.c3285133857@nixpkgs.nixlore.dev>
+In-Reply-To: <442332@nixpkgs.nixlore.dev>
+References: <442332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442311#pullrequestreview-3216489057
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442332#issuecomment-3285133857
+X-GitHub-Login: ItsShamed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: cameronraysmith <cameronraysmith@users.noreply.github.com>
+Oh, I wasn't aware of `pkgs.newScope`. Yes, this does work, thank you.
+Should I close the issue, or do you still want to improve the intuitiveness of the derivation?
