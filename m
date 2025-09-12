@@ -1,50 +1,38 @@
-From: "Assistant" <assistant.moetron@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/55] twitch-cli: add shell completions
-Date: Fri, 12 Sep 2025 07:46:30 +0000
-Message-ID: <442290.patch.1a6f744685c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/55] xmake: 3.0.1 -> 3.0.2
+Date: Fri, 12 Sep 2025 07:46:31 +0000
+Message-ID: <442290.patch.6006e67b8942@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/1a6f744685c104552800b30452dfb0da8e38761b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/6006e67b89422a5055708445e49def9157d8d1b1
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tw/twitch-cli/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/by-name/xm/xmake/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tw/twitch-cli/package.nix b/pkgs/by-name/tw/twitch-cli/package.nix
-index 225f33809928..6619393d7451 100644
---- a/pkgs/by-name/tw/twitch-cli/package.nix
-+++ b/pkgs/by-name/tw/twitch-cli/package.nix
-@@ -1,6 +1,8 @@
- {
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-+  installShellFiles,
-   lib,
-   testers,
-   twitch-cli,
-@@ -33,6 +35,18 @@ buildGoModule rec {
-     export HOME=$(mktemp -d)
-   '';
+diff --git a/pkgs/by-name/xm/xmake/package.nix b/pkgs/by-name/xm/xmake/package.nix
+index 6ad455131f89..84da28703c4f 100644
+--- a/pkgs/by-name/xm/xmake/package.nix
++++ b/pkgs/by-name/xm/xmake/package.nix
+@@ -8,13 +8,13 @@
  
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    $out/bin/twitch-cli completion bash > twitch-cli.bash
-+    $out/bin/twitch-cli completion fish > twitch-cli.fish
-+    $out/bin/twitch-cli completion zsh > _twitch-cli
-+    installShellCompletion --cmd twitch-cli \
-+      --bash twitch-cli.bash \
-+      --fish twitch-cli.fish \
-+      --zsh _twitch-cli
-+  '';
-+
-   __darwinAllowLocalNetworking = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xmake";
+-  version = "3.0.1";
++  version = "3.0.2";
  
-   passthru.tests.version = testers.testVersion {
+   src = fetchFromGitHub {
+     owner = "xmake-io";
+     repo = "xmake";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PlSNeC5h2C+cQMHqN1dD6prfZIenZXEHa1nWD2SgMIU=";
++    hash = "sha256-GZ296Bn+jtJKPaqVLpyDgiYwrej8CDHIudkqNJ3KUfA=";
+     fetchSubmodules = true;
+   };
+ 
