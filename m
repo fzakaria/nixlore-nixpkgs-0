@@ -1,15 +1,15 @@
-From: "Ben-Miller0" <Ben-Miller0@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kicad: 9.0-2025-02-21 -> 9.0-2025-08-12, fix for wayland
-Date: Wed, 10 Sep 2025 13:46:13 +0000
-Message-ID: <433119.closed.1757511973@nixpkgs.nixlore.dev>
-In-Reply-To: <433119@nixpkgs.nixlore.dev>
-References: <433119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf2htmlex: init at 0.18.8.rc1
+Date: Fri, 12 Sep 2025 03:10:02 +0000
+Message-ID: <433307.merged.1757646602@nixpkgs.nixlore.dev>
+In-Reply-To: <433307@nixpkgs.nixlore.dev>
+References: <433307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433119
-X-GitHub-Login: Ben-Miller0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433307
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e4556e92af60514f74bbbbca1eb2f9f26e337553.
