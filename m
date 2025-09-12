@@ -1,25 +1,50 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge haskell-updates into staging-next or master
-Date: Thu, 11 Sep 2025 19:43:17 +0000
-Message-ID: <427145.c3282399047@nixpkgs.nixlore.dev>
-In-Reply-To: <427145@nixpkgs.nixlore.dev>
-References: <427145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: 146 -> 151.1
+Date: Fri, 12 Sep 2025 22:40:06 +0000
+Message-ID: <427166.c3287019904@nixpkgs.nixlore.dev>
+In-Reply-To: <427166@nixpkgs.nixlore.dev>
+References: <427166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427145#issuecomment-3282399047
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427166#issuecomment-3287019904
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our current haskell-updates PR (#429810) is now at significantly fewer rebuilds after the last merge of staging-next has come back to us:
+## `nixpkgs-review` result
 
-> Eval Summary — Package: added 142, removed 18, changed 9343 — Rebuild: linux 9475, darwin 8056
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-What are our options now?
+Command: `nixpkgs-review pr 427166`
+Commit: `73bc9b21bf0cfbe47500558350afc5bbb6a06663`
 
-I see two of them:
-- Either go back to the haskell-updates of old: One hydra job on all 4 platforms, merge directly into master, or
-- Target master, but add a second hydra job. Use the small one for `release-haskell.nix` on x86_64-linux only and then run the big one based on `release.nix` on all 4 platforms once before merge into master.
+---
+### `x86_64-linux`
 
-What are your preferences, everyone?
+  :white_check_mark: 3 packages built:
+
+- mindustry
+- mindustry-server
+- mindustry-wayland
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mindustry-server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mindustry-server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mindustry-server
