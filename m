@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] backblaze-b2: 4.4.1 -> 4.4.2
-Date: Fri, 12 Sep 2025 11:48:06 +0000
-Message-ID: <442350.patch.84aaffd18cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <442350@nixpkgs.nixlore.dev>
-References: <442350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "pdf2htmlex: init at 0.18.8.rc1"
+Date: Fri, 12 Sep 2025 11:52:20 +0000
+Message-ID: <442351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442350/commits/84aaffd18cf6e4ac2b1a4216c52816e639c2dcd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442351
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/backblaze-b2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reverts NixOS/nixpkgs#433307
 
-diff --git a/pkgs/by-name/ba/backblaze-b2/package.nix b/pkgs/by-name/ba/backblaze-b2/package.nix
-index e10c14312580..2bf5dd4392c5 100644
---- a/pkgs/by-name/ba/backblaze-b2/package.nix
-+++ b/pkgs/by-name/ba/backblaze-b2/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "backblaze-b2";
--  version = "4.4.1";
-+  version = "4.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Backblaze";
-     repo = "B2_Command_Line_Tool";
-     tag = "v${version}";
--    hash = "sha256-j+HlwFB9wTL5XNO/IBwBY+z3Qke/6LmLIFr9ZrMPZuA=";
-+    hash = "sha256-ut1e/A36Tp4pgwZx+S8nYmjg3k/2CmRpdUfz3iOXTz0=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+This PR has several problems mentioned in the original PR. Especially that it introduces a very old version of `poppler` with many vulnerabilities. This is not a good package for Nixpkgs in it's current state
+
+> * Any package that immediately would need to be tagged with meta.knownVulnerabilities is unlikely to be fit for nixpkgs.
+> * Any package depending on a known-vulnerable library should be considered carefully.
+> 
+> \- https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+Let's revert for now, because the package is only in-tree for a few hours. We're happy to re-introduce the package once the dependency on the vulnerable library is removed (the library dependency is updated).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442351
+base-commit: 7f027734796bce87df561a57eab9b93b59a375d5
