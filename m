@@ -1,27 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.appium-python-client: init at 5.2.4
-Date: Fri, 12 Sep 2025 14:12:10 +0000
-Message-ID: <440097.rc2344388517@nixpkgs.nixlore.dev>
-In-Reply-To: <440097.rc2344384906@nixpkgs.nixlore.dev>
-References: <440097@nixpkgs.nixlore.dev> <440097.rc2344384906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] draco: move to by-name, minimize
+Date: Fri, 12 Sep 2025 14:18:59 +0000
+Message-ID: <440070.rc2344405040@nixpkgs.nixlore.dev>
+In-Reply-To: <440070.patch.4f5c50df5581@nixpkgs.nixlore.dev>
+References: <440070@nixpkgs.nixlore.dev> <440070.patch.4f5c50df5581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440097#discussion_r2344388517
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440070#discussion_r2344405040
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/appium-python-client/default.nix b/pkgs/development/python-modules/appium-python-client/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/dr/draco/package.nix b/pkgs/by-name/dr/draco/package.nix
+> @@ -21,25 +21,22 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  };
-> +
-> +  build-system = [ hatchling ];
-> +
-> +  buildInputs = [
-> +    selenium
-> +  ];
-> +
+> +    hash = "sha256-Y1bwBFe3bCklZN2+TBs6mhqDKQjrezMiT5zXlPFuMew=";
+>    };
+>  
+>    # ld: unknown option: --start-group
+> -  postPatch = ''
+> +  postPatch = lib.optional stdenv.hostPlatform.isDarwin ''
+>      substituteInPlace cmake/draco_targets.cmake \
+>        --replace "^Clang" "^AppleClang"
 
-May need some more inputs or some flags I'm not sure.
+As part of the modernize commit, you probably want to replace `--replace` with `--replace-fail` here.
