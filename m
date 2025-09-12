@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/55] xmake: 3.0.1 -> 3.0.2
-Date: Fri, 12 Sep 2025 07:46:31 +0000
-Message-ID: <442290.patch.6006e67b8942@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/55] python3Packages.pynitrokey: drop raitobezarius from maintainers
+Date: Fri, 12 Sep 2025 07:46:32 +0000
+Message-ID: <442290.patch.c5cf2766c88e@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/6006e67b89422a5055708445e49def9157d8d1b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/c5cf2766c88e70a05d95ee92fad8b807e218faa2
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xm/xmake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Following behaviors that happened in
+https://github.com/NixOS/nixpkgs/issues/438287.
 
-diff --git a/pkgs/by-name/xm/xmake/package.nix b/pkgs/by-name/xm/xmake/package.nix
-index 6ad455131f89..84da28703c4f 100644
---- a/pkgs/by-name/xm/xmake/package.nix
-+++ b/pkgs/by-name/xm/xmake/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xmake";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "xmake-io";
-     repo = "xmake";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PlSNeC5h2C+cQMHqN1dD6prfZIenZXEHa1nWD2SgMIU=";
-+    hash = "sha256-GZ296Bn+jtJKPaqVLpyDgiYwrej8CDHIudkqNJ3KUfA=";
-     fetchSubmodules = true;
+I have no further interest in maintenance of the Nitrokey ecosystem in
+nixpkgs.
+
+Change-Id: I8d0e35189e68fd4fa67c151587922d7e14b53ab3
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+---
+ pkgs/development/python-modules/pynitrokey/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
+index 187d08594334..06ec6c673405 100644
+--- a/pkgs/development/python-modules/pynitrokey/default.nix
++++ b/pkgs/development/python-modules/pynitrokey/default.nix
+@@ -89,7 +89,6 @@ buildPythonPackage {
+     ];
+     maintainers = with maintainers; [
+       frogamic
+-      raitobezarius
+     ];
+     inherit mainProgram;
    };
- 
