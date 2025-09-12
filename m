@@ -1,15 +1,28 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sbcl.withPackages: error from all standard methods to change ASDF search path
-Date: Fri, 12 Sep 2025 11:08:59 +0000
-Message-ID: <441912.c3284841211@nixpkgs.nixlore.dev>
-In-Reply-To: <441912@nixpkgs.nixlore.dev>
-References: <441912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiomatch: init at 0.2.2
+Date: Fri, 12 Sep 2025 11:09:54 +0000
+Message-ID: <442049.rc2343875783@nixpkgs.nixlore.dev>
+In-Reply-To: <442049.patch.4fc541174f30@nixpkgs.nixlore.dev>
+References: <442049@nixpkgs.nixlore.dev> <442049.patch.4fc541174f30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441912#issuecomment-3284841211
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442049#discussion_r2343875783
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Super strange, because I do have a script that sets CL_SOURCE_REGISTRY then launchers sbcl.withPackages-based SBCL…
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14345,6 +14345,12 @@
+>      githubId = 4701504;
+>      name = "James Robinson";
+>    };
+> +  leha44581 = {
+> +    email = "leha55481@gmail.com";
+> +    github = "Leha44581";
+> +    githubID = 70238465;
+
+```suggestion
+    githubId = 70238465;
+```
+A small change, since `githubID` is not a valid option.
