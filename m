@@ -1,154 +1,61 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.okonomiyaki: drop stale substituteInPlace, unbreak darwin
-Date: Fri, 12 Sep 2025 10:04:20 +0000
-Message-ID: <442319.c3284645184@nixpkgs.nixlore.dev>
-In-Reply-To: <442319@nixpkgs.nixlore.dev>
-References: <442319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] font-bitstream-{100dpi,75dpi,type1}: refactor, move to pkgs/by-name and rename from xorg.fontbitstream*, xorg.fontbitstreamspeedo: drop
+Date: Fri, 12 Sep 2025 10:04:52 +0000
+Message-ID: <442323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442319#issuecomment-3284645184
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442323
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Build for platform:
+  - [x] x86_64-linux
+  - [x] x86_64-linux static
+  - [x] aarch64-multiplatform
+  - [x] aarch64-multiplatform-musl
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`. (none)
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.`
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] ran passthru.updateScript
+- [x] ran nix-check-deps
+- [x] ran nixpkgs-hammer
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 442319 --extra-nixpkgs-config '{  }'`
-Commit: `dbd51bb6990fdff70b8c73f4df09de129805d199`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-darwin`
-
-  :x: 6 packages failed to build:
-
-- fusesoc
-- fusesoc.dist
-- python312Packages.simplesat
-- python312Packages.simplesat.dist
-- python313Packages.simplesat
-- python313Packages.simplesat.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.okonomiyaki
-- python312Packages.okonomiyaki.dist
-- python313Packages.okonomiyaki
-- python313Packages.okonomiyaki.dist
-
----
-### `aarch64-darwin`
-
-  :x: 6 packages failed to build:
-
-- fusesoc
-- fusesoc.dist
-- python312Packages.simplesat
-- python312Packages.simplesat.dist
-- python313Packages.simplesat
-- python313Packages.simplesat.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.okonomiyaki
-- python312Packages.okonomiyaki.dist
-- python313Packages.okonomiyaki
-- python313Packages.okonomiyaki.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-python312Packages.simplesat
-<pre>Executing pythonOutputDistPhase
-Finished executing pythonOutputDistPhase
-Running phase: fixupPhase
-checking for references to /private/tmp/nix-build-python3.12-simplesat-0.9.2.drv-0/ in /nix/store/9ixbmq8sa0s419qiwwsp6nl1ncpiisdj-python3.12-simplesat-0.9.2...
-patching script interpreter paths in /nix/store/9ixbmq8sa0s419qiwwsp6nl1ncpiisdj-python3.12-simplesat-0.9.2
-stripping (with command strip and flags -S) in  /nix/store/9ixbmq8sa0s419qiwwsp6nl1ncpiisdj-python3.12-simplesat-0.9.2/lib
-checking for references to /private/tmp/nix-build-python3.12-simplesat-0.9.2.drv-0/ in /nix/store/zf7vpgqlk58riq1pvc484n2yyly320wh-python3.12-simplesat-0.9.2-dist...
-patching script interpreter paths in /nix/store/zf7vpgqlk58riq1pvc484n2yyly320wh-python3.12-simplesat-0.9.2-dist
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-Running phase: pythonRemoveBinBytecodePhase
-Running phase: pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: simplesat
-Running phase: pytestCheckPhase
-Executing pytestCheckPhase
-substituteStream() in derivation python3.12-simplesat-0.9.2: ERROR: pattern assertRaisesRegexp doesn&#x27;t match anything in file &#x27;simplesat/tests/test_pool.py&#x27;</pre>
-
-python313Packages.simplesat
-<pre>Executing pythonOutputDistPhase
-Finished executing pythonOutputDistPhase
-Running phase: fixupPhase
-checking for references to /private/tmp/nix-build-python3.13-simplesat-0.9.2.drv-0/ in /nix/store/jzi057y6sk14l7qr7jh5frapb1wxhzc6-python3.13-simplesat-0.9.2...
-patching script interpreter paths in /nix/store/jzi057y6sk14l7qr7jh5frapb1wxhzc6-python3.13-simplesat-0.9.2
-stripping (with command strip and flags -S) in  /nix/store/jzi057y6sk14l7qr7jh5frapb1wxhzc6-python3.13-simplesat-0.9.2/lib
-checking for references to /private/tmp/nix-build-python3.13-simplesat-0.9.2.drv-0/ in /nix/store/j67bn5kjb25g4xma60l311d51nclpx9c-python3.13-simplesat-0.9.2-dist...
-patching script interpreter paths in /nix/store/j67bn5kjb25g4xma60l311d51nclpx9c-python3.13-simplesat-0.9.2-dist
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-Running phase: pythonRemoveBinBytecodePhase
-Running phase: pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: simplesat
-Running phase: pytestCheckPhase
-Executing pytestCheckPhase
-substituteStream() in derivation python3.13-simplesat-0.9.2: ERROR: pattern assertRaisesRegexp doesn&#x27;t match anything in file &#x27;simplesat/tests/test_pool.py&#x27;</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-darwin`
-
-python312Packages.simplesat
-<pre>Executing pythonOutputDistPhase
-Finished executing pythonOutputDistPhase
-Running phase: fixupPhase
-checking for references to /private/tmp/nix-build-python3.12-simplesat-0.9.2.drv-0/ in /nix/store/lcczvdr4g9vkhfsznmy7cknyz9fy404q-python3.12-simplesat-0.9.2...
-patching script interpreter paths in /nix/store/lcczvdr4g9vkhfsznmy7cknyz9fy404q-python3.12-simplesat-0.9.2
-stripping (with command strip and flags -S) in  /nix/store/lcczvdr4g9vkhfsznmy7cknyz9fy404q-python3.12-simplesat-0.9.2/lib
-checking for references to /private/tmp/nix-build-python3.12-simplesat-0.9.2.drv-0/ in /nix/store/binrq8nkxlan4lmyg6znc0b3sl1443ag-python3.12-simplesat-0.9.2-dist...
-patching script interpreter paths in /nix/store/binrq8nkxlan4lmyg6znc0b3sl1443ag-python3.12-simplesat-0.9.2-dist
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-Running phase: pythonRemoveBinBytecodePhase
-Running phase: pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: simplesat
-Running phase: pytestCheckPhase
-Executing pytestCheckPhase
-substituteStream() in derivation python3.12-simplesat-0.9.2: ERROR: pattern assertRaisesRegexp doesn&#x27;t match anything in file &#x27;simplesat/tests/test_pool.py&#x27;</pre>
-
-python313Packages.simplesat
-<pre>Executing pythonOutputDistPhase
-Finished executing pythonOutputDistPhase
-Running phase: fixupPhase
-checking for references to /private/tmp/nix-build-python3.13-simplesat-0.9.2.drv-0/ in /nix/store/9sd0yyxiyddfh1m2jdyr0j0hpzjspdm5-python3.13-simplesat-0.9.2...
-patching script interpreter paths in /nix/store/9sd0yyxiyddfh1m2jdyr0j0hpzjspdm5-python3.13-simplesat-0.9.2
-stripping (with command strip and flags -S) in  /nix/store/9sd0yyxiyddfh1m2jdyr0j0hpzjspdm5-python3.13-simplesat-0.9.2/lib
-checking for references to /private/tmp/nix-build-python3.13-simplesat-0.9.2.drv-0/ in /nix/store/b03ghbsrd1g7036y25pjab29nqk1kd4l-python3.13-simplesat-0.9.2-dist...
-patching script interpreter paths in /nix/store/b03ghbsrd1g7036y25pjab29nqk1kd4l-python3.13-simplesat-0.9.2-dist
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-Running phase: pythonRemoveBinBytecodePhase
-Running phase: pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: simplesat
-Running phase: pytestCheckPhase
-Executing pytestCheckPhase
-substituteStream() in derivation python3.13-simplesat-0.9.2: ERROR: pattern assertRaisesRegexp doesn&#x27;t match anything in file &#x27;simplesat/tests/test_pool.py&#x27;</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/442323
+base-commit: f4c8c15a667c18cd8025b076a0553990ebf8c90d
