@@ -1,37 +1,15 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/victoriametrics: Add ability to pass basicAuthPasswordFile
-Date: Fri, 12 Sep 2025 03:34:07 +0000
-Message-ID: <441886.r3214470432@nixpkgs.nixlore.dev>
-In-Reply-To: <441886@nixpkgs.nixlore.dev>
-References: <441886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docformatter: modernize
+Date: Fri, 12 Sep 2025 04:08:47 +0000
+Message-ID: <441594.merged.1757650127@nixpkgs.nixlore.dev>
+In-Reply-To: <441594@nixpkgs.nixlore.dev>
+References: <441594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441886#pullrequestreview-3214470432
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441594
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, I'm okay with the current state, but it would be better to use `lib.types.path` for `basicAuthPasswordFile` rather than `lib.types.str`.
-
----
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 441886 --package victoriametrics.passthru.tests`
-Commit: `5e9f9d708a7f7b496f43add2de6e54d91aead238`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- victoriametrics.passthru.tests.victoriametrics.external-promscrape-config
-- victoriametrics.passthru.tests.victoriametrics.remote-write
-- victoriametrics.passthru.tests.victoriametrics.vmalert
-
-Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
+Merged into master as f1571d9a0ec39bab724c419075f90a5d56a96b0a.
