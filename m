@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-ca: backport patch to fix broken test
-Date: Fri, 12 Sep 2025 09:22:27 +0000
-Message-ID: <442258.merged.1757668947@nixpkgs.nixlore.dev>
-In-Reply-To: <442258@nixpkgs.nixlore.dev>
-References: <442258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.109 -> 1.0.113
+Date: Fri, 12 Sep 2025 09:23:46 +0000
+Message-ID: <442309.c3284477448@nixpkgs.nixlore.dev>
+In-Reply-To: <442309@nixpkgs.nixlore.dev>
+References: <442309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442258
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442309#issuecomment-3284477448
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f88f6a500acfd00443c302a63a8727c1b6463446.
+see `https://github.com/NixOS/nixpkgs/pull/442040`
