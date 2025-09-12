@@ -1,17 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yt-dlp: dependencies issue
-Date: Fri, 12 Sep 2025 10:12:00 +0000
-Message-ID: <442115.c3284673400@nixpkgs.nixlore.dev>
-In-Reply-To: <442115@nixpkgs.nixlore.dev>
-References: <442115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lldap: create user and group
+Date: Fri, 12 Sep 2025 10:12:58 +0000
+Message-ID: <442324.r3215912797@nixpkgs.nixlore.dev>
+In-Reply-To: <442324@nixpkgs.nixlore.dev>
+References: <442324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442115#issuecomment-3284673400
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442324#pullrequestreview-3215912797
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I get the same error on actual mp4 files
+Changes requested.
 
-Such as?
+I’ll let @bendlas comment if they’re comfortable removing the DynamicUser setting and going this path. I don’t have good arguments for this or keeping the DynamicUser and using systemd’s credentials feature.
