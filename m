@@ -1,45 +1,25 @@
-From: "dmkhitaryan" <davtot111@icloud.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmsx: patch view operator for gcc14+
-Date: Fri, 12 Sep 2025 10:30:56 +0000
-Message-ID: <442333.patch.75f83d9514b1@nixpkgs.nixlore.dev>
-In-Reply-To: <442333@nixpkgs.nixlore.dev>
-References: <442333@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: docker-runc
+Date: Fri, 12 Sep 2025 10:31:24 +0000
+Message-ID: <442275.c3284736214@nixpkgs.nixlore.dev>
+In-Reply-To: <442275@nixpkgs.nixlore.dev>
+References: <442275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442333/commits/75f83d9514b169d29929663c007e48e6131e1f32
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442275#issuecomment-3284736214
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openmsx/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+nixos-unstable at 8eb28adfa3dc4de28e792e3bf49fcf9007ca8ac9 from Sept 5th. Cross compiled targets were working. 
 
-diff --git a/pkgs/by-name/op/openmsx/package.nix b/pkgs/by-name/op/openmsx/package.nix
-index c396baa4cb7d..627f69585683 100644
---- a/pkgs/by-name/op/openmsx/package.nix
-+++ b/pkgs/by-name/op/openmsx/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch2,
-   fetchFromGitHub,
-   pkg-config,
-   SDL2,
-@@ -32,6 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "fix_view_operator.patch";
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix_view_operator.patch?h=openmsx&id=aa63ce478c7f528d60b79bcf4c9427101caa3b94";
-+      hash = "sha256-3wmUJQrM5P3zfFJt+HF32AchNSqCgFTnQ508Bztg4uA=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     python3
+nixos-unstable at ab0f3607a6c7486ea22229b92ed2d355f1482ee0 from Sept 10th. Cross compiled targets are failing.
+
+The referenced change occurred in that window. So that was my first, unfortunately superficial, analysis.
+
+```
+git revert -m 1 43cf20f03201b836aee825ed60bdd0e4675ac457
+nix build .#pkgsCross.aarch64-multiplatform.docker
+```
+Still results in the cross compilation failure mentioned in the report above. So we can discount that patch.
