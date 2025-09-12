@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mignon-icon-theme: init at 2025-09-05
-Date: Fri, 12 Sep 2025 22:04:27 +0000
-Message-ID: <442488.rc2345512220@nixpkgs.nixlore.dev>
-In-Reply-To: <442488.patch.f3b17af3ecf9@nixpkgs.nixlore.dev>
-References: <442488@nixpkgs.nixlore.dev> <442488.patch.f3b17af3ecf9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-switch: 0.6.1 -> 0.6.2
+Date: Fri, 12 Sep 2025 22:05:01 +0000
+Message-ID: <442482.c3286968877@nixpkgs.nixlore.dev>
+In-Reply-To: <442482@nixpkgs.nixlore.dev>
+References: <442482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442488#discussion_r2345512220
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442482#issuecomment-3286968877
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mignon-icon-theme/package.nix b/pkgs/by-name/mi/mignon-icon-theme/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Flat, Pastel, Cute Icons for Linux";
-> +    homepage = "https://github.com/IgorFerreiraMoraes/Mignon-icon-theme";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with maintainers; [ Silk-OT ];
-> +    mainProgram = "mignon-icon-theme";
-> +    platforms = platforms.linux;
-
-technically, icon packs are just assets and thus are platform-agnostic
+Thanks @r-vdp!
