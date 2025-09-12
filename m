@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "novahahn" <novahahn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebels-in-the-sky: 1.0.30 -> 1.0.31
-Date: Fri, 12 Sep 2025 16:08:05 +0000
-Message-ID: <442266.c3285874149@nixpkgs.nixlore.dev>
-In-Reply-To: <442266@nixpkgs.nixlore.dev>
-References: <442266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.pdf-meta-edit: replace pdftk program
+Date: Fri, 12 Sep 2025 16:09:27 +0000
+Message-ID: <442282.c3285879478@nixpkgs.nixlore.dev>
+In-Reply-To: <442282@nixpkgs.nixlore.dev>
+References: <442282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442266#issuecomment-3285874149
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442282#issuecomment-3285879478
+X-GitHub-Login: novahahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Both changes are applied, and the upstream PR is already merged
