@@ -1,41 +1,41 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] fb303: 2025.04.21.00 -> 2025.09.15.00
-Date: Fri, 12 Sep 2025 20:53:30 +0000
-Message-ID: <442473.patch.a7aa1f29776e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] edencommon: 2025.04.21.00 -> 2025.09.15.00
+Date: Fri, 12 Sep 2025 20:53:31 +0000
+Message-ID: <442473.patch.5ef1a7469ead@nixpkgs.nixlore.dev>
 In-Reply-To: <442473@nixpkgs.nixlore.dev>
 References: <442473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442473/commits/a7aa1f29776e8720219090c7b5540217cd0612e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442473/commits/5ef1a7469eadce82024a146c4effcfff7a41b63f
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebook/fb303/compare/v2025.04.21.00...v2025.09.15.00
+Diff: https://github.com/facebookexperimental/edencommon/compare/v2025.04.21.00...v2025.09.15.00
 ---
- pkgs/by-name/fb/fb303/package.nix | 4 ++--
+ pkgs/by-name/ed/edencommon/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fb/fb303/package.nix b/pkgs/by-name/fb/fb303/package.nix
-index 834f700df656..6c5017bde61b 100644
---- a/pkgs/by-name/fb/fb303/package.nix
-+++ b/pkgs/by-name/fb/fb303/package.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/ed/edencommon/package.nix b/pkgs/by-name/ed/edencommon/package.nix
+index 0eaa0c65fa5f..2dbf5e9fbb2c 100644
+--- a/pkgs/by-name/ed/edencommon/package.nix
++++ b/pkgs/by-name/ed/edencommon/package.nix
+@@ -20,7 +20,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "fb303";
+   pname = "edencommon";
 -  version = "2025.04.21.00";
 +  version = "2025.09.15.00";
  
    outputs = [
      "out"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebook";
-     repo = "fb303";
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebookexperimental";
+     repo = "edencommon";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-Cgr+uuUl+tlyWdAvBCVMK/mInYu+M5N9QLMTvvJ3oEk=";
-+    hash = "sha256-6suO1SE8+WASQiHLtiieu3nrjEYqSPnKxw7nHkQ4br0=";
+-    hash = "sha256-WlLQb4O4rGhXp+bQrJA12CvrwcIS6vzO4W6bX04vKMM=";
++    hash = "sha256-KyJAosCLGnpEG968GV9BOyOrsoHS7BbRatTfBqzTelU=";
    };
  
    patches = [
