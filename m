@@ -1,25 +1,55 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yt-dlp: dependencies issue
-Date: Fri, 12 Sep 2025 13:09:41 +0000
-Message-ID: <442115.c3285236802@nixpkgs.nixlore.dev>
-In-Reply-To: <442115@nixpkgs.nixlore.dev>
-References: <442115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: set CC env variable in wrapper
+Date: Fri, 12 Sep 2025 13:11:38 +0000
+Message-ID: <442368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442115#issuecomment-3285236802
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442368
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream is overwhelmed by issues that are actually distribution issues. 
+Wraps the `go` compiler with an overrideable `CC` environment variable, pointing to `${stdenv.cc}/bin/cc`. This is useful to make the `go` compiler work outside the stdenv environment out of the box.
 
-Nixpkgs is overwhelmed by issues that are support or upstream issues and not packaging issues. This isn't a support forum.
+## Things done
 
-> In this case i tried installing `atomicparsley`, `python313Packages.mutagen` and `python312Packages.mutagen`, but I'm not sure everything is working correctly under the hood, so before opening an issue upstream I want to be sure everything is working correctly on my end, 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-If you knew how nix packaging works you would realize that those dependencies are already pulled in. You can check this simply by reading the source file. If you don't know how to read a nix source file I would suggest learning how to before filing non-issues.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> especially since NixOS has many quirks.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Other distros are available. In fact you could have checked whether this was a packaging issue by e.g. installing on another distro (e.g. inside a docker image), and checking whether you got the same output. You do, proving it's not a packaging issue.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442368
+base-commit: 76f580bfad6c8bae14426b569a65a131f9812838
