@@ -1,46 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledfx: 2.0.109 -> 2.0.110
-Date: Fri, 12 Sep 2025 23:23:41 +0000
-Message-ID: <442501.patch.fa7fe9bce80b@nixpkgs.nixlore.dev>
-In-Reply-To: <442501@nixpkgs.nixlore.dev>
-References: <442501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-09-12
+Date: Fri, 12 Sep 2025 23:41:44 +0000
+Message-ID: <442495.c3287147161@nixpkgs.nixlore.dev>
+In-Reply-To: <442495@nixpkgs.nixlore.dev>
+References: <442495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442501/commits/fa7fe9bce80b3a0e885f346d16d471bb68fe9c64
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442495#issuecomment-3287147161
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LedFx/LedFx/blob/2.0.110/CHANGELOG.rst
----
- pkgs/by-name/le/ledfx/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/ledfx/package.nix b/pkgs/by-name/le/ledfx/package.nix
-index dd7717cbf6b0..6b3599eb0d89 100644
---- a/pkgs/by-name/le/ledfx/package.nix
-+++ b/pkgs/by-name/le/ledfx/package.nix
-@@ -6,12 +6,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ledfx";
--  version = "2.0.109";
-+  version = "2.0.110";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fSb3NBl1bYCfwDkWI7/KeFIVcXTPDKBbLe0sQhneX6A=";
-+    hash = "sha256-utYpAIt9ThgV58h4p3d2q/pLfCU2zlXyCnTP2kqkDjg=";
-   };
- 
-   pythonRelaxDeps = true;
-@@ -36,6 +36,7 @@ python3.pkgs.buildPythonApplication rec {
-     icmplib
-     mss
-     multidict
-+    netifaces2
-     numpy
-     openrgb-python
-     paho-mqtt
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package linux_xanmod --package linux_xanmod_latest`
+Commit: `57664377d1d3d2de4ec3e1802866f7e661bf091a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- linux_xanmod
+- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
+- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
+- linux_xanmod_latest
+- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
+- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
