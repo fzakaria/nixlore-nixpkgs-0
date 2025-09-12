@@ -1,31 +1,34 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] runc: fix cross-compilation
-Date: Fri, 12 Sep 2025 14:55:14 +0000
-Message-ID: <442372.rc2344502570@nixpkgs.nixlore.dev>
-In-Reply-To: <442372.patch.f63cfe57afdf@nixpkgs.nixlore.dev>
-References: <442372@nixpkgs.nixlore.dev> <442372.patch.f63cfe57afdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify/darwin: add warning to check timestamp
+Date: Fri, 12 Sep 2025 14:55:28 +0000
+Message-ID: <442057.c3285612730@nixpkgs.nixlore.dev>
+In-Reply-To: <442057@nixpkgs.nixlore.dev>
+References: <442057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442372#discussion_r2344502570
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442057#issuecomment-3285612730
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/runc/package.nix b/pkgs/by-name/ru/runc/package.nix
-> @@ -47,21 +47,21 @@ buildGoModule rec {
-> [...]
->    '';
->  
->    installPhase = ''
->      runHook preInstall
->      install -Dm755 runc $out/bin/runc
->      installManPage man/*/*.[1-9]
-> -    wrapProgram $out/bin/runc \
-> +    wrapProgramBinary $out/bin/runc \
+## `nixpkgs-review` result
 
-You can leave it as such:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```suggestion
-    wrapProgram $out/bin/runc \
-```
+Command: `nixpkgs-review pr 442057`
+Commit: [`7d57219364e18ef5421e52a0ddad801e74a1c388`](https://github.com/NixOS/nixpkgs/commit/7d57219364e18ef5421e52a0ddad801e74a1c388) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d57219364e18ef5421e52a0ddad801e74a1c388..pull/442057/head))
+Merge: [`662cc25570922dab5cbedaf0573bfb3b8dcc918d`](https://github.com/NixOS/nixpkgs/commit/662cc25570922dab5cbedaf0573bfb3b8dcc918d)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17677904014
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- spotify
