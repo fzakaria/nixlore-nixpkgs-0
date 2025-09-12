@@ -1,38 +1,38 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/55] openbao: 2.4.0 -> 2.4.1
-Date: Fri, 12 Sep 2025 07:46:21 +0000
-Message-ID: <442290.patch.04d6d65b20fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/55] lomiri.deviceinfo: 0.2.3 -> 0.2.4
+Date: Fri, 12 Sep 2025 07:46:22 +0000
+Message-ID: <442290.patch.dcbbd446b8fe@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/04d6d65b20fa30f78bda50aa779d0045e5c038ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/dcbbd446b8fe3d1faa6b56635e30283b5c340225
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openbao/package.nix | 4 ++--
+ pkgs/desktops/lomiri/development/deviceinfo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
-index 1b4ca17f9667..1c57ce5a4e69 100644
---- a/pkgs/by-name/op/openbao/package.nix
-+++ b/pkgs/by-name/op/openbao/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/desktops/lomiri/development/deviceinfo/default.nix b/pkgs/desktops/lomiri/development/deviceinfo/default.nix
+index 22e0b24f416d..aaaeb88e4020 100644
+--- a/pkgs/desktops/lomiri/development/deviceinfo/default.nix
++++ b/pkgs/desktops/lomiri/development/deviceinfo/default.nix
+@@ -13,13 +13,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "openbao";
--  version = "2.4.0";
-+  version = "2.4.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "deviceinfo";
+-  version = "0.2.3";
++  version = "0.2.4";
  
-   src = fetchFromGitHub {
-     owner = "openbao";
-     repo = "openbao";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VJCKZYBuw6fenTqRDxvLVNMXlPuDEq43WB7TI2RNWvc=";
-+    hash = "sha256-HfPkjeScegylpA/i8KlS3t468pmD5sRwp2Ct164fkTo=";
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/deviceinfo";
+     rev = finalAttrs.version;
+-    hash = "sha256-Tc/jbiEoekudfy9Si6Jy51wYue6cqlMigpDHJtFl64I=";
++    hash = "sha256-eZQyTRhMRobufPk5AcTY8G718T+/e3teFtqV5kGspxw=";
    };
  
-   vendorHash = "sha256-4SWpWGWoesUCgSpgOpblkxOpPbBC/grC2S1m7R9qasY=";
+   outputs = [
