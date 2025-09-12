@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.oci: 7.16.0 -> 7.18.0
-Date: Fri, 12 Sep 2025 18:11:35 +0000
-Message-ID: <442237.r3218134648@nixpkgs.nixlore.dev>
-In-Reply-To: <442237@nixpkgs.nixlore.dev>
-References: <442237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
+Date: Fri, 12 Sep 2025 18:12:34 +0000
+Message-ID: <442387.c3286373139@nixpkgs.nixlore.dev>
+In-Reply-To: <442387@nixpkgs.nixlore.dev>
+References: <442387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442237#pullrequestreview-3218134648
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#issuecomment-3286373139
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+This is going to create a lot of trouble for backporting with minimal benefit. I'd do this during branch off if at all.
