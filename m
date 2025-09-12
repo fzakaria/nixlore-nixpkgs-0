@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-gvm: 26.5.0 -> 26.6.0
-Date: Fri, 12 Sep 2025 17:58:43 +0000
-Message-ID: <441980.merged.1757699923@nixpkgs.nixlore.dev>
-In-Reply-To: <441980@nixpkgs.nixlore.dev>
-References: <441980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faac: 1.30 -> 1.31.1
+Date: Fri, 12 Sep 2025 17:59:57 +0000
+Message-ID: <442050.r3218104986@nixpkgs.nixlore.dev>
+In-Reply-To: <442050@nixpkgs.nixlore.dev>
+References: <442050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442050#pullrequestreview-3218104986
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32ea13be4f2dcadd1cf615113861ded9b4216c9a.
+`--enable-drm` configure flags has been dropped?
