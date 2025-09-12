@@ -1,32 +1,31 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] xcompmgr: refactor & move to pkgs/by-name from xorg namespace
-Date: Fri, 12 Sep 2025 10:06:36 +0000
-Message-ID: <442325.patch.63640282de5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] xeyes: 1.3.0 -> 1.3.1, refactor & move to pkgs/by-name from xorg namespace
+Date: Fri, 12 Sep 2025 10:06:37 +0000
+Message-ID: <442325.patch.3ccc4089b6a1@nixpkgs.nixlore.dev>
 In-Reply-To: <442325@nixpkgs.nixlore.dev>
 References: <442325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442325/commits/63640282de5a4a32dfcbbaeb14b664d9287c1e60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442325/commits/3ccc4089b6a1a9edd2be3ac472688e65be67b24c
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xc/xcompmgr/package.nix          | 59 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 46 +--------------
+ pkgs/by-name/xe/xeyes/package.nix             | 59 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 50 +---------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  1 -
+ pkgs/servers/x11/xorg/overrides.nix           |  2 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- pkgs/top-level/all-packages.nix               |  2 -
- 6 files changed, 63 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/by-name/xc/xcompmgr/package.nix
+ 5 files changed, 63 insertions(+), 51 deletions(-)
+ create mode 100644 pkgs/by-name/xe/xeyes/package.nix
 
-diff --git a/pkgs/by-name/xc/xcompmgr/package.nix b/pkgs/by-name/xc/xcompmgr/package.nix
+diff --git a/pkgs/by-name/xe/xeyes/package.nix b/pkgs/by-name/xe/xeyes/package.nix
 new file mode 100644
-index 000000000000..e40cc7b807f3
+index 000000000000..b23c50e764ae
 --- /dev/null
-+++ b/pkgs/by-name/xc/xcompmgr/package.nix
++++ b/pkgs/by-name/xe/xeyes/package.nix
 @@ -0,0 +1,59 @@
 +{
 +  lib,
@@ -34,20 +33,22 @@ index 000000000000..e40cc7b807f3
 +  fetchurl,
 +  pkg-config,
 +  xorgproto,
-+  libxcomposite,
-+  libxdamage,
++  libx11,
++  libxcb,
 +  libxext,
-+  libxfixes,
++  libxi,
++  libxmu,
 +  libxrender,
++  libxt,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xcompmgr";
-+  version = "1.1.10";
++  pname = "xeyes";
++  version = "1.3.1";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/xcompmgr-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-eCT3CcTyJDLq6nVC7JM4Tl3Uj2/LhcEv+C1yFCOwuY8=";
++    url = "mirror://xorg/individual/app/xeyes-${finalAttrs.version}.tar.xz";
++    hash = "sha256-VgjXa3sarF7X8i8ba1rXTvmMhpMiDzK0uH3M7kqVbqo=";
 +  };
 +
 +  strictDeps = true;
@@ -56,11 +57,13 @@ index 000000000000..e40cc7b807f3
 +
 +  buildInputs = [
 +    xorgproto
-+    libxcomposite
-+    libxdamage
++    libx11
++    libxcb
 +    libxext
-+    libxfixes
++    libxi
++    libxmu
 +    libxrender
++    libxt
 +  ];
 +
 +  passthru = {
@@ -75,63 +78,61 @@ index 000000000000..e40cc7b807f3
 +  };
 +
 +  meta = {
-+    description = "Sample X11 compositing manager";
-+    longDescription = ''
-+      xcompmgr is a sample compositing manager for X servers supporting the XFIXES, DAMAGE, RENDER
-+      and COMPOSITE extensions. It enables basic eye-candy effects.
-+    '';
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xcompmgr";
-+    license = lib.licenses.hpndSellVariant;
-+    mainProgram = "xcompmgr";
++    description = "A \"follow the mouse\" X demo, using the X SHAPE extension";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xeyes";
++    license = lib.licenses.x11;
++    mainProgram = "xeyes";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index c46dffee19f9..9698be43cffa 100644
+index 9698be43cffa..7b1b67bd6429 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -95,6 +95,7 @@
-   xcalc,
-   xcb-proto,
-   xcmsdb,
-+  xcompmgr,
-   xconsole,
-   xcursorgen,
+@@ -101,6 +101,7 @@
    xcursor-themes,
-@@ -161,6 +162,7 @@ self: with self; {
-     xbitmaps
-     xcalc
-     xcmsdb
-+    xcompmgr
-     xconsole
+   xdriinfo,
+   xev,
++  xeyes,
+   xfontsel,
+   xfsinfo,
+   xgamma,
+@@ -167,6 +168,7 @@ self: with self; {
      xcursorgen
      xdriinfo
-@@ -1269,50 +1271,6 @@ self: with self; {
+     xev
++    xeyes
+     xfontsel
+     xfsinfo
+     xgamma
+@@ -1389,54 +1391,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xcompmgr = callPackage (
+-  xeyes = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libXcomposite,
--      libXdamage,
+-      libX11,
+-      libxcb,
 -      libXext,
--      libXfixes,
+-      libXi,
+-      libXmu,
 -      xorgproto,
 -      libXrender,
+-      libXt,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xcompmgr";
--      version = "1.1.10";
+-      pname = "xeyes";
+-      version = "1.3.0";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz";
--        sha256 = "13xrn0ii8widz0pw31fbdy7x8paf729yqhkmxbm3497jqh4zf93q";
+-        url = "mirror://xorg/individual/app/xeyes-1.3.0.tar.xz";
+-        sha256 = "08rhfp5xlmdbyxkvxhgjxdn6vwzrbrjyd7jkk8b7wi1kpw0ccl09";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -140,12 +141,14 @@ index c46dffee19f9..9698be43cffa 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libXcomposite
--        libXdamage
+-        libX11
+-        libxcb
 -        libXext
--        libXfixes
+-        libXi
+-        libXmu
 -        xorgproto
 -        libXrender
+-        libXt
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
@@ -156,62 +159,50 @@ index c46dffee19f9..9698be43cffa 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xdm = callPackage (
+   xf86inputevdev = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index ee8280999425..30fe7403d84d 100755
+index 30fe7403d84d..2c5a41fb9da2 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -422,6 +422,7 @@ print OUT <<EOF;
-   xcalc,
-   xcb-proto,
-   xcmsdb,
-+  xcompmgr,
-   xconsole,
-   xcursorgen,
+@@ -428,6 +428,7 @@ print OUT <<EOF;
    xcursor-themes,
-@@ -488,6 +489,7 @@ self: with self; {
-     xbitmaps
-     xcalc
-     xcmsdb
-+    xcompmgr
-     xconsole
+   xdriinfo,
+   xev,
++  xeyes,
+   xfontsel,
+   xfsinfo,
+   xgamma,
+@@ -494,6 +495,7 @@ self: with self; {
      xcursorgen
      xdriinfo
+     xev
++    xeyes
+     xfontsel
+     xfsinfo
+     xgamma
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index c81b580849e5..1b1131727922 100644
+index 1b1131727922..e8b86dc703aa 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -720,7 +720,6 @@ self: super:
+@@ -411,8 +411,6 @@ self: super:
+     };
    });
  
-   xclock = addMainProgram super.xclock { };
--  xcompmgr = addMainProgram super.xcompmgr { };
- 
-   xinit =
-     (super.xinit.override {
+-  xeyes = addMainProgram super.xeyes { };
+-
+   xkbcomp = super.xkbcomp.overrideAttrs (attrs: {
+     configureFlags = [ "--with-xkb-config-root=${xorg.xkeyboardconfig}/share/X11/xkb" ];
+     meta = attrs.meta // {
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index beabc520243d..69f7cc3e3e82 100644
+index 69f7cc3e3e82..fe66e12856b9 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -5,7 +5,6 @@ mirror://xorg/individual/app/iceauth-1.0.10.tar.xz
- mirror://xorg/individual/app/oclock-1.0.6.tar.xz
- mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
+@@ -7,7 +7,6 @@ mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
  mirror://xorg/individual/app/xclock-1.1.1.tar.xz
--mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz
  mirror://xorg/individual/app/xdm-1.1.17.tar.xz
  mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz
- mirror://xorg/individual/app/xeyes-1.3.0.tar.xz
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b37605f35c3..677cc7f08e32 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13357,8 +13357,6 @@ with pkgs;
- 
-   xca = qt6Packages.callPackage ../applications/misc/xca { };
- 
--  inherit (xorg) xcompmgr;
--
-   xdg-desktop-portal = callPackage ../development/libraries/xdg-desktop-portal { };
- 
-   xdg-desktop-portal-hyprland =
+-mirror://xorg/individual/app/xeyes-1.3.0.tar.xz
+ mirror://xorg/individual/app/xfd-1.1.4.tar.xz
+ mirror://xorg/individual/app/xfs-1.2.2.tar.xz
+ mirror://xorg/individual/app/xinit-1.4.4.tar.xz
