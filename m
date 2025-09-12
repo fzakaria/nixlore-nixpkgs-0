@@ -1,13 +1,13 @@
-From: "elopez" <elopez@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] echidna: 2.2.6 -> 2.2.7
-Date: Fri, 12 Sep 2025 13:19:17 +0000
-Message-ID: <442246.rc2344244488@nixpkgs.nixlore.dev>
+Date: Fri, 12 Sep 2025 13:21:32 +0000
+Message-ID: <442246.rc2344250694@nixpkgs.nixlore.dev>
 In-Reply-To: <442246.rc2344237587@nixpkgs.nixlore.dev>
 References: <442246@nixpkgs.nixlore.dev> <442246.rc2344237587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442246#discussion_r2344244488
-X-GitHub-Login: elopez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442246#discussion_r2344250694
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    })
 > +  ];
 
-@wolfgangwalther just merged it upstream, the URL should be stable now 👍
+Now, that was quick :D
