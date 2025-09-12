@@ -1,15 +1,28 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-08-30 -> 0-unstable-2025-09-11
-Date: Fri, 12 Sep 2025 00:29:52 +0000
-Message-ID: <442219.c3283070039@nixpkgs.nixlore.dev>
-In-Reply-To: <442219@nixpkgs.nixlore.dev>
-References: <442219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode: 1.103.2 -> 1.104.0, vscodium: 1.103.25610 -> 1.104.06114
+Date: Fri, 12 Sep 2025 00:30:49 +0000
+Message-ID: <442201.c3283071383@nixpkgs.nixlore.dev>
+In-Reply-To: <442201@nixpkgs.nixlore.dev>
+References: <442201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442219#issuecomment-3283070039
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442201#issuecomment-3283071383
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442201 --package nixosTests.vscodium`
+Commit: `7d32e9b5ca2c5071fe61467cfd30becb95d83f61`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.vscodium.wayland
+- nixosTests.vscodium.xorg
