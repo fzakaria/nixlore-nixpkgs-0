@@ -1,12 +1,12 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_xanmod: 6.12.46 -> 6.12.47
-Date: Fri, 12 Sep 2025 22:16:10 +0000
-Message-ID: <442495.patch.ea83ca2282f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_xanmod_latest: 6.16.6 -> 6.16.7
+Date: Fri, 12 Sep 2025 22:16:11 +0000
+Message-ID: <442495.patch.57664377d1d3@nixpkgs.nixlore.dev>
 In-Reply-To: <442495@nixpkgs.nixlore.dev>
 References: <442495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442495/commits/ea83ca2282f9b586bbe5dfc6d69a93b68fd27f73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442495/commits/57664377d1d3d2de4ec3e1802866f7e661bf091a
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index c9c027852762..8e09af7d5a59 100644
+index 8e09af7d5a59..c2d9abd53d29 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -15,8 +15,8 @@ let
-   variants = {
-     # ./update-xanmod.sh lts
-     lts = {
--      version = "6.12.46";
--      hash = "sha256-F3a13wXACJrKHLbEcq+Z+cw08/8Ttqut76osvZ9qdTY=";
-+      version = "6.12.47";
-+      hash = "sha256-jR1VqFE1jF5mTRAp+Xxswmh9bMIolJtCk4QgMHzIhao=";
-       isLTS = true;
+@@ -21,8 +21,8 @@ let
      };
      # ./update-xanmod.sh main
+     main = {
+-      version = "6.16.6";
+-      hash = "sha256-ayNw64Wkg4HKnxEuvmGmgkJB3wLKqKAkK70mgX3eJJ8=";
++      version = "6.16.7";
++      hash = "sha256-/CFSGaDbK0pZgGGOOxixwOQgeD1OsbUhtRss4VbXHxE=";
+     };
+   };
+ 
