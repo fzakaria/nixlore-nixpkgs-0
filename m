@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-htmx: 1.23.2 -> 1.24.1
+Subject: Re: [PATCH 0/1] backblaze-b2: 4.4.1 -> 4.4.2
 Date: Fri, 12 Sep 2025 18:38:37 +0000
-Message-ID: <442348.merged.1757702317@nixpkgs.nixlore.dev>
-In-Reply-To: <442348@nixpkgs.nixlore.dev>
-References: <442348@nixpkgs.nixlore.dev>
+Message-ID: <442350.merged.1757702317@nixpkgs.nixlore.dev>
+In-Reply-To: <442350@nixpkgs.nixlore.dev>
+References: <442350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442350
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a12b4de674effe41ad68c13b4b6427f50e4d40b.
+Merged into master as 49c572bbfb3099f5db0e6e230ad506a7691fc1b3.
