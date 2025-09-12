@@ -1,44 +1,30 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackages.gtk3: fix build, add missing dependencies
-Date: Fri, 12 Sep 2025 12:02:08 +0000
-Message-ID: <442352.patch.bd8a83a747c6@nixpkgs.nixlore.dev>
-In-Reply-To: <442352@nixpkgs.nixlore.dev>
-References: <442352@nixpkgs.nixlore.dev>
+Subject: Re: yt-dlp: dependencies issue
+Date: Fri, 12 Sep 2025 12:02:29 +0000
+Message-ID: <442115.c3285017946@nixpkgs.nixlore.dev>
+In-Reply-To: <442115@nixpkgs.nixlore.dev>
+References: <442115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442352/commits/bd8a83a747c6c1a4d475fbafaef93cd239093182
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442115#issuecomment-3285017946
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/gem-config/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> Such as?
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index c4adafb51c8e..cda51cac1213 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -46,6 +46,10 @@
-   tzdata,
-   icu,
-   libffi,
-+  libdeflate,
-+  xz,
-+  zstd,
-+  libwebp,
-   cmake,
-   libssh2,
-   openssl,
-@@ -548,6 +552,10 @@ in
-       fribidi
-       gobject-introspection
-       gtk3
-+      libdeflate
-+      xz
-+      libwebp
-+      zstd
-       cairo
-       harfbuzz
-       lerc
+The same error:
+```
+ERROR: Error opening input files: Invalid data found when processing input
+[EmbedThumbnail] mutagen: Adding thumbnail to "/home/user/video.mp4"
+WARNING: unable to embed using mutagen; not a MP4 file
+[EmbedThumbnail] mutagen was not found. Falling back to AtomicParsley
+[EmbedThumbnail] atomicparsley: Adding thumbnail to "/home/user/video.mp4"
+WARNING: Unable to embed thumbnails using AtomicParsley; AtomicParsley error: bad mpeg4 file (ftyp atom missing or alignment error).
+ERROR: 'streams'
+```
+
+> I cannot reproduce this locally on unstable.
+
+You didn't even pass the `--embed-thumbnail` option so of course you didn't get the error. Re-open this issue as it's still present
