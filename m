@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dcmstack: 0.9-unstable-2024-12-05 -> 0.9
-Date: Fri, 12 Sep 2025 14:06:13 +0000
-Message-ID: <442293.closed.1757685973@nixpkgs.nixlore.dev>
-In-Reply-To: <442293@nixpkgs.nixlore.dev>
-References: <442293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] microsoft-edge: 139.0.3405.125 -> 140.0.3485.66, add myself to maintainers
+Date: Fri, 12 Sep 2025 14:07:20 +0000
+Message-ID: <442376.c3285437104@nixpkgs.nixlore.dev>
+In-Reply-To: <442376@nixpkgs.nixlore.dev>
+References: <442376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442293
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442376#issuecomment-3285437104
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I did the latter.
