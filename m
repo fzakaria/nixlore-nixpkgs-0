@@ -1,77 +1,55 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "moinakb001" <moinakb001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: System Noto Color Emoji font does not get preferred over Google Fonts package in Firefox, results in visual glitches
-Date: Fri, 12 Sep 2025 11:18:00 +0000
-Message-ID: <442341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vpp: patch CMakeLists.txt so that the AF_XDP plugin builds
+Date: Fri, 12 Sep 2025 11:19:52 +0000
+Message-ID: <442342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442341
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442342
+X-GitHub-Login: moinakb001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+The AF_XDP plugin has been broken seemingly forever - a hallucinated option called dontDisableStatic  was used to try to force xdp-tools to generate a static library (I tested actually doing this too - this is broken due to Nix Reasons (TM)). Instead just patch the CMAKE file to use the dynamic dependencies.
 
-- Unstable (25.11)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-When adding `pkgs.google-fonts` to `fonts.packages`, the Noto Color Emoji font included in that package is preferred by Firefox over the Noto Color Emoji added by `fonts.enableDefaultPackages`, which leads to incorrect display of flag emoji that contain black flag parts when the text colour isn’t black (see https://github.com/googlefonts/noto-emoji/issues/480).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-```nix
-{ pkgs, ... }: {
-  fonts = {
-    packages = [ pkgs.google-fonts ];
-    enableDefaultPackages = true;
-  };
-  environment.systemPackages = [ pkgs.firefox ];
-}
-```
-### Expected behaviour
-
-The system Noto Color Emoji should be preferred to the Google Fonts Noto Color Emoji
-
-### Screenshots
-
-https://github.com/user-attachments/assets/f0bd6566-68aa-4180-917c-312c1c2c47f3
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.4, NixOS, 25.11 (Xantusia), 25.11.20250830.d7600c7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/store/8ly89qdcjh6pb5xamvq4vrzqnifwshn3-source`
-
-### Notify maintainers
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/442341
+GitHub: https://github.com/NixOS/nixpkgs/pull/442342
+base-commit: db3006114f384c5816e8e554ce2f6cd532dcad2a
