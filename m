@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tests.haskell.shellFor: fix by applying hackage revisions
-Date: Fri, 12 Sep 2025 11:40:42 +0000
-Message-ID: <442344.closed.1757677242@nixpkgs.nixlore.dev>
+Date: Fri, 12 Sep 2025 11:40:43 +0000
+Message-ID: <442344.reopened.1757677243@nixpkgs.nixlore.dev>
 In-Reply-To: <442344@nixpkgs.nixlore.dev>
 References: <442344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
