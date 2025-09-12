@@ -1,45 +1,23 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmsx: patch view operator for gcc14+
-Date: Fri, 12 Sep 2025 11:03:41 +0000
-Message-ID: <442333.c3284825916@nixpkgs.nixlore.dev>
-In-Reply-To: <442333@nixpkgs.nixlore.dev>
-References: <442333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 2.0.15 -> 2.0.16 (Fix regression in 2.0.15 preventing any updates)
+Date: Fri, 12 Sep 2025 11:06:02 +0000
+Message-ID: <442316.rc2343868628@nixpkgs.nixlore.dev>
+In-Reply-To: <442316.patch.5bb80d520701@nixpkgs.nixlore.dev>
+References: <442316@nixpkgs.nixlore.dev> <442316.patch.5bb80d520701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442333#issuecomment-3284825916
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442316#discussion_r2343868628
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#442333](https://github.com/NixOS/nixpkgs/pull/442333)
+> diff --git a/pkgs/by-name/fw/fwupd/add-option-for-installation-sysconfdir.patch b/pkgs/by-name/fw/fwupd/add-option-for-installation-sysconfdir.patch
+> @@ -1,72 +1,63 @@
+> -commit 448e265ad3fef9a5ef0ff57593dd5a9164118852
+> -Author: r-vdp <ramses@well-founded.dev>
+> -Date:   Tue Oct 15 11:46:38 2024 +0200
+> -
+> -    Add option for installation sysconfdir
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 442333`
-Commit: [`563ad8ab03aa62de61ccd3d883a1e5783d7ea922`](https://github.com/NixOS/nixpkgs/commit/563ad8ab03aa62de61ccd3d883a1e5783d7ea922) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/563ad8ab03aa62de61ccd3d883a1e5783d7ea922..pull/442333/head))
-Merge: [`028fb72c7d8eb53ab6d9e251cff363be7813777a`](https://github.com/NixOS/nixpkgs/commit/028fb72c7d8eb53ab6d9e251cff363be7813777a)
-
-Logs: https://github.com/dmkhitaryan/nixpkgs-review-gha/actions/runs/17672056478
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openmsx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openmsx
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Do we need this? I guess you have this commit in your repo and can use that to reapply?
