@@ -1,48 +1,42 @@
-From: "Emily" <vcs@emily.moe>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.scikit-build-core: fix `cmakeFlags`
-Date: Fri, 12 Sep 2025 00:27:34 +0000
-Message-ID: <442242.patch.7c98af33bec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.pybind11: no with lib; in meta
+Date: Fri, 12 Sep 2025 00:27:35 +0000
+Message-ID: <442242.patch.6fe4137aacaf@nixpkgs.nixlore.dev>
 In-Reply-To: <442242@nixpkgs.nixlore.dev>
 References: <442242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442242/commits/7c98af33bec55022043f16da7cc3f97947adcf62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442242/commits/6fe4137aacaf8dc7185d9cdfbc0de2b0008c3982
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was broken when using multiple `cmakeFlags` without
-`__structuredAttrs`, because `args+=($cmakeFlags)` wouldn’t split
-it on whitespace. Let’s do something much cleaner instead.
 ---
- .../scikit-build-core/append-cmakeFlags.sh      | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/pybind11/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-build-core/append-cmakeFlags.sh b/pkgs/development/python-modules/scikit-build-core/append-cmakeFlags.sh
-index 30b05ff99daf..cdba9eb84d79 100644
---- a/pkgs/development/python-modules/scikit-build-core/append-cmakeFlags.sh
-+++ b/pkgs/development/python-modules/scikit-build-core/append-cmakeFlags.sh
-@@ -1,18 +1,9 @@
- scikitBuildFlagsHook() {
--  OLD_IFS="$IFS"
--  IFS=';'
-+  concatTo flagsArray cmakeFlags cmakeFlagsArray
+diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+index 2dfe5bfe805d..e7f4b9055db4 100644
+--- a/pkgs/development/python-modules/pybind11/default.nix
++++ b/pkgs/development/python-modules/pybind11/default.nix
+@@ -106,7 +106,7 @@ buildPythonPackage rec {
  
--  local args=()
--  if [[ -n "$SKBUILD_CMAKE_ARGS" ]]; then
--    read -ra existing_args <<< "$SKBUILD_CMAKE_ARGS"
--    args+=("${existing_args[@]}")
--  fi
--  args+=($cmakeFlags)
--  args+=("${cmakeFlagsArray[@]}")
--  export SKBUILD_CMAKE_ARGS="${args[*]}"
--
--  IFS="$OLD_IFS"
--  unset OLD_IFS
-+  for arg in "${flagsArray[@]}"; do
-+    appendToVar pypaBuildFlags "-Ccmake.args=$arg"
-+  done
- }
+   hardeningDisable = lib.optional stdenv.hostPlatform.isMusl "fortify";
  
- preConfigureHooks+=(scikitBuildFlagsHook)
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/pybind/pybind11";
+     changelog = "https://github.com/pybind/pybind11/blob/${src.rev}/docs/changelog.rst";
+     description = "Seamless operability between C++11 and Python";
+@@ -116,8 +116,8 @@ buildPythonPackage rec {
+       C++ types in Python and vice versa, mainly to create Python
+       bindings of existing C++ code.
+     '';
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
+       yuriaisaka
+       dotlambda
+     ];
