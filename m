@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notation: remove aaronjheng from maintainers
-Date: Fri, 12 Sep 2025 17:29:59 +0000
-Message-ID: <441631.merged.1757698199@nixpkgs.nixlore.dev>
-In-Reply-To: <441631@nixpkgs.nixlore.dev>
-References: <441631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbstack: init at 2.0.3-19876
+Date: Fri, 12 Sep 2025 17:42:53 +0000
+Message-ID: <441982.c3286304666@nixpkgs.nixlore.dev>
+In-Reply-To: <441982@nixpkgs.nixlore.dev>
+References: <441982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441631
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441982#issuecomment-3286304666
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87a0f16cb0229ff43b468d014d48bf97c7fa587e.
+@deejayem I think you want to add @AsterisMono as a co-author so her work is properly attributed.
+
+I took a very brief look and it seems okay.  I've not tested yet but will do a proper review later.
