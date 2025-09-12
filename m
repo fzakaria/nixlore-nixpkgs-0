@@ -1,31 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-sat: 0.1.8.dev20 -> 0.1.7.dev15
-Date: Fri, 12 Sep 2025 08:23:54 +0000
-Message-ID: <442303.patch.a44873b8c4e6@nixpkgs.nixlore.dev>
-In-Reply-To: <442303@nixpkgs.nixlore.dev>
-References: <442303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dart.objectbox_flutter_libs: mark as unfree, move to bluebubbles
+Date: Fri, 12 Sep 2025 08:25:52 +0000
+Message-ID: <442299.rc2343411899@nixpkgs.nixlore.dev>
+In-Reply-To: <442299.patch.e1e864788c88@nixpkgs.nixlore.dev>
+References: <442299@nixpkgs.nixlore.dev> <442299.patch.e1e864788c88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442303/commits/a44873b8c4e69c9df9a9d7dac9fbd73fc715ea95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442299#discussion_r2343411899
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-sat/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/dart/package-source-builders/objectbox_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/objectbox_flutter_libs/default.nix
+> @@ -46,5 +57,6 @@ stdenv.mkDerivation {
+>      runHook postInstall
+>    '';
+>  
+> +  meta.license = lib.licenses.unfree; # the release tarball has a proprietary shared library
 
-diff --git a/pkgs/development/python-modules/python-sat/default.nix b/pkgs/development/python-modules/python-sat/default.nix
-index a64ab34d2cd1..eab5a2c57ee6 100644
---- a/pkgs/development/python-modules/python-sat/default.nix
-+++ b/pkgs/development/python-modules/python-sat/default.nix
-@@ -8,7 +8,7 @@
- }:
- buildPythonPackage rec {
-   pname = "python-sat";
--  version = "0.1.8.dev20";
-+  version = "0.1.7.dev15";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
+move to fetchzip
