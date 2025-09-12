@@ -1,29 +1,28 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
-Date: Fri, 12 Sep 2025 17:34:15 +0000
-Message-ID: <442387.rc2345008212@nixpkgs.nixlore.dev>
-In-Reply-To: <442387.patch.80f12557f586@nixpkgs.nixlore.dev>
-References: <442387@nixpkgs.nixlore.dev> <442387.patch.80f12557f586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/*: fix docs to use "returns" instead of "return"
+Date: Fri, 12 Sep 2025 17:34:29 +0000
+Message-ID: <442388.c3286282052@nixpkgs.nixlore.dev>
+In-Reply-To: <442388@nixpkgs.nixlore.dev>
+References: <442388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#discussion_r2345008212
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442388#issuecomment-3286282052
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/strongswan-swanctl/param-constructors.nix b/nixos/modules/services/networking/strongswan-swanctl/param-constructors.nix
-> @@ -97,7 +97,7 @@ rec {
->        default = null;
->        description = documentDefault description strongswanDefault;
->      };
-> -    render = single (b: if b then "yes" else "no");
-> +    render = single (b: boolToYesNo b);
+@roberth I don't agree on the commit message example.
+Commit messages and reference docs serve different purposes.
 
-Could do this:
+Commit messages use imperative mood (“Add …”) because they describe what applying the commit will do.
 
-```suggestion
-    render = single boolToYesNo;
-```
+Reference docs follow Diátaxis: they describe what a function does. Using the imperative in this context is odd and risks being mistaken for instructions on how to use it.
 
-Since `boolToYesNo` is a function of one argument, `x: boolToYesNo x` is equivalent.
+Also see my previous point about following established conventions. I can try to dig out other oss projects conventions if necesary, but i think diataxis is already relatively clear on that. 
+
+https://diataxis.fr/reference/
+
+According to our documentation contributing.md we use that as our waymark in case these questions comes up we can consult it and find the examples: 
+
+"Django’s default logging configuration inherits Python’s defaults. It’s available as..." (Present tense, active voice)
