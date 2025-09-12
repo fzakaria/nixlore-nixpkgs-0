@@ -1,46 +1,21 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "michelealbrigo" <michelealbrigo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harper: 0.62.0 -> 0.63.0
-Date: Fri, 12 Sep 2025 19:45:37 +0000
-Message-ID: <442460.patch.59dfe8de3c33@nixpkgs.nixlore.dev>
-In-Reply-To: <442460@nixpkgs.nixlore.dev>
-References: <442460@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: davinci-resolve (failure to build tbb)
+Date: Fri, 12 Sep 2025 19:54:48 +0000
+Message-ID: <442409.c3286645629@nixpkgs.nixlore.dev>
+In-Reply-To: <442409@nixpkgs.nixlore.dev>
+References: <442409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442460/commits/59dfe8de3c33e5c6754e776d87c5d9cc9736eabc
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442409#issuecomment-3286645629
+X-GitHub-Login: michelealbrigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Automattic/harper/releases/tag/v0.63.0
-Diff: https://github.com/Automattic/harper/compare/v0.62.0...v0.63.0
----
- pkgs/by-name/ha/harper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I only applied the patch to tbb_2021 and tbb_2022, not 2020 because that one didn't cross compile. I can build `/nix/store/4xhziip9kpgmqchf9ykap8dd85kf58s2-tbb-2020.3.3.drv` for x86_64-linux on my machine. The full log would be useful
 
-diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
-index a1d6e65a5820..98e8c9cfec3c 100644
---- a/pkgs/by-name/ha/harper/package.nix
-+++ b/pkgs/by-name/ha/harper/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "harper";
--  version = "0.62.0";
-+  version = "0.63.0";
- 
-   src = fetchFromGitHub {
-     owner = "Automattic";
-     repo = "harper";
-     rev = "v${version}";
--    hash = "sha256-rtd/cuTy5n89NZtZf+lbP7jGySYjUnOfgzfziMYg+40=";
-+    hash = "sha256-c24JekkvV+utJoHvpZO8z1XAwbQBBIrGIO+os5NW9Y4=";
-   };
- 
-   buildAndTestSubdir = "harper-ls";
- 
--  cargoHash = "sha256-ZSyAnlekjBGb0SJW4Ae1EEGwSnsDWXVUfYA0d87Ug1w=";
-+  cargoHash = "sha256-iwESdSCmZIA96ECS4weqxx3n1u8UzYte06Vk/svmm/g=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+I've disabled davinci, upgraded to last unstable, then rebuilt with davinci to see if I could send you the log (and in the meantime I've realized that old log builds are still accessible), and it completed the build regularly.
+
+Anyway, I've recovered the log for that failed build, see attachment (just in case somebody else steps on the same condition I've encountered, be it for davinci or anything else uses tbb). Once understood what happened and its scope, feel free to close the issue.
+
+[tbb_notbuilding.log](https://github.com/user-attachments/files/22304867/tbb_notbuilding.log)
