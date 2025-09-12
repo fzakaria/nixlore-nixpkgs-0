@@ -1,22 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
-Date: Fri, 12 Sep 2025 17:37:22 +0000
-Message-ID: <442387.rc2345013574@nixpkgs.nixlore.dev>
-In-Reply-To: <442387.patch.80f12557f586@nixpkgs.nixlore.dev>
-References: <442387@nixpkgs.nixlore.dev> <442387.patch.80f12557f586@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_.git-blame-ignore-revs:_add_treewides_by_=C3=A9?= =?utf-8?q?clairevoyant?=
+Date: Fri, 12 Sep 2025 17:37:39 +0000
+Message-ID: <442392.c3286289682@nixpkgs.nixlore.dev>
+In-Reply-To: <442392@nixpkgs.nixlore.dev>
+References: <442392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#discussion_r2345013574
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442392#issuecomment-3286289682
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/stunnel.nix b/nixos/modules/services/networking/stunnel.nix
-> @@ -7,7 +7,6 @@
->  let
->  
->    cfg = config.services.stunnel;
-> -  yesNo = val: if val then "yes" else "no";
+I am not responsible for these files.
+I genuinely have no interest in what happens to these files.
+I do not want to be tagged in issues about these files.
 
-was this just unused?
+The existing templates say to check git-blame which is going to get people tagging me in random issues that I am not going to help with (nor am I responsible for). If they have an issue it's 100% unrelated to the treewides.
