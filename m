@@ -1,57 +1,147 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bashate: move to by-name, cleanup, fix
-Date: Fri, 12 Sep 2025 07:12:28 +0000
-Message-ID: <442283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bashate: move to by-name, cleanup, fix
+Date: Fri, 12 Sep 2025 07:12:29 +0000
+Message-ID: <442283.patch.a7f8ee0b91cc@nixpkgs.nixlore.dev>
+In-Reply-To: <442283@nixpkgs.nixlore.dev>
+References: <442283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442283/commits/a7f8ee0b91ccdbe46ca7f0a9f5edb88bb7a79c83
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Currently failing on `master`.
-
-cc @fabaff
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ba/bashate/package.nix        | 48 +++++++++++++++++++++
+ pkgs/development/tools/bashate/default.nix | 50 ----------------------
+ pkgs/top-level/all-packages.nix            |  4 --
+ 3 files changed, 48 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/by-name/ba/bashate/package.nix
+ delete mode 100644 pkgs/development/tools/bashate/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442283
-base-commit: f36d0ad93dfca0c29e2af51084ee75291ee00845
+diff --git a/pkgs/by-name/ba/bashate/package.nix b/pkgs/by-name/ba/bashate/package.nix
+new file mode 100644
+index 000000000000..e405b8f66799
+--- /dev/null
++++ b/pkgs/by-name/ba/bashate/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  fetchPypi,
++  python3Packages,
++  versionCheckHook,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "bashate";
++  version = "2.1.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-S6tul3+DBacgU1+Pk/H7QsUh/LxKbCs9PXZx9C8iH0w=";
++  };
++
++  build-system = with python3Packages; [ setuptools ];
++
++  dependencies = with python3Packages; [
++    babel
++    pbr
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    fixtures
++    mock
++    stestr
++    testtools
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    stestr run
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "bashate" ];
++
++  meta = {
++    description = "Style enforcement for bash programs";
++    mainProgram = "bashate";
++    homepage = "https://opendev.org/openstack/bashate";
++    license = with lib.licenses; [ asl20 ];
++    maintainers = with lib.maintainers; [ fab ];
++    teams = [ lib.teams.openstack ];
++  };
++}
+diff --git a/pkgs/development/tools/bashate/default.nix b/pkgs/development/tools/bashate/default.nix
+deleted file mode 100644
+index 975e34e30d63..000000000000
+--- a/pkgs/development/tools/bashate/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{
+-  lib,
+-  fetchPypi,
+-  python3Packages,
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "bashate";
+-  version = "2.1.1";
+-  pyproject = true;
+-
+-  disabled = python3Packages.pythonOlder "3.5";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-S6tul3+DBacgU1+Pk/H7QsUh/LxKbCs9PXZx9C8iH0w=";
+-  };
+-
+-  build-system = with python3Packages; [ setuptools ];
+-
+-  dependencies = with python3Packages; [
+-    babel
+-    pbr
+-    setuptools
+-  ];
+-
+-  nativeCheckInputs = with python3Packages; [
+-    fixtures
+-    mock
+-    stestr
+-    testtools
+-  ];
+-
+-  checkPhase = ''
+-    runHook preCheck
+-    stestr run
+-    runHook postCheck
+-  '';
+-
+-  pythonImportsCheck = [ "bashate" ];
+-
+-  meta = with lib; {
+-    description = "Style enforcement for bash programs";
+-    mainProgram = "bashate";
+-    homepage = "https://opendev.org/openstack/bashate";
+-    license = with licenses; [ asl20 ];
+-    maintainers = with maintainers; [ fab ];
+-    teams = [ teams.openstack ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a90342f12eeb..aaf1618c731d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1612,10 +1612,6 @@ with pkgs;
+     httpServer = true;
+   };
+ 
+-  bashate = python3Packages.callPackage ../development/tools/bashate {
+-    python3Packages = python311Packages;
+-  };
+-
+   inherit (callPackages ../tools/security/bitwarden-directory-connector { })
+     bitwarden-directory-connector-cli
+     bitwarden-directory-connector
