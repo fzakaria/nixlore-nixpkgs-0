@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zrc: 2.2 -> 2.3
-Date: Fri, 12 Sep 2025 18:08:22 +0000
-Message-ID: <442432.patch.1637e391b7a6@nixpkgs.nixlore.dev>
-In-Reply-To: <442432@nixpkgs.nixlore.dev>
-References: <442432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-docs-theme: 2025.5 -> 2025.9.1
+Date: Fri, 12 Sep 2025 18:08:41 +0000
+Message-ID: <442078.merged.1757700521@nixpkgs.nixlore.dev>
+In-Reply-To: <442078@nixpkgs.nixlore.dev>
+References: <442078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442432/commits/1637e391b7a64871298ac4a7370c9c617a78730d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442078
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zr/zrc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/zr/zrc/package.nix b/pkgs/by-name/zr/zrc/package.nix
-index 4afacca1e383..394029187f49 100644
---- a/pkgs/by-name/zr/zrc/package.nix
-+++ b/pkgs/by-name/zr/zrc/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zrc";
--  version = "2.2";
-+  version = "2.3";
- 
-   src = fetchFromGitHub {
-     owner = "Edd12321";
-     repo = "zrc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iqGK6myl5kybTWtL6mQPAWNWluOPUxiNCJFf3e8CfHA=";
-+    hash = "sha256-BJlMrafyPmA7vMEf31ao88HLbU86tySTbtuCaN4RxtY=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 38ba644528f3b4e4ed5d7ebbd224b706c76bf674.
