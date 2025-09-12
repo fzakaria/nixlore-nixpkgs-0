@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simdjson: 3.13.0 -> 4.0.6
-Date: Fri, 12 Sep 2025 10:18:18 +0000
-Message-ID: <442329.patch.259195e21e30@nixpkgs.nixlore.dev>
-In-Reply-To: <442329@nixpkgs.nixlore.dev>
-References: <442329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: stackage LTS 24.7 -> LTS 24.9
+Date: Fri, 12 Sep 2025 10:18:35 +0000
+Message-ID: <442136.rc2343759163@nixpkgs.nixlore.dev>
+In-Reply-To: <442136.rc2342313218@nixpkgs.nixlore.dev>
+References: <442136@nixpkgs.nixlore.dev> <442136.rc2342313218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442329/commits/259195e21e303da9a990ffdedb9f158d6164fcc4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442136#discussion_r2343759163
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simdjson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+> @@ -76,8 +76,8 @@ in
+>    # Upgrade to accommodate new core library versions, where the authors have
+>    # already made the relevant changes.
+>  
+> -  # 2025-08-10: Tests fail, but fix is not released yet https://github.com/clash-lang/ghc-typelits-natnormalise/issues/89
+> -  ghc-typelits-natnormalise = doDistribute (doJailbreak self.ghc-typelits-natnormalise_0_7_12);
+> +  # 2025-09-11: Tests fail, were fixed in 0.7.12, but Stackage is still at 0.7.10.
+> +  ghc-typelits-natnormalise = doDistribute self.ghc-typelits-natnormalise_0_8_0;
 
-diff --git a/pkgs/by-name/si/simdjson/package.nix b/pkgs/by-name/si/simdjson/package.nix
-index 29c1859ce63e..e1b62c5ae255 100644
---- a/pkgs/by-name/si/simdjson/package.nix
-+++ b/pkgs/by-name/si/simdjson/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "simdjson";
--  version = "3.13.0";
-+  version = "4.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "simdjson";
-     repo = "simdjson";
-     rev = "v${version}";
--    sha256 = "sha256-Vzw1FpFjg3Tun1Sfk7H4h4tY7lfnjE1Wk+W82K7dcW0=";
-+    sha256 = "sha256-e3W5p4MUv0sE7JazWFJ3mCqo2D/A3jVHhNedSOURMv8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I see. So I guess we should use 7.12 again, then.
