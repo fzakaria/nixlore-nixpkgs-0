@@ -1,19 +1,19 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python.buildEnv: fix venv creation
-Date: Fri, 12 Sep 2025 03:55:18 +0000
-Message-ID: <442206.c3283558894@nixpkgs.nixlore.dev>
-In-Reply-To: <442206@nixpkgs.nixlore.dev>
-References: <442206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/modules: add suggestions to invalid option name errors
+Date: Fri, 12 Sep 2025 03:57:13 +0000
+Message-ID: <442263.r3214505317@nixpkgs.nixlore.dev>
+In-Reply-To: <442263@nixpkgs.nixlore.dev>
+References: <442263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442206#issuecomment-3283558894
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442263#pullrequestreview-3214505317
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, see #358823.
+Approved.
 
-IMHO, "properly" fixing this issue is actually surprisingly hard, but I believe in you. You can do it! :stuck_out_tongue_winking_eye:
+hey, that's pretty cool
 
-Otherwise, I might have to find some time to try fixing it myself)))
+Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>
