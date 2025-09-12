@@ -1,27 +1,43 @@
-From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crow-translate: 3.1.0 -> 4.0.2
-Date: Fri, 12 Sep 2025 19:57:43 +0000
-Message-ID: <441512.rc2345313236@nixpkgs.nixlore.dev>
-In-Reply-To: <441512.rc2345296807@nixpkgs.nixlore.dev>
-References: <441512@nixpkgs.nixlore.dev> <441512.rc2345296807@nixpkgs.nixlore.dev>
+Date: Fri, 12 Sep 2025 19:58:34 +0000
+Message-ID: <441512.rc2345317193@nixpkgs.nixlore.dev>
+In-Reply-To: <441512.rc2344285430@nixpkgs.nixlore.dev>
+References: <441512@nixpkgs.nixlore.dev> <441512.rc2344285430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2345313236
-X-GitHub-Login: pillowtrucker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441512#discussion_r2345317193
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/cr/crow-translate/package.nix b/pkgs/by-name/cr/crow-translate/package.nix
-> @@ -5,59 +5,64 @@
+> @@ -5,65 +5,86 @@
 > [...]
-> +    (lib.cmakeBool "WITH_PIPER_TTS" withPiper)
-> +  ];
-> +  postInstall = ''
-> +    grep -v "X-KDE-Shortcuts" $out/share/applications/org.kde.CrowTranslate.desktop > $out/share/applications/org.kde.CrowTranslate-Dev.desktop
-> +    substituteInPlace $out/share/applications/org.kde.CrowTranslate-Dev.desktop \
-> +      --replace 'Exec=crow' "Exec=/home/wrath/crow-flake/crow-translate/build-debug/crow"
-> +    substituteInPlace $out/share/applications/org.kde.CrowTranslate.desktop \
-> +      --replace 'Exec=crow' "Exec=$out/bin/crow"
+> +    tesseract5
+> +    qt6.qtbase
+> +    qt6.qtmultimedia
+> +    qt6.qtscxml
+> +    qt6.qtspeech
+> +    fmt
+> +    spdlog
+> +    onnxruntime
 
-sorry about that and thank you!
+No worries, what you did is good and is quite similar to `finalAttrs.passthru`, but the difference is in how you'd override the package:
+
+```nix
+crow-translate.override {
+  withPiper = false;
+}
+```
+
+vs
+
+```nix
+crow-translate.overrideAttrs {
+  passthru.withPiper = false;
+}
+```
+
+I think currently the first pattern is currently more used in Nixpkgs, but I just wanted to experiment with `passthru`.
