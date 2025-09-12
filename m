@@ -1,52 +1,47 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Backport_to_Stable:_gnomeExtensions.gsconnect_62_=E2=86=92_66?=
-Date: Fri, 12 Sep 2025 17:35:10 +0000
-Message-ID: <442424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/*: fix docs to use "returns" instead of "return"
+Date: Fri, 12 Sep 2025 17:35:16 +0000
+Message-ID: <442388.c3286284042@nixpkgs.nixlore.dev>
+In-Reply-To: <442388@nixpkgs.nixlore.dev>
+References: <442388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442424
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442388#issuecomment-3286284042
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Package name
+> diataxis
 
-gnomeExtensions.gsconnect
+This is [Reference](https://diataxis.fr/reference/) documentation, and while that page does not prescribe sentence structure, it is noteworthy that the key principles are titled in imperative.
 
-### Version in unstable
+> The only purpose of a reference guide is to describe, as succinctly as possible, and in an orderly way. 
 
-66
+Consistent use of imperative for a brief introductory description is orderly _and succinct_ more so than present tense, which requires a semantically redundant subject. Grammatically incomplete sentences are not orderly.
 
-### Version in stable
+Compare
 
-62
+> ### Map
+>
+> Apply a function to each list item.
+>
+> The return value is not strict in invocations of `f`; those are evaluated on demand after the new list is returned.
 
-### Reasoning for backport
+Title, imperative subtitle, present tense
 
-Version 66 is compatible with GNOME 48
+> lib.mapAttrs: Use builtin when available
+>
+> This uses the faster primop by default, resorting to a slower implementation on old Nix versions.
 
-### Notify maintainers
+Title, imperative subtitle (after `:`), present tense
 
-@doronbehar @bobby285271 @hedning @jtojnar @dasj19
+Relevant git contributing docs:
 
----
+> Describe your changes in imperative mood, e.g. "make xyzzy do frotz" instead of "[This patch] makes xyzzy do frotz" or "[I] changed xyzzy to do frotz", as if you are giving orders to the codebase to change its behavior.
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+-- [source](https://git-scm.com/docs/SubmittingPatches/2.33.0?utm_source=chatgpt.com#describe-changes)
 
+Cherry-picking and applying a function are very similar tasks.
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/442424
+You could argue that cherry-picks manipulate software, but so does `map`. It is a higher order function, manipulating a behavior, turning any function into a function that operates on list items.
