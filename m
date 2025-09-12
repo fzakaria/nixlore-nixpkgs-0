@@ -1,68 +1,67 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xcalc: refactor and move to pkgs/by-name from xorg namespace
-Date: Fri, 12 Sep 2025 10:06:35 +0000
-Message-ID: <442325.patch.69c34bfba44a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] xcompmgr: refactor & move to pkgs/by-name from xorg namespace
+Date: Fri, 12 Sep 2025 10:06:36 +0000
+Message-ID: <442325.patch.63640282de5a@nixpkgs.nixlore.dev>
 In-Reply-To: <442325@nixpkgs.nixlore.dev>
 References: <442325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442325/commits/69c34bfba44abb1b5f12e7cc41443fbe337296fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442325/commits/63640282de5a4a32dfcbbaeb14b664d9287c1e60
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xc/xcalc/package.nix             | 60 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 46 +-------------
+ pkgs/by-name/xc/xcompmgr/package.nix          | 59 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 46 +--------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  2 -
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 64 insertions(+), 47 deletions(-)
- create mode 100644 pkgs/by-name/xc/xcalc/package.nix
+ pkgs/top-level/all-packages.nix               |  2 -
+ 6 files changed, 63 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/xc/xcompmgr/package.nix
 
-diff --git a/pkgs/by-name/xc/xcalc/package.nix b/pkgs/by-name/xc/xcalc/package.nix
+diff --git a/pkgs/by-name/xc/xcompmgr/package.nix b/pkgs/by-name/xc/xcompmgr/package.nix
 new file mode 100644
-index 000000000000..a784ed745d13
+index 000000000000..e40cc7b807f3
 --- /dev/null
-+++ b/pkgs/by-name/xc/xcalc/package.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/by-name/xc/xcompmgr/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
 +  xorgproto,
-+  wrapWithXFileSearchPathHook,
-+  libx11,
-+  libxaw,
-+  libxt,
++  libxcomposite,
++  libxdamage,
++  libxext,
++  libxfixes,
++  libxrender,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xcalc";
-+  version = "1.1.2";
++  pname = "xcompmgr";
++  version = "1.1.10";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/xcalc-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-hXjfoUV+lCifbW7WFGcUMH2Kc6G1TS9CrxMhtiX8HNQ=";
++    url = "mirror://xorg/individual/app/xcompmgr-${finalAttrs.version}.tar.xz";
++    hash = "sha256-eCT3CcTyJDLq6nVC7JM4Tl3Uj2/LhcEv+C1yFCOwuY8=";
 +  };
 +
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapWithXFileSearchPathHook
-+  ];
++  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [
 +    xorgproto
-+    libx11
-+    libxaw
-+    libxt
++    libxcomposite
++    libxdamage
++    libxext
++    libxfixes
++    libxrender
 +  ];
-+
-+  installFlags = [ "appdefaultdir=$(out)/share/X11/app-defaults" ];
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
@@ -76,76 +75,77 @@ index 000000000000..a784ed745d13
 +  };
 +
 +  meta = {
-+    description = "Scientific calculator X11 client that can emulate a TI-30 or an HP-10C";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xcalc";
-+    license = with lib.licenses; [
-+      x11
-+      hpndSellVariant
-+    ];
-+    mainProgram = "xcalc";
++    description = "Sample X11 compositing manager";
++    longDescription = ''
++      xcompmgr is a sample compositing manager for X servers supporting the XFIXES, DAMAGE, RENDER
++      and COMPOSITE extensions. It enables basic eye-candy effects.
++    '';
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xcompmgr";
++    license = lib.licenses.hpndSellVariant;
++    mainProgram = "xcompmgr";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 3c62b4ed54ac..c46dffee19f9 100644
+index c46dffee19f9..9698be43cffa 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -92,6 +92,7 @@
-   xauth,
-   xbacklight,
-   xbitmaps,
-+  xcalc,
+@@ -95,6 +95,7 @@
+   xcalc,
    xcb-proto,
    xcmsdb,
++  xcompmgr,
    xconsole,
-@@ -158,6 +159,7 @@ self: with self; {
-     xauth
-     xbacklight
+   xcursorgen,
+   xcursor-themes,
+@@ -161,6 +162,7 @@ self: with self; {
      xbitmaps
-+    xcalc
+     xcalc
      xcmsdb
++    xcompmgr
      xconsole
      xcursorgen
-@@ -1215,50 +1217,6 @@ self: with self; {
+     xdriinfo
+@@ -1269,50 +1271,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xcalc = callPackage (
+-  xcompmgr = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libX11,
--      libXaw,
+-      libXcomposite,
+-      libXdamage,
+-      libXext,
+-      libXfixes,
 -      xorgproto,
--      libXt,
--      wrapWithXFileSearchPathHook,
+-      libXrender,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xcalc";
--      version = "1.1.2";
+-      pname = "xcompmgr";
+-      version = "1.1.10";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xcalc-1.1.2.tar.xz";
--        sha256 = "1m0wzhjvc88kmx12ykdml5rqlz9h2iki9mkfdngji53y8nhxyy45";
+-        url = "mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz";
+-        sha256 = "13xrn0ii8widz0pw31fbdy7x8paf729yqhkmxbm3497jqh4zf93q";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
 -        "relro"
 -      ];
 -      strictDeps = true;
--      nativeBuildInputs = [
--        pkg-config
--        wrapWithXFileSearchPathHook
--      ];
+-      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libX11
--        libXaw
+-        libXcomposite
+-        libXdamage
+-        libXext
+-        libXfixes
 -        xorgproto
--        libXt
+-        libXrender
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
@@ -156,50 +156,62 @@ index 3c62b4ed54ac..c46dffee19f9 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xclock = callPackage (
+   xdm = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index b3f806abf926..ee8280999425 100755
+index ee8280999425..30fe7403d84d 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -419,6 +419,7 @@ print OUT <<EOF;
-   xauth,
-   xbacklight,
-   xbitmaps,
-+  xcalc,
+@@ -422,6 +422,7 @@ print OUT <<EOF;
+   xcalc,
    xcb-proto,
    xcmsdb,
++  xcompmgr,
    xconsole,
-@@ -485,6 +486,7 @@ self: with self; {
-     xauth
-     xbacklight
+   xcursorgen,
+   xcursor-themes,
+@@ -488,6 +489,7 @@ self: with self; {
      xbitmaps
-+    xcalc
+     xcalc
      xcmsdb
++    xcompmgr
      xconsole
      xcursorgen
+     xdriinfo
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index f8b3c9bb3e55..c81b580849e5 100644
+index c81b580849e5..1b1131727922 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -217,8 +217,6 @@ self: super:
+@@ -720,7 +720,6 @@ self: super:
+   });
  
-   oclock = addMainProgram super.oclock { };
+   xclock = addMainProgram super.xclock { };
+-  xcompmgr = addMainProgram super.xcompmgr { };
  
--  xcalc = addMainProgram super.xcalc { };
--
-   xf86inputevdev = super.xf86inputevdev.overrideAttrs (attrs: {
-     outputs = [
-       "out"
+   xinit =
+     (super.xinit.override {
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index ca1f3a68fb23..beabc520243d 100644
+index beabc520243d..69f7cc3e3e82 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -4,7 +4,6 @@ mirror://xorg/individual/app/fonttosfnt-1.2.4.tar.xz
- mirror://xorg/individual/app/iceauth-1.0.10.tar.xz
+@@ -5,7 +5,6 @@ mirror://xorg/individual/app/iceauth-1.0.10.tar.xz
  mirror://xorg/individual/app/oclock-1.0.6.tar.xz
  mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
--mirror://xorg/individual/app/xcalc-1.1.2.tar.xz
  mirror://xorg/individual/app/xclock-1.1.1.tar.xz
- mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz
+-mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz
  mirror://xorg/individual/app/xdm-1.1.17.tar.xz
+ mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz
+ mirror://xorg/individual/app/xeyes-1.3.0.tar.xz
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5b37605f35c3..677cc7f08e32 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13357,8 +13357,6 @@ with pkgs;
+ 
+   xca = qt6Packages.callPackage ../applications/misc/xca { };
+ 
+-  inherit (xorg) xcompmgr;
+-
+   xdg-desktop-portal = callPackage ../development/libraries/xdg-desktop-portal { };
+ 
+   xdg-desktop-portal-hyprland =
