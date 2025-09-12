@@ -1,27 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ovn: enable tests
-Date: Fri, 12 Sep 2025 13:02:16 +0000
-Message-ID: <442257.c3285208464@nixpkgs.nixlore.dev>
-In-Reply-To: <442257@nixpkgs.nixlore.dev>
-References: <442257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holos: 0.104.2 -> 0.104.3
+Date: Fri, 12 Sep 2025 13:03:47 +0000
+Message-ID: <442311.c3285213923@nixpkgs.nixlore.dev>
+In-Reply-To: <442311@nixpkgs.nixlore.dev>
+References: <442311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442257#issuecomment-3285208464
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442311#issuecomment-3285213923
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 442257`
-Commit: `c87bf086885c14f53736469fb65d1a69954abbdc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ovn
+@NixOS/nixpkgs-merge-bot merge
