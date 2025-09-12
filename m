@@ -1,15 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Deno_2.4.5_=E2=86=92_2.5.0?=
+Subject: Re: [PATCH 0/3] runc: fix cross-compilation
 Date: Fri, 12 Sep 2025 14:08:41 +0000
-Message-ID: <442366.c3285443271@nixpkgs.nixlore.dev>
-In-Reply-To: <442366@nixpkgs.nixlore.dev>
-References: <442366@nixpkgs.nixlore.dev>
+Message-ID: <442372.rc2344380149@nixpkgs.nixlore.dev>
+In-Reply-To: <442372.patch.f63cfe57afdf@nixpkgs.nixlore.dev>
+References: <442372@nixpkgs.nixlore.dev> <442372.patch.f63cfe57afdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442366#issuecomment-3285443271
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442372#discussion_r2344380149
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #441719 is already open. May I ask what you searched in the open pull requests tab? Thanks
+> diff --git a/pkgs/by-name/ru/runc/package.nix b/pkgs/by-name/ru/runc/package.nix
+> @@ -47,7 +47,7 @@ buildGoModule rec {
+>  
+>    makeFlags = [
+>      "BUILDTAGS+=seccomp"
+> -    "SHELL=${runtimeShell}"
+> +    "SHELL=${buildPackages.runtimeShell}"
+
+Does `stdenv.shell` work?
