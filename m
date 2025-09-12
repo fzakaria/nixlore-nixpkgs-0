@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify/darwin: add warning to check timestamp
-Date: Fri, 12 Sep 2025 14:56:47 +0000
-Message-ID: <442057.r3217094070@nixpkgs.nixlore.dev>
-In-Reply-To: <442057@nixpkgs.nixlore.dev>
-References: <442057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] runc: fix cross-compilation
+Date: Fri, 12 Sep 2025 14:57:44 +0000
+Message-ID: <442372.c3285620136@nixpkgs.nixlore.dev>
+In-Reply-To: <442372@nixpkgs.nixlore.dev>
+References: <442372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442057#pullrequestreview-3217094070
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442372#issuecomment-3285620136
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM and builds okay.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+@drupol suggestion applied
