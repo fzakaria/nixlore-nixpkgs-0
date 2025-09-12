@@ -1,73 +1,50 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "Assistant" <assistant.moetron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/55] nota: 1.0 -> 1.0-unstable-2023-03-01
-Date: Fri, 12 Sep 2025 07:46:29 +0000
-Message-ID: <442290.patch.6071fe87c20a@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/55] twitch-cli: add shell completions
+Date: Fri, 12 Sep 2025 07:46:30 +0000
+Message-ID: <442290.patch.1a6f744685c1@nixpkgs.nixlore.dev>
 In-Reply-To: <442290@nixpkgs.nixlore.dev>
 References: <442290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/6071fe87c20a910559c831c62e04e46e090ec5d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442290/commits/1a6f744685c104552800b30452dfb0da8e38761b
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Homepage: https://github.com/pouyakary/Nota
-
-The url in the fetchurl function no longer exists, the website domain is
-for sale. The same holds for the homepage listed. Therefore, the urls
-have been updated to the current versions.
-
-The description has been updated to align with the README for pkgs
-contributions, namely, that the description should "Avoid subjective
-language."
 ---
- pkgs/by-name/no/nota/package.nix | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ pkgs/by-name/tw/twitch-cli/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/by-name/no/nota/package.nix b/pkgs/by-name/no/nota/package.nix
-index c955da64ab06..e5abe147a067 100644
---- a/pkgs/by-name/no/nota/package.nix
-+++ b/pkgs/by-name/no/nota/package.nix
-@@ -1,22 +1,21 @@
+diff --git a/pkgs/by-name/tw/twitch-cli/package.nix b/pkgs/by-name/tw/twitch-cli/package.nix
+index 225f33809928..6619393d7451 100644
+--- a/pkgs/by-name/tw/twitch-cli/package.nix
++++ b/pkgs/by-name/tw/twitch-cli/package.nix
+@@ -1,6 +1,8 @@
  {
-   haskellPackages,
--  fetchurl,
-+  fetchFromGitHub,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
++  installShellFiles,
    lib,
- }:
+   testers,
+   twitch-cli,
+@@ -33,6 +35,18 @@ buildGoModule rec {
+     export HOME=$(mktemp -d)
+   '';
  
- haskellPackages.mkDerivation rec {
-   pname = "nota";
--  version = "1.0";
-+  version = "1.0-unstable-2023-03-01";
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    $out/bin/twitch-cli completion bash > twitch-cli.bash
++    $out/bin/twitch-cli completion fish > twitch-cli.fish
++    $out/bin/twitch-cli completion zsh > _twitch-cli
++    installShellCompletion --cmd twitch-cli \
++      --bash twitch-cli.bash \
++      --fish twitch-cli.fish \
++      --zsh _twitch-cli
++  '';
++
+   __darwinAllowLocalNetworking = true;
  
--  # Can't use fetchFromGitLab since codes.kary.us doesn't support https
--  src = fetchurl {
--    url = "http://codes.kary.us/nota/nota/-/archive/V${version}/nota-V${version}.tar.bz2";
--    sha256 = "0bbs6bm9p852hvqadmqs428ir7m65h2prwyma238iirv42pk04v8";
-+  src = fetchFromGitHub {
-+    owner = "pouyakary";
-+    repo = "Nota";
-+    rev = "3548b864e5aa30ffbf1704a79dbb3bd3aab813be";
-+    hash = "sha256-96T9uxUEV22/vn6aoInG1UPXbzlDHswOSkywkdwsMeY=";
-   };
- 
--  postUnpack = ''
--    export sourceRoot=$sourceRoot/source
--  '';
-+  sourceRoot = "${src.name}/source";
- 
-   isLibrary = false;
-   isExecutable = true;
-@@ -37,8 +36,8 @@ haskellPackages.mkDerivation rec {
-     time
-   ];
- 
--  description = "Most beautiful command line calculator";
--  homepage = "https://kary.us/nota";
-+  description = "Command line calculator";
-+  homepage = "https://pouyakary.org/nota/";
-   license = lib.licenses.mpl20;
-   maintainers = [ ];
-   mainProgram = "nota";
+   passthru.tests.version = testers.testVersion {
