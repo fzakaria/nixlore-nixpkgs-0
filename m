@@ -1,27 +1,28 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toml11_4: init
-Date: Sat, 13 Sep 2025 17:00:03 +0000
-Message-ID: <442668.c3288636038@nixpkgs.nixlore.dev>
-In-Reply-To: <442668@nixpkgs.nixlore.dev>
-References: <442668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bcachefs: add boot.bcachefs.package
+Date: Sat, 13 Sep 2025 17:02:34 +0000
+Message-ID: <442667.c3288638053@nixpkgs.nixlore.dev>
+In-Reply-To: <442667@nixpkgs.nixlore.dev>
+References: <442667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442668#issuecomment-3288636038
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442667#issuecomment-3288638053
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 442668`
-Commit: `f91e0e959d893a948f9613240c5b94157f48436c`
+Command: `nixpkgs-review pr 442667`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/17699463584
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 1 test built:
 
-- toml11_4
+- nixosTests.bcachefs
