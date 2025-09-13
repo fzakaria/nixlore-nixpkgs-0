@@ -1,53 +1,35 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lix: disable AWS if not available on the host platform
-Date: Sat, 13 Sep 2025 19:09:32 +0000
-Message-ID: <442710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lix: disable AWS if not available on the host platform
+Date: Sat, 13 Sep 2025 19:09:33 +0000
+Message-ID: <442710.patch.368ed5d96ef2@nixpkgs.nixlore.dev>
+In-Reply-To: <442710@nixpkgs.nixlore.dev>
+References: <442710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442710/commits/368ed5d96ef20485c235ca0a70d5076c8bd8dfb2
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/package-management/lix/common-lix.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442710
-base-commit: 6be64beaabd9fe757132ad4e0ef01e0527d515b2
+diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+index ccd481c460e8..e7970a45c146 100644
+--- a/pkgs/tools/package-management/lix/common-lix.nix
++++ b/pkgs/tools/package-management/lix/common-lix.nix
+@@ -78,7 +78,11 @@ assert lib.assertMsg (
+   enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
+   enableStatic ? stdenv.hostPlatform.isStatic,
+   enableStrictLLVMChecks ? true,
+-  withAWS ? !enableStatic && (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin),
++  withAWS ?
++    lib.meta.availableOn stdenv.hostPlatform aws-c-common
++    && !enableStatic
++    && (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin),
++  aws-c-common,
+   aws-sdk-cpp,
+   # FIXME support Darwin once https://github.com/NixOS/nixpkgs/pull/392918 lands
+   withDtrace ?
