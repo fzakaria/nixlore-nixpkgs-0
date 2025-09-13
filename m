@@ -1,15 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kyverno-chainsaw: 0.2.12 -> 0.2.13
-Date: Sat, 13 Sep 2025 16:31:54 +0000
-Message-ID: <437006.c3288605433@nixpkgs.nixlore.dev>
-In-Reply-To: <437006@nixpkgs.nixlore.dev>
-References: <437006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jdinhlife.gruvbox: 1.28.0 -> 1.29.0
+Date: Sat, 13 Sep 2025 16:32:22 +0000
+Message-ID: <436951.c3288606095@nixpkgs.nixlore.dev>
+In-Reply-To: <436951@nixpkgs.nixlore.dev>
+References: <436951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437006#issuecomment-3288605433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436951#issuecomment-3288606095
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sanskarzz: FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the NixOS org and/or the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.
+@ImGabe: FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the NixOS org and/or the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.
