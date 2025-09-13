@@ -1,17 +1,19 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: 30.0.14 -> 30.0.15, 31.0.8 -> 31.0.9
-Date: Sat, 13 Sep 2025 17:42:00 +0000
-Message-ID: <442416.r3221183155@nixpkgs.nixlore.dev>
-In-Reply-To: <442416@nixpkgs.nixlore.dev>
-References: <442416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-awesome-nav: 3.1.2 -> 3.2.0
+Date: Sat, 13 Sep 2025 18:12:19 +0000
+Message-ID: <442431.r3221212010@nixpkgs.nixlore.dev>
+In-Reply-To: <442431@nixpkgs.nixlore.dev>
+References: <442431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442416#pullrequestreview-3221183155
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442431#pullrequestreview-3221212010
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
