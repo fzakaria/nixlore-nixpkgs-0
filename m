@@ -1,19 +1,15 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] windsurf: 1.12.4 -> 1.12.5
-Date: Sat, 13 Sep 2025 16:55:45 +0000
-Message-ID: <442437.r3221132789@nixpkgs.nixlore.dev>
+Date: Sat, 13 Sep 2025 16:56:09 +0000
+Message-ID: <442437.c3288632104@nixpkgs.nixlore.dev>
 In-Reply-To: <442437@nixpkgs.nixlore.dev>
 References: <442437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442437#pullrequestreview-3221132789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442437#issuecomment-3288632104
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
