@@ -1,17 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: 10.05.1 -> 10.06.0
-Date: Sat, 13 Sep 2025 04:45:14 +0000
-Message-ID: <441694.r3219507986@nixpkgs.nixlore.dev>
-In-Reply-To: <441694@nixpkgs.nixlore.dev>
-References: <441694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb_202{1,2}: add patch to fix powerpc-linux build
+Date: Sat, 13 Sep 2025 05:28:15 +0000
+Message-ID: <441832.c3287608729@nixpkgs.nixlore.dev>
+In-Reply-To: <441832@nixpkgs.nixlore.dev>
+References: <441832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441694#pullrequestreview-3219507986
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441832#issuecomment-3287608729
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+FWIW, commits from unmerged PRs aren’t stable. We should vendor them in‐tree rather than using `fetchpatch`. https://github.com/NixOS/nixpkgs/pull/442554 fixes this in passing.
