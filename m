@@ -1,10 +1,12 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/meilisearch: allow access to proc for memory limit
-Date: Sat, 13 Sep 2025 07:48:06 +0000
-Message-ID: <442565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/meilisearch: allow access to proc for memory limit
+Date: Sat, 13 Sep 2025 07:48:07 +0000
+Message-ID: <442565.patch.5c43592f4f5f@nixpkgs.nixlore.dev>
+In-Reply-To: <442565@nixpkgs.nixlore.dev>
+References: <442565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442565/commits/5c43592f4f5f4c024d235563701a0fd12de40f4a
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,22 @@ Content-Transfer-Encoding: 8bit
 Meilisearch requires access to more infomration in /proc to caluclate it's memory limits
 
 Resolves #441978
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/search/meilisearch.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442565
-base-commit: 6d7ec06d6868ac6d94c371458fc2391ded9ff13d
+diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+index f8e7bb573ca9..8a32cf302fa1 100644
+--- a/nixos/modules/services/search/meilisearch.nix
++++ b/nixos/modules/services/search/meilisearch.nix
+@@ -256,7 +256,9 @@ in
+         LockPersonality = true;
+         MemoryDenyWriteExecute = true;
+ 
+-        ProcSubset = "pid";
++        # Meilisearch needs to determine cgroup memory limits to set its own memory limits.
++        # This means this can't be set to "pid"
++        ProcSubset = "all";
+         ProtectProc = "invisible";
+ 
+         NoNewPrivileges = true;
