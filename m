@@ -1,28 +1,37 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "xavwe" <xavwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Drop POWER ELF ABI auto-detect patch
-Date: Sat, 13 Sep 2025 14:21:30 +0000
-Message-ID: <442608.c3288450771@nixpkgs.nixlore.dev>
-In-Reply-To: <442608@nixpkgs.nixlore.dev>
-References: <442608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-nerdy: fix plugin output path
+Date: Sat, 13 Sep 2025 14:22:41 +0000
+Message-ID: <442629.c3288452633@nixpkgs.nixlore.dev>
+In-Reply-To: <442629@nixpkgs.nixlore.dev>
+References: <442629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442608#issuecomment-3288450771
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442629#issuecomment-3288452633
+X-GitHub-Login: xavwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't even get to systemd, `libcap` fails before it
+## `nixpkgs-review` result
 
-```
-/nix/store/gp3h46w93a424jvnp78niym40sp5j6j5-go-1.25.0/share/go/pkg/tool/linux_amd64/link: external linking not supported for linux/ppc64
-make[1]: *** [Makefile:67: web] Error 1
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/NixOS/nixpkgs/blob/ab0f3607a6c7486ea22229b92ed2d355f1482ee0/pkgs/by-name/li/libcap/package.nix#L12
+Command: `nixpkgs-review pr 442629`
+Commit: [`9b4cd2146995462f64241aaad8f59a6c06917f8f`](https://github.com/NixOS/nixpkgs/commit/9b4cd2146995462f64241aaad8f59a6c06917f8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b4cd2146995462f64241aaad8f59a6c06917f8f..pull/442629/head))
+Merge: [`af0bd80bdb6e328df309861a83d0f24793bf3286`](https://github.com/NixOS/nixpkgs/commit/af0bd80bdb6e328df309861a83d0f24793bf3286)
 
-This check returns true under cross, but building natively this would be false… I think `go` on powerpc64 is kinda unsalvageable (same conclusion that Debian has come to), so I have no real interest in figuring out what's going wrong there…
+Logs: https://github.com/xavwe/nixpkgs-review-gha/actions/runs/17697731424
 
-*(Edit: CGO for ppc64/linux is known-borked/incomplete, disabling it fixes `libcap` powerpc64 cross. Guess I'll submit that…)*
+---
+### `x86_64-linux`
 
-Try cross for powerpc64le-linux / the `powernv` example. It's still POWER, and the toolchain for that should be available in the cache. Building `libcap` and `systemdMinimal` works with that target for me.
+  :white_check_mark: 1 package built:
+
+- rofi-nerdy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rofi-nerdy
