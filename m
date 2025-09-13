@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auth0-cli: 1.18.0 -> 1.20.0
-Date: Sat, 13 Sep 2025 15:53:14 +0000
-Message-ID: <442649.patch.d0b9decf1a92@nixpkgs.nixlore.dev>
-In-Reply-To: <442649@nixpkgs.nixlore.dev>
-References: <442649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: fix compilation against gcc15
+Date: Sat, 13 Sep 2025 15:55:07 +0000
+Message-ID: <442632.rc2346804966@nixpkgs.nixlore.dev>
+In-Reply-To: <442632.patch.44f169c5e837@nixpkgs.nixlore.dev>
+References: <442632@nixpkgs.nixlore.dev> <442632.patch.44f169c5e837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442649/commits/d0b9decf1a921d7f51f2d1cc531dfa347c2744a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442632#discussion_r2346804966
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/auth0-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/x2/x265/package.nix b/pkgs/by-name/x2/x265/package.nix
+> @@ -55,6 +55,13 @@ stdenv.mkDerivation rec {
+> [...]
+>      ./darwin-__rdtsc.patch
+> +    # fix compilation with gcc15
+> +    # https://bitbucket.org/multicoreware/x265_git/pull-requests/36
+> +    (fetchpatch2 {
+> +      url = "https://bitbucket.org/reenignearcher/x265_git/commits/43e696a388ddf4ce5f4b9f756e726544b6310092/raw";
+> +      stripLen = 1;
+> +      hash = "sha256-QSxo7hGNjRk+d/s3chlmiLmj0h8xSsjEnon7hITK5nY=";
+> +    })
 
-diff --git a/pkgs/by-name/au/auth0-cli/package.nix b/pkgs/by-name/au/auth0-cli/package.nix
-index e9f835853d9e..05d4208fbb3b 100644
---- a/pkgs/by-name/au/auth0-cli/package.nix
-+++ b/pkgs/by-name/au/auth0-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "auth0-cli";
--  version = "1.18.0";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "auth0";
-     repo = "auth0-cli";
-     tag = "v${version}";
--    hash = "sha256-8U5jIzXh0bDKv72nPCsHa20Kzik3Gd/MUjTg6meHLiI=";
-+    hash = "sha256-j8NAm7HodnQBLSCenIzxsr6iYnS3H4c95vzUmpCADxg=";
-   };
- 
--  vendorHash = "sha256-Js5yB9a54+98/yPWCvHaxniGwmHXl4hHKxDXGG6IxGQ=";
-+  vendorHash = "sha256-3shr7IaiNKP3TZCETb1oYYINzeN+uENS0JLr3SOYWhs=";
- 
-   ldflags = [
-     "-s"
+We need to vendor this unmerged PR [for reproducibility](https://github.com/NixOS/nixpkgs/blob/7628ad6523e9a85d84db831959a93837f0a57452/pkgs/README.md#fetching-patches). LGTM otherwise.
