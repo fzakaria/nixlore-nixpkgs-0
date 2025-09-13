@@ -1,35 +1,56 @@
-From: "Liam Murphy" <liampm32@gmail.com>
+From: "Liamolucko" <Liamolucko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplesat: fix outdated subsitution
-Date: Sat, 13 Sep 2025 23:01:54 +0000
-Message-ID: <442763.patch.4484cd3b80f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplesat: fix outdated subsitution
+Date: Sat, 13 Sep 2025 23:09:18 +0000
+Message-ID: <442763.c3288936948@nixpkgs.nixlore.dev>
 In-Reply-To: <442763@nixpkgs.nixlore.dev>
 References: <442763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442763/commits/4484cd3b80f89baaec9f16c762bcdc97dede4426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442763#issuecomment-3288936948
 X-GitHub-Login: Liamolucko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed upstream in https://github.com/enthought/sat-solver/commit/78ec1d8faf2a1b35a26a65c2779b80d71f4c7806
----
- pkgs/development/python-modules/simplesat/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/simplesat/default.nix b/pkgs/development/python-modules/simplesat/default.nix
-index d325847f9ab0..80829fde3552 100644
---- a/pkgs/development/python-modules/simplesat/default.nix
-+++ b/pkgs/development/python-modules/simplesat/default.nix
-@@ -47,11 +47,6 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "simplesat" ];
- 
--  preCheck = ''
--    substituteInPlace simplesat/tests/test_pool.py \
--      --replace-fail "assertRaisesRegexp" "assertRaisesRegex"
--  '';
--
-   enabledTestPaths = [ "simplesat/tests" ];
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442763`
+Commit: `4484cd3b80f89baaec9f16c762bcdc97dede4426`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- fusesoc
+- fusesoc.dist
+- python312Packages.simplesat
+- python312Packages.simplesat.dist
+- python313Packages.simplesat
+- python313Packages.simplesat.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- fusesoc
+- fusesoc.dist
+- python312Packages.simplesat
+- python312Packages.simplesat.dist
+- python313Packages.simplesat
+- python313Packages.simplesat.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- fusesoc
+- fusesoc.dist
+- python312Packages.simplesat
+- python312Packages.simplesat.dist
+- python313Packages.simplesat
+- python313Packages.simplesat.dist
