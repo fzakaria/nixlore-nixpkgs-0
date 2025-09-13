@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Drop POWER ELF ABI auto-detect patch
-Date: Sat, 13 Sep 2025 22:27:17 +0000
-Message-ID: <442608.r3221462421@nixpkgs.nixlore.dev>
-In-Reply-To: <442608@nixpkgs.nixlore.dev>
-References: <442608@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_osu-lazer_2025.816.0_=E2=86=92_2025.912.0?=
+Date: Sat, 13 Sep 2025 22:28:10 +0000
+Message-ID: <442725.c3288906185@nixpkgs.nixlore.dev>
+In-Reply-To: <442725@nixpkgs.nixlore.dev>
+References: <442725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442608#pullrequestreview-3221462421
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442725#issuecomment-3288906185
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-okay, `pkgsCross.powernv.systemd` was broken before and does build now, so i guess mission successful.
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Fixed by https://github.com/NixOS/nixpkgs/pull/442571, you can track it at https://nixpk.gs/pr-tracker.html?pr=442571
