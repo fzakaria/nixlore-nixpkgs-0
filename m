@@ -1,22 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] purple-matrix: drop
-Date: Sat, 13 Sep 2025 18:41:50 +0000
-Message-ID: <439346.rc2346892251@nixpkgs.nixlore.dev>
-In-Reply-To: <439346.rc2316987534@nixpkgs.nixlore.dev>
-References: <439346@nixpkgs.nixlore.dev> <439346.rc2316987534@nixpkgs.nixlore.dev>
+Date: Sat, 13 Sep 2025 19:21:25 +0000
+Message-ID: <439346.r3221271721@nixpkgs.nixlore.dev>
+In-Reply-To: <439346@nixpkgs.nixlore.dev>
+References: <439346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439346#discussion_r2346892251
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439346#pullrequestreview-3221271721
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1855,6 +1855,7 @@ mapAliases {
->    phlare = throw "'phlare' has been removed as the upstream project was archived."; # Added 2025-03-27
->    picom-next = picom; # Added 2024-02-13
->    pict-rs_0_3 = throw "pict-rs_0_3 has been removed, as it was an outdated version and no longer compiled"; # Added 2024-08-20
-> +  pidginPackages.purple-matrix = purple-matrix;
+Approved.
 
-Fixed, thanks for the help!
+lgtm
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
