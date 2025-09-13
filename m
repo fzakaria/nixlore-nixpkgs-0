@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.boto3-stubs: 1.40.29 -> 1.40.30
-Date: Sat, 13 Sep 2025 11:25:58 +0000
-Message-ID: <442598.patch.b833607a8c82@nixpkgs.nixlore.dev>
-In-Reply-To: <442598@nixpkgs.nixlore.dev>
-References: <442598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2025.816.0 -> 2025.912.0
+Date: Sat, 13 Sep 2025 11:32:15 +0000
+Message-ID: <442571.c3288125202@nixpkgs.nixlore.dev>
+In-Reply-To: <442571@nixpkgs.nixlore.dev>
+References: <442571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442598/commits/b833607a8c82100cea830b142ecbae920bca1a03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442571#issuecomment-3288125202
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 84b6fae812e3..1ebd69048f49 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -359,7 +359,7 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.40.29";
-+  version = "1.40.30";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -367,7 +367,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-n8fSTcvMeGCT2vQkh6ntSlimvn8czyj1vgsrrUo+2xE=";
-+    hash = "sha256-uwjryREPAyx9wZmMiPyIbBXRbv5dDWmtx0v9ZHsYx8g=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442571`
+Commit: [`ba303728be03b5363a81c5ffcb2c8ddbd6100f2b`](https://github.com/NixOS/nixpkgs/commit/ba303728be03b5363a81c5ffcb2c8ddbd6100f2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba303728be03b5363a81c5ffcb2c8ddbd6100f2b..pull/442571/head))
+Merge: [`f60d20632dfd743fdd17cd0e6a24e5dbe41dbde4`](https://github.com/NixOS/nixpkgs/commit/f60d20632dfd743fdd17cd0e6a24e5dbe41dbde4)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/17695858894
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- osu-lazer
+- osu-lazer-bin
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- osu-lazer-bin
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- osu-lazer-bin
