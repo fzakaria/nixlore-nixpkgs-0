@@ -1,15 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigil: 2.6.0 -> 2.6.2
-Date: Sat, 13 Sep 2025 06:53:54 +0000
-Message-ID: <442531.c3287697790@nixpkgs.nixlore.dev>
-In-Reply-To: <442531@nixpkgs.nixlore.dev>
-References: <442531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mignon-icon-theme: init at 2025-09-22
+Date: Sat, 13 Sep 2025 06:55:15 +0000
+Message-ID: <442500.rc2345958656@nixpkgs.nixlore.dev>
+In-Reply-To: <442500.patch.ebce2492bde7@nixpkgs.nixlore.dev>
+References: <442500@nixpkgs.nixlore.dev> <442500.patch.ebce2492bde7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442531#issuecomment-3287697790
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442500#discussion_r2345958656
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/mi/mignon-icon-theme/package.nix b/pkgs/by-name/mi/mignon-icon-theme/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    gtk3
+> +    mint-y-icons
+> +    hicolor-icon-theme
+> +    adwaita-icon-theme
+> +    kdePackages.breeze-icons
+> +  ];
+> +
+> +  dontBuild = true;
+
+```suggestion
+```
+irrelevant, the source doesn't contain a Makefile
