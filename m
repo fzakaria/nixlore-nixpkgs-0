@@ -1,21 +1,19 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettier: Use `wrapProgram` for plugins
-Date: Sat, 13 Sep 2025 16:55:18 +0000
-Message-ID: <442463.r3221131345@nixpkgs.nixlore.dev>
-In-Reply-To: <442463@nixpkgs.nixlore.dev>
-References: <442463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.12.4 -> 1.12.5
+Date: Sat, 13 Sep 2025 16:55:45 +0000
+Message-ID: <442437.r3221132789@nixpkgs.nixlore.dev>
+In-Reply-To: <442437@nixpkgs.nixlore.dev>
+References: <442437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442463#pullrequestreview-3221131345
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442437#pullrequestreview-3221132789
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thanks! You'll want to add other reviewers too, because I don't have merge rights.
+LGTM
 
-You can also ask [on Matrix](https://matrix.to/#/#review-requests:nixos.org) after a week.
-
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
