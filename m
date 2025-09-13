@@ -1,15 +1,27 @@
-From: "hellodword" <hellodword@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.12.5 -> 1.12.8
-Date: Sat, 13 Sep 2025 06:29:31 +0000
-Message-ID: <442411.c3287668765@nixpkgs.nixlore.dev>
-In-Reply-To: <442411@nixpkgs.nixlore.dev>
-References: <442411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.0.6 -> 0.0.11
+Date: Sat, 13 Sep 2025 06:35:29 +0000
+Message-ID: <442446.rc2345939379@nixpkgs.nixlore.dev>
+In-Reply-To: <442446.rc2345873830@nixpkgs.nixlore.dev>
+References: <442446@nixpkgs.nixlore.dev> <442446.rc2345873830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442411#issuecomment-3287668765
-X-GitHub-Login: hellodword
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442446#discussion_r2345939379
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/SagerNet/sing-box/releases/tag/v1.12.8 😂
+> diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
+> @@ -2,25 +2,37 @@
+> [...]
+> +
+> +  npmDepsHash = "sha256-tI8s3e3UXE+wV81ctuRsJb3ewL67+a+d9R5TnV99wz4=";
+> +
+> +  nativeBuildInputs = [
+> +    jq
+> +  ];
+> +
+> +  preConfigure = ''
+
+Try again please
