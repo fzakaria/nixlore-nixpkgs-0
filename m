@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mailman: add package option
-Date: Sat, 13 Sep 2025 01:00:49 +0000
-Message-ID: <427455.rc2345713172@nixpkgs.nixlore.dev>
-In-Reply-To: <427455.rc2321400376@nixpkgs.nixlore.dev>
-References: <427455@nixpkgs.nixlore.dev> <427455.rc2321400376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-applesilicon: init at 0-unstable-2025-07-19
+Date: Sat, 13 Sep 2025 11:08:12 +0000
+Message-ID: <427208.c3288105508@nixpkgs.nixlore.dev>
+In-Reply-To: <427208@nixpkgs.nixlore.dev>
+References: <427208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427455#discussion_r2345713172
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427208#issuecomment-3288105508
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-> @@ -99,9 +99,6 @@ in
->        stored in the world-readable Nix store.  To continue using
->        Hyperkitty, you must set services.mailman.hyperkitty.enable = true.
->      '')
-> -    (lib.mkRemovedOptionModule [ "services" "mailman" "package" ] ''
-> -      Didn't have an effect for several years.
-> -    '')
+> That would be better, but even in that case I'm not sure it's a good idea for Nixpkgs. The best thing to do would be persuade the developer to submit it upstream.
 
-Forgot to bring it back after we renamed the option.
+Unfortunately they wont upstream it https://github.com/ChefKissInc/QEMUAppleSilicon/issues/8
+
+Copied the qemu derivation and adapted it for qemu-applesilicon fork
