@@ -1,29 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tf: init at 2.11.1
-Date: Sat, 13 Sep 2025 10:43:06 +0000
-Message-ID: <442480.rc2346355788@nixpkgs.nixlore.dev>
-In-Reply-To: <442480.patch.7f1c48cc9c28@nixpkgs.nixlore.dev>
-References: <442480@nixpkgs.nixlore.dev> <442480.patch.7f1c48cc9c28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: Use `wrapProgram` for plugins
+Date: Sat, 13 Sep 2025 10:43:44 +0000
+Message-ID: <442463.rc2346356516@nixpkgs.nixlore.dev>
+In-Reply-To: <442463.patch.6236e8b1d158@nixpkgs.nixlore.dev>
+References: <442463@nixpkgs.nixlore.dev> <442463.patch.6236e8b1d158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442480#discussion_r2346355788
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442463#discussion_r2346356516
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tf/tf/package.nix b/pkgs/by-name/tf/tf/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+> @@ -6,7 +40,119 @@
 > [...]
-> +buildGoModule rec {
-> +  pname = "tf";
-> +  version = "2.11.1";
+> +        [
+> +          "exports"
+> +          "default"
+> +        ]
+> +        [ "exports" ]
+> +      ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "dex4er";
-> +    repo = "tf";
-> +    rev = "v${version}";
+> +      recAtterByPath =
 
-```suggestion
-    tag = "v${version}";
-```
+Typo? Should probably be `recAttrByPath`.
