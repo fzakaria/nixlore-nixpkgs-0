@@ -1,19 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] homepage-dashboard: add unixtools.ping to PATH
-Date: Sat, 13 Sep 2025 09:25:22 +0000
-Message-ID: <442572.r3220096932@nixpkgs.nixlore.dev>
-In-Reply-To: <442572@nixpkgs.nixlore.dev>
-References: <442572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.13.24 -> 0.13.26
+Date: Sat, 13 Sep 2025 09:39:59 +0000
+Message-ID: <442564.r3220147695@nixpkgs.nixlore.dev>
+In-Reply-To: <442564@nixpkgs.nixlore.dev>
+References: <442564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442572#pullrequestreview-3220096932
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442564#pullrequestreview-3220147695
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-and good luck nixing
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>
