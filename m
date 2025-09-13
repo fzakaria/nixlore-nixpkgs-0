@@ -1,15 +1,15 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: 3.4.0-unstable-2025-08-31 -> 3.4.0-unstable-2025-09-07
-Date: Sat, 13 Sep 2025 22:10:48 +0000
-Message-ID: <442702.c3288894091@nixpkgs.nixlore.dev>
-In-Reply-To: <442702@nixpkgs.nixlore.dev>
-References: <442702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202508: init at 20250814.0
+Date: Sat, 13 Sep 2025 22:10:49 +0000
+Message-ID: <442736.merged.1757801449@nixpkgs.nixlore.dev>
+In-Reply-To: <442736@nixpkgs.nixlore.dev>
+References: <442736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442702#issuecomment-3288894091
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442736
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 43bbfc2b3edec860cc6448032e1d803aaf4d61c7.
