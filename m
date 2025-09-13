@@ -1,71 +1,259 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "Andreas Fuchs" <asf@boinkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stash: Refactor to use finalAttrs, straighten out src references
-Date: Sat, 13 Sep 2025 00:53:54 +0000
-Message-ID: <442514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stash: Refactor to use finalAttrs, straighten out src references
+Date: Sat, 13 Sep 2025 00:53:55 +0000
+Message-ID: <442514.patch.5af62df6efc6@nixpkgs.nixlore.dev>
+In-Reply-To: <442514@nixpkgs.nixlore.dev>
+References: <442514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442514/commits/5af62df6efc6bc6c9d3d5fb206f7793ffbe05f99
 X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Previously, it was somewhat difficult to override the source tree for
+stash: The `src` attribute was used in several places, some of which
+were unreachable. Now, using the `finalAttrs` argument, both the go
+and yarn builds can use the same source tree, overriding it only once.
 
-This PR refactors the stash package to have a more robustly overridable source directory:
-
-* Adds `finalAttrs` to the derivation, using these attributes in the frontend build
-* Adds the `gitHash` as an overrideable attribute on the derivation
-* Adds the yarnHash attribute the top stash derivation, to more easily allow overriding that when the source tree changes.
-* Uses the `postPatch` argument to buildGoModule to move the frontend in place, instead of the crowded `preBuild` argument
-
-So, to override the source tree, now one has to do only:
-
-```nix
-stash.overrideAttrs (_old: {
-    inherit (newVersionInfo) version gitHash;
-    src = otherSourceTree;
-    vendorHash = newGoVendorHash;
-    yarnHash = newYarnHash;
-})
-```
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This change also adds a `postPatch` attribute, whose sole purpose is
+to copy the yarn build result into place, which again makes it easier
+to override the source tree without having to duplicate the
+load-bearing other items on `preBuild`.
 ---
+ pkgs/by-name/st/stash/package.nix | 212 ++++++++++++++++--------------
+ 1 file changed, 110 insertions(+), 102 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442514
-base-commit: 204aefe49298b58e5bfc15f1e47ce41402f529b9
+diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
+index 5088847950dd..e9dcfcf0168a 100644
+--- a/pkgs/by-name/st/stash/package.nix
++++ b/pkgs/by-name/st/stash/package.nix
+@@ -21,117 +21,125 @@ let
+     ;
+ 
+   pname = "stash";
++in
++buildGoModule (
++  finalAttrs:
++  let
++    frontend = stdenv.mkDerivation (final: {
++      pname = "${finalAttrs.pname}-ui";
++      inherit (finalAttrs) version gitHash;
++      src = "${finalAttrs.src}/ui/v2.5";
++
++      yarnOfflineCache = fetchYarnDeps {
++        yarnLock = "${final.src}/yarn.lock";
++        hash = finalAttrs.yarnHash;
++      };
+ 
+-  src = fetchFromGitHub {
+-    owner = "stashapp";
+-    repo = "stash";
+-    tag = "v${version}";
+-    hash = srcHash;
+-  };
+-
+-  frontend = stdenv.mkDerivation (final: {
+-    inherit version;
+-    pname = "${pname}-ui";
+-    src = "${src}/ui/v2.5";
+-
+-    yarnOfflineCache = fetchYarnDeps {
+-      yarnLock = "${final.src}/yarn.lock";
+-      hash = yarnHash;
++      nativeBuildInputs = [
++        yarnConfigHook
++        yarnBuildHook
++        # Needed for executing package.json scripts
++        nodejs
++      ];
++
++      postPatch = ''
++        substituteInPlace codegen.ts \
++          --replace-fail "../../graphql/" "${finalAttrs.src}/graphql/"
++      '';
++
++      buildPhase = ''
++        runHook preBuild
++
++        export HOME=$(mktemp -d)
++        export VITE_APP_DATE='1970-01-01 00:00:00'
++        export VITE_APP_GITHASH=${finalAttrs.gitHash}
++        export VITE_APP_STASH_VERSION=v${finalAttrs.version}
++        export VITE_APP_NOLEGACY=true
++
++        yarn --offline run gqlgen
++        yarn --offline build
++
++        mv build $out
++
++        runHook postBuild
++      '';
++
++      dontInstall = true;
++      dontFixup = true;
++    });
++  in
++  {
++    inherit
++      pname
++      version
++      gitHash
++      yarnHash
++      vendorHash
++      ;
++
++    src = fetchFromGitHub {
++      owner = "stashapp";
++      repo = "stash";
++      tag = "v${finalAttrs.version}";
++      hash = srcHash;
+     };
+ 
+-    nativeBuildInputs = [
+-      yarnConfigHook
+-      yarnBuildHook
+-      # Needed for executing package.json scripts
+-      nodejs
++    ldflags = [
++      "-s"
++      "-w"
++      "-X 'github.com/stashapp/stash/internal/build.buildstamp=1970-01-01 00:00:00'"
++      "-X 'github.com/stashapp/stash/internal/build.githash=${finalAttrs.gitHash}'"
++      "-X 'github.com/stashapp/stash/internal/build.version=v${finalAttrs.version}'"
++      "-X 'github.com/stashapp/stash/internal/build.officialBuild=false'"
++    ];
++    tags = [
++      "sqlite_stat4"
++      "sqlite_math_functions"
+     ];
+ 
++    subPackages = [ "cmd/stash" ];
++
+     postPatch = ''
+-      substituteInPlace codegen.ts \
+-        --replace-fail "../../graphql/" "${src}/graphql/"
++      cp -a ${frontend} ui/v2.5/build
+     '';
+ 
+-    buildPhase = ''
+-      runHook preBuild
+-
+-      export HOME=$(mktemp -d)
+-      export VITE_APP_DATE='1970-01-01 00:00:00'
+-      export VITE_APP_GITHASH=${gitHash}
+-      export VITE_APP_STASH_VERSION=v${version}
+-      export VITE_APP_NOLEGACY=true
+-
+-      yarn --offline run gqlgen
+-      yarn --offline build
+-
+-      mv build $out
+-
+-      runHook postBuild
++    preBuild = ''
++      # `go mod tidy` requires internet access and does nothing
++      echo "skip_mod_tidy: true" >> gqlgen.yml
++      # remove `-trimpath` fron `GOFLAGS` because `gqlgen` does not work with it
++      GOFLAGS="''${GOFLAGS/-trimpath/}" go generate ./cmd/stash
+     '';
+ 
+-    dontInstall = true;
+-    dontFixup = true;
+-  });
+-in
+-buildGoModule {
+-  inherit
+-    pname
+-    src
+-    version
+-    vendorHash
+-    ;
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X 'github.com/stashapp/stash/internal/build.buildstamp=1970-01-01 00:00:00'"
+-    "-X 'github.com/stashapp/stash/internal/build.githash=${gitHash}'"
+-    "-X 'github.com/stashapp/stash/internal/build.version=v${version}'"
+-    "-X 'github.com/stashapp/stash/internal/build.officialBuild=false'"
+-  ];
+-  tags = [
+-    "sqlite_stat4"
+-    "sqlite_math_functions"
+-  ];
+-
+-  subPackages = [ "cmd/stash" ];
+-
+-  preBuild = ''
+-    cp -a ${frontend} ui/v2.5/build
+-    # `go mod tidy` requires internet access and does nothing
+-    echo "skip_mod_tidy: true" >> gqlgen.yml
+-    # remove `-trimpath` fron `GOFLAGS` because `gqlgen` does not work with it
+-    GOFLAGS="''${GOFLAGS/-trimpath/}" go generate ./cmd/stash
+-  '';
+-
+-  strictDeps = true;
+-
+-  passthru = {
+-    inherit frontend;
+-    updateScript = ./update.py;
+-    tests = {
+-      inherit (nixosTests) stash;
+-      version = testers.testVersion {
+-        package = stash;
+-        version = "v${version} (${gitHash}) - Unofficial Build - 1970-01-01 00:00:00";
++    strictDeps = true;
++
++    passthru = {
++      inherit frontend;
++      updateScript = ./update.py;
++      tests = {
++        inherit (nixosTests) stash;
++        version = testers.testVersion {
++          package = stash;
++          version = "v${finalAttrs.version} (${finalAttrs.gitHash}) - Unofficial Build - 1970-01-01 00:00:00";
++        };
+       };
+     };
+-  };
+-
+-  meta = {
+-    mainProgram = "stash";
+-    description = "Organizer for your adult videos/images";
+-    license = lib.licenses.agpl3Only;
+-    homepage = "https://stashapp.cc/";
+-    changelog = "https://github.com/stashapp/stash/blob/v${version}/ui/v2.5/src/docs/en/Changelog/v${lib.versions.major version}${lib.versions.minor version}0.md";
+-    maintainers = with lib.maintainers; [
+-      Golo300
+-      DrakeTDL
+-    ];
+-    platforms = [
+-      "x86_64-linux"
+-      "aarch64-linux"
+-      "x86_64-darwin"
+-      "aarch64-darwin"
+-    ];
+-  };
+-}
++
++    meta = {
++      mainProgram = "stash";
++      description = "Organizer for your adult videos/images";
++      license = lib.licenses.agpl3Only;
++      homepage = "https://stashapp.cc/";
++      changelog = "https://github.com/stashapp/stash/blob/v${finalAttrs.version}/ui/v2.5/src/docs/en/Changelog/v${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}0.md";
++      maintainers = with lib.maintainers; [
++        Golo300
++        DrakeTDL
++      ];
++      platforms = [
++        "x86_64-linux"
++        "aarch64-linux"
++        "x86_64-darwin"
++        "aarch64-darwin"
++      ];
++    };
++  }
++)
