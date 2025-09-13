@@ -1,34 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.35.0 -> 0.36.0
-Date: Sat, 13 Sep 2025 01:28:10 +0000
-Message-ID: <442491.c3287342356@nixpkgs.nixlore.dev>
-In-Reply-To: <442491@nixpkgs.nixlore.dev>
-References: <442491@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: davinci-resolve (failure to build tbb)
+Date: Sat, 13 Sep 2025 01:29:16 +0000
+Message-ID: <442409.c3287343302@nixpkgs.nixlore.dev>
+In-Reply-To: <442409@nixpkgs.nixlore.dev>
+References: <442409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442491#issuecomment-3287342356
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442409#issuecomment-3287343302
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The full log you posted is not the logs from your original report, since the final log lines are not equivalent. I can also not reproduce the failure of that exact derivation on x86_64-linux.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 442491`
-Commit: `b5d741591c14c6c617dadcbc8e74e8a85aa86cc9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
+However, this is not an error with davinci-resolve at all. At best it is an error with tbb. While it’s possible there is some non-determinism in tbb’s build, I think it’s more likely some transient issue related to resource constraints. Since no one can repro, I’m going to close. If you can repro, feel free to reopen.
