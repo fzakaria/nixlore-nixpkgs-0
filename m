@@ -1,19 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove benwbooth
-Date: Sat, 13 Sep 2025 16:33:24 +0000
-Message-ID: <442650.r3221094281@nixpkgs.nixlore.dev>
-In-Reply-To: <442650@nixpkgs.nixlore.dev>
-References: <442650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove yuuyins
+Date: Sat, 13 Sep 2025 16:36:19 +0000
+Message-ID: <442662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442650#pullrequestreview-3221094281
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442662
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Totally inactive on GitHub since 2023, despite many PRs requesting their review.
 
-Ping me in a week
+Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/tree/99b4fe0118ad739cbd4f9d60d76c020317908135/maintainers#losing-maintainer-status)
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+@yuuyins: if you'd like to stay involved, please respond within a week and join the NixOS org (following the instructions in the "Tools for maintainers" section of maintainers/README.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442662
+base-commit: 5c9a8279f37265ef4a926b626b804cb2241ac296
