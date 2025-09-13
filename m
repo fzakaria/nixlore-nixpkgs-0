@@ -1,19 +1,21 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish: 4.0.2 -> 4.0.6
-Date: Sat, 13 Sep 2025 09:45:59 +0000
-Message-ID: <442360.c3287958397@nixpkgs.nixlore.dev>
-In-Reply-To: <442360@nixpkgs.nixlore.dev>
-References: <442360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprviz: init at 0.6.1
+Date: Sat, 13 Sep 2025 09:48:15 +0000
+Message-ID: <442448.r3220123096@nixpkgs.nixlore.dev>
+In-Reply-To: <442448@nixpkgs.nixlore.dev>
+References: <442448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442360#issuecomment-3287958397
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442448#pullrequestreview-3220123096
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems that something weird is up with either fish or atuin, since this breaks the up arrow keybind. Atuin has some logic based on the fish version, but it seems that it isn't detecting the right version.
-> 
-> I'll try to look into it more later.
+Changes requested.
 
-This turned out to be a bug in atuin: https://github.com/atuinsh/atuin/pull/2902
+Oi there and welcome to Nixpkgs. Here's a couple code notes.
+
+Some general suggestions:
+- (re)read the contributing docs on title conventions, both commit and PR must adhere to them. make your init commit match your PR title (which is correct-ish btw)
+- and make `HyprViz` in the title lowercase, cuz that's the attrpath of the package (`pkgs.hyprviz`, not `pkgs.HyprViz`)
