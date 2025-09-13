@@ -1,57 +1,41 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests.cross.sanity: fix eval
-Date: Sat, 13 Sep 2025 13:12:47 +0000
-Message-ID: <442620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests.cross.sanity: fix eval
+Date: Sat, 13 Sep 2025 13:12:48 +0000
+Message-ID: <442620.patch.88b9a7d3b664@nixpkgs.nixlore.dev>
+In-Reply-To: <442620@nixpkgs.nixlore.dev>
+References: <442620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442620/commits/88b9a7d3b6640c2ae2befe561a905d13eebc19ab
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, it failed to eval due to parts of the `qutebrowser` being marked as insecure. `qt5` is not long for the world.
-
-I'm still building `tests.cross.sanity` but now it evals.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+`qt5` is not long for the world.
 ---
+ pkgs/test/cross/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442620
-base-commit: c65c17ce69b282d7474a89210ea0cc558510d643
+diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+index aeb39b59a2da..35a16c146e67 100644
+--- a/pkgs/test/cross/default.nix
++++ b/pkgs/test/cross/default.nix
+@@ -195,7 +195,7 @@ let
+     pkgs.pkgsCross.mips64el-linux-gnuabi64.stdenv
+     pkgs.pkgsCross.mips64el-linux-gnuabin32.stdenv
+     pkgs.pkgsCross.mingwW64.stdenv
+-    # Uses the expression that is used by the most cross-compil_ed_ GHCs
++    # Uses the expression that is used by the most cross-compiled GHCs
+     pkgs.pkgsCross.riscv64.haskell.compiler.native-bignum.ghc948
+ 
+   ]
+@@ -206,7 +206,7 @@ let
+     pkgs.pkgsMusl.pkgsCross.gnu64.hello
+ 
+     # Two web browsers -- exercises almost the entire packageset
+-    pkgs.pkgsCross.aarch64-multiplatform.qutebrowser-qt5
++    pkgs.pkgsCross.aarch64-multiplatform.qutebrowser
+     pkgs.pkgsCross.aarch64-multiplatform.firefox
+ 
+     # Uses pkgsCross.riscv64-embedded; see https://github.com/NixOS/nixpkgs/issues/267859
