@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mariadb-connector-c: fix build against gcc15
-Date: Sat, 13 Sep 2025 15:48:35 +0000
-Message-ID: <442634.c3288554237@nixpkgs.nixlore.dev>
-In-Reply-To: <442634@nixpkgs.nixlore.dev>
-References: <442634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] db{53,60,63,}: fix build against gcc 15
+Date: Sat, 13 Sep 2025 15:52:09 +0000
+Message-ID: <442648.c3288560883@nixpkgs.nixlore.dev>
+In-Reply-To: <442648@nixpkgs.nixlore.dev>
+References: <442648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442634#issuecomment-3288554237
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442648#issuecomment-3288560883
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have multiple versions packaged, does this apply cleanly to all of them? cc https://github.com/NixOS/nixpkgs/pull/441576
+@emilazy I wrote them by looking at the compiler errors
