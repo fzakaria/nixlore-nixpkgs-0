@@ -1,21 +1,23 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_10: 10.15.1 -> 10.17.0
-Date: Sat, 13 Sep 2025 10:06:32 +0000
-Message-ID: <442505.c3288006616@nixpkgs.nixlore.dev>
-In-Reply-To: <442505@nixpkgs.nixlore.dev>
-References: <442505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmsx: patch view operator for gcc14+
+Date: Sat, 13 Sep 2025 10:09:10 +0000
+Message-ID: <442333.rc2346310869@nixpkgs.nixlore.dev>
+In-Reply-To: <442333.rc2346300938@nixpkgs.nixlore.dev>
+References: <442333@nixpkgs.nixlore.dev> <442333.rc2346300938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442505#issuecomment-3288006616
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442333#discussion_r2346310869
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pnpm/pnpm/issues/9966
+> diff --git a/pkgs/by-name/op/openmsx/package.nix b/pkgs/by-name/op/openmsx/package.nix
+> @@ -32,6 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      fetchSubmodules = true;
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
 
-Seems like we can fix this by setting `CI=true`. Not sure if we want to do this for every derivation, or just the cases where it's needed.
-
-It could cause unexpected build changes I think.
-
-Perhaps changing any occurrence of `pnpm prune` to `CI=true pnpm prune` would be good enough
+That's good to know. I was reading https://github.com/NixOS/nixpkgs/blob/master/doc/build-helpers/fetchers.chapter.md instead.
