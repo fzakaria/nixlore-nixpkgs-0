@@ -1,25 +1,21 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: fix changelog
-Date: Sat, 13 Sep 2025 16:16:50 +0000
-Message-ID: <442656.c3288588118@nixpkgs.nixlore.dev>
-In-Reply-To: <442656@nixpkgs.nixlore.dev>
-References: <442656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove artuuge
+Date: Sat, 13 Sep 2025 16:24:04 +0000
+Message-ID: <442658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442656#issuecomment-3288588118
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442658
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-repl> :p legacyPackages.aarch64-linux.zstd.meta.changelog
-https://github.com/facebook/zstd/blob/v25.11.20250913.4e5b9ce/CHANGELOG
+Totally inactive on GitHub since 2023, despite many PRs in which they were tagged.
 
-nix-repl> :lf .
-warning: Git tree '/Users/ihrachyshka/src/nixpkgs' is dirty
-Added 18 variables.
+Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/tree/99b4fe0118ad739cbd4f9d60d76c020317908135/maintainers#losing-maintainer-status)
 
-nix-repl> :p legacyPackages.aarch64-linux.zstd.meta.changelog
-https://github.com/facebook/zstd/blob/v1.5.7/CHANGELOG
-```
+@artuuge: if you'd like to stay involved, please respond within a week and join the NixOS org (following the instructions in the "Tools for maintainers" section of maintainers/README.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442658
+base-commit: 2d6368b8a1233880a56f34b8cea95062db3410da
