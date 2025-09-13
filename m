@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cf-xarray: 0.10.7 -> 0.10.9
-Date: Sat, 13 Sep 2025 10:44:35 +0000
-Message-ID: <442453.merged.1757760275@nixpkgs.nixlore.dev>
-In-Reply-To: <442453@nixpkgs.nixlore.dev>
-References: <442453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: Use `wrapProgram` for plugins
+Date: Sat, 13 Sep 2025 10:44:39 +0000
+Message-ID: <442463.rc2346357873@nixpkgs.nixlore.dev>
+In-Reply-To: <442463.patch.6236e8b1d158@nixpkgs.nixlore.dev>
+References: <442463@nixpkgs.nixlore.dev> <442463.patch.6236e8b1d158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442453
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442463#discussion_r2346357873
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27ba71ee82c45a792be0ddcbe0e851404828d3d2.
+> diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+> @@ -6,7 +40,119 @@
+> [...]
+> +
+> +      recAtterByPath =
+> +        addresses: default: attrs:
+> +        if builtins.length addresses == 0 then
+> +          default
+> +        else
+> +          let
+> +            addressesNext = builtins.head addresses;
+
+This should probably be singular, since it always gets a single entry.
