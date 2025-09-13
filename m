@@ -1,42 +1,32 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] tbb_2022: drop obsolete compiler flags
-Date: Sat, 13 Sep 2025 05:27:47 +0000
-Message-ID: <442554.patch.2c33a3a74895@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] tbb_2022: drop redundant `enableParallelBuilding`
+Date: Sat, 13 Sep 2025 05:27:48 +0000
+Message-ID: <442554.patch.86e75f561f81@nixpkgs.nixlore.dev>
 In-Reply-To: <442554@nixpkgs.nixlore.dev>
 References: <442554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442554/commits/2c33a3a74895de28784c51b1695cb164321fef42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442554/commits/86e75f561f816186907837b5d42534ea5bf49e62
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+CMake already enables this by default.
 ---
- pkgs/by-name/tb/tbb_2022/package.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+ pkgs/by-name/tb/tbb_2022/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/by-name/tb/tbb_2022/package.nix b/pkgs/by-name/tb/tbb_2022/package.nix
-index 00fd6e3d9e8b..710a1ee9a71b 100644
+index 710a1ee9a71b..20fa5d067d5f 100644
 --- a/pkgs/by-name/tb/tbb_2022/package.nix
 +++ b/pkgs/by-name/tb/tbb_2022/package.nix
-@@ -43,18 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -63,8 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail 'tbb_add_test(SUBDIR conformance NAME conformance_resumable_tasks DEPENDENCIES TBB::tbb)' ""
+   '';
  
-   # Fix build with modern gcc
-   # In member function 'void std::__atomic_base<_IntTp>::store(__int_type, std::memory_order) [with _ITp = bool]',
--  NIX_CFLAGS_COMPILE =
--    lib.optionals stdenv.cc.isGNU [
--      "-Wno-error=array-bounds"
--      "-Wno-error=stringop-overflow"
--    ]
--    ++
--      # error: variable 'val' set but not used
--      lib.optionals stdenv.cc.isClang [ "-Wno-error=unused-but-set-variable" ]
--    ++
--      # Workaround for gcc-12 ICE when using -O3
--      # https://gcc.gnu.org/PR108854
--      lib.optionals (stdenv.cc.isGNU && stdenv.hostPlatform.isx86_32) [ "-O2" ];
-+  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=stringop-overflow";
- 
-   # Fix undefined reference errors with version script under LLVM.
-   NIX_LDFLAGS = lib.optionalString (
+-  enableParallelBuilding = true;
+-
+   meta = {
+     description = "Intel Thread Building Blocks C++ Library";
+     homepage = "http://threadingbuildingblocks.org/";
