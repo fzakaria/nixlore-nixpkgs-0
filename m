@@ -1,59 +1,63 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tapview: 1.1 -> 1.15
-Date: Sat, 13 Sep 2025 00:28:52 +0000
-Message-ID: <442507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tapview: 1.1 -> 1.15
+Date: Sat, 13 Sep 2025 00:28:53 +0000
+Message-ID: <442507.patch.d36cabd0219a@nixpkgs.nixlore.dev>
+In-Reply-To: <442507@nixpkgs.nixlore.dev>
+References: <442507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442507/commits/d36cabd0219adc8da0ae06c2d96e0ff98ada6df7
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/esr/tapview/-/tags/1.15
-
-https://gitlab.com/esr/tapview/-/blob/master/NEWS.adoc
-
 Diff: https://gitlab.com/esr/tapview/-/compare/1.1...1.15
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ta/tapview/package.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442507
-base-commit: 2ca437b4796d049192eb30576a50fef139038c09
+diff --git a/pkgs/by-name/ta/tapview/package.nix b/pkgs/by-name/ta/tapview/package.nix
+index 5d186f9a5d37..bd95d188bbea 100644
+--- a/pkgs/by-name/ta/tapview/package.nix
++++ b/pkgs/by-name/ta/tapview/package.nix
+@@ -5,30 +5,27 @@
+   stdenv,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "tapview";
+-  version = "1.1";
++  version = "1.15";
+ 
+   nativeBuildInputs = [ asciidoctor ];
+ 
+   src = fetchFromGitLab {
+     owner = "esr";
+     repo = "tapview";
+-    rev = version;
+-    hash = "sha256-inrxICNglZU/tup+YnHaDiVss32K2OXht/7f8lOZI4g=";
++    tag = finalAttrs.version;
++    hash = "sha256-6v+CxNjj3gPE3wmhit6e5OuhkjVACFv/4QAbFDCySGc=";
+   };
+ 
+-  # Remove unnecessary `echo` checks: `/bin/echo` fails, and `echo -n` works as expected.
+-  patches = [ ./dont_check_echo.patch ];
+-
+   makeFlags = [ "prefix=$(out)" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Minimalist pure consumer for TAP (Test Anything Protocol)";
+     mainProgram = "tapview";
+     homepage = "https://gitlab.com/esr/tapview";
+-    license = licenses.bsd2;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ pamplemousse ];
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ pamplemousse ];
+   };
+-}
++})
