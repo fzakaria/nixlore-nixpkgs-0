@@ -1,17 +1,15 @@
-From: "thegu5" <thegu5@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpris-discord-rpc: rename to music-discord-rpc
-Date: Sat, 13 Sep 2025 16:53:43 +0000
-Message-ID: <442666.r3221127329@nixpkgs.nixlore.dev>
-In-Reply-To: <442666@nixpkgs.nixlore.dev>
-References: <442666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bcachefs: add boot.bcachefs.package
+Date: Sat, 13 Sep 2025 16:55:01 +0000
+Message-ID: <442667.closed.1757782501@nixpkgs.nixlore.dev>
+In-Reply-To: <442667@nixpkgs.nixlore.dev>
+References: <442667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442666#pullrequestreview-3221127329
-X-GitHub-Login: thegu5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442667
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thegu5 <thegu5@users.noreply.github.com>
+Closed without merging.
