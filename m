@@ -1,44 +1,23 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] obs-studio-plugins: inherit platforms from obs-studio.meta
-Date: Sat, 13 Sep 2025 09:36:33 +0000
-Message-ID: <441672.rc2346240709@nixpkgs.nixlore.dev>
-In-Reply-To: <441672.rc2343481560@nixpkgs.nixlore.dev>
-References: <441672@nixpkgs.nixlore.dev> <441672.rc2343481560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice-cn: 12.1.0.17900 -> 12.1.2.22571
+Date: Sat, 13 Sep 2025 09:36:49 +0000
+Message-ID: <441614.c3287925951@nixpkgs.nixlore.dev>
+In-Reply-To: <441614@nixpkgs.nixlore.dev>
+References: <441614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441672#discussion_r2346240709
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441614#issuecomment-3287925951
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nd/ndi-6/package.nix b/pkgs/by-name/nd/ndi-6/package.nix
+Thanks for your contributions!
 
-It still works on x86_64 if the result is supposed to look like this?
+Looks like built-in [CEF](https://github.com/chromiumembedded) is not working (on my computer, at least), so things depend on CEF will simply not work. For example, the template:
 
-```sh
-.
-├── lib
-│   └── obs-plugins
-│       └── distroav.so
-└── share
-    └── obs
-        └── obs-plugins
-            └── distroav
-                └── locale
-                    ├── ca-ES.ini
-                    ├── de-DE.ini
-                    ├── en-US.ini
-                    ├── es-ES.ini
-                    ├── fr-FR.ini
-                    ├── hu-HU.ini
-                    ├── ko-KR.ini
-                    ├── nl-NL.ini
-                    ├── ro-RO.ini
-                    ├── ru-RU.ini
-                    ├── sv-SE.ini
-                    ├── uk-UA.ini
-                    └── zh-CN.ini
+https://github.com/user-attachments/assets/91d80063-2b26-4863-95fa-8560aef2d6da
 
-8 directories, 14 files
-```
+It will forever stuck on loading screen on my side.
+
+I thoroughly went through your PR, seems like you removed some dependencies in `buildInputs`. As far as I know, some of them are explicitly added for CEF to be functional. Maybe we can add some dependencies back and see if CEF will work again.
