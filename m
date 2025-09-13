@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.12.4 -> 1.12.5
-Date: Sat, 13 Sep 2025 16:58:56 +0000
-Message-ID: <442437.merged.1757782736@nixpkgs.nixlore.dev>
-In-Reply-To: <442437@nixpkgs.nixlore.dev>
-References: <442437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/chromadb: deprecate logPath option
+Date: Sat, 13 Sep 2025 17:04:30 +0000
+Message-ID: <442520.r3221144113@nixpkgs.nixlore.dev>
+In-Reply-To: <442520@nixpkgs.nixlore.dev>
+References: <442520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442437
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442520#pullrequestreview-3221144113
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5f7acaaf14cd126bbccd30c6e40c32366a66e2d.
+Approved.
+
+Thank you! LGTM
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
