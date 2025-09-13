@@ -1,17 +1,19 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "pelikanade" <pelikanade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotdl: 4.2.11 -> 4.4.2
-Date: Sat, 13 Sep 2025 12:46:24 +0000
-Message-ID: <441637.r3220624037@nixpkgs.nixlore.dev>
-In-Reply-To: <441637@nixpkgs.nixlore.dev>
-References: <441637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbstack: init at 2.0.3-19876
+Date: Sat, 13 Sep 2025 13:30:07 +0000
+Message-ID: <441982.r3220755091@nixpkgs.nixlore.dev>
+In-Reply-To: <441982@nixpkgs.nixlore.dev>
+References: <441982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441637#pullrequestreview-3220624037
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441982#pullrequestreview-3220755091
+X-GitHub-Login: pelikanade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>
+Looks good to me - thanks!
+
+Reviewed-by: pelikanade <pelikanade@users.noreply.github.com>
