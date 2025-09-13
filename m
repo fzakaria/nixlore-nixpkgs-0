@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad: 2025.7 -> 2025.9
-Date: Sat, 13 Sep 2025 19:33:22 +0000
-Message-ID: <442719.patch.36928a05c420@nixpkgs.nixlore.dev>
-In-Reply-To: <442719@nixpkgs.nixlore.dev>
-References: <442719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] toml11: 3.7.1 -> 4.4.0
+Date: Sat, 13 Sep 2025 19:33:34 +0000
+Message-ID: <442682.rc2346915184@nixpkgs.nixlore.dev>
+In-Reply-To: <442682.rc2346901048@nixpkgs.nixlore.dev>
+References: <442682@nixpkgs.nixlore.dev> <442682.rc2346901048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442719/commits/36928a05c4202e5a3f00e710d065256e1c4dd4a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442682#discussion_r2346915184
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mullvad/mullvad.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
+> @@ -7,18 +7,23 @@
+> [...]
+>    pname = "toml11";
+> -  version = "3.7.1";
+> +  version = "4.4.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ToruNiina";
+>      repo = "toml11";
+>      rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
-index 22e72a0f0333..eef9c46e164f 100644
---- a/pkgs/applications/networking/mullvad/mullvad.nix
-+++ b/pkgs/applications/networking/mullvad/mullvad.nix
-@@ -30,17 +30,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "mullvad";
--  version = "2025.7";
-+  version = "2025.9";
- 
-   src = fetchFromGitHub {
-     owner = "mullvad";
-     repo = "mullvadvpn-app";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-q5RYgU7VlhTXAN0uQeHNTJ1eFCQZzymLo/eiKr805O8=";
-+    hash = "sha256-BfWPFkNXGDV0ql2hBXh+3hjyn7+pUXL3XzH8w8aIfKw=";
-   };
- 
--  cargoHash = "sha256-UUYAmNdzTthoWOIU5wr7Q059MAezpuRvCadGTjwoKGM=";
-+  cargoHash = "sha256-kgtjLdTkCnLk27gYEjovPv5k5eHOqQdL8iERKhVDKNQ=";
- 
-   cargoBuildFlags = [
-     "-p mullvad-daemon --bin mullvad-daemon"
+I have accepted this suggestion but does this make a meaningful difference? This was not directly changed by this PR (the `rev` part)
