@@ -1,45 +1,28 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mariadb-connector-c: fix build against gcc15
-Date: Sat, 13 Sep 2025 14:18:26 +0000
-Message-ID: <442634.patch.cc4495a889a6@nixpkgs.nixlore.dev>
-In-Reply-To: <442634@nixpkgs.nixlore.dev>
-References: <442634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Drop POWER ELF ABI auto-detect patch
+Date: Sat, 13 Sep 2025 14:21:30 +0000
+Message-ID: <442608.c3288450771@nixpkgs.nixlore.dev>
+In-Reply-To: <442608@nixpkgs.nixlore.dev>
+References: <442608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442634/commits/cc4495a889a6e75d022a396f6458b64e8996ee4f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442608#issuecomment-3288450771
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mariadb/connector-c/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> I can't even get to systemd, `libcap` fails before it
 
-diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
-index cf60c92808d6..f3ae54e43a5a 100644
---- a/pkgs/servers/sql/mariadb/connector-c/default.nix
-+++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   curl,
-   openssl,
-@@ -28,6 +29,14 @@ stdenv.mkDerivation {
-     inherit hash;
-   };
- 
-+  patches = [
-+    # fix compilation against gcc15
-+    (fetchpatch {
-+      url = "https://github.com/mariadb-corporation/mariadb-connector-c/commit/e8448137f3365568090d5c0d4051039ddc1cdb6f.patch";
-+      hash = "sha256-aDbaaJA8DxGG5RrOa+CHhk4wuzlBy5tWyS+f/zVYU0c=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "dev"
+```
+/nix/store/gp3h46w93a424jvnp78niym40sp5j6j5-go-1.25.0/share/go/pkg/tool/linux_amd64/link: external linking not supported for linux/ppc64
+make[1]: *** [Makefile:67: web] Error 1
+```
+
+https://github.com/NixOS/nixpkgs/blob/ab0f3607a6c7486ea22229b92ed2d355f1482ee0/pkgs/by-name/li/libcap/package.nix#L12
+
+This check returns true under cross, but building natively this would be false… I think `go` on powerpc64 is kinda unsalvageable (same conclusion that Debian has come to), so I have no real interest in figuring out what's going wrong there…
+
+*(Edit: CGO for ppc64/linux is known-borked/incomplete, disabling it fixes `libcap` powerpc64 cross. Guess I'll submit that…)*
+
+Try cross for powerpc64le-linux / the `powernv` example. It's still POWER, and the toolchain for that should be available in the cache. Building `libcap` and `systemdMinimal` works with that target for me.
