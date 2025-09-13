@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calico-app-policy: 3.30.2 -> 3.30.3
-Date: Sat, 13 Sep 2025 20:43:04 +0000
-Message-ID: <439694.closed.1757796184@nixpkgs.nixlore.dev>
-In-Reply-To: <439694@nixpkgs.nixlore.dev>
-References: <439694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calico-cni-plugin: 3.30.2 -> 3.30.3
+Date: Sat, 13 Sep 2025 20:43:11 +0000
+Message-ID: <439696.c3288834751@nixpkgs.nixlore.dev>
+In-Reply-To: <439696@nixpkgs.nixlore.dev>
+References: <439696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439696#issuecomment-3288834751
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in #439692
