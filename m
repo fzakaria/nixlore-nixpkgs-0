@@ -1,85 +1,105 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "dogrizz" <dogrizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive: disable luajit on loongarch64-linux
-Date: Sat, 13 Sep 2025 22:42:47 +0000
-Message-ID: <442757.patch.9ddcb902f800@nixpkgs.nixlore.dev>
-In-Reply-To: <442757@nixpkgs.nixlore.dev>
-References: <442757@nixpkgs.nixlore.dev>
+Subject: catppuccin-sddm-1.1.2: fail to set up background
+Date: Sat, 13 Sep 2025 22:42:50 +0000
+Message-ID: <442758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442757/commits/9ddcb902f800a6a8580b8fd59c169aa79550cb34
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442758
+X-GitHub-Login: dogrizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/bin.nix             | 4 ++--
- pkgs/tools/typesetting/tex/texlive/default.nix         | 2 ++
- pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix | 5 ++---
- 3 files changed, 6 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 2f01868c1c6b..5c8019cd8d9f 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -48,6 +48,7 @@
-   asymptote,
-   biber-ms,
-   tlpdb,
-+  luajit,
- }@args:
- 
- # Useful resource covering build options:
-@@ -228,8 +229,7 @@ let
-   };
- 
-   # RISC-V: https://github.com/LuaJIT/LuaJIT/issues/628
--  withLuaJIT =
--    !(stdenv.hostPlatform.isPower && stdenv.hostPlatform.is64bit) && !stdenv.hostPlatform.isRiscV;
-+  withLuaJIT = lib.meta.availableOn stdenv.hostPlatform luajit;
- in
- rec {
-   # un-indented
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index a237144a2ca9..4748f2f608d6 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -44,6 +44,7 @@
-   extraMirrors ? [ ],
-   recurseIntoAttrs,
-   nixfmt,
-+  luajit,
- }:
- let
-   # various binaries (compiled)
-@@ -90,6 +91,7 @@ let
-           python3
-           ruby
-           zip
-+          luajit
-           ;
-       };
-     in
-diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-index fb0a180e1bfd..489fc23c05eb 100644
---- a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-@@ -23,6 +23,7 @@
-   python3,
-   ruby,
-   zip,
-+  luajit,
- }:
- oldTlpdb:
- let
-@@ -545,9 +546,7 @@ lib.recursiveUpdate orig rec {
-   '';
- 
-   # RISC-V: https://github.com/LuaJIT/LuaJIT/issues/628
--  luajittex.binfiles = lib.optionals (
--    !(stdenv.hostPlatform.isPower && stdenv.hostPlatform.is64bit) && !stdenv.hostPlatform.isRiscV
--  ) orig.luajittex.binfiles;
-+  luajittex.binfiles = lib.optionals (lib.meta.availableOn stdenv.hostPlatform luajit) orig.luajittex.binfiles;
- 
-   texdoc = {
-     extraRevision = "-tlpdb${toString tlpdbVersion.revision}";
+- Unstable (25.11)
+
+### Describe the bug
+
+Fail to set up background on catppuccin-sddm theme as all substitutions fail on empty theme.conf file.
+```
+  environment.systemPackages = [(
+    pkgs.catppuccin-sddm.override {
+      flavor = "mocha";
+      font  = "Noto Sans";
+      fontSize = "9";
+      background = "${./background.png}";
+      loginBackground = false;
+    }
+  )];
+```
+This defaults to mocha-mauve
+Fails with:
+```
+substituteStream() in derivation catppuccin-sddm-1.1.2: ERROR: pattern CustomBackground=\"false\" doesn't match anything in file '/nix/store/mz4yba4qhfbr7mryby3lm4qg3yrkwa1d-catppuccin-sddm-1.1.2/share/sddm/themes/catppuccin-mocha-mauve/theme.conf'
+```
+
+When I cat the theme file mentioned, it's empty.
+
+### Steps to reproduce
+
+```
+  environment.systemPackages = [(
+    pkgs.catppuccin-sddm.override {
+      flavor = "mocha";
+      font  = "Noto Sans";
+      fontSize = "9";
+      background = "${./background.png}";
+      loginBackground = false;
+    }
+  )];
+```
+
+### Expected behaviour
+
+I expect package to build and use my background file /etc/nixos/background.png
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.4, NixOS, 25.11 (Xantusia), 25.11pre855242.d0fc30899600`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/400jlaaq5ixrw19ivcl5sfwri43vvzbc-nixos/nixos`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/442758
