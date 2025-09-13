@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] llvmPackages_{20,21,git}.compiler-rt: no fmv on aarch64 without libc
-Date: Sat, 13 Sep 2025 16:40:41 +0000
-Message-ID: <442664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_{20,21,git}.compiler-rt: no fmv on aarch64 without libc
+Date: Sat, 13 Sep 2025 16:40:42 +0000
+Message-ID: <442664.patch.4e844826e661@nixpkgs.nixlore.dev>
+In-Reply-To: <442664@nixpkgs.nixlore.dev>
+References: <442664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442664/commits/4e844826e6610a0c870b0438e1a79588e4b2c4d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #409265.
+aarch64 FMV (Function MultiVersioning) is not available before the libc
+is available. This causes issues while building with compiler-rt on
+aarch64. By disabling FMV before the libc is available resolves missing
+symbol errors.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ded560caff587413a8f51be087fea35f60f9d60c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/442664
-base-commit: 0cdae17cfd26b323b17ee14f1439c292a947e702
+ .../development/compilers/llvm/common/compiler-rt/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index 40ff633527ae..b077b25b7a51 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -244,6 +244,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
+     (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
+   ]
++  ++
++    lib.optional (stdenv.hostPlatform.isAarch64 && !haveLibc)
++      # Fixes https://github.com/NixOS/nixpkgs/issues/393603
++      (lib.cmakeBool "COMPILER_RT_DISABLE_AARCH64_FMV" true)
+   ++ devExtraCmakeFlags;
+ 
+   outputs = [
