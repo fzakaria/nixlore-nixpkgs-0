@@ -1,27 +1,30 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hyprviz: init at 0.6.1
-Date: Sat, 13 Sep 2025 09:32:42 +0000
-Message-ID: <442448.rc2346230835@nixpkgs.nixlore.dev>
-In-Reply-To: <442448.patch.3e937aa5eeb6@nixpkgs.nixlore.dev>
-References: <442448@nixpkgs.nixlore.dev> <442448.patch.3e937aa5eeb6@nixpkgs.nixlore.dev>
+Date: Sat, 13 Sep 2025 09:33:41 +0000
+Message-ID: <442448.rc2346234324@nixpkgs.nixlore.dev>
+In-Reply-To: <442448.patch.b2bc74053fbf@nixpkgs.nixlore.dev>
+References: <442448@nixpkgs.nixlore.dev> <442448.patch.b2bc74053fbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442448#discussion_r2346230835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442448#discussion_r2346234324
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -25941,6 +25941,12 @@
+> diff --git a/pkgs/by-name/hy/hyprviz/package.nix b/pkgs/by-name/hy/hyprviz/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
->      githubId = 4322055;
->    };
-> +  timasoft = {
-> +    name = "Timofey Klester";
-> +    email = "tima.klester@yandex.ru";
-> +    github = "timasoft";
-> +    githubId = 74288993;
-> +  };
+> +  glib,
+> +  pango,
+> +  pkg-config,
+> +  wrapGAppsHook4,
+> +  hyprland,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-maintainer addition must be a separate commit (within this PR! don't open a new one, just rebase a bit and force push), that precedes the newly added content
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
+a bit more convenient for recursion and referencing attrs (also allows you referencing implicitly set attrs)
