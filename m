@@ -1,15 +1,30 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anyrun: version 25.9.0 - no search results, plugins don't load
-Date: Sat, 13 Sep 2025 10:49:33 +0000
-Message-ID: <442137.c3288082011@nixpkgs.nixlore.dev>
-In-Reply-To: <442137@nixpkgs.nixlore.dev>
-References: <442137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: Use `wrapProgram` for plugins
+Date: Sat, 13 Sep 2025 10:50:58 +0000
+Message-ID: <442463.rc2346366392@nixpkgs.nixlore.dev>
+In-Reply-To: <442463.patch.6236e8b1d158@nixpkgs.nixlore.dev>
+References: <442463@nixpkgs.nixlore.dev> <442463.patch.6236e8b1d158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442137#issuecomment-3288082011
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442463#discussion_r2346366392
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason the plugins are no longer automatically discovered is because `anyrun` no longer inspects the `ANYRUN_PLUGINS` variable that [was set in the wrapper here](https://github.com/NixOS/nixpkgs/blob/6f3c86e15fd3ecb62378ca23eb8c698b97f3392d/pkgs/by-name/an/anyrun/package.nix#L49-L53). This seems to have been lost in https://github.com/anyrun-org/anyrun/commit/51b67efb4c7276d3f7021adf438310124043d5d7.
+> diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+> @@ -6,7 +40,119 @@
+> [...]
+> +    =>
+> +    /nix/store/<NAR_HASH>-prettier-plugin-toml-<VERSION>/lib/node_modules/prettier-plugin-toml/./lib/index.cjs
+> +    ```
+> +
+> +    # Type
+> +
+> +    ```
+> +    nodeEntryPointOf :: pkg => str
+
+A more idiomatic signature, based on similar functions in nixpkgs, might be
+```suggestion
+    nodeEntryPointOf :: AttrSet => String
+```
