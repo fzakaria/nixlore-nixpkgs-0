@@ -1,199 +1,67 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] {cc-wrapper,bintools-wrapper}: drop pie hardening flag
-Date: Sat, 13 Sep 2025 00:38:45 +0000
-Message-ID: <442510.patch.0b3b48fb5f64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] doc: drop pie flag from sec-hardening-in-nixpkgs
+Date: Sat, 13 Sep 2025 00:38:46 +0000
+Message-ID: <442510.patch.834e9652c3a8@nixpkgs.nixlore.dev>
 In-Reply-To: <442510@nixpkgs.nixlore.dev>
 References: <442510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442510/commits/0b3b48fb5f64058753ba82472fba306249d4065d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442510/commits/834e9652c3a8027ba7b919ad8696b50e1dbb310e
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We expect compilers to enable PIE by default via --enable-default-pie
-or similar.
 ---
- .../bintools-wrapper/add-hardening.sh         | 12 +-----
- .../bintools-wrapper/default.nix              | 19 +--------
- .../build-support/cc-wrapper/add-hardening.sh | 11 +----
- pkgs/stdenv/generic/make-derivation.nix       |  9 +---
- pkgs/test/cc-wrapper/hardening.nix            | 41 ++-----------------
- 5 files changed, 8 insertions(+), 84 deletions(-)
+ doc/redirects.json           |  6 ++----
+ doc/stdenv/stdenv.chapter.md | 13 -------------
+ 2 files changed, 2 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/add-hardening.sh b/pkgs/build-support/bintools-wrapper/add-hardening.sh
-index db9553c3fc76..6ce4faf1720b 100644
---- a/pkgs/build-support/bintools-wrapper/add-hardening.sh
-+++ b/pkgs/build-support/bintools-wrapper/add-hardening.sh
-@@ -15,7 +15,7 @@ for flag in @hardening_unsupported_flags@; do
- done
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 375ab08e9384..438f5f47ad37 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -1190,7 +1190,8 @@
+     "index.html#sec-purity-in-nixpkgs"
+   ],
+   "sec-hardening-in-nixpkgs": [
+-    "index.html#sec-hardening-in-nixpkgs"
++    "index.html#sec-hardening-in-nixpkgs",
++    "index.html#pie"
+   ],
+   "sec-hardening-flags-enabled-by-default": [
+     "index.html#sec-hardening-flags-enabled-by-default"
+@@ -1225,9 +1226,6 @@
+   "sec-hardening-flags-disabled-by-default": [
+     "index.html#sec-hardening-flags-disabled-by-default"
+   ],
+-  "pie": [
+-    "index.html#pie"
+-  ],
+   "shadowstack": [
+     "index.html#shadowstack"
+   ],
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 24536c35b2c3..dc49e205a68f 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -1631,19 +1631,6 @@ The following flags are disabled by default and should be enabled with `hardenin
  
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
--  declare -a allHardeningFlags=(pie relro bindnow)
-+  declare -a allHardeningFlags=(relro bindnow)
-   declare -A hardeningDisableMap=()
+ This flag adds the `-fno-strict-aliasing` compiler option, which prevents the compiler from assuming code has been written strictly following the standard in regards to pointer aliasing and therefore performing optimizations that may be unsafe for code that has not followed these rules.
  
-   # Determine which flags were effectively disabled so we can report below.
-@@ -36,16 +36,6 @@ fi
- 
- for flag in "${!hardeningEnableMap[@]}"; do
-   case $flag in
--    pie)
--      if [[ ! (" ${params[*]} " =~ " -shared " \
--            || " ${params[*]} " =~ " -static " \
--            || " ${params[*]} " =~ " -r " \
--            || " ${params[*]} " =~ " -Ur " \
--            || " ${params[*]} " =~ " -i ") ]]; then
--        if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
--        hardeningLDFlags+=('-pie')
--      fi
--      ;;
-     relro)
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling relro >&2; fi
-       hardeningLDFlags+=('-z' 'relro')
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 05f6980f0be4..d31879a86b00 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -55,24 +55,7 @@
-     "stackprotector"
-     "strictoverflow"
-     "zerocallusedregs"
--  ]
--  ++ lib.optional (
--    with stdenvNoCC;
--    lib.any (x: x) [
--      # OpenBSD static linking requires PIE
--      (with targetPlatform; isOpenBSD && isStatic)
--      (lib.all (x: x) [
--        # Musl-based platforms will keep "pie", other platforms will not.
--        # If you change this, make sure to update section `{#sec-hardening-in-nixpkgs}`
--        # in the nixpkgs manual to inform users about the defaults.
--        (targetPlatform.libc == "musl")
--        # Except when:
--        #    - static aarch64, where compilation works, but produces segfaulting dynamically linked binaries.
--        #    - static armv7l, where compilation fails.
--        (!(targetPlatform.isAarch && targetPlatform.isStatic))
--      ])
--    ]
--  ) "pie",
-+  ],
- }:
- 
- assert propagateDoc -> bintools ? man;
-diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-index 4fd6d4b32463..d254b139c996 100644
---- a/pkgs/build-support/cc-wrapper/add-hardening.sh
-+++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
-@@ -52,7 +52,7 @@ fi
- 
- 
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
--  declare -a allHardeningFlags=(fortify fortify3 shadowstack stackprotector stackclashprotection nostrictaliasing pacret strictflexarrays1 strictflexarrays3 pie pic strictoverflow glibcxxassertions format trivialautovarinit zerocallusedregs)
-+  declare -a allHardeningFlags=(fortify fortify3 shadowstack stackprotector stackclashprotection nostrictaliasing pacret strictflexarrays1 strictflexarrays3 pic strictoverflow glibcxxassertions format trivialautovarinit zerocallusedregs)
-   declare -A hardeningDisableMap=()
- 
-   # Determine which flags were effectively disabled so we can report below.
-@@ -127,15 +127,6 @@ for flag in "${!hardeningEnableMap[@]}"; do
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling nostrictaliasing >&2; fi
-       hardeningCFlagsBefore+=('-fno-strict-aliasing')
-       ;;
--    pie)
--      # NB: we do not use `+=` here, because PIE flags must occur before any PIC flags
--      if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling CFlags -fPIE >&2; fi
--      hardeningCFlagsBefore=('-fPIE' "${hardeningCFlagsBefore[@]}")
--      if [[ ! (" ${params[*]} " =~ " -shared " || " ${params[*]} " =~ " -static ") ]]; then
--        if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
--        hardeningCFlagsBefore=('-pie' "${hardeningCFlagsBefore[@]}")
--      fi
--      ;;
-     pic)
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling pic >&2; fi
-       hardeningCFlagsBefore+=('-fPIC')
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 7cd7257db484..3632a3007ab1 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -225,14 +225,7 @@ let
- 
-   canExecuteHostOnBuild = buildPlatform.canExecute hostPlatform;
-   defaultHardeningFlags =
--    (if stdenvHasCC then stdenv.cc else { }).defaultHardeningFlags or
--    # fallback safe-ish set of flags
--    (
--      if isOpenBSD && isStatic then
--        knownHardeningFlags # Need pie, in fact
--      else
--        remove "pie" knownHardeningFlags
--    );
-+    (if stdenvHasCC then stdenv.cc else { }).defaultHardeningFlags or knownHardeningFlags;
-   stdenvHostSuffix = optionalString (hostPlatform != buildPlatform) "-${hostPlatform.config}";
-   stdenvStaticMarker = optionalString isStatic "-static";
-   userHook = config.stdenv.userHook or null;
-diff --git a/pkgs/test/cc-wrapper/hardening.nix b/pkgs/test/cc-wrapper/hardening.nix
-index f3e8d38d0ee8..d224c1fd460c 100644
---- a/pkgs/test/cc-wrapper/hardening.nix
-+++ b/pkgs/test/cc-wrapper/hardening.nix
-@@ -455,25 +455,10 @@ nameDrvAfterAttrName (
-       )
-     );
- 
--    pieExplicitEnabled = brokenIf stdenv.hostPlatform.isStatic (
--      checkTestBin
--        (f2exampleWithStdEnv stdenv {
--          hardeningEnable = [ "pie" ];
--        })
--        {
--          ignorePie = false;
--        }
--    );
+-#### `pie` {#pie}
 -
--    pieExplicitEnabledStructuredAttrs = brokenIf stdenv.hostPlatform.isStatic (
--      checkTestBin
--        (f2exampleWithStdEnv stdenv {
--          hardeningEnable = [ "pie" ];
--          __structuredAttrs = true;
--        })
--        {
--          ignorePie = false;
--        }
-+    pieAlwaysEnabled = brokenIf stdenv.hostPlatform.isStatic (
-+      checkTestBin (f2exampleWithStdEnv stdenv { }) {
-+        ignorePie = false;
-+      }
-     );
- 
-     relROExplicitEnabled =
-@@ -662,17 +647,6 @@ nameDrvAfterAttrName (
-       )
-     );
- 
--    pieExplicitDisabled = brokenIf (stdenv.hostPlatform.isMusl && stdenv.cc.isClang) (
--      checkTestBin
--        (f2exampleWithStdEnv stdenv {
--          hardeningDisable = [ "pie" ];
--        })
--        {
--          ignorePie = false;
--          expectFailure = true;
--        }
--    );
+-This flag is disabled by default for normal `glibc` based NixOS package builds, but enabled by default for
 -
-     # can't force-disable ("partial"?) relro
-     relROExplicitDisabled = brokenIf true (
-       checkTestBin
-@@ -1101,13 +1075,6 @@ nameDrvAfterAttrName (
-         expectFailure = true;
-       };
- 
--      allExplicitDisabledPie = brokenIf (stdenv.hostPlatform.isMusl && stdenv.cc.isClang) (
--        checkTestBin tb {
--          ignorePie = false;
--          expectFailure = true;
--        }
--      );
+-  - `musl`-based package builds, except on Aarch64 and Aarch32, where there are issues.
 -
-       # can't force-disable ("partial"?) relro
-       allExplicitDisabledRelRO = brokenIf true (
-         checkTestBin tb {
+-  - Statically-linked for OpenBSD builds, where it appears to be required to get a working binary.
+-
+-Adds the `-fPIE` compiler and `-pie` linker options. Position Independent Executables are needed to take advantage of Address Space Layout Randomization, supported by modern kernel versions. While ASLR can already be enforced for data areas in the stack and heap (brk and mmap), the code areas must be compiled as position-independent. Shared libraries already do this with the `pic` flag, so they gain ASLR automatically, but binary .text regions need to be build with `pie` to gain ASLR. When this happens, ROP attacks are much harder since there are no static locations to bounce off of during a memory corruption attack.
+-
+-Static libraries need to be compiled with `-fPIE` so that executables can link them in with the `-pie` linker option.
+-If the libraries lack `-fPIE`, you will get the error `recompile with -fPIE`.
+-
+ #### `strictflexarrays1` {#strictflexarrays1}
+ 
+ This flag adds the `-fstrict-flex-arrays=1` compiler option, which reduces the cases the compiler treats as "flexible arrays" to those declared with length `[1]`, `[0]` or (the correct) `[]`. This increases the coverage of fortify checks, because such arrays declared as the trailing element of a structure can normally not have their intended length determined by the compiler.
