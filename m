@@ -1,40 +1,25 @@
-From: "Fugi" <me@fugi.dev>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: use electron_36
-Date: Sat, 13 Sep 2025 16:16:49 +0000
-Message-ID: <442657.patch.5f619c0c3ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <442657@nixpkgs.nixlore.dev>
-References: <442657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zstd: fix changelog
+Date: Sat, 13 Sep 2025 16:16:50 +0000
+Message-ID: <442656.c3288588118@nixpkgs.nixlore.dev>
+In-Reply-To: <442656@nixpkgs.nixlore.dev>
+References: <442656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442657/commits/5f619c0c3ccbc17946cc117599d26c2e1b829588
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442656#issuecomment-3288588118
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/joplin-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+nix-repl> :p legacyPackages.aarch64-linux.zstd.meta.changelog
+https://github.com/facebook/zstd/blob/v25.11.20250913.4e5b9ce/CHANGELOG
 
-diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
-index 67fd4ddf83e2..c10240aef404 100644
---- a/pkgs/by-name/jo/joplin-desktop/package.nix
-+++ b/pkgs/by-name/jo/joplin-desktop/package.nix
-@@ -13,7 +13,7 @@
-   cairo,
-   pixman,
-   libsecret,
--  electron_35,
-+  electron_36,
-   xcbuild,
-   buildPackages,
-   callPackage,
-@@ -22,7 +22,7 @@
- }:
- 
- let
--  electron = electron_35;
-+  electron = electron_36;
-   yarn-berry = yarn-berry_4;
- 
-   releaseData = lib.importJSON ./release-data.json;
+nix-repl> :lf .
+warning: Git tree '/Users/ihrachyshka/src/nixpkgs' is dirty
+Added 18 variables.
+
+nix-repl> :p legacyPackages.aarch64-linux.zstd.meta.changelog
+https://github.com/facebook/zstd/blob/v1.5.7/CHANGELOG
+```
