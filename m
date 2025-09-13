@@ -1,30 +1,19 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teleport_17: 17.7.3 -> 17.7.5; teleport_18: 18.2.0 -> 18.2.2; teleport_16: 16.5.15 -> 16.5.16
-Date: Sat, 13 Sep 2025 11:03:41 +0000
-Message-ID: <442589.c3288101300@nixpkgs.nixlore.dev>
-In-Reply-To: <442589@nixpkgs.nixlore.dev>
-References: <442589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re-isearch: 2.20220925.4.0a-unstable-2025-05-15 -> 2.20220925.4.0a-unstable-2025-09-11
+Date: Sat, 13 Sep 2025 11:04:11 +0000
+Message-ID: <442576.r3220317434@nixpkgs.nixlore.dev>
+In-Reply-To: <442576@nixpkgs.nixlore.dev>
+References: <442576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442589#issuecomment-3288101300
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442576#pullrequestreview-3220317434
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[Test in NGIpkgs](https://github.com/ngi-nix/ngipkgs/blob/7fd0356114d1926ee1cc5df44a41dc7930276e5e/projects/Re-Isearch/test.nix) is passing.
 
-Command: `nixpkgs-review pr 442589`
-Commit: `77f6bbdf755378e84ffef35fb7d69ea66a64c847`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- teleport (teleport_17)
-- teleport.client (teleport_17.client)
-- teleport_18
-- teleport_18.client
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
