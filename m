@@ -1,62 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/team-list: add GaetanLepage to cuda
-Date: Sat, 13 Sep 2025 18:21:21 +0000
-Message-ID: <442691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/team-list: add GaetanLepage to cuda
+Date: Sat, 13 Sep 2025 18:21:22 +0000
+Message-ID: <442691.patch.04f1862ebf6e@nixpkgs.nixlore.dev>
+In-Reply-To: <442691@nixpkgs.nixlore.dev>
+References: <442691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442691/commits/04f1862ebf6e20470cf033fe7890584790361e51
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I have been following and participating to the work done by the CUDA team in nixpkgs.
-I mostly maintain some CUDA-enabled scientific software (PyTorch, JAX, tensorflow...) in this repo.
-
-I feel like I should join the CUDA team to get more involved with the rest of the workload.
-
-@ConnorBaker, @samuela, @SomeoneSerge and @prusnak, do you think this makes sense?
-
-Once again, congrats on the recent progress with Flox and Nvidia!
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/team-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442691
-base-commit: 318689c78c5f09507ad97c3a60cb30a40189f4fd
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 71d2b62c55cd..0d1918262319 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -271,6 +271,7 @@ with lib.maintainers;
+   cuda = {
+     members = [
+       connorbaker
++      GaetanLepage
+       prusnak
+       samuela
+       SomeoneSerge
