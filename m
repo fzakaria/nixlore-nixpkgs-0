@@ -1,29 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coverage-reporter: init at 0.6.17
-Date: Sat, 13 Sep 2025 19:02:13 +0000
-Message-ID: <442704.rc2346899761@nixpkgs.nixlore.dev>
-In-Reply-To: <442704.patch.7800d1108883@nixpkgs.nixlore.dev>
-References: <442704@nixpkgs.nixlore.dev> <442704.patch.7800d1108883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bcachefs: add boot.bcachefs.package
+Date: Sat, 13 Sep 2025 19:02:21 +0000
+Message-ID: <442667.c3288739817@nixpkgs.nixlore.dev>
+In-Reply-To: <442667@nixpkgs.nixlore.dev>
+References: <442667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442704#discussion_r2346899761
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442667#issuecomment-3288739817
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coverage-reporter/package.nix b/pkgs/by-name/co/coverage-reporter/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +crystal_1_17.buildCrystalPackage rec {
-> +  pname = "coverage-reporter";
-> +  version = "0.6.15";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "coverallsapp";
-> +    repo = "coverage-reporter";
-> +    rev = "v${version}";
+Those who want to keep using the in kernel Bcachefs implementation (as of 6.16), should be fine with the current release tags of tools.
 
-```suggestion
-    tag = "v${version}";
-```
+Upgrading tools to a untagged commit may result in regressions/bugs, we should not be shipping such code by default. 
+
+Which is why I would like to move to a wine stable, wine unstable like solution. Needless to say, zfs on NixOS already implements this structure.
