@@ -1,17 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcbor: clean up rebuild avoidance
-Date: Sat, 13 Sep 2025 12:00:07 +0000
-Message-ID: <442096.r3220449930@nixpkgs.nixlore.dev>
-In-Reply-To: <442096@nixpkgs.nixlore.dev>
-References: <442096@nixpkgs.nixlore.dev>
+Subject: Re: clang: include dir / idirafter ordering confusion
+Date: Sat, 13 Sep 2025 12:03:27 +0000
+Message-ID: <442465.c3288180327@nixpkgs.nixlore.dev>
+In-Reply-To: <442465@nixpkgs.nixlore.dev>
+References: <442465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442096#pullrequestreview-3220449930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442465#issuecomment-3288180327
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+If you use `NIX_DEBUG=1` you'll see the flags passed to the unwrapped Clang by the wrapper, separated out by whether it added them or not.  It might be helpful if you could show what the wrapper is currently passing, and what it should be passing, for your example.
