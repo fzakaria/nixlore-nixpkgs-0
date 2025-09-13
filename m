@@ -1,47 +1,33 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.scancode-toolkit: make use of writableTmpDirAsHomeHook
-Date: Sat, 13 Sep 2025 17:07:07 +0000
-Message-ID: <442675.patch.8cffeac108fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.scancode-toolkit: pre-generate index file
+Date: Sat, 13 Sep 2025 17:07:08 +0000
+Message-ID: <442675.patch.9b60b1315148@nixpkgs.nixlore.dev>
 In-Reply-To: <442675@nixpkgs.nixlore.dev>
 References: <442675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442675/commits/8cffeac108fe8a4cf35f34dd9029679db6d15240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442675/commits/9b60b131514809822a64279e7f0abd6b7a93e27f
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this is needed to run the scancode cli to scan a codebase otherwise it complains about a non-writable file.
 ---
- .../python-modules/scancode-toolkit/default.nix           | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/scancode-toolkit/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
-index bd89b5a31047..089c4af137e1 100644
+index 089c4af137e1..26280e0a3d70 100644
 --- a/pkgs/development/python-modules/scancode-toolkit/default.nix
 +++ b/pkgs/development/python-modules/scancode-toolkit/default.nix
-@@ -55,6 +55,7 @@
-   typecode,
-   typecode-libmagic,
-   urlpy,
-+  writableTmpDirAsHomeHook,
-   xmltodict,
-   zipp,
- }:
-@@ -130,12 +131,13 @@ buildPythonPackage rec {
-   ]
-   ++ lib.optionals (pythonOlder "3.9") [ zipp ];
+@@ -137,7 +137,9 @@ buildPythonPackage rec {
  
-+  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
-+  ];
-+
    nativeCheckInputs = [ pytestCheckHook ];
  
--  # Importing scancode needs a writeable home, and preCheck happens in between
--  # pythonImportsCheckPhase and pytestCheckPhase.
++  # Pre-genrating license index
    postInstall = ''
--    export HOME=$(mktemp -d)
++    $out/bin/scancode-reindex-licenses
    '';
  
    pythonImportsCheck = [ "scancode" ];
