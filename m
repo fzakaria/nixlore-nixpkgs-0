@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-continuwuity: 0.5.0-rc.6 -> 0.5.0-rc.7
-Date: Sat, 13 Sep 2025 16:53:07 +0000
-Message-ID: <440963.rc2346836678@nixpkgs.nixlore.dev>
+Date: Sat, 13 Sep 2025 16:54:07 +0000
+Message-ID: <440963.rc2346838175@nixpkgs.nixlore.dev>
 In-Reply-To: <440963.patch.b6fb3450ea19@nixpkgs.nixlore.dev>
 References: <440963@nixpkgs.nixlore.dev> <440963.patch.b6fb3450ea19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440963#discussion_r2346836678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440963#discussion_r2346838175
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
 > @@ -13,35 +13,94 @@
 > [...]
-> +          };
-> +
-> +          patches = [ ];
-> +
-> +          cmakeFlags =
-> +            lib.subtractLists [
-> +              # no real reason to have snappy or zlib, no one uses this
-> +              "-DWITH_SNAPPY=1"
+> +              # we dont need to build rocksdb tests
+> +              "-DWITH_TESTS=0"
+> +              # we use rust-rocksdb via C interface and dont need C++ RTTI
+> +              "-DUSE_RTTI=0"
+> +              "-DPORTABLE=1"
+> +            ];
+> +          outputs = [ "out" ];
+> +          preInstall = "";
 
-```suggestion
-              (lib.cmakeBool "WITH_SNAPPY" true)
-```
-Nit (non-blocking) prefer `lib.cmakeBool for these.
+Is that to explicitly override the original package's `preInstall` phase? If so, please add a comment to clarify it.
