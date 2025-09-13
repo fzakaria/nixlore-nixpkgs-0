@@ -1,15 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lixPackageSets.lix=5F2=5F93.lix:_restore_lowdow?= =?utf-8?q?n_=E2=89=A5_1.4_patch?=
-Date: Sat, 13 Sep 2025 13:38:54 +0000
-Message-ID: <442624.merged.1757770734@nixpkgs.nixlore.dev>
-In-Reply-To: <442624@nixpkgs.nixlore.dev>
-References: <442624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] cherrytree: 1.4.0 -> 1.5.0
+Date: Sat, 13 Sep 2025 13:40:42 +0000
+Message-ID: <442626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442624
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442626
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c680b7f5efa9cb898d0c4e363429548fbf308062.
+Bot-based backport to `release-25.05`, triggered by a label in #415898.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442626
+base-commit: 04049c9e8ee22c65110f0f7c446648ee2b38b747
