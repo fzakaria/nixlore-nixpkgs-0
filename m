@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud31Packages.apps.recognize: delete temporary build artifacts to remove build time only dependencies from closure
-Date: Sat, 13 Sep 2025 13:59:06 +0000
-Message-ID: <441292.merged.1757771946@nixpkgs.nixlore.dev>
-In-Reply-To: <441292@nixpkgs.nixlore.dev>
-References: <441292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers/scripts/haskell/exclude.nu: init
+Date: Sat, 13 Sep 2025 14:49:42 +0000
+Message-ID: <441204.rc2346772056@nixpkgs.nixlore.dev>
+In-Reply-To: <441204.rc2345624022@nixpkgs.nixlore.dev>
+References: <441204@nixpkgs.nixlore.dev> <441204.rc2345624022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441292
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441204#discussion_r2346772056
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f7451255f69dc631d3697f274406e936584d876.
+> diff --git a/pkgs/development/haskell-modules/initial-packages.nix b/pkgs/development/haskell-modules/initial-packages.nix
+> @@ -3,4 +3,12 @@ args@{
+>    lib,
+>    callPackage,
+>  }:
+> -self: (import ./hackage-packages.nix args self)
+> +self:
+> +(import ./hackage-packages.nix args self)
+> +// lib.genAttrs (lib.importJSON ./configuration-hackage2nix/excluded.json).excluded-packages (
+
+Hm what if we evaluate the package descriptions with benchmarks disabled in `hackage2nix` (but not `cabal2nix`)? I would be surprised if many people actually build the benchmarks from Nixpkgs.
