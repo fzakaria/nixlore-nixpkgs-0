@@ -1,46 +1,56 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-image-renderer: 3.12.7 -> 4.0.14
-Date: Sat, 13 Sep 2025 19:15:46 +0000
-Message-ID: <442687.rc2346904086@nixpkgs.nixlore.dev>
-In-Reply-To: <442687.patch.3d3c1c1ddb2a@nixpkgs.nixlore.dev>
-References: <442687@nixpkgs.nixlore.dev> <442687.patch.3d3c1c1ddb2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onnxruntime: fix loongarch64-linux build
+Date: Sat, 13 Sep 2025 19:16:49 +0000
+Message-ID: <442711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442687#discussion_r2346904086
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442711
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grafana-image-renderer/package.nix b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-> @@ -14,18 +14,18 @@
-> [...]
->  
->    offlineCache = fetchYarnDeps {
->      yarnLock = src + "/yarn.lock";
-> -    hash = "sha256-lV+4r+5E55J4H1zl05SimxIhGVD/PvEkIr3j1yhZS4o=";
-> +    hash = "sha256-xZrIoQlPeyGTbFRUQ0M8Tc6YpzsC5IACW0bbZ+HnsOQ=";
->    };
->  
->    packageJSON = ./package.json;
+Depends on #442705.
 
-We can devendor the package.json.
+## Things done
 
-also remove the `Notes for the upgrade` in this file, line 10.
+- Built on platform:
+  - [x] loongarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I built it after removing package.json and this line `packagejson = ./package.json;`, there's no diff
-```console
-# fish shell
-$ diff (tree /nix/store/5a4zs21vrpa3blwgd35z6pzbz0v3zhdq-renderer-4.0.14 | psub) (tree /nix/store/i95c8lx1c
-krfkjj1l838l1x1g3c2n57p-renderer-4.0.14 | psub)
-1c1
-< /nix/store/5a4zs21vrpa3blwgd35z6pzbz0v3zhdq-renderer-4.0.14
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-> /nix/store/i95c8lx1ckrfkjj1l838l1x1g3c2n57p-renderer-4.0.14
-$ diff -r /nix/store/5a4zs21vrpa3blwgd35z6pzbz0v3zhdq-renderer-4.0.14 /nix/store/i95c8lx1ckrfkjj1l838l1x1g3c2n57p-renderer-4.0.14
-diff '--color=auto' -r /nix/store/5a4zs21vrpa3blwgd35z6pzbz0v3zhdq-renderer-4.0.14/bin/grafana-image-renderer /nix/store/i95c8lx1ckrfkjj1l838l1x1g3c2n57p-renderer-4.0.14/bin/grafana-image-renderer
-2c2
-< /nix/store/r4557ald6zn4dzmvgh8na9vwnwzgrjgc-nodejs-22.19.0/bin/node /nix/store/5a4zs21vrpa3blwgd35z6pzbz0v3zhdq-renderer-4.0.14/libexec/grafana-image-renderer/build/app.js $@
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
-> /nix/store/r4557ald6zn4dzmvgh8na9vwnwzgrjgc-nodejs-22.19.0/bin/node /nix/store/i95c8lx1ckrfkjj1l838l1x1g3c2n57p-renderer-4.0.14/libexec/grafana-image-renderer/build/app.js $@
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/442711
+base-commit: aa3c1b2c2482f8eb39218e8688e1faefac524b81
