@@ -1,17 +1,17 @@
-From: "qtdyn" <qtdyn@users.noreply.github.com>
+From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zls: 0.14.0 -> 0.15.0
-Date: Sat, 13 Sep 2025 08:51:14 +0000
-Message-ID: <442566.r3220004688@nixpkgs.nixlore.dev>
-In-Reply-To: <442566@nixpkgs.nixlore.dev>
-References: <442566@nixpkgs.nixlore.dev>
+Subject: Re: nixos/homepage-dashboard: `ping` service property is broken
+Date: Sat, 13 Sep 2025 08:51:56 +0000
+Message-ID: <442569.c3287837290@nixpkgs.nixlore.dev>
+In-Reply-To: <442569@nixpkgs.nixlore.dev>
+References: <442569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442566#pullrequestreview-3220004688
-X-GitHub-Login: qtdyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442569#issuecomment-3287837290
+X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+If I point my flake at my fork/branch (in the PR above), the ping property works as expected.
 
-Reviewed-by: qtdyn <qtdyn@users.noreply.github.com>
+https://github.com/user-attachments/assets/a2f0c568-11cf-400e-8c34-3709605dab1c
