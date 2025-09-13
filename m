@@ -1,46 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bruno: 2.10.0 -> 2.11.0
-Date: Sat, 13 Sep 2025 17:53:38 +0000
-Message-ID: <442688.patch.6b4ed5d6554f@nixpkgs.nixlore.dev>
-In-Reply-To: <442688@nixpkgs.nixlore.dev>
-References: <442688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyexploitdb: 0.2.96 -> 0.2.97
+Date: Sat, 13 Sep 2025 17:55:39 +0000
+Message-ID: <442647.c3288686348@nixpkgs.nixlore.dev>
+In-Reply-To: <442647@nixpkgs.nixlore.dev>
+References: <442647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442688/commits/6b4ed5d6554ff6a449b89c78da86eddccb5e3dd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442647#issuecomment-3288686348
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/bruno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index 6a234c78a395..7ea87f3c5001 100644
---- a/pkgs/by-name/br/bruno/package.nix
-+++ b/pkgs/by-name/br/bruno/package.nix
-@@ -19,20 +19,20 @@
- 
- buildNpmPackage rec {
-   pname = "bruno";
--  version = "2.10.0";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "usebruno";
-     repo = "bruno";
-     tag = "v${version}";
--    hash = "sha256-NHl9+Z8r1dALs/epNO+bYLuETPH8MiFBI5x2kdg2gKQ=";
-+    hash = "sha256-U6q82T/xqwREGsUcCdeAzvk9DWu9579MtF/JE0OIBW4=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-     '';
-   };
- 
--  npmDepsHash = "sha256-VMcSsaUmUJ4WcuBPoYxfmVpfvQQXY57LFpPiYdfFp2M=";
-+  npmDepsHash = "sha256-i7bT6ZvdkHwqw+LkMqCdSMCNUsz1LPOHuF+u//lUYJ8=";
-   npmFlags = [ "--legacy-peer-deps" ];
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442647`
+Commit: `82f4631e2d9e339a3d741b562fa717a350ebdc84`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyexploitdb
+- python312Packages.pyexploitdb.dist
+- python313Packages.pyexploitdb
+- python313Packages.pyexploitdb.dist
