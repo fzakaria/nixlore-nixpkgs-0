@@ -1,15 +1,25 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mignon-icon-theme: init at 2025-09-05
-Date: Sat, 13 Sep 2025 01:30:10 +0000
-Message-ID: <442488.c3287344987@nixpkgs.nixlore.dev>
-In-Reply-To: <442488@nixpkgs.nixlore.dev>
-References: <442488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/windmill: Fix database setup config + target unit
+Date: Sat, 13 Sep 2025 01:31:03 +0000
+Message-ID: <442367.rc2345741916@nixpkgs.nixlore.dev>
+In-Reply-To: <442367.patch.c9377a2ec726@nixpkgs.nixlore.dev>
+References: <442367@nixpkgs.nixlore.dev> <442367.patch.c9377a2ec726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442488#issuecomment-3287344987
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442367#discussion_r2345741916
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you didn't have to close this one, but you do you
+> diff --git a/nixos/modules/services/web-apps/windmill.nix b/nixos/modules/services/web-apps/windmill.nix
+> @@ -200,8 +246,9 @@ in
+>  
+>          windmill-worker-native = {
+>            description = "Windmill worker native";
+> -          after = [ "network.target" ] ++ lib.optional cfg.database.createLocally "postgresql.target";
+> -          wantedBy = [ "multi-user.target" ];
+> +          after = [ "network.target" ];
+> +          wants = [ "windmill.target" ];
+
+The wants is a bit confusing for services that are part of a target, would it make more sense to have this be wantedBy ?
