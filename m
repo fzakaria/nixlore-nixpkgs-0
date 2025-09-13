@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-09-12
-Date: Sat, 13 Sep 2025 11:16:54 +0000
-Message-ID: <442596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_xanmod: 6.12.46 -> 6.12.47
+Date: Sat, 13 Sep 2025 11:16:55 +0000
+Message-ID: <442596.patch.1e8950d738bb@nixpkgs.nixlore.dev>
+In-Reply-To: <442596@nixpkgs.nixlore.dev>
+References: <442596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442596/commits/1e8950d738bb41daf6f227ea0db163804818ddf0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #442495.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ea83ca2282f9b586bbe5dfc6d69a93b68fd27f73)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/442596
-base-commit: f1fa66d232f9f97ec8d2415f06769a0ed97e9986
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index c9c027852762..8e09af7d5a59 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -15,8 +15,8 @@ let
+   variants = {
+     # ./update-xanmod.sh lts
+     lts = {
+-      version = "6.12.46";
+-      hash = "sha256-F3a13wXACJrKHLbEcq+Z+cw08/8Ttqut76osvZ9qdTY=";
++      version = "6.12.47";
++      hash = "sha256-jR1VqFE1jF5mTRAp+Xxswmh9bMIolJtCk4QgMHzIhao=";
+       isLTS = true;
+     };
+     # ./update-xanmod.sh main
