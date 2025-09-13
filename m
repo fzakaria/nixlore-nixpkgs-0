@@ -1,17 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: 1.12.12 -> 1.12.13
-Date: Sat, 13 Sep 2025 15:43:05 +0000
-Message-ID: <442615.r3221025642@nixpkgs.nixlore.dev>
-In-Reply-To: <442615@nixpkgs.nixlore.dev>
-References: <442615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] db{53,60,63,}: fix build against gcc 15
+Date: Sat, 13 Sep 2025 15:47:11 +0000
+Message-ID: <442648.c3288552737@nixpkgs.nixlore.dev>
+In-Reply-To: <442648@nixpkgs.nixlore.dev>
+References: <442648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442615#pullrequestreview-3221025642
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442648#issuecomment-3288552737
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Are these patches from elsewhere?
 
-See comment on changes needed.
+Arch seems to apply [a smaller fix](https://gitlab.archlinux.org/archlinux/packaging/packages/db/-/commit/b452cba5fe274af64ffa2af0626f48445aacc95a).
