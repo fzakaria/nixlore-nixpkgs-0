@@ -1,37 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htmldoc: 1.9.20 -> 1.9.21
-Date: Sat, 13 Sep 2025 00:53:47 +0000
-Message-ID: <442513.patch.77a6d74595b2@nixpkgs.nixlore.dev>
-In-Reply-To: <442513@nixpkgs.nixlore.dev>
-References: <442513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stash: Refactor to use finalAttrs, straighten out src references
+Date: Sat, 13 Sep 2025 00:53:54 +0000
+Message-ID: <442514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442513/commits/77a6d74595b22c9cf1a4dc0b6c3c3de83a22e139
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442514
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htmldoc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ht/htmldoc/package.nix b/pkgs/by-name/ht/htmldoc/package.nix
-index a2652191a926..a61a653af5e8 100644
---- a/pkgs/by-name/ht/htmldoc/package.nix
-+++ b/pkgs/by-name/ht/htmldoc/package.nix
-@@ -13,12 +13,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "htmldoc";
--  version = "1.9.20";
-+  version = "1.9.21";
-   src = fetchFromGitHub {
-     owner = "michaelrsweet";
-     repo = "htmldoc";
-     rev = "v${version}";
--    hash = "sha256-nEDvG2Q6uMYWyb49EKOZimkOfEavCjvfFgucwi3u64k=";
-+    hash = "sha256-MZKXEwJdQzn49JIUm4clqKBTtjKu6tBU5Sdq6ESn1k4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+This PR refactors the stash package to have a more robustly overridable source directory:
+
+* Adds `finalAttrs` to the derivation, using these attributes in the frontend build
+* Adds the `gitHash` as an overrideable attribute on the derivation
+* Adds the yarnHash attribute the top stash derivation, to more easily allow overriding that when the source tree changes.
+* Uses the `postPatch` argument to buildGoModule to move the frontend in place, instead of the crowded `preBuild` argument
+
+So, to override the source tree, now one has to do only:
+
+```nix
+stash.overrideAttrs (_old: {
+    inherit (newVersionInfo) version gitHash;
+    src = otherSourceTree;
+    vendorHash = newGoVendorHash;
+    yarnHash = newYarnHash;
+})
+```
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442514
+base-commit: 204aefe49298b58e5bfc15f1e47ce41402f529b9
