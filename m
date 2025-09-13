@@ -1,19 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: patch for issue #434096
-Date: Sat, 13 Sep 2025 16:54:58 +0000
-Message-ID: <442479.c3288630207@nixpkgs.nixlore.dev>
-In-Reply-To: <442479@nixpkgs.nixlore.dev>
-References: <442479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: Use `wrapProgram` for plugins
+Date: Sat, 13 Sep 2025 16:55:18 +0000
+Message-ID: <442463.r3221131345@nixpkgs.nixlore.dev>
+In-Reply-To: <442463@nixpkgs.nixlore.dev>
+References: <442463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442479#issuecomment-3288630207
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442463#pullrequestreview-3221131345
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-None of special `*RPATH` variables should be necessary? There must be a bug in set up hooks. Sorry I didn't acquaint with the posts in the issue yet, tbd
+Approved.
 
-On 12 September 2025 21:26:16 UTC, "nix-owners[bot]" ***@***.***> wrote:
->@nix-owners[bot] requested your review on: NixOS/nixpkgs#442479 cudaPackages: patch for issue#434096.
->
+LGTM, thanks! You'll want to add other reviewers too, because I don't have merge rights.
+
+You can also ask [on Matrix](https://matrix.to/#/#review-requests:nixos.org) after a week.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
