@@ -1,29 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprviz: init at 0.6.1
-Date: Sat, 13 Sep 2025 09:39:26 +0000
-Message-ID: <442448.rc2346248305@nixpkgs.nixlore.dev>
-In-Reply-To: <442448.patch.b2bc74053fbf@nixpkgs.nixlore.dev>
-References: <442448@nixpkgs.nixlore.dev> <442448.patch.b2bc74053fbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE/03_bug_report_nixos: remove git blame
+Date: Sat, 13 Sep 2025 09:42:29 +0000
+Message-ID: <442428.c3287948043@nixpkgs.nixlore.dev>
+In-Reply-To: <442428@nixpkgs.nixlore.dev>
+References: <442428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442448#discussion_r2346248305
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442428#issuecomment-3287948043
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprviz/package.nix b/pkgs/by-name/hy/hyprviz/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "hyprviz";
-> +  version = "0.5.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "timasoft";
-> +    repo = "hyprviz";
-> +    rev = "v${version}";
+> It's not a template, but I found another instance at
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Uh yeah, we should probably remove the whole `.github/STALE-BOT.md` file. It's not used anymore. I think I didn't remove it, yet, because I was wondering whether we wanted to take *some* of the information in there into other places.
