@@ -1,16 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: 0.5.0-rc.6 -> 0.5.0-rc.7
-Date: Sat, 13 Sep 2025 16:55:56 +0000
-Message-ID: <440963.r3221126228@nixpkgs.nixlore.dev>
-In-Reply-To: <440963@nixpkgs.nixlore.dev>
-References: <440963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nebula: add reload support
+Date: Sat, 13 Sep 2025 19:20:06 +0000
+Message-ID: <441054.r3221270362@nixpkgs.nixlore.dev>
+In-Reply-To: <441054@nixpkgs.nixlore.dev>
+References: <441054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440963#pullrequestreview-3221126228
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441054#pullrequestreview-3221270362
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a few minor comments.
-Also, you should squash your two commits together. The patch is referenced in the first commit but only added in the second one.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
