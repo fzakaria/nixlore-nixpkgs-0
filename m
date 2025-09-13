@@ -1,62 +1,27 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: audacity: Add support for openvino plugins
-Date: Sat, 13 Sep 2025 16:59:55 +0000
-Message-ID: <442673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toml11_4: init
+Date: Sat, 13 Sep 2025 17:00:03 +0000
+Message-ID: <442668.c3288636038@nixpkgs.nixlore.dev>
+In-Reply-To: <442668@nixpkgs.nixlore.dev>
+References: <442668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442673
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442668#issuecomment-3288636038
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-audacity
-
-### Upstream version
-
-3.7.5
-
-### Nixpkgs version
-
-3.7.5
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-Since sometime, `audacity`  supports [openvino plugins](https://www.audacityteam.org/download/openvino/). It would be great to add support for them by compiling and enabling the `mod-openvino` module.
-
-The actual models (audio separation, ...) are large. Therefore, it would probably be wise to add them as an option.
-
-### Notify maintainers
-
-@veprbl
+Command: `nixpkgs-review pr 442668`
+Commit: `f91e0e959d893a948f9613240c5b94157f48436c`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/442673
+- toml11_4
