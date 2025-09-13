@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bettercap: 2.41.1 -> 2.41.4
-Date: Sat, 13 Sep 2025 16:42:07 +0000
-Message-ID: <434748.c3288615090@nixpkgs.nixlore.dev>
-In-Reply-To: <434748@nixpkgs.nixlore.dev>
-References: <434748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.prisma.prisma: 6.13.0 -> 6.15.0
+Date: Sat, 13 Sep 2025 19:49:09 +0000
+Message-ID: <434874.merged.1757792949@nixpkgs.nixlore.dev>
+In-Reply-To: <434874@nixpkgs.nixlore.dev>
+References: <434874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434748#issuecomment-3288615090
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434874
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@y0no: FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the NixOS org and/or the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.
+Merged into master as e04795304524c9152decab2f1afec7169d2ad000.
