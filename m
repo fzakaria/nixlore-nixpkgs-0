@@ -1,30 +1,56 @@
-From: =?utf-8?q?Adrian_Sad=C5=82ocha?= <adrian@sadlocha.eu>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskwarrior2: add Necior to maintainers
-Date: Sat, 13 Sep 2025 21:48:37 +0000
-Message-ID: <442743.patch.e01473b65d80@nixpkgs.nixlore.dev>
-In-Reply-To: <442743@nixpkgs.nixlore.dev>
-References: <442743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lasuite-docs: 3.4.2 -> 3.6.0
+Date: Sat, 13 Sep 2025 21:55:47 +0000
+Message-ID: <442744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442743/commits/e01473b65d80497b62abc9b05268420f32faea33
-X-GitHub-Login: Necior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442744
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taskwarrior2/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bumps lasuite docs to 3.6.0, removes patch that has been upstreamed.
+Supersedes #430080.
 
-diff --git a/pkgs/by-name/ta/taskwarrior2/package.nix b/pkgs/by-name/ta/taskwarrior2/package.nix
-index db6eed2e2081..7cfe1b650b40 100644
---- a/pkgs/by-name/ta/taskwarrior2/package.nix
-+++ b/pkgs/by-name/ta/taskwarrior2/package.nix
-@@ -63,6 +63,7 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [
-       marcweber
-       oxalica
-+      Necior
-     ];
-     mainProgram = "task";
-     platforms = platforms.unix;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442744
+base-commit: 042ccd4a882e2c11f8cd50055ac4490496ac1d14
