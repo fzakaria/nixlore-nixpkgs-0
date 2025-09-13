@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_gnomeExtensions.gsconnect_62_=E2=86=92_?= =?utf-8?q?66?=
-Date: Sat, 13 Sep 2025 21:47:22 +0000
-Message-ID: <442424.closed.1757800042@nixpkgs.nixlore.dev>
-In-Reply-To: <442424@nixpkgs.nixlore.dev>
-References: <442424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.35.0 -> 0.36.0
+Date: Sat, 13 Sep 2025 21:55:47 +0000
+Message-ID: <442491.r3221434644@nixpkgs.nixlore.dev>
+In-Reply-To: <442491@nixpkgs.nixlore.dev>
+References: <442491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442424
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442491#pullrequestreview-3221434644
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
