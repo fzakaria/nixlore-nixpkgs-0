@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.pytest-asyncio: fix python 3.10 build with backported asyncio runner
-Date: Sat, 13 Sep 2025 16:55:26 +0000
-Message-ID: <441246.rc2346840268@nixpkgs.nixlore.dev>
-In-Reply-To: <441246.rc2346827030@nixpkgs.nixlore.dev>
-References: <441246@nixpkgs.nixlore.dev> <441246.rc2346827030@nixpkgs.nixlore.dev>
+Date: Sat, 13 Sep 2025 17:21:16 +0000
+Message-ID: <441246.rc2346852424@nixpkgs.nixlore.dev>
+In-Reply-To: <441246.patch.a45b1f58a30b@nixpkgs.nixlore.dev>
+References: <441246@nixpkgs.nixlore.dev> <441246.patch.a45b1f58a30b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441246#discussion_r2346840268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441246#discussion_r2346852424
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,6 +17,8 @@ Content-Transfer-Encoding: 8bit
 >    build-system = [ setuptools-scm ];
 >  
 >    buildInputs = [ pytest ];
-> +  dependencies = lib.optional (!python.pythonAtLeast "3.11") [
+> +  dependencies = lib.optional (pythonOlder "3.11") [
 
-Oops, I forgot that we already discussed this and said that it would lead to a high rebuild count. So please just use `pythonOlder`. So sorry!
+```suggestion
+  dependencies = lib.optionals (pythonOlder "3.11") [
+```
