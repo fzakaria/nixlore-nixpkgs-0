@@ -1,56 +1,95 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pluginval: init at 1.0.4
-Date: Sat, 13 Sep 2025 12:55:28 +0000
-Message-ID: <442616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pluginval: init at 1.0.4
+Date: Sat, 13 Sep 2025 12:55:29 +0000
+Message-ID: <442616.patch.8d665b5b7aa2@nixpkgs.nixlore.dev>
+In-Reply-To: <442616@nixpkgs.nixlore.dev>
+References: <442616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442616/commits/8d665b5b7aa29cd7a0235e9b129529a4090bd3d3
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds pluginval, a cross platform plugin testing and validation tool.
-https://github.com/Tracktion/pluginval
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pl/pluginval/package.nix | 70 +++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/pl/pluginval/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442616
-base-commit: 2b78ecc45e163d655c08c9a4cffb4a91c66d0493
+diff --git a/pkgs/by-name/pl/pluginval/package.nix b/pkgs/by-name/pl/pluginval/package.nix
+new file mode 100644
+index 000000000000..cf982a0ceabf
+--- /dev/null
++++ b/pkgs/by-name/pl/pluginval/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  alsa-lib,
++  fontconfig,
++  freetype,
++  libX11,
++  libXcomposite,
++  libXcursor,
++  libXdmcp,
++  libXext,
++  libXinerama,
++  libXrandr,
++  libXtst,
++  ladspaH,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pluginval";
++  version = "1.0.4";
++  src = fetchFromGitHub {
++    owner = "Tracktion";
++    repo = "pluginval";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-j4Lb3pcw0931o63OvTTaIm2UzvYDIjmnaCXGvKB4gwM=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    alsa-lib
++    fontconfig
++    freetype
++    libX11
++    libXcomposite
++    libXcursor
++    libXdmcp
++    libXext
++    libXinerama
++    libXrandr
++    libXtst
++    ladspaH
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Debug")
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 pluginval_artefacts/Debug/pluginval $out/bin/pluginval
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Cross-platform plugin validator and tester for AU/VST2/VST3 plugins";
++    homepage = "https://github.com/Tracktion/pluginval";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ magnetophon ];
++    platforms = lib.platforms.linux;
++    mainProgram = "pluginval";
++  };
++})
