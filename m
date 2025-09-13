@@ -1,64 +1,53 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x265: fix compilation against gcc15
-Date: Sat, 13 Sep 2025 14:09:58 +0000
-Message-ID: <442632.patch.44f169c5e837@nixpkgs.nixlore.dev>
-In-Reply-To: <442632@nixpkgs.nixlore.dev>
-References: <442632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskellPackages.hnix-store-{core,remote}: restrict to < 0.7
+Date: Sat, 13 Sep 2025 14:11:15 +0000
+Message-ID: <442633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442632/commits/44f169c5e837967cf74e959c2003846b6c041f17
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442633
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/x2/x265/gcc15-fixes.patch | 24 ++++++++++++++++++++++++
- pkgs/by-name/x2/x265/package.nix       |  3 +++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/x2/x265/gcc15-fixes.patch
+## Things done
 
-diff --git a/pkgs/by-name/x2/x265/gcc15-fixes.patch b/pkgs/by-name/x2/x265/gcc15-fixes.patch
-new file mode 100644
-index 000000000000..ce89375861b9
---- /dev/null
-+++ b/pkgs/by-name/x2/x265/gcc15-fixes.patch
-@@ -0,0 +1,24 @@
-+From 43e696a388ddf4ce5f4b9f756e726544b6310092 Mon Sep 17 00:00:00 2001
-+From: ReenigneArcher <reenignearcher@gmail.com>
-+Date: Wed, 9 Jul 2025 14:41:33 +0000
-+Subject: [PATCH] fix(dynamicHDR10): undefined-uint8_t
-+
-+---
-+ source/dynamicHDR10/json11/json11.cpp | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/source/dynamicHDR10/json11/json11.cpp b/source/dynamicHDR10/json11/json11.cpp
-+index 762577735..c111ebb82 100644
-+--- a/dynamicHDR10/json11/json11.cpp
-++++ b/dynamicHDR10/json11/json11.cpp
-+@@ -22,6 +22,7 @@
-+ #include "json11.h"
-+ #include <cassert>
-+ #include <cmath>
-++#include <cstdint>
-+ #include <cstdlib>
-+ #include <cstdio>
-+ #include <limits>
-+-- 
-+2.49.0
-+
-diff --git a/pkgs/by-name/x2/x265/package.nix b/pkgs/by-name/x2/x265/package.nix
-index 54c93e9d7b69..a7b00775e138 100644
---- a/pkgs/by-name/x2/x265/package.nix
-+++ b/pkgs/by-name/x2/x265/package.nix
-@@ -55,6 +55,9 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./darwin-__rdtsc.patch
-+    # fix compilation with gcc15
-+    # https://bitbucket.org/multicoreware/x265_git/pull-requests/36
-+    ./gcc15-fixes.patch
-   ]
-   # TODO: remove after update to version 4.2
-   ++ lib.optionals (stdenv.hostPlatform.isAarch32 && stdenv.hostPlatform.isLinux) [
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442633
+base-commit: 2e2e06d99378e6ef76bbf830706011572ba650e4
