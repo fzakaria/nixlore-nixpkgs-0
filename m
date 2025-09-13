@@ -1,19 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toml11_4: init
-Date: Sat, 13 Sep 2025 17:51:06 +0000
-Message-ID: <442668.c3288678501@nixpkgs.nixlore.dev>
-In-Reply-To: <442668@nixpkgs.nixlore.dev>
-References: <442668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpris-discord-rpc: rename to music-discord-rpc
+Date: Sat, 13 Sep 2025 17:51:41 +0000
+Message-ID: <442666.rc2346870658@nixpkgs.nixlore.dev>
+In-Reply-To: <442666.patch.68e9cb5c163f@nixpkgs.nixlore.dev>
+References: <442666@nixpkgs.nixlore.dev> <442666.patch.68e9cb5c163f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442668#issuecomment-3288678501
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442666#discussion_r2346870658
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about this…
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1656,6 +1656,7 @@ mapAliases {
+>    mpdWithFeatures = lib.warnOnInstantiate "mpdWithFeatures has been replaced by mpd.override" mpd.override; # Added 2025-08-08
+>    mpdevil = plattenalbum; # Added 2024-05-22
+>    mpg321 = throw "'mpg321' has been removed due to it being unmaintained by upstream. Consider using mpg123 instead."; # Added 2024-05-10
+> +  mpris-discord-rpc = throw "'mpris-discord-rpc' has been renamed to 'music-discord-rpc'."; # Added 2025-09-13
 
-We will most likely be bumping this soon for https://github.com/NixOS/nixpkgs/pull/394444, and I think the issues on the Lix and Nix end have been worked out – I have coordinated with @xokdvium on this and believe Nix already has fixed releases out, while Lix has merged patches – so a split version package is probably not the route we’ll take.
-
-Enabling the tests does sound like a good idea, however, and it’d certainly be good to have a maintainer for this package if you feel like volunteering!
+it is an alias, so you can make it `mpris-discord-rpc = music-discord-rpc;`
