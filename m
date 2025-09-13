@@ -1,17 +1,15 @@
-From: "matkijahenkilo" <matkijahenkilo@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-git-prompt: drop
-Date: Sat, 13 Sep 2025 16:09:08 +0000
-Message-ID: <437745.c3288581637@nixpkgs.nixlore.dev>
-In-Reply-To: <437745@nixpkgs.nixlore.dev>
-References: <437745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikit-survival: 0.24.1 -> 0.25.0
+Date: Sat, 13 Sep 2025 16:26:43 +0000
+Message-ID: <437942.c3288598427@nixpkgs.nixlore.dev>
+In-Reply-To: <437942@nixpkgs.nixlore.dev>
+References: <437942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437745#issuecomment-3288581637
-X-GitHub-Login: matkijahenkilo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437942#issuecomment-3288598427
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I never had any issues with this package, or at least never saw one...
-I'd love to have this package back to nixpkgs
-or a way to build the plugin derivation and apply it myself
+@GuillaumeDesforges: FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the NixOS org and/or the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.
