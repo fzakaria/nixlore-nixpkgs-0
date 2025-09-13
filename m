@@ -1,30 +1,51 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprviz: init at 0.6.1
-Date: Sat, 13 Sep 2025 09:37:34 +0000
-Message-ID: <442448.rc2346243291@nixpkgs.nixlore.dev>
-In-Reply-To: <442448.patch.b2bc74053fbf@nixpkgs.nixlore.dev>
-References: <442448@nixpkgs.nixlore.dev> <442448.patch.b2bc74053fbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tf: init at 2.11.1
+Date: Sat, 13 Sep 2025 09:38:10 +0000
+Message-ID: <442480.c3287931029@nixpkgs.nixlore.dev>
+In-Reply-To: <442480@nixpkgs.nixlore.dev>
+References: <442480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442448#discussion_r2346243291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442480#issuecomment-3287931029
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprviz/package.nix b/pkgs/by-name/hy/hyprviz/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    pango
-> +  ];
-> +
-> +  postInstall = ''
-> +    install -Dm644 hyprviz.desktop -t $out/share/applications
-> +  '';
-> +
-> +  meta = with lib; {
+## `nixpkgs-review` result
 
-```suggestion
-  meta = {
-```
-`with` before attrsets (especially `with lib`, and especially file-wide) was abused to death in the past and is now frowned upon. `lib` is just 3 letters long
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442480`
+Commit: [`eab79710b13e7342a9c0ef5fb1a58d38e36b02c4`](https://github.com/NixOS/nixpkgs/commit/eab79710b13e7342a9c0ef5fb1a58d38e36b02c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eab79710b13e7342a9c0ef5fb1a58d38e36b02c4..pull/442480/head))
+Merge: [`77e572baf1277604dcdef303410efa35db3da9f3`](https://github.com/NixOS/nixpkgs/commit/77e572baf1277604dcdef303410efa35db3da9f3)
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/17694748380
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tf
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tf
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tf
