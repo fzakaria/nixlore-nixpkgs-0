@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pybind11_3: init at 3.0.1
-Date: Sat, 13 Sep 2025 20:57:41 +0000
-Message-ID: <438171.closed.1757797061@nixpkgs.nixlore.dev>
-In-Reply-To: <438171@nixpkgs.nixlore.dev>
-References: <438171@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_volk_3.1.2_=E2=86=92_3.2.0?=
+Date: Sat, 13 Sep 2025 21:37:54 +0000
+Message-ID: <438486.closed.1757799474@nixpkgs.nixlore.dev>
+In-Reply-To: <438486@nixpkgs.nixlore.dev>
+References: <438486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438171
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438486
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
