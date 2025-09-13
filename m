@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Pantheon updates 2025-09-11
-Date: Sat, 13 Sep 2025 02:49:48 +0000
-Message-ID: <442043.merged.1757731788@nixpkgs.nixlore.dev>
-In-Reply-To: <442043@nixpkgs.nixlore.dev>
-References: <442043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-control-center: 1.28.0 -> 1.28.1
+Date: Sat, 13 Sep 2025 02:54:02 +0000
+Message-ID: <442047.merged.1757732042@nixpkgs.nixlore.dev>
+In-Reply-To: <442047@nixpkgs.nixlore.dev>
+References: <442047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442047
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08ae483d3e756d4c07268930b9ec69f2435616d8.
+Merged into master as 6961721750eb65046a4e447670d5209b8c244925.
