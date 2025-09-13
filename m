@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sarasa-gothic: 1.0.30 -> 1.0.31
-Date: Sat, 13 Sep 2025 13:43:35 +0000
-Message-ID: <442627.patch.8c1e80927b9c@nixpkgs.nixlore.dev>
-In-Reply-To: <442627@nixpkgs.nixlore.dev>
-References: <442627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] osu-lazer{,-bin}: 2025.816.0 -> 2025.912.0
+Date: Sat, 13 Sep 2025 13:43:44 +0000
+Message-ID: <442618.r3220783833@nixpkgs.nixlore.dev>
+In-Reply-To: <442618@nixpkgs.nixlore.dev>
+References: <442618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442627/commits/8c1e80927b9ca5d2af7dd57220b253e30ed54610
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442618#pullrequestreview-3220783833
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d232ba150756f7b17a6019f456100dc31126b903)
----
- pkgs/by-name/sa/sarasa-gothic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sa/sarasa-gothic/package.nix b/pkgs/by-name/sa/sarasa-gothic/package.nix
-index 12a14748d315..bde9f2cb2df4 100644
---- a/pkgs/by-name/sa/sarasa-gothic/package.nix
-+++ b/pkgs/by-name/sa/sarasa-gothic/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sarasa-gothic";
--  version = "1.0.30";
-+  version = "1.0.31";
- 
-   src = fetchurl {
-     # Use the 'ttc' files here for a smaller closure size.
-     # (Using 'ttf' files gives a closure size about 15x larger, as of November 2021.)
-     url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${finalAttrs.version}/Sarasa-TTC-${finalAttrs.version}.zip";
--    hash = "sha256-or/XzPJhWe7F2sMsWxaIynXALnMhzKQeezTt16tzqoY=";
-+    hash = "sha256-6jVbe37lbpPmNzyiBb6fUfru3EZ71Eco9BuXNzgdQD8=";
-   };
- 
-   sourceRoot = ".";
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
