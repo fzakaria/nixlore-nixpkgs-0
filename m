@@ -1,79 +1,119 @@
-From: "Nonesence999" <Nonesence999@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulkan-tools: Missing binaries : vkcube , ... .Only vulkaninfo present
-Date: Sat, 13 Sep 2025 06:45:50 +0000
-Message-ID: <442559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.20.12 -> 9.20.13
+Date: Sat, 13 Sep 2025 06:50:39 +0000
+Message-ID: <442556.c3287694303@nixpkgs.nixlore.dev>
+In-Reply-To: <442556@nixpkgs.nixlore.dev>
+References: <442556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442559
-X-GitHub-Login: Nonesence999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442556#issuecomment-3287694303
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 442556`
+Commit: `6bbf8d1d95c08f7bcab3b6d41f45df5e3281db91`
 
-Missing binaries for vkcube and other tools. It should work if ld is true in the nixconfig to run non nixos binaries.
+---
+### `x86_64-linux`
 
-### Steps to reproduce
+  :fast_forward: 1 package blacklisted:
 
-nix-shell -p vulkan-tools or nix-shell -p vulkan-tools-lunarg
-**vkcube -> command not found** 
-vulkaninfo -> working
+- tests.nixos-functions.nixos-test
 
-### Expected behaviour
+  :x: 1 package failed to build:
 
-Have all the binaries including vkcube to test if vulkan is working properly
+- tests.devShellTools.nixos
 
-### Screenshots
+  :white_check_mark: 59 packages built:
 
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-If we don't have vkcube and other tools its harder to know for sure if vulkan is working.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.46, NixOS, 25.11 (Xantusia), 25.11pre859555.ab0f3607a6c7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - channels(root): `"nixos, nixos-hardware"`
- - nixpkgs: `/nix/store/400jlaaq5ixrw19ivcl5sfwri43vvzbc-nixos/nixos`
-
-
-### Notify maintainers
-
-
+- acme-sh
+- asn
+- autofs5
+- bashSnippets
+- bind
+- bind.dev
+- dnsutils (bind.dnsutils, dnsutils.dev, dnsutils.dnsutils, dnsutils.host, dnsutils.lib, dnsutils.man)
+- host (bind.host, host.dev, host.dnsutils, host.host, host.lib, host.man)
+- bind.lib
+- bind.man
+- blueberry
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- dig (dig.dev, dig.dnsutils, dig.host, dig.lib, dig.man)
+- dwm-status
+- freeipa
+- gnome-nettool
+- hw-probe
+- hypnotix
+- inxi
+- lbd
+- librenms
+- monitoring-plugins
+- nagiosPlugins.check_ssl_cert
+- nagiosPlugins.check_wmi_plus
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- nemo.dev
+- pihole
+- pihole-web
+- pix
+- python312Packages.python-xapp
+- python313Packages.python-xapp
+- sssd
+- sticky
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- testssl
+- themechanger
+- timeshift
+- timeshift-minimal
+- timeshift-unwrapped
+- twa
+- warpinator
+- wsl-vpnkit
+- xapp
+- xapp.dev
+- xdg-desktop-portal-xapp
+- xed-editor
+- xreader
+- xviewer
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-linux`
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/442559
+tests.devShellTools.nixos
+<pre>docker # Adding manifests...
+docker # Done.
+docker # [ 1783.968319] dockerd[884]: time=&quot;2025-09-13T06:46:50.037256906Z&quot; level=info msg=&quot;Layer sha256:ceaac85cb0837ebe01ba634c9d6a06f9f876e012b3ea61535336d56937edeec2 cleaned up&quot;
+docker # [ 1783.980234] dockerd[884]: time=&quot;2025-09-13T06:46:50.049454546Z&quot; level=info msg=&quot;Layer sha256:263c5a91d76cbe06ff38b36fa34afbafb8be02f8694a3d1c35a213c96abd1e94 cleaned up&quot;
+docker # [ 1783.987489] dockerd[884]: time=&quot;2025-09-13T06:46:50.056719436Z&quot; level=info msg=&quot;Layer sha256:8dae808e589e787d98ff31a8f224aeb465ffb8461b062f9de79d930abb308b47 cleaned up&quot;
+docker # [ 1783.994382] dockerd[884]: time=&quot;2025-09-13T06:46:50.063612770Z&quot; level=info msg=&quot;Layer sha256:2a44d47985b76bb6efb11a4b858967cefff20e246cae5b06d5b7eca11e78fe30 cleaned up&quot;
+docker # [ 1783.996485] dockerd[884]: time=&quot;2025-09-13T06:46:50.065191741Z&quot; level=info msg=&quot;Layer sha256:2806b059b19eda00ba02bbe284c246777808c6865a8fb4811943238fb9372d30 cleaned up&quot;
+docker # write /nix/store/82kmz7r96navanrc2fgckh2bamiqrgsw-gcc-14.3.0/libexec/gcc/x86_64-unknown-linux-gnu/14.3.0/lto1: no space left on device
+docker: output:
+!!! Test &quot;buildNixShellImage: home directory is writable by default&quot; failed with error: &quot;command `/nix/store/a103729af9av5434qr1lpb0rcajnz0rl-stream-nix-shell-writable-home | docker load` failed (exit code 1)&quot;
+!!! Traceback (most recent call last):
+!!!   File &quot;&lt;string&gt;&quot;, line 46, in &lt;module&gt;
+!!!     docker.succeed(
+!!!
+!!! RequestedAssertionFailed: command `/nix/store/a103729af9av5434qr1lpb0rcajnz0rl-stream-nix-shell-writable-home | docker load` failed (exit code 1)
+cleanup
+kill machine (pid 9)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/829wb290i87wngxlh404klwxql5v18p4-python3-3.13.7/bin/python3.13)
+kill vlan (pid 7)
+(finished: cleanup, in 0.00 seconds)</pre>
