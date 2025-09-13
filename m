@@ -1,15 +1,20 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toml11_4: init
-Date: Sat, 13 Sep 2025 17:36:35 +0000
-Message-ID: <442668.c3288669360@nixpkgs.nixlore.dev>
-In-Reply-To: <442668@nixpkgs.nixlore.dev>
-References: <442668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] sarasa-gothic: 1.0.31 -> 1.0.32
+Date: Sat, 13 Sep 2025 17:36:59 +0000
+Message-ID: <442684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442668#issuecomment-3288669360
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442684
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, you did not read it too late. I just didn't write it explicitly enough.
+Bot-based backport to `release-25.05`, triggered by a label in #426810.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442684
+base-commit: 33a3182b99a11c4ca4b0654f1ebc1fd712bad0b6
