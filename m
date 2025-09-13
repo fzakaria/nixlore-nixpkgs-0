@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.amazonwebservices.amazon-q-vscode: 1.90.0 -> 1.93.0
-Date: Sat, 13 Sep 2025 19:39:38 +0000
-Message-ID: <436964.merged.1757792378@nixpkgs.nixlore.dev>
-In-Reply-To: <436964@nixpkgs.nixlore.dev>
-References: <436964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2025-06-30 -> 0-unstable-2025-08-23
+Date: Sat, 13 Sep 2025 19:40:37 +0000
+Message-ID: <436590.merged.1757792437@nixpkgs.nixlore.dev>
+In-Reply-To: <436590@nixpkgs.nixlore.dev>
+References: <436590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436964
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436590
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b52fc3e3de1c2d160b73d56cb6a5879c7c433c9f.
+Merged into master as 0a682bca3104496e9045be5cafb0407ed2436647.
