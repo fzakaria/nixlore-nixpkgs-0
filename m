@@ -1,31 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyquerylist: 0-unstable-2025-03-03 -> 0.4
-Date: Sat, 13 Sep 2025 14:32:05 +0000
-Message-ID: <442635.patch.2271ff7d3d03@nixpkgs.nixlore.dev>
-In-Reply-To: <442635@nixpkgs.nixlore.dev>
-References: <442635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.hnix-store-{core,remote}: restrict to < 0.7
+Date: Sat, 13 Sep 2025 14:32:57 +0000
+Message-ID: <442633.rc2346748295@nixpkgs.nixlore.dev>
+In-Reply-To: <442633.patch.1311fa28b3b5@nixpkgs.nixlore.dev>
+References: <442633@nixpkgs.nixlore.dev> <442633.patch.1311fa28b3b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442635/commits/2271ff7d3d03119a349eff7a6d2cb27fd1bebb5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442633#discussion_r2346748295
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyquerylist/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -905,6 +902,24 @@ with haskellLib;
+>    # 2020-06-05: HACK: does not pass own build suite - `dontCheck`
+>    # 2024-01-15: too strict bound on free < 5.2
+>    hnix = doJailbreak (dontCheck super.hnix);
+> +  # 2025-09-13: too strict bound on algebraic-graphs
+> +  hnix-store-core = warnAfterVersion "0.8" (doJailbreak super.hnix-store-core);
 
-diff --git a/pkgs/development/python-modules/pyquerylist/default.nix b/pkgs/development/python-modules/pyquerylist/default.nix
-index 17560e05400f..af8e2af22709 100644
---- a/pkgs/development/python-modules/pyquerylist/default.nix
-+++ b/pkgs/development/python-modules/pyquerylist/default.nix
-@@ -13,7 +13,7 @@
- }:
- buildPythonPackage rec {
-   pname = "pyquerylist";
--  version = "0-unstable-2025-03-03";
-+  version = "0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+I'm confused by `warnAfterVersion "0.8"` here. `hnix-store-core` is at 0.6.1.0, right? 0.8 has a separate attribute, which doesn't appear to need the jailbreak here.
+
+So this must have been fixed *before* or *with* 0.8, so the warning to remove the jailbreak should trigger before that. Should this just be?
+
+```suggestion
+  hnix-store-core = warnAfterVersion "0.6.1" (doJailbreak super.hnix-store-core);
+```
