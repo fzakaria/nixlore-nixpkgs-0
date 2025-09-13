@@ -1,31 +1,43 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] doc/rl-2511: note removal of pie hardening flag
-Date: Sat, 13 Sep 2025 00:38:47 +0000
-Message-ID: <442510.patch.77b971e32c40@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tests.cc-wrapper: regression test for fuse-ld=gold
+Date: Sat, 13 Sep 2025 00:38:48 +0000
+Message-ID: <442510.patch.4284a14ef78f@nixpkgs.nixlore.dev>
 In-Reply-To: <442510@nixpkgs.nixlore.dev>
 References: <442510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442510/commits/77b971e32c409737d581a9df1847d3559e63de83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442510/commits/4284a14ef78f372ad11a698ec1bb3c29e8a39dc7
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In #49071 fuse-ld=gold was broken in pkgsMusl.
+Adds a test that fuse-ld=gold works in cc-wrapper so
+pkgsMusl.tests.cc-wrapper.default can be used to verify
+this has not regressed.
 ---
- doc/release-notes/rl-2511.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/test/cc-wrapper/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 1c5df5f5e99e..7d5ed3e5066e 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -88,6 +88,8 @@
+diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
+index 8d1bdbf3fed1..9dc3413f0e04 100644
+--- a/pkgs/test/cc-wrapper/default.nix
++++ b/pkgs/test/cc-wrapper/default.nix
+@@ -116,6 +116,16 @@ stdenv.mkDerivation {
+       ''
+     }
  
- - `forgejo` main program has been renamed to `bin/forgejo` from the previous `bin/gitea`.
- 
-+- the "pie" hardening flag has been removed. compilers are expected to enable PIE by default, as has been common practice since 2016 outside of nixpkgs. If a package needs "pie" disabled pass `-no-pie` in `CFLAGS`. It is unlikely this will be necessary in many cases; due to the prevalance of default PIE toolchains most packages incompatible with PIE already pass no-pie.
++    ${
++      # Check whether fuse-ld=gold works on our GNU toolchain
++      # Regression test for https://github.com/NixOS/nixpkgs/issues/49071
++      lib.optionalString stdenv.cc.isGNU ''
++        echo "checking whether compiler builds valid C binaries... " >&2
++        CFLAGS="-fuse-ld=gold" ${CC} -o cc-check ${./cc-main.c}
++        ${emulator} ./cc-check
++      ''
++    }
 +
- - `cudaPackages.cudatoolkit-legacy-runfile` has been removed.
- 
- - `conduwuit` was removed due to upstream ceasing development and deleting their repository. For existing data, a migration to `matrix-conduit`, `matrix-continuwuity` or `matrix-tuwunel` may be possible.
+     echo "checking whether compiler uses NIX_CFLAGS_COMPILE... " >&2
+     mkdir -p foo/include
+     cp ${./foo.c} foo/include/foo.h
