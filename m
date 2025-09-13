@@ -1,30 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yopass: init at 14.2.0
-Date: Sat, 13 Sep 2025 22:40:51 +0000
-Message-ID: <442730.rc2346995094@nixpkgs.nixlore.dev>
-In-Reply-To: <442730.patch.5ba89d5ce2e0@nixpkgs.nixlore.dev>
-References: <442730@nixpkgs.nixlore.dev> <442730.patch.5ba89d5ce2e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: fix loongarch64-linux build
+Date: Sat, 13 Sep 2025 22:41:46 +0000
+Message-ID: <442711.merged.1757803306@nixpkgs.nixlore.dev>
+In-Reply-To: <442711@nixpkgs.nixlore.dev>
+References: <442711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442730#discussion_r2346995094
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442711
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yopass/package.nix b/pkgs/by-name/yo/yopass/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/yopass-server \
-> +      --add-flags "--asset-path ${finalAttrs.passthru.website}"
-> +  '';
-> +
-> +  meta = {
-> +    description = "Share Secrets Securely";
-
-```suggestion
-    description = "Secure sharing of secrets, passwords and files";
-```
-is more descriptive
+Merged into master as 9e61ebaa682fc0fda7aae77c798b2e355306dd45.
