@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2025-06-30 -> 0-unstable-2025-08-23
-Date: Sat, 13 Sep 2025 19:40:37 +0000
-Message-ID: <436590.merged.1757792437@nixpkgs.nixlore.dev>
-In-Reply-To: <436590@nixpkgs.nixlore.dev>
-References: <436590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vue.volar: 3.0.5 -> 3.0.6
+Date: Sat, 13 Sep 2025 19:41:24 +0000
+Message-ID: <436954.merged.1757792484@nixpkgs.nixlore.dev>
+In-Reply-To: <436954@nixpkgs.nixlore.dev>
+References: <436954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436590
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436954
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a682bca3104496e9045be5cafb0407ed2436647.
+Merged into master as 3d7315b4095ed9e2fc44cb05639ebf1d0cec3fb0.
