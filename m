@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gcc:_14_=E2=86=92_15?=
-Date: Sat, 13 Sep 2025 14:01:17 +0000
-Message-ID: <440456.c3288407478@nixpkgs.nixlore.dev>
-In-Reply-To: <440456@nixpkgs.nixlore.dev>
-References: <440456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xone: 0.4.3 -> 0.4.4
+Date: Sat, 13 Sep 2025 19:39:17 +0000
+Message-ID: <440538.merged.1757792357@nixpkgs.nixlore.dev>
+In-Reply-To: <440538@nixpkgs.nixlore.dev>
+References: <440538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440456#issuecomment-3288407478
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440538
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`botan2` has reached end of life, 2025-01-01
+Merged into master as e4252fcee25b5499849251c793866abfd7b1ba8e.
