@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neohtop: fix tauri version mismatch
-Date: Sat, 13 Sep 2025 06:37:58 +0000
-Message-ID: <441436.merged.1757745478@nixpkgs.nixlore.dev>
-In-Reply-To: <441436@nixpkgs.nixlore.dev>
-References: <441436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash-preexec: improve overridability
+Date: Sat, 13 Sep 2025 08:09:16 +0000
+Message-ID: <441252.merged.1757750956@nixpkgs.nixlore.dev>
+In-Reply-To: <441252@nixpkgs.nixlore.dev>
+References: <441252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441436
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441252
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c75de008d7081a43cdc074e4d5989e9bed57a7b8.
+Merged into master as 1bdb7730482f94be2b5207f0fe87a77ba5797341.
