@@ -1,15 +1,17 @@
-From: "tjenkinson" <tjenkinson@users.noreply.github.com>
+From: "jfchevrette" <jfchevrette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_10: 10.15.1 -> 10.17.0
-Date: Sat, 13 Sep 2025 12:44:51 +0000
-Message-ID: <442505.c3288307507@nixpkgs.nixlore.dev>
-In-Reply-To: <442505@nixpkgs.nixlore.dev>
-References: <442505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocm: 1.0.7 -> 1.0.8
+Date: Sat, 13 Sep 2025 12:45:44 +0000
+Message-ID: <442517.r3220622278@nixpkgs.nixlore.dev>
+In-Reply-To: <442517@nixpkgs.nixlore.dev>
+References: <442517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442505#issuecomment-3288307507
-X-GitHub-Login: tjenkinson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442517#pullrequestreview-3220622278
+X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm no sorry we don't use `pnpm deploy` atm so haven't hit that. May take a look though
+Approved.
+
+Reviewed-by: jfchevrette <jfchevrette@users.noreply.github.com>
