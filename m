@@ -1,38 +1,62 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromaprint: test only hash
-Date: Sat, 13 Sep 2025 12:42:52 +0000
-Message-ID: <442612.patch.c7a2aad7d8d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chromaprint: 1.5.1 -> 1.6.0
+Date: Sat, 13 Sep 2025 12:42:53 +0000
+Message-ID: <442612.patch.bf5fda7b5700@nixpkgs.nixlore.dev>
 In-Reply-To: <442612@nixpkgs.nixlore.dev>
 References: <442612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442612/commits/c7a2aad7d8d510516a7f35e77aba7a5b73cd2a0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442612/commits/bf5fda7b570047383117f80cfb2b2158ed8b2b96
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes issue with the length sometimes being rounded differently
 ---
- pkgs/by-name/ch/chromaprint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ch/chromaprint/package.nix | 24 ++++++------------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/by-name/ch/chromaprint/package.nix b/pkgs/by-name/ch/chromaprint/package.nix
-index e4a4f48ecba2..f7af175e79fe 100644
+index f7af175e79fe..33f0d0ded1e3 100644
 --- a/pkgs/by-name/ch/chromaprint/package.nix
 +++ b/pkgs/by-name/ch/chromaprint/package.nix
-@@ -85,12 +85,12 @@ stdenv.mkDerivation (finalAttrs: {
-       };
+@@ -18,33 +18,21 @@
  
-       # sha256 because actual output of fpcalc is quite long
--      expectedHash = "c47ae40e02caf798ff5ab4d91ff00cfdca8f6786c581662436941d3e000c9aac";
-+      expectedHash = "e2895130bcbe7190184379021daa60c5f5d476da4a2fecb06df7160819662e20";
-     in
-     ''
-       runHook preCheck
-       tests/all_tests
--      ${lib.optionalString withTools "diff -u <(src/cmd/fpcalc ${exampleAudio} | sha256sum | cut -c-64) <(echo '${expectedHash}')"}
-+      ${lib.optionalString withTools "diff -u <(src/cmd/fpcalc -plain ${exampleAudio} | sha256sum | cut -c-64) <(echo '${expectedHash}')"}
-       runHook postCheck
-     '';
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "chromaprint";
+-  version = "1.5.1";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "acoustid";
+     repo = "chromaprint";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bFplHaqXYvGbl8E8b/HUNFO4X+B/HPZjGTmuVFPjS3g=";
++    hash = "sha256-G3HIMgbjaAXsC+8nt7mkj58xA62qwA8FC+PfTGblhNg=";
+   };
+ 
+   patches = [
+-    # Use FFmpeg 5.x
+-    # https://github.com/acoustid/chromaprint/pull/120
++    # Fix pkg-config files
++    # https://github.com/acoustid/chromaprint/pull/155
+     (fetchpatch {
+-      url = "https://github.com/acoustid/chromaprint/commit/8ccad6937177b1b92e40ab8f4447ea27bac009a7.patch";
+-      hash = "sha256-yO2iWmU9s2p0uJfwIdmk3jZ5HXBIQZ/NyOqG+Y5EHdg=";
+-      excludes = [ "package/build.sh" ];
+-    })
+-    # ffmpeg5 fix for issue #122
+-    # https://github.com/acoustid/chromaprint/pull/125
+-    (fetchpatch {
+-      url = "https://github.com/acoustid/chromaprint/commit/aa67c95b9e486884a6d3ee8b0c91207d8c2b0551.patch";
+-      hash = "sha256-dLY8FBzBqJehAofE924ayZK0HA/aKiuFhEFxL7dg6rY=";
+-    })
+-    # Fix for FFmpeg 7
+-    (fetchpatch2 {
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/chromaprint/-/raw/74ae4c7faea2114f2d70a57755f714e348476d28/ffmpeg-7.patch";
+-      hash = "sha256-io+dzhDNlz+2hWhNfsyePKLQjiUvSzbv10lHVKumTEk=";
++      url = "https://github.com/acoustid/chromaprint/commit/782ef6bb5f6498e35f8e275f76998fbd5ffa36d6.patch";
++      hash = "sha256-drUfAMzTrqqB5UbzOnfPq6XD3HI+3sxyJJSTCa0BmD8=";
+     })
+   ];
  
