@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mariadb-connector-c: fix build against gcc15
-Date: Sat, 13 Sep 2025 19:46:21 +0000
-Message-ID: <442634.merged.1757792781@nixpkgs.nixlore.dev>
-In-Reply-To: <442634@nixpkgs.nixlore.dev>
-References: <442634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.102.5 -> 1.102.7
+Date: Sat, 13 Sep 2025 19:47:23 +0000
+Message-ID: <442642.merged.1757792843@nixpkgs.nixlore.dev>
+In-Reply-To: <442642@nixpkgs.nixlore.dev>
+References: <442642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442634
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442642
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0b9ac6896dc00a5f0e4e8d35ade1fc11032c2ebd.
+Merged into master as fedbcfa150c78520a4b7f3ed4a877fc1e868c34b.
