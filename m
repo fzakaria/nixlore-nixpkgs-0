@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wpa_supplicant: add option to pass additional configuration files
-Date: Sat, 13 Sep 2025 12:55:06 +0000
-Message-ID: <437247.c3288321155@nixpkgs.nixlore.dev>
-In-Reply-To: <437247@nixpkgs.nixlore.dev>
-References: <437247@nixpkgs.nixlore.dev>
+Subject: Re: CI labelling and branch for PRs that rebuild all NixOS tests
+Date: Sat, 13 Sep 2025 16:36:41 +0000
+Message-ID: <437208.c3288611065@nixpkgs.nixlore.dev>
+In-Reply-To: <437208@nixpkgs.nixlore.dev>
+References: <437208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437247#issuecomment-3288321155
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3288611065
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  seems like a much bigger maintenance burden than just concatenating files together in this module
-
-Nah, upstream will probably be ok with this patch, while merging files from NixOS is awkward and this module is already way too complex than it should be.
+ack
