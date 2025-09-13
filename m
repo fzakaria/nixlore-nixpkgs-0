@@ -1,25 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers/scripts/haskell/exclude.nu: init
-Date: Sat, 13 Sep 2025 00:19:56 +0000
-Message-ID: <441204.rc2345647445@nixpkgs.nixlore.dev>
-In-Reply-To: <441204.rc2345624022@nixpkgs.nixlore.dev>
-References: <441204@nixpkgs.nixlore.dev> <441204.rc2345624022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pytest-asyncio: fix python 3.10 build with backported asyncio runner
+Date: Sat, 13 Sep 2025 02:09:12 +0000
+Message-ID: <441246.rc2345758268@nixpkgs.nixlore.dev>
+In-Reply-To: <441246.rc2335141886@nixpkgs.nixlore.dev>
+References: <441246@nixpkgs.nixlore.dev> <441246.rc2335141886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441204#discussion_r2345647445
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441246#discussion_r2345758268
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/initial-packages.nix b/pkgs/development/haskell-modules/initial-packages.nix
-> @@ -3,4 +3,12 @@ args@{
->    lib,
->    callPackage,
->  }:
-> -self: (import ./hackage-packages.nix args self)
-> +self:
-> +(import ./hackage-packages.nix args self)
-> +// lib.genAttrs (lib.importJSON ./configuration-hackage2nix/excluded.json).excluded-packages (
+> diff --git a/pkgs/development/python-modules/backports-asyncio-runner/default.nix b/pkgs/development/python-modules/backports-asyncio-runner/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    setuptools
+> +    hatch-fancy-pypi-readme
+> +    hatchling
+> +  ];
+> +
+> +  # Disabling tests due to "ModuleNotFoundError: No module named test.test_asyncio"
+> +  doCheck = false;
 
-(Not directly related: consider `let foo = builtins.fromJSON (builtins.readFile …).foo; in …` *outside* of any lambda, which will benefit from the import cache.)
+You add use `disabledTestPaths` instead of `doCheck = false`. Please add the explanation of where test.test_asyncio would come from to your inline comment.
