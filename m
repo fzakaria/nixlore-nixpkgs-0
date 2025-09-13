@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [master] haskell.compiler.ghc910: 9.10.2 -> 9.10.3
-Date: Sat, 13 Sep 2025 14:57:28 +0000
-Message-ID: <442452.c3288494422@nixpkgs.nixlore.dev>
-In-Reply-To: <442452@nixpkgs.nixlore.dev>
-References: <442452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: Add machine.get_console_log()
+Date: Sat, 13 Sep 2025 15:15:14 +0000
+Message-ID: <442390.merged.1757776514@nixpkgs.nixlore.dev>
+In-Reply-To: <442390@nixpkgs.nixlore.dev>
+References: <442390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442452#issuecomment-3288494422
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442390
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If 9.10.3 has any regressions, it's not a big deal as long as it isn't the default yet on master.
+Merged into master as 63c246dbe9669cfd88c8b0e1ea293fa19dd961c4.
