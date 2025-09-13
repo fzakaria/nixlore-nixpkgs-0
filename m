@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update maintainers in amp-cli package
-Date: Sat, 13 Sep 2025 13:44:27 +0000
-Message-ID: <442472.merged.1757771067@nixpkgs.nixlore.dev>
-In-Reply-To: <442472@nixpkgs.nixlore.dev>
-References: <442472@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: serious-sam-classic-vulkan
+Date: Sat, 13 Sep 2025 13:57:24 +0000
+Message-ID: <442359.c3288397956@nixpkgs.nixlore.dev>
+In-Reply-To: <442359@nixpkgs.nixlore.dev>
+References: <442359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442472
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442359#issuecomment-3288397956
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 350c3fb93f30134ce65587d1b73b169188f7fcbf.
+Sadly it does happen locally as well. Tried it on several machines and it resulted in the same thing. It's probably something I'm doing in my config. The non-Vulkan package builds just fine, so that's interesting.
