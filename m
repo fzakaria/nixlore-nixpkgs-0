@@ -1,19 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI labelling and branch for PRs that rebuild all NixOS tests
-Date: Sat, 13 Sep 2025 21:12:10 +0000
-Message-ID: <437208.c3288854840@nixpkgs.nixlore.dev>
-In-Reply-To: <437208@nixpkgs.nixlore.dev>
-References: <437208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.subliminal: fix build, python3Packages.knowit: init at 0.5.11
+Date: Sat, 13 Sep 2025 21:19:05 +0000
+Message-ID: <437373.rc2346958743@nixpkgs.nixlore.dev>
+In-Reply-To: <437373.r3221401166@nixpkgs.nixlore.dev>
+References: <437373@nixpkgs.nixlore.dev> <437373.r3221401166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3288854840
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437373#discussion_r2346958743
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Given this was my suggestion I'm surprised I was being waited for!)
+> diff --git a/pkgs/development/python-modules/knowit/matroska_tests.patch b/pkgs/development/python-modules/knowit/matroska_tests.patch
+> @@ -0,0 +1,25 @@
+> [...]
+> +-import requests
+> + import yaml
+> + from yaml.constructor import Constructor
+> + 
+> +@@ -103,8 +101,7 @@ class MediaFiles(object):
+> + 
+> +         # download matroska test suite
+> +         if not os.path.exists(data_path) or len(os.listdir(data_path)) != 8:
 
-I think we haven't talked about this (if I'm misremembering, I'm even more sorry!), so I didn't know this, sorry.
-
-That being said, having a branch is one thing, but a few details (i.e. merge the bump into the branch, then merge the branch) and whether/not to have this for stable were some details I wanted to also get some feedback on.
+I think that according to this conditional, we should be able to avoid maintaining this patch, and use Nix's `fetchzip` and copy the files to this directory. This would make the future maintenance much easier. Could you please give it a try?
