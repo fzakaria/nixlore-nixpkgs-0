@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: disable cloud-hypervisor driver on exotic platforms
-Date: Sat, 13 Sep 2025 20:02:27 +0000
-Message-ID: <442718.r3221316115@nixpkgs.nixlore.dev>
-In-Reply-To: <442718@nixpkgs.nixlore.dev>
-References: <442718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] time: fix compilation against gcc15
+Date: Sat, 13 Sep 2025 20:04:43 +0000
+Message-ID: <442631.r3221317140@nixpkgs.nixlore.dev>
+In-Reply-To: <442631@nixpkgs.nixlore.dev>
+References: <442631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442718#pullrequestreview-3221316115
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442631#pullrequestreview-3221317140
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
