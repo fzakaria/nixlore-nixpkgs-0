@@ -1,15 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] obs-studio-plugins: inherit platforms from obs-studio.meta
-Date: Sat, 13 Sep 2025 09:35:35 +0000
-Message-ID: <441672.c3287922461@nixpkgs.nixlore.dev>
-In-Reply-To: <441672@nixpkgs.nixlore.dev>
-References: <441672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iredis: 1.15.1 -> 1.15.2
+Date: Sat, 13 Sep 2025 09:35:40 +0000
+Message-ID: <441881.r3220132675@nixpkgs.nixlore.dev>
+In-Reply-To: <441881@nixpkgs.nixlore.dev>
+References: <441881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441672#issuecomment-3287922461
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441881#pullrequestreview-3220132675
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[![LGTMeow](https://lgtm-images.lgtmeow.com/2025/09/07/14/949255e6-aaab-4652-8836-d810ed16566c.webp)](https://lgtmeow.com)
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
