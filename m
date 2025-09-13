@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ld64: fix build with LLVM 21
-Date: Sat, 13 Sep 2025 19:26:44 +0000
-Message-ID: <430774.rc2346910241@nixpkgs.nixlore.dev>
-In-Reply-To: <430774.patch.e5a3365b4698@nixpkgs.nixlore.dev>
-References: <430774@nixpkgs.nixlore.dev> <430774.patch.e5a3365b4698@nixpkgs.nixlore.dev>
+Date: Sat, 13 Sep 2025 19:46:48 +0000
+Message-ID: <430774.rc2346920010@nixpkgs.nixlore.dev>
+In-Reply-To: <430774.rc2346910241@nixpkgs.nixlore.dev>
+References: <430774@nixpkgs.nixlore.dev> <430774.rc2346910241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430774#discussion_r2346910241
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430774#discussion_r2346920010
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++        'targetparser',
 > ++        'textapi',
 
-Was this a case-sensitivity issue?
+IIRC, surprisingly, no. These seem to be the canonical names for `llvm-config(1)`. It worked with LLVM 19.
