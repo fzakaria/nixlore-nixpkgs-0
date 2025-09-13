@@ -1,27 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mignon-icon-theme: init at 2025-09-22
-Date: Sat, 13 Sep 2025 07:06:04 +0000
-Message-ID: <442500.rc2345974525@nixpkgs.nixlore.dev>
-In-Reply-To: <442500.patch.ebce2492bde7@nixpkgs.nixlore.dev>
-References: <442500@nixpkgs.nixlore.dev> <442500.patch.ebce2492bde7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: 30.0.14 -> 30.0.15, 31.0.8 -> 31.0.9
+Date: Sat, 13 Sep 2025 07:06:24 +0000
+Message-ID: <442416.r3219779494@nixpkgs.nixlore.dev>
+In-Reply-To: <442416@nixpkgs.nixlore.dev>
+References: <442416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442500#discussion_r2345974525
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442416#pullrequestreview-3219779494
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mignon-icon-theme/package.nix b/pkgs/by-name/mi/mignon-icon-theme/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    gtk3
-> +    mint-y-icons
-> +    hicolor-icon-theme
-> +    adwaita-icon-theme
-> +    kdePackages.breeze-icons
-> +  ];
+Approved.
 
-cc @NixOS/gnome and @NixOS/freedesktop on whether these are needed
+31.0.9 working
+
+Reviewed-by: bachp <bachp@users.noreply.github.com>
