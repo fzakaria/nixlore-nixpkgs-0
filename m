@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcap-cli: 0.0.54 -> 0.0.55
-Date: Sat, 13 Sep 2025 10:47:10 +0000
-Message-ID: <442336.merged.1757760430@nixpkgs.nixlore.dev>
-In-Reply-To: <442336@nixpkgs.nixlore.dev>
-References: <442336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.21.3 -> 0.21.4
+Date: Sat, 13 Sep 2025 10:47:27 +0000
+Message-ID: <442284.merged.1757760447@nixpkgs.nixlore.dev>
+In-Reply-To: <442284@nixpkgs.nixlore.dev>
+References: <442284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442284
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f3c86e15fd3ecb62378ca23eb8c698b97f3392d.
+Merged into master as 13b427967f1c81ff1342229e12f4ff8f37f83371.
