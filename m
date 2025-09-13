@@ -1,17 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigil: 2.6.0 -> 2.6.2
-Date: Sat, 13 Sep 2025 05:52:47 +0000
-Message-ID: <442531.r3219615662@nixpkgs.nixlore.dev>
-In-Reply-To: <442531@nixpkgs.nixlore.dev>
-References: <442531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tbb_2022: 2022.1.0 -> 2022.2.0, clean up, fix macOS; tbb_2021: drop
+Date: Sat, 13 Sep 2025 06:07:09 +0000
+Message-ID: <442554.c3287642201@nixpkgs.nixlore.dev>
+In-Reply-To: <442554@nixpkgs.nixlore.dev>
+References: <442554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442531#pullrequestreview-3219615662
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442554#issuecomment-3287642201
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Not sure why it didn’t cc maintainers.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+cc @silvanshade @thoughtpolice @hesiod
