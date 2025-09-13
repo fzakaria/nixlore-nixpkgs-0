@@ -1,15 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ncclient: 0.6.19 -> 0.7.0
-Date: Sat, 13 Sep 2025 22:30:26 +0000
-Message-ID: <440591.c3288908375@nixpkgs.nixlore.dev>
-In-Reply-To: <440591@nixpkgs.nixlore.dev>
-References: <440591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ostui: init at 1.0.4
+Date: Sat, 13 Sep 2025 22:48:12 +0000
+Message-ID: <440684.c3288922861@nixpkgs.nixlore.dev>
+In-Reply-To: <440684@nixpkgs.nixlore.dev>
+References: <440684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440591#issuecomment-3288908375
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#issuecomment-3288922861
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SandaruKasa
+IIRC graphical tests don’t work on Hydra, either, since it builds in a headless SSH environment.
