@@ -1,46 +1,55 @@
-From: "James Brink" <brink.james@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nxv: 0.7.3 -> 0.7.5
-Date: Fri, 11 Dec 2026 08:03:34 +0000
-Message-ID: <600672.patch.a3f34cba1c35@nixpkgs.nixlore.dev>
-In-Reply-To: <600672@nixpkgs.nixlore.dev>
-References: <600672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bind: 9.20.12 -> 9.20.13
+Date: Sat, 13 Sep 2025 05:52:10 +0000
+Message-ID: <442556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600672/commits/a3f34cba1c35e8bc6bad272d1e771e7bf27938a1
-X-GitHub-Login: jamesbrink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442556
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/utensils/nxv/compare/v0.7.3...v0.7.5
-Changelog: https://github.com/utensils/nxv/blob/v0.7.5/CHANGELOG.md
+Changes: https://bind9.readthedocs.io/en/v9.20.13/changelog.html
 
-Assisted-by: Antigravity
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/nx/nxv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nx/nxv/package.nix b/pkgs/by-name/nx/nxv/package.nix
-index 642a2ccdb048..55c9b6be4978 100644
---- a/pkgs/by-name/nx/nxv/package.nix
-+++ b/pkgs/by-name/nx/nxv/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nxv";
--  version = "0.7.3";
-+  version = "0.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "utensils";
-     repo = "nxv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PJs+qvzLKBa3b5a4ZWGU02BVAqyoZj3+mhphBTSmpS0=";
-+    hash = "sha256-+OEklzTw5dCPyk0qFSih2qs18mpqe72RsGN6XfBUTsY=";
-   };
- 
--  cargoHash = "sha256-2nZpwkaVedkH3dHkaB/QSTthylwMw6S08JhgiZaBX7M=";
-+  cargoHash = "sha256-HpK1nyfPsOPD3Bh9Yvrp0p2OlJw9qRin3SQEyFIoSrc=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442556
+base-commit: 00f6e6149a65a99547967de4110f5b21e16e9ece
