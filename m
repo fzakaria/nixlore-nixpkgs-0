@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-readers-weather: 0.4.0 -> 0.4.1
-Date: Sat, 13 Sep 2025 03:56:05 +0000
-Message-ID: <442542.patch.6ad8b0d46e02@nixpkgs.nixlore.dev>
-In-Reply-To: <442542@nixpkgs.nixlore.dev>
-References: <442542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.0.6 -> 0.0.11
+Date: Sat, 13 Sep 2025 04:04:32 +0000
+Message-ID: <442446.rc2345873830@nixpkgs.nixlore.dev>
+In-Reply-To: <442446.patch.3289fc5ed888@nixpkgs.nixlore.dev>
+References: <442446@nixpkgs.nixlore.dev> <442446.patch.3289fc5ed888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442542/commits/6ad8b0d46e0267682cb9301eb626d7c08ffc7039
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442446#discussion_r2345873830
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-readers-weather/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
+> @@ -2,25 +2,37 @@
+> [...]
+> +
+> +  npmDepsHash = "sha256-tI8s3e3UXE+wV81ctuRsJb3ewL67+a+d9R5TnV99wz4=";
+> +
+> +  nativeBuildInputs = [
+> +    jq
+> +  ];
+> +
+> +  preConfigure = ''
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-weather/default.nix b/pkgs/development/python-modules/llama-index-readers-weather/default.nix
-index 16d821e901c8..32183a5b415d 100644
---- a/pkgs/development/python-modules/llama-index-readers-weather/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-weather/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-readers-weather";
--  version = "0.4.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_readers_weather";
-     inherit version;
--    hash = "sha256-qgrHlJXOKWY5UnB2lZAJun3xA9sxn5+ZNNI6+aDnE98=";
-+    hash = "sha256-fprFX75y50RzJA4SlMfgAeXOO88QbY9UT17Y8oIwdUk=";
-   };
- 
-   build-system = [ hatchling ];
+Thanks for the update! From the build logs it’s clear that node-pty fails to compile on Darwin with Node.js 22, so removing it from package.json does seem necessary.
+However, with the current approach the package still doesn’t build successfully on Darwin. It looks like further adjustments are needed to make the Darwin build work.
+Unfortunately I don’t have a Darwin machine to debug this myself, so someone with access may need to investigate the remaining build issues.
