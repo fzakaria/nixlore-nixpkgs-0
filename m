@@ -1,43 +1,39 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ente-desktop: bump to electron_37
-Date: Sat, 13 Sep 2025 12:12:50 +0000
-Message-ID: <442605.patch.586de32ddc24@nixpkgs.nixlore.dev>
-In-Reply-To: <442605@nixpkgs.nixlore.dev>
-References: <442605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {maintainers/team-list,nixos/all-tests}: keep-sorted
+Date: Sat, 13 Sep 2025 12:23:15 +0000
+Message-ID: <442606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442605/commits/586de32ddc246630afb27dc9855ddc4430e1dbf8
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442606
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This matches the upstream, we just forgot to update it
+Hey team, where should my new test go?
 
-https://github.com/ente-io/ente/blob/photosd-v1.7.14/desktop/package.json#L51
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/en/ente-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/en/ente-desktop/package.nix b/pkgs/by-name/en/ente-desktop/package.nix
-index 3d0eef9ea368..06e57581f319 100644
---- a/pkgs/by-name/en/ente-desktop/package.nix
-+++ b/pkgs/by-name/en/ente-desktop/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   fetchYarnDeps,
-   nodejs,
--  electron_35,
-+  electron_37,
-   yarnConfigHook,
-   copyDesktopItems,
-   vips,
-@@ -15,7 +15,7 @@
-   imagemagick,
- }:
- let
--  electron = electron_35;
-+  electron = electron_37;
- in
- 
- stdenv.mkDerivation (finalAttrs: {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442606
+base-commit: 4245f7c2105089b9475ad2dee6cfe264c91f9c69
