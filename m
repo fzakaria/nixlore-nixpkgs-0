@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman-tui: 1.7.0 -> 1.8.0
-Date: Sat, 13 Sep 2025 13:09:49 +0000
-Message-ID: <442619.patch.f08aa19be0a8@nixpkgs.nixlore.dev>
-In-Reply-To: <442619@nixpkgs.nixlore.dev>
-References: <442619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Drop POWER ELF ABI auto-detect patch
+Date: Sat, 13 Sep 2025 13:11:57 +0000
+Message-ID: <442608.c3288342964@nixpkgs.nixlore.dev>
+In-Reply-To: <442608@nixpkgs.nixlore.dev>
+References: <442608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442619/commits/f08aa19be0a8bb0e2cfa63b9fc94d4cb3877d19e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442608#issuecomment-3288342964
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/podman-tui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/po/podman-tui/package.nix b/pkgs/by-name/po/podman-tui/package.nix
-index f1bc004dba45..3e1aaee4f350 100644
---- a/pkgs/by-name/po/podman-tui/package.nix
-+++ b/pkgs/by-name/po/podman-tui/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "podman-tui";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WNaHpr5Ujq2xiA0LJV7KHRT3qGHojYex4LZhiFTGusk=";
-+    hash = "sha256-lTgILCaisnCXMnNL6DSGIszJBC3GiPStZzol3dCm/7s=";
-   };
- 
-   vendorHash = null;
+I can't even get to systemd, `libcap` fails before it
