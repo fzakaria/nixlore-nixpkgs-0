@@ -1,27 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
-Date: Fri, 12 Sep 2025 19:52:31 +0000
-Message-ID: <440251.rc2345293464@nixpkgs.nixlore.dev>
-In-Reply-To: <440251.rc2342483176@nixpkgs.nixlore.dev>
-References: <440251@nixpkgs.nixlore.dev> <440251.rc2342483176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbw: add optional nushell, powershell, elvish and fig completions
+Date: Sat, 13 Sep 2025 06:36:48 +0000
+Message-ID: <440124.c3287675591@nixpkgs.nixlore.dev>
+In-Reply-To: <440124@nixpkgs.nixlore.dev>
+References: <440124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#discussion_r2345293464
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440124#issuecomment-3287675591
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
-> @@ -166,8 +282,63 @@ in
-> [...]
-> +                if [ "$oldHash" != "$newHash" ]; then
-> +                  echo "TPM udev rules changed, triggering udev"
-> +                  for i in $(seq 0 9); do
-> +                    if [ -e /dev/tpm$i ]; then
-> +                      ${config.systemd.package}/bin/udevadm trigger --name-match=tpm$i --action=change
-> +                      ${config.systemd.package}/bin/udevadm trigger --name-match=tpmrm$i --action=change
-> +                    fi
-> +                  done
+> I would recommend not adding the powershell, elvish, and fig bindings until `installShellCompletions` support them. Otherwise there isn't really a point to having them. They will be in the derivation output, but no one will use them unless they really care to manually configure them.
 
-That looks _great_.
+Sure
