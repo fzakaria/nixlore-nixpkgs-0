@@ -1,21 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: option to trigger nix-gc.service from nixos-upgrade.service
-Date: Fri, 12 Sep 2025 14:27:30 +0000
-Message-ID: <431363.c3285510175@nixpkgs.nixlore.dev>
-In-Reply-To: <431363@nixpkgs.nixlore.dev>
-References: <431363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] fmt: fmt_10 -> fmt_11
+Date: Sat, 13 Sep 2025 02:14:14 +0000
+Message-ID: <431227.r3219284738@nixpkgs.nixlore.dev>
+In-Reply-To: <431227@nixpkgs.nixlore.dev>
+References: <431227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431363#issuecomment-3285510175
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431227#pullrequestreview-3219284738
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Cal-Nine you could workaround via:
+Approved.
 
-```nix
-systemd.services.nixos-upgrade.unitConfig.OnSuccess = "nix-gc.service";
-```
-
-not sure if the provided MR will be merged.
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
