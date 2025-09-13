@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lego: 4.25.2 -> 4.26.0
-Date: Sat, 13 Sep 2025 14:34:21 +0000
-Message-ID: <442636.patch.bc71c9782df9@nixpkgs.nixlore.dev>
-In-Reply-To: <442636@nixpkgs.nixlore.dev>
-References: <442636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.hnix-store-{core,remote}: restrict to < 0.7
+Date: Sat, 13 Sep 2025 14:40:17 +0000
+Message-ID: <442633.c3288475153@nixpkgs.nixlore.dev>
+In-Reply-To: <442633@nixpkgs.nixlore.dev>
+References: <442633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442636/commits/bc71c9782df956f521dbd8e6531e2cb352d590f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442633#issuecomment-3288475153
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lego/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/lego/package.nix b/pkgs/by-name/le/lego/package.nix
-index 6d336e783a38..bf4b2409359d 100644
---- a/pkgs/by-name/le/lego/package.nix
-+++ b/pkgs/by-name/le/lego/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "lego";
--  version = "4.25.2";
-+  version = "4.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "go-acme";
-     repo = "lego";
-     tag = "v${version}";
--    hash = "sha256-VAYptzJYyo6o5MPq0DB8+VrhqzwJSPwZK6BuaXOn8VM=";
-+    hash = "sha256-wSTymGprdoXxBRlGDapF5H8SMbBRTI24PMgakGetABI=";
-   };
- 
--  vendorHash = "sha256-8135PtcC98XxbdQnF58sglAgZUkuBA+A3bSxK0+tQ9U=";
-+  vendorHash = "sha256-BdOS4BNWtonLoZO4YA85VdB6MRbMqoO8MGb4XNEwfCk=";
- 
-   doCheck = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442633`
+Commit: `61bbf38ff85810f93b2c4c2dc161807c04577e1e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- cachix (cachix.bin, cachix.doc)
+- devenv
+- dhall-nix
+- dhall-nixpkgs
+- haskell.package-list
+- haskellPackages.cachix
+- haskellPackages.cachix.bin
+- haskellPackages.cachix.doc
+- haskellPackages.dhall-nix
+- haskellPackages.dhall-nix.doc
+- haskellPackages.dhall-nixpkgs
+- haskellPackages.dhall-nixpkgs.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- haskellPackages.hnix
+- haskellPackages.hnix-store-core
+- haskellPackages.hnix-store-core.doc
+- haskellPackages.hnix-store-remote
+- haskellPackages.hnix-store-remote.doc
+- haskellPackages.hnix.doc
+- haskellPackages.update-nix-fetchgit
+- haskellPackages.update-nix-fetchgit.doc
+- hci
+- hercules-ci-agent
+- omnix
+- tests.dhall.generateDhallDirectoryPackage
+- update-nix-fetchgit
