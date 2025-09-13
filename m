@@ -1,27 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettier: Use `wrapProgram` for plugins
-Date: Sat, 13 Sep 2025 10:44:39 +0000
-Message-ID: <442463.rc2346357873@nixpkgs.nixlore.dev>
-In-Reply-To: <442463.patch.6236e8b1d158@nixpkgs.nixlore.dev>
-References: <442463@nixpkgs.nixlore.dev> <442463.patch.6236e8b1d158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-ollama: 0.13.0 -> 0.14.0
+Date: Sat, 13 Sep 2025 10:45:45 +0000
+Message-ID: <442502.r3220286414@nixpkgs.nixlore.dev>
+In-Reply-To: <442502@nixpkgs.nixlore.dev>
+References: <442502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442463#discussion_r2346357873
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442502#pullrequestreview-3220286414
+X-GitHub-Login: ThanePatrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
-> @@ -6,7 +40,119 @@
-> [...]
-> +
-> +      recAtterByPath =
-> +        addresses: default: attrs:
-> +        if builtins.length addresses == 0 then
-> +          default
-> +        else
-> +          let
-> +            addressesNext = builtins.head addresses;
+Approved.
 
-This should probably be singular, since it always gets a single entry.
+Reviewed-by: ThanePatrol <ThanePatrol@users.noreply.github.com>
