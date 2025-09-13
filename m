@@ -1,8 +1,8 @@
 From: "azizsayfiddin" <azizsayfiddin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: doas integration
-Date: Sat, 13 Sep 2025 10:40:50 +0000
-Message-ID: <442586.closed.1757760050@nixpkgs.nixlore.dev>
+Date: Sat, 13 Sep 2025 10:47:36 +0000
+Message-ID: <442586.reopened.1757760456@nixpkgs.nixlore.dev>
 In-Reply-To: <442586@nixpkgs.nixlore.dev>
 References: <442586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
