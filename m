@@ -1,17 +1,19 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lixPackageSets.lix=5F2=5F93.lix:_restore_lowdow?= =?utf-8?q?n_=E2=89=A5_1.4_patch?=
-Date: Sat, 13 Sep 2025 13:37:56 +0000
-Message-ID: <442624.r3220769720@nixpkgs.nixlore.dev>
-In-Reply-To: <442624@nixpkgs.nixlore.dev>
-References: <442624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] fish: 4.0.2 -> 4.0.6
+Date: Sat, 13 Sep 2025 13:38:01 +0000
+Message-ID: <442617.c3288370452@nixpkgs.nixlore.dev>
+In-Reply-To: <442617@nixpkgs.nixlore.dev>
+References: <442617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442624#pullrequestreview-3220769720
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442617#issuecomment-3288370452
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah, it's a sandbox issue.
 
-Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>
+```
+error: derivation '/nix/store/g0vxzw8ikzdbz2rpgbj8sxfyyn220cq9-fish-4.0.6.drv' specifies a sandbox profile, but this is only allowed when 'sandbox' is 'relaxed'
+```
