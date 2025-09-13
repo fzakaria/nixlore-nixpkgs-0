@@ -1,32 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] tbb_2022: 2022.1.0 -> 2022.2.0, clean up, fix macOS; tbb_2021: drop
-Date: Sat, 13 Sep 2025 19:01:30 +0000
-Message-ID: <442554.c3288738840@nixpkgs.nixlore.dev>
-In-Reply-To: <442554@nixpkgs.nixlore.dev>
-References: <442554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.0.6 -> 0.0.11
+Date: Sat, 13 Sep 2025 19:09:43 +0000
+Message-ID: <442446.c3288744791@nixpkgs.nixlore.dev>
+In-Reply-To: <442446@nixpkgs.nixlore.dev>
+References: <442446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442554#issuecomment-3288738840
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442446#issuecomment-3288744791
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`aarch64-darwin` regressions:
-
-```
-✔  create-builder  2025-09-13  https://hydra.nixos.org/build/307576303
-✔  create-builder  2025-09-13  https://hydra.nixos.org/build/307576302
-✔  libnixxml-unstable-2020-06-25  2025-09-12  https://hydra.nixos.org/build/307544886
-✔  nixpkgs-manual  2025-09-12  https://hydra.nixos.org/build/307545245
-✔  nixtract-0.3.0  2025-09-12  https://hydra.nixos.org/build/307545241
-✔  python3.12-inequality-1.1.2  2025-09-12  https://hydra.nixos.org/build/307545584
-✔  python3.12-mapclassify-2.10.0  2025-09-12  https://hydra.nixos.org/build/307545731
-✔  python3.12-momepy-0.10.0  2025-09-12  https://hydra.nixos.org/build/307545743
-✔  python3.13-inequality-1.1.2  2025-09-12  https://hydra.nixos.org/build/307546168
-✔  python3.13-mapclassify-2.10.0  2025-09-12  https://hydra.nixos.org/build/307546307
-✔  python3.13-momepy-0.10.0  2025-09-12  https://hydra.nixos.org/build/307546324
-✔  sbomnix-1.7.3  2025-09-12  https://hydra.nixos.org/build/307546687
-```
-
-I omitted `darwin.linux-builder` since it requires doing Linux builds. Other failures look like test flakiness/sandbox issues/etc.
+I can't replicate the error locally and I don't understand why `jq` input added to `nativeBuildInputs` isn't available during `postPatch`. Also ofBorg seems to build the package successfully, at least on Linux
