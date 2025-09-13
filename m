@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.cross.sanity: fix eval
-Date: Sat, 13 Sep 2025 13:23:29 +0000
-Message-ID: <442620.merged.1757769809@nixpkgs.nixlore.dev>
-In-Reply-To: <442620@nixpkgs.nixlore.dev>
-References: <442620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tests.cross.sanity: fix eval
+Date: Sat, 13 Sep 2025 13:24:15 +0000
+Message-ID: <442622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442620
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f1432a04238491d6c524ce6e82d7abce8b91ced.
+Bot-based backport to `release-25.05`, triggered by a label in #442620.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442622
+base-commit: 04049c9e8ee22c65110f0f7c446648ee2b38b747
