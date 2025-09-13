@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python310Packages.pytest-asyncio
-Date: Sat, 13 Sep 2025 17:36:05 +0000
-Message-ID: <441146.closed.1757784965@nixpkgs.nixlore.dev>
-In-Reply-To: <441146@nixpkgs.nixlore.dev>
-References: <441146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lxd: remove packages and modules
+Date: Sat, 13 Sep 2025 19:17:04 +0000
+Message-ID: <441370.r3221268262@nixpkgs.nixlore.dev>
+In-Reply-To: <441370@nixpkgs.nixlore.dev>
+References: <441370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441146
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441370#pullrequestreview-3221268262
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
