@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.typing-booster-unwrapped: 2.27.72 -> 2.27.73
-Date: Sat, 13 Sep 2025 20:58:51 +0000
-Message-ID: <439649.merged.1757797131@nixpkgs.nixlore.dev>
-In-Reply-To: <439649@nixpkgs.nixlore.dev>
-References: <439649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xarchiver: 0.5.4.25 -> 0.5.4.26
+Date: Sat, 13 Sep 2025 22:15:29 +0000
+Message-ID: <439855.merged.1757801729@nixpkgs.nixlore.dev>
+In-Reply-To: <439855@nixpkgs.nixlore.dev>
+References: <439855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439649
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439855
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 329f957e931ad41d705f95a8148605d71d165da8.
+Merged into master as 9c68652a7481e2c0a351946f83b0d991fc02803f.
