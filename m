@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdbm: 1.25 -> 1.26
-Date: Sat, 13 Sep 2025 12:12:15 +0000
-Message-ID: <432586.merged.1757765535@nixpkgs.nixlore.dev>
-In-Reply-To: <432586@nixpkgs.nixlore.dev>
-References: <432586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alvr: don't build xtask
+Date: Sat, 13 Sep 2025 17:59:37 +0000
+Message-ID: <432830.c3288688822@nixpkgs.nixlore.dev>
+In-Reply-To: <432830@nixpkgs.nixlore.dev>
+References: <432830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432586
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432830#issuecomment-3288688822
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 26a846eb7e341987c7cb44587cc302a4735b19a5.
+They’re never fixing ofborg are them
