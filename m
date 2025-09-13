@@ -1,17 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: XDG Base Directory Specification environment variables
-Date: Sat, 13 Sep 2025 08:06:10 +0000
-Message-ID: <432111.r3219873712@nixpkgs.nixlore.dev>
-In-Reply-To: <432111@nixpkgs.nixlore.dev>
-References: <432111@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fastcov
+Date: Sat, 13 Sep 2025 09:52:20 +0000
+Message-ID: <432152.c3287975749@nixpkgs.nixlore.dev>
+In-Reply-To: <432152@nixpkgs.nixlore.dev>
+References: <432152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#pullrequestreview-3219873712
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432152#issuecomment-3287975749
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Changed default from true to lib.versionAtLeast config.system.stateVersion "25.11"
-
-This may be a good start, but I think it would also be wise to add this change to the release notes as well, just so people will know that this behavior was added.
+https://github.com/user-attachments/assets/98698aff-1822-41dd-ad59-62b06fbdb640
