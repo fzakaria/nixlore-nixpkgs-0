@@ -1,15 +1,27 @@
-From: "tjenkinson" <tjenkinson@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_10: 10.15.1 -> 10.17.0
-Date: Sat, 13 Sep 2025 13:21:18 +0000
-Message-ID: <442505.c3288353899@nixpkgs.nixlore.dev>
-In-Reply-To: <442505@nixpkgs.nixlore.dev>
-References: <442505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] theia-ide: init at 1.64.100
+Date: Sat, 13 Sep 2025 13:29:26 +0000
+Message-ID: <442375.rc2346635384@nixpkgs.nixlore.dev>
+In-Reply-To: <442375.patch.c1501bf68904@nixpkgs.nixlore.dev>
+References: <442375@nixpkgs.nixlore.dev> <442375.patch.c1501bf68904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442505#issuecomment-3288353899
-X-GitHub-Login: tjenkinson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442375#discussion_r2346635384
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird have you tried `deploy` recently? https://github.com/pnpm/pnpm/issues/5315#issuecomment-3288353034
+> diff --git a/pkgs/by-name/th/theia-ide/package.nix b/pkgs/by-name/th/theia-ide/package.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +      cp -vr plugins $out
+> +
+> +      runHook postInstall
+> +    '';
+> +
+> +    dontPatchShebangs = true;
+> +
+> +    outputHash = "sha256-14+V7DREcDuLJl+Z/a2BUE8jNdIPvFgNLgq5/Pz7Rzw=";
+
+Most likely, this hash differs on darwin because natives are downloaded like a jdk and `jdtls`.
