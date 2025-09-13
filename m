@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefoxpwa: 2.15.0 -> 2.16.0
-Date: Sat, 13 Sep 2025 20:21:20 +0000
-Message-ID: <442729.patch.d57afbaaa13f@nixpkgs.nixlore.dev>
-In-Reply-To: <442729@nixpkgs.nixlore.dev>
-References: <442729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: 2.20250504.0 -> 2.20250913.0
+Date: Sat, 13 Sep 2025 20:23:58 +0000
+Message-ID: <442696.c3288806421@nixpkgs.nixlore.dev>
+In-Reply-To: <442696@nixpkgs.nixlore.dev>
+References: <442696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442729/commits/d57afbaaa13f80a83348419d967b97031c6fd2c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442696#issuecomment-3288806421
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefoxpwa/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/firefoxpwa/package.nix b/pkgs/by-name/fi/firefoxpwa/package.nix
-index f66a9eef39f0..1a4e71e9411a 100644
---- a/pkgs/by-name/fi/firefoxpwa/package.nix
-+++ b/pkgs/by-name/fi/firefoxpwa/package.nix
-@@ -29,19 +29,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "firefoxpwa";
--  version = "2.15.0";
-+  version = "2.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "filips123";
-     repo = "PWAsForFirefox";
-     rev = "v${version}";
--    hash = "sha256-UqgPAGDekM9bKx4kNH+IuB31ML/Jn4E6g86suVESRRU=";
-+    hash = "sha256-kFhnlWiNCbs0arJfQRRWubnIrdXKrwyJNLAN1KlDHoc=";
-   };
- 
-   sourceRoot = "${src.name}/native";
-   buildFeatures = [ "immutable-runtime" ];
- 
--  cargoHash = "sha256-7v+Ohll8k3YHKYoQZIWvV+YLHT62ygFb0kPEIXh0jP4=";
-+  cargoHash = "sha256-3o/Ub452PbiicmgyW6z9BP2PaECfFYN+Tx24/Go2N2M=";
- 
-   preConfigure = ''
-     sed -i 's;version = "0.0.0";version = "${version}";' Cargo.toml
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442696`
+Commit: [`69d7b7e8fe44dc99481d5dfecd5f82b5825d4ddd`](https://github.com/NixOS/nixpkgs/commit/69d7b7e8fe44dc99481d5dfecd5f82b5825d4ddd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69d7b7e8fe44dc99481d5dfecd5f82b5825d4ddd..pull/442696/head))
+Merge: [`d77852d11bbebecaf7a07db9a763a0e34f6c1412`](https://github.com/NixOS/nixpkgs/commit/d77852d11bbebecaf7a07db9a763a0e34f6c1412)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17701440351
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- invidious
