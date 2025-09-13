@@ -1,21 +1,30 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sarasa-gothic: 1.0.32 -> 1.0.33
-Date: Sat, 13 Sep 2025 13:58:22 +0000
-Message-ID: <442625.r3220816775@nixpkgs.nixlore.dev>
-In-Reply-To: <442625@nixpkgs.nixlore.dev>
-References: <442625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pluginval: init at 1.0.4
+Date: Sat, 13 Sep 2025 13:58:54 +0000
+Message-ID: <442616.rc2346683506@nixpkgs.nixlore.dev>
+In-Reply-To: <442616.rc2346585482@nixpkgs.nixlore.dev>
+References: <442616@nixpkgs.nixlore.dev> <442616.rc2346585482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442625#pullrequestreview-3220816775
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442616#discussion_r2346683506
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pl/pluginval/package.nix b/pkgs/by-name/pl/pluginval/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    libepoxy
+> +    libXtst
+> +    sqlite
+> +    ladspaH
+> +  ];
+> +  cmakeFlags = [
+> +    "-DCMAKE_BUILD_TYPE=Debug"
+> +  ];
 
-Font renders fine through `gnome-font-viewer`.
+I got a reply in a chat:
+> I'd say definitely ignore that warning and follow the specific pluginval advice. Makes more sense to have pluginval in debug
 
-https://github.com/user-attachments/assets/3ebe2b92-c084-4be7-8e40-cfecbe9cd4cc
-
-Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>
+So I guess I'll leave it like this until someone tells us otherwise.
