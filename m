@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mignon-icon-theme: init at 2025-09-22
-Date: Sat, 13 Sep 2025 16:37:12 +0000
-Message-ID: <442500.rc2346828424@nixpkgs.nixlore.dev>
-In-Reply-To: <442500.rc2345962627@nixpkgs.nixlore.dev>
-References: <442500@nixpkgs.nixlore.dev> <442500.rc2345962627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tbb_2022: 2022.1.0 -> 2022.2.0, clean up, fix macOS; tbb_2021: drop
+Date: Sat, 13 Sep 2025 16:46:20 +0000
+Message-ID: <442554.c3288621598@nixpkgs.nixlore.dev>
+In-Reply-To: <442554@nixpkgs.nixlore.dev>
+References: <442554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442500#discussion_r2346828424
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442554#issuecomment-3288621598
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mignon-icon-theme/package.nix b/pkgs/by-name/mi/mignon-icon-theme/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    hicolor-icon-theme
-> +    adwaita-icon-theme
-> +    kdePackages.breeze-icons
-> +  ];
-> +
-> +  dontBuild = true;
-> +  dontDropIconThemeCache = true;
-> +  dontWrapQtApps = true;
-
-oke, fair enough
+This looks really nice. Thanks for investigating and fixing the macOS issues.
