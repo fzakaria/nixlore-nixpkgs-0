@@ -1,47 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deck: 1.47.0 -> 1.51.0
-Date: Sat, 13 Sep 2025 07:36:56 +0000
-Message-ID: <442562.patch.7c38a92e8631@nixpkgs.nixlore.dev>
-In-Reply-To: <442562@nixpkgs.nixlore.dev>
-References: <442562@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_discourse_3.4.7_=E2=86=92_3.5.1?=
+Date: Sat, 13 Sep 2025 07:39:27 +0000
+Message-ID: <442563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442562/commits/7c38a92e863108d6ce67f3c46d37873bea3c7c08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442563
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/de/deck/package.nix b/pkgs/by-name/de/deck/package.nix
-index 48b7c92f5a30..bfcb23b67c28 100644
---- a/pkgs/by-name/de/deck/package.nix
-+++ b/pkgs/by-name/de/deck/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "deck";
--  version = "1.47.0";
-+  version = "1.51.0";
- 
-   src = fetchFromGitHub {
-     owner = "Kong";
-     repo = "deck";
-     tag = "v${version}";
--    hash = "sha256-k/cAybKJq/s5PcEMjT92dZlue9XpEeeHwICHk8ex3G8=";
-+    hash = "sha256-N9vF51GdaWjILLHUSNPh7E490lorgO0xN6Np5AEkz4Y=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -27,7 +27,7 @@ buildGoModule rec {
-   ];
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-nKKCz7T6HLCBwQjPV/kpzgtR8yNiZS/Ta0H1DlKaLk8=";
-+  vendorHash = "sha256-G2mRj1IQi8hxVfqpc5JeSyAb3ADlcmCNNZPJGwefx1k=";
- 
-   postInstall = ''
-     installShellCompletion --cmd deck \
+- Unstable (25.11)
+
+### Package name
+
+discourse
+
+### Upstream version
+
+3.5.1
+
+### Nixpkgs version
+
+3.4.7
+
+### Changelog
+
+https://meta.discourse.org/t/3-5-0-major-release/379212
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@talyz
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/442563
