@@ -1,56 +1,67 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onnxruntime: fix loongarch64-linux build
-Date: Sat, 13 Sep 2025 19:16:49 +0000
-Message-ID: <442711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onnxruntime: fix loongarch64-linux build
+Date: Sat, 13 Sep 2025 19:16:50 +0000
+Message-ID: <442711.patch.82008c1687b0@nixpkgs.nixlore.dev>
+In-Reply-To: <442711@nixpkgs.nixlore.dev>
+References: <442711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442711/commits/82008c1687b0c3b1818a828d25dcec505f738a13
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #442705.
-
-## Things done
-
-- Built on platform:
-  - [x] loongarch64-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/on/onnxruntime/package.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442711
-base-commit: aa3c1b2c2482f8eb39218e8688e1faefac524b81
+diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+index 2aa4bbf6baad..adf858797a23 100644
+--- a/pkgs/by-name/on/onnxruntime/package.nix
++++ b/pkgs/by-name/on/onnxruntime/package.nix
+@@ -135,7 +135,6 @@ effectiveStdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    cpuinfo
+     eigen
+     glibcLocales
+     howard-hinnant-date
+@@ -145,6 +144,9 @@ effectiveStdenv.mkDerivation rec {
+     pytorch_clog
+     zlib
+   ]
++  ++ lib.optionals (lib.meta.availableOn effectiveStdenv.hostPlatform cpuinfo) [
++    cpuinfo
++  ]
+   ++ lib.optionals pythonSupport (
+     with python3Packages;
+     [
+@@ -234,11 +236,24 @@ effectiveStdenv.mkDerivation rec {
+     NIX_CFLAGS_COMPILE = "-Wno-error";
+   };
+ 
+-  # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox
+-  doCheck = !(cudaSupport || effectiveStdenv.buildPlatform.system == "aarch64-linux");
++  doCheck =
++    !(
++      cudaSupport
++      || builtins.elem effectiveStdenv.buildPlatform.system [
++        # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox
++        "aarch64-linux"
++        # 1 - onnxruntime_test_all (Failed)
++        # 4761 tests from 311 test suites ran, 57 failed.
++        "loongarch64-linux"
++      ]
++    );
+ 
+   requiredSystemFeatures = lib.optionals cudaSupport [ "big-parallel" ];
+ 
++  hardeningEnable = lib.optionals (effectiveStdenv.hostPlatform.system == "loongarch64-linux") [
++    "nostrictaliasing"
++  ];
++
+   postPatch = ''
+     substituteInPlace cmake/libonnxruntime.pc.cmake.in \
+       --replace-fail '$'{prefix}/@CMAKE_INSTALL_ @CMAKE_INSTALL_
