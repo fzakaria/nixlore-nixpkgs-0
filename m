@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-datastruct: 1.1.0 -> 2.0.0
-Date: Sat, 13 Sep 2025 16:28:18 +0000
-Message-ID: <437824.c3288600564@nixpkgs.nixlore.dev>
-In-Reply-To: <437824@nixpkgs.nixlore.dev>
-References: <437824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tekumara.typos-vscode: 0.1.41 -> 0.1.43
+Date: Sat, 13 Sep 2025 19:35:17 +0000
+Message-ID: <437966.merged.1757792117@nixpkgs.nixlore.dev>
+In-Reply-To: <437966@nixpkgs.nixlore.dev>
+References: <437966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437824#issuecomment-3288600564
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437966
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mevatron: FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the NixOS org and/or the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.
+Merged into master as 6b9d555ba422d3d810daa6f1dd6bc1eac067f4b2.
