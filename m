@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jakobgetz" <jakobgetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-ibm-models: 3.9.0 -> 3.9.1
-Date: Sat, 13 Sep 2025 02:49:22 +0000
-Message-ID: <440609.r3219306800@nixpkgs.nixlore.dev>
-In-Reply-To: <440609@nixpkgs.nixlore.dev>
-References: <440609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.colorize-pinyin: init at 2.1.1
+Date: Sat, 13 Sep 2025 08:43:05 +0000
+Message-ID: <440688.c3287813633@nixpkgs.nixlore.dev>
+In-Reply-To: <440688@nixpkgs.nixlore.dev>
+References: <440688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440609#pullrequestreview-3219306800
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440688#issuecomment-3287813633
+X-GitHub-Login: jakobgetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+@acid-bong do you think @natsukium is going to merge this at some point? Can I also try pinging the mergers and ask for a merge?
