@@ -1,77 +1,64 @@
 From: "Cobalt" <cobalt@cobalt.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] toml11_4: init
-Date: Sat, 13 Sep 2025 17:28:34 +0000
-Message-ID: <442681.patch.f91e0e959d89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cabinpkg: use toml11_4
+Date: Sat, 13 Sep 2025 17:28:35 +0000
+Message-ID: <442681.patch.7dc8fc1d63f4@nixpkgs.nixlore.dev>
 In-Reply-To: <442681@nixpkgs.nixlore.dev>
 References: <442681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442681/commits/f91e0e959d893a948f9613240c5b94157f48436c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442681/commits/7dc8fc1d63f45fcb43cd920a735933c048df5936
 X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init of toml11 with major version 4. This is a seperate package to keep
-toml11 (with version 3.x) for other dependent packages, like nix and
-lix.
+This replaced the ad-hoc toml11 4.2.0 build with toml11_4 from #442668
 ---
- pkgs/by-name/to/toml11_4/package.nix | 49 ++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/to/toml11_4/package.nix
+ pkgs/by-name/ca/cabinpkg/package.nix | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/to/toml11_4/package.nix b/pkgs/by-name/to/toml11_4/package.nix
-new file mode 100644
-index 000000000000..54b3693023ab
---- /dev/null
-+++ b/pkgs/by-name/to/toml11_4/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "toml11";
-+  version = "4.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ToruNiina";
-+    repo = "toml11";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-NnM+I43UVcd72Y9h+ysAAc7s5gZ78mjVwIMReTJ7G5M=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  cmakeFlags = [ "-DTOML11_BUILD_TOML_TESTS=ON" ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ToruNiina/toml11";
-+    description = "TOML for Modern C++";
-+    longDescription = ''
-+      toml11 is a C++11 (or later) header-only toml parser/encoder depending
-+      only on C++ standard library.
-+
-+      - It complies with the latest TOML language specification.
-+      - It passes all the standard TOML language test cases.
-+      - It supports new features merged into the upcoming TOML version (v1.1.0).
-+      - It provides clear error messages, including the location of the error.
-+      - It parses and retains comments, associating them with corresponding values.
-+      - It maintains formatting information such as hex integers and considers these during serialization.
-+      - It provides exception-less parse function.
-+      - It supports complex type conversions from TOML values.
-+      - It allows customization of the types stored in toml::value.
-+      - It provides some extensions not present in the TOML language standard.
-+    '';
-+    license = licenses.mit;
-+    maintainers = with lib.maintainers; [ cobalt ];
-+    platforms = platforms.unix ++ platforms.windows;
-+  };
-+})
+diff --git a/pkgs/by-name/ca/cabinpkg/package.nix b/pkgs/by-name/ca/cabinpkg/package.nix
+index 31d35851dcf8..906a4e74e04a 100644
+--- a/pkgs/by-name/ca/cabinpkg/package.nix
++++ b/pkgs/by-name/ca/cabinpkg/package.nix
+@@ -6,19 +6,10 @@
+   libgit2,
+   curl,
+   fmt,
++  toml11_4,
+   nlohmann_json,
+   pkg-config,
+ }:
+-
+-let
+-  toml11 = fetchFromGitHub rec {
+-    owner = "ToruNiina";
+-    repo = "toml11";
+-    version = "4.2.0";
+-    tag = "v${version}";
+-    sha256 = "sha256-NUuEgTpq86rDcsQnpG0IsSmgLT0cXhd1y32gT57QPAw=";
+-  };
+-in
+ stdenv.mkDerivation rec {
+   pname = "cabinpkg";
+   version = "0.11.1";
+@@ -40,6 +31,7 @@ stdenv.mkDerivation rec {
+     libgit2
+     fmt
+     tbb_2021
++    toml11_4
+     nlohmann_json
+     curl
+   ];
+@@ -51,11 +43,6 @@ stdenv.mkDerivation rec {
+        --replace-fail "git -C \$@ reset --hard v4.2.0" ":"
+   '';
+ 
+-  preBuild = ''
+-    mkdir -p build/DEPS/
+-    cp -rf ${toml11} build/DEPS/toml11
+-  '';
+-
+   makeFlags = [
+     "RELEASE=1"
+     "COMMIT_HASH="
