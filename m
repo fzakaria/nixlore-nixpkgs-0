@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: 6.6.0 -> 6.8.0
-Date: Sat, 13 Sep 2025 02:38:35 +0000
-Message-ID: <442458.c3287396549@nixpkgs.nixlore.dev>
-In-Reply-To: <442458@nixpkgs.nixlore.dev>
-References: <442458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 14.4.1 -> 15.0.0
+Date: Sat, 13 Sep 2025 02:38:57 +0000
+Message-ID: <442498.c3287396795@nixpkgs.nixlore.dev>
+In-Reply-To: <442498@nixpkgs.nixlore.dev>
+References: <442498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442458#issuecomment-3287396549
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442498#issuecomment-3287396795
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge
