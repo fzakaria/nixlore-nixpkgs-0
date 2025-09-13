@@ -1,150 +1,113 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.datalad-next: 1.5.0 -> 0.unstable-2025-07-04
-Date: Sat, 13 Sep 2025 08:11:42 +0000
-Message-ID: <442567.c3287773337@nixpkgs.nixlore.dev>
-In-Reply-To: <442567@nixpkgs.nixlore.dev>
-References: <442567@nixpkgs.nixlore.dev>
+Subject: nixos/homepage-dashboard: `ping` service property is broken
+Date: Sat, 13 Sep 2025 08:12:52 +0000
+Message-ID: <442569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442567#issuecomment-3287773337
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442569
+X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 442567`
-Commit: `fe7c40ce0a62aed40ddb537b8d69dbaf3719c4aa`
+### Describe the bug
 
----
-### `x86_64-linux`
+Homepage supports an [optional `ping` property for services](https://gethomepage.dev/configs/services/#ping) to check the availability of an external host. Currently, this is broken when using `services.homepage-dashboard`, and always shows the service as down.
 
-  :x: 4 packages failed to build:
+The issue is that `ping` is not available in the `homepage-dashboard` systemd service's path.
 
-- datalad-gooey (python313Packages.datalad-gooey)
-- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
-- python312Packages.datalad-gooey
-- python312Packages.datalad-gooey.dist
+### Steps to reproduce
 
-  :white_check_mark: 4 packages built:
+Here is a configuration snippet that replicates the issue:
+```nix
+{
+  services.homepage-dashboard = {
+    enable = true;
+    services = [
+      {
+        "Google" = [
+          {
+            "Google" = {
+              description = "Google";
+              href = "https://google.com/";
+              ping = "https://google.com/";
+            };
+          }
+        ];
+      }
+    ];
+  };
+}
+```
+Google will show as down even though it's online (see screenshot below).
 
-- python312Packages.datalad-next
-- python312Packages.datalad-next.dist
-- python313Packages.datalad-next
-- python313Packages.datalad-next.dist
+### Expected behaviour
 
----
-### `aarch64-darwin`
+The `ping` element should show the external host as available (assuming it's available).
 
-  :x: 4 packages failed to build:
+### Screenshots
 
-- datalad-gooey (python313Packages.datalad-gooey)
-- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
-- python312Packages.datalad-gooey
-- python312Packages.datalad-gooey.dist
+https://github.com/user-attachments/assets/13e4bac0-e276-479e-8375-272684ee0719
 
-  :white_check_mark: 4 packages built:
+### Relevant log output
+```console
+Sep 13 07:51:41 nixos homepage[13256]: [2025-09-13T07:51:41.637Z] debug: <ping> Error attempting ping: [Error: ping.probe: there was an error while executing the ping program. . Check the path or permissions...]
+```
+### Additional context
 
-- python312Packages.datalad-next
-- python312Packages.datalad-next.dist
-- python313Packages.datalad-next
-- python313Packages.datalad-next.dist
+To get the log above, you have to set the `LOG_LEVEL` environment variable to `debug`, for example:
+```nix
+{
+  systemd.services.homepage-dashboard.serviceConfig.Environment = [
+    "LOG_LEVEL=debug"
+  ];
+}
+```
+I observed this behavior on a NixOS-based server as well as on NixOS on Windows Subsystem for Linux.
 
----
+### System metadata
 
-Error logs: `x86_64-linux`
+(NixOS server)
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.12.34, NixOS, 25.11 (Xantusia), 25.11.20250905.8eb28ad`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/0d4yli91f3ccz1jarw47dvd7nqnj0dj1-nixos/nixos`
 
-datalad-gooey
-<pre>  File "/nix/store/g5f076y19h1z7gbggv0kg3ssm0llqmzy-python3.13-pyproject-hooks-1.2.0/lib/python3.13/site-packages/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
-    return hook(config_settings)
-  File "/nix/store/ybb7fxf4gx0y3yqynh39sr6qhkzp832i-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/build_meta.py", line 331, in get_requires_for_build_wheel
-    return self._get_build_requires(config_settings, requirements=[])
-           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/ybb7fxf4gx0y3yqynh39sr6qhkzp832i-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
-    self.run_setup()
-    ~~~~~~~~~~~~~~^^
-  File "/nix/store/ybb7fxf4gx0y3yqynh39sr6qhkzp832i-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/build_meta.py", line 512, in run_setup
-    super().run_setup(setup_script=setup_script)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/ybb7fxf4gx0y3yqynh39sr6qhkzp832i-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
-    exec(code, locals())
-    ~~~~^^^^^^^^^^^^^^^^
-  File "<string>", line 7, in <module>
-  File "/build/source/_datalad_buildsupport/setup.py", line 16, in <module>
-    from setuptools import Command, DistutilsOptionError
-ImportError: cannot import name 'DistutilsOptionError' from 'setuptools' (/nix/store/ybb7fxf4gx0y3yqynh39sr6qhkzp832i-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/__init__.py)
+(Windows Subsystem for Linux)
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.87.2-microsoft-standard-WSL2, NixOS, 25.11 (Xantusia), 25.11.20250910.ab0f360`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/lpqpninahhpd5rxy4whbd8w92ibdda5f-hxbzqr7lw1wfjj9havkpjp65031iq10p-source`
 
-ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel</pre>
+### Notify maintainers
 
-python312Packages.datalad-gooey
-<pre>    json_out["return_val"] = hook(**hook_input["kwargs"])
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/bzvrg3w5fl6814rw2q4fly92pz53mdq8-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
-    return hook(config_settings)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/59pcizvg9ihq2kblyvpq1b4qxk0v7c48-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 331, in get_requires_for_build_wheel
-    return self._get_build_requires(config_settings, requirements=[])
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/59pcizvg9ihq2kblyvpq1b4qxk0v7c48-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
-    self.run_setup()
-  File "/nix/store/59pcizvg9ihq2kblyvpq1b4qxk0v7c48-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 512, in run_setup
-    super().run_setup(setup_script=setup_script)
-  File "/nix/store/59pcizvg9ihq2kblyvpq1b4qxk0v7c48-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 317, in run_setup
-    exec(code, locals())
-  File "<string>", line 7, in <module>
-  File "/build/source/_datalad_buildsupport/setup.py", line 16, in <module>
-    from setuptools import Command, DistutilsOptionError
-ImportError: cannot import name 'DistutilsOptionError' from 'setuptools' (/nix/store/59pcizvg9ihq2kblyvpq1b4qxk0v7c48-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/__init__.py)
-
-ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel</pre>
+@jnsgruk
 
 ---
 
-Error logs: `aarch64-darwin`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-datalad-gooey
-<pre>  File "/nix/store/vq6yhhgypad729c79hi9g9kq422acpg8-python3.13-pyproject-hooks-1.2.0/lib/python3.13/site-packages/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
-    return hook(config_settings)
-  File "/nix/store/mp6x17glc9whm5ia46hk2lbn5wrny9yh-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/build_meta.py", line 331, in get_requires_for_build_wheel
-    return self._get_build_requires(config_settings, requirements=[])
-           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/mp6x17glc9whm5ia46hk2lbn5wrny9yh-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
-    self.run_setup()
-    ~~~~~~~~~~~~~~^^
-  File "/nix/store/mp6x17glc9whm5ia46hk2lbn5wrny9yh-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/build_meta.py", line 512, in run_setup
-    super().run_setup(setup_script=setup_script)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/mp6x17glc9whm5ia46hk2lbn5wrny9yh-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
-    exec(code, locals())
-    ~~~~^^^^^^^^^^^^^^^^
-  File "<string>", line 7, in <module>
-  File "/private/tmp/nix-build-python3.13-datalad-gooey-unstable-2024-02-20.drv-0/source/_datalad_buildsupport/setup.py", line 16, in <module>
-    from setuptools import Command, DistutilsOptionError
-ImportError: cannot import name 'DistutilsOptionError' from 'setuptools' (/nix/store/mp6x17glc9whm5ia46hk2lbn5wrny9yh-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/__init__.py)
+### I assert that this issue is relevant for Nixpkgs
 
-ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel</pre>
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-python312Packages.datalad-gooey
-<pre>    json_out["return_val"] = hook(**hook_input["kwargs"])
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/r6jvmn45r94rdkl252kh4psafaqglrx3-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
-    return hook(config_settings)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/iyidscbmqgyb192gcj76fvmkp1bvnyhb-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 331, in get_requires_for_build_wheel
-    return self._get_build_requires(config_settings, requirements=[])
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/iyidscbmqgyb192gcj76fvmkp1bvnyhb-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
-    self.run_setup()
-  File "/nix/store/iyidscbmqgyb192gcj76fvmkp1bvnyhb-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 512, in run_setup
-    super().run_setup(setup_script=setup_script)
-  File "/nix/store/iyidscbmqgyb192gcj76fvmkp1bvnyhb-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/build_meta.py", line 317, in run_setup
-    exec(code, locals())
-  File "<string>", line 7, in <module>
-  File "/private/tmp/nix-build-python3.12-datalad-gooey-unstable-2024-02-20.drv-0/source/_datalad_buildsupport/setup.py", line 16, in <module>
-    from setuptools import Command, DistutilsOptionError
-ImportError: cannot import name 'DistutilsOptionError' from 'setuptools' (/nix/store/iyidscbmqgyb192gcj76fvmkp1bvnyhb-python3.12-setuptools-80.9.0/lib/python3.12/site-packages/setuptools/__init__.py)
+### Is this issue important to you?
 
-ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel</pre>
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/442569
