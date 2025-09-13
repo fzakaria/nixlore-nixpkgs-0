@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htmldoc: 1.9.20 -> 1.9.21
-Date: Sat, 13 Sep 2025 19:25:02 +0000
-Message-ID: <442513.c3288755346@nixpkgs.nixlore.dev>
-In-Reply-To: <442513@nixpkgs.nixlore.dev>
-References: <442513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.vscode-pull-request-github: 0.116.1 -> 0.116.2
+Date: Sat, 13 Sep 2025 19:25:24 +0000
+Message-ID: <442365.c3288755497@nixpkgs.nixlore.dev>
+In-Reply-To: <442365@nixpkgs.nixlore.dev>
+References: <442365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442513#issuecomment-3288755346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442365#issuecomment-3288755497
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 442513`
-Commit: `77a6d74595b22c9cf1a4dc0b6c3c3de83a22e139`
+Command: `nixpkgs-review pr 442365`
+Commit: `09c211687b0bdad54c13e688a3e490b8f4b7f88e`
 
 ---
 ### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 
-- htmldoc
+- vscode-extensions.github.vscode-pull-request-github
 
 ---
 ### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- htmldoc
+- vscode-extensions.github.vscode-pull-request-github
