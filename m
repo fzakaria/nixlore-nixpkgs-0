@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.11.43 -> 0.11.46
-Date: Sat, 13 Sep 2025 04:31:18 +0000
-Message-ID: <442547.patch.5ae0f9c71d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <442547@nixpkgs.nixlore.dev>
-References: <442547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aws-lc: 1.56.0 -> 1.61.0
+Date: Sat, 13 Sep 2025 04:34:51 +0000
+Message-ID: <442548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442547/commits/5ae0f9c71d2fe5f5fb0c6655391f94e4238a1380
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442548
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arkade/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It seems like [automatic updates](https://nixpkgs-update-logs.nix-community.org/aws-lc/2025-09-07.log) for aws-lc have be broken for a while due to Werror causing issues with FORTIFY_SOURCE (despite -O3 being used in the logs). Additionally the postFixup script no longer works. I'm not sure what the best replacement for it is, so I just removed it for now. Please let me know if there's a better solution than removing the fixup entirely.
 
-diff --git a/pkgs/by-name/ar/arkade/package.nix b/pkgs/by-name/ar/arkade/package.nix
-index 63c320add7e8..dfa497d83e32 100644
---- a/pkgs/by-name/ar/arkade/package.nix
-+++ b/pkgs/by-name/ar/arkade/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.11.43";
-+  version = "0.11.46";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     rev = version;
--    hash = "sha256-zHKLk9dLZZiH7pH5FR6+uHP9ZteMsAFyrf4V7I+vgSs=";
-+    hash = "sha256-hQLp0LA/VuwYzd+yPeH09WRXBWmxuW4gba85BwmCATU=";
-   };
- 
-   env.CGO_ENABLED = 0;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442548
+base-commit: 65aa9c3f62cea81f50bb1230237b2e06bd7607e5
