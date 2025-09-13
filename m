@@ -1,27 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] toml11: 3.7.1 -> 4.4.0
-Date: Sat, 13 Sep 2025 19:06:30 +0000
-Message-ID: <442682.rc2346901142@nixpkgs.nixlore.dev>
-In-Reply-To: <442682.patch.ad17bca8b763@nixpkgs.nixlore.dev>
-References: <442682@nixpkgs.nixlore.dev> <442682.patch.ad17bca8b763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.metaflow: 2.18.1 -> 2.18.4
+Date: Sat, 13 Sep 2025 19:06:54 +0000
+Message-ID: <442686.merged.1757790414@nixpkgs.nixlore.dev>
+In-Reply-To: <442686@nixpkgs.nixlore.dev>
+References: <442686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442682#discussion_r2346901142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442686
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
-> @@ -27,21 +32,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      - It provides exception-less parse function.
-> +      - It supports complex type conversions from TOML values.
-> +      - It allows customization of the types stored in toml::value.
-> +      - It provides some extensions not present in the TOML language standard.
->      '';
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ ];
-> +    maintainers = with lib.maintainers; [ cobalt ];
-
-If you do this why not remove `with lib;` completely?
+Merged into master as 38cbd6b3be3ce84eb389eabb552dff8824019d2b.
