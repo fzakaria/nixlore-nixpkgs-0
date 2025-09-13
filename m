@@ -1,27 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pluginval: init at 1.0.4
-Date: Sat, 13 Sep 2025 13:00:06 +0000
-Message-ID: <442616.rc2346581551@nixpkgs.nixlore.dev>
-In-Reply-To: <442616.patch.8d665b5b7aa2@nixpkgs.nixlore.dev>
-References: <442616@nixpkgs.nixlore.dev> <442616.patch.8d665b5b7aa2@nixpkgs.nixlore.dev>
+Subject: Re: steam: Steam updates at startup, "Could not start dynamically linked executable" when starting game
+Date: Sat, 13 Sep 2025 13:00:17 +0000
+Message-ID: <442573.c3288327317@nixpkgs.nixlore.dev>
+In-Reply-To: <442573@nixpkgs.nixlore.dev>
+References: <442573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442616#discussion_r2346581551
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442573#issuecomment-3288327317
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/pluginval/package.nix b/pkgs/by-name/pl/pluginval/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +  libwebp,
-> +  libxkbcommon,
-> +  libepoxy,
-> +  libXtst,
-> +  sqlite,
-> +  ladspaH,
-> +}:
-> +stdenv.mkDerivation rec {
-
-Use finalAttrs here.
+That error is perfectly normal, Steam is running in a special container that creates a conventional filesystem layout, normal NixOS doesn't.
