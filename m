@@ -1,15 +1,103 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigil: 2.6.0 -> 2.6.2
-Date: Sat, 13 Sep 2025 06:57:03 +0000
-Message-ID: <442531.merged.1757746623@nixpkgs.nixlore.dev>
-In-Reply-To: <442531@nixpkgs.nixlore.dev>
-References: <442531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.0.6 -> 0.0.11
+Date: Sat, 13 Sep 2025 06:59:49 +0000
+Message-ID: <442446.c3287705229@nixpkgs.nixlore.dev>
+In-Reply-To: <442446@nixpkgs.nixlore.dev>
+References: <442446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442531
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442446#issuecomment-3287705229
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d7ec06d6868ac6d94c371458fc2391ded9ff13d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442446`
+Commit: [`b284b54d659de146b3e1cc7715cfb16cf67f6e63`](https://github.com/NixOS/nixpkgs/commit/b284b54d659de146b3e1cc7715cfb16cf67f6e63) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b284b54d659de146b3e1cc7715cfb16cf67f6e63..pull/442446/head))
+Merge: [`3f0e1581e7750da08b1514f1f580a0014f58a91c`](https://github.com/NixOS/nixpkgs/commit/3f0e1581e7750da08b1514f1f580a0014f58a91c)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/17693140366
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- qwen-code
+
+---
+
+Error logs: `x86_64-darwin`
+
+qwen-code
+<pre>npm error       | ^~~~~~~~~~~~~~~~~~~~~~
+npm error /nix/store/ha64ikws19bqb6s08qcmv6ybqjza3gki-nodejs-22.19.0-source/src/node.h:1262:3: note: expanded from macro &#x27;NODE_MODULE&#x27;
+npm error  1262 |   NODE_MODULE_X(modname, regfunc, NULL, 0)  // NOLINT (readability/null_usage)
+npm error       |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+npm error /nix/store/ha64ikws19bqb6s08qcmv6ybqjza3gki-nodejs-22.19.0-source/src/node.h:1228:7: note: expanded from macro &#x27;NODE_MODULE_X&#x27;
+npm error  1228 |       (node::addon_register_func) (regfunc),                          \
+npm error       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+npm error 3 warnings and 1 error generated.
+npm error make: *** [pty.target.mk:124: Release/obj.target/pty/src/unix/pty.o] Error 1
+npm error gyp ERR! build error
+npm error gyp ERR! stack Error: `make` failed with exit code: 2
+npm error gyp ERR! stack at ChildProcess.&lt;anonymous&gt; (/nix/store/xgqkmyswq6s9jbdhvx6x8ix2jkj0jbip-nodejs-22.19.0/lib/node_modules/npm/node_modules/node-gyp/lib/build.js:219:23)
+npm error gyp ERR! System Darwin 24.6.0
+npm error gyp ERR! command &quot;/nix/store/xgqkmyswq6s9jbdhvx6x8ix2jkj0jbip-nodejs-22.19.0/bin/node&quot; &quot;/nix/store/xgqkmyswq6s9jbdhvx6x8ix2jkj0jbip-nodejs-22.19.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js&quot; &quot;rebuild&quot;
+npm error gyp ERR! cwd /nix/build/nix-build-qwen-code-0.0.11.drv-29397-3327049974/source/node_modules/node-pty
+npm error gyp ERR! node -v v22.19.0
+npm error gyp ERR! node-gyp -v v11.2.0
+npm error gyp ERR! not ok
+npm error Log files were not written due to an error writing to the directory: /nix/store/d4sk7bvldgw2j92hg8rs4xdm8zvf3n0m-qwen-code-0.0.11-npm-deps/_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- qwen-code
+
+---
+
+Error logs: `aarch64-darwin`
+
+qwen-code
+<pre>npm error       | ^~~~~~~~~~~~~~~~~~~~~~
+npm error /nix/store/rmms24dkf1z5fdj2lfx9ln79r8lkm2aq-nodejs-22.19.0-source/src/node.h:1262:3: note: expanded from macro &#x27;NODE_MODULE&#x27;
+npm error  1262 |   NODE_MODULE_X(modname, regfunc, NULL, 0)  // NOLINT (readability/null_usage)
+npm error       |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+npm error /nix/store/rmms24dkf1z5fdj2lfx9ln79r8lkm2aq-nodejs-22.19.0-source/src/node.h:1228:7: note: expanded from macro &#x27;NODE_MODULE_X&#x27;
+npm error  1228 |       (node::addon_register_func) (regfunc),                          \
+npm error       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+npm error 3 warnings and 1 error generated.
+npm error make: *** [pty.target.mk:124: Release/obj.target/pty/src/unix/pty.o] Error 1
+npm error gyp ERR! build error
+npm error gyp ERR! stack Error: `make` failed with exit code: 2
+npm error gyp ERR! stack at ChildProcess.&lt;anonymous&gt; (/nix/store/3scj3c1qxh5iclf8jy5hbl9pki40y77n-nodejs-22.19.0/lib/node_modules/npm/node_modules/node-gyp/lib/build.js:219:23)
+npm error gyp ERR! System Darwin 24.6.0
+npm error gyp ERR! command &quot;/nix/store/3scj3c1qxh5iclf8jy5hbl9pki40y77n-nodejs-22.19.0/bin/node&quot; &quot;/nix/store/3scj3c1qxh5iclf8jy5hbl9pki40y77n-nodejs-22.19.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js&quot; &quot;rebuild&quot;
+npm error gyp ERR! cwd /nix/build/nix-build-qwen-code-0.0.11.drv-39632-3958190142/source/node_modules/node-pty
+npm error gyp ERR! node -v v22.19.0
+npm error gyp ERR! node-gyp -v v11.2.0
+npm error gyp ERR! not ok
+npm error Log files were not written due to an error writing to the directory: /nix/store/d4sk7bvldgw2j92hg8rs4xdm8zvf3n0m-qwen-code-0.0.11-npm-deps/_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal</pre>
