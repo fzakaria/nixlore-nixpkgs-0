@@ -1,17 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: Add machine.get_console_log()
-Date: Sat, 13 Sep 2025 10:14:06 +0000
-Message-ID: <442390.c3288020759@nixpkgs.nixlore.dev>
-In-Reply-To: <442390@nixpkgs.nixlore.dev>
-References: <442390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmsx: patch view operator for gcc14+
+Date: Sat, 13 Sep 2025 10:15:40 +0000
+Message-ID: <442333.c3288024336@nixpkgs.nixlore.dev>
+In-Reply-To: <442333@nixpkgs.nixlore.dev>
+References: <442333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442390#issuecomment-3288020759
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442333#issuecomment-3288024336
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test login console grub
+> please update PR title and description, otherwise thank you, its lot of work to keep things working
 
-Just running some random tests that use some console stuff
+Done, and thank you too.
