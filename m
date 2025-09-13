@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] sarasa-gothic: 1.0.31 -> 1.0.32
-Date: Sat, 13 Sep 2025 17:36:59 +0000
-Message-ID: <442684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sarasa-gothic: 1.0.31 -> 1.0.32
+Date: Sat, 13 Sep 2025 17:37:00 +0000
+Message-ID: <442684.patch.60b0f9f6e84a@nixpkgs.nixlore.dev>
+In-Reply-To: <442684@nixpkgs.nixlore.dev>
+References: <442684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442684/commits/60b0f9f6e84a8e307424b68540c842b65773fd15
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #426810.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a4fba03f32d51a702b53a57e4e15f00582aa8a10)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/442684
-base-commit: 33a3182b99a11c4ca4b0654f1ebc1fd712bad0b6
+ pkgs/by-name/sa/sarasa-gothic/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sarasa-gothic/package.nix b/pkgs/by-name/sa/sarasa-gothic/package.nix
+index bde9f2cb2df4..0d72da67a5de 100644
+--- a/pkgs/by-name/sa/sarasa-gothic/package.nix
++++ b/pkgs/by-name/sa/sarasa-gothic/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "sarasa-gothic";
+-  version = "1.0.31";
++  version = "1.0.32";
+ 
+   src = fetchurl {
+     # Use the 'ttc' files here for a smaller closure size.
+     # (Using 'ttf' files gives a closure size about 15x larger, as of November 2021.)
+     url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${finalAttrs.version}/Sarasa-TTC-${finalAttrs.version}.zip";
+-    hash = "sha256-6jVbe37lbpPmNzyiBb6fUfru3EZ71Eco9BuXNzgdQD8=";
++    hash = "sha256-XgWtuNtBqizk9HHiVyQRuUeCBrra2Hq9jnlvZdPjNTQ=";
+   };
+ 
+   sourceRoot = ".";
