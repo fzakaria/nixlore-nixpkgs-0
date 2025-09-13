@@ -1,85 +1,46 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: 1.12.12 -> 1.12.13
-Date: Sat, 13 Sep 2025 13:31:33 +0000
-Message-ID: <442615.c3288363635@nixpkgs.nixlore.dev>
-In-Reply-To: <442615@nixpkgs.nixlore.dev>
-References: <442615@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lixPackageSets.lix=5F2=5F93.lix:_restore_lowdown_?= =?utf-8?q?=E2=89=A5_1.4_patch?=
+Date: Sat, 13 Sep 2025 13:31:42 +0000
+Message-ID: <442624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442615#issuecomment-3288363635
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442624
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This was removed accidentally in
+5d4210ba4e9e0a5b100c3b84c7e5c8b6e17f5aa0 ("lixPackageSets.lix_2_92: drop").
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Thanks to @magneticflux- for flagging this.
 
-Command: `nixpkgs-review pr 442615`
-Commit: [`8a97385f6e5c977b7a84e97b20f571fdb249bf80`](https://github.com/NixOS/nixpkgs/commit/8a97385f6e5c977b7a84e97b20f571fdb249bf80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a97385f6e5c977b7a84e97b20f571fdb249bf80..pull/442615/head))
-Merge: [`1512b10c90a0caf78a1163fdb51dc3fac2d013c2`](https://github.com/NixOS/nixpkgs/commit/1512b10c90a0caf78a1163fdb51dc3fac2d013c2)
+Change-Id: I731fafbe1cb47202110f359536c3023652b61dce
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/17697016150
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 3 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- lbdb
-- mu
-- mu.mu4e
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lbdb
-- mu
-- mu.mu4e
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 3 packages failed to build:
-
-- lbdb
-- mu
-- mu.mu4e
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-mu
-<pre>[47/47] 🌕 test-cmd-move                           87s
-[47/47] 🌖 test-cmd-move                           88s
-[47/47] 🌗 test-cmd-move                           89s
-[47/47] 🌘 test-cmd-move                           90s
-[47/47] 🌑 test-cmd-move                           91s
-[47/47] 🌒 test-cmd-move                           92s
-[47/47] 🌓 test-cmd-move                           93s
-[47/47] 🌔 test-cmd-move                           94s
-[47/47] 🌕 test-cmd-move                           95s
-[47/47] 🌖 test-cmd-move                           96s
-47/47 test-cmd-move                 OK             96.66s
-
-Summary of Failures:
-
-35/47 test-store            FAIL           79.92s   killed by signal 6 SIGABRT
-
-Ok:                46
-Fail:              1
-
-Full log written to /nix/build/nix-build-mu-1.12.13.drv-73738-2690511469/source/build/meson-logs/testlog.txt</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- lbdb
-- mu
-- mu.mu4e
+GitHub: https://github.com/NixOS/nixpkgs/pull/442624
+base-commit: 1c0b575e5a494449adf66b1a551f1da98d1bc4b3
