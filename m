@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: remove myself as maintainer
-Date: Sat, 13 Sep 2025 11:48:25 +0000
-Message-ID: <442595.merged.1757764105@nixpkgs.nixlore.dev>
-In-Reply-To: <442595@nixpkgs.nixlore.dev>
-References: <442595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2025.816.0 -> 2025.912.0
+Date: Sat, 13 Sep 2025 11:50:30 +0000
+Message-ID: <442571.r3220417314@nixpkgs.nixlore.dev>
+In-Reply-To: <442571@nixpkgs.nixlore.dev>
+References: <442571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442595
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442571#pullrequestreview-3220417314
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f71577d0fabcd37d54c1d308a803f7166c4e664f.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
