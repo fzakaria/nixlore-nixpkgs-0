@@ -1,37 +1,59 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lldpd: 1.0.19 -> 1.0.20
-Date: Sat, 13 Sep 2025 19:23:15 +0000
-Message-ID: <442713.patch.c3f3bd46caf0@nixpkgs.nixlore.dev>
-In-Reply-To: <442713@nixpkgs.nixlore.dev>
-References: <442713@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_comic-mandown_1.12.1_=E2=86=92_1.12.2?=
+Date: Sat, 13 Sep 2025 19:23:20 +0000
+Message-ID: <442714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442713/commits/c3f3bd46caf0c504d1fc3718b6984d9238343a43
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442714
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lldpd/lldpd/releases/tag/1.0.20
----
- pkgs/by-name/ll/lldpd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ll/lldpd/package.nix b/pkgs/by-name/ll/lldpd/package.nix
-index 8089fd578c96..e85b8cce0c92 100644
---- a/pkgs/by-name/ll/lldpd/package.nix
-+++ b/pkgs/by-name/ll/lldpd/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lldpd";
--  version = "1.0.19";
-+  version = "1.0.20";
- 
-   src = fetchurl {
-     url = "https://media.luffy.cx/files/lldpd/${pname}-${version}.tar.gz";
--    hash = "sha256-+H3zFj1eUTjakB0FWzhACXhdHrUP2xeiNDkQ/PMKmX8=";
-+    hash = "sha256-YbjLItSHnmj3glovuOHpKrtKukdzl3zwJYvDLtn1VFA=";
-   };
- 
-   configureFlags = [
+- Stable (25.05)
+
+### Package name
+
+[comic-mandown](https://search.nixos.org/packages?channel=25.05&show=comic-mandown&query=mandown)
+
+### Upstream version
+
+1.12.2
+
+### Nixpkgs version
+
+1.12.1
+
+### Changelog
+
+https://github.com/potatoeggy/mandown/compare/v1.12.1...v1.12.2
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+There's also `python<Python-Version>Packages.mandown`
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/442714
