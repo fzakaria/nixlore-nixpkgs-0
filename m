@@ -1,19 +1,27 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] fish: 4.0.2 -> 4.0.6
-Date: Sat, 13 Sep 2025 12:59:19 +0000
-Message-ID: <442617.r3220661120@nixpkgs.nixlore.dev>
-In-Reply-To: <442617@nixpkgs.nixlore.dev>
-References: <442617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pluginval: init at 1.0.4
+Date: Sat, 13 Sep 2025 13:00:06 +0000
+Message-ID: <442616.rc2346581551@nixpkgs.nixlore.dev>
+In-Reply-To: <442616.patch.8d665b5b7aa2@nixpkgs.nixlore.dev>
+References: <442616@nixpkgs.nixlore.dev> <442616.patch.8d665b5b7aa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442617#pullrequestreview-3220661120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442616#discussion_r2346581551
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pl/pluginval/package.nix b/pkgs/by-name/pl/pluginval/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  libwebp,
+> +  libxkbcommon,
+> +  libepoxy,
+> +  libXtst,
+> +  sqlite,
+> +  ladspaH,
+> +}:
+> +stdenv.mkDerivation rec {
 
-Diff LGTM, waiting for nixpkgs-review.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Use finalAttrs here.
