@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-2 -> 7.1.2-3
-Date: Sat, 13 Sep 2025 21:36:02 +0000
-Message-ID: <438723.c3288870080@nixpkgs.nixlore.dev>
-In-Reply-To: <438723@nixpkgs.nixlore.dev>
-References: <438723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lsprotocol: 2023.0.1 -> 2025.0.0
+Date: Sat, 13 Sep 2025 21:36:45 +0000
+Message-ID: <438564.c3288870550@nixpkgs.nixlore.dev>
+In-Reply-To: <438564@nixpkgs.nixlore.dev>
+References: <438564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438723#issuecomment-3288870080
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438564#issuecomment-3288870550
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For posterity, this PR/Release contained fixes for https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-23hg-53q6-hqfg
+Marked as draft to make sure @r-ryantm won't open the same PR again - we'll have to keep it this way until only the 2025 version will be in Nixpkgs.
