@@ -1,19 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ProfChaos" <ProfChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.invisible-watermark: disable auto update
-Date: Sat, 13 Sep 2025 18:47:26 +0000
-Message-ID: <442695.r3221246659@nixpkgs.nixlore.dev>
-In-Reply-To: <442695@nixpkgs.nixlore.dev>
-References: <442695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alvr: add missing lib: gmp
+Date: Sat, 13 Sep 2025 18:47:58 +0000
+Message-ID: <442671.c3288728623@nixpkgs.nixlore.dev>
+In-Reply-To: <442671@nixpkgs.nixlore.dev>
+References: <442671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442695#pullrequestreview-3221246659
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442671#issuecomment-3288728623
+X-GitHub-Login: ProfChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Approved automatically following the successful run of `nixpkgs-review`.
+> 
+> (the rebase suggestion still stays)
 
-It would be nice to also modernize the package (`pyproject = true`, `build-system`, `dependencies`).
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+I can rebase it
