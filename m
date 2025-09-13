@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] liboprf: 0.8.0 -> 0.9.2; python313Packages.ble-serial: init at 3.0.0
-Date: Fri, 12 Sep 2025 23:50:49 +0000
-Message-ID: <439603.c3287162919@nixpkgs.nixlore.dev>
-In-Reply-To: <439603@nixpkgs.nixlore.dev>
-References: <439603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nushell: 0.106.1 -> 0.107.0, nushellPlugins.*: update
+Date: Sat, 13 Sep 2025 00:05:15 +0000
+Message-ID: <439871.r3219104847@nixpkgs.nixlore.dev>
+In-Reply-To: <439871@nixpkgs.nixlore.dev>
+References: <439871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439603#issuecomment-3287162919
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439871#pullrequestreview-3219104847
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: timon-schelling <timon-schelling@users.noreply.github.com>
