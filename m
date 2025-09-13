@@ -1,39 +1,27 @@
-From: "Rhys Davies" <rhys@memes.nz>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aws: 6.11.0 -> 6.13.0
-Date: Sat, 13 Sep 2025 22:13:50 +0000
-Message-ID: <442750.patch.1012b2b0164c@nixpkgs.nixlore.dev>
-In-Reply-To: <442750@nixpkgs.nixlore.dev>
-References: <442750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] toml11: 3.7.1 -> 4.4.0
+Date: Sat, 13 Sep 2025 22:14:59 +0000
+Message-ID: <442682.rc2346984682@nixpkgs.nixlore.dev>
+In-Reply-To: <442682.rc2346901048@nixpkgs.nixlore.dev>
+References: <442682@nixpkgs.nixlore.dev> <442682.rc2346901048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442750/commits/1012b2b0164c3ad34f1e74c18092828d87f0f87d
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442682#discussion_r2346984682
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
+> @@ -7,18 +7,23 @@
+> [...]
+>    pname = "toml11";
+> -  version = "3.7.1";
+> +  version = "4.4.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ToruNiina";
+>      repo = "toml11";
+>      rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0f42eb035ab6..8d9920e9c6d1 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -126,13 +126,13 @@
-     "vendorHash": null
-   },
-   "aws": {
--    "hash": "sha256-5W12hwonBaEto5PTnvcBm9qeeIY37ALsyXs0r9pfVak=",
-+    "hash": "sha256-McrDfdkmV6pvzMGSqLgPopQk2o3Gg3I/0Qfr5jVR4uw=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-aws",
--    "rev": "v6.11.0",
-+    "rev": "v6.13.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-i3NwpixAXi9PzciiwTtHB8yrzLWv67gHiDY4HshAbBo="
-+    "vendorHash": "sha256-eci9CC5Gf0Wgfci1Yof9X7pCPcJiITwYxEcCzBcYDU0="
-   },
-   "awscc": {
-     "hash": "sha256-1ZOxJyjDVLhbVEdiSIWF+eNVZ9g2coyz1Bq1TWYq768=",
+The only situation where it makes a difference is if there's a branch of the same name. But it's just good practice to use `tag` I think. Anyway, this was only a suggested change and nothing required.
