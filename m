@@ -1,17 +1,15 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nushell: 0.106.1 -> 0.107.0, nushellPlugins.*: update
-Date: Sat, 13 Sep 2025 00:05:15 +0000
-Message-ID: <439871.r3219104847@nixpkgs.nixlore.dev>
-In-Reply-To: <439871@nixpkgs.nixlore.dev>
-References: <439871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fw-fanctrl: 1.0.3 -> 1.0.4
+Date: Sat, 13 Sep 2025 01:26:49 +0000
+Message-ID: <440008.c3287340606@nixpkgs.nixlore.dev>
+In-Reply-To: <440008@nixpkgs.nixlore.dev>
+References: <440008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439871#pullrequestreview-3219104847
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440008#issuecomment-3287340606
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: timon-schelling <timon-schelling@users.noreply.github.com>
+Duplicate of #439467
