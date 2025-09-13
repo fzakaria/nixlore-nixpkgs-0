@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-graphics-compiler: move opencl-clang into the package
-Date: Sat, 13 Sep 2025 22:40:29 +0000
-Message-ID: <440534.c3288918328@nixpkgs.nixlore.dev>
-In-Reply-To: <440534@nixpkgs.nixlore.dev>
-References: <440534@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lxd: fails to start VMs
+Date: Sat, 13 Sep 2025 22:42:50 +0000
+Message-ID: <440382.closed.1757803370@nixpkgs.nixlore.dev>
+In-Reply-To: <440382@nixpkgs.nixlore.dev>
+References: <440382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440534#issuecomment-3288918328
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440382
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good to me. Can you squash the commits since the first six aren’t relevant now?
+Closed.
