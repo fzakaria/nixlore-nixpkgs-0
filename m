@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watcher: 0.13.6 -> 0.13.8
-Date: Sat, 13 Sep 2025 11:17:00 +0000
-Message-ID: <442597.patch.e9c80d92512b@nixpkgs.nixlore.dev>
-In-Reply-To: <442597@nixpkgs.nixlore.dev>
-References: <442597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.datalad-next: 1.5.0 -> 0.unstable-2025-07-04
+Date: Sat, 13 Sep 2025 11:17:56 +0000
+Message-ID: <442567.rc2346402471@nixpkgs.nixlore.dev>
+In-Reply-To: <442567.patch.1e283c758c37@nixpkgs.nixlore.dev>
+References: <442567@nixpkgs.nixlore.dev> <442567.patch.1e283c758c37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442597/commits/e9c80d92512b9d7bcadfb9d2866066b3a93f6c2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442567#discussion_r2346402471
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/watcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/datalad-next/default.nix b/pkgs/development/python-modules/datalad-next/default.nix
+> @@ -13,34 +13,32 @@
+> [...]
+>    webdavclient3,
+>  }:
+>  
+> -buildPythonPackage rec {
+> +buildPythonPackage {
+>    pname = "datalad-next";
+> -  version = "1.5.0";
+> +  version = "0-unstable-2025-07-04";
 
-diff --git a/pkgs/by-name/wa/watcher/package.nix b/pkgs/by-name/wa/watcher/package.nix
-index 8f53e767e215..419b49a9776f 100644
---- a/pkgs/by-name/wa/watcher/package.nix
-+++ b/pkgs/by-name/wa/watcher/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "watcher";
--  version = "0.13.6";
-+  version = "0.13.8";
- 
-   src = fetchFromGitHub {
-     owner = "e-dant";
-     repo = "watcher";
-     tag = version;
--    hash = "sha256-mcnItyXjU4ylNvM6QLlmUDybhwdxi7D6e3z8saZubMY=";
-+    hash = "sha256-sQel+W9J8ExWkSEYd6Wjw2M9VgTIax+8zadI982fH4U=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  version = "1.5.0-unstable-2025-07-04";
+```
