@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pluginval: init at 1.0.4
-Date: Sat, 13 Sep 2025 13:58:54 +0000
-Message-ID: <442616.rc2346683506@nixpkgs.nixlore.dev>
+Date: Sat, 13 Sep 2025 14:04:40 +0000
+Message-ID: <442616.rc2346694552@nixpkgs.nixlore.dev>
 In-Reply-To: <442616.rc2346585482@nixpkgs.nixlore.dev>
 References: <442616@nixpkgs.nixlore.dev> <442616.rc2346585482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442616#discussion_r2346683506
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442616#discussion_r2346694552
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-DCMAKE_BUILD_TYPE=Debug"
 > +  ];
 
-I got a reply in a chat:
-> I'd say definitely ignore that warning and follow the specific pluginval advice. Makes more sense to have pluginval in debug
-
-So I guess I'll leave it like this until someone tells us otherwise.
+Okay then.  But maybe change this to use `lib.cmakeFeature`.
