@@ -1,27 +1,17 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paretosecurity: Add support for declarative linking
-Date: Sat, 13 Sep 2025 19:30:37 +0000
-Message-ID: <432756.rc2346914030@nixpkgs.nixlore.dev>
-In-Reply-To: <432756.rc2346319939@nixpkgs.nixlore.dev>
-References: <432756@nixpkgs.nixlore.dev> <432756.rc2346319939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sebaubuntu-libs: init at 1.5.0-unstable-2025-07-25
+Date: Sat, 13 Sep 2025 19:57:11 +0000
+Message-ID: <433029.r3221312366@nixpkgs.nixlore.dev>
+In-Reply-To: <433029@nixpkgs.nixlore.dev>
+References: <433029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432756#discussion_r2346914030
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433029#pullrequestreview-3221312366
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/paretosecurity.nix b/nixos/modules/services/security/paretosecurity.nix
-> @@ -38,9 +57,64 @@ in
-> [...]
-> +            RemainAfterExit = true;
-> +            User = username;
-> +            StateDirectory = "paretosecurity/${username}";
-> +
-> +            ExecStart = pkgs.writeShellScript "paretosecurity-link-${username}" ''
-> +              set -euo pipefail
-> +
-> +              INVITE_ID="${userConfig.inviteId}"
+Approved.
 
-It's not terribly sensitive, no.
+Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
