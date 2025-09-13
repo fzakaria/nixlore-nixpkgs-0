@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: fix CMake target include dirs
-Date: Sat, 13 Sep 2025 19:19:07 +0000
-Message-ID: <442584.c3288751868@nixpkgs.nixlore.dev>
-In-Reply-To: <442584@nixpkgs.nixlore.dev>
-References: <442584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mariadb-connector-c: fix build against gcc15
+Date: Sat, 13 Sep 2025 19:20:00 +0000
+Message-ID: <442634.c3288752475@nixpkgs.nixlore.dev>
+In-Reply-To: <442634@nixpkgs.nixlore.dev>
+References: <442634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442584#issuecomment-3288751868
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442634#issuecomment-3288752475
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for noticing and following up on this! I was a bit too quick when merging that, assuming it was a dropped `postPatch` which no longer applied.
+I've built ``nix-build --expr 'with import ./. { }; mariadb-connector-c_3_3.override { stdenv = gcc15Stdenv; }'``, ``nix-build --expr 'with import ./. { }; mariadb-connector-c_3_2.override { stdenv = gcc15Stdenv; }'`` and ``nix-build --expr 'with import ./. { }; mariadb-connector-c_3_1.override { stdenv = gcc15Stdenv; }'``
