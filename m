@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] uradvd: init at 0-unstable-2025-08-16
-Date: Sat, 13 Sep 2025 12:01:49 +0000
-Message-ID: <442604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add aiyion
+Date: Sat, 13 Sep 2025 12:01:50 +0000
+Message-ID: <442604.patch.da689a5f39e1@nixpkgs.nixlore.dev>
+In-Reply-To: <442604@nixpkgs.nixlore.dev>
+References: <442604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442604/commits/da689a5f39e1c4645ba2a74e5c8fc0390336c03b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #441481.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1560557fb31bd5503895d3c998ca77c57078e7e1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/442604
-base-commit: 0a19751cfc673447c1b4021a1615f2c98c64b463
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9bb4c14d7e0a..8ffc8629cac3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -868,6 +868,12 @@
+     githubId = 4717906;
+     name = "Jakub Skokan";
+   };
++  aiyion = {
++    email = "git@aiyionpri.me";
++    github = "AiyionPrime";
++    githubId = 6937725;
++    name = "Jan-Niklas Burfeind";
++  };
+   ajaxbits = {
+     email = "contact@ajaxbits.com";
+     github = "ajaxbits";
