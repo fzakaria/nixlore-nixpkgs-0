@@ -1,36 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clightning: 25.05 -> 25.09
-Date: Sat, 13 Sep 2025 16:59:53 +0000
-Message-ID: <442672.patch.5410453e708e@nixpkgs.nixlore.dev>
-In-Reply-To: <442672@nixpkgs.nixlore.dev>
-References: <442672@nixpkgs.nixlore.dev>
+Subject: audacity: Add support for openvino plugins
+Date: Sat, 13 Sep 2025 16:59:55 +0000
+Message-ID: <442673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442672/commits/5410453e708e70bad2732b6cc8da87173c4421ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442673
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clightning/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cl/clightning/package.nix b/pkgs/by-name/cl/clightning/package.nix
-index 27f07acd62bd..28b59322c36e 100644
---- a/pkgs/by-name/cl/clightning/package.nix
-+++ b/pkgs/by-name/cl/clightning/package.nix
-@@ -29,11 +29,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "clightning";
--  version = "25.05";
-+  version = "25.09";
- 
-   src = fetchurl {
-     url = "https://github.com/ElementsProject/lightning/releases/download/v${version}/clightning-v${version}.zip";
--    hash = "sha256-ANYzpjVw9kGdsNvXW1A7sEug9utGmJTab87SqJSdgAc=";
-+    hash = "sha256-qX9EZHuDtEcYCU8YOMbHTo3JDAAJ8nc6N7F/+AAEpn4=";
-   };
- 
-   # when building on darwin we need cctools to provide the correct libtool
+- Unstable (25.11)
+
+### Package name
+
+audacity
+
+### Upstream version
+
+3.7.5
+
+### Nixpkgs version
+
+3.7.5
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Since sometime, `audacity`  supports [openvino plugins](https://www.audacityteam.org/download/openvino/). It would be great to add support for them by compiling and enabling the `mod-openvino` module.
+
+The actual models (audio separation, ...) are large. Therefore, it would probably be wise to add them as an option.
+
+### Notify maintainers
+
+@veprbl
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/442673
