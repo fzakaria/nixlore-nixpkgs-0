@@ -1,67 +1,41 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] alfaview: hardcode pname value in URL, switch to --replace-fail, finalAttrs
-Date: Sun, 14 Sep 2025 15:06:13 +0000
-Message-ID: <442924.patch.4d948d71fba6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] altair: fix fetchurl attr, hardcode binary/desktop names, fully qualify lib attrs
+Date: Sun, 14 Sep 2025 15:06:14 +0000
+Message-ID: <442924.patch.1aecdfd45c1d@nixpkgs.nixlore.dev>
 In-Reply-To: <442924@nixpkgs.nixlore.dev>
 References: <442924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442924/commits/4d948d71fba6eda247f7b69ea85f995d03eed497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442924/commits/1aecdfd45c1d6377d94c031af49656ff55c54ee1
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use `hash` instead of deprecated `sha256`, replace ${pname} with explicit
+`altair` in wrapper and .desktop handling, and remove broad `with lib;` in meta.
 ---
- pkgs/by-name/al/alfaview/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/al/altair/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/al/alfaview/package.nix b/pkgs/by-name/al/alfaview/package.nix
-index fe9d38198f42..9c5cad8b3489 100644
---- a/pkgs/by-name/al/alfaview/package.nix
-+++ b/pkgs/by-name/al/alfaview/package.nix
-@@ -29,12 +29,12 @@
-   libx11,
- }:
+diff --git a/pkgs/by-name/al/altair/package.nix b/pkgs/by-name/al/altair/package.nix
+index e4059055cbeb..e98b119f8fbe 100644
+--- a/pkgs/by-name/al/altair/package.nix
++++ b/pkgs/by-name/al/altair/package.nix
+@@ -22,12 +22,12 @@ appimageTools.wrapType2 {
+   nativeBuildInputs = [ makeWrapper ];
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "alfaview";
-   version = "9.24.1";
+   extraInstallCommands = ''
+-    wrapProgram $out/bin/${pname} \
++    wrapProgram $out/bin/altair \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
  
-   src = fetchurl {
--    url = "https://assets.alfaview.com/stable/linux/deb/${pname}_${version}.deb";
-+    url = "https://assets.alfaview.com/stable/linux/deb/alfaview_${finalAttrs.version}.deb";
-     hash = "sha256-vRo5ZD3yYTWhR6fbc/HFtBBbYuq3cGbxPuDlSt5D8XM=";
-   };
- 
-@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
-     libxcb-render-util
-   ];
- 
--  libPath = lib.makeLibraryPath buildInputs;
-+  libPath = lib.makeLibraryPath finalAttrs.buildInputs;
- 
-   dontBuild = true;
-   dontConfigure = true;
-@@ -84,11 +84,11 @@ stdenv.mkDerivation rec {
-     mv opt $out
- 
-     substituteInPlace $out/share/applications/alfaview.desktop \
--      --replace "/opt/alfaview" "$out/bin" \
--      --replace "/usr/share/pixmaps/alfaview_production.png" alfaview_production
-+      --replace-fail "/opt/alfaview" "$out/bin" \
-+      --replace-fail "/usr/share/pixmaps/alfaview.png" alfaview
- 
-     makeWrapper $out/opt/alfaview/alfaview $out/bin/alfaview \
--      --prefix LD_LIBRARY_PATH : ${libPath}
-+      --prefix LD_LIBRARY_PATH : ${finalAttrs.libPath}
- 
-     runHook postInstall
+-    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+-    substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
++    install -m 444 -D ${appimageContents}/altair.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/altair.desktop \
++      --replace-fail 'Exec=AppRun' 'Exec=altair'
+     cp -r ${appimageContents}/usr/share/icons $out/share
    '';
-@@ -102,4 +102,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "alfaview";
-     platforms = [ "x86_64-linux" ];
-   };
--}
-+})
+ 
