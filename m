@@ -1,15 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epkowa: add plugin for DS-30
-Date: Sun, 14 Sep 2025 16:22:13 +0000
-Message-ID: <440864.merged.1757866933@nixpkgs.nixlore.dev>
-In-Reply-To: <440864@nixpkgs.nixlore.dev>
-References: <440864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireguard-go: 0.0.20230223 -> 0.0.20250522 and refactorings
+Date: Sun, 14 Sep 2025 17:45:45 +0000
+Message-ID: <440959.rc2347463484@nixpkgs.nixlore.dev>
+In-Reply-To: <440959.patch.e5af3da4df7b@nixpkgs.nixlore.dev>
+References: <440959@nixpkgs.nixlore.dev> <440959.patch.e5af3da4df7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440864
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440959#discussion_r2347463484
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eafcebdf2549472a2cd72e8aae32a55fd48520fd.
+> diff --git a/pkgs/by-name/wi/wireguard-go/package.nix b/pkgs/by-name/wi/wireguard-go/package.nix
+> @@ -6,30 +6,26 @@
+>    wireguard-go,
+>  }:
+>  
+> +let
+> +  version = "0.0.20250522";
+
+I don't see any particular reason to have this in a let binding.
