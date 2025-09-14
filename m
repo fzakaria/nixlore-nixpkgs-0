@@ -1,53 +1,99 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ifstate: add docs
-Date: Sun, 14 Sep 2025 17:40:24 +0000
-Message-ID: <442958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ifstate: add docs
+Date: Sun, 14 Sep 2025 17:40:25 +0000
+Message-ID: <442958.patch.0b7f8d45c684@nixpkgs.nixlore.dev>
+In-Reply-To: <442958@nixpkgs.nixlore.dev>
+References: <442958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442958/commits/0b7f8d45c6845df1f9954620a282c2e4b149284d
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Sandro <7258858+supersandro2000@users.noreply.github.com>
 ---
+ pkgs/by-name/if/ifstate/package.nix | 53 ++++++++++++++++++++++++-----
+ 1 file changed, 44 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442958
-base-commit: 4eec41eb91ed90e77a6e9d58f1209759cbe309e0
+diff --git a/pkgs/by-name/if/ifstate/package.nix b/pkgs/by-name/if/ifstate/package.nix
+index 535082c4d0dc..e27f08bd0a80 100644
+--- a/pkgs/by-name/if/ifstate/package.nix
++++ b/pkgs/by-name/if/ifstate/package.nix
+@@ -1,5 +1,7 @@
+ {
+   lib,
++  stdenv,
++  yq,
+   python3Packages,
+   fetchFromGitea,
+   iproute2,
+@@ -12,18 +14,50 @@
+ }:
+ 
+ let
++  version = "2.0.1";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "liske";
++    repo = "ifstate";
++    tag = version;
++    hash = "sha256-QxjziDlkbTxAVd3qA8u4+JT8NWJxBMVAp7G5Zma9d10=";
++  };
++  docs = stdenv.mkDerivation {
++    pname = "ifstate-docs";
++
++    inherit version src;
++
++    nativeBuildInputs = [ yq ];
++
++    buildInputs =
++      with python3Packages;
++      (
++        [
++          mkdocs-material
++          mkdocs-glightbox
++          mkdocs-minify-plugin
++        ]
++        ++ mkdocs-material.optional-dependencies.imaging
++      );
++
++    postPatch = ''
++      # git-revision-date requires a git repository
++      # privacy and social plugin require internet
++      yq -yi 'del(.plugins[] | select((type == "object" and (has("git-revision-date-localized") or has("social"))) or (type == "string" and . == "privacy")))' mkdocs.yaml
++    '';
++
++    buildPhase = ''
++      runHook preBuild
++      mkdir -p $out
++      mkdocs build -d $out
++      runHook postBuild
++    '';
++  };
+   self = python3Packages.buildPythonApplication rec {
+     pname = "ifstate";
+-    version = "2.0.1";
+-    pyproject = true;
++    inherit version src;
+ 
+-    src = fetchFromGitea {
+-      domain = "codeberg.org";
+-      owner = "liske";
+-      repo = "ifstate";
+-      tag = version;
+-      hash = "sha256-QxjziDlkbTxAVd3qA8u4+JT8NWJxBMVAp7G5Zma9d10=";
+-    };
++    pyproject = true;
+ 
+     postPatch = ''
+       substituteInPlace libifstate/routing/__init__.py \
+@@ -71,6 +105,7 @@ let
+       };
+       # needed for access in schema validaten in module
+       jsonschema = "${self}/${python3Packages.python.sitePackages}/libifstate/schema/2/ifstate.conf.schema.json";
++      inherit docs;
+     };
+ 
+     meta = {
