@@ -1,56 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.libpcap: 1.11.0b8 -> 1.11.0b25
-Date: Sun, 14 Sep 2025 05:06:29 +0000
-Message-ID: <442812.patch.5fedfee62695@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.skytemple-ssb-emulator: fix build by using pkgs.libpcap
+Date: Sun, 14 Sep 2025 05:06:30 +0000
+Message-ID: <442812.patch.7dd7cc4d5fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <442812@nixpkgs.nixlore.dev>
 References: <442812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442812/commits/5fedfee626954701beb4188e98d16fa53bebb311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442812/commits/7dd7cc4d5fa31b8f09f395cf0463d8c0538c7973
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/karpierz/libpcap/blob/1.11.0b25/CHANGES.rst
----
- pkgs/development/python-modules/libpcap/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+It used to fail with
 
-diff --git a/pkgs/development/python-modules/libpcap/default.nix b/pkgs/development/python-modules/libpcap/default.nix
-index d23996cb0034..7ac9f785a71e 100644
---- a/pkgs/development/python-modules/libpcap/default.nix
-+++ b/pkgs/development/python-modules/libpcap/default.nix
-@@ -13,18 +13,17 @@
+    Run-time dependency pcap found: NO (tried pkgconfig and config-tool)
+
+    meson.build:15:11: ERROR: Dependency "pcap" not found, tried pkgconfig and config-tool
+
+because python3Packages.libpcap was being used instead.
+---
+ pkgs/top-level/python-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dac11ca3e051..fa2c0ceea30b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16878,7 +16878,9 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "libpcap";
--  version = "1.11.0b8";
--  format = "pyproject";
-+  version = "1.11.0b25";
-+  pyproject = true;
+   skytemple-ssb-debugger = callPackage ../development/python-modules/skytemple-ssb-debugger { };
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.10";
+-  skytemple-ssb-emulator = callPackage ../development/python-modules/skytemple-ssb-emulator { };
++  skytemple-ssb-emulator = callPackage ../development/python-modules/skytemple-ssb-emulator {
++    inherit (pkgs) libpcap;
++  };
  
-   src = fetchPypi {
-     inherit pname version;
--    extension = "zip";
--    hash = "sha256-6XhEVOO2Z2rFZiMz4d32tTR+xUu1KdMdDjChmt2wsQo=";
-+    hash = "sha256-GzrTqpkiKJjWBuZ7ez707BGZez9wXB96psygDQykO6c=";
-   };
+   slack-bolt = callPackage ../development/python-modules/slack-bolt { };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
-   # tox is listed in build requirements but not actually used to build
-   # keeping it as a requirement breaks the build unnecessarily
-@@ -36,7 +35,7 @@ buildPythonPackage rec {
-     EOF
-   '';
- 
--  propagatedBuildInputs = [
-+  buildInputs = [
-     dbus.lib
-     pkgsLibpcap
-     pkg-about
