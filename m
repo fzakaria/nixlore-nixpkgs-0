@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwx: 3.0.10 -> 3.0.11
-Date: Sun, 14 Sep 2025 13:59:21 +0000
-Message-ID: <442835.merged.1757858361@nixpkgs.nixlore.dev>
-In-Reply-To: <442835@nixpkgs.nixlore.dev>
-References: <442835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.command-runner: 1.7.4 -> 1.7.5
+Date: Sun, 14 Sep 2025 13:59:52 +0000
+Message-ID: <442853.r3222100621@nixpkgs.nixlore.dev>
+In-Reply-To: <442853@nixpkgs.nixlore.dev>
+References: <442853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442853#pullrequestreview-3222100621
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0644dcffd5090855dd766f8d6a4986411507c30c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
