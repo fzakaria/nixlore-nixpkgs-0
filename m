@@ -1,36 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.libpcap: fix build
-Date: Sun, 14 Sep 2025 05:06:28 +0000
-Message-ID: <442812.patch.8142dc35f083@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.libpcap: 1.11.0b8 -> 1.11.0b25
+Date: Sun, 14 Sep 2025 05:06:29 +0000
+Message-ID: <442812.patch.5fedfee62695@nixpkgs.nixlore.dev>
 In-Reply-To: <442812@nixpkgs.nixlore.dev>
 References: <442812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442812/commits/8142dc35f0838c021ae145b907268949052bc19e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442812/commits/5fedfee626954701beb4188e98d16fa53bebb311
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It previously failed with
-
-    OSError: /nix/store/0vzyp6v62bwlr70xr36iwpsxfsc6jvgq-libpcap-1.10.5/lib/libpcap.so: cannot open shared object file: No such file or directory
-
-because da89a2d075f2279a09585c1b217b8f7382817339 introduced a lib output.
+Changelog: https://github.com/karpierz/libpcap/blob/1.11.0b25/CHANGES.rst
 ---
- pkgs/development/python-modules/libpcap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/libpcap/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/libpcap/default.nix b/pkgs/development/python-modules/libpcap/default.nix
-index e951a552af28..d23996cb0034 100644
+index d23996cb0034..7ac9f785a71e 100644
 --- a/pkgs/development/python-modules/libpcap/default.nix
 +++ b/pkgs/development/python-modules/libpcap/default.nix
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     sed -i "/requires/s/, 'tox>=[^']*'//" pyproject.toml
-     cat <<EOF >src/libpcap/libpcap.cfg
-     [libpcap]
--    LIBPCAP = ${pkgsLibpcap}/lib/libpcap${stdenv.hostPlatform.extensions.sharedLibrary}
-+    LIBPCAP = ${lib.getLib pkgsLibpcap}/lib/libpcap${stdenv.hostPlatform.extensions.sharedLibrary}
+@@ -13,18 +13,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "libpcap";
+-  version = "1.11.0b8";
+-  format = "pyproject";
++  version = "1.11.0b25";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    extension = "zip";
+-    hash = "sha256-6XhEVOO2Z2rFZiMz4d32tTR+xUu1KdMdDjChmt2wsQo=";
++    hash = "sha256-GzrTqpkiKJjWBuZ7ez707BGZez9wXB96psygDQykO6c=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+   # tox is listed in build requirements but not actually used to build
+   # keeping it as a requirement breaks the build unnecessarily
+@@ -36,7 +35,7 @@ buildPythonPackage rec {
      EOF
    '';
  
+-  propagatedBuildInputs = [
++  buildInputs = [
+     dbus.lib
+     pkgsLibpcap
+     pkg-about
