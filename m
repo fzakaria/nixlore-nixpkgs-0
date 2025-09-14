@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ovn: enable tests
-Date: Sun, 14 Sep 2025 03:25:38 +0000
-Message-ID: <442257.merged.1757820338@nixpkgs.nixlore.dev>
-In-Reply-To: <442257@nixpkgs.nixlore.dev>
-References: <442257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.13.0 -> 2.14.0
+Date: Sun, 14 Sep 2025 04:37:01 +0000
+Message-ID: <442484.merged.1757824621@nixpkgs.nixlore.dev>
+In-Reply-To: <442484@nixpkgs.nixlore.dev>
+References: <442484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442257
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442484
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4a11439840cfc7ef3820ce4e47fcb65cdb68271.
+Merged into master as b0b4582a5a484fd215c50fd1e31c06844ab5b7c3.
