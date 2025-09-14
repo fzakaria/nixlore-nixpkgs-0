@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tmdbsimple: 2.9.2-unstable-2025-01-07 -> 2.9.1
-Date: Sun, 14 Sep 2025 13:24:17 +0000
-Message-ID: <442903.patch.be07a0b3cbf8@nixpkgs.nixlore.dev>
-In-Reply-To: <442903@nixpkgs.nixlore.dev>
-References: <442903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/murmur: Hard-code log directory to /var/log/murmur
+Date: Sun, 14 Sep 2025 13:26:04 +0000
+Message-ID: <442806.r3222084099@nixpkgs.nixlore.dev>
+In-Reply-To: <442806@nixpkgs.nixlore.dev>
+References: <442806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442903/commits/be07a0b3cbf82d705849460d0467a7782b1c1bc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442806#pullrequestreview-3222084099
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tmdbsimple/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/tmdbsimple/default.nix b/pkgs/development/python-modules/tmdbsimple/default.nix
-index d629e66ac1ce..62bc15089725 100644
---- a/pkgs/development/python-modules/tmdbsimple/default.nix
-+++ b/pkgs/development/python-modules/tmdbsimple/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "tmdbsimple";
--  version = "2.9.2-unstable-2025-01-07";
-+  version = "2.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Reviewed-by: ninelore <ninelore@users.noreply.github.com>
