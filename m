@@ -1,17 +1,15 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gjs: Skip umlaut test that fails on ZFS
-Date: Fri, 12 Sep 2025 20:54:53 +0000
-Message-ID: <427579.c3286796110@nixpkgs.nixlore.dev>
-In-Reply-To: <427579@nixpkgs.nixlore.dev>
-References: <427579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: init at 1.3.15
+Date: Sun, 14 Sep 2025 16:51:07 +0000
+Message-ID: <427703.c3289683631@nixpkgs.nixlore.dev>
+In-Reply-To: <427703@nixpkgs.nixlore.dev>
+References: <427703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427579#issuecomment-3286796110
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427703#issuecomment-3289683631
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have also run into this on one of my hosts. `normalization` is set to `formD`, which implicitly sets `utf8only` to `on`. It comes as no surprise, but the effect isn't restricted to gnome - as long as `gjs` is pulled as a dependency to something it will fail.
-
-Additionally this particular host is on the stable branch of nixpkgs - when a fix is merged a backport would be welcomed
+Wanted to double-check reviews, LGTM, thank you for your contribution!
