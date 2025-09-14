@@ -1,19 +1,17 @@
-From: "hucancode" <hucancode@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c3c: 0.7.4 -> 0.7.5
-Date: Sun, 14 Sep 2025 06:12:27 +0000
-Message-ID: <440521.r3221797772@nixpkgs.nixlore.dev>
-In-Reply-To: <440521@nixpkgs.nixlore.dev>
-References: <440521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monetdb: 11.53.9 -> 11.53.13
+Date: Sun, 14 Sep 2025 06:16:16 +0000
+Message-ID: <440287.r3221800147@nixpkgs.nixlore.dev>
+In-Reply-To: <440287@nixpkgs.nixlore.dev>
+References: <440287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440521#pullrequestreview-3221797772
-X-GitHub-Login: hucancode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440287#pullrequestreview-3221800147
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM!
-
-Reviewed-by: hucancode <hucancode@users.noreply.github.com>
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
