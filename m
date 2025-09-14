@@ -1,27 +1,60 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "spifory" <spifory@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: correct extra "throw", add missing dates
-Date: Sun, 14 Sep 2025 10:57:41 +0000
-Message-ID: <442683.rc2347255195@nixpkgs.nixlore.dev>
-In-Reply-To: <442683.patch.3d256aaf8adc@nixpkgs.nixlore.dev>
-References: <442683@nixpkgs.nixlore.dev> <442683.patch.3d256aaf8adc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_freetube_0.23.8_=E2=86=92_0.23.9?=
+Date: Sun, 14 Sep 2025 11:00:17 +0000
+Message-ID: <442881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442683#discussion_r2347255195
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442881
+X-GitHub-Login: spifory
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1465,34 +1452,32 @@ mapAliases {
-> [...]
-> +  linux_testing_bcachefs = throw "'linux_testing_bcachefs' has been removed, please use 'linux_latest', any kernel version at least 6.7, or any other linux kernel with bcachefs support"; # Added 2023-11-18, modified 2024-01-09
->  
->    linuxstopmotion = stopmotion; # Added 2024-11-01
->  
->    lixVersions = lixPackageSets.renamedDeprecatedLixVersions; # Added 2025-03-20, warning in ../tools/package-management/lix/default.nix
->  
-> -  llvmPackages_git = (callPackages ../development/compilers/llvm { }).git;
-> +  llvmPackages_git = (callPackages ../development/compilers/llvm { }).git; # Added 2024-08-02
+### Nixpkgs version
 
-This really looks like it shouldn't be an alias, but out of scope for here.
+- Unstable (25.11)
+
+### Package name
+
+freetube
+
+### Upstream version
+
+0.23.9
+
+### Nixpkgs version
+
+0.23.8
+
+### Changelog
+
+https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.23.9-beta
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ryneeverett @cyclic-pentane @ryand56 @SigmaSquadron @ddogfoodd
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/442881
