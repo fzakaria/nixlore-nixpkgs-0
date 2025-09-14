@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] invidious: 2.20250504.0 -> 2.20250913.0
-Date: Sun, 14 Sep 2025 09:02:09 +0000
-Message-ID: <442858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: 2.20250504.0 -> 2.20250913.0
+Date: Sun, 14 Sep 2025 09:02:10 +0000
+Message-ID: <442696.c3289369219@nixpkgs.nixlore.dev>
+In-Reply-To: <442696@nixpkgs.nixlore.dev>
+References: <442696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442696#issuecomment-3289369219
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #442696.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442858
-base-commit: 9a094440e02a699be5c57453a092a8baf569bdad
+Successfully created backport PR for `release-25.05`:
+- #442858
