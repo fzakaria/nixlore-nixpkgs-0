@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] home-assistant: 2025.9.1 -> 2025.9.3
-Date: Sun, 14 Sep 2025 16:00:14 +0000
-Message-ID: <442804.c3289650270@nixpkgs.nixlore.dev>
-In-Reply-To: <442804@nixpkgs.nixlore.dev>
-References: <442804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.libpcap: fix build
+Date: Sun, 14 Sep 2025 16:01:49 +0000
+Message-ID: <442812.merged.1757865709@nixpkgs.nixlore.dev>
+In-Reply-To: <442812@nixpkgs.nixlore.dev>
+References: <442812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442804#issuecomment-3289650270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442812
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff The GQL bump breaks pyTenable: https://github.com/tenable/pyTenable/issues/953
+Merged into master as f4071c045b56f7881d41993d05961204b1f76b76.
