@@ -1,45 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] r2modman: 3.2.0 -> 3.2.1
-Date: Sun, 14 Sep 2025 00:41:24 +0000
-Message-ID: <442779.patch.dfba09a98b9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] r2modman: 3.2.1 -> 3.2.3
+Date: Sun, 14 Sep 2025 00:41:25 +0000
+Message-ID: <442779.patch.c4900d54b6f6@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/dfba09a98b9e7e4973d6caa4713f7b820a207e33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/c4900d54b6f6c5d64f0c54608866b37cafa96a81
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b046b186ff589beae66e528b1ae212e7825a3f9d)
+(cherry picked from commit d0a8b6f3b419ffc723b55c66144a9df1f3c4a523)
 ---
- pkgs/by-name/r2/r2modman/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/r2/r2modman/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/r2/r2modman/package.nix b/pkgs/by-name/r2/r2modman/package.nix
-index f19d69f84771..d9504d7c99de 100644
+index d9504d7c99de..1a858483234b 100644
 --- a/pkgs/by-name/r2/r2modman/package.nix
 +++ b/pkgs/by-name/r2/r2modman/package.nix
-@@ -15,18 +15,18 @@
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "r2modman";
--  version = "3.2.0";
-+  version = "3.2.1";
+-  version = "3.2.1";
++  version = "3.2.3";
  
    src = fetchFromGitHub {
      owner = "ebkr";
      repo = "r2modmanPlus";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-RCMb9NaGzFRV2sXBxeb9G9pHmKf66/wwlNrpKIUE2iQ=";
-+    hash = "sha256-l1xrp+Gl26kiWqh5pIKp4QiETrzr5mTrUP10T0DhUCw=";
+-    hash = "sha256-l1xrp+Gl26kiWqh5pIKp4QiETrzr5mTrUP10T0DhUCw=";
++    hash = "sha256-0LlZsyUSVuDakbNUzJ1ZUBe9KxWNd0ONKkPafwbCINY=";
    };
  
    offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-F+TYP8F/2YAubeBIFMXlhNjjAPVTPMkZ+oH6UVt/gbs=";
-+    hash = "sha256-HLVHxjyymi0diurVamETrfwYM2mkUrIOHhbYCrqGkeg=";
-   };
- 
-   patches = [
