@@ -1,35 +1,356 @@
 From: "WitteShadovv" <26429638+WitteShadovv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add WitteShadovv
-Date: Sun, 14 Sep 2025 13:26:32 +0000
-Message-ID: <442904.patch.07cc6078249b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] portmaster: init at 2.2.1
+Date: Sun, 14 Sep 2025 13:26:33 +0000
+Message-ID: <442904.patch.bd95553cbdb0@nixpkgs.nixlore.dev>
 In-Reply-To: <442904@nixpkgs.nixlore.dev>
 References: <442904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904/commits/07cc6078249b04c1ed95ccac3964992d523e3409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904/commits/bd95553cbdb0a85ce42ee4f241f437c92265997a
 X-GitHub-Login: WitteShadovv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../portmaster/allow-read-only-bin-dir.patch  |  11 +
+ .../portmaster/disable-software-updates.patch |  12 +
+ pkgs/by-name/po/portmaster/package.nix        | 292 ++++++++++++++++++
+ 3 files changed, 315 insertions(+)
+ create mode 100644 pkgs/by-name/po/portmaster/allow-read-only-bin-dir.patch
+ create mode 100644 pkgs/by-name/po/portmaster/disable-software-updates.patch
+ create mode 100644 pkgs/by-name/po/portmaster/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6501b3cbcadc..f5d2bb266af7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -30609,6 +30609,12 @@
-     githubId = 36118348;
-     keys = [ { fingerprint = "69C9 876B 5797 1B2E 11C5  7C39 80A1 F76F C9F9 54AE"; } ];
-   };
-+  WitteShadovv = {
-+    name = "WitteShadovv";
-+    email = "contact@witteshadovv.dev";
-+    github = "WitteShadovv";
-+    githubId = 26429638;
+diff --git a/pkgs/by-name/po/portmaster/allow-read-only-bin-dir.patch b/pkgs/by-name/po/portmaster/allow-read-only-bin-dir.patch
+new file mode 100644
+index 000000000000..8ea610ba41fd
+--- /dev/null
++++ b/pkgs/by-name/po/portmaster/allow-read-only-bin-dir.patch
+@@ -0,0 +1,11 @@
++diff --git a/base/utils/fs.go b/base/utils/fs.go
++--- a/base/utils/fs.go
+++++ b/base/utils/fs.go
++@@ -26,0 +27,7 @@ func EnsureDirectory(path string, perm FSPermission) error {
+++			//
+++			// Public read-only directories are valid executable artifact
+++			// directories. In particular, --bin-dir is documented to support
+++			// read-only paths.
+++			if perm == PublicReadExecPermission && f.Mode().Perm() == 0o555 {
+++				return nil
+++			}
+diff --git a/pkgs/by-name/po/portmaster/disable-software-updates.patch b/pkgs/by-name/po/portmaster/disable-software-updates.patch
+new file mode 100644
+index 000000000000..62fa0023a9a0
+--- /dev/null
++++ b/pkgs/by-name/po/portmaster/disable-software-updates.patch
+@@ -0,0 +1,12 @@
++diff --git a/service/core/update_config.go b/service/core/update_config.go
++--- a/service/core/update_config.go
+++++ b/service/core/update_config.go
++@@ -86 +86 @@ func registerUpdateConfig() error {
++-		DefaultValue:    true,
+++		DefaultValue:    false,
++@@ -119 +119 @@ func initUpdateConfig() {
++-	enableSoftwareUpdates = config.Concurrent.GetAsBool(enableSoftwareUpdatesKey, true)
+++	enableSoftwareUpdates = config.Concurrent.GetAsBool(enableSoftwareUpdatesKey, false)
++@@ -132 +132 @@ func configureUpdates() {
++-	module.instance.BinaryUpdates().Configure(enableSoftwareUpdates(), configure.GetBinaryUpdateURLs(releaseChannel()))
+++	module.instance.BinaryUpdates().Configure(false, configure.GetBinaryUpdateURLs(releaseChannel()))
+diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
+new file mode 100644
+index 000000000000..151ea0920ed4
+--- /dev/null
++++ b/pkgs/by-name/po/portmaster/package.nix
+@@ -0,0 +1,292 @@
++{
++  lib,
++  buildGoModule,
++  buildNpmPackage,
++  buildPackages,
++  cargo-tauri,
++  copyDesktopItems,
++  fetchFromGitHub,
++  glib-networking,
++  iproute2,
++  iptables,
++  libayatana-appindicator,
++  makeBinaryWrapper,
++  makeDesktopItem,
++  nftables,
++  nix-update-script,
++  openssl,
++  pkg-config,
++  rustPlatform,
++  stdenv,
++  unzip,
++  webkitgtk_4_1,
++  wrapGAppsHook4,
++  zip,
++}:
++
++let
++  version = "2.2.1";
++
++  nodejsPython = buildPackages.nodejs.python.withPackages (ps: [ ps.setuptools ]);
++
++  src = fetchFromGitHub {
++    owner = "safing";
++    repo = "portmaster";
++    tag = "v${version}";
++    hash = "sha256-MkVVRPI0yoQ9dl2vyluSz+eNgErfcMveLmeaReJuYIM=";
 +  };
-   wiyba = {
-     name = "Dmitry Shmakov";
-     email = "contact@wiyba.org";
++
++  portmasterUI = buildNpmPackage {
++    pname = "portmaster-ui";
++    inherit version src;
++
++    # The main UI is served by portmaster-core; the smaller bootstrap UI is
++    # embedded into the Tauri desktop executable.
++    outputs = [
++      "out"
++      "tauri"
++    ];
++
++    sourceRoot = "${src.name}/desktop/angular";
++    npmDepsHash = "sha256-MVlOjD/rKtR+bcCz51mDhZo65jyqTAa1Al+sK/1hJgw=";
++
++    nativeBuildInputs = [ nodejsPython ];
++
++    # node-gyp 9 still imports distutils. Point it at the setuptools-backed
++    # Python environment explicitly because buildNpmPackage also adds Node's
++    # bare Python interpreter to PATH.
++    env.PYTHON = lib.getExe nodejsPython;
++
++    postPatch = ''
++      # Assets are provided by the separate assets.zip module.
++      rm assets
++    '';
++
++    postBuild = ''
++      NODE_ENV=production npm run ng -- build --configuration production tauri-builtin
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out $tauri
++      mv dist/tauri-builtin/* $tauri/
++      rmdir dist/tauri-builtin
++      cp -r dist/* $out/
++
++      runHook postInstall
++    '';
++
++    dontFixup = true;
++  };
++
++  portmasterDesktop = rustPlatform.buildRustPackage (finalAttrs: {
++    pname = "portmaster-desktop";
++    inherit version src;
++
++    cargoHash = "sha256-QK/L3vUD+MZjFVLgwWm+kZIgXY9ol0y9EIP7aSD45sU=";
++    cargoRoot = "desktop/tauri/src-tauri";
++    buildAndTestSubdir = finalAttrs.cargoRoot;
++
++    postPatch = ''
++      # libappindicator-sys loads AppIndicator with dlopen, so the dependency
++      # cannot be discovered and patched automatically.
++      substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
++        --replace-fail \
++          "libayatana-appindicator3.so.1" \
++          "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
++    '';
++
++    nativeBuildInputs = [
++      cargo-tauri.hook
++      pkg-config
++      wrapGAppsHook4
++    ];
++
++    buildInputs = [
++      glib-networking
++      libayatana-appindicator
++      openssl
++      webkitgtk_4_1
++    ];
++
++    preBuild = ''
++      mkdir -p desktop/angular/dist
++      ln -s ${portmasterUI.tauri} desktop/angular/dist/tauri-builtin
++    '';
++
++    # The final package creates the distribution archives itself. Use Tauri to
++    # build the desktop executable without reproducing upstream's deb bundle.
++    tauriBuildFlags = [ "--no-bundle" ];
++
++    installPhase = ''
++      runHook preInstall
++
++      install -Dm755 \
++        target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/portmaster \
++        $out/bin/portmaster
++
++      runHook postInstall
++    '';
++
++    # The XDG tests initialize GTK and require a display server.
++    doCheck = false;
++
++    # The final package wraps the binary after placing it in Portmaster's
++    # trusted binary directory.
++    dontWrapGApps = true;
++  });
++in
++buildGoModule (finalAttrs: {
++  pname = "portmaster";
++  inherit version src;
++
++  __structuredAttrs = true;
++
++  patches = [
++    # Portmaster documents --bin-dir as read-only capable. Accept Nix's 0555
++    # store directory instead of trying to change its permissions.
++    ./allow-read-only-bin-dir.patch
++    # Nix owns the program files. Intelligence updates remain enabled and are
++    # written below the service's state directory.
++    ./disable-software-updates.patch
++  ];
++
++  vendorHash = "sha256-22sIbmpbgYtOwrnxcrKfksgbyqaFRH5DZ/UNXr8723I=";
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeBinaryWrapper
++    wrapGAppsHook4
++    zip
++  ];
++
++  buildInputs = [
++    glib-networking
++    libayatana-appindicator
++    openssl
++    webkitgtk_4_1
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "portmaster";
++      desktopName = "Portmaster";
++      genericName = "Application Firewall";
++      exec = "portmaster";
++      icon = "portmaster";
++      comment = "Free and open-source application firewall";
++      categories = [ "System" ];
++      startupWMClass = "portmaster";
++      terminal = false;
++    })
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/safing/portmaster/base/info.version=${version}"
++    "-X github.com/safing/portmaster/base/info.buildSource=nixpkgs"
++  ];
++
++  subPackages = [ "cmds/portmaster-core" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/lib/portmaster
++
++    install -m755 $GOPATH/bin/portmaster-core $out/lib/portmaster/
++    install -m755 ${portmasterDesktop}/bin/portmaster $out/lib/portmaster/
++
++    pushd ${portmasterUI}
++    zip -q -r -9 -X $out/lib/portmaster/portmaster.zip .
++    popd
++
++    pushd assets/data
++    zip -q -r -9 -X $out/lib/portmaster/assets.zip .
++    popd
++
++    for size in 128 256 512; do
++      install -Dm644 \
++        "assets/data/icons/pm_dark_''${size}.png" \
++        "$out/share/icons/hicolor/''${size}x''${size}/apps/portmaster.png"
++    done
++    install -Dm644 assets/data/icons/pm_light_contrast.svg \
++      "$out/share/icons/hicolor/scalable/apps/portmaster.svg"
++
++    install -Dm644 packaging/linux/portmaster-autostart.desktop \
++      "$out/etc/xdg/autostart/portmaster.desktop"
++    substituteInPlace "$out/etc/xdg/autostart/portmaster.desktop" \
++      --replace-fail \
++        '/usr/bin/portmaster --with-prompts --with-notifications --background' \
++        "$out/bin/portmaster --background"
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    substituteInPlace "$out/share/applications/portmaster.desktop" \
++      --replace-fail 'Exec=portmaster' "Exec=$out/bin/portmaster"
++
++    wrapGApp "$out/lib/portmaster/portmaster"
++    ln -s ../lib/portmaster/portmaster "$out/bin/portmaster"
++
++    makeWrapper "$out/lib/portmaster/portmaster-core" "$out/bin/portmaster-core" \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          iptables
++          iproute2
++          nftables
++        ]
++      }
++  '';
++
++  # The desktop executable is wrapped explicitly in its non-standard location.
++  dontWrapGApps = true;
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ unzip ];
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    $out/bin/portmaster-core version | grep -F 'Portmaster ${version}'
++    ${lib.getExe unzip} -tq $out/lib/portmaster/portmaster.zip
++    ${lib.getExe unzip} -tq $out/lib/portmaster/assets.zip
++    ${lib.getExe unzip} -Z1 $out/lib/portmaster/portmaster.zip | grep -Fx index.html
++    ${lib.getExe unzip} -Z1 $out/lib/portmaster/assets.zip | grep -q '^img/flags/'
++    ! ${lib.getExe unzip} -Z1 $out/lib/portmaster/assets.zip | grep -q '^data/'
++    test -x $out/lib/portmaster/.portmaster-wrapped
++    grep -aF \
++      '${libayatana-appindicator}/lib/libayatana-appindicator3.so.1' \
++      $out/lib/portmaster/.portmaster-wrapped
++
++    runHook postInstallCheck
++  '';
++
++  passthru = {
++    inherit portmasterDesktop portmasterUI;
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "portmasterUI"
++        "--subpackage"
++        "portmasterDesktop"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Free and open-source application firewall";
++    homepage = "https://safing.io/portmaster/";
++    changelog = "https://github.com/safing/portmaster/releases/tag/v${version}";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      WitteShadovv
++      nyabinary
++    ];
++    mainProgram = "portmaster";
++  };
++})
