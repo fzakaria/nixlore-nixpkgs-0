@@ -1,34 +1,28 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frigate: fix incorrect patch for ffmpeg path
-Date: Sun, 14 Sep 2025 01:36:58 +0000
-Message-ID: <442789.patch.e0c42831dd2b@nixpkgs.nixlore.dev>
-In-Reply-To: <442789@nixpkgs.nixlore.dev>
-References: <442789@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lixPackageSets.lix=5F2=5F93.lix:_restore_lowdow?= =?utf-8?q?n_=E2=89=A5_1.4_patch?=
+Date: Sun, 14 Sep 2025 01:47:46 +0000
+Message-ID: <442624.rc2347067232@nixpkgs.nixlore.dev>
+In-Reply-To: <442624.patch.8d346e4f4959@nixpkgs.nixlore.dev>
+References: <442624@nixpkgs.nixlore.dev> <442624.patch.8d346e4f4959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442789/commits/e0c42831dd2bbcc397d8018bebd2ceb0246cb553
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442624#discussion_r2347067232
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This called on the class, so got the `property`, whereas we need to call
-on the instance. Without this, get `TypeError: expected str, bytes or
-os.PathLike object, not property`.
----
- pkgs/by-name/fr/frigate/ffmpeg.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+> @@ -159,6 +159,15 @@ lib.makeExtensible (
+>            inherit src;
+>            hash = "sha256-YMyNOXdlx0I30SkcmdW/6DU0BYc3ZOa2FMJSKMkr7I8=";
+>          };
+> +
+> +        patches = [
+> +          # Support for lowdown >= 1.4, https://gerrit.lix.systems/c/lix/+/3731
+> +          (fetchpatch2 {
 
-diff --git a/pkgs/by-name/fr/frigate/ffmpeg.patch b/pkgs/by-name/fr/frigate/ffmpeg.patch
-index 9a91f6ed74b6..e5e7c44121ae 100644
---- a/pkgs/by-name/fr/frigate/ffmpeg.patch
-+++ b/pkgs/by-name/fr/frigate/ffmpeg.patch
-@@ -41,7 +41,7 @@ index 0d3f96da..463bcff4 100644
-              seconds = int(diff % 60)
-              ffmpeg_cmd = [
- -                "/usr/lib/ffmpeg/7.0/bin/ffmpeg",  # hardcode path for exports thumbnail due to missing libwebp support
--+                FfmpegConfig.ffmpeg_path,  # hardcode path for exports thumbnail due to missing libwebp support
-++                self.config.ffmpeg.ffmpeg_path,  # hardcode path for exports thumbnail due to missing libwebp support
-                  "-hide_banner",
-                  "-loglevel",
-                  "warning",
+```suggestion
+          (fetchpatch {
+```
+https://github.com/NixOS/nixpkgs/issues/257446
