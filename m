@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gdb-pt-dump: 0-unstable-2024-04-01 -> test_binary_images_v1
-Date: Sun, 14 Sep 2025 07:37:35 +0000
-Message-ID: <442834.patch.c3d2a8997027@nixpkgs.nixlore.dev>
-In-Reply-To: <442834@nixpkgs.nixlore.dev>
-References: <442834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: add GaetanLepage to cuda
+Date: Sun, 14 Sep 2025 07:38:09 +0000
+Message-ID: <442691.c3289313584@nixpkgs.nixlore.dev>
+In-Reply-To: <442691@nixpkgs.nixlore.dev>
+References: <442691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442834/commits/c3d2a899702722b0f13ebae1f6128f3874a35805
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442691#issuecomment-3289313584
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gdb-pt-dump/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/gdb-pt-dump/default.nix b/pkgs/development/python-modules/gdb-pt-dump/default.nix
-index 26bcc50a1c9f..04a6a4bf60f6 100644
---- a/pkgs/development/python-modules/gdb-pt-dump/default.nix
-+++ b/pkgs/development/python-modules/gdb-pt-dump/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage {
-   pname = "gdb-pt-dump";
--  version = "0-unstable-2024-04-01";
-+  version = "test_binary_images_v1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Thanks!
