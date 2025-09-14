@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] r2modman: 3.2.1 -> 3.2.3
-Date: Sun, 14 Sep 2025 00:41:25 +0000
-Message-ID: <442779.patch.c4900d54b6f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] perlPackages.CryptSysRandom: init at 0.007
+Date: Sun, 14 Sep 2025 00:41:26 +0000
+Message-ID: <442779.patch.a1c2211951df@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/c4900d54b6f6c5d64f0c54608866b37cafa96a81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/a1c2211951dfaf31fc06f2c96d0730c758b70b82
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d0a8b6f3b419ffc723b55c66144a9df1f3c4a523)
+(cherry picked from commit c78e5ada0eba746a0cd470a6151b6de420a4ac9a)
 ---
- pkgs/by-name/r2/r2modman/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/by-name/r2/r2modman/package.nix b/pkgs/by-name/r2/r2modman/package.nix
-index d9504d7c99de..1a858483234b 100644
---- a/pkgs/by-name/r2/r2modman/package.nix
-+++ b/pkgs/by-name/r2/r2modman/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "r2modman";
--  version = "3.2.1";
-+  version = "3.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "ebkr";
-     repo = "r2modmanPlus";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-l1xrp+Gl26kiWqh5pIKp4QiETrzr5mTrUP10T0DhUCw=";
-+    hash = "sha256-0LlZsyUSVuDakbNUzJ1ZUBe9KxWNd0ONKkPafwbCINY=";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 96b3e5ffad0f..1de151df62b2 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -7491,6 +7491,22 @@ with self;
+     };
    };
  
-   offlineCache = fetchYarnDeps {
++  CryptSysRandom = buildPerlPackage {
++    pname = "Crypt-SysRandom";
++    version = "0.007";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-SysRandom-0.007.tar.gz";
++      hash = "sha256-pdSemPyjxSZsea6YmoXsoik0sFiAPuSz5usI78pO70Y=";
++    };
++    meta = {
++      description = "Perl interface to system randomness";
++      license = with lib.licenses; [
++        artistic1
++        gpl1Plus
++      ];
++    };
++  };
++
+   CryptTwofish = buildPerlPackage {
+     pname = "Crypt-Twofish";
+     version = "2.18";
