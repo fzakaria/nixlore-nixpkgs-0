@@ -1,77 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] poetryPlugins.poetry-plugin-export: 1.9.0 -> 1.9.0-unstable-2025-09-14
-Date: Sun, 14 Sep 2025 16:21:05 +0000
-Message-ID: <442939.patch.1ade9cd438f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] poetryPlugins.poetry-plugin-up: skip tests broken by Poetry 2.2.0
+Date: Sun, 14 Sep 2025 16:21:06 +0000
+Message-ID: <442939.patch.5bf672a270d1@nixpkgs.nixlore.dev>
 In-Reply-To: <442939@nixpkgs.nixlore.dev>
 References: <442939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442939/commits/1ade9cd438f8a9a29d2b5644d8a33198be8ef608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442939/commits/5bf672a270d167a8f05f647be20e2a509f07df20
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-poetry/poetry-plugin-export/compare/1.9.0...70a2f386a52687adee7353b51e59dd45aa319ee7
 ---
- .../poetry/plugins/poetry-plugin-export.nix   | 25 +++++--------------
- 1 file changed, 6 insertions(+), 19 deletions(-)
+ pkgs/by-name/po/poetry/plugins/poetry-plugin-up.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix b/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
-index a33d7048627d..2e7ed72134c2 100644
---- a/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
-+++ b/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   poetry,
-   poetry-core,
+diff --git a/pkgs/by-name/po/poetry/plugins/poetry-plugin-up.nix b/pkgs/by-name/po/poetry/plugins/poetry-plugin-up.nix
+index c6c5acf0fec5..58bf3b5b575f 100644
+--- a/pkgs/by-name/po/poetry/plugins/poetry-plugin-up.nix
++++ b/pkgs/by-name/po/poetry/plugins/poetry-plugin-up.nix
+@@ -6,6 +6,7 @@
+   pytestCheckHook,
    pytest-mock,
-@@ -12,28 +11,16 @@
+   poetry,
++  writableTmpDirAsHomeHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "poetry-plugin-export";
--  version = "1.9.0";
--  format = "pyproject";
-+  version = "1.9.0-unstable-2025-09-14";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-poetry";
-     repo = "poetry-plugin-export";
--    tag = version;
--    hash = "sha256-AP3/njzbLEi2s4pOUSLLLzqNprvxwLe9LSY7qh08EWc=";
-+    rev = "70a2f386a52687adee7353b51e59dd45aa319ee7";
-+    hash = "sha256-KsvkM4hjG+jrdPVauXYdc6E87Gp7srMg/mJHpWRjaEs=";
-   };
- 
--  patches = [
--    # Remove after next release of poetry-plugin-export
--    (fetchpatch {
--      url = "https://github.com/python-poetry/poetry-plugin-export/commit/16637f194e86708913ec6e09064c713eb0715bb6.patch";
--      includes = [
--        "tests/test_exporter.py"
--        "tests/markers.py"
--      ];
--      hash = "sha256-ncz9kqp18+yeRXlhmLEcWfO1bDavjohhmVw6DwTy1hA=";
--    })
--  ];
--
-   build-system = [
-     poetry-core
-   ];
-@@ -48,10 +35,10 @@ buildPythonPackage rec {
+@@ -31,11 +32,14 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
      pytestCheckHook
+     pytest-mock
++    writableTmpDirAsHomeHook
    ];
  
--  meta = with lib; {
-+  meta = {
-     changelog = "https://github.com/python-poetry/poetry-plugin-export/blob/${src.rev}/CHANGELOG.md";
-     description = "Poetry plugin to export the dependencies to various formats";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     homepage = "https://github.com/python-poetry/poetry-plugin-export";
-     maintainers = [ ];
-   };
+-  preCheck = ''
+-    export HOME=$TMPDIR
+-  '';
++  disabledTests = [
++    # https://github.com/MousaZeidBaker/poetry-plugin-up/issues/78
++    "test_command_preserve_wildcard_project"
++    "test_command_with_latest_project"
++  ];
+ 
+   meta = {
+     description = "Poetry plugin to simplify package updates";
