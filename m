@@ -1,34 +1,17 @@
 From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencode: 0.7.1 -> 0.8.0
-Date: Sun, 14 Sep 2025 14:31:20 +0000
-Message-ID: <442545.c3289593133@nixpkgs.nixlore.dev>
+Date: Sun, 14 Sep 2025 14:33:23 +0000
+Message-ID: <442545.r3222133108@nixpkgs.nixlore.dev>
 In-Reply-To: <442545@nixpkgs.nixlore.dev>
 References: <442545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442545#issuecomment-3289593133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442545#pullrequestreview-3222133108
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 442545`
-Commit: `bccf4f6b022db544f3c5964082635adcf46323c9`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+Reviewed-by: delafthi <delafthi@users.noreply.github.com>
