@@ -1,17 +1,15 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: don't strip text files
-Date: Sun, 14 Sep 2025 20:22:17 +0000
-Message-ID: <442990.r3222417937@nixpkgs.nixlore.dev>
-In-Reply-To: <442990@nixpkgs.nixlore.dev>
-References: <442990@nixpkgs.nixlore.dev>
+Subject: Re: kde-plasma-6.4.5: crash
+Date: Sun, 14 Sep 2025 20:24:25 +0000
+Message-ID: <442630.c3289868441@nixpkgs.nixlore.dev>
+In-Reply-To: <442630@nixpkgs.nixlore.dev>
+References: <442630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442990#pullrequestreview-3222417937
-X-GitHub-Login: ezrizhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442630#issuecomment-3289868441
+X-GitHub-Login: BlastboomStrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ezrizhu <ezrizhu@users.noreply.github.com>
+I have a feeling the latest kde update has a bug that causes kwin and plasmashell to crash regardless of the distro, according to someone I talked to recently that uses arch
