@@ -1,10 +1,12 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/make-options-doc: Fix declaration paths
-Date: Sun, 14 Sep 2025 14:19:43 +0000
-Message-ID: <442917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/make-options-doc: Remove now redundant fixup
+Date: Sun, 14 Sep 2025 14:19:44 +0000
+Message-ID: <442917.patch.d916df777523@nixpkgs.nixlore.dev>
+In-Reply-To: <442917@nixpkgs.nixlore.dev>
+References: <442917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442917/commits/d916df777523d75f7c5acca79946652f032f633e
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +16,16 @@ This fixes a problem where most NixOS option declaration paths started
 with `nixos/modules/nixos/modules/`, which should have been only
 just `nixos/modules/`.
 
-Since dcc0ee9ea10ddfb31f1eb4827379ef0aa91e95d5, we use a source path that includes both the `modules` and `nixos/modules`, so we don't need to additionally prefix `nixos/modules` anymore.
+Since dcc0ee9ea10ddfb31f1eb4827379ef0aa91e95d5, we use a source path
+that includes both the `modules` and `nixos/modules`, so we don't need
+to additionally prefix `nixos/modules` anymore.
 
 Manually checked with
 
     nix-build nixos/release.nix -A options
     jq < result/share/doc/nixos/options.json '[ ."_module.args".declarations, ."meta.maintainers".declarations, ."nixpkgs.system".declarations, ."zramSwap.swapDevices".declarations ]'
 
-Used samples:
+Samples:
 
 - `_module` for options defined in `lib/`
 - `meta.maintainers` for options defined in `modules/`
@@ -30,53 +34,26 @@ Used samples:
 
 I'm a big fan of automated tests, but in this case I am not doing that because
 - the solution is a simplification, and
-- no obvious place for the test, and it would couple with unrelated downstream code more than I would like.
-
-## Context
-
-- Bug since https://github.com/NixOS/nixpkgs/pull/431450
-  - dcc0ee9ea10ddfb31f1eb4827379ef0aa91e95d5
-
-- Thank you @pveierland for bisecting
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- no obvious place for the test, and it would couple with unrelated
+  downstream code more than I would like.
 ---
+ nixos/lib/make-options-doc/mergeJSON.py | 6 ------
+ 1 file changed, 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442917
-base-commit: bde364c4b48026326289171f94962fa7bf25e063
+diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
+index 4be83fcb827b..f6dd81d0f780 100644
+--- a/nixos/lib/make-options-doc/mergeJSON.py
++++ b/nixos/lib/make-options-doc/mergeJSON.py
+@@ -52,12 +52,6 @@ for arg in sys.argv[1:]:
+ options = pivot(json.load(open(sys.argv[1 + optOffset], 'r')))
+ overrides = pivot(json.load(open(sys.argv[2 + optOffset], 'r')))
+ 
+-# fix up declaration paths in lazy options, since we don't eval them from a full nixpkgs dir
+-for (k, v) in options.items():
+-    # The _module options are not declared in nixos/modules
+-    if v.value['loc'][0] != "_module":
+-        v.value['declarations'] = list(map(lambda s: f'nixos/modules/{s}' if isinstance(s, str) else s, v.value['declarations']))
+-
+ # merge both descriptions
+ for (k, v) in overrides.items():
+     cur = options.setdefault(k, v).value
