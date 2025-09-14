@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sevenpkgs" <sevenpkgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xremap: 0.10.16 -> 0.11.0
-Date: Sun, 14 Sep 2025 12:11:24 +0000
-Message-ID: <442895.patch.08bcd5658d43@nixpkgs.nixlore.dev>
-In-Reply-To: <442895@nixpkgs.nixlore.dev>
-References: <442895@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dwm
+Date: Sun, 14 Sep 2025 12:14:56 +0000
+Message-ID: <442855.c3289494715@nixpkgs.nixlore.dev>
+In-Reply-To: <442855@nixpkgs.nixlore.dev>
+References: <442855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442895/commits/08bcd5658d4349d2316b3e242fd10e1c7a33a25a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442855#issuecomment-3289494715
+X-GitHub-Login: sevenpkgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xr/xremap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Sigmanificient Adding it as a build input worked!
+However I'm curious as to why this wasn't a problem for almost a year, and suddenly I have to manually add it an an input? I'm keeping the issue open, let me know if I should close the issue though.
+Thanks for the help!
 
-diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
-index b0e83c49a198..1f4ebe8fac54 100644
---- a/pkgs/by-name/xr/xremap/package.nix
-+++ b/pkgs/by-name/xr/xremap/package.nix
-@@ -6,16 +6,16 @@
- }:
- let
-   pname = "xremap";
--  version = "0.10.16";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "xremap";
-     repo = "xremap";
-     tag = "v${version}";
--    hash = "sha256-rBzjHrwAwFzHaF6JJzZDlfEFp+rSAkKaprOQk3kyDk8=";
-+    hash = "sha256-Uzs1Pao/CV0pQd8AAk8FXD2v0O/wlFvmZkbHlqYCOEQ=";
-   };
- 
--  cargoHash = "sha256-vGCoQG162riXe9zCh9IRWLmq5zgcNnYBnh44+2BNvwk=";
-+  cargoHash = "sha256-F1ao5YJv9UiU53Hg3UunE2gZc6iiB95zmCWjiHSkmHk=";
- 
-   buildXremap =
-     {
+edit: nevermind, doing that didn't add any patches. I'll try tinkering around in the meanwhile.
+
+another edit: The following code fixed it, although quite ugly.
+
+```nix
+  services.xserver.windowManager.dwm.package = pkgs.dwm.overrideAttrs (oldAttrs: {
+    buildInputs = (oldAttrs.buildInputs or []) ++ [pkgs.xorg.libxcb];
+    patches = [
+      ./path/to/patches/dwm-swallow-6.3.diff
+      # ... more patches ... #
+    ];
+    postPatch = ''
+      cp ${./dwm/config.h} config.h
+    '';
+  });
+```
