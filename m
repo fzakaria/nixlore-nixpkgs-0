@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: add darwin support
-Date: Sun, 14 Sep 2025 16:18:11 +0000
-Message-ID: <442932.rc2347418346@nixpkgs.nixlore.dev>
-In-Reply-To: <442932.patch.b031816f58e7@nixpkgs.nixlore.dev>
-References: <442932@nixpkgs.nixlore.dev> <442932.patch.b031816f58e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] portmaster: init at 2.2.1; nixos/portmaster: init
+Date: Sun, 14 Sep 2025 16:18:59 +0000
+Message-ID: <442904.c3289663702@nixpkgs.nixlore.dev>
+In-Reply-To: <442904@nixpkgs.nixlore.dev>
+References: <442904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442932#discussion_r2347418346
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#issuecomment-3289663702
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-> @@ -21,97 +21,139 @@
-> [...]
-> +
-> +      runHook postInstall
-> +    '';
-> +
-> +    passthru.updateScript = nix-update-script { };
-> +
-> +    meta = meta // {
-> +      platforms = lib.platforms.linux;
-
-only x86_64-linux is supported
+Before I glance at the Nix code, a couple of general recommendations:
+1. PR titles adhere to the same conventions as commit titles, but they describe the summary of changes, if there are multiple commits. since maintainer additions never get represented, just copy your init commit's title
+2. ~~i assume this PR only adds a package~~ nope, there's also a module, so keep all changes under ~~two~~ three commits: new maintainer -> new package -> new module. edits of newly added files don't deserve separate commits in the same PR, and each commit should function on its own and not depend on future ones
