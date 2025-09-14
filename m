@@ -1,10 +1,12 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "S0AndS0" <strangerthanbland@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] prettier: Add official plugins
-Date: Sun, 14 Sep 2025 16:36:24 +0000
-Message-ID: <442943@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] prettier-plugin-xml: init at 3.4.2
+Date: Sun, 14 Sep 2025 16:36:25 +0000
+Message-ID: <442943.patch.17079c3409c2@nixpkgs.nixlore.dev>
+In-Reply-To: <442943@nixpkgs.nixlore.dev>
+References: <442943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442943/commits/17079c3409c2354d6fd6d70fbda3f6277c67cee9
 X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,9 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 Main intent is to provide Prettier plugins for PR #442463 to consume.
 
-Prettier provides, at time of this commit, four [official](https://prettier.io/docs/plugins/#official-plugins) plugins.  And there are about two dozen [community](https://prettier.io/docs/plugins/#community-plugins) plugins available too.
+Prettier provides, at time of this commit, four
+[official](https://prettier.io/docs/plugins/#official-plugins)
+plugins.  And there are about two dozen
+[community](https://prettier.io/docs/plugins/#community-plugins) plugins
+available too.
 
-So it seems wise to leverage existing code, where possible, and follow examples provided by similar NPM projects that have been packaged with plugins.
+So it seems wise to leverage existing code, where possible, and follow
+examples provided by similar NPM projects that have been packaged with
+plugins.
 
 Much of these changes are based on examples found from;
 
@@ -25,65 +33,107 @@ Much of these changes are based on examples found from;
 
 - `./doc/languages-frameworks/javascript.section.md`
 
-Most of the changes from above references are under;
+Squashed changes from failed experimentation with node2nix;
 
-- `./pkgs/by-name/pr/prettier/plugins/aliases.nix`, within the `mapAliases` call near end of file
-- `./pkgs/by-name/pr/prettier/plugins/node-packages.json`, which lists NPM package names
-- `./pkgs/by-name/pr/prettier/package.nix`, which updates doc-comment and adds `passthru.plugins`
-
-...  Other files were either copy/pasted, and slightly modified, or generated via the `./pkgs/by-name/pr/prettier/plugins/generate.sh` script.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Tested basic functionality of all Prettier plugins
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- prettier-plugin-ruby: init at 4.0.4
+- prettier-plugin-pug: init at 3.4.2
+- prettier-plugin-php: init at 0.24.0
+   > This _should_ be the final, for now, officially supported plugin
+   > from Prettier to be added via this patch-set.
+- prettier: Update top-level doc-comment
+  - Delete impure import in `composition.nix`
+  - Remove plugins that use node2nix and next commits _should_ re-add
 ---
+ pkgs/by-name/pr/prettier/package.nix | 52 +++++++++++++++++++++++++---
+ 1 file changed, 48 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-
-## Edit 2025-09-14 16:41 UTC
-
-Not sure what should be done about the [linter](https://github.com/NixOS/nixpkgs/actions/runs/17713859233/job/50336131144?pr=442943#step:6:183) error;
-
-> - pkgs/by-name/pr/prettier: File plugins/composition.nix at line 4 contains the nix search path expression "<nixpkgs>" which may point outside the directory of that package.
-
-...  because the `plugins/composition.nix` file's first line clearly states `# This file has been generated by node2nix 1.11.1. Do not edit!`, so manually fixing things are likely to be undone by next person (or myself) who updates plugins via the `generate.sh` script.
-
-The `plugins/default.nix` is passing/forwarding the attrs in, so manually removing the `? ...` stuff _shouldn't_ break anything.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442943
-base-commit: 55eaa7023959524cb03b7c1fda41453043fb01cd
+diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+index 66a29f0c2660..c5c4f7a8e822 100644
+--- a/pkgs/by-name/pr/prettier/package.nix
++++ b/pkgs/by-name/pr/prettier/package.nix
+@@ -1,3 +1,20 @@
++/**
++  # Example
++
++  Prettier with plugins and Vim Home Manager configuration
++
++  ```nix
++  pkgs.prettier.override {
++    plugins = with pkgs.prettier.plugins; [
++      prettier-plugin-php
++      prettier-plugin-pug
++      prettier-plugin-ruby
++      prettier-plugin-xml
++      # ...
++    ];
++  }
++  ```
++*/
+ {
+   fetchFromGitHub,
+   lib,
+@@ -6,6 +23,7 @@
+   stdenv,
+   versionCheckHook,
+   yarn-berry,
++  pkgs,
+   plugins ? [ ],
+ }:
+ let
+@@ -49,7 +67,14 @@ let
+   nodeEntryPointOf =
+     plugin:
+     let
+-      pluginDir = "${plugin.outPath}/lib/node_modules/${plugin.pname}";
++      pluginDir =
++        let
++          possiblePackageJsonPaths = [
++            "${plugin.outPath}/lib/node_modules/${plugin.packageName}/package.json"
++            "${plugin.outPath}/package.json"
++          ];
++        in
++        builtins.dirOf (lib.head (lib.filter (x: builtins.pathExists x) possiblePackageJsonPaths));
+ 
+       packageJsonAttrs = builtins.fromJSON (builtins.readFile "${pluginDir}/package.json");
+ 
+@@ -64,10 +89,10 @@ let
+       pathAbsoluteFallback
+     else
+       lib.warn ''
+-        ${plugin.pname}: error context, tried finding entry point under;
++        ${plugin.packageName}: error context, tried finding entry point under;
+         pathAbsoluteNaive -> ${pathAbsoluteNaive}
+         pathAbsoluteFallback -> ${pathAbsoluteFallback}
+-      '' throw "${plugin.pname}: does not provide parse-able entry point";
++      '' throw "${plugin.packageName}: does not provide parse-able entry point";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prettier";
+@@ -117,7 +142,26 @@ stdenv.mkDerivation (finalAttrs: {
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    updateScript = ./update.sh;
++    plugins = import ./plugins {
++      inherit
++        fetchFromGitHub
++        nodejs
++        stdenv
++        ;
++      inherit (pkgs)
++        fetchYarnDeps
++        pnpm_9
++        yarnBuildHook
++        yarnConfigHook
++        yarnInstallHook
++        ;
++      inherit (pkgs.ruby)
++        gems
++        ;
++    };
++  };
+ 
+   meta = {
+     changelog = "https://github.com/prettier/prettier/blob/${finalAttrs.version}/CHANGELOG.md";
