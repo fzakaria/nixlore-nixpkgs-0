@@ -1,34 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] linux_6_1: 6.1.147 -> 6.1.148
-Date: Sun, 14 Sep 2025 00:42:47 +0000
-Message-ID: <442779.patch.cf7d47886c3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] linux/common-config: update for 6.17
+Date: Sun, 14 Sep 2025 00:42:48 +0000
+Message-ID: <442779.patch.39da7ee7ab06@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/cf7d47886c3fdd84942be3c9d36ab52c8e7350a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/39da7ee7ab06057ca5b2e13274d9d5285c19d60f
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 83486f52882830ef94258a1824c27f3a600b979b)
+(cherry picked from commit 4a833ab56de4680b004330023fb04f61913b0e7b)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 827a57bdabb6..16b9b4fd8254 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -4,8 +4,8 @@
-         "hash": "sha256:0dilsyjyx06b5f9wln6i58xi6nja2g5pj9p2kclfqqhbrgzxkyfl"
-     },
-     "6.1": {
--        "version": "6.1.147",
--        "hash": "sha256:1xv6whvxjcdmvv0cil7nnac4hs2hxjnc98agx08xiqs179k2b3r1"
-+        "version": "6.1.148",
-+        "hash": "sha256:18c024bqqc3srzv2gva55p95yghjc6x3p3f54v3hziki4wx3v86r"
-     },
-     "5.15": {
-         "version": "5.15.189",
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 8f3ea8ab597b..26d994356f02 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -329,7 +329,7 @@ let
+       BONDING = module;
+       NET_L3_MASTER_DEV = option yes;
+       NET_FOU_IP_TUNNELS = option yes;
+-      IP_NF_TARGET_REDIRECT = module;
++      IP_NF_TARGET_REDIRECT = whenOlder "6.17" module;
+       NETKIT = whenAtLeast "6.7" yes;
+ 
+       PPP_MULTILINK = yes; # PPP multilink support
