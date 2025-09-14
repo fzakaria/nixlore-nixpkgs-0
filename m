@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: Don't use ld.gold for powerpc64 cross
-Date: Sun, 14 Sep 2025 08:24:21 +0000
-Message-ID: <441709.c3289341310@nixpkgs.nixlore.dev>
-In-Reply-To: <441709@nixpkgs.nixlore.dev>
-References: <441709@nixpkgs.nixlore.dev>
+Subject: Re: wlx-overlay-s: openvr backend doesn't work
+Date: Sun, 14 Sep 2025 09:46:35 +0000
+Message-ID: <441936.c3289401688@nixpkgs.nixlore.dev>
+In-Reply-To: <441936@nixpkgs.nixlore.dev>
+References: <441936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441709#issuecomment-3289341310
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441936#issuecomment-3289401688
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, after fixing some other packages along the way, `nix` builds fine natively with the gold linker. So this issue seems exclusive to cross I guess.
+You might need to run it with `steam-run`, as SteamVR's vrclient.so is dynamically linked and won't work by default on NixOS
