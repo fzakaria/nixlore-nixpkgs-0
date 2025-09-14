@@ -1,10 +1,12 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monado: use opencv with protobuf_21
-Date: Sun, 14 Sep 2025 14:42:50 +0000
-Message-ID: <442919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monado: use opencv with protobuf_21
+Date: Sun, 14 Sep 2025 14:42:51 +0000
+Message-ID: <442919.patch.47ceddf63dcf@nixpkgs.nixlore.dev>
+In-Reply-To: <442919@nixpkgs.nixlore.dev>
+References: <442919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442919/commits/47ceddf63dcf1159d4d38020d1aa7677c20379b3
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Closes https://github.com/NixOS/nixpkgs/issues/439075
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/by-name/mo/monado/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442919
-base-commit: c057301ebb17fbb8186357689d1272fc8a1fe621
+diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+index 1c029e710606..7244b6286cca 100644
+--- a/pkgs/by-name/mo/monado/package.nix
++++ b/pkgs/by-name/mo/monado/package.nix
+@@ -35,11 +35,13 @@
+   libXrandr,
+   nix-update-script,
+   onnxruntime,
++  opencv4,
+   openhmd,
+   openvr,
+   orc,
+   pcre2,
+   pkg-config,
++  protobuf_21,
+   python3,
+   SDL2,
+   shaderc,
+@@ -62,7 +64,14 @@
+   serviceSupport ? true,
+   tracingSupport ? false,
+ }:
+-
++let
++  # For some reason protobuf 32 causes a segfault during startup
++  # Pin to last (known) working version
++  # See https://github.com/NixOS/nixpkgs/issues/439075
++  opencv4' = opencv4.override {
++    protobuf = protobuf_21;
++  };
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "monado";
+   version = "25.0.0";
+@@ -124,8 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libXext
+     libXrandr
+     onnxruntime
+-    # FIXME: OpenCV support causes a segfault on start. See https://github.com/NixOS/nixpkgs/issues/439075
+-    # opencv4
++    opencv4'
+     openhmd
+     openvr
+     orc
