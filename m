@@ -1,148 +1,122 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python313Packages.embreex: drop
-Date: Sun, 14 Sep 2025 19:06:08 +0000
-Message-ID: <442977.patch.711876c90539@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] embree2: drop
+Date: Sun, 14 Sep 2025 19:06:09 +0000
+Message-ID: <442977.patch.f18f05e25285@nixpkgs.nixlore.dev>
 In-Reply-To: <442977@nixpkgs.nixlore.dev>
 References: <442977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442977/commits/711876c9053984d32c71fd768cc1dde14bc55295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442977/commits/f18f05e252850e76dd66fcf9be4839baa7c8d53b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/embreex/default.nix        | 72 -------------------
- .../python-modules/trimesh/default.nix        |  5 +-
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 4 files changed, 2 insertions(+), 78 deletions(-)
- delete mode 100644 pkgs/development/python-modules/embreex/default.nix
+ pkgs/development/libraries/embree/2.x.nix | 71 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ pkgs/top-level/all-packages.nix           |  1 -
+ 3 files changed, 1 insertion(+), 72 deletions(-)
+ delete mode 100644 pkgs/development/libraries/embree/2.x.nix
 
-diff --git a/pkgs/development/python-modules/embreex/default.nix b/pkgs/development/python-modules/embreex/default.nix
+diff --git a/pkgs/development/libraries/embree/2.x.nix b/pkgs/development/libraries/embree/2.x.nix
 deleted file mode 100644
-index 38b2904a2cbf..000000000000
---- a/pkgs/development/python-modules/embreex/default.nix
+index d8adcf7df8a2..000000000000
+--- a/pkgs/development/libraries/embree/2.x.nix
 +++ /dev/null
-@@ -1,72 +0,0 @@
+@@ -1,71 +0,0 @@
 -{
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  fetchpatch,
--  buildPythonPackage,
--  embree2,
--  cython,
--  numpy,
--  setuptools,
--  pytestCheckHook,
+-  cmake,
+-  pkg-config,
+-  ispc,
+-  tbb_2020,
+-  glfw,
+-  openimageio,
+-  libjpeg,
+-  libpng,
+-  libpthreadstubs,
+-  libX11,
+-  python3Packages,
+-  nix-update-script,
 -}:
 -
--buildPythonPackage rec {
--  pname = "embreex";
--  version = "2.17.7.post6";
--  pyproject = true;
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "embree";
+-  version = "2.17.7";
 -
 -  src = fetchFromGitHub {
--    owner = "trimesh";
--    repo = "embreex";
--    tag = version;
--    hash = "sha256-iLIfhngorSFOdkOvlCAJQXGQrVuRfBSDGzvjXOlQuHk=";
+-    owner = "embree";
+-    repo = "embree";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-FD/ITZBJnYy1F+x4jLTVTsGsNKy/mS7OYWP06NoHZqc=";
 -  };
 -
--  patches = [
--    # https://github.com/trimesh/embreex/pull/7
--    (fetchpatch {
--      name = "fix-use-after-free.patch";
--      url = "https://github.com/trimesh/embreex/commit/c6b047285419f8986fae962e2734a01522be7ef7.patch";
--      hash = "sha256-s8x2vsqbsIR3aoNUDrYs2vQttuNY8lLJ6TC7H8FMRyQ=";
--    })
--  ];
+-  cmakeFlags = [ "-DEMBREE_TUTORIALS=OFF" ];
 -
--  build-system = [
--    setuptools
--    numpy
--    cython
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
 -  ];
--
--  dependencies = [
--    numpy
--  ];
--
 -  buildInputs = [
--    embree2
--    embree2.tbb
+-    ispc
+-    # tbb_2022 is not backward compatible
+-    tbb_2020
+-    glfw
+-    openimageio
+-    libjpeg
+-    libpng
+-    libX11
+-    libpthreadstubs
 -  ];
 -
--  pythonImportsCheck = [
--    "embreex"
--    "embreex.mesh_construction"
--    "embreex.rtcore"
--    "embreex.rtcore_scene"
--    "embreex.triangles"
--  ];
--
--  preCheck = ''
--    # conflicts with $out
--    rm -rf embreex/
--  '';
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  meta = {
--    description = "Maintained PyEmbree fork, wrapper for Embree v2";
--    homepage = "https://github.com/trimesh/embreex";
--    changelog = "https://github.com/trimesh/embreex/releases/tag/${src.tag}";
--    license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ pbsds ];
--    inherit (embree2.meta) platforms;
+-  passthru = {
+-    updateScript = nix-update-script {
+-      extraArgs = [
+-        "--version-regex"
+-        "v(2.*)"
+-      ];
+-    };
+-    tbb = tbb_2020;
+-    tests = {
+-      inherit (python3Packages) embreex;
+-    };
 -  };
--}
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index fdb3597e7cd8..44f3e2b992b4 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -24,7 +24,6 @@
-   scipy,
-   pillow,
-   mapbox-earcut,
--  embreex,
- }:
- 
- buildPythonPackage rec {
-@@ -63,9 +62,7 @@ buildPythonPackage rec {
-       pillow
-       # vhacdx # not packaged
-       mapbox-earcut
--    ]
--    ++ lib.optionals embreex.meta.available [
--      embreex
-+      # embreex # not packaged
-     ];
-   };
- 
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c67d1f74c929..9774f8dc8b1c 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -241,6 +241,7 @@ mapAliases ({
-   eebrightbox = throw "eebrightbox is unmaintained upstream and has therefore been removed"; # added 2022-02-03
-   EasyProcess = easyprocess; # added 2023-02-19
-   email_validator = email-validator; # added 2022-06-22
-+  embreex = throw "embreex has been removed, as it required embree2"; # added 2025-09-14
-   enhancements = throw "enhancements is unmaintained upstream and has therefore been removed"; # added 2023-10-27
-   enum-compat = throw "enum-compat is a virtual package providing enum34, which does not do anything since Python 3.4"; # added 2025-02-15
-   enum34 = throw "enum34 is no longer needed since Python 3.4"; # added 2025-03-06
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f46afb3bc10e..0731479650c8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4691,8 +4691,6 @@ self: super: with self; {
- 
-   embrace = callPackage ../development/python-modules/embrace { };
- 
--  embreex = callPackage ../development/python-modules/embreex { };
 -
-   emcee = callPackage ../development/python-modules/emcee { };
+-  meta = with lib; {
+-    description = "High performance ray tracing kernels from Intel";
+-    homepage = "https://embree.github.io/";
+-    maintainers = with maintainers; [
+-      hodapp
+-      pbsds
+-    ];
+-    license = licenses.asl20;
+-    platforms = [ "x86_64-linux" ];
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b77212deae62..5851719a7ba8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -828,6 +828,7 @@ mapAliases {
+   emacsWithPackages = throw "'emacsWithPackages' has been renamed to/replaced by 'emacs.pkgs.withPackages'"; # Converted to throw 2024-10-17
+   emacsPackages = emacs.pkgs; # Added 2025-03-02
  
-   emoji = callPackage ../development/python-modules/emoji { };
++  embree2 = throw "embree2 has been removed, as it is unmaintained upstream and depended on tbb_2020"; # Added 2025-09-14
+   EmptyEpsilon = empty-epsilon; # Added 2024-07-14
+   enyo-doom = enyo-launcher; # Added 2022-09-09
+   eolie = throw "'eolie' has been removed due to being unmaintained"; # Added 2025-04-15
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74ff82150ade..7b7eb7398fe7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2762,7 +2762,6 @@ with pkgs;
+   );
+ 
+   embree = callPackage ../development/libraries/embree { };
+-  embree2 = callPackage ../development/libraries/embree/2.x.nix { };
+ 
+   emborg = python3Packages.callPackage ../development/python-modules/emborg { };
+ 
