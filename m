@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] comfyui: init at 0.15.1
-Date: Sun, 14 Sep 2025 19:20:30 +0000
-Message-ID: <441841.c3289806789@nixpkgs.nixlore.dev>
-In-Reply-To: <441841@nixpkgs.nixlore.dev>
-References: <441841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clementine: replace `util-linux` with `util-linuxMinimal`
+Date: Sun, 14 Sep 2025 19:40:24 +0000
+Message-ID: <441798.c3289823415@nixpkgs.nixlore.dev>
+In-Reply-To: <441798@nixpkgs.nixlore.dev>
+References: <441798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441841#issuecomment-3289806789
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441798#issuecomment-3289823415
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should do, you're welcome to test it out.
-
-Sometimes there are edge cases to handle with the dependencies for CUDA and ROCm stuff but for this particular package there's nothing split out in "optional"
-
-I've got a module I'm playing with locally I'll push at some point.
+@ttuegel ?
