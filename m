@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ropper: 1.13.10 -> 1.13.13
-Date: Sun, 14 Sep 2025 15:01:50 +0000
-Message-ID: <436797.closed.1757862110@nixpkgs.nixlore.dev>
-In-Reply-To: <436797@nixpkgs.nixlore.dev>
-References: <436797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2n-tls: 1.5.24 -> 1.5.25
+Date: Sun, 14 Sep 2025 21:41:53 +0000
+Message-ID: <437017.merged.1757886113@nixpkgs.nixlore.dev>
+In-Reply-To: <437017@nixpkgs.nixlore.dev>
+References: <437017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436797
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437017
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as c0a216fa63193c07e2f15c03e6938e3eae45110e.
