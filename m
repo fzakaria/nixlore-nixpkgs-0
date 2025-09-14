@@ -1,16 +1,15 @@
-From: "tris203" <tris203@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: roslyn-ls
-Date: Sun, 14 Sep 2025 17:15:45 +0000
-Message-ID: <438429.c3289701398@nixpkgs.nixlore.dev>
-In-Reply-To: <438429@nixpkgs.nixlore.dev>
-References: <438429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mistune: 3.1.3 -> 3.1.4
+Date: Sun, 14 Sep 2025 22:12:04 +0000
+Message-ID: <438473.merged.1757887924@nixpkgs.nixlore.dev>
+In-Reply-To: <438473@nixpkgs.nixlore.dev>
+References: <438473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438429#issuecomment-3289701398
-X-GitHub-Login: tris203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438473
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is the VMR crash. Tracked here
-https://github.com/NixOS/nixpkgs/issues/431811
+Merged into staging as 0797c2aa758e4e99dba2acf37daa0c27c7fd3f27.
