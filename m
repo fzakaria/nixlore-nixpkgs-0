@@ -1,17 +1,23 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lixPackageSets.lix=5F2=5F93.lix:_backport_patch?= =?utf-8?q?es_for_toml11_=E2=89=A5_4?=
-Date: Sun, 14 Sep 2025 22:08:44 +0000
-Message-ID: <443012.r3222497664@nixpkgs.nixlore.dev>
-In-Reply-To: <443012@nixpkgs.nixlore.dev>
-References: <443012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jemalloc: 5.3.0 -> 5.3.0-unstable-2025-09-12
+Date: Sun, 14 Sep 2025 22:10:19 +0000
+Message-ID: <443000.rc2347608797@nixpkgs.nixlore.dev>
+In-Reply-To: <443000.rc2347587770@nixpkgs.nixlore.dev>
+References: <443000@nixpkgs.nixlore.dev> <443000.rc2347587770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443012#pullrequestreview-3222497664
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443000#discussion_r2347608797
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -64,7 +53,7 @@ stdenv.mkDerivation rec {
+>    # jemalloc is unable to correctly detect transparent hugepage support on
+>    # ARM (https://github.com/jemalloc/jemalloc/issues/526), and the default
+>    # kernel ARMv6/7 kernel does not enable it, so we explicitly disable support
+> -  ++ lib.optionals (stdenv.hostPlatform.isAarch32 && lib.versionOlder version "5") [
+> +  ++ lib.optionals (stdenv.hostPlatform.isAarch32 && lib.versionOlder finalAttrs.version "5") [
 
-Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>
+Oh lol, didn't realize that either. I've dropped it.
