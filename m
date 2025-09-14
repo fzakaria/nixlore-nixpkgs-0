@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcoap: unpin autoconf 2.69
-Date: Sun, 14 Sep 2025 10:28:04 +0000
-Message-ID: <440853.merged.1757845684@nixpkgs.nixlore.dev>
-In-Reply-To: <440853@nixpkgs.nixlore.dev>
-References: <440853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.hostapd: add assertions and warnings to detect conflict with `networking.wireless.iwd` or `networking.wireless`
+Date: Sun, 14 Sep 2025 10:31:41 +0000
+Message-ID: <440932.rc2347245150@nixpkgs.nixlore.dev>
+In-Reply-To: <440932.rc2328703499@nixpkgs.nixlore.dev>
+References: <440932@nixpkgs.nixlore.dev> <440932.rc2328703499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440853
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440932#discussion_r2347245150
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c31baec065d10561b93b52597071e29a8f8473e.
+> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+> @@ -1330,6 +1330,21 @@ in
+> [...]
+> +            hostapdInterfaces = lib.attrNames cfg.radios;
+> +            hasInterfaceConflict = lib.intersectLists hostapdInterfaces wirelessInterfaces != [ ];
+> +          in
+> +          !wirelessEnabled || (wirelessInterfaces != [ ] && !hasInterfaceConflict);
+> +        message = "Can't use interface in hostapd, as wpa_supplicant already uses it. Either specify `networking.wireless.interfaces` and exclude those in `services.hostapd.radios` or disable `networking.wireless.enable`";
+> +      }
+> +      {
+> +        assertion = !config.networking.wireless.iwd.enable;
+
+ah!
+
+right :)
