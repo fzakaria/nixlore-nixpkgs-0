@@ -1,15 +1,37 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] [Backport release-25.05] gitlab: 18.2.1 -> 18.2.2 (#433951)
-Date: Sun, 14 Sep 2025 00:42:24 +0000
-Message-ID: <442779.patch.cd4d838984c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] nmap: 7.97 -> 7.98
+Date: Sun, 14 Sep 2025 00:42:25 +0000
+Message-ID: <442779.patch.8de22e83436f@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/cd4d838984c1da01060289bce8ac6157fc0271bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/8de22e83436ffb1b733296e4300637611ef30f8b
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cd4d838984c1da01060289bce8ac6157fc0271bc is a merge and has no patch of its own.]
+(cherry picked from commit 93f300afb7a39cf809f0d6266280613d0548afed)
+---
+ pkgs/by-name/nm/nmap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nm/nmap/package.nix b/pkgs/by-name/nm/nmap/package.nix
+index 7593868d50d0..d16274c7342b 100644
+--- a/pkgs/by-name/nm/nmap/package.nix
++++ b/pkgs/by-name/nm/nmap/package.nix
+@@ -16,11 +16,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nmap";
+-  version = "7.97";
++  version = "7.98";
+ 
+   src = fetchurl {
+     url = "https://nmap.org/dist/nmap-${version}.tar.bz2";
+-    hash = "sha256-r5jyeSXGcMJX3Zap3fJyTgbLebL9Hg0IySBjFr4WRcA=";
++    hash = "sha256-zoRzE+qunlyfIXCOQtKre1bH4OuIA3KaMJL1iIbYl+Y=";
+   };
+ 
+   prePatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
