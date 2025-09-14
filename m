@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lenianiva" <lenianiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumps: 5.8.0 -> 5.8.1
-Date: Sun, 14 Sep 2025 16:16:31 +0000
-Message-ID: <439776.merged.1757866591@nixpkgs.nixlore.dev>
-In-Reply-To: <439776@nixpkgs.nixlore.dev>
-References: <439776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] concourse: init at 7.14.2
+Date: Sun, 14 Sep 2025 16:21:21 +0000
+Message-ID: <440052.rc2347419588@nixpkgs.nixlore.dev>
+In-Reply-To: <440052.rc2347176291@nixpkgs.nixlore.dev>
+References: <440052@nixpkgs.nixlore.dev> <440052.rc2347176291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439776
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440052#discussion_r2347419588
+X-GitHub-Login: lenianiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 517590eeeb6f999de4c437079439a0e8d14e6f2e.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -449,7 +450,7 @@ in
+>      imports = [ ./discourse.nix ];
+>      _module.args.package = pkgs.discourseAllPlugins;
+>    };
+> -  dnscrypt-proxy = runTestOn [ "x86_64-linux" ] ./dnscrypt-proxy.nix;
+> +  dnscrypt-proxy2 = runTestOn [ "x86_64-linux" ] ./dnscrypt-proxy2.nix;
+
+I'll force push a fix
