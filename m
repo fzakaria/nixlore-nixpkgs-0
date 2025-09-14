@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyannote-audio: 3.3.2 -> 3.4.0
-Date: Sun, 14 Sep 2025 14:00:30 +0000
-Message-ID: <442845.r3222101676@nixpkgs.nixlore.dev>
-In-Reply-To: <442845@nixpkgs.nixlore.dev>
-References: <442845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: 0-unstable-2025-08-28 -> 0-unstable-2025-09-09
+Date: Sun, 14 Sep 2025 14:01:14 +0000
+Message-ID: <442876.merged.1757858474@nixpkgs.nixlore.dev>
+In-Reply-To: <442876@nixpkgs.nixlore.dev>
+References: <442876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442845#pullrequestreview-3222101676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442876
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 4c68c965d7e2ac1653c30e1410e9b4c7036f1c6d.
