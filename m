@@ -1,36 +1,39 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {cc-wrapper,bintools-wrapper}: drop pie hardening flag
-Date: Sun, 14 Sep 2025 14:03:33 +0000
-Message-ID: <442510.rc2347347733@nixpkgs.nixlore.dev>
-In-Reply-To: <442510@nixpkgs.nixlore.dev>
-References: <442510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dart.objectbox_flutter_libs: mark as unfree, move to bluebubbles
+Date: Sun, 14 Sep 2025 14:06:00 +0000
+Message-ID: <442299.c3289573107@nixpkgs.nixlore.dev>
+In-Reply-To: <442299@nixpkgs.nixlore.dev>
+References: <442299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442510#discussion_r2347347733
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442299#issuecomment-3289573107
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/go-default-pie.patch b/pkgs/development/compilers/go/go-default-pie.patch
-> @@ -0,0 +1,47 @@
-> [...]
-> + 		if goarch != "arm64" {
-> + 			return true
-> +@@ -225,7 +229,6 @@ func InternalLinkPIESupported(goos, goarch string) bool {
-> + 	switch goos + "/" + goarch {
-> + 	case "android/arm64",
-> + 		"darwin/amd64", "darwin/arm64",
-> +-		"linux/amd64", "linux/arm64", "linux/loong64", "linux/ppc64le",
-> + 		"windows/386", "windows/amd64", "windows/arm", "windows/arm64":
+## `nixpkgs-review` result
 
-We could alternatively try to teach go to use the right elf interpreter path when the internal linker is used.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-`GO_LDSO` can be set at build time, or we could teach this part of elf.go to look it up at runtime if setting at build time is inadequate.
+Command: `nixpkgs-review pr 442299`
 
-src/cmd/link/internal/ld/elf.go:
-```go
-		if interpreter == "" && buildcfg.GOOS == runtime.GOOS && buildcfg.GOARCH == runtime.GOARCH && buildcfg.GO_LDSO != "" {
-			interpreter = buildcfg.GO_LDSO
-		}
-```
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/17712160347
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- bluebubbles
+- bluebubbles.debug
+- bluebubbles.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- bluebubbles
+- bluebubbles.debug
+- bluebubbles.pubcache
