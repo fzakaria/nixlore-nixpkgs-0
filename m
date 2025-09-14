@@ -1,15 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 401 -> 402
-Date: Sun, 14 Sep 2025 12:00:01 +0000
-Message-ID: <441571.merged.1757851201@nixpkgs.nixlore.dev>
-In-Reply-To: <441571@nixpkgs.nixlore.dev>
-References: <441571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.makeOverridable: propagate .override
+Date: Sun, 14 Sep 2025 12:11:56 +0000
+Message-ID: <441853.c3289492678@nixpkgs.nixlore.dev>
+In-Reply-To: <441853@nixpkgs.nixlore.dev>
+References: <441853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441571
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441853#issuecomment-3289492678
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a33c4bf94fb8c9ff2c45bc1ee13a52db7824f1e7.
+> I do think that not being able to express this kind of thing nicely is a wart of `by-name`.
+
+With the same idea used in #442066, we could probably also make overrides "first class", something like:
+
+```nix
+{
+  type = "override";
+  package = "foo";
+  override = self: old: {
+    bar = old.bar.override { foobar = self.foobar_1_0; };
+  };
+}
+```
+
+This would then **not** go through `callPackage` again.
