@@ -1,17 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.invisible-watermark: disable auto update
+Subject: Re: [PATCH 0/1] python3Packages.gflanguages: 0.7.6 -> 0.7.7
 Date: Sun, 14 Sep 2025 11:19:59 +0000
-Message-ID: <442695.c3289461013@nixpkgs.nixlore.dev>
-In-Reply-To: <442695@nixpkgs.nixlore.dev>
-References: <442695@nixpkgs.nixlore.dev>
+Message-ID: <442814.r3222011175@nixpkgs.nixlore.dev>
+In-Reply-To: <442814@nixpkgs.nixlore.dev>
+References: <442814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442695#issuecomment-3289461013
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442814#pullrequestreview-3222011175
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be nice to also modernize the package (pyproject = true, build-system, dependencies).
+Approved.
 
-Done. Can you see anything else that should be modernized?
+Reviewed-by: danc86 <danc86@users.noreply.github.com>
