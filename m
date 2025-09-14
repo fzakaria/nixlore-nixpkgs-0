@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] [Backport staging-25.05] llvmPackages_20: 20.1.6 -> 20.1.8
+Subject: [PATCH 21/66] Merge release-25.05 into staging-next-25.05
 Date: Sun, 14 Sep 2025 09:12:06 +0000
-Message-ID: <442861.c3289376611@nixpkgs.nixlore.dev>
+Message-ID: <442861.patch.ffd0a05d494e@nixpkgs.nixlore.dev>
 In-Reply-To: <442861@nixpkgs.nixlore.dev>
 References: <442861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442861#issuecomment-3289376611
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442861/commits/ffd0a05d494ee918852b2317b10a4875434bea4c
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually this shouldn't need to go through staging on stable.
+[nixlore: commit ffd0a05d494ee918852b2317b10a4875434bea4c is a merge and has no patch of its own.]
