@@ -1,15 +1,15 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "painerp" <painerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wpa_supplicant: allow duplicate network blocks
-Date: Sat, 13 Sep 2025 23:14:35 +0000
-Message-ID: <441410.c3288941118@nixpkgs.nixlore.dev>
-In-Reply-To: <441410@nixpkgs.nixlore.dev>
-References: <441410@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tuxedo-drivers_4.14.0_=E2=86=92_4.15.4?=
+Date: Sun, 14 Sep 2025 00:49:02 +0000
+Message-ID: <441351.c3289024162@nixpkgs.nixlore.dev>
+In-Reply-To: <441351@nixpkgs.nixlore.dev>
+References: <441351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441410#issuecomment-3288941118
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441351#issuecomment-3289024162
+X-GitHub-Login: painerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review! I have rebased so I include the patch from https://github.com/NixOS/nixpkgs/pull/441467.
+Resolved by #441147
