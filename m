@@ -1,27 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.3.4 -> 0.4.1
-Date: Sun, 14 Sep 2025 10:40:11 +0000
-Message-ID: <442405.rc2347248053@nixpkgs.nixlore.dev>
-In-Reply-To: <442405.patch.5127b0309bea@nixpkgs.nixlore.dev>
-References: <442405@nixpkgs.nixlore.dev> <442405.patch.5127b0309bea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: 0.18.3 -> 0.19.0
+Date: Sun, 14 Sep 2025 10:41:15 +0000
+Message-ID: <442156.merged.1757846475@nixpkgs.nixlore.dev>
+In-Reply-To: <442156@nixpkgs.nixlore.dev>
+References: <442156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442405#discussion_r2347248053
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442156
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-> @@ -4,38 +4,57 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    jq
-> +    pkg-config
-> +  ];
->  
->    buildInputs = [
->      ripgrep
-> +    libsecret
-
-why we need libsecret here?
+Merged into master as 5a253749c09b2ef067c8f0811df6c182c7ee245a.
