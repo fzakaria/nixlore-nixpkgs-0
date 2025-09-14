@@ -1,17 +1,17 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: add a way to compile integration tests using CARGO_BIN_EXE_<name>
-Date: Sat, 13 Sep 2025 21:33:08 +0000
-Message-ID: <428140.r3221416775@nixpkgs.nixlore.dev>
-In-Reply-To: <428140@nixpkgs.nixlore.dev>
-References: <428140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.12.6 -> 0.20.0
+Date: Sun, 14 Sep 2025 09:20:42 +0000
+Message-ID: <428283.c3289381106@nixpkgs.nixlore.dev>
+In-Reply-To: <428283@nixpkgs.nixlore.dev>
+References: <428283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428140#pullrequestreview-3221416775
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#issuecomment-3289381106
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Before merging anything here, go through your checklist and see what works and what doesn't. We're not just merging `NixOS` here. :wink:
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5858
