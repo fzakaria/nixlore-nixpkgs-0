@@ -1,15 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inputplumber: 0.60.8 -> 0.62.2
-Date: Sat, 13 Sep 2025 20:53:46 +0000
-Message-ID: <434935.merged.1757796826@nixpkgs.nixlore.dev>
-In-Reply-To: <434935@nixpkgs.nixlore.dev>
-References: <434935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpgme2: init at 2.0.1; gpgmepp, gpgmepy: init at 2.0.0
+Date: Sun, 14 Sep 2025 12:34:31 +0000
+Message-ID: <434821.rc2347302679@nixpkgs.nixlore.dev>
+In-Reply-To: <434821.patch.cde79953981e@nixpkgs.nixlore.dev>
+References: <434821@nixpkgs.nixlore.dev> <434821.patch.cde79953981e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434935
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434821#discussion_r2347302679
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dd274cae3f3476c8ed6eb76615ccdf3f5cee4fe.
+> diff --git a/pkgs/by-name/gp/gpgme2/package.nix b/pkgs/by-name/gp/gpgme2/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +  pkg-config,
+> +  glib,
+> +  pth,
+> +  libassuan,
+> +  which,
+> +  texinfo,
+> +  buildPackages,
+> +  qtbase ? null,
+
+```suggestion
+  qtbase,
+```
+When should that be null?
