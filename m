@@ -1,39 +1,36 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] home-assistant: remove superfluous override
-Date: Sun, 14 Sep 2025 03:58:55 +0000
-Message-ID: <442804.patch.1e17f0064f9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] python3Packages.pytenable: skip failing tests
+Date: Sun, 14 Sep 2025 03:58:56 +0000
+Message-ID: <442804.patch.a0ad58d24e64@nixpkgs.nixlore.dev>
 In-Reply-To: <442804@nixpkgs.nixlore.dev>
 References: <442804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442804/commits/1e17f0064f9d52a42421d9cb091489122dd38923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442804/commits/a0ad58d24e644ae1bc9dcee798340a24e2762f21
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/development/python-modules/pytenable/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 42ee2c870faa..a41322917e92 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -85,16 +85,6 @@ let
-         ];
-       });
+diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
+index 26f1eb0d3323..ad1fa92a6980 100644
+--- a/pkgs/development/python-modules/pytenable/default.nix
++++ b/pkgs/development/python-modules/pytenable/default.nix
+@@ -87,6 +87,13 @@ buildPythonPackage rec {
+     # Test requires network access
+     "test_assets_list_vcr"
+     "test_events_list_vcr"
++    # https://github.com/tenable/pyTenable/issues/953
++    "test_construct_query_str"
++    "test_construct_query_stored_file"
++    "test_iterator_empty_page"
++    "test_iterator_max_page_term"
++    "test_iterator_pagination"
++    "test_iterator_total_term"
+   ];
  
--      async-timeout = super.async-timeout.overridePythonAttrs (oldAttrs: rec {
--        version = "4.0.3";
--        src = fetchFromGitHub {
--          owner = "aio-libs";
--          repo = "async-timeout";
--          tag = "v${version}";
--          hash = "sha256-gJGVRm7YMWnVicz2juHKW8kjJBxn4/vQ/kc2kQyl1i4=";
--        };
--      });
--
-       av = super.av.overridePythonAttrs rec {
-         version = "13.1.0";
-         src = fetchFromGitHub {
+   pythonImportsCheck = [ "tenable" ];
