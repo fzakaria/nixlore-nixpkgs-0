@@ -1,32 +1,32 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] plexRaw: 1.41.7.9799-5bce000f7 -> 1.41.7.9823-59f304c16
-Date: Sun, 14 Sep 2025 00:42:51 +0000
-Message-ID: <442779.patch.1d3aca7bae48@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] plexRaw: 1.41.7.9823-59f304c16 -> 1.41.8.9834-071366d65
+Date: Sun, 14 Sep 2025 00:42:52 +0000
+Message-ID: <442779.patch.f015e812ad29@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/1d3aca7bae48b8c34f6499e9c05f9fb2d37084a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/f015e812ad29bad7d27e82ff0d9e7aba8e7b39ff
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c7c6a3a73ea54f8e5f7eb04618f5acea1cb34870)
+(cherry picked from commit 15c6d153a65dbfde3a812632c2776f0a629dcd0f)
 ---
  pkgs/servers/plex/raw.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index 0b055e24a467..63bdf06ecfb0 100644
+index 63bdf06ecfb0..3521a36597ef 100644
 --- a/pkgs/servers/plex/raw.nix
 +++ b/pkgs/servers/plex/raw.nix
 @@ -14,7 +14,7 @@
  # server, and the FHS userenv and corresponding NixOS module should
  # automatically pick up the changes.
  stdenv.mkDerivation rec {
--  version = "1.41.7.9799-5bce000f7";
-+  version = "1.41.7.9823-59f304c16";
+-  version = "1.41.7.9823-59f304c16";
++  version = "1.41.8.9834-071366d65";
    pname = "plexmediaserver";
  
    # Fetch the source
@@ -34,14 +34,14 @@ index 0b055e24a467..63bdf06ecfb0 100644
      if stdenv.hostPlatform.system == "aarch64-linux" then
        fetchurl {
          url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
--        sha256 = "0pzyzgp6w04zrc8wxdkna939wmb7f64wklqlar0bb6g0270hx40v";
-+        sha256 = "1gnrb3kc9l7rvbs1yb1640f4csvwdp0kpabhgbq7ql55yk1rcfg8";
+-        sha256 = "1gnrb3kc9l7rvbs1yb1640f4csvwdp0kpabhgbq7ql55yk1rcfg8";
++        sha256 = "0y62k1bqp5ydx2yyyicp24535dkg8a7jhd7vcsj3vx58kis4f2fd";
        }
      else
        fetchurl {
          url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
--        sha256 = "1p26cgzds3h229npp839fll5wdvz29z580xh34mws2ayq25lk796";
-+        sha256 = "1r73w7bgpv5nabi8w5fh8np8ghny308s574izmr1damcczz5d0z2";
+-        sha256 = "1r73w7bgpv5nabi8w5fh8np8ghny308s574izmr1damcczz5d0z2";
++        sha256 = "0bh1lzsd2z8jmkpbq6s9xy08595jmiqcq2vqvbd6cfa9zkbbl6by";
        };
  
    outputs = [
