@@ -1,16 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esphome: fails to build projects based on `esp-idf` framework due to platformio
-Date: Sun, 14 Sep 2025 22:30:54 +0000
-Message-ID: <442676.c3289977768@nixpkgs.nixlore.dev>
-In-Reply-To: <442676@nixpkgs.nixlore.dev>
-References: <442676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/make-options-doc: Fix declaration paths
+Date: Sun, 14 Sep 2025 22:32:19 +0000
+Message-ID: <442917.r3222511183@nixpkgs.nixlore.dev>
+In-Reply-To: <442917@nixpkgs.nixlore.dev>
+References: <442917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442676#issuecomment-3289977768
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442917#pullrequestreview-3222511183
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hatch01 unrelated.
-@ereslibre That's a platformio packaging issue, not esphome.
+Approved.
+
+This should fix https://searchix.ovh as well
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
