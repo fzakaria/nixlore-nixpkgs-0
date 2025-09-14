@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wlx-overlay-s: openvr backend doesn't work
-Date: Sun, 14 Sep 2025 09:46:35 +0000
-Message-ID: <441936.c3289401688@nixpkgs.nixlore.dev>
-In-Reply-To: <441936@nixpkgs.nixlore.dev>
-References: <441936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: 24.7.0 -> 24.8.0
+Date: Sun, 14 Sep 2025 10:39:16 +0000
+Message-ID: <441873.r3221981395@nixpkgs.nixlore.dev>
+In-Reply-To: <441873@nixpkgs.nixlore.dev>
+References: <441873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441936#issuecomment-3289401688
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441873#pullrequestreview-3221981395
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might need to run it with `steam-run`, as SteamVR's vrclient.so is dynamically linked and won't work by default on NixOS
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
