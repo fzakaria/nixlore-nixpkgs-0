@@ -1,13 +1,13 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ostui: init at 1.0.4
-Date: Sun, 14 Sep 2025 07:54:00 +0000
-Message-ID: <440684.rc2347176539@nixpkgs.nixlore.dev>
-In-Reply-To: <440684.patch.e4a2bc9fa778@nixpkgs.nixlore.dev>
-References: <440684@nixpkgs.nixlore.dev> <440684.patch.e4a2bc9fa778@nixpkgs.nixlore.dev>
+Date: Sun, 14 Sep 2025 13:43:11 +0000
+Message-ID: <440684.rc2347338061@nixpkgs.nixlore.dev>
+In-Reply-To: <440684.rc2347176539@nixpkgs.nixlore.dev>
+References: <440684@nixpkgs.nixlore.dev> <440684.rc2347176539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#discussion_r2347176539
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#discussion_r2347338061
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    CGO_ENABLED = "1";
 > +  };
 
-Given the tests only fail on darwin I'd like to suggest the following:
-
-```suggestion
-  };
-  
-  doCheck = !stdenv.hostPlatform.isDarwin;
-```
+I thought of doing the same… But wondered if that wouldn't simply ignore checks that might be fundamental.
