@@ -1,29 +1,17 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "glasgow-haskell-omelette" <glasgow-haskell-omelette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.hostapd: add assertions and warnings to detect conflict with `networking.wireless.iwd` or `networking.wireless`
-Date: Sun, 14 Sep 2025 10:31:41 +0000
-Message-ID: <440932.rc2347245150@nixpkgs.nixlore.dev>
-In-Reply-To: <440932.rc2328703499@nixpkgs.nixlore.dev>
-References: <440932@nixpkgs.nixlore.dev> <440932.rc2328703499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-continuwuity: 0.5.0-rc.6 -> 0.5.0-rc.7
+Date: Sun, 14 Sep 2025 10:38:18 +0000
+Message-ID: <440963.r3221981038@nixpkgs.nixlore.dev>
+In-Reply-To: <440963@nixpkgs.nixlore.dev>
+References: <440963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440932#discussion_r2347245150
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440963#pullrequestreview-3221981038
+X-GitHub-Login: glasgow-haskell-omelette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-> @@ -1330,6 +1330,21 @@ in
-> [...]
-> +            hostapdInterfaces = lib.attrNames cfg.radios;
-> +            hasInterfaceConflict = lib.intersectLists hostapdInterfaces wirelessInterfaces != [ ];
-> +          in
-> +          !wirelessEnabled || (wirelessInterfaces != [ ] && !hasInterfaceConflict);
-> +        message = "Can't use interface in hostapd, as wpa_supplicant already uses it. Either specify `networking.wireless.interfaces` and exclude those in `services.hostapd.radios` or disable `networking.wireless.enable`";
-> +      }
-> +      {
-> +        assertion = !config.networking.wireless.iwd.enable;
+Approved.
 
-ah!
-
-right :)
+Reviewed-by: glasgow-haskell-omelette <glasgow-haskell-omelette@users.noreply.github.com>
