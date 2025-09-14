@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: fix invalid meta attrs stemming from 'lib' scope creep
-Date: Sun, 14 Sep 2025 03:33:26 +0000
-Message-ID: <442800.c3289150801@nixpkgs.nixlore.dev>
-In-Reply-To: <442800@nixpkgs.nixlore.dev>
-References: <442800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sig: 0.1.4 -> 0.2.1
+Date: Sun, 14 Sep 2025 03:34:55 +0000
+Message-ID: <442799.merged.1757820895@nixpkgs.nixlore.dev>
+In-Reply-To: <442799@nixpkgs.nixlore.dev>
+References: <442799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442800#issuecomment-3289150801
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442799
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should maybe float the `version`s into a `let` to avoid introducing `rec`s in the Python ones. Nice to see some real examples of this footgun messing things up.
+Merged into master as b89142e1419ef300df61e8687f72942cbaa014a3.
