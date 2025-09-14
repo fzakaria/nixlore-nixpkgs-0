@@ -1,15 +1,21 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gftools: 0.9.88 -> 0.9.89
-Date: Sun, 14 Sep 2025 13:22:58 +0000
-Message-ID: <442878.merged.1757856178@nixpkgs.nixlore.dev>
-In-Reply-To: <442878@nixpkgs.nixlore.dev>
-References: <442878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/default.nix: Allow specialArgs to be passed
+Date: Sun, 14 Sep 2025 13:23:56 +0000
+Message-ID: <442886.c3289544216@nixpkgs.nixlore.dev>
+In-Reply-To: <442886@nixpkgs.nixlore.dev>
+References: <442886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442878
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442886#issuecomment-3289544216
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 659fac6d3a0ca3e26eb8bca3142771044bfc62dd.
+> Right, this about people that aren't using flakes :)
+> 
+> EDIT: to make this abundantly clear, the function being patched is not used by flakes. Flakes use flake.nix, and the `lib.nixosSystem` function mentioned in the cover letter. The whole point is to expose the same opportunities outside of flakes as within.
+> 
+> EDIT2: edited title to make even more explicit.
+
+Usually a PR that even mentions flakes is adding a feature for flakes. I'm a victim of not reading properly. Sorry about that!
