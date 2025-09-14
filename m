@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-gerbil: 1.1.0 -> 1.2.1
-Date: Sun, 14 Sep 2025 23:38:50 +0000
-Message-ID: <443025.patch.4a06bb472464@nixpkgs.nixlore.dev>
-In-Reply-To: <443025@nixpkgs.nixlore.dev>
-References: <443025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] freetube: 0.23.8 -> 0.23.9
+Date: Sun, 14 Sep 2025 23:40:26 +0000
+Message-ID: <442967.r3222568167@nixpkgs.nixlore.dev>
+In-Reply-To: <442967@nixpkgs.nixlore.dev>
+References: <442967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443025/commits/4a06bb472464ce71cdc02ae0fd80d09646639ece
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442967#pullrequestreview-3222568167
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-gerbil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fo/fosrl-gerbil/package.nix b/pkgs/by-name/fo/fosrl-gerbil/package.nix
-index 96e67370df1c..61f7eb74a256 100644
---- a/pkgs/by-name/fo/fosrl-gerbil/package.nix
-+++ b/pkgs/by-name/fo/fosrl-gerbil/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "gerbil";
--  version = "1.1.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "gerbil";
-     tag = version;
--    hash = "sha256-vfeI3GNI910FQmHK53E6yPrWF3tQtjrpQ/oP2PcDzs4=";
-+    hash = "sha256-Pnti0agkohRBWQ42cqNOA5TnnSLP9JbOK1eyGf88cao=";
-   };
- 
--  vendorHash = "sha256-m6UfW+DVT0T/t7fiqZXc2ihg2O07C7LnR0uy4FDWPCA=";
-+  vendorHash = "sha256-Sz+49ViQUwJCy7wXDrQf7c76rOZbSGBCgB+Du8T6ug0=";
- 
-   # patch out the /usr/sbin/iptables
-   postPatch = ''
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
