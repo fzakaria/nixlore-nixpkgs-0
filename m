@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sig: 0.1.4 -> 0.2.1
-Date: Sun, 14 Sep 2025 03:32:03 +0000
-Message-ID: <442799.c3289150196@nixpkgs.nixlore.dev>
-In-Reply-To: <442799@nixpkgs.nixlore.dev>
-References: <442799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.scancode-toolkit: pre-generate index file
+Date: Sun, 14 Sep 2025 03:32:06 +0000
+Message-ID: <442675.r3221699562@nixpkgs.nixlore.dev>
+In-Reply-To: <442675@nixpkgs.nixlore.dev>
+References: <442675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442799#issuecomment-3289150196
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442675#pullrequestreview-3221699562
+X-GitHub-Login: ThanePatrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+LGTM with nits
+
+Reviewed-by: ThanePatrol <ThanePatrol@users.noreply.github.com>
