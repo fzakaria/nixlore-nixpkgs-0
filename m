@@ -1,17 +1,27 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ghidra-extensions.findcrypt: 3.0.5 -> 3.1.2
-Date: Sun, 14 Sep 2025 16:45:12 +0000
-Message-ID: <442699.r3222229889@nixpkgs.nixlore.dev>
-In-Reply-To: <442699@nixpkgs.nixlore.dev>
-References: <442699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripplerx: init at 1.5.18
+Date: Sun, 14 Sep 2025 16:45:41 +0000
+Message-ID: <442930.rc2347432362@nixpkgs.nixlore.dev>
+In-Reply-To: <442930.rc2347428323@nixpkgs.nixlore.dev>
+References: <442930@nixpkgs.nixlore.dev> <442930.rc2347428323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442699#pullrequestreview-3222229889
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442930#discussion_r2347432362
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ri/ripplerx/package.nix b/pkgs/by-name/ri/ripplerx/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  };
+> +
+> +  strictDeps = true;
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +    writableTmpDirAsHomeHook # fontconfig cache + $HOME/.{lv2,vst3}
 
-Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
+Yes, and the build fails if it can't write there.
