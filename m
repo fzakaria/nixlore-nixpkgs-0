@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_lixPackageSets.lix=5F2=5F93.lix:_restore_lowdow?= =?utf-8?q?n_=E2=89=A5_1.4_patch?=
-Date: Sun, 14 Sep 2025 01:47:46 +0000
-Message-ID: <442624.rc2347067232@nixpkgs.nixlore.dev>
-In-Reply-To: <442624.patch.8d346e4f4959@nixpkgs.nixlore.dev>
-References: <442624@nixpkgs.nixlore.dev> <442624.patch.8d346e4f4959@nixpkgs.nixlore.dev>
+Date: Sun, 14 Sep 2025 01:49:43 +0000
+Message-ID: <442624.rc2347067616@nixpkgs.nixlore.dev>
+In-Reply-To: <442624.rc2347067232@nixpkgs.nixlore.dev>
+References: <442624@nixpkgs.nixlore.dev> <442624.rc2347067232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442624#discussion_r2347067232
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442624#discussion_r2347067616
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,7 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +          # Support for lowdown >= 1.4, https://gerrit.lix.systems/c/lix/+/3731
 > +          (fetchpatch2 {
 
-```suggestion
-          (fetchpatch {
-```
-https://github.com/NixOS/nixpkgs/issues/257446
+@xokdvium Was it a conscious decision to use fetchpatch2 here?
