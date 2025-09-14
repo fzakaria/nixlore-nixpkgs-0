@@ -1,15 +1,15 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets.git: 2.94.0-pre-20250807_8bbd5e1d0df9 -> 2.94.0-pre-20250815_86303ffb057e
-Date: Sat, 13 Sep 2025 16:58:51 +0000
-Message-ID: <434186.c3288635362@nixpkgs.nixlore.dev>
-In-Reply-To: <434186@nixpkgs.nixlore.dev>
-References: <434186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_fts_xapian: remove
+Date: Sun, 14 Sep 2025 16:18:24 +0000
+Message-ID: <434207.merged.1757866704@nixpkgs.nixlore.dev>
+In-Reply-To: <434207@nixpkgs.nixlore.dev>
+References: <434207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434186#issuecomment-3288635362
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434207
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alois31 would #442668 fit your need/expectations?
+Merged into master as 289250c33631a84ef2981ba627d65bb21576ff6b.
