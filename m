@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-mcp-server: 0.14.0 -> 0.15.0
-Date: Sun, 14 Sep 2025 14:20:37 +0000
-Message-ID: <442918.patch.461fd40e59fb@nixpkgs.nixlore.dev>
-In-Reply-To: <442918@nixpkgs.nixlore.dev>
-References: <442918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-router: 0.7.6 -> 0.8.1
+Date: Sun, 14 Sep 2025 14:21:19 +0000
+Message-ID: <442857.c3289585846@nixpkgs.nixlore.dev>
+In-Reply-To: <442857@nixpkgs.nixlore.dev>
+References: <442857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442918/commits/461fd40e59fb00ae9063065c147e80dab008f25d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442857#issuecomment-3289585846
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-mcp-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gi/github-mcp-server/package.nix b/pkgs/by-name/gi/github-mcp-server/package.nix
-index a441d61db4a2..a7ebe6bffa3e 100644
---- a/pkgs/by-name/gi/github-mcp-server/package.nix
-+++ b/pkgs/by-name/gi/github-mcp-server/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "github-mcp-server";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "github-mcp-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IGjbuW4gPOZQrLMhyrZ3ii/GeRrgEyNVb0w3/Z0hihU=";
-+    hash = "sha256-D6oEnaHrGnFfuO6NXRYbJ665OlWcwHo+JLfCPrdDkE4=";
-   };
- 
--  vendorHash = "sha256-F6PR4bxFSixgYQX65zjrVxcxEQxCoavQqa5mBGrZH8o=";
-+  vendorHash = "sha256-0QqgyjK3QID72aMI6l6ofXAUt94PYFqO8dWech7yaFw=";
- 
-   ldflags = [
-     "-s"
+@x3rAx: FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the NixOS org and/or the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.
