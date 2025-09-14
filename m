@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic-wayland: 0.18.0 -> 0.18.1
-Date: Sun, 14 Sep 2025 15:15:16 +0000
-Message-ID: <442794.closed.1757862916@nixpkgs.nixlore.dev>
-In-Reply-To: <442794@nixpkgs.nixlore.dev>
-References: <442794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-napalm-plugin: 0.3.2 -> 0.3.3
+Date: Sun, 14 Sep 2025 15:15:46 +0000
+Message-ID: <442856.r3222163990@nixpkgs.nixlore.dev>
+In-Reply-To: <442856@nixpkgs.nixlore.dev>
+References: <442856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442794
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442856#pullrequestreview-3222163990
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
