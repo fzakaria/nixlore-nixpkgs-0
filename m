@@ -1,18 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/matrix-conduit: add secretFile option
-Date: Sat, 13 Sep 2025 11:06:48 +0000
-Message-ID: <432008.c3288104345@nixpkgs.nixlore.dev>
-In-Reply-To: <432008@nixpkgs.nixlore.dev>
-References: <432008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doctest: 2.4.11 -> 2.4.12, clean
+Date: Sun, 14 Sep 2025 10:29:52 +0000
+Message-ID: <431567.c3289428973@nixpkgs.nixlore.dev>
+In-Reply-To: <431567@nixpkgs.nixlore.dev>
+References: <431567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432008#issuecomment-3288104345
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431567#issuecomment-3289428973
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't think the feature is that critical since it's already available with the systemd unit, but this is nicer.
-
-This option is pretty common in nixpkgs, I'd say, so I would like to see it included.
-It provides some documentation and people know, how to use it without finding out the exact systemd name etc..
+fixed by #441869
