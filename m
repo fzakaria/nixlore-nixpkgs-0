@@ -1,132 +1,38 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "crertel" <chris@kedagital.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] protonmail-export: init at 1.0.5
-Date: Sun, 14 Sep 2025 00:41:59 +0000
-Message-ID: <442779.patch.4c7d59644931@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] lmstudio: 0.3.22.1 -> 0.3.23.3
+Date: Sun, 14 Sep 2025 00:42:00 +0000
+Message-ID: <442779.patch.91798162b991@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/4c7d596449319fb46a995b64ce9c0a02e5207620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/91798162b9910201adf46946aa49be2cca67acf8
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4349f8ca760b28e4b83c69d9895a501f2830ce92)
+(cherry picked from commit 95c8b69ae90cebd01a5eed28996a4f0724071e6a)
 ---
- pkgs/by-name/pr/protonmail-export/package.nix | 106 ++++++++++++++++++
- 1 file changed, 106 insertions(+)
- create mode 100644 pkgs/by-name/pr/protonmail-export/package.nix
+ pkgs/by-name/lm/lmstudio/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/pr/protonmail-export/package.nix b/pkgs/by-name/pr/protonmail-export/package.nix
-new file mode 100644
-index 000000000000..5197b511a2dd
---- /dev/null
-+++ b/pkgs/by-name/pr/protonmail-export/package.nix
-@@ -0,0 +1,106 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  buildGoModule,
-+
-+  cmake,
-+  curl,
-+  go,
-+  unzip,
-+  zip,
-+
-+  catch2,
-+  cxxopts,
-+  fmt,
-+
-+  versionCheckHook,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "protonmail-export";
-+  version = "1.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "ProtonMail";
-+    repo = "proton-mail-export";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-rpfTI3vcZlEK1TrxRMMHFKutwC/YqAZrZCFiUsfMafc=";
-+  };
-+
-+  goModules =
-+    (buildGoModule {
-+      pname = "protonmail-export-go-modules";
-+      inherit (finalAttrs) src version;
-+      sourceRoot = "${finalAttrs.src.name}/go-lib";
-+      vendorHash = "sha256-rKi3PNsYsZA+MLcLTVrVI3T2SUBZCiq9Zxtf+1SGArk=";
-+
-+      nativeBuildInputs = [ unzip ];
-+
-+      proxyVendor = true;
-+    }).goModules;
-+
-+  postPatch = ''
-+    echo "" > vcpkg/scripts/buildsystems/vcpkg.cmake
-+
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'include(clang_tidy)' ''' \
-+      --replace-fail 'include(clang_format)' '''
-+
-+    substituteInPlace lib/CMakeLists.txt \
-+      --replace-fail 'add_subdirectory(tests)' '''
-+
-+    substituteInPlace cli/bin/main.cpp --replace-fail \
-+      'execPath = etcpp::getExecutableDir();' 'execPath = std::filesystem::u8path(std::getenv("HOME")) / ".config" / "protonmail-export";'
-+  '';
-+
-+  preConfigure = ''
-+    export GOCACHE=$TMPDIR/go-cache
-+    export GOPATH=$TMPDIR/go
-+    export GOPROXY=file://$goModules
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    curl
-+    go
-+    unzip
-+    zip
-+  ];
-+
-+  buildInputs = [
-+    fmt
-+    catch2
-+    cxxopts
-+  ];
-+
-+  postInstall =
-+    let
-+      so = "proton-mail-export${stdenv.hostPlatform.extensions.library}";
-+    in
-+    ''
-+      install -Dm644 $out/bin/${so} -t $out/lib
-+      rm -f $out/bin/${so}
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      install_name_tool -change @loader_path/${so} \
-+        $out/lib/${so} \
-+        $out/bin/proton-mail-export-cli
-+    '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/proton-mail-export-cli";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Export your Proton Mail emails as eml files";
-+    homepage = "https://github.com/ProtonMail/proton-mail-export";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ lib.maintainers.ryand56 ];
-+    mainProgram = "proton-mail-export-cli";
-+  };
-+})
+diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
+index 3146d449ad56..1f3d4c6dbdd4 100644
+--- a/pkgs/by-name/lm/lmstudio/package.nix
++++ b/pkgs/by-name/lm/lmstudio/package.nix
+@@ -7,10 +7,10 @@
+ let
+   pname = "lmstudio";
+ 
+-  version_aarch64-darwin = "0.3.22-1";
+-  hash_aarch64-darwin = "sha256-rmIZ+NIfryZUc1nZZD36oxICGjBReO4SMCCOr9p5ID8=";
+-  version_x86_64-linux = "0.3.22-1";
+-  hash_x86_64-linux = "sha256-oqukPQ0kSiBpDIePwSKTC4gpbFmGZ+CaNf7p8z65xAE=";
++  version_aarch64-darwin = "0.3.23-3";
++  hash_aarch64-darwin = "sha256-Jfx4Fx9mlrdGckE2ML3eTQHfgglEELOYJYxibRiAB7c=";
++  version_x86_64-linux = "0.3.23-3";
++  hash_x86_64-linux = "sha256-FG3CzD6UjuPYXImjTkKTozpTQVGk8JLqxhJxTS9qjuo=";
+ 
+   meta = {
+     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
