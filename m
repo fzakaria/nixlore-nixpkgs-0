@@ -1,66 +1,155 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "qwqawawow" <eihqnh@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arm-toolchain-embedded-bin: init at 21.1.0
-Date: Sun, 14 Sep 2025 08:45:01 +0000
-Message-ID: <442850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arm-toolchain-embedded-bin: init at 21.1.0
+Date: Sun, 14 Sep 2025 08:45:02 +0000
+Message-ID: <442850.patch.36628b5b7320@nixpkgs.nixlore.dev>
+In-Reply-To: <442850@nixpkgs.nixlore.dev>
+References: <442850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442850/commits/36628b5b7320d745f8864295e7ae4953426502d7
 X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add a binary package of the ARM toolchain for embedded development, based on the LLVM toolchain.  21.1.0
-
-GitHub repository: https://github.com/arm/arm-toolchain/tree/arm-software/arm-software/embedded
-Release: https://github.com/arm/arm-toolchain/releases/tag/release-21.1.0-ATfE
-
-I don’t think it’s necessary to build from source(?)
-
-and not entirely sure if the license I indicated is correct: https://github.com/arm/arm-toolchain/tree/arm-software/arm-software/embedded#license
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
--
-
->
-
-> [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ar/arm-toolchain-embedded-bin/package.nix | 130 ++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+ create mode 100644 pkgs/by-name/ar/arm-toolchain-embedded-bin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442850
-base-commit: dc2b24b801fc5beb215bc29bfa3dbcbe67d78831
+diff --git a/pkgs/by-name/ar/arm-toolchain-embedded-bin/package.nix b/pkgs/by-name/ar/arm-toolchain-embedded-bin/package.nix
+new file mode 100644
+index 000000000000..945abea59817
+--- /dev/null
++++ b/pkgs/by-name/ar/arm-toolchain-embedded-bin/package.nix
+@@ -0,0 +1,130 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  zlib,
++  nix-update-script,
++  useOverlay ? null, # Add an argument to select a C library overlay
++}:
++
++let
++  version = "21.1.0";
++  pname = "arm-toolchain-for-embedded-bin";
++  source =
++    {
++      "x86_64-linux" = {
++        url = "https://github.com/arm/arm-toolchain/releases/download/release-${version}-ATfE/ATfE-${version}-Linux-x86_64.tar.xz";
++        sha256 = "0vhwsilkl0sjwxmwk5mxc4k32h7jczx3j296wgyznms0dr19rda0";
++        sourceRootName = "ATfE-${version}-Linux-x86_64";
++      };
++      "aarch64-linux" = {
++        url = "https://github.com/arm/arm-toolchain/releases/download/release-${version}-ATfE/ATfE-${version}-Linux-aarch64.tar.xz";
++        sha256 = "0s8xsnvallcclbxmq0m24axwabkvhnzg8fz76lmryrgz6z29m5h4";
++        sourceRootName = "ATfE-${version}-Linux-aarch64";
++      };
++    }
++    .${stdenv.system};
++
++  overlaySource =
++    if useOverlay == null then
++      null
++    else
++      {
++        "llvmlibc" = {
++          url = "https://github.com/arm/arm-toolchain/releases/download/release-${version}-ATfE/ATfE-llvmlibc-overlay-${version}.tar.xz";
++          sha256 = "0l49dmha8hg4i1zgzv8lrq1769pfv7223h7yn6nb44qqbgsiyk9h";
++        };
++        "newlib" = {
++          url = "https://github.com/arm/arm-toolchain/releases/download/release-${version}-ATfE/ATfE-newlib-overlay-${version}.tar.xz";
++          sha256 = "0da205sanpjvplm45wk0qrjgaq1j8jfi7j337388lca4dwg02yj5";
++        };
++        "newlib-nano" = {
++          url = "https://github.com/arm/arm-toolchain/releases/download/release-${version}-ATfE/ATfE-newlib-nano-overlay-${version}.tar.xz";
++          sha256 = "10r659809gcmpy7h73a5lx5mzziq2cppvq7nhywa44m58yhzlywq";
++        };
++      }
++      .${useOverlay};
++in
++
++stdenv.mkDerivation rec {
++  inherit pname version;
++  src = fetchurl { inherit (source) url sha256; };
++  overlaySrc = if overlaySource == null then null else fetchurl overlaySource;
++
++  outputs = [
++    "out"
++    "doc"
++    "samples"
++  ];
++
++  dontBuild = true;
++
++  nativeBuildInputs = [ autoPatchelfHook ];
++  buildInputs = [
++    stdenv.cc.cc
++    zlib
++  ];
++
++  assertions = [
++    (lib.asserts.assertOneOf "useOverlay" useOverlay [
++      null
++      "llvmlibc"
++      "newlib"
++      "newlib-nano"
++    ])
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    # 1. Copy all base files to $out
++    mkdir -p $out
++    cp -a ./* $out/
++
++  ''
++  + lib.optionalString (overlaySrc != null) ''
++    # 2. Apply overlay on top of $out, if selected
++    echo "Applying '${useOverlay}' overlay by extracting on top of $out..."
++    tar xf ${overlaySrc} -C $out
++  ''
++  + ''
++    # 3. Now that $out is a complete merge, move non-core parts out of it.
++    # Create destination directories
++    mkdir -p $doc/share/doc/${pname}
++    mkdir -p $out/share/licenses/${pname}
++
++    # Move docs
++    mv $out/docs $out/CHANGELOG.md $out/README.md $out/VERSION.txt $out/ATfE-SBOM.spdx.json $doc/share/doc/${pname}/
++    # Also move the overlay SBOM file if it exists
++    mv $out/ATfE-SBOM-*-overlay.spdx.json $doc/share/doc/${pname}/ 2>/dev/null || true
++
++    # Move licenses
++    mv $out/LICENSE.txt $out/THIRD-PARTY-LICENSES.txt $out/third-party-licenses $out/share/licenses/${pname}/
++
++    # Move samples if they exist
++    if [ -d "$out/samples" ]; then
++      mkdir -p $samples/share/samples/${pname}
++      mv $out/samples $samples/share/samples/${pname}/
++    fi
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Arm Toolchain for Embedded (ATfE) binary, with optional C library overlays.";
++    homepage = "https://www.arm.com/products/development-tools/embedded/arm-toolchain-for-embedded";
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    license = [
++      lib.licenses.asl20
++      lib.licenses.llvm-exception
++    ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    maintainers = with lib.maintainers; [ eihqnh ];
++  };
++}
