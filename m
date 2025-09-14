@@ -1,63 +1,77 @@
-From: "Steven Pease" <peasteven@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercurial: 6.9.4 -> 7.1.1 mercurialFull: 6.9.4 -> 7.1.1
-Date: Sun, 14 Sep 2025 16:55:52 +0000
-Message-ID: <442949.patch.adc1fe7b7968@nixpkgs.nixlore.dev>
-In-Reply-To: <442949@nixpkgs.nixlore.dev>
-References: <442949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clipper2: 1.5.3 -> 1.5.4; add passthru.updateScript
+Date: Sun, 14 Sep 2025 16:56:20 +0000
+Message-ID: <442922.c3289686561@nixpkgs.nixlore.dev>
+In-Reply-To: <442922@nixpkgs.nixlore.dev>
+References: <442922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442949/commits/adc1fe7b7968aa91a68dd7bddb1e3c5383a31439
-X-GitHub-Login: spease
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442922#issuecomment-3289686561
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mercurial/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/mercurial/package.nix b/pkgs/by-name/me/mercurial/package.nix
-index 1b2fae4ac84a..a971d02a51a7 100644
---- a/pkgs/by-name/me/mercurial/package.nix
-+++ b/pkgs/by-name/me/mercurial/package.nix
-@@ -31,18 +31,20 @@ let
-     docutils
-     python
-     fb-re2
-+    pip
-     pygit2
-     pygments
-     setuptools
-+    setuptools_scm
-     ;
- 
-   self = python3Packages.buildPythonApplication rec {
-     pname = "mercurial${lib.optionalString fullBuild "-full"}";
--    version = "6.9.4";
-+    version = "7.1.1";
- 
-     src = fetchurl {
-       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
--      hash = "sha256-fqDoOeyDRSd90Z0HJQtEJhNNxdZoL/iAqGorCbTjjs0=";
-+      hash = "sha256-R89muonBdVNvr4RMm0zZYutDKvtRbAc+UfQ2vz8LwUg=";
-     };
- 
-     format = "other";
-@@ -54,7 +56,7 @@ let
-         rustPlatform.fetchCargoVendor {
-           inherit src;
-           name = "mercurial-${version}";
--          hash = "sha256-k/K1BupCqnlB++2T7hJxu82yID0jG8HwLNmb2eyx29o=";
-+          hash = "sha256-REMgZ1TiVTDbvT8TCd4EeHfYT/xMJfC4E6weLJFT6Rw=";
-           sourceRoot = "mercurial-${version}/rust";
-         }
-       else
-@@ -70,6 +72,8 @@ let
-       gettext
-       installShellFiles
-       setuptools
-+      pip
-+      setuptools_scm
-     ]
-     ++ lib.optionals rustSupport [
-       rustPlatform.cargoSetupHook
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442922`
+Commit: `5930fa7e644f26f80bf6bfd7652612fc782ca0a9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- blender
+- blender-hip
+- blendfarm
+- clipper2
+- manifold
+- openscad-unstable
+- python312Packages.manifold3d
+- python312Packages.manifold3d.dist
+- python313Packages.manifold3d
+- python313Packages.manifold3d.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- blender
+- blendfarm
+- clipper2
+- manifold
+- openscad-unstable
+- python312Packages.manifold3d
+- python312Packages.manifold3d.dist
+- python313Packages.manifold3d
+- python313Packages.manifold3d.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- clipper2
+- manifold
+- openscad-unstable
+- python312Packages.manifold3d
+- python312Packages.manifold3d.dist
+- python313Packages.manifold3d
+- python313Packages.manifold3d.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- clipper2
+- manifold
+- openscad-unstable
+- python312Packages.manifold3d
+- python312Packages.manifold3d.dist
+- python313Packages.manifold3d
+- python313Packages.manifold3d.dist
