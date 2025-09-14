@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nak: 0.15.4 -> 0.16.2
+Subject: Re: [PATCH 0/1] floorp-bin: fix usage as `programs.firefox.package`
 Date: Sun, 14 Sep 2025 04:44:12 +0000
-Message-ID: <442697.merged.1757825052@nixpkgs.nixlore.dev>
-In-Reply-To: <442697@nixpkgs.nixlore.dev>
-References: <442697@nixpkgs.nixlore.dev>
+Message-ID: <442735.merged.1757825052@nixpkgs.nixlore.dev>
+In-Reply-To: <442735@nixpkgs.nixlore.dev>
+References: <442735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442697
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442735
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b0a52621f2ffe73f04da1ee5496d640bd1e840a.
+Merged into master as 8a28cc4ed20651a56ed7cc4b69fdb6a3ba83727f.
