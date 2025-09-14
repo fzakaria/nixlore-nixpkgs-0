@@ -1,56 +1,33 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/github-script/labels: don't add stale if issue was mentioned
-Date: Sun, 14 Sep 2025 22:44:26 +0000
-Message-ID: <443016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/labels: don't add stale if issue was mentioned
+Date: Sun, 14 Sep 2025 22:44:27 +0000
+Message-ID: <443016.patch.4c6b9993e642@nixpkgs.nixlore.dev>
+In-Reply-To: <443016@nixpkgs.nixlore.dev>
+References: <443016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443016/commits/4c6b9993e64224ffef6d2ed4629b4ba342db5a41
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #442988.
-Haven't tested.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
 ---
+ ci/github-script/labels.js | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443016
-base-commit: 8fd2809843014376f8684cd5934673463039c399
+diff --git a/ci/github-script/labels.js b/ci/github-script/labels.js
+index 467d3b1f0ba7..801380aad54f 100644
+--- a/ci/github-script/labels.js
++++ b/ci/github-script/labels.js
+@@ -263,6 +263,9 @@ module.exports = async ({ github, context, core, dry }) => {
+               'assigned',
+               'commented', // uses updated_at, because that could be > created_at
+               'committed', // uses committer.date
++              ...(item.labels.some(({ name }) => name === '5.scope: tracking')
++                ? ['cross-referenced']
++                : []),
+               'head_ref_force_pushed',
+               'milestoned',
+               'pinned',
