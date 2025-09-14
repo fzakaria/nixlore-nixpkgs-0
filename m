@@ -1,89 +1,50 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] buildFHSEnvBubblewrap: unmute ldconfig
-Date: Sun, 14 Sep 2025 00:41:18 +0000
-Message-ID: <442779@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] matrix-alertmanager: 0.8.0 -> 0.9.0
+Date: Sun, 14 Sep 2025 00:41:19 +0000
+Message-ID: <442779.patch.71509b203f2e@nixpkgs.nixlore.dev>
+In-Reply-To: <442779@nixpkgs.nixlore.dev>
+References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/71509b203f2eb847953eaa8b74e27a289ca1497b
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been several months without a working `steam-run-free`,
-which suddenly started to fail with a terse and discouraging:
-```console
-$ steam-run-free date
-ldconfig exited 126
-```
-Tonight I've finally spent two hours investigating why,
-and that became much more easier to figure it out
-with `ldconfig`'s error report unmuted (which this PR does):
-```console
-$ steam-run-free date
-/bin/ldconfig: line 3: /nix/store/dgy6spispnbs3ampn70pynxmd6x3bm0k-glibc-2.40-66-bin/bin/ldconfig: cannot execute binary file: Exec format error
-ldconfig exited 126
-```
-```console
-$ file /nix/store/dgy6spispnbs3ampn70pynxmd6x3bm0k-glibc-2.40-66-bin/bin/ldconfig
-/nix/store/dgy6spispnbs3ampn70pynxmd6x3bm0k-glibc-2.40-66-bin/bin/ldconfig: ELF 32-bit LSB pie executable, Intel 80386, version 1 (GNU/Linux), static-pie linked, BuildID[sha1]=884d0711d1a0c62850f052a61d58d7f0a295fe79, for GNU/Linux 3.10.0, not stripped
-```
-My machine is not able to execute a 32-bit ELF.
-Indeed, this is was hardening I applied months ago following the advice of:
-```console
-$ kernel-hardening-checker -c /proc/config.gz -l /proc/cmdline | grep -i ia32
-CONFIG_IA32_EMULATION                   |kconfig| is not set |   kspp   |cut_attack_surface| FAIL: "y"
-ia32_emulation                          |cmdline|     0      |a13xp0p0v |cut_attack_surface| OK
-```
-Alas, little did I know back then that it would break `steam-run-free`
-because when `multiArch = true` (which is hardcoded by `steam-run-free`)
-it is assumed that all 64-bit machines can run a 32-bit `ldconfig`:
-https://github.com/NixOS/nixpkgs/blob/042ccd4a882e2c11f8cd50055ac4490496ac1d14/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix#L85
-
-It would be great to not have to make such assumption,
-but in the meantime it would save time to others like me
-to at least unmute `ldconfig` so that anyone hitting
-an `ldconfig` has at least some clue about the problem.
-
-## Things done
-- [X] Allow `ldconfig` to output on `stderr`.
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/jaywink/matrix-alertmanager/compare/v0.8.0...v0.9.0
+Changelog: https://github.com/jaywink/matrix-alertmanager/releases/tag/v0.9.0
+(cherry picked from commit d687cdb8697097b99d209d5c7f361d7350d1680c)
 ---
+ pkgs/by-name/ma/matrix-alertmanager/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442779
-base-commit: 4199f186ecc15a2a56db94152f855606728aeace
+diff --git a/pkgs/by-name/ma/matrix-alertmanager/package.nix b/pkgs/by-name/ma/matrix-alertmanager/package.nix
+index f528d8539862..945257620cff 100644
+--- a/pkgs/by-name/ma/matrix-alertmanager/package.nix
++++ b/pkgs/by-name/ma/matrix-alertmanager/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "matrix-alertmanager";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jaywink";
+     repo = "matrix-alertmanager";
+     rev = "v${version}";
+-    hash = "sha256-GwASazYgZTYrMn696VL+JKEjECoCKxr2VWj2zae8U/E=";
++    hash = "sha256-t5e9UfRtt1OzxEXuMkPLW352BbAVSLEt26fo5YppQQc=";
+   };
+ 
+   postPatch = ''
+@@ -21,7 +21,7 @@ buildNpmPackage rec {
+     mv package.json.tmp package.json
+   '';
+ 
+-  npmDepsHash = "sha256-LCbImn0EGbTtB30IjLU+tjP38BQdk5Wozsl3EgOrcs8=";
++  npmDepsHash = "sha256-4UYX9ndqecr06/gZeouzrDss6568jBXY1ypcVX7DEVk=";
+ 
+   dontNpmBuild = true;
+ 
