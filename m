@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-image-renderer: 3.12.7 -> 4.0.14
-Date: Sun, 14 Sep 2025 09:00:47 +0000
-Message-ID: <442687.merged.1757840447@nixpkgs.nixlore.dev>
-In-Reply-To: <442687@nixpkgs.nixlore.dev>
-References: <442687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] invidious: 2.20250504.0 -> 2.20250913.0
+Date: Sun, 14 Sep 2025 09:02:09 +0000
+Message-ID: <442858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442687
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2db6c2e2e982cc25e82f6be9c28a670d492ae993.
+Bot-based backport to `release-25.05`, triggered by a label in #442696.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442858
+base-commit: 9a094440e02a699be5c57453a092a8baf569bdad
