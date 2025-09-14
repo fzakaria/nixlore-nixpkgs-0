@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rip2: 0.9.4 -> 0.9.5
-Date: Sun, 14 Sep 2025 08:11:02 +0000
-Message-ID: <442844.patch.105ab1a2e573@nixpkgs.nixlore.dev>
-In-Reply-To: <442844@nixpkgs.nixlore.dev>
-References: <442844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code-bin: init at 0.0.12
+Date: Sun, 14 Sep 2025 08:18:04 +0000
+Message-ID: <442843.c3289335978@nixpkgs.nixlore.dev>
+In-Reply-To: <442843@nixpkgs.nixlore.dev>
+References: <442843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442844/commits/105ab1a2e573a57b4f09b64fda745d6f65a0a623
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442843#issuecomment-3289335978
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rip2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ri/rip2/package.nix b/pkgs/by-name/ri/rip2/package.nix
-index fe9685985a1c..ab1478d8adfe 100644
---- a/pkgs/by-name/ri/rip2/package.nix
-+++ b/pkgs/by-name/ri/rip2/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rip2";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "MilesCranmer";
-     repo = "rip2";
-     rev = "v${version}";
--    hash = "sha256-lNMFbc0TItvVuzwpVbe7qWlSCzIaFi0/cQwfq2itzbY=";
-+    hash = "sha256-vYkJlmzysUcX+jULGSs4Omu2RjUs4ZO4blN/zlzDcqc=";
-   };
- 
--  cargoHash = "sha256-KUVybOCtc66AubXjei0YCkXirfuIDgK3xSxjNODun98=";
-+  cargoHash = "sha256-+8o4PFcJ/jMoMzfEA96tJ8wuH1CTqxnDwvFuegmPcEY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442843`
+Commit: [`e10b2c13a31959c908fce6f64d378969f34cc2f0`](https://github.com/NixOS/nixpkgs/commit/e10b2c13a31959c908fce6f64d378969f34cc2f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e10b2c13a31959c908fce6f64d378969f34cc2f0..pull/442843/head))
+Merge: [`552d064a9a2a5a69ada83010b6475bb5c03a2323`](https://github.com/NixOS/nixpkgs/commit/552d064a9a2a5a69ada83010b6475bb5c03a2323)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/17708500413
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code-bin
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code-bin
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code-bin
