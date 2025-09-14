@@ -1,51 +1,55 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi: move to by-name, cleanup
-Date: Sun, 14 Sep 2025 09:47:49 +0000
-Message-ID: <442832.r3221954586@nixpkgs.nixlore.dev>
-In-Reply-To: <442832@nixpkgs.nixlore.dev>
-References: <442832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunasvg: 3.4.0 -> 3.5.0
+Date: Sun, 14 Sep 2025 09:48:14 +0000
+Message-ID: <442865.c3289402731@nixpkgs.nixlore.dev>
+In-Reply-To: <442865@nixpkgs.nixlore.dev>
+References: <442865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442832#pullrequestreview-3221954586
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442865#issuecomment-3289402731
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 442832`
-Commit: `d0453647d4f23de95b191db8c03392e822e79888`
+Command: `nixpkgs-review pr 442865`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/17709430750
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 21 packages built:
+  :white_check_mark: 3 packages built:
 
-- clerk
-- i3-layout-manager
-- pinentry-rofi
-- plasma-hud
-- rofi
-- rofi-blezz
-- rofi-calc
-- rofi-emoji
-- rofi-file-browser
-- rofi-games
-- rofi-menugen
-- rofi-pass
-- rofi-pass-wayland
-- rofi-pulse-select
-- rofi-screenshot
-- rofi-systemd
-- rofi-top
-- rofi-unwrapped
-- rofi-vpn
-- todofi-sh
-- wl-mirror
+- feather-tk
+- hyperhdr
+- lunasvg
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- feather-tk
+- hyperhdr
+- lunasvg
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- feather-tk
+- lunasvg
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- feather-tk
+- lunasvg
