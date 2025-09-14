@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/default.nix: Allow specialArgs to be passed
-Date: Sun, 14 Sep 2025 11:31:41 +0000
-Message-ID: <442886.c3289468441@nixpkgs.nixlore.dev>
-In-Reply-To: <442886@nixpkgs.nixlore.dev>
-References: <442886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.7.0 -> 24.8.0
+Date: Sun, 14 Sep 2025 11:35:21 +0000
+Message-ID: <442887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442886#issuecomment-3289468441
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442887
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-25.05`, triggered by a label in #441873.
 
-https://discourse.nixos.org/t/specialargs-outside-of-flakes/69375/1
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442887
+base-commit: a644a07236ccf4e6e7053989b925942aa2e8fa43
