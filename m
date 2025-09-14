@@ -1,15 +1,30 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.1.6 -> 0.2.1
-Date: Sun, 14 Sep 2025 22:46:33 +0000
-Message-ID: <443004.c3289991803@nixpkgs.nixlore.dev>
-In-Reply-To: <443004@nixpkgs.nixlore.dev>
-References: <443004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: 20250127.1 -> 20250814.0
+Date: Sun, 14 Sep 2025 22:47:37 +0000
+Message-ID: <442836.c3289992461@nixpkgs.nixlore.dev>
+In-Reply-To: <442836@nixpkgs.nixlore.dev>
+References: <442836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443004#issuecomment-3289991803
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442836#issuecomment-3289992461
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/51c95367-bfa2-4c3e-9715-f113d4bd4e95
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442836 --package protobuf.tests`
+Commit: `8537960a759151c1d244bd526c5592bd8190553c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- protobuf.tests.grpc
+- protobuf.tests.pythonProtobuf
+- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
+- protobuf.tests.version
