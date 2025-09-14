@@ -1,55 +1,47 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] knot-dns, xdp-tools: fix cross compilation
-Date: Sun, 14 Sep 2025 07:20:45 +0000
-Message-ID: <442827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xdp-tools: fix cross compilation
+Date: Sun, 14 Sep 2025 07:20:46 +0000
+Message-ID: <442827.patch.202e99a7a9f6@nixpkgs.nixlore.dev>
+In-Reply-To: <442827@nixpkgs.nixlore.dev>
+References: <442827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442827/commits/202e99a7a9f6605b9f623a275caa1c49f50297cf
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes `nix-build -A pkgsCross.aarch64-multiplatform.knot-dns`, as well as its dependency, `xdp-tools`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xd/xdp-tools/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442827
-base-commit: 027817845f385748e340db8ce56ccaab00b47f92
+diff --git a/pkgs/by-name/xd/xdp-tools/package.nix b/pkgs/by-name/xd/xdp-tools/package.nix
+index 06b08b520864..18f5a58c49b9 100644
+--- a/pkgs/by-name/xd/xdp-tools/package.nix
++++ b/pkgs/by-name/xd/xdp-tools/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  buildPackages,
+   fetchFromGitHub,
+   libbpf,
+   elfutils,
+@@ -42,7 +43,6 @@ stdenv.mkDerivation rec {
+   ];
+   nativeBuildInputs = [
+     bpftools
+-    llvmPackages.clang
+     llvmPackages.llvm
+     pkg-config
+     m4
+@@ -55,6 +55,8 @@ stdenv.mkDerivation rec {
+   hardeningDisable = [ "zerocallusedregs" ];
+   # When building BPF, the default CC wrapper is interfering a bit too much.
+   BPF_CFLAGS = "-fno-stack-protector -Wno-error=unused-command-line-argument";
++  # When cross compiling, configure prefers the unwrapped clang unless told otherwise.
++  CLANG = lib.getExe buildPackages.llvmPackages.clang;
+ 
+   PRODUCTION = 1;
+   DYNAMIC_LIBXDP = 1;
