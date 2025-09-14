@@ -1,41 +1,60 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: add darwin support
-Date: Sun, 14 Sep 2025 15:58:57 +0000
-Message-ID: <442932.c3289649499@nixpkgs.nixlore.dev>
-In-Reply-To: <442932@nixpkgs.nixlore.dev>
-References: <442932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tunefish: fix vst3 and refactor dependencies
+Date: Sun, 14 Sep 2025 15:59:12 +0000
+Message-ID: <442934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442932#issuecomment-3289649499
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442934
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Copy vst3 correctly to the output
+- Remove vulnerable and unneeded dependencies (webkitgtk_4_0), add libXcursor and libXrandr
 
-Command: `nixpkgs-review pr 442932`
-Commit: `1eb952591ccec149881569ddb665da3252f4d701`
+Tested in Ardour and now the vst3 variant shows up, whereas it previously didn't.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nextcloud-talk-desktop
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nextcloud-talk-desktop
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nextcloud-talk-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/442934
+base-commit: bde37a6cfe909f34e6f752f5f30ec1a08f7c5be3
