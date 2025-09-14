@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {cc-wrapper,bintools-wrapper}: drop pie hardening flag
-Date: Sun, 14 Sep 2025 16:45:54 +0000
-Message-ID: <442510.rc2347432431@nixpkgs.nixlore.dev>
-In-Reply-To: <442510@nixpkgs.nixlore.dev>
-References: <442510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ocrmypdf: 16.10.4 -> 16.11.0
+Date: Sun, 14 Sep 2025 16:48:04 +0000
+Message-ID: <442364.merged.1757868484@nixpkgs.nixlore.dev>
+In-Reply-To: <442364@nixpkgs.nixlore.dev>
+References: <442364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442510#discussion_r2347432431
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442364
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.24.nix b/pkgs/development/compilers/go/1.24.nix
-
-assuming test additions in 1.25.nix look fine I can mirror them here
+Merged into master as 63bc1c89846f1b548710e70db466275447983b8d.
