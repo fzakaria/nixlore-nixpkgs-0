@@ -1,46 +1,41 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] agenix-cli: use finalAttrs pattern instead of rec
-Date: Sun, 14 Sep 2025 00:41:48 +0000
-Message-ID: <442779.patch.86a8c89588a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] aide: remove with lib
+Date: Sun, 14 Sep 2025 00:41:49 +0000
+Message-ID: <442779.patch.7322af6d5700@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/86a8c89588a524b0d853b826d4984560103500c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/7322af6d570080b5eee2bd8b846d6da35a52b275
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7752e774fe14756d34df9a023bcf7685de66636f)
+(cherry picked from commit 51104bca6e7b853662b31699baf526a57da5f2a7)
 ---
- pkgs/by-name/ag/agenix-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ai/aide/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ag/agenix-cli/package.nix b/pkgs/by-name/ag/agenix-cli/package.nix
-index 67db75f25402..0de863247c48 100644
---- a/pkgs/by-name/ag/agenix-cli/package.nix
-+++ b/pkgs/by-name/ag/agenix-cli/package.nix
-@@ -5,14 +5,14 @@
-   nix-update-script,
- }:
+diff --git a/pkgs/by-name/ai/aide/package.nix b/pkgs/by-name/ai/aide/package.nix
+index 9ec1e6d05692..ca594035403c 100644
+--- a/pkgs/by-name/ai/aide/package.nix
++++ b/pkgs/by-name/ai/aide/package.nix
+@@ -44,13 +44,13 @@ stdenv.mkDerivation rec {
+     "--sysconfdir=/etc"
+   ];
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "agenix-cli";
-   version = "0.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "cole-h";
-     repo = "agenix-cli";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     sha256 = "sha256-eJp6t8h8uOP0YupYn8x6VAAmUbVrXypxNMGx4SK/6d8=";
+-  meta = with lib; {
++  meta = {
+     homepage = "https://aide.github.io/";
+     changelog = "https://github.com/aide/aide/blob/v${version}/ChangeLog";
+     description = "File and directory integrity checker";
+     mainProgram = "aide";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ happysalada ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ happysalada ];
++    platforms = lib.platforms.linux;
    };
- 
-@@ -30,4 +30,4 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with lib.maintainers; [ misuzu ];
-     mainProgram = "agenix";
-   };
--}
-+})
+ }
