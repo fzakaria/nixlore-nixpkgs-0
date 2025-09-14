@@ -1,64 +1,67 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.apfs: 0.3.14 -> 0.3.15
-Date: Sun, 14 Sep 2025 14:14:47 +0000
-Message-ID: <442915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.apfs: add passthru.updateScript
+Date: Sun, 14 Sep 2025 14:14:48 +0000
+Message-ID: <442915.patch.759f74ae9c5e@nixpkgs.nixlore.dev>
+In-Reply-To: <442915@nixpkgs.nixlore.dev>
+References: <442915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442915/commits/759f74ae9c5e3e1b9da6b266014815d27536f8e8
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linux-apfs/linux-apfs-rw/releases/tag/v0.3.15
-Fixes #442599.
-
-Also add an update script and remove the kernel version from the version for the following reasons:
-- I don't see how this is useful since the information is already included in the kernel package itself
-- We also don't include the version of the Python interpreter in the version of Python packages
-- The normal update scripts fail to update this package, requiring a custom script
-- Repology gets confused: https://repology.org/project/linux-apfs-rw/versions
-- Example code in the NixOS wiki no longer includes the kernel version: https://wiki.nixos.org/w/index.php?title=Linux_kernel&oldid=17621#Packaging_out-of-tree_kernel_modules
-- Several other kernel packages in Nixpkgs don't do this
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add a custom update script because normal update scripts can't handle the special version, which includes the kernel version.
+The simple solution of not including the kernel version in the package version was not accepted for some reason.
 ---
+ pkgs/os-specific/linux/apfs/default.nix |  7 ++++++-
+ pkgs/os-specific/linux/apfs/update.sh   | 21 +++++++++++++++++++++
+ 2 files changed, 27 insertions(+), 1 deletion(-)
+ create mode 100755 pkgs/os-specific/linux/apfs/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442915
-base-commit: b1b5bbaa23450bc65bf1dac9da22fe616d2a5836
+diff --git a/pkgs/os-specific/linux/apfs/default.nix b/pkgs/os-specific/linux/apfs/default.nix
+index 092c729a5b5c..d30923ebc82a 100644
+--- a/pkgs/os-specific/linux/apfs/default.nix
++++ b/pkgs/os-specific/linux/apfs/default.nix
+@@ -30,7 +30,12 @@ stdenv.mkDerivation {
+     "INSTALL_MOD_PATH=$(out)"
+   ];
+ 
+-  passthru.tests.apfs = nixosTests.apfs;
++  passthru = {
++    tests.apfs = nixosTests.apfs;
++
++    inherit tag;
++    updateScript = ./update.sh;
++  };
+ 
+   meta = with lib; {
+     description = "APFS module for linux";
+diff --git a/pkgs/os-specific/linux/apfs/update.sh b/pkgs/os-specific/linux/apfs/update.sh
+new file mode 100755
+index 000000000000..855621587e17
+--- /dev/null
++++ b/pkgs/os-specific/linux/apfs/update.sh
+@@ -0,0 +1,21 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p ripgrep common-updater-scripts
++
++set -xeu -o pipefail
++
++PACKAGE_DIR="$(realpath "$(dirname "$0")")"
++cd "$PACKAGE_DIR/.."
++while ! test -f default.nix; do cd .. ; done
++NIXPKGS_DIR="$PWD"
++
++latest_version="$(
++  list-git-tags --url=https://github.com/linux-apfs/linux-apfs-rw \
++  | sort --version-sort \
++  | tail -n1
++)"
++
++latest_version_no_v_prefix="${latest_version#"v"}"
++
++cd "$NIXPKGS_DIR"
++update-source-version linuxPackages.apfs "$latest_version_no_v_prefix" \
++  --version-key=tag
