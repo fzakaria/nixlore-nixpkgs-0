@@ -1,40 +1,96 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ranger: 1.9.3-unstable-2025-08-03 -> 1.9.3-unstable-2025-09-10
-Date: Sun, 14 Sep 2025 05:24:15 +0000
-Message-ID: <442815.patch.4ad4042601f4@nixpkgs.nixlore.dev>
-In-Reply-To: <442815@nixpkgs.nixlore.dev>
-References: <442815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.50.1 -> 0.50.2
+Date: Sun, 14 Sep 2025 05:25:26 +0000
+Message-ID: <442813.c3289214262@nixpkgs.nixlore.dev>
+In-Reply-To: <442813@nixpkgs.nixlore.dev>
+References: <442813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442815/commits/4ad4042601f43868e4af1622672cda4e3b6fea75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442813#issuecomment-3289214262
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/ranger/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/ranger/package.nix b/pkgs/by-name/ra/ranger/package.nix
-index 98906ddbe0ca..27753b1419b7 100644
---- a/pkgs/by-name/ra/ranger/package.nix
-+++ b/pkgs/by-name/ra/ranger/package.nix
-@@ -17,14 +17,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "ranger";
--  version = "1.9.3-unstable-2025-08-03";
-+  version = "1.9.3-unstable-2025-09-10";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "ranger";
-     repo = "ranger";
--    rev = "760fb03dccdfaeb2e08f3a7f4f867f913af2d74f";
--    hash = "sha256-lnnJz4/xtJZhxOPfJqZq/o7ke9DpaLCcr5dh2M2AbGg=";
-+    rev = "3f7a3546e59d52e5de5bbb13b9d9968bfaf6b659";
-+    hash = "sha256-a+bfOE0/TfYvyxKjPXo5Q2WKSmfPaM+YJdggjcWFv5I=";
-   };
- 
-   LC_ALL = "en_US.UTF-8";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442813`
+Commit: `3f633d61c8e601a3c2cf711c4f7f2a6d651d4c04`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
