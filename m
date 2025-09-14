@@ -1,62 +1,35 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitscheme: unpin texinfo
-Date: Sun, 14 Sep 2025 12:21:00 +0000
-Message-ID: <442896.patch.053d5f37ec3e@nixpkgs.nixlore.dev>
-In-Reply-To: <442896@nixpkgs.nixlore.dev>
-References: <442896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.7.0 -> 24.8.0
+Date: Sun, 14 Sep 2025 12:23:57 +0000
+Message-ID: <442887.c3289500100@nixpkgs.nixlore.dev>
+In-Reply-To: <442887@nixpkgs.nixlore.dev>
+References: <442887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442896/commits/053d5f37ec3ec0017db953317fde0cd68fea086d
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442887#issuecomment-3289500100
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mit-scheme/default.nix | 11 +++++++++++
- pkgs/top-level/all-packages.nix                   |  4 +---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+I don't have permission to push to the branch, but we should apply the following patch on it:
 
-diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
-index 505c3fb05525..486cf04e2e26 100644
---- a/pkgs/development/compilers/mit-scheme/default.nix
-+++ b/pkgs/development/compilers/mit-scheme/default.nix
-@@ -1,5 +1,6 @@
- {
-   fetchurl,
-+  fetchDebianPatch,
-   lib,
-   stdenv,
-   makeWrapper,
-@@ -43,6 +44,16 @@ stdenv.mkDerivation {
-         sha256 = "035f92vni0vqmgj9hq2i7vwasz7crx52wll4823vhfkm1qdv5ywc";
-       };
- 
-+  patches = [
-+    (fetchDebianPatch {
-+      pname = "mit-scheme";
-+      version = "12.1";
-+      debianRevision = "4";
-+      patch = "0006-texi2any-_html-fix.patch";
-+      hash = "sha256-tTAK/xRGubQeiqe1Nbo+m3CYmscXxQ8HAlIl4kSZxk8=";
-+    })
-+  ];
-+
-   buildInputs = [ ncurses ] ++ lib.optionals enableX11 [ libX11 ];
- 
-   configurePhase = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aadbbeac1b37..5ee31ec73ea6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5496,9 +5496,7 @@ with pkgs;
-     jdk_headless = openjdk8_headless; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   };
- 
--  mitscheme = callPackage ../development/compilers/mit-scheme {
--    texinfo = texinfo6;
--  };
-+  mitscheme = callPackage ../development/compilers/mit-scheme { };
- 
-   mitschemeX11 = mitscheme.override {
-     enableX11 = true;
+```diff
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index c09e11164d2e..e3211a8046b7 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -55,7 +55,8 @@ buildNodejs {
+       # to adapt our patch to this newer version, see https://github.com/NixOS/nixpkgs/pull/434742.
+       (fetchpatch2 {
+         url = "https://github.com/nodejs/node/commit/886e4b3b534a9f3ad2facbc99097419e06615900.patch?full_index=1";
+-        hash = "sha256-HFTabl92NPkBwXD0mUGDN+Gzabyi+Ph0kL0FEHHknbk=";
++        hash = "sha256-dg/wVkD3iFS7RNjmvMDGw+ONScEjynlkRXqVxdF45TM=";
++        includes = [ "tools/gyp/pylib/gyp/xcode_emulation.py" ];
+         revert = true;
+       })
+       ./bypass-darwin-xcrun-node16.patch
+
+```
+
+The reason that wasn't necessary on unstable is that our local GYP patches have been adapted, however since that caused some hydra failures on staging-next, I'm hesitant to backport them.
