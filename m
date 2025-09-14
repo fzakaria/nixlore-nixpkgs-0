@@ -1,29 +1,51 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jemalloc: 5.3.0 -> 5.3.0-unstable-2025-09-12
-Date: Sun, 14 Sep 2025 21:33:49 +0000
-Message-ID: <443000.c3289922424@nixpkgs.nixlore.dev>
-In-Reply-To: <443000@nixpkgs.nixlore.dev>
-References: <443000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-08-14 -> 0.0.27-unstable-2025-09-11
+Date: Sun, 14 Sep 2025 21:33:56 +0000
+Message-ID: <442995.c3289922489@nixpkgs.nixlore.dev>
+In-Reply-To: <442995@nixpkgs.nixlore.dev>
+References: <442995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443000#issuecomment-3289922424
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442995#issuecomment-3289922489
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not that unknown – it was [deprecated upstream](https://jasone.github.io/2025/06/12/jemalloc-postmortem/), some time after the author left Facebook.
+## `nixpkgs-review` result
 
-Ah, I wasn't aware of that since there was no mention on the README for the original jemalloc repo.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> I‘m a bit concerned about
-> 
-> > as a result of recent changes within Meta we no longer have anyone shepherding long-term jemalloc development with an eye toward general utility.
-> 
-> as my experience maintaining Facebook libraries in‐tree has been extremely painful precisely due to their lack of concern for out‐of‐Facebook‐monorepo users
+Command: `nixpkgs-review pr 442995`
+Commit: [`1136fb5848ad45a22576df98755202fd492f3fd6`](https://github.com/NixOS/nixpkgs/commit/1136fb5848ad45a22576df98755202fd492f3fd6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1136fb5848ad45a22576df98755202fd492f3fd6..pull/442995/head))
+Merge: [`d58c6bb513310b939e3974f34070516adf2282b7`](https://github.com/NixOS/nixpkgs/commit/d58c6bb513310b939e3974f34070516adf2282b7)
 
-Yeah, I've been made aware of that as well. I noticed in the post that the author considers jemalloc to be "done" despite it having many issues still open. To note, the 64k page size support was also broken as evident by the issue I opened.
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17716783754
 
-> but the fixes this picks up seem good and Facebook is the only upstream left standing. Over time I guess projects will probably phase out their dependency on `jemalloc`.
+---
+### `x86_64-linux`
 
-Hopefully, I think this PR is at least a solution for now. If enough packages drop jemalloc, we might be able to remove jemalloc from nixpkgs in the future. However, it's clear by the labels that it is quite load bearing at the moment.
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
