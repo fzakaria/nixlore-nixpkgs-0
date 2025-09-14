@@ -1,55 +1,37 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrangler: don't strip text files
-Date: Sun, 14 Sep 2025 20:11:47 +0000
-Message-ID: <442990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrangler: don't strip text files
+Date: Sun, 14 Sep 2025 20:11:48 +0000
+Message-ID: <442990.patch.ad60b6f0ab5b@nixpkgs.nixlore.dev>
+In-Reply-To: <442990@nixpkgs.nixlore.dev>
+References: <442990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442990/commits/ad60b6f0ab5b71f6b80611c733f147ef4a12cdbb
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my Darwin system, this empirically cuts about 70% off total build  duration, by reducing the time spent in fixupPhase from ~27m to ~5m.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+On my Darwin system, this empirically cuts about 70% off total build
+duration, by reducing the time spent in fixupPhase from ~27m to ~5m.
 ---
+ pkgs/by-name/wr/wrangler/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/442990
-base-commit: ed9b583096fd0714dde4af6c9bfb6634df1f8ed6
+diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
+index e52ab9e27165..cd95081a8268 100644
+--- a/pkgs/by-name/wr/wrangler/package.nix
++++ b/pkgs/by-name/wr/wrangler/package.nix
+@@ -105,6 +105,12 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
++
++  preFixup = ''
++    # fixupPhase spends a lot of time trying to strip text files, which is especially slow on Darwin
++    stripExclude+=("*.js" "*.ts" "*.map" "*.json" "*.md")
++  '';
++
+   meta = {
+     description = "Command-line interface for all things Cloudflare Workers";
+     homepage = "https://github.com/cloudflare/workers-sdk#readme";
