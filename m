@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: 0.3.25 -> 0.3.26
-Date: Sun, 14 Sep 2025 14:22:06 +0000
-Message-ID: <442781.c3289586781@nixpkgs.nixlore.dev>
-In-Reply-To: <442781@nixpkgs.nixlore.dev>
-References: <442781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nakama: 3.30.0 -> 3.31.0
+Date: Sun, 14 Sep 2025 14:23:54 +0000
+Message-ID: <442777.c3289587849@nixpkgs.nixlore.dev>
+In-Reply-To: <442777@nixpkgs.nixlore.dev>
+References: <442777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442781#issuecomment-3289586781
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442777#issuecomment-3289587849
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@QF0xB: FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the NixOS org and/or the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.
+@NixOS/nixpkgs-merge-bot merge
