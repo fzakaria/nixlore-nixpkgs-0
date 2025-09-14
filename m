@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: refactor meta section, hardcode pname, switch to finalAttrs
-Date: Sun, 14 Sep 2025 16:38:17 +0000
-Message-ID: <442924.r3222225635@nixpkgs.nixlore.dev>
-In-Reply-To: <442924@nixpkgs.nixlore.dev>
-References: <442924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2-nightly-2025-09-02 -> 0.2-nightly-2025-09-13
+Date: Sun, 14 Sep 2025 16:38:19 +0000
+Message-ID: <442731.c3289675831@nixpkgs.nixlore.dev>
+In-Reply-To: <442731@nixpkgs.nixlore.dev>
+References: <442731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442924#pullrequestreview-3222225635
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442731#issuecomment-3289675831
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Integration tested with my own library of flash games
