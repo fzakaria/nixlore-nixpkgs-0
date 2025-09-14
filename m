@@ -1,33 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmctl: 10.5.10 -> 10.5.11
-Date: Sun, 14 Sep 2025 03:48:34 +0000
-Message-ID: <442803.patch.7081d2acc6c9@nixpkgs.nixlore.dev>
-In-Reply-To: <442803@nixpkgs.nixlore.dev>
-References: <442803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-image-renderer: 3.12.7 -> 4.0.14
+Date: Sun, 14 Sep 2025 03:58:01 +0000
+Message-ID: <442687.rc2347105354@nixpkgs.nixlore.dev>
+In-Reply-To: <442687.rc2346904086@nixpkgs.nixlore.dev>
+References: <442687@nixpkgs.nixlore.dev> <442687.rc2346904086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442803/commits/7081d2acc6c9d0af6647a13247917ff8811daba4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442687#discussion_r2347105354
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gr/grafana-image-renderer/package.nix b/pkgs/by-name/gr/grafana-image-renderer/package.nix
+> @@ -14,18 +14,18 @@
+> [...]
+>  
+>    offlineCache = fetchYarnDeps {
+>      yarnLock = src + "/yarn.lock";
+> -    hash = "sha256-lV+4r+5E55J4H1zl05SimxIhGVD/PvEkIr3j1yhZS4o=";
+> +    hash = "sha256-xZrIoQlPeyGTbFRUQ0M8Tc6YpzsC5IACW0bbZ+HnsOQ=";
+>    };
+>  
+>    packageJSON = ./package.json;
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 374af784b297..2447cb920604 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -19,8 +19,8 @@
-     #
-     # Ensure you also check ../mattermostLatest/package.nix.
-     regex = "^v(10\\.5\\.[0-9]+)$";
--    version = "10.5.10";
--    srcHash = "sha256-fQqUoSo8saERRfgx4OT26VQktejzYPPqBIL2OA0PQy0=";
-+    version = "10.5.11";
-+    srcHash = "sha256-2XX6SNWlu+2Kh0rJodp0Ipzu8/gdjygCxeD2BVYDcTc=";
-     vendorHash = "sha256-uryErnXPVd/gmiAk0F2DVaqz368H6j97nBn0eNW7DFk=";
-     npmDepsHash = "sha256-tIeuDUZbqgqooDm5TRfViiTT5OIyN0BPwvJdI+wf7p0=";
-     lockfileOverlay = ''
+Apologies. Here's partly the reason for me misunderstanding this.
+
+I knew nixpkgs disallows IFD.
+
+I remember whenever I run `nix flake show` in my **dotfiles** (where I use `applyPatches` on nixpkgs source and so I do IFD)
+```
+error: cannot build '/nix/store/...-nixpkgs-patched.drv^out' during evaluation because the option 'allow-import-from-derivation' is disabled
+```
+
+I could do `nix flake show --option allow-import-from-derivation true` OR `nix flake show --allow-import-from-derivation` to allow IFD usually. So I kind of assumed IFD is disabled by default and I had to enable it.
+
+As of now after reading your reply, I read the IFD docs in nix.dev documentation and says IFD is enabled by default.
+
+I have tried
+- `nix build .#grafana-image-renderer --option allow-import-from-derivation false` and it still succeeds
+- whereas `nix-build -A grafana-image-renderer` fails
+
+Thank you, I know now not to trust nix3-cli for this. I also disabled IFD globally. We can resolve this thread now
