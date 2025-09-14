@@ -1,34 +1,68 @@
-From: "sevenpkgs" <sevenpkgs@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dwm
-Date: Sun, 14 Sep 2025 12:14:56 +0000
-Message-ID: <442855.c3289494715@nixpkgs.nixlore.dev>
-In-Reply-To: <442855@nixpkgs.nixlore.dev>
-References: <442855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_csv: 1.0 -> 1.0.1
+Date: Sun, 14 Sep 2025 12:16:19 +0000
+Message-ID: <442891.c3289495543@nixpkgs.nixlore.dev>
+In-Reply-To: <442891@nixpkgs.nixlore.dev>
+References: <442891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442855#issuecomment-3289494715
-X-GitHub-Login: sevenpkgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442891#issuecomment-3289495543
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient Adding it as a build input worked!
-However I'm curious as to why this wasn't a problem for almost a year, and suddenly I have to manually add it an an input? I'm keeping the issue open, let me know if I should close the issue though.
-Thanks for the help!
+## `nixpkgs-review` result
 
-edit: nevermind, doing that didn't add any patches. I'll try tinkering around in the meanwhile.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-another edit: The following code fixed it, although quite ugly.
+Command: `nixpkgs-review pr 442891`
+Commit: `80d0c19413e6631a989be8b22d761aebb817090f`
 
-```nix
-  services.xserver.windowManager.dwm.package = pkgs.dwm.overrideAttrs (oldAttrs: {
-    buildInputs = (oldAttrs.buildInputs or []) ++ [pkgs.xorg.libxcb];
-    patches = [
-      ./path/to/patches/dwm-swallow-6.3.diff
-      # ... more patches ... #
-    ];
-    postPatch = ''
-      cp ${./dwm/config.h} config.h
-    '';
-  });
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_csv
+- postgresql14Packages.pg_csv
+- postgresql15Packages.pg_csv
+- postgresql16Packages.pg_csv
+- postgresqlPackages.pg_csv (postgresql17Packages.pg_csv)
+- postgresql18Packages.pg_csv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_csv
+- postgresql14Packages.pg_csv
+- postgresql15Packages.pg_csv
+- postgresql16Packages.pg_csv
+- postgresqlPackages.pg_csv (postgresql17Packages.pg_csv)
+- postgresql18Packages.pg_csv
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_csv
+- postgresql14Packages.pg_csv
+- postgresql15Packages.pg_csv
+- postgresql16Packages.pg_csv
+- postgresqlPackages.pg_csv (postgresql17Packages.pg_csv)
+- postgresql18Packages.pg_csv
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql13Packages.pg_csv
+- postgresql14Packages.pg_csv
+- postgresql15Packages.pg_csv
+- postgresql16Packages.pg_csv
+- postgresqlPackages.pg_csv (postgresql17Packages.pg_csv)
+- postgresql18Packages.pg_csv
