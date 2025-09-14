@@ -1,560 +1,825 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] onetbb: rename from `tbb_2022`
-Date: Sun, 14 Sep 2025 19:06:12 +0000
-Message-ID: <442977.patch.28afe52ccdec@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] treewide: tbb_2022 -> onetbb
+Date: Sun, 14 Sep 2025 19:06:13 +0000
+Message-ID: <442977.patch.42bd6a126f26@nixpkgs.nixlore.dev>
 In-Reply-To: <442977@nixpkgs.nixlore.dev>
 References: <442977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442977/commits/28afe52ccdec366a1afd6e642ecd24cbb39c9294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442977/commits/42bd6a126f26dc242bb5fb1c904d657a2c875584
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the upstream name and there doesn’t seem to be a strong
-reason to keep around multiple versions now.
 ---
- .../on/onetbb/fix-32-bit-powerpc-build.patch  | 38 ++++++++
- .../on/onetbb/fix-libtbbmalloc-dlopen.patch   | 69 ++++++++++++++
- pkgs/by-name/on/onetbb/fix-musl-build.patch   | 24 +++++
- pkgs/by-name/on/onetbb/package.nix            | 92 ++++++++++++++++++
- .../tbb_2022/fix-32-bit-powerpc-build.patch   | 38 --------
- .../tb/tbb_2022/fix-libtbbmalloc-dlopen.patch | 69 --------------
- pkgs/by-name/tb/tbb_2022/fix-musl-build.patch | 24 -----
- pkgs/by-name/tb/tbb_2022/package.nix          | 94 -------------------
- pkgs/top-level/aliases.nix                    |  4 +-
- pkgs/top-level/all-packages.nix               |  1 +
- 10 files changed, 226 insertions(+), 227 deletions(-)
- create mode 100644 pkgs/by-name/on/onetbb/fix-32-bit-powerpc-build.patch
- create mode 100644 pkgs/by-name/on/onetbb/fix-libtbbmalloc-dlopen.patch
- create mode 100644 pkgs/by-name/on/onetbb/fix-musl-build.patch
- create mode 100644 pkgs/by-name/on/onetbb/package.nix
- delete mode 100644 pkgs/by-name/tb/tbb_2022/fix-32-bit-powerpc-build.patch
- delete mode 100644 pkgs/by-name/tb/tbb_2022/fix-libtbbmalloc-dlopen.patch
- delete mode 100644 pkgs/by-name/tb/tbb_2022/fix-musl-build.patch
- delete mode 100644 pkgs/by-name/tb/tbb_2022/package.nix
+ pkgs/applications/misc/prusa-slicer/default.nix      |  7 +++----
+ pkgs/by-name/au/autotier/package.nix                 |  4 ++--
+ pkgs/by-name/ba/bambu-studio/package.nix             |  4 ++--
+ pkgs/by-name/ba/basalt-monado/package.nix            |  4 ++--
+ pkgs/by-name/bl/blender/package.nix                  | 12 +++++-------
+ pkgs/by-name/ca/cabinpkg/package.nix                 |  4 ++--
+ pkgs/by-name/ka/kaminpar/package.nix                 |  4 ++--
+ pkgs/by-name/li/libblake3/package.nix                |  4 ++--
+ pkgs/by-name/li/libloot/package.nix                  |  4 ++--
+ pkgs/by-name/ma/manifold/package.nix                 |  5 ++---
+ pkgs/by-name/mo/mold/package.nix                     |  4 ++--
+ pkgs/by-name/na/naja/package.nix                     |  4 ++--
+ pkgs/by-name/op/openscad-unstable/package.nix        |  4 ++--
+ pkgs/by-name/op/openvino/package.nix                 |  4 ++--
+ pkgs/by-name/or/orca-slicer/package.nix              |  4 ++--
+ pkgs/by-name/os/osrm-backend/package.nix             |  7 ++-----
+ pkgs/by-name/pa/papilo/package.nix                   |  6 +++---
+ pkgs/by-name/pd/pdf4qt/package.nix                   |  4 ++--
+ pkgs/by-name/ro/root/package.nix                     |  4 ++--
+ pkgs/by-name/sa/salmon/package.nix                   |  4 ++--
+ pkgs/by-name/sc/scipopt-papilo/package.nix           |  4 ++--
+ pkgs/by-name/sc/scipopt-scip/package.nix             |  4 ++--
+ pkgs/by-name/su/supercell-wx/package.nix             |  4 ++--
+ pkgs/by-name/ti/tiledb/package.nix                   |  7 +++----
+ pkgs/by-name/to/todds/package.nix                    |  4 ++--
+ pkgs/by-name/ue/ueberzugpp/package.nix               |  4 ++--
+ pkgs/development/libraries/cctag/default.nix         |  4 ++--
+ pkgs/development/python-modules/freud/default.nix    |  4 ++--
+ .../python-modules/manifold3d/default.nix            |  4 ++--
+ pkgs/development/python-modules/scipp/default.nix    |  4 ++--
+ pkgs/top-level/all-packages.nix                      |  4 +---
+ pkgs/top-level/python-packages.nix                   |  4 +---
+ 32 files changed, 68 insertions(+), 80 deletions(-)
 
-diff --git a/pkgs/by-name/on/onetbb/fix-32-bit-powerpc-build.patch b/pkgs/by-name/on/onetbb/fix-32-bit-powerpc-build.patch
-new file mode 100644
-index 000000000000..7cc8216153d0
---- /dev/null
-+++ b/pkgs/by-name/on/onetbb/fix-32-bit-powerpc-build.patch
-@@ -0,0 +1,38 @@
-+From c828ae47b8f4bea7736d2f9d05460e2b529c9d7d Mon Sep 17 00:00:00 2001
-+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-+Date: Fri, 9 Dec 2022 12:36:11 +0100
-+Subject: [PATCH] Add cmake check for libatomic requirement when building with
-+ gcc (#980)
-+
-+Signed-off-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-+---
-+ cmake/compilers/GNU.cmake | 16 ++++++++++++++++
-+ 1 file changed, 16 insertions(+)
-+
-+diff --git a/cmake/compilers/GNU.cmake b/cmake/compilers/GNU.cmake
-+index cd76acfe1e..59f4e6934f 100644
-+--- a/cmake/compilers/GNU.cmake
-++++ b/cmake/compilers/GNU.cmake
-+@@ -44,6 +44,22 @@ if (NOT MINGW)
-+     set(TBB_COMMON_LINK_LIBS dl)
-+ endif()
-+ 
-++# Check whether code with full atomics can be built without libatomic
-++# see: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=81358
-++include(CheckCXXSourceCompiles)
-++check_cxx_source_compiles("#include <atomic>
-++int main() {
-++  std::atomic<uint8_t> w1;
-++  std::atomic<uint16_t> w2;
-++  std::atomic<uint32_t> w4;
-++  std::atomic<uint64_t> w8;
-++  return ++w1 + ++w2 + ++w4 + ++w8;
-++}" TBB_BUILDS_WITHOUT_LIBATOMIC)
-++
-++if(NOT TBB_BUILDS_WITHOUT_LIBATOMIC)
-++   set(TBB_COMMON_LINK_LIBS ${TBB_COMMON_LINK_LIBS} atomic)
-++endif()
-++
-+ # Ignore -Werror set through add_compile_options() or added to CMAKE_CXX_FLAGS if TBB_STRICT is disabled.
-+ if (NOT TBB_STRICT AND COMMAND tbb_remove_compile_flag)
-+     tbb_remove_compile_flag(-Werror)
-diff --git a/pkgs/by-name/on/onetbb/fix-libtbbmalloc-dlopen.patch b/pkgs/by-name/on/onetbb/fix-libtbbmalloc-dlopen.patch
-new file mode 100644
-index 000000000000..e7377b36ef2e
---- /dev/null
-+++ b/pkgs/by-name/on/onetbb/fix-libtbbmalloc-dlopen.patch
-@@ -0,0 +1,69 @@
-+From 791d42ddacad829d19a4f66b77dc9ca410008db9 Mon Sep 17 00:00:00 2001
-+From: Emily <hello@emily.moe>
-+Date: Sat, 13 Sep 2025 03:16:16 +0100
-+Subject: [PATCH] Use `dladdr` to keep `libtbbmalloc` loaded on POSIX
-+
-+This fixes issues that arise when `libtbbmalloc` cannot be loaded by
-+relative path, makes the behaviour consistent with the Windows code
-+path, and eliminates the duplication of `MALLOCLIB_NAME`.
-+---
-+ src/tbbmalloc/tbbmalloc.cpp | 34 +++++++++-------------------------
-+ 1 file changed, 9 insertions(+), 25 deletions(-)
-+
-+diff --git a/src/tbbmalloc/tbbmalloc.cpp b/src/tbbmalloc/tbbmalloc.cpp
-+index b72e03a74f..12d62445aa 100644
-+--- a/src/tbbmalloc/tbbmalloc.cpp
-++++ b/src/tbbmalloc/tbbmalloc.cpp
-+@@ -1,5 +1,5 @@
-+ /*
-+-    Copyright (c) 2005-2023 Intel Corporation
-++    Copyright (c) 2005-2025 Intel Corporation
-+ 
-+     Licensed under the Apache License, Version 2.0 (the "License");
-+     you may not use this file except in compliance with the License.
-+@@ -32,25 +32,6 @@
-+ namespace rml {
-+ namespace internal {
-+ 
-+-#if TBB_USE_DEBUG
-+-#define DEBUG_SUFFIX "_debug"
-+-#else
-+-#define DEBUG_SUFFIX
-+-#endif /* TBB_USE_DEBUG */
-+-
-+-// MALLOCLIB_NAME is the name of the oneTBB memory allocator library.
-+-#if _WIN32||_WIN64
-+-#define MALLOCLIB_NAME "tbbmalloc" DEBUG_SUFFIX ".dll"
-+-#elif __APPLE__
-+-#define MALLOCLIB_NAME "libtbbmalloc" DEBUG_SUFFIX ".2.dylib"
-+-#elif __FreeBSD__ || __NetBSD__ || __OpenBSD__ || __sun || _AIX || __ANDROID__
-+-#define MALLOCLIB_NAME "libtbbmalloc" DEBUG_SUFFIX ".so"
-+-#elif __unix__
-+-#define MALLOCLIB_NAME "libtbbmalloc" DEBUG_SUFFIX  __TBB_STRING(.so.2)
-+-#else
-+-#error Unknown OS
-+-#endif
-+-
-+ void init_tbbmalloc() {
-+ #if __TBB_USE_ITT_NOTIFY
-+     MallocInitializeITT();
-+@@ -92,11 +73,14 @@ struct RegisterProcessShutdownNotification {
-+     RegisterProcessShutdownNotification() {
-+         // prevents unloading, POSIX case
-+ 
-+-        // We need better support for the library pinning
-+-        // when dlopen can't find TBBmalloc library.
-+-        // for example: void *ret = dlopen(MALLOCLIB_NAME, RTLD_NOW);
-+-        // MALLOC_ASSERT(ret, "Allocator can't load itself.");
-+-        dlopen(MALLOCLIB_NAME, RTLD_NOW);
-++        Dl_info dlinfo;
-++        int ret = dladdr((void*)&init_tbbmalloc, &dlinfo);
-++        MALLOC_ASSERT(ret && dlinfo.dli_fname, "Allocator can't find itself.");
-++        tbb::detail::suppress_unused_warning(ret);
-++
-++        void* lib = dlopen(dlinfo.dli_fname, RTLD_NOW);
-++        MALLOC_ASSERT(lib, "Allocator can't load itself.");
-++        tbb::detail::suppress_unused_warning(lib);
-+     }
-+ 
-+     RegisterProcessShutdownNotification(RegisterProcessShutdownNotification&) = delete;
-diff --git a/pkgs/by-name/on/onetbb/fix-musl-build.patch b/pkgs/by-name/on/onetbb/fix-musl-build.patch
-new file mode 100644
-index 000000000000..5a6700a86a24
---- /dev/null
-+++ b/pkgs/by-name/on/onetbb/fix-musl-build.patch
-@@ -0,0 +1,24 @@
-+From 493774eb57f9c424fc8907d137665e687861ad94 Mon Sep 17 00:00:00 2001
-+From: Ismael Luceno <ismael@iodev.co.uk>
-+Date: Fri, 9 Sep 2022 16:18:18 +0200
-+Subject: [PATCH] Fix build against musl libc
-+
-+Probably MALLOC_UNIXLIKE_OVERLOAD_ENABLED only works with glibc, so use
-+__GLIBC__ in addition to __linux__ to define it.
-+---
-+ src/tbbmalloc_proxy/proxy.h | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/tbbmalloc_proxy/proxy.h b/src/tbbmalloc_proxy/proxy.h
-+index 5f0133f9e0..ba1a07c396 100644
-+--- a/src/tbbmalloc_proxy/proxy.h
-++++ b/src/tbbmalloc_proxy/proxy.h
-+@@ -17,7 +17,7 @@
-+ #ifndef _TBB_malloc_proxy_H_
-+ #define _TBB_malloc_proxy_H_
-+ 
-+-#define MALLOC_UNIXLIKE_OVERLOAD_ENABLED __linux__
-++#define MALLOC_UNIXLIKE_OVERLOAD_ENABLED (__linux__ && __GLIBC__)
-+ #define MALLOC_ZONE_OVERLOAD_ENABLED __APPLE__
-+ 
-+ // MALLOC_UNIXLIKE_OVERLOAD_ENABLED depends on MALLOC_CHECK_RECURSION stuff
-diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
-new file mode 100644
-index 000000000000..c9371e4b14c5
---- /dev/null
-+++ b/pkgs/by-name/on/onetbb/package.nix
-@@ -0,0 +1,92 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  ninja,
-+  ctestCheckHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "onetbb";
-+  version = "2022.2.0";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "oneapi-src";
-+    repo = "oneTBB";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ASQPAGm5e4q7imvTVWlmj5ON4fGEao1L5m2C5wF7EhI=";
-+  };
-+
-+  patches = [
-+    # <https://github.com/uxlfoundation/oneTBB/pull/899>
-+    ./fix-musl-build.patch
-+
-+    # <https://github.com/uxlfoundation/oneTBB/pull/987>
-+    ./fix-32-bit-powerpc-build.patch
-+
-+    # Fix an assumption that `libtbbmalloc` can pass a relative path to
-+    # `dlopen(3)` to find itself. This caused mysterious crashes on
-+    # macOS, where we do not use run paths by default.
-+    #
-+    # <https://github.com/uxlfoundation/oneTBB/pull/1849>
-+    ./fix-libtbbmalloc-dlopen.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    ctestCheckHook
-+  ];
-+
-+  doCheck = true;
-+
-+  dontUseNinjaCheck = true;
-+
-+  # The memory leak test fails on static Linux, despite passing on
-+  # dynamic Musl.
-+  disabledTests = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic) [
-+    "test_arena_constraints"
-+  ];
-+
-+  # Disable failing test on musl
-+  # test/conformance/conformance_resumable_tasks.cpp:37:24: error: ‘suspend’ is not a member of ‘tbb::v1::task’; did you mean ‘tbb::detail::r1::suspend’?
-+  postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
-+    substituteInPlace test/CMakeLists.txt \
-+      --replace-fail 'tbb_add_test(SUBDIR conformance NAME conformance_resumable_tasks DEPENDENCIES TBB::tbb)' ""
-+  '';
-+
-+  env = {
-+    # Fix build with modern gcc
-+    # In member function 'void std::__atomic_base<_IntTp>::store(__int_type, std::memory_order) [with _ITp = bool]',
-+    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=stringop-overflow";
-+
-+    # Fix undefined reference errors with version script under LLVM.
-+    NIX_LDFLAGS = lib.optionalString (
-+      stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"
-+    ) "--undefined-version";
-+  };
-+
-+  meta = {
-+    description = "oneAPI Threading Building Blocks";
-+    homepage = "https://uxlfoundation.github.io/oneTBB/";
-+    license = lib.licenses.asl20;
-+    longDescription = ''
-+      oneAPI Threading Building Blocks (oneTBB) is a runtime-based
-+      parallel programming model for C++ code that uses tasks. The
-+      template-based runtime library can help you harness the latent
-+      performance of multi-core processors.
-+    '';
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [
-+      silvanshade
-+      thoughtpolice
-+      tmarkus
-+    ];
-+  };
-+})
-diff --git a/pkgs/by-name/tb/tbb_2022/fix-32-bit-powerpc-build.patch b/pkgs/by-name/tb/tbb_2022/fix-32-bit-powerpc-build.patch
-deleted file mode 100644
-index 7cc8216153d0..000000000000
---- a/pkgs/by-name/tb/tbb_2022/fix-32-bit-powerpc-build.patch
-+++ /dev/null
-@@ -1,38 +0,0 @@
--From c828ae47b8f4bea7736d2f9d05460e2b529c9d7d Mon Sep 17 00:00:00 2001
--From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
--Date: Fri, 9 Dec 2022 12:36:11 +0100
--Subject: [PATCH] Add cmake check for libatomic requirement when building with
-- gcc (#980)
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index dd149014ae99..50909800875a 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -27,7 +27,7 @@
+   opencascade-occt_7_6_1,
+   openvdb,
+   qhull,
+-  tbb_2022,
++  onetbb,
+   wxGTK32,
+   xorg,
+   libbgcode,
+@@ -54,7 +54,6 @@ let
+       hash = "sha256-WNdAYu66ggpSYJ8Kt57yEA4mSTv+Rvzj9Rm1q765HpY=";
+     };
+   });
+-  openvdb_tbb_2022 = openvdb.override { tbb = tbb_2022; };
+   wxGTK-override' = if wxGTK-override == null then wxGTK32 else wxGTK-override;
+   opencascade-override' =
+     if opencascade-override == null then opencascade-occt_7_6_1 else opencascade-override;
+@@ -122,9 +121,9 @@ stdenv.mkDerivation (finalAttrs: {
+     nanosvg-fltk
+     nlopt
+     opencascade-override'
+-    openvdb_tbb_2022
++    openvdb
+     qhull
+-    tbb_2022
++    onetbb
+     wxGTK-override'
+     xorg.libX11
+     libbgcode
+diff --git a/pkgs/by-name/au/autotier/package.nix b/pkgs/by-name/au/autotier/package.nix
+index ffd7a0679cd9..9da9946f4271 100644
+--- a/pkgs/by-name/au/autotier/package.nix
++++ b/pkgs/by-name/au/autotier/package.nix
+@@ -8,7 +8,7 @@
+   boost,
+   fuse3,
+   lib45d,
+-  tbb_2022,
++  onetbb,
+   liburing,
+   installShellFiles,
+ }:
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     boost
+     fuse3
+     lib45d
+-    tbb_2022
++    onetbb
+     liburing
+   ];
+ 
+diff --git a/pkgs/by-name/ba/bambu-studio/package.nix b/pkgs/by-name/ba/bambu-studio/package.nix
+index 4efb631789db..d0fc44e3c8d8 100644
+--- a/pkgs/by-name/ba/bambu-studio/package.nix
++++ b/pkgs/by-name/ba/bambu-studio/package.nix
+@@ -34,7 +34,7 @@
+   opencv,
+   pcre,
+   systemd,
+-  tbb_2022,
++  onetbb,
+   webkitgtk_4_1,
+   wxGTK31,
+   xorg,
+@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
+     opencascade-occt_7_6
+     openvdb
+     pcre
+-    tbb_2022
++    onetbb
+     webkitgtk_4_1
+     wxGTK'
+     xorg.libX11
+diff --git a/pkgs/by-name/ba/basalt-monado/package.nix b/pkgs/by-name/ba/basalt-monado/package.nix
+index 3a1acbf76abc..7abb156858fa 100644
+--- a/pkgs/by-name/ba/basalt-monado/package.nix
++++ b/pkgs/by-name/ba/basalt-monado/package.nix
+@@ -20,7 +20,7 @@
+   opencv,
+   pkg-config,
+   stdenv,
+-  tbb,
++  onetbb,
+   xorg,
+   cudaPackages,
+   enableCuda ? config.cudaSupport,
+@@ -58,7 +58,7 @@ stdenv.mkDerivation {
+     lz4
+     magic-enum
+     opencv.cxxdev
+-    tbb
++    onetbb
+     xorg.libX11
+   ]
+   ++ lib.optionals enableCuda [
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index bc02d8848575..dc4f903ade7f 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -74,7 +74,7 @@
+   spaceNavSupport ? stdenv.hostPlatform.isLinux,
+   sse2neon,
+   stdenv,
+-  tbb_2022,
++  onetbb,
+   vulkan-headers,
+   vulkan-loader,
+   wayland,
+@@ -112,8 +112,6 @@ let
+     tag = "v8.0.0";
+     hash = "sha256-SXkXZHzQH8JOkXypjjxNvT/lUlWZkCuhh6hNCHE7FkY=";
+   };
 -
--Signed-off-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-----
-- cmake/compilers/GNU.cmake | 16 ++++++++++++++++
-- 1 file changed, 16 insertions(+)
--
--diff --git a/cmake/compilers/GNU.cmake b/cmake/compilers/GNU.cmake
--index cd76acfe1e..59f4e6934f 100644
----- a/cmake/compilers/GNU.cmake
--+++ b/cmake/compilers/GNU.cmake
--@@ -44,6 +44,22 @@ if (NOT MINGW)
--     set(TBB_COMMON_LINK_LIBS dl)
-- endif()
-- 
--+# Check whether code with full atomics can be built without libatomic
--+# see: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=81358
--+include(CheckCXXSourceCompiles)
--+check_cxx_source_compiles("#include <atomic>
--+int main() {
--+  std::atomic<uint8_t> w1;
--+  std::atomic<uint16_t> w2;
--+  std::atomic<uint32_t> w4;
--+  std::atomic<uint64_t> w8;
--+  return ++w1 + ++w2 + ++w4 + ++w8;
--+}" TBB_BUILDS_WITHOUT_LIBATOMIC)
--+
--+if(NOT TBB_BUILDS_WITHOUT_LIBATOMIC)
--+   set(TBB_COMMON_LINK_LIBS ${TBB_COMMON_LINK_LIBS} atomic)
--+endif()
--+
-- # Ignore -Werror set through add_compile_options() or added to CMAKE_CXX_FLAGS if TBB_STRICT is disabled.
-- if (NOT TBB_STRICT AND COMMAND tbb_remove_compile_flag)
--     tbb_remove_compile_flag(-Werror)
-diff --git a/pkgs/by-name/tb/tbb_2022/fix-libtbbmalloc-dlopen.patch b/pkgs/by-name/tb/tbb_2022/fix-libtbbmalloc-dlopen.patch
-deleted file mode 100644
-index e7377b36ef2e..000000000000
---- a/pkgs/by-name/tb/tbb_2022/fix-libtbbmalloc-dlopen.patch
-+++ /dev/null
-@@ -1,69 +0,0 @@
--From 791d42ddacad829d19a4f66b77dc9ca410008db9 Mon Sep 17 00:00:00 2001
--From: Emily <hello@emily.moe>
--Date: Sat, 13 Sep 2025 03:16:16 +0100
--Subject: [PATCH] Use `dladdr` to keep `libtbbmalloc` loaded on POSIX
--
--This fixes issues that arise when `libtbbmalloc` cannot be loaded by
--relative path, makes the behaviour consistent with the Windows code
--path, and eliminates the duplication of `MALLOCLIB_NAME`.
-----
-- src/tbbmalloc/tbbmalloc.cpp | 34 +++++++++-------------------------
-- 1 file changed, 9 insertions(+), 25 deletions(-)
--
--diff --git a/src/tbbmalloc/tbbmalloc.cpp b/src/tbbmalloc/tbbmalloc.cpp
--index b72e03a74f..12d62445aa 100644
----- a/src/tbbmalloc/tbbmalloc.cpp
--+++ b/src/tbbmalloc/tbbmalloc.cpp
--@@ -1,5 +1,5 @@
-- /*
---    Copyright (c) 2005-2023 Intel Corporation
--+    Copyright (c) 2005-2025 Intel Corporation
-- 
--     Licensed under the Apache License, Version 2.0 (the "License");
--     you may not use this file except in compliance with the License.
--@@ -32,25 +32,6 @@
-- namespace rml {
-- namespace internal {
-- 
---#if TBB_USE_DEBUG
---#define DEBUG_SUFFIX "_debug"
---#else
---#define DEBUG_SUFFIX
---#endif /* TBB_USE_DEBUG */
---
---// MALLOCLIB_NAME is the name of the oneTBB memory allocator library.
---#if _WIN32||_WIN64
---#define MALLOCLIB_NAME "tbbmalloc" DEBUG_SUFFIX ".dll"
---#elif __APPLE__
---#define MALLOCLIB_NAME "libtbbmalloc" DEBUG_SUFFIX ".2.dylib"
---#elif __FreeBSD__ || __NetBSD__ || __OpenBSD__ || __sun || _AIX || __ANDROID__
---#define MALLOCLIB_NAME "libtbbmalloc" DEBUG_SUFFIX ".so"
---#elif __unix__
---#define MALLOCLIB_NAME "libtbbmalloc" DEBUG_SUFFIX  __TBB_STRING(.so.2)
---#else
---#error Unknown OS
---#endif
---
-- void init_tbbmalloc() {
-- #if __TBB_USE_ITT_NOTIFY
--     MallocInitializeITT();
--@@ -92,11 +73,14 @@ struct RegisterProcessShutdownNotification {
--     RegisterProcessShutdownNotification() {
--         // prevents unloading, POSIX case
-- 
---        // We need better support for the library pinning
---        // when dlopen can't find TBBmalloc library.
---        // for example: void *ret = dlopen(MALLOCLIB_NAME, RTLD_NOW);
---        // MALLOC_ASSERT(ret, "Allocator can't load itself.");
---        dlopen(MALLOCLIB_NAME, RTLD_NOW);
--+        Dl_info dlinfo;
--+        int ret = dladdr((void*)&init_tbbmalloc, &dlinfo);
--+        MALLOC_ASSERT(ret && dlinfo.dli_fname, "Allocator can't find itself.");
--+        tbb::detail::suppress_unused_warning(ret);
--+
--+        void* lib = dlopen(dlinfo.dli_fname, RTLD_NOW);
--+        MALLOC_ASSERT(lib, "Allocator can't load itself.");
--+        tbb::detail::suppress_unused_warning(lib);
--     }
-- 
--     RegisterProcessShutdownNotification(RegisterProcessShutdownNotification&) = delete;
-diff --git a/pkgs/by-name/tb/tbb_2022/fix-musl-build.patch b/pkgs/by-name/tb/tbb_2022/fix-musl-build.patch
-deleted file mode 100644
-index 5a6700a86a24..000000000000
---- a/pkgs/by-name/tb/tbb_2022/fix-musl-build.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--From 493774eb57f9c424fc8907d137665e687861ad94 Mon Sep 17 00:00:00 2001
--From: Ismael Luceno <ismael@iodev.co.uk>
--Date: Fri, 9 Sep 2022 16:18:18 +0200
--Subject: [PATCH] Fix build against musl libc
--
--Probably MALLOC_UNIXLIKE_OVERLOAD_ENABLED only works with glibc, so use
--__GLIBC__ in addition to __linux__ to define it.
-----
-- src/tbbmalloc_proxy/proxy.h | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/src/tbbmalloc_proxy/proxy.h b/src/tbbmalloc_proxy/proxy.h
--index 5f0133f9e0..ba1a07c396 100644
----- a/src/tbbmalloc_proxy/proxy.h
--+++ b/src/tbbmalloc_proxy/proxy.h
--@@ -17,7 +17,7 @@
-- #ifndef _TBB_malloc_proxy_H_
-- #define _TBB_malloc_proxy_H_
-- 
---#define MALLOC_UNIXLIKE_OVERLOAD_ENABLED __linux__
--+#define MALLOC_UNIXLIKE_OVERLOAD_ENABLED (__linux__ && __GLIBC__)
-- #define MALLOC_ZONE_OVERLOAD_ENABLED __APPLE__
-- 
-- // MALLOC_UNIXLIKE_OVERLOAD_ENABLED depends on MALLOC_CHECK_RECURSION stuff
-diff --git a/pkgs/by-name/tb/tbb_2022/package.nix b/pkgs/by-name/tb/tbb_2022/package.nix
-deleted file mode 100644
-index 807ca45e9038..000000000000
---- a/pkgs/by-name/tb/tbb_2022/package.nix
-+++ /dev/null
-@@ -1,94 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  ninja,
--  ctestCheckHook,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "tbb";
--  version = "2022.2.0";
--
--  outputs = [
--    "out"
--    "dev"
--  ];
--
--  src = fetchFromGitHub {
--    owner = "oneapi-src";
--    repo = "oneTBB";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-ASQPAGm5e4q7imvTVWlmj5ON4fGEao1L5m2C5wF7EhI=";
--  };
--
--  patches = [
--    # <https://github.com/uxlfoundation/oneTBB/pull/899>
--    ./fix-musl-build.patch
--
--    # <https://github.com/uxlfoundation/oneTBB/pull/987>
--    ./fix-32-bit-powerpc-build.patch
--
--    # Fix an assumption that `libtbbmalloc` can pass a relative path to
--    # `dlopen(3)` to find itself. This caused mysterious crashes on
--    # macOS, where we do not use run paths by default.
--    #
--    # <https://github.com/uxlfoundation/oneTBB/pull/1849>
--    ./fix-libtbbmalloc-dlopen.patch
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    ninja
--    ctestCheckHook
--  ];
--
--  doCheck = true;
--
--  dontUseNinjaCheck = true;
--
--  # The memory leak test fails on static Linux, despite passing on
--  # dynamic Musl.
--  disabledTests = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic) [
--    "test_arena_constraints"
--  ];
--
--  # Disable failing test on musl
--  # test/conformance/conformance_resumable_tasks.cpp:37:24: error: ‘suspend’ is not a member of ‘tbb::v1::task’; did you mean ‘tbb::detail::r1::suspend’?
--  postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
--    substituteInPlace test/CMakeLists.txt \
--      --replace-fail 'tbb_add_test(SUBDIR conformance NAME conformance_resumable_tasks DEPENDENCIES TBB::tbb)' ""
--  '';
--
--  env = {
--    # Fix build with modern gcc
--    # In member function 'void std::__atomic_base<_IntTp>::store(__int_type, std::memory_order) [with _ITp = bool]',
--    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=stringop-overflow";
--
--    # Fix undefined reference errors with version script under LLVM.
--    NIX_LDFLAGS = lib.optionalString (
--      stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"
--    ) "--undefined-version";
--  };
--
--  meta = {
--    description = "Intel Thread Building Blocks C++ Library";
--    homepage = "http://threadingbuildingblocks.org/";
--    license = lib.licenses.asl20;
--    longDescription = ''
--      Intel Threading Building Blocks offers a rich and complete approach to
--      expressing parallelism in a C++ program. It is a library that helps you
--      take advantage of multi-core processor performance without having to be a
--      threading expert. Intel TBB is not just a threads-replacement library. It
--      represents a higher-level, task-based parallelism that abstracts platform
--      details and threading mechanisms for scalability and performance.
--    '';
--    platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [
--      silvanshade
--      thoughtpolice
--      tmarkus
--    ];
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ad3a96c2543f..b4d7e9724230 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2384,8 +2384,8 @@ mapAliases {
-   taplo-lsp = taplo; # Added 2022-07-30
-   targetcli = targetcli-fb; # Added 2025-03-14
-   taro = taproot-assets; # Added 2023-07-04
--  tbb_2020 = throw "tbb_2020 has been removed because it is unmaintained upstream and had no remaining users; use tbb_2022"; # Added 2025-09-14
--  tbb_2021 = throw "tbb_2021 has been removed because it is unmaintained upstream and had no remaining users; use tbb_2022"; # Added 2025-09-13
-+  tbb_2020 = throw "tbb_2020 has been removed because it is unmaintained upstream and had no remaining users; use onetbb"; # Added 2025-09-14
-+  tbb_2021 = throw "tbb_2021 has been removed because it is unmaintained upstream and had no remaining users; use onetbb"; # Added 2025-09-13
-   tcl-fcgi = tclPackages.tcl-fcgi; # Added 2024-10-02
-   tclcurl = tclPackages.tclcurl; # Added 2024-10-02
-   tcllib = tclPackages.tcllib; # Added 2024-10-02
+-  tbb = tbb_2022;
+ in
+ 
+ stdenv'.mkDerivation (finalAttrs: {
+@@ -262,20 +260,20 @@ stdenv'.mkDerivation (finalAttrs: {
+     openexr
+     openimageio
+     openjpeg
+-    (openpgl.override { inherit tbb; })
++    openpgl
+     (opensubdiv.override { inherit cudaSupport; })
+-    (openvdb.override { inherit tbb; })
++    openvdb
+     potrace
+     pugixml
+     python3
+     python3Packages.materialx
+-    tbb
++    onetbb
+     zlib
+     zstd
+   ]
+   ++ lib.optional embreeSupport embree
+   ++ lib.optional hipSupport rocmPackages.clr
+-  ++ lib.optional openImageDenoiseSupport (openimagedenoise.override { inherit cudaSupport tbb; })
++  ++ lib.optional openImageDenoiseSupport (openimagedenoise.override { inherit cudaSupport; })
+   ++ (
+     if (!stdenv.hostPlatform.isDarwin) then
+       [
+diff --git a/pkgs/by-name/ca/cabinpkg/package.nix b/pkgs/by-name/ca/cabinpkg/package.nix
+index d8144db6aa42..2672addf2fff 100644
+--- a/pkgs/by-name/ca/cabinpkg/package.nix
++++ b/pkgs/by-name/ca/cabinpkg/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  tbb_2022,
++  onetbb,
+   libgit2,
+   curl,
+   fmt,
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libgit2
+     fmt
+-    tbb_2022
++    onetbb
+     nlohmann_json
+     curl
+   ];
+diff --git a/pkgs/by-name/ka/kaminpar/package.nix b/pkgs/by-name/ka/kaminpar/package.nix
+index 9b9cfac2a474..b93eea19c8db 100644
+--- a/pkgs/by-name/ka/kaminpar/package.nix
++++ b/pkgs/by-name/ka/kaminpar/package.nix
+@@ -7,7 +7,7 @@
+   numactl,
+   mpi,
+   sparsehash,
+-  tbb_2022,
++  onetbb,
+   gtest,
+   mpiCheckPhaseHook,
+ }:
+@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+   propagatedBuildInputs = [
+     mpi
+     sparsehash
+-    tbb_2022
++    onetbb
+   ];
+ 
+   cmakeFlags = [
+diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
+index ada016a4383e..e9aa97718628 100644
+--- a/pkgs/by-name/li/libblake3/package.nix
++++ b/pkgs/by-name/li/libblake3/package.nix
+@@ -4,7 +4,7 @@
+   cmake,
+   fetchFromGitHub,
+   fetchpatch,
+-  tbb_2022,
++  onetbb,
+ 
+   useTBB ? true,
+ }:
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ cmake ];
+ 
+   propagatedBuildInputs = lib.optionals useTBB [
+-    tbb_2022
++    onetbb
+   ];
+ 
+   cmakeFlags = [
+diff --git a/pkgs/by-name/li/libloot/package.nix b/pkgs/by-name/li/libloot/package.nix
+index 75d6d2a2a974..8b3f32765824 100644
+--- a/pkgs/by-name/li/libloot/package.nix
++++ b/pkgs/by-name/li/libloot/package.nix
+@@ -18,7 +18,7 @@
+   gtest,
+   icu,
+   spdlog,
+-  tbb_2022,
++  onetbb,
+   yaml-cpp,
+ }:
+ 
+@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtest
+     icu
+     spdlog
+-    tbb_2022
++    onetbb
+ 
+     finalAttrs.passthru.yaml-cpp # has merge-key support
+     finalAttrs.passthru.libloadorder
+diff --git a/pkgs/by-name/ma/manifold/package.nix b/pkgs/by-name/ma/manifold/package.nix
+index 10a3dd62ae49..78a0e727b881 100644
+--- a/pkgs/by-name/ma/manifold/package.nix
++++ b/pkgs/by-name/ma/manifold/package.nix
+@@ -6,7 +6,7 @@
+   clipper2,
+   gtest,
+   glm,
+-  tbb_2022,
++  onetbb,
+   python3Packages,
+ }:
+ 
+@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     gtest
+     glm
+-    tbb_2022
++    onetbb
+   ];
+ 
+   propagatedBuildInputs = [ clipper2 ];
+@@ -48,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    tbb = tbb_2022;
+     tests = {
+       python = python3Packages.manifold3d;
+     };
+diff --git a/pkgs/by-name/mo/mold/package.nix b/pkgs/by-name/mo/mold/package.nix
+index ebba33550537..19d73b4ac2f2 100644
+--- a/pkgs/by-name/mo/mold/package.nix
++++ b/pkgs/by-name/mo/mold/package.nix
+@@ -7,7 +7,7 @@
+   cmake,
+   mimalloc,
+   ninja,
+-  tbb_2022,
++  onetbb,
+   zlib,
+   zstd,
+ 
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    tbb_2022
++    onetbb
+     zlib
+     zstd
+   ]
+diff --git a/pkgs/by-name/na/naja/package.nix b/pkgs/by-name/na/naja/package.nix
+index 9dcf95e28752..b804f38bec7f 100644
+--- a/pkgs/by-name/na/naja/package.nix
++++ b/pkgs/by-name/na/naja/package.nix
+@@ -11,7 +11,7 @@
+   pkg-config,
+   python3,
+   sphinx,
+-  tbb_2022,
++  onetbb,
+   buildPackages,
+   nix-update-script,
+ }:
+@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     boost
+     capnproto # cmake modules
+     flex # include dir
+-    tbb_2022
++    onetbb
+     python3
+   ];
+ 
+diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+index 95a5bdc79609..b5d73abc4b0e 100644
+--- a/pkgs/by-name/op/openscad-unstable/package.nix
++++ b/pkgs/by-name/op/openscad-unstable/package.nix
+@@ -34,7 +34,7 @@
+   mesa,
+   mpfr,
+   python3,
+-  tbb_2022,
++  onetbb,
+   wayland,
+   wayland-protocols,
+   wrapGAppsHook3,
+@@ -79,7 +79,7 @@ clangStdenv.mkDerivation rec {
+     [
+       clipper2
+       glm
+-      tbb_2022
++      onetbb
+       mimalloc
+       boost
+       cairo
+diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
+index f8225cec2b56..d19e3d72c4aa 100644
+--- a/pkgs/by-name/op/openvino/package.nix
++++ b/pkgs/by-name/op/openvino/package.nix
+@@ -28,7 +28,7 @@
+   protobuf,
+   pugixml,
+   snappy,
+-  tbb_2022,
++  onetbb,
+   cudaPackages,
+ }:
+ 
+@@ -156,7 +156,7 @@ stdenv.mkDerivation rec {
+     opencv
+     pugixml
+     snappy
+-    tbb_2022
++    onetbb
+   ]
+   ++ lib.optionals cudaSupport [
+     cudaPackages.cuda_cudart
+diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+index b8c2e79c6b3e..6c6a7d80af1f 100644
+--- a/pkgs/by-name/or/orca-slicer/package.nix
++++ b/pkgs/by-name/or/orca-slicer/package.nix
+@@ -34,7 +34,7 @@
+   opencv,
+   pcre,
+   systemd,
+-  tbb_2022,
++  onetbb,
+   webkitgtk_4_1,
+   wxGTK31,
+   xorg,
+@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+     opencascade-occt_7_6
+     openvdb
+     pcre
+-    tbb_2022
++    onetbb
+     webkitgtk_4_1
+     wxGTK'
+     xorg.libX11
+diff --git a/pkgs/by-name/os/osrm-backend/package.nix b/pkgs/by-name/os/osrm-backend/package.nix
+index db8e0cba01d8..f3b57201f121 100644
+--- a/pkgs/by-name/os/osrm-backend/package.nix
++++ b/pkgs/by-name/os/osrm-backend/package.nix
+@@ -10,14 +10,11 @@
+   boost,
+   lua,
+   luabind,
+-  tbb_2022,
++  onetbb,
+   expat,
+   nixosTests,
+ }:
+ 
+-let
+-  tbb = tbb_2022;
+-in
+ stdenv.mkDerivation rec {
+   pname = "osrm-backend";
+   version = "6.0.0";
+@@ -41,7 +38,7 @@ stdenv.mkDerivation rec {
+     boost
+     lua
+     luabind
+-    tbb
++    onetbb
+     expat
+   ];
+ 
+diff --git a/pkgs/by-name/pa/papilo/package.nix b/pkgs/by-name/pa/papilo/package.nix
+index 1bb3efa814f7..0aac8f0dade3 100644
+--- a/pkgs/by-name/pa/papilo/package.nix
++++ b/pkgs/by-name/pa/papilo/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   boost,
+-  tbb_2022,
++  onetbb,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -39,10 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     boost
+     cmake
+-    tbb_2022
++    onetbb
+   ];
+ 
+-  propagatedBuildInputs = [ tbb_2022 ];
++  propagatedBuildInputs = [ onetbb ];
+ 
+   strictDeps = true;
+ 
+diff --git a/pkgs/by-name/pd/pdf4qt/package.nix b/pkgs/by-name/pd/pdf4qt/package.nix
+index 94b114e535bf..62408e84b2c8 100644
+--- a/pkgs/by-name/pd/pdf4qt/package.nix
++++ b/pkgs/by-name/pd/pdf4qt/package.nix
+@@ -8,7 +8,7 @@
+   qt6,
+   wrapGAppsHook3,
+   openjpeg,
+-  tbb_2022,
++  onetbb,
+   blend2d,
+ }:
+ 
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6.qtspeech
+     lcms
+     openjpeg
+-    tbb_2022
++    onetbb
+     blend2d
+   ];
+ 
+diff --git a/pkgs/by-name/ro/root/package.nix b/pkgs/by-name/ro/root/package.nix
+index ff21f8608b7a..c432784847e3 100644
+--- a/pkgs/by-name/ro/root/package.nix
++++ b/pkgs/by-name/ro/root/package.nix
+@@ -46,7 +46,7 @@
+   patchRcPathCsh,
+   patchRcPathFish,
+   patchRcPathPosix,
+-  tbb_2022,
++  onetbb,
+   xrootd,
+ }:
+ 
+@@ -106,7 +106,7 @@ stdenv.mkDerivation rec {
+     patchRcPathPosix
+     pcre2
+     python3
+-    tbb_2022
++    onetbb
+     xrootd
+     xxHash
+     xz
+diff --git a/pkgs/by-name/sa/salmon/package.nix b/pkgs/by-name/sa/salmon/package.nix
+index 8cc252a4ba82..dd728d3d1e10 100644
+--- a/pkgs/by-name/sa/salmon/package.nix
++++ b/pkgs/by-name/sa/salmon/package.nix
+@@ -13,7 +13,7 @@
+   libiconv,
+   libstaden-read,
+   pkg-config,
+-  tbb_2022,
++  onetbb,
+   xz,
+   zlib,
+ }:
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     jemalloc
+     libgff
+     libstaden-read
+-    tbb_2022
++    onetbb
+     xz
+     zlib
+   ]
+diff --git a/pkgs/by-name/sc/scipopt-papilo/package.nix b/pkgs/by-name/sc/scipopt-papilo/package.nix
+index 71c1daf2189a..ef557c5904e8 100644
+--- a/pkgs/by-name/sc/scipopt-papilo/package.nix
++++ b/pkgs/by-name/sc/scipopt-papilo/package.nix
+@@ -6,7 +6,7 @@
+   boost,
+   blas,
+   gmp,
+-  tbb_2022,
++  onetbb,
+   gfortran,
+ }:
+ 
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     gmp
+     gfortran
+     boost
+-    tbb_2022
++    onetbb
+   ];
+ 
+   cmakeFlags = [
+diff --git a/pkgs/by-name/sc/scipopt-scip/package.nix b/pkgs/by-name/sc/scipopt-scip/package.nix
+index 0665343dd089..dd09c6713d75 100644
+--- a/pkgs/by-name/sc/scipopt-scip/package.nix
++++ b/pkgs/by-name/sc/scipopt-scip/package.nix
+@@ -11,7 +11,7 @@
+   scipopt-papilo,
+   scipopt-zimpl,
+   ipopt,
+-  tbb_2022,
++  onetbb,
+   boost,
+   gfortran,
+   criterion,
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     gmp
+     readline
+     zlib
+-    tbb_2022
++    onetbb
+     boost
+     gfortran
+     criterion
+diff --git a/pkgs/by-name/su/supercell-wx/package.nix b/pkgs/by-name/su/supercell-wx/package.nix
+index 2a6c1aa148f6..8bddcb3a20b1 100644
+--- a/pkgs/by-name/su/supercell-wx/package.nix
++++ b/pkgs/by-name/su/supercell-wx/package.nix
+@@ -24,7 +24,7 @@
+   gtest,
+   glm,
+   qt6,
+-  tbb_2022,
++  onetbb,
+   tracy,
+   replaceVars,
+   python3,
+@@ -130,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
+     aws-sdk-cpp
+     howard-hinnant-date
+     boost
+-    tbb_2022
++    onetbb
+     glew
+     geos
+     spdlog
+diff --git a/pkgs/by-name/ti/tiledb/package.nix b/pkgs/by-name/ti/tiledb/package.nix
+index 84acdafc39b7..1286d54fb83a 100644
+--- a/pkgs/by-name/ti/tiledb/package.nix
++++ b/pkgs/by-name/ti/tiledb/package.nix
+@@ -9,7 +9,7 @@
+   bzip2,
+   zstd,
+   spdlog,
+-  tbb_2022,
++  onetbb,
+   openssl,
+   boost,
+   libpqxx,
+@@ -35,7 +35,6 @@ let
+     cp -r ${rapidcheck.dev}/* $out
+   '';
+   catch2 = catch2_3;
+-  tbb = tbb_2022;
+ in
+ stdenv.mkDerivation rec {
+   pname = "tiledb";
+@@ -100,7 +99,7 @@ stdenv.mkDerivation rec {
+     bzip2
+     zstd
+     spdlog
+-    tbb
++    onetbb
+     openssl
+     boost
+     libpqxx
+@@ -135,7 +134,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    install_name_tool -add_rpath ${tbb}/lib $out/lib/libtiledb.dylib
++    install_name_tool -add_rpath ${onetbb}/lib $out/lib/libtiledb.dylib
+   '';
+ 
+   meta = {
+diff --git a/pkgs/by-name/to/todds/package.nix b/pkgs/by-name/to/todds/package.nix
+index 9712ba56802e..e77fec6f4e25 100644
+--- a/pkgs/by-name/to/todds/package.nix
++++ b/pkgs/by-name/to/todds/package.nix
+@@ -9,7 +9,7 @@
+   fmt,
+   hyperscan,
+   opencv,
+-  tbb_2022,
++  onetbb,
+   fetchFromGitHub,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     fmt
+     hyperscan
+     opencv
+-    tbb_2022
++    onetbb
+   ];
+ 
+   strictDeps = true;
+diff --git a/pkgs/by-name/ue/ueberzugpp/package.nix b/pkgs/by-name/ue/ueberzugpp/package.nix
+index 419f16eb7c4d..20e6377951ab 100644
+--- a/pkgs/by-name/ue/ueberzugpp/package.nix
++++ b/pkgs/by-name/ue/ueberzugpp/package.nix
+@@ -7,7 +7,7 @@
+   openssl,
+   zeromq,
+   cppzmq,
+-  tbb_2022,
++  onetbb,
+   spdlog,
+   libsodium,
+   fmt,
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+     openssl
+     zeromq
+     cppzmq
+-    tbb_2022
++    onetbb
+     spdlog
+     libsodium
+     fmt
+diff --git a/pkgs/development/libraries/cctag/default.nix b/pkgs/development/libraries/cctag/default.nix
+index 28a8bb3c3dc9..ae88847878cf 100644
+--- a/pkgs/development/libraries/cctag/default.nix
++++ b/pkgs/development/libraries/cctag/default.nix
+@@ -7,7 +7,7 @@
+   boost,
+   eigen,
+   opencv,
+-  tbb,
++  onetbb,
+ 
+   avx2Support ? stdenv.hostPlatform.avx2Support,
+ }:
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    tbb
++    onetbb
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/development/python-modules/freud/default.nix b/pkgs/development/python-modules/freud/default.nix
+index 3735dab43ff8..c296049807e5 100644
+--- a/pkgs/development/python-modules/freud/default.nix
++++ b/pkgs/development/python-modules/freud/default.nix
+@@ -13,7 +13,7 @@
+   ninja,
+ 
+   # buildInputs
+-  tbb_2022,
++  onetbb,
+   nanobind,
+ 
+   # dependencies
+@@ -65,7 +65,7 @@ buildPythonPackage rec {
+   ];
+   dontUseCmakeConfigure = true;
+   buildInputs = [
+-    tbb_2022
++    onetbb
+     nanobind
+   ];
+ 
+diff --git a/pkgs/development/python-modules/manifold3d/default.nix b/pkgs/development/python-modules/manifold3d/default.nix
+index e4f95df9e637..b82afd353695 100644
+--- a/pkgs/development/python-modules/manifold3d/default.nix
++++ b/pkgs/development/python-modules/manifold3d/default.nix
+@@ -11,7 +11,7 @@
+   pkg-config,
+   numpy,
+   clipper2,
+-  tbb,
++  onetbb,
+   pytestCheckHook,
+   trimesh,
+ }:
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   ];
+ 
+   buildInputs = [
+-    tbb
++    onetbb
+     clipper2
+   ];
+ 
+diff --git a/pkgs/development/python-modules/scipp/default.nix b/pkgs/development/python-modules/scipp/default.nix
+index 6c8d28ea2a4f..d307007fd9f0 100644
+--- a/pkgs/development/python-modules/scipp/default.nix
++++ b/pkgs/development/python-modules/scipp/default.nix
+@@ -22,7 +22,7 @@
+   eigen,
+   gtest,
+   pybind11,
+-  tbb_2022,
++  onetbb,
+ 
+   # tests
+   pytestCheckHook,
+@@ -75,7 +75,7 @@ buildPythonPackage rec {
+     gtest
+     pybind11
+     units-llnl.passthru.top-level
+-    tbb_2022
++    onetbb
+   ];
+ 
+   nativeCheckInputs = [
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d80c539011b8..67d7e3751a4e 100644
+index 67d7e3751a4e..593d7ad77a08 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5630,6 +5630,7 @@ with pkgs;
+@@ -283,7 +283,6 @@ with pkgs;
+   cve = with python3Packages; toPythonApplication cvelib;
+ 
+   basalt-monado = callPackage ../by-name/ba/basalt-monado/package.nix {
+-    tbb = tbb_2022;
+     cereal = cereal_1_3_2;
+     opencv = opencv.override { enableGtk3 = true; };
+   };
+@@ -5629,7 +5628,7 @@ with pkgs;
+ 
    swi-prolog-gui = swi-prolog.override { withGui = true; };
  
-   tbb = tbb_2022;
-+  tbb_2022 = onetbb;
+-  tbb = tbb_2022;
++  tbb = onetbb;
+   tbb_2022 = onetbb;
  
    teyjus = callPackage ../development/compilers/teyjus {
-     inherit (ocaml-ng.ocamlPackages_4_14) buildDunePackage;
+@@ -7277,7 +7276,6 @@ with pkgs;
+ 
+   cctag = callPackage ../development/libraries/cctag {
+     stdenv = clangStdenv;
+-    tbb = tbb_2022;
+   };
+ 
+   ceedling = callPackage ../development/tools/ceedling { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0731479650c8..4aed0974783c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8958,9 +8958,7 @@ self: super: with self; {
+     callPackage ../development/python-modules/marionette-harness/manifestparser.nix
+       { };
+ 
+-  manifold3d = callPackage ../development/python-modules/manifold3d {
+-    inherit (pkgs.manifold.passthru) tbb;
+-  };
++  manifold3d = callPackage ../development/python-modules/manifold3d { };
+ 
+   manim = callPackage ../development/python-modules/manim { };
+ 
