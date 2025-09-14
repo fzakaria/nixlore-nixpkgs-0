@@ -1,121 +1,126 @@
 From: "S0AndS0" <strangerthanbland@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] prettier-plugin-pug: init at 3.4.2
-Date: Sun, 14 Sep 2025 16:36:27 +0000
-Message-ID: <442943.patch.c91c3328912a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] prettier-plugin-ruby: init at 4.0.4
+Date: Sun, 14 Sep 2025 16:36:28 +0000
+Message-ID: <442943.patch.f3b620911aa5@nixpkgs.nixlore.dev>
 In-Reply-To: <442943@nixpkgs.nixlore.dev>
 References: <442943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442943/commits/c91c3328912a43e7b9de04b17c45a13f67d2e725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442943/commits/f3b620911aa5cc9c94da326e115bbef9b99b966f
 X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prettier/plugins/default.nix  | 10 +++
- .../plugins/prettier/plugin-pug/default.nix   | 69 +++++++++++++++++++
- 2 files changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/pr/prettier/plugins/prettier/plugin-pug/default.nix
+ pkgs/by-name/pr/prettier/plugins/default.nix  | 15 ++++
+ .../plugins/prettier/plugin-ruby/default.nix  | 69 +++++++++++++++++++
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prettier/plugins/prettier/plugin-ruby/default.nix
 
 diff --git a/pkgs/by-name/pr/prettier/plugins/default.nix b/pkgs/by-name/pr/prettier/plugins/default.nix
-index 382f050f67fe..33d1f696e056 100644
+index 33d1f696e056..bf1d8ae1986a 100644
 --- a/pkgs/by-name/pr/prettier/plugins/default.nix
 +++ b/pkgs/by-name/pr/prettier/plugins/default.nix
-@@ -2,6 +2,7 @@
+@@ -1,6 +1,7 @@
+ {
    fetchFromGitHub,
    fetchYarnDeps,
++  gems,
    nodejs,
-+  pnpm_9,
+   pnpm_9,
    stdenv,
-   yarnBuildHook,
-   yarnConfigHook,
-@@ -20,4 +21,13 @@
-       yarnInstallHook
+@@ -30,4 +31,18 @@
+       pnpm_9
        ;
    };
 +
-+  prettier-plugin-pug = import ./prettier/plugin-pug {
++  ## Prettier: failed to parse buffer
++  prettier-plugin-ruby = import ./prettier/plugin-ruby {
 +    inherit
 +      fetchFromGitHub
++      fetchYarnDeps
++      gems
 +      nodejs
 +      stdenv
-+      pnpm_9
++      yarnBuildHook
++      yarnConfigHook
++      yarnInstallHook
 +      ;
 +  };
  }
-diff --git a/pkgs/by-name/pr/prettier/plugins/prettier/plugin-pug/default.nix b/pkgs/by-name/pr/prettier/plugins/prettier/plugin-pug/default.nix
+diff --git a/pkgs/by-name/pr/prettier/plugins/prettier/plugin-ruby/default.nix b/pkgs/by-name/pr/prettier/plugins/prettier/plugin-ruby/default.nix
 new file mode 100644
-index 000000000000..8ed952e40def
+index 000000000000..0fe49dc2f7f0
 --- /dev/null
-+++ b/pkgs/by-name/pr/prettier/plugins/prettier/plugin-pug/default.nix
++++ b/pkgs/by-name/pr/prettier/plugins/prettier/plugin-ruby/default.nix
 @@ -0,0 +1,69 @@
 +/**
 +  ## Attributions
 +
-+  - https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm
-+  - https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm-fetcherVersion
++  - https://nixos.wiki/wiki/Packaging/Ruby
++  - https://github.com/NixOS/nixpkgs/blob/711f1d946e67ccf0e2191d85a1c0d0dcfb5df704/doc/languages-frameworks/ruby.section.md
 +*/
 +{
 +  fetchFromGitHub,
++  fetchYarnDeps,
++  gems,
 +  nodejs,
-+  pnpm_9,
 +  stdenv,
++  yarnBuildHook,
++  yarnConfigHook,
++  yarnInstallHook,
 +  ...
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "prettier-plugin-pug";
-+  packageName = "@prettier/plugin-pug";
-+  version = "3.4.2";
++  pname = "prettier-plugin-ruby";
++  packageName = "@prettier/plugin-ruby";
++  version = "4.0.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "prettier";
-+    repo = "plugin-pug";
-+    tag = finalAttrs.version;
-+    hash = "sha256-4CsKMj8Xnq+dlGzLAG2hV8jTCMYBYhaV/uoKAfztSGs=";
++    repo = "plugin-ruby";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-gEgs2L7q6WX/Cwtf4hsFzKZeJs2oXBckfQxINq2/Ahg=";
 +  };
 +
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm_9.configHook
-+    pnpm_9
-+  ];
-+
-+  pnpmDeps = pnpm_9.fetchDeps {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      ;
-+    pnpm = pnpm_9;
-+    fetcherVersion = 2;
-+    hash = "sha256-4IS2dvcODzeakx8ezIQkoz6PLEP8Sm4OFz0EWQ0jXoA=";
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = finalAttrs.src + "/yarn.lock";
++    hash = "sha256-KG6LwkBN3Ao85mIt244SNzOsLNxYM/g9meWJ5AknHis=";
 +  };
++
++  yarnKeepDevDeps = true;
 +
 +  buildPhase = ''
 +    runHook preBuild
 +
-+    pnpm build:code
++    ## Note: source code is raw/vanilla Oracle™ JavaScript® and Ruby so no build needed
 +
 +    runHook postBuild
 +  '';
 +
 +  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    cp -r ./node_modules ./dist ./package.json $out/
-+
-+    runHook postInstall
++    cp -r . $out
 +  '';
 +
-+  doCheck = false;
-+  doInstallCheck = false;
++  nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    yarnInstallHook
++    nodejs
++  ];
++
++  buildInputs = with gems; [
++    prettier_print
++    syntax_tree
++    syntax_tree-haml
++    syntax_tree-rbs
++  ];
 +
 +  meta = {
-+    description = "Prettier Pug Plugin";
-+    homepage = "https://github.com/prettier/plugin-pug";
++    description = "Prettier Ruby Plugin";
++    homepage = "https://github.com/prettier/prettier-ruby#readme";
 +    license = "MIT";
 +  };
 +})
