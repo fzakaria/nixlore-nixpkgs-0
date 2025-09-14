@@ -1,46 +1,55 @@
-From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oauth2-proxy: fix nginx variables
-Date: Sun, 14 Sep 2025 07:11:19 +0000
-Message-ID: <442825.patch.e1cb01d0b45c@nixpkgs.nixlore.dev>
-In-Reply-To: <442825@nixpkgs.nixlore.dev>
-References: <442825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtual-ans: update src hash
+Date: Sun, 14 Sep 2025 07:12:20 +0000
+Message-ID: <442826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442825/commits/e1cb01d0b45c3472dc83cb544ea68a641db23889
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442826
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are properly set only inside location block.
----
- nixos/modules/services/security/oauth2-proxy-nginx.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Closes https://github.com/NixOS/nixpkgs/issues/442394.
 
-diff --git a/nixos/modules/services/security/oauth2-proxy-nginx.nix b/nixos/modules/services/security/oauth2-proxy-nginx.nix
-index 307d73adea3d..97e50f1c6fbb 100644
---- a/nixos/modules/services/security/oauth2-proxy-nginx.nix
-+++ b/nixos/modules/services/security/oauth2-proxy-nginx.nix
-@@ -97,6 +97,10 @@ in
-         virtualHosts.${vhost} = {
-           locations = {
-             "/".extraConfig = ''
-+              auth_request_set $user   $upstream_http_x_auth_request_user;
-+              auth_request_set $email  $upstream_http_x_auth_request_email;
-+              auth_request_set $auth_cookie $upstream_http_set_cookie;
-+
-               # pass information via X-User and X-Email headers to backend, requires running with --set-xauthrequest flag
-               proxy_set_header X-User  $user;
-               proxy_set_header X-Email $email;
-@@ -141,11 +145,6 @@ in
-           extraConfig = ''
-             auth_request /oauth2/auth;
-             error_page 401 = @redirectToAuth2ProxyLogin;
--
--            # set variables being used in locations."/".extraConfig
--            auth_request_set $user   $upstream_http_x_auth_request_user;
--            auth_request_set $email  $upstream_http_x_auth_request_email;
--            auth_request_set $auth_cookie $upstream_http_set_cookie;
-           '';
-         };
-       }) cfg.virtualHosts)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442826
+base-commit: 027817845f385748e340db8ce56ccaab00b47f92
