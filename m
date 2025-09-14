@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: Don't use ld.gold for powerpc64 cross
-Date: Sun, 14 Sep 2025 10:53:22 +0000
-Message-ID: <441709.c3289441669@nixpkgs.nixlore.dev>
-In-Reply-To: <441709@nixpkgs.nixlore.dev>
-References: <441709@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vintagestory_1.21.1_=E2=86=92_1.21.1-rc.2?=
+Date: Sun, 14 Sep 2025 11:03:34 +0000
+Message-ID: <441964.c3289447583@nixpkgs.nixlore.dev>
+In-Reply-To: <441964@nixpkgs.nixlore.dev>
+References: <441964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441709#issuecomment-3289441669
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441964#issuecomment-3289447583
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.ppc64-elfv1.nixVersions.nixComponents_2_29.nix-util
-
-(Hoping that this isn't missing any fixes to other packages…)
+Pushed vintagestory version `v1.21.1-rc.2` (which is obviously older than the stable `v1.21.1` release, but it's the latest unstable version nontheless) [to my NUR repo](https://github.com/dtomvan/nur-packages/commit/1810bde63ebbd2091480ea77e38bf2d21df428a6). It will be available in an hour or so as `nur.repos.dtomvan.vintagestory-beta`.
