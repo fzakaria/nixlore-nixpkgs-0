@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] go: build PIE by default
-Date: Sun, 14 Sep 2025 18:02:30 +0000
-Message-ID: <442965.closed.1757872950@nixpkgs.nixlore.dev>
+Date: Sun, 14 Sep 2025 18:02:31 +0000
+Message-ID: <442965.reopened.1757872951@nixpkgs.nixlore.dev>
 In-Reply-To: <442965@nixpkgs.nixlore.dev>
 References: <442965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
