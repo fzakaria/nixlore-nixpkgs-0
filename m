@@ -1,15 +1,33 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] [Backport release-25.05] lock: 1.7.0 -> 1.7.1 (#433466)
-Date: Sun, 14 Sep 2025 00:42:41 +0000
-Message-ID: <442779.patch.e93d6cc7bbbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] linux_testing: 6.16-rc7 -> 6.17-rc1
+Date: Sun, 14 Sep 2025 00:42:42 +0000
+Message-ID: <442779.patch.6788a5a49c55@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/e93d6cc7bbbe0571988076678867cd4bedf26807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/6788a5a49c55b52a2f7fb28a439aeaf9a05c950c
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e93d6cc7bbbe0571988076678867cd4bedf26807 is a merge and has no patch of its own.]
+(cherry picked from commit 9f3834f9213d5c6b3df66c6be9a81bda55f17a41)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 2679c02e760f..90833b9e66cc 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.16-rc7",
+-        "hash": "sha256:071xwskg7rpa6j09khdxzzccqp8a2fk68l0p2bn7ycr51pyywxz9"
++        "version": "6.17-rc1",
++        "hash": "sha256:0dilsyjyx06b5f9wln6i58xi6nja2g5pj9p2kclfqqhbrgzxkyfl"
+     },
+     "6.1": {
+         "version": "6.1.147",
