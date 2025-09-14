@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "BaconCondensate" <BaconCondensate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.dart-code.dart-code: 3.116.0 -> 3.118.1
-Date: Sun, 14 Sep 2025 08:08:15 +0000
-Message-ID: <439176.merged.1757837295@nixpkgs.nixlore.dev>
-In-Reply-To: <439176@nixpkgs.nixlore.dev>
-References: <439176@nixpkgs.nixlore.dev>
+Subject: Re: monado: segfault on startup
+Date: Sun, 14 Sep 2025 09:55:51 +0000
+Message-ID: <439075.c3289406975@nixpkgs.nixlore.dev>
+In-Reply-To: <439075@nixpkgs.nixlore.dev>
+References: <439075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439176
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439075#issuecomment-3289406975
+X-GitHub-Login: BaconCondensate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e04c3f261c7dbb383581b4b120d5624b16f0d42e.
+@Scrumplex I think disabling opencv outright means that basalt-monado will be broken, which breaks SLAM tracking on WMR
