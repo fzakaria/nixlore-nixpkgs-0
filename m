@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
-Date: Sun, 14 Sep 2025 22:32:24 +0000
-Message-ID: <427944.rc2347616862@nixpkgs.nixlore.dev>
-In-Reply-To: <427944.patch.a9df0e86f645@nixpkgs.nixlore.dev>
-References: <427944@nixpkgs.nixlore.dev> <427944.patch.a9df0e86f645@nixpkgs.nixlore.dev>
+Date: Sun, 14 Sep 2025 22:34:33 +0000
+Message-ID: <427944.rc2347617539@nixpkgs.nixlore.dev>
+In-Reply-To: <427944.rc2347616862@nixpkgs.nixlore.dev>
+References: <427944@nixpkgs.nixlore.dev> <427944.rc2347616862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#discussion_r2347616862
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#discussion_r2347617539
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "-fno-omit-frame-pointer"
 > +      "-momit-leaf-frame-pointer"
 
-These are global defaults now.
+nice!
