@@ -1,41 +1,123 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ak2k" <19240940+ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.ansible-core: 2.18.4 -> 2.18.6
-Date: Sun, 14 Sep 2025 00:42:28 +0000
-Message-ID: <442779.patch.805634fdce08@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] litestream: fix CVE-2024-41254 by adding SSH host key verification
+Date: Sun, 14 Sep 2025 00:42:29 +0000
+Message-ID: <442779.patch.8589100487c7@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/805634fdce081698c69885aee9848121ce1601a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/8589100487c7c61042443bf0c6e2dfab42413392
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ef9840dbd2a539ec42eb9233fb436180b2ec314c)
----
- pkgs/development/python-modules/ansible/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Apply patch from upstream commit f6c859061bfd7ccc2a21fcde3e9f0eb9ad98cd5e
+by benbjohnson that adds optional SSH host key verification to SFTP
+connections. This addresses CVE-2024-41254 where InsecureIgnoreHostKey()
+was used unconditionally, allowing potential MITM attacks.
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index aa8d8a850774..a70913be6ba8 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -32,7 +32,7 @@
+The patch adds a new `host-key-path` configuration option that allows
+users to specify a file containing the SSH host key for verification.
+When not specified, it maintains backward compatibility by falling back
+to the insecure behavior.
+
+Fixes: #388411
+(cherry picked from commit 84cd68f55584b684e122457d58e169ca69d008a6)
+---
+ .../li/litestream/fix-cve-2024-41254.patch    | 64 +++++++++++++++++++
+ pkgs/by-name/li/litestream/package.nix        |  3 +-
+ 2 files changed, 66 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/li/litestream/fix-cve-2024-41254.patch
+
+diff --git a/pkgs/by-name/li/litestream/fix-cve-2024-41254.patch b/pkgs/by-name/li/litestream/fix-cve-2024-41254.patch
+new file mode 100644
+index 000000000000..8fd06b712a24
+--- /dev/null
++++ b/pkgs/by-name/li/litestream/fix-cve-2024-41254.patch
+@@ -0,0 +1,64 @@
++diff --git a/cmd/litestream/main.go b/cmd/litestream/main.go
++index 1234567..abcdefg 100644
++--- a/cmd/litestream/main.go
+++++ b/cmd/litestream/main.go
++@@ -362,6 +362,7 @@ type ReplicaConfig struct {
++ 	Host     string `yaml:"host"`
++ 	User     string `yaml:"user"`
++ 	Password string `yaml:"password"`
++ 	KeyPath  string `yaml:"key-path"`
+++	HostKeyPath string `yaml:"host-key-path"`
++ 
++ 	// Encryption identities and recipients
++@@ -664,6 +665,7 @@ func NewReplicaFromConfig(c *ReplicaConfig, dbc *DBConfig) (_ litestream.Replic
++ 	client.Password = password
++ 	client.Path = path
++ 	client.KeyPath = c.KeyPath
+++	client.HostKeyPath = c.HostKeyPath
++ 	return client, nil
++ }
++ 
++diff --git a/sftp/replica_client.go b/sftp/replica_client.go
++index 30d8fa87..8b651e97 100644
++--- a/sftp/replica_client.go
+++++ b/sftp/replica_client.go
++@@ -41,6 +41,7 @@ type ReplicaClient struct {
++ 	Password    string
++ 	Path        string
++ 	KeyPath     string
+++	HostKeyPath string
++ 	DialTimeout time.Duration
++ }
++ 
++@@ -71,14 +72,28 @@ func (c *ReplicaClient) Init(ctx context.Context) (_ *sftp.Client, err error) {
++ 
++ 	// Build SSH configuration & auth methods
++ 	config := &ssh.ClientConfig{
++-		User:            c.User,
++-		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
++-		BannerCallback:  ssh.BannerDisplayStderr(),
+++		User:           c.User,
+++		BannerCallback: ssh.BannerDisplayStderr(),
++ 	}
++ 	if c.Password != "" {
++ 		config.Auth = append(config.Auth, ssh.Password(c.Password))
++ 	}
++ 
+++	if c.HostKeyPath == "" {
+++		config.HostKeyCallback = ssh.InsecureIgnoreHostKey()
+++	} else {
+++		buf, err := os.ReadFile(c.HostKeyPath)
+++		if err != nil {
+++			return nil, fmt.Errorf("cannot read sftp host key path: %w", err)
+++		}
+++
+++		key, _, _, _, err := ssh.ParseAuthorizedKey(buf)
+++		if err != nil {
+++			return nil, fmt.Errorf("cannot parse sftp host key path: path=%s len=%d err=%w", c.HostKeyPath, len(buf), err)
+++		}
+++		config.HostKeyCallback = ssh.FixedHostKey(key)
+++	}
+++
++ 	if c.KeyPath != "" {
++ 		buf, err := os.ReadFile(c.KeyPath)
++ 		if err != nil {
+\ No newline at end of file
+diff --git a/pkgs/by-name/li/litestream/package.nix b/pkgs/by-name/li/litestream/package.nix
+index fdb205a271ed..d13dceb3dc37 100644
+--- a/pkgs/by-name/li/litestream/package.nix
++++ b/pkgs/by-name/li/litestream/package.nix
+@@ -23,6 +23,8 @@ buildGoModule rec {
  
- buildPythonPackage rec {
-   pname = "ansible-core";
--  version = "2.18.4";
-+  version = "2.18.6";
-   pyproject = true;
+   vendorHash = "sha256-sYIY3Z3VrCqbjEbQtEY7q6Jljg8jMoa2qWEB/IkDjzM=";
  
-   disabled = pythonOlder "3.11";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "ansible_core";
-     inherit version;
--    hash = "sha256-4fj1wzVGNisO6TPglpo7o2S0hlFab6G8Jeu12V+OxfQ=";
-+    hash = "sha256-JbsgzhUWobcweDGyY872hAQ7NyBxFGa9nUFk5f1XZVc=";
++  patches = [ ./fix-cve-2024-41254.patch ];
++
+   passthru.tests = { inherit (nixosTests) litestream; };
+ 
+   meta = with lib; {
+@@ -31,6 +33,5 @@ buildGoModule rec {
+     license = licenses.asl20;
+     homepage = "https://litestream.io/";
+     maintainers = with maintainers; [ fbrs ];
+-    knownVulnerabilities = [ "CVE-2024-41254" ];
    };
- 
-   # ansible_connection is already wrapped, so don't pass it through
+ }
