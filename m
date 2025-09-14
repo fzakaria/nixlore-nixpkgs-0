@@ -1,60 +1,27 @@
-From: "spifory" <spifory@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_freetube_0.23.8_=E2=86=92_0.23.9?=
-Date: Sun, 14 Sep 2025 11:00:17 +0000
-Message-ID: <442881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: correct extra "throw", add missing dates
+Date: Sun, 14 Sep 2025 11:00:26 +0000
+Message-ID: <442683.rc2347257164@nixpkgs.nixlore.dev>
+In-Reply-To: <442683.patch.3d256aaf8adc@nixpkgs.nixlore.dev>
+References: <442683@nixpkgs.nixlore.dev> <442683.patch.3d256aaf8adc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442881
-X-GitHub-Login: spifory
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442683#discussion_r2347257164
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2276,18 +2249,18 @@ mapAliases {
+> [...]
+> +    steamArch = throw "`steamPackages.steamArch` has been removed as it's no longer applicable"; # Added 2024-10-16
+> +    steam = lib.warnOnInstantiate "`steamPackages.steam` has been moved to top level as `steam-unwrapped`" steam-unwrapped; # Added 2024-10-16
+> +    steam-fhsenv = lib.warnOnInstantiate "`steamPackages.steam-fhsenv` has been moved to top level as `steam`" steam; # Added 2024-10-16
+> +    steam-fhsenv-small = lib.warnOnInstantiate "`steamPackages.steam-fhsenv-small` has been moved to top level as `steam`; there is no longer a -small variant" steam; # Added 2024-10-16
+> +    steam-runtime = throw "`steamPackages.steam-runtime` has been removed, as it's no longer supported or necessary"; # Added 2024-10-16
+> +    steam-runtime-wrapped = throw "`steamPackages.steam-runtime-wrapped` has been removed, as it's no longer supported or necessary"; # Added 2024-10-16
+> +    steamcmd = lib.warnOnInstantiate "`steamPackages.steamcmd` has been moved to top level as `steamcmd`" steamcmd; # Added 2024-10-16
+> +  }; # Added 2024-10-16
 
-- Unstable (25.11)
-
-### Package name
-
-freetube
-
-### Upstream version
-
-0.23.9
-
-### Nixpkgs version
-
-0.23.8
-
-### Changelog
-
-https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.23.9-beta
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@ryneeverett @cyclic-pentane @ryand56 @SigmaSquadron @ddogfoodd
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/442881
+For example here, the overall date matches, but it's not useful: Some of these entries have to be removed, some converted at some point. So the overall date to just remove the whole block or so, won't work.
