@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] nmap: 7.97 -> 7.98
-Date: Sun, 14 Sep 2025 00:42:25 +0000
-Message-ID: <442779.patch.8de22e83436f@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] zenmap: add setuptools-gettext to build-system
+Date: Sun, 14 Sep 2025 00:42:26 +0000
+Message-ID: <442779.patch.09e89b60bbdc@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/8de22e83436ffb1b733296e4300637611ef30f8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/09e89b60bbdc3d3d40f1f7649b63391fc5d6f3b8
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 93f300afb7a39cf809f0d6266280613d0548afed)
+(cherry picked from commit 92a5b4d3112410100a9a01b5bf533316369c949a)
 ---
- pkgs/by-name/nm/nmap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ze/zenmap/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/nm/nmap/package.nix b/pkgs/by-name/nm/nmap/package.nix
-index 7593868d50d0..d16274c7342b 100644
---- a/pkgs/by-name/nm/nmap/package.nix
-+++ b/pkgs/by-name/nm/nmap/package.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/by-name/ze/zenmap/package.nix b/pkgs/by-name/ze/zenmap/package.nix
+index 71253709da5e..702ec89a866f 100644
+--- a/pkgs/by-name/ze/zenmap/package.nix
++++ b/pkgs/by-name/ze/zenmap/package.nix
+@@ -21,6 +21,7 @@ python3Packages.buildPythonApplication rec {
  
- stdenv.mkDerivation rec {
-   pname = "nmap";
--  version = "7.97";
-+  version = "7.98";
+   build-system = with python3Packages; [
+     setuptools
++    setuptools-gettext
+   ];
  
-   src = fetchurl {
-     url = "https://nmap.org/dist/nmap-${version}.tar.bz2";
--    hash = "sha256-r5jyeSXGcMJX3Zap3fJyTgbLebL9Hg0IySBjFr4WRcA=";
-+    hash = "sha256-zoRzE+qunlyfIXCOQtKre1bH4OuIA3KaMJL1iIbYl+Y=";
-   };
- 
-   prePatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+   buildInputs = [
