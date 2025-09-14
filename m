@@ -1,39 +1,34 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dart.objectbox_flutter_libs: mark as unfree, move to bluebubbles
-Date: Sun, 14 Sep 2025 14:06:00 +0000
-Message-ID: <442299.c3289573107@nixpkgs.nixlore.dev>
-In-Reply-To: <442299@nixpkgs.nixlore.dev>
-References: <442299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.7.1 -> 0.8.0
+Date: Sun, 14 Sep 2025 14:31:20 +0000
+Message-ID: <442545.c3289593133@nixpkgs.nixlore.dev>
+In-Reply-To: <442545@nixpkgs.nixlore.dev>
+References: <442545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442299#issuecomment-3289573107
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442545#issuecomment-3289593133
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 442299`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/17712160347
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- bluebubbles
-- bluebubbles.debug
-- bluebubbles.pubcache
+Command: `nixpkgs-review pr 442545`
+Commit: `bccf4f6b022db544f3c5964082635adcf46323c9`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- bluebubbles
-- bluebubbles.debug
-- bluebubbles.pubcache
+- opencode
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- opencode
