@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray: 5.38.0 -> 5.39.0
-Date: Sun, 14 Sep 2025 15:16:57 +0000
-Message-ID: <442925.patch.7ed14dba1417@nixpkgs.nixlore.dev>
-In-Reply-To: <442925@nixpkgs.nixlore.dev>
-References: <442925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monado: use opencv with protobuf_21
+Date: Sun, 14 Sep 2025 15:26:53 +0000
+Message-ID: <442919.rc2347391668@nixpkgs.nixlore.dev>
+In-Reply-To: <442919.patch.47ceddf63dcf@nixpkgs.nixlore.dev>
+References: <442919@nixpkgs.nixlore.dev> <442919.patch.47ceddf63dcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442925/commits/7ed14dba14176ce527d0eaa0e12e6908ffe625ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442919#discussion_r2347391668
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+> @@ -62,7 +64,14 @@
+>    serviceSupport ? true,
+>    tracingSupport ? false,
+>  }:
+> -
+> +let
+> +  # For some reason latest protobuf causes a segfault during startup
 
-diff --git a/pkgs/by-name/v2/v2ray/package.nix b/pkgs/by-name/v2/v2ray/package.nix
-index f3fb8ee71db5..e3112e4af3c2 100644
---- a/pkgs/by-name/v2/v2ray/package.nix
-+++ b/pkgs/by-name/v2/v2ray/package.nix
-@@ -16,18 +16,18 @@
- 
- buildGoModule rec {
-   pname = "v2ray-core";
--  version = "5.38.0";
-+  version = "5.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "v2fly";
-     repo = "v2ray-core";
-     rev = "v${version}";
--    hash = "sha256-vx0ttx7ACbgTeP7JCb+VHHBwPS97RVK9tZJaxf/bIyQ=";
-+    hash = "sha256-5UPnrhA5Zx5s7c/7Gbtel3PObSz5n3P1hs+Pw3rS7O8=";
-   };
- 
-   # `nix-update` doesn't support `vendorHash` yet.
-   # https://github.com/Mic92/nix-update/pull/95
--  vendorHash = "sha256-P/QWkUXJPHHndN2yEVYl3mq55Vi5/ayNwMtDHyQygdQ=";
-+  vendorHash = "sha256-DkXOij6ZKZfJZb9WoIOC6+72nawcZdviiJBN2CIovBU=";
- 
-   ldflags = [
-     "-s"
+Please include the version that was "latest" at the time of this commit, so that software archaeologist will have a fighting chance
