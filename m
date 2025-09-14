@@ -1,15 +1,15 @@
 From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] [Backport release-25.05] nmap: 7.97 -> 7.98 (#433979)
-Date: Sun, 14 Sep 2025 00:42:34 +0000
-Message-ID: <442779.patch.b4bd896fc720@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_077/100]_[Backport_release-25.05]_r2modman:_3.1.58_->_3.?= =?utf-8?q?2.3;_handle_ror2mm://_=E2=80=A6?=
+Date: Sun, 14 Sep 2025 00:42:35 +0000
+Message-ID: <442779.patch.b1f88ed96c75@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/b4bd896fc720f7c1617ab572cfb6b74e15e785c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/b1f88ed96c75f55d615f8bc14d34f17cd7ab1106
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b4bd896fc720f7c1617ab572cfb6b74e15e785c3 is a merge and has no patch of its own.]
+[nixlore: commit b1f88ed96c75f55d615f8bc14d34f17cd7ab1106 is a merge and has no patch of its own.]
