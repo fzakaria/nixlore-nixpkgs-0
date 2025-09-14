@@ -1,41 +1,72 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "camini" <camini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libopenmpt: 0.8.2 -> 0.8.3
-Date: Sun, 14 Sep 2025 06:38:02 +0000
-Message-ID: <442822.patch.5dc2df86fd04@nixpkgs.nixlore.dev>
-In-Reply-To: <442822@nixpkgs.nixlore.dev>
-References: <442822@nixpkgs.nixlore.dev>
+Subject: Can't set flatpak apps as defaut apps on gnome
+Date: Sun, 14 Sep 2025 06:50:40 +0000
+Message-ID: <442823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442822/commits/5dc2df86fd04a940493f1c79fbabc8da0c7d2d9e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442823
+X-GitHub-Login: camini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lib.openmpt.org/libopenmpt/2025/09/06/releases-0.8.3-0.7.16-0.6.25-0.5.39-0.4.51/
----
- pkgs/by-name/li/libopenmpt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/libopenmpt/package.nix b/pkgs/by-name/li/libopenmpt/package.nix
-index 2eece1e4d8a3..599b70009c17 100644
---- a/pkgs/by-name/li/libopenmpt/package.nix
-+++ b/pkgs/by-name/li/libopenmpt/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libopenmpt";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
--    hash = "sha256-hE5P+Y29mUK75KEEgib5H4vFtGC3vsZInmfO2z4KrDc=";
-+    hash = "sha256-JdSGpNqXKIGSdO0JWf15ocY1iVRxDVTBQEfGRXyMqKw=";
-   };
- 
-   enableParallelBuilding = true;
+- Stable (25.05)
+
+### Describe the bug
+
+On gnome , it is not possible to set a flatpak apps as defaut apps .
+on my system, i have Brave and i can't set it to defaut browser for exemple.
+
+### Steps to reproduce
+
+install a browser as flatpak apps and try to set it as defaut browser in gnome control center
+
+### Expected behaviour
+
+can set it as defaut
+
+### Screenshots
+
+https://github.com/user-attachments/assets/b0e0b8be-a9ad-4711-9322-61fafcce36aa
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.46, GLF-OS, 25.05 (Warbler), 25.05.20250910.8cd5ce8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/mg5riyrz6hva7njw82gr5ghvajklkccq-source`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/442823
