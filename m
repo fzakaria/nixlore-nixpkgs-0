@@ -1,17 +1,17 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: 0-unstable-2025-08-28 -> 0-unstable-2025-09-09
-Date: Sun, 14 Sep 2025 11:13:47 +0000
-Message-ID: <442876.r3222007862@nixpkgs.nixlore.dev>
-In-Reply-To: <442876@nixpkgs.nixlore.dev>
-References: <442876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.invisible-watermark: disable auto update
+Date: Sun, 14 Sep 2025 11:19:59 +0000
+Message-ID: <442695.c3289461013@nixpkgs.nixlore.dev>
+In-Reply-To: <442695@nixpkgs.nixlore.dev>
+References: <442695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442876#pullrequestreview-3222007862
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442695#issuecomment-3289461013
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It would be nice to also modernize the package (pyproject = true, build-system, dependencies).
 
-Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
+Done. Can you see anything else that should be modernized?
