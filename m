@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] uutils-coreutils: 0.0.30 -> 0.2.2; add matthiasbeyer as maintainer
-Date: Sun, 14 Sep 2025 02:56:28 +0000
-Message-ID: <442707.c3289128881@nixpkgs.nixlore.dev>
-In-Reply-To: <442707@nixpkgs.nixlore.dev>
-References: <442707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mplhep: 0.4.0 -> 0.4.1
+Date: Sun, 14 Sep 2025 03:02:28 +0000
+Message-ID: <442774.merged.1757818948@nixpkgs.nixlore.dev>
+In-Reply-To: <442774@nixpkgs.nixlore.dev>
+References: <442774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442707#issuecomment-3289128881
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442774
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gleam and haskell problems are not introduced by this PR, see https://github.com/NixOS/nixpkgs/pull/440679#issuecomment-3262840370.
-
-The 4 elm packages are already broken on Hydra: https://hydra.nixos.org/job/nixpkgs/nixpkgs-25.05-darwin/elmPackages.elmi-to-json.aarch64-darwin.
+Merged into master as e6a70a01225c76278276e1aae13883c1d9766290.
