@@ -1,27 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobuster: 3.8.1 -> 3.8.2
-Date: Sun, 14 Sep 2025 11:01:18 +0000
-Message-ID: <442461.c3289446187@nixpkgs.nixlore.dev>
-In-Reply-To: <442461@nixpkgs.nixlore.dev>
-References: <442461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] font-bitstream-{100dpi,75dpi,type1}: refactor, move to pkgs/by-name and rename from xorg.fontbitstream*, xorg.fontbitstreamspeedo: drop
+Date: Sun, 14 Sep 2025 11:02:42 +0000
+Message-ID: <442323.rc2347258619@nixpkgs.nixlore.dev>
+In-Reply-To: <442323.patch.e9742cf527bd@nixpkgs.nixlore.dev>
+References: <442323@nixpkgs.nixlore.dev> <442323.patch.e9742cf527bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442461#issuecomment-3289446187
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442323#discussion_r2347258619
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -1000,3 +973,8 @@ self: super:
+>    mapNamesToAttrs (setLicense lib.licenses.unfreeRedistributable) redist
+>    // mapNamesToAttrs (setLicense lib.licenses.unfree) unfree
+>  )
+> +
+> +# deprecate some packages
+> +// lib.optionalAttrs config.allowAliases {
+> +  fontbitstreamspeedo = throw "Bitstream Speedo is an obsolete font format that hasn't been supported by Xorg since 2005";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That's convention in `aliases.nix` to allow scripts to pick this up for removal eventually:
 
-Command: `nixpkgs-review pr 442461`
-Commit: `de007689db9da41427b440ba6b52ac3b1f38828d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gobuster
+```suggestion
+  fontbitstreamspeedo = throw "Bitstream Speedo is an obsolete font format that hasn't been supported by Xorg since 2005"; # Added 2025-09-14
+```
