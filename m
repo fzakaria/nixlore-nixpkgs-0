@@ -1,10 +1,12 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "Nikola Knezevic" <nikola@knezevic.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prek: 0.1.6 -> 0.2.1
-Date: Sun, 14 Sep 2025 21:24:55 +0000
-Message-ID: <443004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prek: 0.1.6 -> 0.2.1
+Date: Sun, 14 Sep 2025 21:24:56 +0000
+Message-ID: <443004.patch.77f6b6239414@nixpkgs.nixlore.dev>
+In-Reply-To: <443004@nixpkgs.nixlore.dev>
+References: <443004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443004/commits/77f6b623941429a81e266f42a060e12b2211ec63
 X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,58 @@ Content-Transfer-Encoding: 8bit
 > This is a huge milestone release that introduces Workspace Mode — first‑class monorepo support.
 
 Release notes: https://github.com/j178/prek/releases/tag/v0.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Release notes: https://github.com/j178/prek/releases/tag/v0.2.1
 ---
+ pkgs/by-name/pr/prek/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443004
-base-commit: 2f8e099a1ade196425532f944280c911399db897
+diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
+index dbd0b8db832c..700ffd30869a 100644
+--- a/pkgs/by-name/pr/prek/package.nix
++++ b/pkgs/by-name/pr/prek/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "prek";
+-  version = "0.1.6";
++  version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "j178";
+     repo = "prek";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MVdd67ssP64aEV6rjNA3fxypqKn0lJe/UN2waCEkLJM=";
++    hash = "sha256-pnAyyCvPCObW5NrMY72XsX5SqcnmIKCrQW5v3nyFCcU=";
+   };
+ 
+-  cargoHash = "sha256-XW8na9kXgn7gKaN7OYlEGTv8cgtzKXggj1uXlvQh4N4=";
++  cargoHash = "sha256-hSmlWPhR5wt2JIwNnRKX1zkOks5G+SSepIRVTWsu6bo=";
+ 
+   preBuild = ''
+     version312_str=$(${python312}/bin/python -c 'import sys; print(sys.version_info[:3])')
+@@ -61,6 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # "meta_hooks"
+     "reuse_env"
+     "docker::docker"
++    "docker::workspace_docker"
+     "docker_image::docker_image"
+     "pygrep::basic_case_sensitive"
+     "pygrep::case_insensitive"
+@@ -95,6 +96,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "subdirectory"
+     "check_yaml_hook"
+     "check_yaml_multiple_document"
++    "builtin_hooks_workspace_mode"
++    "fix_byte_order_marker_hook"
++    "fix_byte_order_marker"
+     # does not properly use TMP
+     "hook_impl"
+   ];
+@@ -102,6 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   meta = {
+     homepage = "https://github.com/j178/prek";
+     description = "Better `pre-commit`, re-engineered in Rust ";
++    mainProgram = "prek";
+     changelog = "https://github.com/j178/prek/releases/tag/${finalAttrs.src.tag}";
+     license = [ lib.licenses.mit ];
+     maintainers = [ lib.maintainers.knl ];
