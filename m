@@ -1,76 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-pkcs11: 0.8.1 -> 0.9.0
-Date: Sun, 14 Sep 2025 11:03:49 +0000
-Message-ID: <442882.patch.156ece8f5061@nixpkgs.nixlore.dev>
-In-Reply-To: <442882@nixpkgs.nixlore.dev>
-References: <442882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {linyaps-box, linyaps}: init
+Date: Sun, 14 Sep 2025 11:04:53 +0000
+Message-ID: <442883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442882/commits/156ece8f506135393cfbff4511ff6b2672b9f739
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442883
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danni/python-pkcs11/compare/v0.8.1...v0.9.0
+## Things done
 
-Changelog: https://github.com/pyauth/python-pkcs11/releases/tag/v0.9.0
+https://linyaps.org.cn/en/guide/start/whatis.html
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/python-pkcs11/default.nix    | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-pkcs11/default.nix b/pkgs/development/python-modules/python-pkcs11/default.nix
-index baa6e6b45e63..b67fab579aa6 100644
---- a/pkgs/development/python-modules/python-pkcs11/default.nix
-+++ b/pkgs/development/python-modules/python-pkcs11/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   asn1crypto,
-   buildPythonPackage,
--  cached-property,
-   cython,
-   fetchFromGitHub,
-   setuptools-scm,
-@@ -10,23 +9,22 @@
- 
- buildPythonPackage rec {
-   pname = "python-pkcs11";
--  version = "0.8.1";
-+  version = "0.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "danni";
-     repo = "python-pkcs11";
-     tag = "v${version}";
--    sha256 = "sha256-iCfcVVzAwwg69Ym1uVimSzYZBQmC+Yppl5YXDaLIcqc=";
-+    sha256 = "sha256-8KLc/jNpYAsuRaiRVD9m5rQWW6u1EG1yf9fwwXRk4Qc=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     cython
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
--    cached-property
-+  dependencies = [
-     asn1crypto
-   ];
- 
-@@ -35,10 +33,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "pkcs11" ];
- 
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://github.com/pyauth/python-pkcs11/releases/tag/${src.tag}";
-     description = "PKCS#11/Cryptoki support for Python";
-     homepage = "https://github.com/danni/python-pkcs11";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [ fab ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442883
+base-commit: fe3fd1e6eb912d068abe3d040a8162fc68d67691
