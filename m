@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bcachefs: add boot.bcachefs.package
-Date: Sun, 14 Sep 2025 13:20:47 +0000
-Message-ID: <442667.c3289540466@nixpkgs.nixlore.dev>
-In-Reply-To: <442667@nixpkgs.nixlore.dev>
-References: <442667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.194.0 -> 3.196.0
+Date: Sun, 14 Sep 2025 13:20:51 +0000
+Message-ID: <442574.merged.1757856051@nixpkgs.nixlore.dev>
+In-Reply-To: <442574@nixpkgs.nixlore.dev>
+References: <442574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442667#issuecomment-3289540466
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442574
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any reason we can't give upstream a little time to cut a tag, or even ask them to? Do they actively want distros to package the unstable version immediately or do they plan to keep doing regular releases?
+Merged into master as 30748079d65de8d5edcd02af8f6808b248817545.
