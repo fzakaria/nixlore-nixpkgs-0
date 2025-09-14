@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] qpwgraph: 0.9.4 -> 0.9.5
-Date: Sun, 14 Sep 2025 00:42:56 +0000
-Message-ID: <442779.patch.57874762fc1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] soundsource: 5.8.3 -> 5.8.5
+Date: Sun, 14 Sep 2025 00:42:57 +0000
+Message-ID: <442779.patch.7c54f28bf324@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/57874762fc1a3e9e8c49c28ff720b9595f3d9c35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/7c54f28bf324a214492642161c916a492749afe4
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d64f3cd54c31408481f364c2e9c962ed666236f8)
+(cherry picked from commit ec6dfa84ffc014e0491daca472fbcd2992ddc3b0)
 ---
- pkgs/applications/audio/qpwgraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/so/soundsource/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/qpwgraph/default.nix b/pkgs/applications/audio/qpwgraph/default.nix
-index 6a41d5c38731..0487894564a8 100644
---- a/pkgs/applications/audio/qpwgraph/default.nix
-+++ b/pkgs/applications/audio/qpwgraph/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/by-name/so/soundsource/package.nix b/pkgs/by-name/so/soundsource/package.nix
+index 7bec0d15fd60..621e51a8ab05 100644
+--- a/pkgs/by-name/so/soundsource/package.nix
++++ b/pkgs/by-name/so/soundsource/package.nix
+@@ -6,11 +6,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "soundsource";
+-  version = "5.8.3";
++  version = "5.8.5";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qpwgraph";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "rncbc";
-     repo = "qpwgraph";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-VvOdorj+CpFSI+iyVeMR0enXGO5mLPE8KiaHGuG/KDQ=";
-+    sha256 = "sha256-0cFsRMcQtzOM0tApmBRMhTR5J3Ohvm+ykChCvygpOQM=";
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20250601123927/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
+-    hash = "sha256-tomlsji65xVPTqX36UKf7S04M1iBxsXVJFEFqWPgBac=";
++    url = "https://web.archive.org/web/20250814234406/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
++    hash = "sha256-dsnDyQgS72MMQ9SMBar4kEE2PjFxiZYk1dJ2nIE0Y4o=";
    };
  
-   nativeBuildInputs = [
+   dontUnpack = true;
