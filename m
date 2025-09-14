@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
-Date: Sun, 14 Sep 2025 17:32:03 +0000
-Message-ID: <440273.reopened.1757871123@nixpkgs.nixlore.dev>
-In-Reply-To: <440273@nixpkgs.nixlore.dev>
-References: <440273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
+Date: Sun, 14 Sep 2025 17:44:18 +0000
+Message-ID: <440410.c3289716567@nixpkgs.nixlore.dev>
+In-Reply-To: <440410@nixpkgs.nixlore.dev>
+References: <440410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3289716567
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> but I don't expect any surprises.
+
+Did you get any?
