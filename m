@@ -1,59 +1,50 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] neovim-qt-unwrapped: msgpack -> msgpack-c
-Date: Sun, 14 Sep 2025 21:48:53 +0000
-Message-ID: <443007.patch.6a4d3ebb56e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] mmtf-cpp: msgpack -> msgpack-cxx
+Date: Sun, 14 Sep 2025 21:48:54 +0000
+Message-ID: <443007.patch.94d22274c71c@nixpkgs.nixlore.dev>
 In-Reply-To: <443007@nixpkgs.nixlore.dev>
 References: <443007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443007/commits/6a4d3ebb56e5c6c548a0a454b172d9edfda7c380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443007/commits/94d22274c71c1226f5a2f4408b85aef863f7eb05
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/neovim-qt-unwrapped/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/mm/mmtf-cpp/package.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ne/neovim-qt-unwrapped/package.nix b/pkgs/by-name/ne/neovim-qt-unwrapped/package.nix
-index 84bd4936ad78..611204838fc0 100644
---- a/pkgs/by-name/ne/neovim-qt-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-qt-unwrapped/package.nix
-@@ -5,9 +5,9 @@
+diff --git a/pkgs/by-name/mm/mmtf-cpp/package.nix b/pkgs/by-name/mm/mmtf-cpp/package.nix
+index 99f2287a20f2..80e30d7438a9 100644
+--- a/pkgs/by-name/mm/mmtf-cpp/package.nix
++++ b/pkgs/by-name/mm/mmtf-cpp/package.nix
+@@ -3,7 +3,7 @@
+   lib,
    fetchFromGitHub,
    cmake,
-   doxygen,
 -  msgpack,
-+  msgpack-c,
-   neovim,
--  python3Packages,
-+  python3,
++  msgpack-cxx,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -30,18 +30,18 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     doxygen
-     libsForQt5.wrapQtAppsHook
-+    (python3.withPackages (ps: [
-+      ps.jinja2
-+      ps.msgpack
-+    ]))
-   ];
+@@ -19,7 +19,17 @@ stdenv.mkDerivation (finalAttrs: {
  
-   buildInputs = [
-     neovim.unwrapped # only used to generate help tags at build time
-     libsForQt5.qtbase
-     libsForQt5.qtsvg
--  ]
--  ++ (with python3Packages; [
--    jinja2
--    python
--    msgpack
--  ]);
-+    msgpack-c
-+  ];
+   nativeBuildInputs = [ cmake ];
  
-   preCheck = ''
-     # The GUI tests require a running X server, disable them
+-  buildInputs = [ msgpack ];
++  propagatedBuildInputs = [ msgpack-cxx ];
++
++  # Fix the build with msgpack-cxx ≥ 6.0.
++  #
++  # Upstream is unmaintained and does not plan to fix this; see
++  # <https://github.com/rcsb/mmtf-cpp/issues/44>.
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'find_package(msgpack)' 'find_package(msgpack-cxx)' \
++      --replace-fail msgpackc msgpack-cxx
++  '';
+ 
+   meta = with lib; {
+     description = "Library of exchange-correlation functionals with arbitrary-order derivatives";
