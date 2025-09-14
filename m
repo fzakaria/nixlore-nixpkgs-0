@@ -1,24 +1,53 @@
-From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.scancode-toolkit: pre-generate index file
-Date: Sun, 14 Sep 2025 03:29:05 +0000
-Message-ID: <442675.rc2347098924@nixpkgs.nixlore.dev>
-In-Reply-To: <442675.patch.869c176220a1@nixpkgs.nixlore.dev>
-References: <442675@nixpkgs.nixlore.dev> <442675.patch.869c176220a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] window-pet: init at 0.0.9
+Date: Sun, 14 Sep 2025 03:30:01 +0000
+Message-ID: <442801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442675#discussion_r2347098924
-X-GitHub-Login: ThanePatrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442801
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
-> @@ -137,9 +137,9 @@ buildPythonPackage rec {
->  
->    nativeCheckInputs = [ pytestCheckHook ];
->  
-> -  # Importing scancode needs a writeable home, and preCheck happens in between
-> -  # pythonImportsCheckPhase and pytestCheckPhase.
-> +  # Pre-genrating license index (needed as its located in the nix store)
+## Things done
 
-nit: remove "(needed as its located in the nix store)"
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442801
+base-commit: b7aa74ce8d3e5e1dfc0fb40c135511625d1e9bf1
