@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cereal: cereal_1_3_0 -> cereal_1_3_2
-Date: Sun, 14 Sep 2025 21:32:26 +0000
-Message-ID: <441569.closed.1757885546@nixpkgs.nixlore.dev>
+Date: Sun, 14 Sep 2025 21:32:27 +0000
+Message-ID: <441569.reopened.1757885547@nixpkgs.nixlore.dev>
 In-Reply-To: <441569@nixpkgs.nixlore.dev>
 References: <441569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
