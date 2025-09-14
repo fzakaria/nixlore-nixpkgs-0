@@ -1,232 +1,63 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "spease" <spease@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/niri: add xwayland-satellite option
-Date: Sun, 14 Sep 2025 16:55:19 +0000
-Message-ID: <442948.patch.71ba0309fafb@nixpkgs.nixlore.dev>
-In-Reply-To: <442948@nixpkgs.nixlore.dev>
-References: <442948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mercurial: 6.9.4 -> 7.1.1
+Date: Sun, 14 Sep 2025 16:55:51 +0000
+Message-ID: <442949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442948/commits/71ba0309fafb43903b195165d79a246230fabab9
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442949
+X-GitHub-Login: spease
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2511.section.md   |  2 +
- nixos/modules/module-list.nix                 |  3 +-
- nixos/modules/programs/wayland/niri.nix       | 69 -------------------
- .../modules/programs/wayland/niri/default.nix | 69 +++++++++++++++++++
- .../wayland/niri/xwayland-satellite.nix       | 27 ++++++++
- 5 files changed, 100 insertions(+), 70 deletions(-)
- delete mode 100644 nixos/modules/programs/wayland/niri.nix
- create mode 100644 nixos/modules/programs/wayland/niri/default.nix
- create mode 100644 nixos/modules/programs/wayland/niri/xwayland-satellite.nix
+This updates the mercurial package from 6.9.4
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 91cb788a4c53..2d4f73b2b2e2 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -532,3 +532,5 @@ and [release notes for v18](https://goteleport.com/docs/changelog/#1800-070325).
- - `prl-tools` has been moved out of `linuxPackages` because Parallels Guest Tools become driverless since 26.1.0.
- 
- - `services.opentelemetry-collector` has a new option `validateConfigFile` option that checks the configuration file during build. It is enabled by default if the configuration file is in the Nix store.
-+
-+- The `niri` module now has an `xwayland-satellite` option, which is enabled by default.
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0e27de7945bf..a03faeae4a7e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -346,7 +346,8 @@
-   ./programs/wayland/hyprlock.nix
-   ./programs/wayland/labwc.nix
-   ./programs/wayland/miracle-wm.nix
--  ./programs/wayland/niri.nix
-+  ./programs/wayland/niri/default.nix
-+  ./programs/wayland/niri/xwayland-satellite.nix
-   ./programs/wayland/river.nix
-   ./programs/wayland/sway.nix
-   ./programs/wayland/uwsm.nix
-diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
-deleted file mode 100644
-index b571326acd9b..000000000000
---- a/nixos/modules/programs/wayland/niri.nix
-+++ /dev/null
-@@ -1,69 +0,0 @@
--{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
--let
--  cfg = config.programs.niri;
--in
--{
--  options.programs.niri = {
--    enable = lib.mkEnableOption "Niri, a scrollable-tiling Wayland compositor";
--
--    package = lib.mkPackageOption pkgs "niri" { };
--
--    useNautilus = lib.mkEnableOption "Nautilus as file-chooser for xdg-desktop-portal-gnome" // {
--      default = true;
--    };
--  };
--
--  config = lib.mkIf cfg.enable (
--    lib.mkMerge [
--      {
--        environment.systemPackages = [
--          cfg.package
--        ]
--        # Required for xdg-desktop-portal-gnome's FileChooser to work properly
--        ++ lib.optionals cfg.useNautilus [
--          pkgs.nautilus
--        ];
--
--        services = {
--          displayManager.sessionPackages = [ cfg.package ];
--
--          # Recommended by upstream
--          # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
--          gnome.gnome-keyring.enable = lib.mkDefault true;
--        };
--
--        systemd.packages = [ cfg.package ];
--
--        xdg.portal = {
--          enable = lib.mkDefault true;
--
--          configPackages = [ cfg.package ];
--
--          config.niri = lib.mkIf (!cfg.useNautilus) {
--            "org.freedesktop.impl.portal.FileChooser" = lib.mkDefault "gtk";
--          };
--
--          # Recommended by upstream, required for screencast support
--          # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
--          extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
--        };
--      }
--
--      (import ./wayland-session.nix {
--        inherit lib pkgs;
--        enableWlrPortal = false;
--        enableXWayland = false;
--      })
--    ]
--  );
--
--  meta.maintainers = with lib.maintainers; [
--    getchoo
--    sodiboo
--  ];
--}
-diff --git a/nixos/modules/programs/wayland/niri/default.nix b/nixos/modules/programs/wayland/niri/default.nix
-new file mode 100644
-index 000000000000..9dc3aff57ffc
---- /dev/null
-+++ b/nixos/modules/programs/wayland/niri/default.nix
-@@ -0,0 +1,69 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.programs.niri;
-+in
-+{
-+  options.programs.niri = {
-+    enable = lib.mkEnableOption "Niri, a scrollable-tiling Wayland compositor";
-+
-+    package = lib.mkPackageOption pkgs "niri" { };
-+
-+    useNautilus = lib.mkEnableOption "Nautilus as file-chooser for xdg-desktop-portal-gnome" // {
-+      default = true;
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        environment.systemPackages = [
-+          cfg.package
-+        ]
-+        # Required for xdg-desktop-portal-gnome's FileChooser to work properly
-+        ++ lib.optionals cfg.useNautilus [
-+          pkgs.nautilus
-+        ];
-+
-+        services = {
-+          displayManager.sessionPackages = [ cfg.package ];
-+
-+          # Recommended by upstream
-+          # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
-+          gnome.gnome-keyring.enable = lib.mkDefault true;
-+        };
-+
-+        systemd.packages = [ cfg.package ];
-+
-+        xdg.portal = {
-+          enable = lib.mkDefault true;
-+
-+          configPackages = [ cfg.package ];
-+
-+          config.niri = lib.mkIf (!cfg.useNautilus) {
-+            "org.freedesktop.impl.portal.FileChooser" = lib.mkDefault "gtk";
-+          };
-+
-+          # Recommended by upstream, required for screencast support
-+          # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
-+          extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
-+        };
-+      }
-+
-+      (import ../wayland-session.nix {
-+        inherit lib pkgs;
-+        enableWlrPortal = false;
-+        enableXWayland = false;
-+      })
-+    ]
-+  );
-+
-+  meta.maintainers = with lib.maintainers; [
-+    getchoo
-+    sodiboo
-+  ];
-+}
-diff --git a/nixos/modules/programs/wayland/niri/xwayland-satellite.nix b/nixos/modules/programs/wayland/niri/xwayland-satellite.nix
-new file mode 100644
-index 000000000000..c434bd0d6134
---- /dev/null
-+++ b/nixos/modules/programs/wayland/niri/xwayland-satellite.nix
-@@ -0,0 +1,27 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.programs.niri;
-+in
-+{
-+  options.programs.niri.xwayland-satellite = {
-+    enable = lib.mkEnableOption "xwayland-satellite for Niri" // {
-+      default = true;
-+    };
-+
-+    package = lib.mkPackageOption pkgs "xwayland-satellite" { };
-+  };
-+
-+  config = lib.mkIf (cfg.enable && cfg.xwayland-satellite.enable) {
-+    environment.systemPackages = [ cfg.xwayland-satellite.package ];
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [
-+    getchoo
-+    sodiboo
-+  ];
-+}
+I apologize - I just needed to fix this for myself, and have already taken ~an hour to jump through the various hoops to get this done in a separate nix, redo it to merge to nixpkgs, report warnings to the upstream package, and don't have even more time to read a novel to figure out how to run all the tests, so I can get back to what I was actually trying to do.
+
+I can probably pretty easily test on x86_64-linux and aarch64-darwin, if someone can provide the simple list of commands that I need to run to run the requisite tests, or I'd appreciate if the real maintainer(s) can do the necessary due diligence. This is a pretty simple change to move the package forward from being almost a year out of date.
+
+I did not check to see if any dependencies could be removed, just added the two that broke the build if they were missing (pip and setuptools_scm).
+
+Thanks.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442949
+base-commit: 88cef159e47c0dc56f151593e044453a39a6e547
