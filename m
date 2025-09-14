@@ -1,17 +1,27 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiptop: 2.3.1 -> 2.3.2
-Date: Sun, 14 Sep 2025 09:42:51 +0000
-Message-ID: <441185.c3289398550@nixpkgs.nixlore.dev>
-In-Reply-To: <441185@nixpkgs.nixlore.dev>
-References: <441185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wpa_supplicant: allow duplicate network blocks
+Date: Sun, 14 Sep 2025 09:50:51 +0000
+Message-ID: <441410.rc2347226945@nixpkgs.nixlore.dev>
+In-Reply-To: <441410.rc2346795650@nixpkgs.nixlore.dev>
+References: <441410@nixpkgs.nixlore.dev> <441410.rc2346795650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441185#issuecomment-3289398550
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441410#discussion_r2347226945
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the source-tree you linked actually the one of 2.3.2? 
+> diff --git a/nixos/tests/wpa_supplicant.nix b/nixos/tests/wpa_supplicant.nix
+> @@ -222,4 +272,56 @@ in
+> [...]
+> +      second = {
+> +        ssid = "nixos-test-mixed";
+> +        bssid = "02:00:00:00:00:02";
+> +        pskRaw = "ext:psk_two";
+> +      };
+> +    };
+> +  };
+> +  bssidGuard2 = runBssidTest "bssid-prio-second" "02:00:00:00:00:02" {
 
-Sorry, I made a mistake. 2.3.2 should correspond to the master branch, which was last updated a year ago.
+You're right, I removed the other tests
