@@ -1,38 +1,41 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] soundsource: 5.8.3 -> 5.8.5
-Date: Sun, 14 Sep 2025 00:42:57 +0000
-Message-ID: <442779.patch.7c54f28bf324@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.ansible-core: 2.18.6 -> 2.18.7
+Date: Sun, 14 Sep 2025 00:42:58 +0000
+Message-ID: <442779.patch.a388bc83ba9d@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/7c54f28bf324a214492642161c916a492749afe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/a388bc83ba9dd7080dc1ac071fd180e4152872f1
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ec6dfa84ffc014e0491daca472fbcd2992ddc3b0)
+(cherry picked from commit ec98bd505f05c2664f9ad13a7accb56f44fcdbfc)
 ---
- pkgs/by-name/so/soundsource/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ansible/core.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/so/soundsource/package.nix b/pkgs/by-name/so/soundsource/package.nix
-index 7bec0d15fd60..621e51a8ab05 100644
---- a/pkgs/by-name/so/soundsource/package.nix
-+++ b/pkgs/by-name/so/soundsource/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "soundsource";
--  version = "5.8.3";
-+  version = "5.8.5";
+diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
+index a70913be6ba8..2b635f5160b0 100644
+--- a/pkgs/development/python-modules/ansible/core.nix
++++ b/pkgs/development/python-modules/ansible/core.nix
+@@ -32,7 +32,7 @@
  
-   src = fetchurl {
--    url = "https://web.archive.org/web/20250601123927/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
--    hash = "sha256-tomlsji65xVPTqX36UKf7S04M1iBxsXVJFEFqWPgBac=";
-+    url = "https://web.archive.org/web/20250814234406/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
-+    hash = "sha256-dsnDyQgS72MMQ9SMBar4kEE2PjFxiZYk1dJ2nIE0Y4o=";
+ buildPythonPackage rec {
+   pname = "ansible-core";
+-  version = "2.18.6";
++  version = "2.18.7";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "ansible_core";
+     inherit version;
+-    hash = "sha256-JbsgzhUWobcweDGyY872hAQ7NyBxFGa9nUFk5f1XZVc=";
++    hash = "sha256-GhKb+fzV3KKxfoPOdxR+4vvDxRpJWJcBUol8xbbQquc=";
    };
  
-   dontUnpack = true;
+   # ansible_connection is already wrapped, so don't pass it through
