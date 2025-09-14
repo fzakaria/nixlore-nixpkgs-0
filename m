@@ -1,39 +1,15 @@
 From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] shipwright: 9.0.2 -> 9.0.5
-Date: Sun, 14 Sep 2025 00:41:29 +0000
-Message-ID: <442779.patch.523ed1596f80@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] shipwright: nixfmt-rfc-style
+Date: Sun, 14 Sep 2025 00:41:30 +0000
+Message-ID: <442779.patch.ac4dc6c24bc6@nixpkgs.nixlore.dev>
 In-Reply-To: <442779@nixpkgs.nixlore.dev>
 References: <442779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/523ed1596f80f403900ec5137eea647a681a46d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442779/commits/ac4dc6c24bc69867af91ab1925dc5f6bdd104773
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ab6e596a89268fc2eb5a41142d363413b222478)
----
- pkgs/by-name/sh/shipwright/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sh/shipwright/package.nix b/pkgs/by-name/sh/shipwright/package.nix
-index baf5484ade99..eb34bf74456c 100644
---- a/pkgs/by-name/sh/shipwright/package.nix
-+++ b/pkgs/by-name/sh/shipwright/package.nix
-@@ -111,13 +111,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shipwright";
--  version = "9.0.2";
--
-+  version = "9.0.5";
-   src = fetchFromGitHub {
-     owner = "harbourmasters";
-     repo = "shipwright";
-     tag = finalAttrs.version;
--    hash = "sha256-xmRUUMjQt3CFJ0GxlUsUqmp//XTRWik3jSD4auql7Nk=";
-+    hash = "sha256-F5d4u3Nq/+yYiOgkH/bwWPhZDxgBpJ5ktee0Hc5UmEo=";
-     fetchSubmodules = true;
-     deepClone = true;
-     postFetch = ''
+(cherry picked from commit 714b21048b70c74d53bd0cd84771dec21b0b68bb)
