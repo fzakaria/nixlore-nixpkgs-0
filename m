@@ -1,18 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: 0.3.25 -> 0.3.26
-Date: Sun, 14 Sep 2025 18:35:38 +0000
-Message-ID: <442781.c3289764733@nixpkgs.nixlore.dev>
-In-Reply-To: <442781@nixpkgs.nixlore.dev>
-References: <442781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/loki: refine option descriptions
+Date: Sun, 14 Sep 2025 18:38:39 +0000
+Message-ID: <442975.r3222332641@nixpkgs.nixlore.dev>
+In-Reply-To: <442975@nixpkgs.nixlore.dev>
+References: <442975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442781#issuecomment-3289764733
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442975#pullrequestreview-3222332641
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was this tested by anybody? I didn't see a single nixpkgs-review.
+Approved.
 
-Thought the bot nixpkgs-review run would suffice.
-I downloaded from cache and tested the functionality.
+lgtm, didn't test
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
