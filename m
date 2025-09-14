@@ -1,17 +1,16 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jenkins: Apply hardening options
-Date: Sun, 14 Sep 2025 02:35:31 +0000
-Message-ID: <435751.r3221670014@nixpkgs.nixlore.dev>
-In-Reply-To: <435751@nixpkgs.nixlore.dev>
-References: <435751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdigidocpp: 4.2.0 -> 4.2.1
+Date: Sun, 14 Sep 2025 09:09:24 +0000
+Message-ID: <435809.c3289374773@nixpkgs.nixlore.dev>
+In-Reply-To: <435809@nixpkgs.nixlore.dev>
+References: <435809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435751#pullrequestreview-3221670014
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435809#issuecomment-3289374773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #442860
