@@ -1,23 +1,31 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/labels: don't add stale if issue was mentioned
-Date: Mon, 15 Sep 2025 08:00:31 +0000
-Message-ID: <443016.rc2348172012@nixpkgs.nixlore.dev>
-In-Reply-To: <443016.rc2348089515@nixpkgs.nixlore.dev>
-References: <443016@nixpkgs.nixlore.dev> <443016.rc2348089515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kstars: fix data directory path
+Date: Mon, 15 Sep 2025 08:10:55 +0000
+Message-ID: <442914.r3223378964@nixpkgs.nixlore.dev>
+In-Reply-To: <442914@nixpkgs.nixlore.dev>
+References: <442914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443016#discussion_r2348172012
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442914#pullrequestreview-3223378964
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/labels.js b/ci/github-script/labels.js
-> @@ -263,6 +263,8 @@ module.exports = async ({ github, context, core, dry }) => {
->                'assigned',
->                'commented', // uses updated_at, because that could be > created_at
->                'committed', // uses committer.date
-> +              'connected',
-> +              'cross-referenced',
+Approved.
 
-Yeah, that would be the better way of going about it, changed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442914`
+Commit: `a3e29b8fbf47bbebd93317e92143cf41e86bbdd6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kstars
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
