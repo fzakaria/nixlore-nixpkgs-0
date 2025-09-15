@@ -1,35 +1,56 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.thunar: 4.20.4 -> 4.20.5
-Date: Mon, 15 Sep 2025 17:56:22 +0000
-Message-ID: <443195.c3293314536@nixpkgs.nixlore.dev>
-In-Reply-To: <443195@nixpkgs.nixlore.dev>
-References: <443195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex: 0.34.0 -> 0.36.0
+Date: Mon, 15 Sep 2025 17:57:05 +0000
+Message-ID: <443228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443195#issuecomment-3293314536
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443228
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/openai/codex/releases/tag/rust-v0.35.0
+https://github.com/openai/codex/releases/tag/rust-v0.36.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 443195`
-Commit: `149f91cc0858f443b5aba266e51a9825633249dc`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- xfce.thunar (xfce.thunar-unwrapped)
-- xfce.thunar-archive-plugin
-- xfce.thunar-dropbox-plugin
-- xfce.thunar-media-tags-plugin
-- xfce.thunar.dev (xfce.thunar-unwrapped.dev)
-- xfce.thunar-vcs-plugin
-- xfce.xfce4-screensaver
-- xfce.xfdesktop
-- xfce.xfdesktop.dev
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443228
+base-commit: a802171b9d0ceadefc64b99fb4ffa9abf8f70dbf
