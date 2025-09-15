@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [25.05] nixos/immich: add support for VectorChord
-Date: Mon, 15 Sep 2025 16:09:23 +0000
-Message-ID: <443145.rc2349482665@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 16:10:07 +0000
+Message-ID: <443145.rc2349484297@nixpkgs.nixlore.dev>
 In-Reply-To: <443145.rc2348848280@nixpkgs.nixlore.dev>
 References: <443145@nixpkgs.nixlore.dev> <443145.rc2348848280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443145#discussion_r2349482665
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443145#discussion_r2349484297
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,7 +22,9 @@ Content-Transfer-Encoding: 8bit
 > +        // {
 > +          default = true;
 
-> make enableVectors throw an eval warning in unstable now
+@Scrumplex See this discussion: https://github.com/NixOS/nixpkgs/pull/428568/files#r2265456340
 
-What's the point given the migration happens automatically? The option will be removed eventually and people won't even notice.
-We could print a warning if `enableVectorchord` is off.
+We will have to remove this option (or rather, `enableVectors`) at the start of the 25.11 cycle, and migration needs to be done ideally before moving to 25.11.
+
+I agree that this is a one way change and probably should be handled with more care, since a rollback might break Immich (not sure how that is handled upstream).
+Perhaps leave it off and add an eval warning? Not really sure what the best way to handle this is, given the upstream's scheduling on removing pgvecto.rs support.
