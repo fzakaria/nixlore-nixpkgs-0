@@ -1,53 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.levenshtein: fix cython 3.2 compat
-Date: Mon, 15 Sep 2025 03:52:51 +0000
-Message-ID: <443053.patch.6c98d6cc3fa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.google-genai: unpin websockets
+Date: Mon, 15 Sep 2025 03:52:52 +0000
+Message-ID: <443053.patch.a31a3aa8812b@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/6c98d6cc3fa7932ec561afe37713c09d337c7ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/a31a3aa8812b2aa3558ecd7e76dbba82127096d7
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../levenshtein/cython-3.2-compat.patch             | 13 +++++++++++++
- .../python-modules/levenshtein/default.nix          |  3 +++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/python-modules/levenshtein/cython-3.2-compat.patch
+ pkgs/development/python-modules/google-genai/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/levenshtein/cython-3.2-compat.patch b/pkgs/development/python-modules/levenshtein/cython-3.2-compat.patch
-new file mode 100644
-index 000000000000..f57095760350
---- /dev/null
-+++ b/pkgs/development/python-modules/levenshtein/cython-3.2-compat.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/Levenshtein/CMakeLists.txt b/src/Levenshtein/CMakeLists.txt
-+index 721f7a7..f6159ed 100644
-+--- a/src/Levenshtein/CMakeLists.txt
-++++ b/src/Levenshtein/CMakeLists.txt
-+@@ -9,7 +9,7 @@ function(create_cython_target _name)
-+       MAIN_DEPENDENCY "${CMAKE_CURRENT_LIST_DIR}/${_name}.pyx"
-+       VERBATIM
-+       COMMAND
-+-        Python::Interpreter -m cython "${CMAKE_CURRENT_LIST_DIR}/${_name}.pyx"
-++        Python::Interpreter -m cython --cplus "${CMAKE_CURRENT_LIST_DIR}/${_name}.pyx"
-+         --output-file "${CMAKE_CURRENT_BINARY_DIR}/${_name}.cxx")
-+ 
-+     set(${_name}
-diff --git a/pkgs/development/python-modules/levenshtein/default.nix b/pkgs/development/python-modules/levenshtein/default.nix
-index a365bcf924a6..a9bba86076d7 100644
---- a/pkgs/development/python-modules/levenshtein/default.nix
-+++ b/pkgs/development/python-modules/levenshtein/default.nix
-@@ -23,6 +23,9 @@ buildPythonPackage rec {
-     hash = "sha256-iKWS7gm0t3yPgeX5N09cTa3N1C6GXvIALueO8DlfLfE=";
-   };
+diff --git a/pkgs/development/python-modules/google-genai/default.nix b/pkgs/development/python-modules/google-genai/default.nix
+index 5ae3e2321ef7..03e7223492b1 100644
+--- a/pkgs/development/python-modules/google-genai/default.nix
++++ b/pkgs/development/python-modules/google-genai/default.nix
+@@ -41,6 +41,7 @@ buildPythonPackage rec {
  
-+  # https://github.com/rapidfuzz/Levenshtein/pull/84
-+  patches = [ ./cython-3.2-compat.patch ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "Cython>=3.1.6,<3.2.0" Cython
+   pythonRelaxDeps = [
+     "tenacity"
++    "websockets"
+   ];
+ 
+   dependencies = [
