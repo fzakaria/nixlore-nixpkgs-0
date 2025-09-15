@@ -1,17 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-09-04 -> 0-unstable-2025-09-15
-Date: Mon, 15 Sep 2025 14:38:12 +0000
-Message-ID: <443170.r3224988222@nixpkgs.nixlore.dev>
-In-Reply-To: <443170@nixpkgs.nixlore.dev>
-References: <443170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rocq: 9.1+rc1 -> 9.1.0
+Date: Mon, 15 Sep 2025 14:39:35 +0000
+Message-ID: <443157.c3292527504@nixpkgs.nixlore.dev>
+In-Reply-To: <443157@nixpkgs.nixlore.dev>
+References: <443157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443170#pullrequestreview-3224988222
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443157#issuecomment-3292527504
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/388
