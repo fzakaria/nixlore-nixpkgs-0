@@ -1,17 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsigsegv: disable stackoverflow tests on x86_64-darwin
-Date: Mon, 15 Sep 2025 06:40:04 +0000
-Message-ID: <442969.rc2348013585@nixpkgs.nixlore.dev>
-In-Reply-To: <442969.rc2347658132@nixpkgs.nixlore.dev>
-References: <442969@nixpkgs.nixlore.dev> <442969.rc2347658132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] messer-slim: 5.0 -> 5.1
+Date: Mon, 15 Sep 2025 06:41:38 +0000
+Message-ID: <442724.merged.1757918498@nixpkgs.nixlore.dev>
+In-Reply-To: <442724@nixpkgs.nixlore.dev>
+References: <442724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442969#discussion_r2348013585
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442724
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libsigsegv/package.nix b/pkgs/by-name/li/libsigsegv/package.nix
-
-I see, so it's something we can only detect at build time.
+Merged into master as 9212727496a45649dffa31248b78bad26bf14d91.
