@@ -1,27 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] nixos/lomiri: Exclude Morph Browser by default
-Date: Mon, 15 Sep 2025 13:09:51 +0000
-Message-ID: <439340.rc2348948325@nixpkgs.nixlore.dev>
-In-Reply-To: <439340.rc2315324341@nixpkgs.nixlore.dev>
-References: <439340@nixpkgs.nixlore.dev> <439340.rc2315324341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/eval/compare: add 10.rebuild-nixos-tests label
+Date: Mon, 15 Sep 2025 14:29:44 +0000
+Message-ID: <439255.c3292476007@nixpkgs.nixlore.dev>
+In-Reply-To: <439255@nixpkgs.nixlore.dev>
+References: <439255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439340#discussion_r2348948325
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255#issuecomment-3292476007
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-> @@ -649,14 +650,14 @@ in
-> [...]
-> -              wait_for_text("Morph") # or Gallery, but Morph is already packaged
-> +              wait_for_text("Gallery")
->                machine.screenshot("settings_lomiri-content-hub_peers")
->  
-> -              # Select Morph as content source
-> -              mouse_click(370, 100)
-> +              # Select Gallery as content source
-> +              mouse_click(460, 80)
-
-Submitted with fixed coords: #443158
+Let's try and see how the label works out.
