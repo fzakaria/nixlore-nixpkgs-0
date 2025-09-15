@@ -1,15 +1,27 @@
-From: "juuyokka" <juuyokka@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt-wayland-session: add passthru.providedSessions
-Date: Mon, 15 Sep 2025 03:07:39 +0000
-Message-ID: <436750.c3290318976@nixpkgs.nixlore.dev>
-In-Reply-To: <436750@nixpkgs.nixlore.dev>
-References: <436750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptcpdump: init at 0.37.0
+Date: Mon, 15 Sep 2025 05:39:02 +0000
+Message-ID: <437003.rc2347921433@nixpkgs.nixlore.dev>
+In-Reply-To: <437003.patch.bea5958c63ff@nixpkgs.nixlore.dev>
+References: <437003@nixpkgs.nixlore.dev> <437003.patch.bea5958c63ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436750#issuecomment-3290318976
-X-GitHub-Login: juuyokka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437003#discussion_r2347921433
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be merged into 25.05 as well?
+> diff --git a/pkgs/by-name/pt/ptcpdump/package.nix b/pkgs/by-name/pt/ptcpdump/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +}:
+> +
+> +buildGoModule (final: {
+> +
+> +  pname = "ptcpdump";
+> +  version = "0.35.0";
+> +
+> +  src = fetchurl {
+
+use fetchFromGitHub
