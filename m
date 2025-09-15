@@ -1,41 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.zimports: 0.6.2 -> 0.7.0
-Date: Mon, 15 Sep 2025 03:52:27 +0000
-Message-ID: <443053.patch.898170acfc79@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.zodbpickle: 4.2 -> 4.3
+Date: Mon, 15 Sep 2025 03:52:28 +0000
+Message-ID: <443053.patch.48afd1f3949f@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/898170acfc797f217a3abc7ba54bc631bdd8381c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/48afd1f3949fa67eeeb4c7ea1d98182e328776c4
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit was automatically generated using update-python-libraries.
----
- pkgs/development/python-modules/zimports/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/zopefoundation/zodbpickle/blob/4.3/CHANGES.rst
 
-diff --git a/pkgs/development/python-modules/zimports/default.nix b/pkgs/development/python-modules/zimports/default.nix
-index f76f386e6a0e..d5a16beec9c1 100644
---- a/pkgs/development/python-modules/zimports/default.nix
-+++ b/pkgs/development/python-modules/zimports/default.nix
-@@ -12,7 +12,7 @@
+This commit was automatically generated using update-python-libraries.
+
+Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
+---
+ pkgs/development/python-modules/zodbpickle/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zodbpickle/default.nix b/pkgs/development/python-modules/zodbpickle/default.nix
+index 6af24eb7f7d6..1403943236da 100644
+--- a/pkgs/development/python-modules/zodbpickle/default.nix
++++ b/pkgs/development/python-modules/zodbpickle/default.nix
+@@ -8,19 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "zimports";
--  version = "0.6.2";
-+  version = "0.7.0";
-   format = "setuptools";
+   pname = "zodbpickle";
+-  version = "4.2";
++  version = "4.3";
+   pyproject = true;
  
-   # upstream technically support 3.7 through 3.9, but 3.10 happens to work while 3.11 breaks with an import error
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "sqlalchemyorg";
-     repo = "zimports";
-     tag = "v${version}";
--    hash = "sha256-yI/ZTNqVIu76xivXJ+MoLpPupf0RQjQOnP6OWMPajBo=";
-+    hash = "sha256-5RSVRI1sgCXkkkMQo4azKj8AlShxDWEF6qQoU3VfoI8=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-WoUUT7psNPxnvQDH8InW1TLcQ6A0R9/F4jhGyRkjCkU=";
++    hash = "sha256-3qcOi0CBZ9BjrCOk2vRTJGrNENvljLCmwNew+Gl+oqs=";
    };
  
-   propagatedBuildInputs = [
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools <= 75.6.0" "setuptools"
+-  '';
+-
+   build-system = [ setuptools ];
+ 
+   pythonImportsCheck = [ "zodbpickle" ];
