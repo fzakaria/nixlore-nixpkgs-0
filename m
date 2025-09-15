@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages.libunwind: fix static builds
-Date: Mon, 15 Sep 2025 04:08:03 +0000
-Message-ID: <443040.rc2347835341@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 04:11:12 +0000
+Message-ID: <443040.rc2347837594@nixpkgs.nixlore.dev>
 In-Reply-To: <443040.rc2347778311@nixpkgs.nixlore.dev>
 References: <443040@nixpkgs.nixlore.dev> <443040.rc2347778311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443040#discussion_r2347835341
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443040#discussion_r2347837594
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      ''
 >        + lib.optionalString (doFakeLibgcc && !stdenv.hostPlatform.isWindows) ''
 
-How does this interact with `compiler-rt`’s `doFakeLibgcc` which clashes with it?
+It doesn't, we'd need another derivation to combine the two. A linker script can do that.
