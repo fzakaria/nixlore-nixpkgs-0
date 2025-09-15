@@ -1,27 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stack: requires Cabal < 3.12
-Date: Mon, 15 Sep 2025 12:44:33 +0000
-Message-ID: <443130.rc2348882292@nixpkgs.nixlore.dev>
-In-Reply-To: <443130.rc2348777329@nixpkgs.nixlore.dev>
-References: <443130@nixpkgs.nixlore.dev> <443130.rc2348777329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: remove installed-test that always timeouts
+Date: Mon, 15 Sep 2025 12:45:16 +0000
+Message-ID: <443124.rc2348884211@nixpkgs.nixlore.dev>
+In-Reply-To: <443124.patch.d444b5a0ae81@nixpkgs.nixlore.dev>
+References: <443124@nixpkgs.nixlore.dev> <443124.patch.d444b5a0ae81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443130#discussion_r2348882292
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443124#discussion_r2348884211
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2198,6 +2198,70 @@ with haskellLib;
+> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+> @@ -241,9 +241,12 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +              hash = "sha256-MVwYIvFwiuBx9r6QUR0dHejmsQxVI6KFoZlujSXYJPM=";
-> +              includes = [
-> +                "src/Stack/Prelude.hs"
-> +                "src/Stack/Types/CompilerBuild.hs"
-> +              ];
-> +            }
-> +          ))
-> +        ];
+> -  postUnpack = ''
+> -    patchShebangs ${finalAttrs.src.name}/doc/*.py
+> -    patchShebangs ${finalAttrs.src.name}/doc/input-filter-h.sh
+> +  postPatch = ''
+> +    patchShebangs doc/*.py
+> +    patchShebangs doc/input-filter-h.sh
+> +
+> +    # Remove installed-test that runs forever
 
-I guess replacing the source and then adding the trimmed down patch on top could be an option, but it has about the same complexity to implement, I guess?!
+I know this is very nitpicky, but can we not batch this with unrelated changes?
