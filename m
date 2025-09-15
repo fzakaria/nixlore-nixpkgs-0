@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-python-setup-py: init at 0.2.9
-Date: Mon, 15 Sep 2025 03:17:20 +0000
-Message-ID: <439269.r3222792515@nixpkgs.nixlore.dev>
-In-Reply-To: <439269@nixpkgs.nixlore.dev>
-References: <439269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Reapply "stdenv: Add CPE fields to meta"
+Date: Mon, 15 Sep 2025 05:33:28 +0000
+Message-ID: <439074.c3290553241@nixpkgs.nixlore.dev>
+In-Reply-To: <439074@nixpkgs.nixlore.dev>
+References: <439074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439269#pullrequestreview-3222792515
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439074#issuecomment-3290553241
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Still lgtm
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+IMHO no
