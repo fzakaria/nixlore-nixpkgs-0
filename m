@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.wsproto: 1.2.0 -> 1.3.2
-Date: Mon, 15 Sep 2025 03:52:04 +0000
-Message-ID: <443053.patch.47d8d05af976@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.wtf-peewee: 3.0.6 -> 3.1.0
+Date: Mon, 15 Sep 2025 03:52:05 +0000
+Message-ID: <443053.patch.eb227fe54c34@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/47d8d05af97678ffa3e5a397d9e2017df9792da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/eb227fe54c345a50aec9f26d9ea932cf087b47b3
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,53 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/wsproto/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../python-modules/wtf-peewee/default.nix     | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wsproto/default.nix b/pkgs/development/python-modules/wsproto/default.nix
-index 4e4d6988067f..4f45ac1343a0 100644
---- a/pkgs/development/python-modules/wsproto/default.nix
-+++ b/pkgs/development/python-modules/wsproto/default.nix
-@@ -2,21 +2,24 @@
+diff --git a/pkgs/development/python-modules/wtf-peewee/default.nix b/pkgs/development/python-modules/wtf-peewee/default.nix
+index e65ca905bb0d..a35846e4edb2 100644
+--- a/pkgs/development/python-modules/wtf-peewee/default.nix
++++ b/pkgs/development/python-modules/wtf-peewee/default.nix
+@@ -1,26 +1,28 @@
+ {
    lib,
    buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   h11,
-   pytestCheckHook,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   peewee,
+   wtforms,
+   python,
  }:
  
- buildPythonPackage rec {
-   pname = "wsproto";
--  version = "1.2.0";
--  format = "setuptools";
-+  version = "1.3.2";
-+  pyproject = true;
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "wtf-peewee";
+-  version = "3.0.6";
++  version = "3.1.0";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rVZfJuy5JYij5DvD2WFk3oTNmQJIKxMNDduqlmSoUGU=";
-+    hash = "sha256-uGiF3PKU4VIEkZlQ9mbgb/xsfBFMqQCwYNbhYpNSgpQ=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-gZZEam46tk8SJ/ulqKsxvoF3X3PYGfdfyv7P1cDAC5I=";
++  src = fetchFromGitHub {
++    owner = "coleifer";
++    repo = "wtf-peewee";
++    tag = finalAttrs.version;
++    hash = "sha256-9gVvcPFVA3051Y0sn0mLq1ejKqcGlKZVbIaQ/uH5f4Y=";
    };
  
--  propagatedBuildInputs = [ h11 ];
+-  nativeBuildInputs = [ setuptools ];
 +  build-system = [ setuptools ];
-+
-+  dependencies = [ h11 ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+-  propagatedBuildInputs = [
++  dependencies = [
+     peewee
+     wtforms
+   ];
+@@ -37,4 +39,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
