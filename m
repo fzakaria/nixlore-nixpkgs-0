@@ -1,15 +1,28 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rocq: 9.1+rc1 -> 9.1.0
-Date: Mon, 15 Sep 2025 16:46:19 +0000
-Message-ID: <443157.c3293063727@nixpkgs.nixlore.dev>
-In-Reply-To: <443157@nixpkgs.nixlore.dev>
-References: <443157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gensio: 2.8.15 -> 3.0.0
+Date: Mon, 15 Sep 2025 16:50:42 +0000
+Message-ID: <443192.c3293078678@nixpkgs.nixlore.dev>
+In-Reply-To: <443192@nixpkgs.nixlore.dev>
+References: <443192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443157#issuecomment-3293063727
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443192#issuecomment-3293078678
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already have many packages but I'd rather wait a bit, 9.1.0 just got released today.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443192`
+Commit: `c839dc88d682eb32d09ff6b5f4ece53c1b51683f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gensio
+- ser2net
