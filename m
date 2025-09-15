@@ -1,42 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.securetar: update repo URL
-Date: Mon, 15 Sep 2025 03:53:04 +0000
-Message-ID: <443053.patch.ff87657a2030@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.fs: disable tests relying on the removed pyftpdlib.test
+Date: Mon, 15 Sep 2025 03:53:05 +0000
+Message-ID: <443053.patch.e39be056e84b@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/ff87657a2030979c34359e4a9af74077f10b73ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/e39be056e84b148ecd4068279e294ccc9b297d05
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/securetar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/fs/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/securetar/default.nix b/pkgs/development/python-modules/securetar/default.nix
-index dd46df1b5fc1..657b3855c416 100644
---- a/pkgs/development/python-modules/securetar/default.nix
-+++ b/pkgs/development/python-modules/securetar/default.nix
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/fs/default.nix b/pkgs/development/python-modules/fs/default.nix
+index 4f55ef6384bf..61ecabf3b925 100644
+--- a/pkgs/development/python-modules/fs/default.nix
++++ b/pkgs/development/python-modules/fs/default.nix
+@@ -65,6 +65,9 @@ buildPythonPackage rec {
+     "tests/test_move.py"
+     "tests/test_mirror.py"
+     "tests/test_copy.py"
++    # pyftpdlib removed tests from installation in 2.1.0, resulting in
++    #     ModuleNotFoundError: No module named 'pyftpdlib.test'
++    "tests/test_ftpfs.py"
+   ];
  
-   src = fetchFromGitHub {
--    owner = "pvizeli";
-+    owner = "home-assistant-libs";
-     repo = "securetar";
-     tag = version;
-     hash = "sha256-uVzyVgS8bWxS7jhwVyv7wTNF8REW+dJIhkRaS/8/FmY=";
-@@ -29,8 +29,8 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Module to handle tarfile backups";
--    homepage = "https://github.com/pvizeli/securetar";
--    changelog = "https://github.com/pvizeli/securetar/releases/tag/${src.tag}";
-+    homepage = "https://github.com/home-assistant-libs/securetar";
-+    changelog = "https://github.com/home-assistant-libs/securetar/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+   disabledTests = [
