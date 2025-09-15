@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnomeExtensions.gsconnect: 62 -> 66
-Date: Sat, 13 Sep 2025 21:44:05 +0000
-Message-ID: <432366.c3288875068@nixpkgs.nixlore.dev>
-In-Reply-To: <432366@nixpkgs.nixlore.dev>
-References: <432366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-git-prompt: init at 2.7.1-unstable-23-04-2025
+Date: Mon, 15 Sep 2025 17:46:14 +0000
+Message-ID: <432533.r3225686417@nixpkgs.nixlore.dev>
+In-Reply-To: <432533@nixpkgs.nixlore.dev>
+References: <432533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432366#issuecomment-3288875068
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432533#pullrequestreview-3225686417
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #442742
+Approved.
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
