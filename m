@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor-parser: use full path for `aa-status`
-Date: Mon, 15 Sep 2025 19:20:48 +0000
-Message-ID: <443208.c3293583230@nixpkgs.nixlore.dev>
-In-Reply-To: <443208@nixpkgs.nixlore.dev>
-References: <443208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open5gs{,-webui}: fix webui
+Date: Mon, 15 Sep 2025 19:21:41 +0000
+Message-ID: <443241.c3293587373@nixpkgs.nixlore.dev>
+In-Reply-To: <443241@nixpkgs.nixlore.dev>
+References: <443241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443208#issuecomment-3293583230
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443241#issuecomment-3293587373
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 443208 --package nixosTests.apparmor`
-Commit: `a3b4c88a030d61190b481339e6f9a2849cd4cae1`
+Command: `nixpkgs-review`
+Commit: `a959e2aeaeee24c1a27c8ab53936f80a309c8f11`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 test built:
+  :white_check_mark: 2 packages built:
 
-- nixosTests.apparmor
+- open5gs
+- open5gs-webui
