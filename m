@@ -1,34 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dynaconf: skip failing test
-Date: Mon, 15 Sep 2025 13:28:35 +0000
-Message-ID: <443164.patch.c11b537fdaef@nixpkgs.nixlore.dev>
-In-Reply-To: <443164@nixpkgs.nixlore.dev>
-References: <443164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprlandPlugins.mkHyprlandPlugin: support finalAttrs through lib.extendMkDerivation; update hyprland plugins
+Date: Mon, 15 Sep 2025 13:28:51 +0000
+Message-ID: <443076.c3292168705@nixpkgs.nixlore.dev>
+In-Reply-To: <443076@nixpkgs.nixlore.dev>
+References: <443076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443164/commits/c11b537fdaefb03960812149ed37c88512081664
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443076#issuecomment-3292168705
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dynaconf/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/dynaconf/default.nix b/pkgs/development/python-modules/dynaconf/default.nix
-index 8cf0598eda73..e2da505d0ab1 100644
---- a/pkgs/development/python-modules/dynaconf/default.nix
-+++ b/pkgs/development/python-modules/dynaconf/default.nix
-@@ -59,6 +59,11 @@ buildPythonPackage rec {
-     versionCheckHook
-   ];
- 
-+  disabledTests = [
-+    # AssertionError: assert 42.1 == 'From development env'
-+    "test_envless_load_file"
-+  ];
-+
-   disabledTestPaths = [
-     # import file mismatch
-     # imported module 'app_test' has this __file__ attribute:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443076`
+Commit: `df5fa3c19e5553fe05dde6b53f423723efbb3973`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
