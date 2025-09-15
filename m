@@ -1,15 +1,17 @@
-From: "DerHalbGrieche" <DerHalbGrieche@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bambu-studio: crash when login to bambu lab cloud
-Date: Mon, 15 Sep 2025 14:29:40 +0000
-Message-ID: <440951.c3292475736@nixpkgs.nixlore.dev>
-In-Reply-To: <440951@nixpkgs.nixlore.dev>
-References: <440951@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_48_=E2=86=92_49?=
+Date: Mon, 15 Sep 2025 15:36:21 +0000
+Message-ID: <440720.c3292803384@nixpkgs.nixlore.dev>
+In-Reply-To: <440720@nixpkgs.nixlore.dev>
+References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440951#issuecomment-3292475736
-X-GitHub-Login: DerHalbGrieche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720#issuecomment-3292803384
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be happening for a while now https://github.com/bambulab/BambuStudio/issues/6522
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gnome-49-in-25-05/68589/2
