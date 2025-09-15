@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "JonnieCache" <JonnieCache@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.752 -> 0.0.756
-Date: Mon, 15 Sep 2025 10:31:44 +0000
-Message-ID: <443110.merged.1757932304@nixpkgs.nixlore.dev>
-In-Reply-To: <443110@nixpkgs.nixlore.dev>
-References: <443110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprlandPlugins.mkHyprlandPlugin: support finalAttrs through lib.extendMkDerivation; update hyprland plugins
+Date: Mon, 15 Sep 2025 10:32:51 +0000
+Message-ID: <443076.c3291492661@nixpkgs.nixlore.dev>
+In-Reply-To: <443076@nixpkgs.nixlore.dev>
+References: <443076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443110
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443076#issuecomment-3291492661
+X-GitHub-Login: JonnieCache
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0d3825736ce0e8008777767fb0a0fc898d32c3.
+0.51 of hyprland-plugins is out now
+
+https://github.com/hyprwm/hyprland-plugins/releases/tag/v0.51.0
