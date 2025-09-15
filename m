@@ -1,28 +1,36 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lovely-injector: fix compilation with rustc 1.89.0
-Date: Mon, 15 Sep 2025 10:48:47 +0000
-Message-ID: <441266.rc2348598073@nixpkgs.nixlore.dev>
-In-Reply-To: <441266.rc2337151041@nixpkgs.nixlore.dev>
-References: <441266@nixpkgs.nixlore.dev> <441266.rc2337151041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.37.9 -> 3.38.2
+Date: Mon, 15 Sep 2025 12:31:03 +0000
+Message-ID: <441331.c3291948242@nixpkgs.nixlore.dev>
+In-Reply-To: <441331@nixpkgs.nixlore.dev>
+References: <441331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441266#discussion_r2348598073
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441331#issuecomment-3291948242
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lovely-injector/package.nix b/pkgs/by-name/lo/lovely-injector/package.nix
-> @@ -8,17 +9,29 @@
->  }:
->  let
->    version = "0.7.1";
-> +
-> +  # retour-rs PR #67 (unmerged) fixes compilation with rustc 1.89.0
-> +  retourPatch = fetchpatch {
-> +    url = "https://patch-diff.githubusercontent.com/raw/Hpmason/retour-rs/pull/67.patch";
+## `nixpkgs-review` result
 
-~~Such commits can get gc-ed by github. Nixpkgs policy is to vendor such patches.~~
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Actually the PR is now merged, so we can refer to the commit itself.
-https://github.com/Hpmason/retour-rs/commit/0b472e63329c98d29cb103e673a720b7ffd4e855.patch
+Command: `nixpkgs-review pr 441331`
+Commit: `4014ce137cf0a4f28b2c07c65eb404d24ae5a056`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sydbox
+- sydbox.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sydbox
+- sydbox.man
