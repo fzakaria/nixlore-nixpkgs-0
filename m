@@ -1,13 +1,13 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [25.05] nixos/immich: add support for VectorChord
-Date: Mon, 15 Sep 2025 15:57:12 +0000
-Message-ID: <443145.rc2349454859@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 16:01:35 +0000
+Message-ID: <443145.rc2349464891@nixpkgs.nixlore.dev>
 In-Reply-To: <443145.rc2348848280@nixpkgs.nixlore.dev>
 References: <443145@nixpkgs.nixlore.dev> <443145.rc2348848280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443145#discussion_r2349454859
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443145#discussion_r2349464891
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,7 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        // {
 > +          default = true;
 
-@dotlambda I also haven't heard of anything breaking, and having this on would help with migration of users that don't read release notes.
-
-However, I'm fine with having this disabled for now and making it `default = true;` in a few weeks.
-Let me know what's preferred
+Let's leave it on.
