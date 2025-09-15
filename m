@@ -1,15 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmopolitan: 2.2 -> 4.0.2
-Date: Mon, 15 Sep 2025 18:02:35 +0000
-Message-ID: <443198.c3293339435@nixpkgs.nixlore.dev>
-In-Reply-To: <443198@nixpkgs.nixlore.dev>
-References: <443198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.34.0 -> 0.36.0
+Date: Mon, 15 Sep 2025 18:02:42 +0000
+Message-ID: <443228.c3293339804@nixpkgs.nixlore.dev>
+In-Reply-To: <443228@nixpkgs.nixlore.dev>
+References: <443228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443198#issuecomment-3293339435
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443228#issuecomment-3293339804
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails during check phase.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443228`
+Commit: `7aaa8cd56007913f1876296c7ff46b7f96dc89e1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
