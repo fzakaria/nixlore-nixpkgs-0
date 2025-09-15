@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radio-active: init at 2.9.1
-Date: Mon, 15 Sep 2025 12:15:47 +0000
-Message-ID: <441029.merged.1757938547@nixpkgs.nixlore.dev>
-In-Reply-To: <441029@nixpkgs.nixlore.dev>
-References: <441029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: init at 4.91.0
+Date: Mon, 15 Sep 2025 14:24:53 +0000
+Message-ID: <440997.rc2349190786@nixpkgs.nixlore.dev>
+In-Reply-To: <440997.rc2347609969@nixpkgs.nixlore.dev>
+References: <440997@nixpkgs.nixlore.dev> <440997.rc2347609969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441029
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440997#discussion_r2349190786
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f501ecd2f4b1b8c4f43fee3f1d5cf3e758c2e166.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -2771,6 +2771,8 @@ let
+>            };
+>          };
+>  
+> +      kilocode.Kilo-Code = callPackage ./kilocode.Kilo-Code { };
+
+The "exact" upstream name does not matter. All you are doing with this is breaking grepping for the name because the output package is normalize to lowercase. So nixpkgs developers will see the package named `kilocode.kilo-code` regardless of the casing in this file, then if they grep for that this line will not match it. So please, change it.
