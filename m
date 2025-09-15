@@ -1,27 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Kumpelinus" <Kumpelinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyprlandPlugins.mkHyprlandPlugin: support finalAttrs through lib.extendMkDerivation; update hyprland plugins
-Date: Mon, 15 Sep 2025 17:33:46 +0000
-Message-ID: <443076.rc2349674166@nixpkgs.nixlore.dev>
-In-Reply-To: <443076.rc2349065099@nixpkgs.nixlore.dev>
-References: <443076@nixpkgs.nixlore.dev> <443076.rc2349065099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moribito: init at 0.2.6
+Date: Mon, 15 Sep 2025 17:34:04 +0000
+Message-ID: <443173.rc2349674687@nixpkgs.nixlore.dev>
+In-Reply-To: <443173.rc2349317446@nixpkgs.nixlore.dev>
+References: <443173@nixpkgs.nixlore.dev> <443173.rc2349317446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443076#discussion_r2349674166
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443173#discussion_r2349674687
+X-GitHub-Login: Kumpelinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hycov.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hycov.nix
-> @@ -1,20 +1,19 @@
+> diff --git a/pkgs/by-name/mo/moribito/package.nix b/pkgs/by-name/mo/moribito/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
->    pluginName = "hycov";
->    version = "0.41.2.1";
->  
->    src = fetchFromGitHub {
->      owner = "DreamMaoMao";
->      repo = "hycov";
-> -    rev = version;
-> +    tag = finalAttrs.version;
+> +  meta = {
+> +    description = "Terminal LDAP explorer";
+> +    homepage = "https://github.com/ericschmar/moribito";
+> +    changelog = "https://github.com/ericschmar/moribito/releases/tag/v${version}";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ kumpelinus ];
+> +    mainProgram = "moribito";
+> +    platforms = lib.platforms.linux;
 
-Yep, but I would prefer to do it in a separate PR.
+Alright. I was under the impression that I should only include the platforms that I tested it on. Thank you for the info.
