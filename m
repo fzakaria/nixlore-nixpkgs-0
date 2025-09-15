@@ -1,40 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.pytest-regressions: disable failing tests
-Date: Mon, 15 Sep 2025 03:52:43 +0000
-Message-ID: <443053.patch.66cb62d8570e@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.testscenarios: disable tests
+Date: Mon, 15 Sep 2025 03:52:44 +0000
+Message-ID: <443053.patch.5698e8be8692@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/66cb62d8570eba2ac8c4781c78025be72222e066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/5698e8be86921f5c0953bfbb048ebaaadc54314c
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Various dataframes have representation and compat issues.
+They stopped being compatible with testtools 2.8, the patch to fix does
+not apply and the repo has no useful tags.
 ---
- .../python-modules/pytest-regressions/default.nix      | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/testscenarios/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytest-regressions/default.nix b/pkgs/development/python-modules/pytest-regressions/default.nix
-index 0ada5d9a238a..bc07443a8ccc 100644
---- a/pkgs/development/python-modules/pytest-regressions/default.nix
-+++ b/pkgs/development/python-modules/pytest-regressions/default.nix
-@@ -61,7 +61,15 @@ buildPythonPackage rec {
-     "-Wignore::DeprecationWarning"
+diff --git a/pkgs/development/python-modules/testscenarios/default.nix b/pkgs/development/python-modules/testscenarios/default.nix
+index 81c48bafe257..1daf777f6ede 100644
+--- a/pkgs/development/python-modules/testscenarios/default.nix
++++ b/pkgs/development/python-modules/testscenarios/default.nix
+@@ -40,6 +40,8 @@ buildPythonPackage rec {
+     testtools
    ];
  
--  disabledTests = lib.optionals (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isBigEndian) [
-+  disabledTests = [
-+    # https://github.com/ESSS/pytest-regressions/issues/225
-+    "test_categorical"
-+    "test_dataframe_with"
-+    "test_different_data_types"
-+    "test_nonrange_index"
-+    "test_string_array"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isBigEndian) [
-     # https://github.com/ESSS/pytest-regressions/issues/156
-     # i686-linux not listed in the report, but seems to have this issue as well
-     "test_different_data_types"
++  doCheck = false; # tests not compatible with teststools 2.8
++
+   checkPhase = ''
+     runHook preCheck
+ 
