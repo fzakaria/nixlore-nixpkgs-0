@@ -1,60 +1,19 @@
-From: "TymanWasTaken" <TymanWasTaken@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_radarr_5.26.2.10099_=E2=86=92_5.27.5.10198?=
-Date: Mon, 15 Sep 2025 01:10:26 +0000
-Message-ID: <443036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.nethack: init
+Date: Mon, 15 Sep 2025 01:13:24 +0000
+Message-ID: <442997.rc2347706570@nixpkgs.nixlore.dev>
+In-Reply-To: <442997.rc2347639570@nixpkgs.nixlore.dev>
+References: <442997@nixpkgs.nixlore.dev> <442997.rc2347639570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443036
-X-GitHub-Login: TymanWasTaken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442997#discussion_r2347706570
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/nethack/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/nethack/default.nix
 
-- Unstable (25.11)
-
-### Package name
-
-radarr
-
-### Upstream version
-
-5.27.5.10198
-
-### Nixpkgs version
-
-5.26.2.10099
-
-### Changelog
-
-https://github.com/Radarr/Radarr/releases
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@edwtjo @purcell @nyanloutre
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/443036
+`melpa-packages.nix` sounds better than a manual package.  Some benefits of being a MELPA package:
+- you do not have to manually update it in Nixpkgs, its bump is done with all other elisp packages
+- https://github.com/nix-community/emacs-overlay provides its up-to-date version
