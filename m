@@ -1,15 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Bert-Proesmans" <Bert-Proesmans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.86.5 -> 1.88.1
-Date: Mon, 15 Sep 2025 07:40:33 +0000
-Message-ID: <442245.merged.1757922033@nixpkgs.nixlore.dev>
-In-Reply-To: <442245@nixpkgs.nixlore.dev>
-References: <442245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/windmill: Fix database setup config + target unit
+Date: Mon, 15 Sep 2025 10:08:49 +0000
+Message-ID: <442367.rc2348503095@nixpkgs.nixlore.dev>
+In-Reply-To: <442367.rc2345741916@nixpkgs.nixlore.dev>
+References: <442367@nixpkgs.nixlore.dev> <442367.rc2345741916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442245
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442367#discussion_r2348503095
+X-GitHub-Login: Bert-Proesmans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2515f6499ff1119577c97bc88c9a7f122638ad82.
+> diff --git a/nixos/modules/services/web-apps/windmill.nix b/nixos/modules/services/web-apps/windmill.nix
+> @@ -200,8 +246,9 @@ in
+>  
+>          windmill-worker-native = {
+>            description = "Windmill worker native";
+> -          after = [ "network.target" ] ++ lib.optional cfg.database.createLocally "postgresql.target";
+> -          wantedBy = [ "multi-user.target" ];
+> +          after = [ "network.target" ];
+> +          wants = [ "windmill.target" ];
+
+Removed the wants relationship on the target
