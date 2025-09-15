@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] lxqt-wayland-session: add passthru.providedSessions
-Date: Mon, 15 Sep 2025 18:41:17 +0000
-Message-ID: <443149.merged.1757961677@nixpkgs.nixlore.dev>
-In-Reply-To: <443149@nixpkgs.nixlore.dev>
-References: <443149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-server: 8.4.5-5 -> 8.4.6-6
+Date: Mon, 15 Sep 2025 18:41:49 +0000
+Message-ID: <443199.merged.1757961709@nixpkgs.nixlore.dev>
+In-Reply-To: <443199@nixpkgs.nixlore.dev>
+References: <443199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443149
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443199
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 9e0aaf47e753be6c92328261ef27f0b1a94ad232.
+Merged into master as 62e7e939c4aec18aad22f2e3173619ef36e85903.
