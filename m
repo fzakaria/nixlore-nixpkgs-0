@@ -1,26 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libunwind: fix static builds
-Date: Mon, 15 Sep 2025 05:03:18 +0000
-Message-ID: <443040.rc2347881766@nixpkgs.nixlore.dev>
-In-Reply-To: <443040.rc2347778311@nixpkgs.nixlore.dev>
-References: <443040@nixpkgs.nixlore.dev> <443040.rc2347778311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: fix build on exotic platforms
+Date: Mon, 15 Sep 2025 05:08:24 +0000
+Message-ID: <442885.r3222928540@nixpkgs.nixlore.dev>
+In-Reply-To: <442885@nixpkgs.nixlore.dev>
+References: <442885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443040#discussion_r2347881766
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442885#pullrequestreview-3222928540
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-> @@ -109,9 +109,13 @@ stdenv.mkDerivation (
->        + lib.optionalString (enableShared && stdenv.hostPlatform.isWindows) ''
->          ln -s $out/lib/libunwind.dll.a $out/lib/libunwind_shared.dll.a
->        ''
-> +      + lib.optionalString (doFakeLibgcc && !stdenv.hostPlatform.isWindows && enableShared) ''
-> +        ln -s $out/lib/libunwind${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libgcc_s${stdenv.hostPlatform.extensions.sharedLibrary}
-> +        ln -s $out/lib/libunwind${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libgcc_s${stdenv.hostPlatform.extensions.sharedLibrary}.1
-> +      ''
->        + lib.optionalString (doFakeLibgcc && !stdenv.hostPlatform.isWindows) ''
+Approved.
 
-#443065
+Reviewed-by: qweered <qweered@users.noreply.github.com>
