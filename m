@@ -1,46 +1,48 @@
 From: "David Wolff" <nixpkgs@dav.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lldap: call runHook in buildPhase and installPhase
-Date: Mon, 15 Sep 2025 04:58:46 +0000
-Message-ID: <443064.patch.dbac71aff0f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lldap: use finalAttrs when referring to frontend
+Date: Mon, 15 Sep 2025 04:58:47 +0000
+Message-ID: <443064.patch.bfcaeb207180@nixpkgs.nixlore.dev>
 In-Reply-To: <443064@nixpkgs.nixlore.dev>
 References: <443064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443064/commits/dbac71aff0f3aa9235061e824b861c726afe9fbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443064/commits/bfcaeb2071806aa044fb8d9d4c495bb1ad145d8b
 X-GitHub-Login: dav-wolff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Referring to finalAttrs when setting the assets path
+in postInstall makes it easier to override the frontend
+without also having to override postInstall.
 ---
- pkgs/by-name/ll/lldap/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ll/lldap/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ll/lldap/package.nix b/pkgs/by-name/ll/lldap/package.nix
-index e14a5d130be4..2c606a7bd26d 100644
+index 2c606a7bd26d..b03c0b314574 100644
 --- a/pkgs/by-name/ll/lldap/package.nix
 +++ b/pkgs/by-name/ll/lldap/package.nix
-@@ -76,15 +76,23 @@ let
-       ];
+@@ -101,6 +101,7 @@ let
  
-       buildPhase = ''
-+        runHook preBuild
-+
-         HOME=`pwd` ./app/build.sh
-+
-+        runHook postBuild
-       '';
+ in
+ rustPlatform.buildRustPackage (
++  finalAttrs:
+   commonDerivationAttrs
+   // {
+     cargoBuildFlags = [
+@@ -115,7 +116,7 @@ rustPlatform.buildRustPackage (
+     nativeBuildInputs = [ makeWrapper ];
+     postInstall = ''
+       wrapProgram $out/bin/lldap \
+-        --set LLDAP_ASSETS_PATH ${frontend}
++        --set LLDAP_ASSETS_PATH ${finalAttrs.finalPackage.frontend}
+     '';
  
-       installPhase = ''
-+        runHook preInstall
+     passthru = {
+@@ -138,4 +139,5 @@ rustPlatform.buildRustPackage (
+       mainProgram = "lldap";
+     };
+   }
 +
-         mkdir -p $out
-         cp -R app/{pkg,static} $out/
-         cp app/index_local.html $out/index.html
-         cp -R ${staticAssets finalAttrs.src}/* $out/static
-         rm $out/static/libraries.txt $out/static/fonts/fonts.txt
-+
-+        runHook postInstall
-       '';
- 
-       doCheck = false;
+ )
