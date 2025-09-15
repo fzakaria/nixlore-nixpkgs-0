@@ -1,49 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.uv-build: 0.9.9 -> 0.9.26
-Date: Mon, 15 Sep 2025 03:53:07 +0000
-Message-ID: <443053.patch.6ac6d40fb3de@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.boltons: fix pytest 9 compat
+Date: Mon, 15 Sep 2025 03:53:08 +0000
+Message-ID: <443053.patch.c65ca57607a6@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/6ac6d40fb3def45c4e6fd8fa3abc3e35c3075dc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/c65ca57607a68b3ab6e8184b4fc09ee6b0c2ca6e
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/astral-sh/uv/blob/0.9.26/CHANGELOG.md
 ---
- pkgs/development/python-modules/uv-build/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/boltons/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
-index 02db3b5064ae..6f8f768761fe 100644
---- a/pkgs/development/python-modules/uv-build/default.nix
-+++ b/pkgs/development/python-modules/uv-build/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "uv-build";
--  version = "0.9.9";
-+  version = "0.9.26";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = version;
--    hash = "sha256-i9vdpHA9EfXmw5fhK1tTZG0T2zOlDbjPCGBIizvQzZw=";
-+    hash = "sha256-qvfMB62/0Hvc7m5h+QitvUcS6YZWAV1uGPg8JpCKPNU=";
+diff --git a/pkgs/development/python-modules/boltons/default.nix b/pkgs/development/python-modules/boltons/default.nix
+index 2caf3b4c6f84..c186017c9c13 100644
+--- a/pkgs/development/python-modules/boltons/default.nix
++++ b/pkgs/development/python-modules/boltons/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   flit-core,
+   pytestCheckHook,
+ }:
+@@ -18,6 +19,14 @@ buildPythonPackage rec {
+     hash = "sha256-kBOU17/jRRAGb4MGawY0PY31OJf5arVz+J7xGBoMBkg=";
    };
  
-   nativeBuildInputs = [
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
++  patches = [
++    (fetchpatch {
++      name = "pytest9-compat.patch";
++      url = "https://github.com/mahmoud/boltons/commit/a2af58548936c51a3d859f780e54ba170a6829bb.patch";
++      hash = "sha256-NRjfEKb0doJEtS5GyrF0dJYYr2u+ukogfUmmVnsHAwM=";
++    })
++  ];
++
+   build-system = [ flit-core ];
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-RZkIjHQElqrj+UAz+q6w1CYW3E5/YW9uy2E5KpKvw+w=";
-+    hash = "sha256-3ncKhauappl1MR3EG1bwYVrwhM7gCFRcRyRvYrsDaok=";
-   };
- 
-   buildAndTestSubdir = "crates/uv-build";
+   nativeCheckInputs = [ pytestCheckHook ];
