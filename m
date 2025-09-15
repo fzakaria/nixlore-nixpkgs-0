@@ -1,15 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spyder-kernels: 3.1.0a3 -> 3.1.0b1
-Date: Mon, 15 Sep 2025 04:07:39 +0000
-Message-ID: <442971.merged.1757909259@nixpkgs.nixlore.dev>
-In-Reply-To: <442971@nixpkgs.nixlore.dev>
-References: <442971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libunwind: fix static builds
+Date: Mon, 15 Sep 2025 04:08:03 +0000
+Message-ID: <443040.rc2347835341@nixpkgs.nixlore.dev>
+In-Reply-To: <443040.rc2347778311@nixpkgs.nixlore.dev>
+References: <443040@nixpkgs.nixlore.dev> <443040.rc2347778311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442971
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443040#discussion_r2347835341
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37e3d7d1d47cb0cf01113d6aec22e4913cf8918b.
+> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+> @@ -109,9 +109,13 @@ stdenv.mkDerivation (
+>        + lib.optionalString (enableShared && stdenv.hostPlatform.isWindows) ''
+>          ln -s $out/lib/libunwind.dll.a $out/lib/libunwind_shared.dll.a
+>        ''
+> +      + lib.optionalString (doFakeLibgcc && !stdenv.hostPlatform.isWindows && enableShared) ''
+> +        ln -s $out/lib/libunwind${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libgcc_s${stdenv.hostPlatform.extensions.sharedLibrary}
+> +        ln -s $out/lib/libunwind${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libgcc_s${stdenv.hostPlatform.extensions.sharedLibrary}.1
+> +      ''
+>        + lib.optionalString (doFakeLibgcc && !stdenv.hostPlatform.isWindows) ''
+
+How does this interact with `compiler-rt`’s `doFakeLibgcc` which clashes with it?
