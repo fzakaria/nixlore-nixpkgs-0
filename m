@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.lerobot: init at 0.3.3
-Date: Mon, 15 Sep 2025 23:07:02 +0000
-Message-ID: <431132.closed.1757977622@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 23:07:03 +0000
+Message-ID: <431132.reopened.1757977623@nixpkgs.nixlore.dev>
 In-Reply-To: <431132@nixpkgs.nixlore.dev>
 References: <431132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
