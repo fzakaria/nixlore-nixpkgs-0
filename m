@@ -1,39 +1,38 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hyprlandPlugins.hy3: hl0.50.0 -> hl0.51.0
-Date: Mon, 15 Sep 2025 06:31:24 +0000
-Message-ID: <443076.patch.cc4daa3d2887@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] hyprland-plugins: 0.50.0 -> 0.51.0
+Date: Mon, 15 Sep 2025 06:31:25 +0000
+Message-ID: <443076.patch.df5fa3c19e55@nixpkgs.nixlore.dev>
 In-Reply-To: <443076@nixpkgs.nixlore.dev>
 References: <443076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443076/commits/cc4daa3d28872192a585423e450c705617a13142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443076/commits/df5fa3c19e5553fe05dde6b53f423723efbb3973
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/hyprwm/hyprland-plugins/hy3.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../hyprwm/hyprland-plugins/hyprland-plugins.nix              | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-index ce023efccb85..f302a5fec85f 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-@@ -8,13 +8,13 @@
- }:
- mkHyprlandPlugin (finalAttrs: {
-   pluginName = "hy3";
--  version = "hl0.50.0";
-+  version = "0.51.0";
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
+index a6500e797698..1497950a082e 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
+@@ -13,13 +13,13 @@ let
+             mkHyprlandPlugin,
+           }:
+           let
+-            version = "0.50.0";
++            version = "0.51.0";
  
-   src = fetchFromGitHub {
-     owner = "outfoxxed";
-     repo = "hy3";
--    tag = finalAttrs.version;
--    hash = "sha256-1BTJSqkj+lkIry27HuqA5UB7uRqAUvGT7LAUDQhKjU0=";
-+    tag = "hl${finalAttrs.version}";
-+    hash = "sha256-HjbofK4rSLkkUvOZHdoAY6kn7Ok2bXo14eOKr8hKRHE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+             hyprland-plugins-src = fetchFromGitHub {
+               owner = "hyprwm";
+               repo = "hyprland-plugins";
+               tag = "v${version}";
+-              hash = "sha256-XJJ+frO4NOxVkoSGc1Mag8ESumzx2FmVRspOgFlMqF8=";
++              hash = "sha256-6jAtMjnWq8kty/dpPbIKxIupUG+WAE2AKMIKhxdLYNo=";
+             };
+           in
+           mkHyprlandPlugin {
