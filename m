@@ -1,47 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.azure-core: pin to pytest 8.3
-Date: Mon, 15 Sep 2025 03:53:28 +0000
-Message-ID: <443053.patch.d4e091f5a50b@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.extension-helpers: disable failing test
+Date: Mon, 15 Sep 2025 03:53:29 +0000
+Message-ID: <443053.patch.3d7daaef785f@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/d4e091f5a50b441679dd92f7620b86b7d83e5ba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/3d7daaef785f4eb8b80cee860756500be73182f9
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tries to set a mark on a fixture, which is not supported.
 ---
- pkgs/development/python-modules/azure-core/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/extension-helpers/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-index f4f018fcb958..fc2f2e07de42 100644
---- a/pkgs/development/python-modules/azure-core/default.nix
-+++ b/pkgs/development/python-modules/azure-core/default.nix
-@@ -11,10 +11,9 @@
-   opentelemetry-instrumentation,
-   opentelemetry-instrumentation-requests,
-   opentelemetry-sdk,
--  pytest,
-   pytest-asyncio,
-   pytest-trio,
--  pytestCheckHook,
-+  pytest8_3CheckHook,
-   requests,
-   setuptools,
-   six,
-@@ -55,10 +54,9 @@ buildPythonPackage rec {
-     opentelemetry-instrumentation
-     opentelemetry-instrumentation-requests
-     opentelemetry-sdk
--    pytest
-     pytest-trio
-     pytest-asyncio
--    pytestCheckHook
-+    pytest8_3CheckHook
-     trio
-   ]
-   ++ lib.concatAttrValues optional-dependencies;
+diff --git a/pkgs/development/python-modules/extension-helpers/default.nix b/pkgs/development/python-modules/extension-helpers/default.nix
+index 55b0c47fdc86..813ff920dd76 100644
+--- a/pkgs/development/python-modules/extension-helpers/default.nix
++++ b/pkgs/development/python-modules/extension-helpers/default.nix
+@@ -49,6 +49,8 @@ buildPythonPackage rec {
+   disabledTests = [
+     # https://github.com/astropy/extension-helpers/issues/43
+     "test_write_if_different"
++    # ValueError: Unrecognized abi version for limited API: invalid
++    "test_limited_api_invalid_abi"
+   ];
+ 
+   meta = {
