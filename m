@@ -1,63 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.scipy: fix build
-Date: Mon, 15 Sep 2025 03:52:40 +0000
-Message-ID: <443053.patch.3cadb0cf9084@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.pandas: fix src reproducibility
+Date: Mon, 15 Sep 2025 03:52:41 +0000
+Message-ID: <443053.patch.133de8997843@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/3cadb0cf908455a617a29bc08ab317a28aecec11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/133de89978435e70a51e6788b39cd5de28ef5492
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scipy/default.nix          | 20 ++-----------------
- 1 file changed, 2 insertions(+), 18 deletions(-)
+ pkgs/development/python-modules/pandas/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index e4c065629e46..43f471b1638d 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -28,7 +28,7 @@
-   pybind11,
-   pooch,
-   xsimd,
--  boost188,
-+  boost189,
-   qhull,
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index c083167e69bc..2e4f488abb8a 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -70,7 +70,10 @@ let
+       owner = "pandas-dev";
+       repo = "pandas";
+       tag = "v${version}";
+-      hash = "sha256-pJTi0CL/ymXwERBsN4i7vjyUehklPjSSgfwpYbgoI+c=";
++      postFetch = ''
++        sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${src.tag})"/' $out/pandas/_version.py
++      '';
++      hash = "sha256-sUOPZZalTJBJwcqyXwDkmT9UX7Ni71vUa3YdFRwSiJY=";
+     };
  
-   # dependencies
-@@ -64,22 +64,6 @@ buildPythonPackage (finalAttrs: {
-       excludes = [ "doc/source/dev/contributor/meson_advanced.rst" ];
-     })
-   ];
--  # A NOTE regarding the Numpy version relaxing: Both Numpy versions 1.x &
--  # 2.x are supported. However upstream wants to always build with Numpy 2,
--  # and with it to still be able to run with a Numpy 1 or 2. We insist to
--  # perform this substitution even though python3.pkgs.numpy is of version 2
--  # nowadays, because our ecosystem unfortunately doesn't allow easily
--  # separating runtime and build-system dependencies. See also:
--  #
--  # https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790
--  #
--  # Being able to build (& run) with Numpy 1 helps for python environments
--  # that override globally the `numpy` attribute to point to `numpy_1`.
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "Cython>=3.0.8,<3.2.0" "Cython>=3.0.8" \
--      --replace-fail "numpy>=2.0.0,<2.6" numpy
--  '';
- 
-   build-system = [
-     cython
-@@ -104,7 +88,7 @@ buildPythonPackage (finalAttrs: {
-     pybind11
-     pooch
-     xsimd
--    boost188
-+    boost189
-     qhull
-   ];
- 
+     build-system = [
