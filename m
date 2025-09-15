@@ -1,62 +1,42 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "ssoss" <skyler.soss@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apparmor-parser: use full path for `aa-status`
-Date: Mon, 15 Sep 2025 17:02:34 +0000
-Message-ID: <443208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apparmor-parser: use full path for aa-status
+Date: Mon, 15 Sep 2025 17:02:35 +0000
+Message-ID: <443208.patch.a3b4c88a030d@nixpkgs.nixlore.dev>
+In-Reply-To: <443208@nixpkgs.nixlore.dev>
+References: <443208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443208/commits/a3b4c88a030d61190b481339e6f9a2849cd4cae1
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`apparmor.service` calls the `aa-remove-unknown` script.
-Because that script uses `/bin/sh` and not Bash, the service always produces an error:
-```
-$ journalctl -eu apparmor
-...
-aa-remove-unknown[683760]: /nix/store/7sac10q78g90jpcm2li12cd71rkq0lkp-apparmor-parser-4.1.1/lib/apparmor/rc.apparmor.functions: line 54: which: command not found
-```
-This patch changes the use of `which` to `command -v`, the POSIX-compliant method for looking up the path of an executable.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Replaces the dynamic lookup of the aa-status path with the full Nix
+derivation path. This change also fixes issues with the use of which
+causing POSIX shell incompatibilities.
 ---
+ pkgs/by-name/ap/apparmor-parser/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443208
-base-commit: f1ca72de56019fa3dc5c5adcfef8984a233bb003
+diff --git a/pkgs/by-name/ap/apparmor-parser/package.nix b/pkgs/by-name/ap/apparmor-parser/package.nix
+index aa21b93bf592..2e00c9c5eb4e 100644
+--- a/pkgs/by-name/ap/apparmor-parser/package.nix
++++ b/pkgs/by-name/ap/apparmor-parser/package.nix
+@@ -9,6 +9,7 @@
+ 
+   # apparmor deps
+   libapparmor,
++  apparmor-bin-utils,
+ 
+   # testing
+   perl,
+@@ -28,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace rc.apparmor.functions \
+       --replace-fail "/sbin/apparmor_parser" "$out/bin/apparmor_parser" # FIXME
+     substituteInPlace rc.apparmor.functions \
+-      --replace-fail "/usr/sbin/aa-status" '$(which aa-status)'
++      --replace-fail "/usr/sbin/aa-status" "${lib.getExe' apparmor-bin-utils "aa-status"}"
+     sed -i rc.apparmor.functions -e '2i . ${./fix-rc.apparmor.functions.sh}'
+   '';
+ 
