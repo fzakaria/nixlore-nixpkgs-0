@@ -1,38 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] playwright: provide expat for chromium-headless-shell
-Date: Mon, 15 Sep 2025 03:53:23 +0000
-Message-ID: <443053.patch.3b6fe2259668@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python313Packages.google-cloud-iam: 2.20.0 -> 2.21.0
+Date: Mon, 15 Sep 2025 03:53:24 +0000
+Message-ID: <443053.patch.a527e84e5ee2@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/3b6fe2259668851baf060f379a49e2f8a0043f04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/a527e84e5ee25960590b1ed6c2a033876b0dca33
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/playwright/chromium-headless-shell.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/google-cloud-iam/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/playwright/chromium-headless-shell.nix b/pkgs/development/web/playwright/chromium-headless-shell.nix
-index 5c76ef66c874..beac46a4bdb6 100644
---- a/pkgs/development/web/playwright/chromium-headless-shell.nix
-+++ b/pkgs/development/web/playwright/chromium-headless-shell.nix
-@@ -10,6 +10,7 @@
+diff --git a/pkgs/development/python-modules/google-cloud-iam/default.nix b/pkgs/development/python-modules/google-cloud-iam/default.nix
+index 48b80a05fefd..1d8995698fa9 100644
+--- a/pkgs/development/python-modules/google-cloud-iam/default.nix
++++ b/pkgs/development/python-modules/google-cloud-iam/default.nix
+@@ -17,14 +17,14 @@
  
-   alsa-lib,
-   at-spi2-atk,
-+  expat,
-   glib,
-   libXcomposite,
-   libXdamage,
-@@ -44,6 +45,7 @@ let
-     buildInputs = [
-       alsa-lib
-       at-spi2-atk
-+      expat
-       glib
-       libXcomposite
-       libXdamage
+ buildPythonPackage rec {
+   pname = "google-cloud-iam";
+-  version = "2.20.0";
++  version = "2.21.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "google-cloud-python";
+     tag = "google-cloud-iam-v${version}";
+-    hash = "sha256-ICSBKEqNaXZZopGDwB0pkt06xN0gnsTBUA/HCQVxQTU=";
++    hash = "sha256-dVgcnnInqjUjySL7wjxGzI33t1YZJ8e9mSsmjAJ+fBI=";
+   };
+ 
+   sourceRoot = "${src.name}/packages/google-cloud-iam";
