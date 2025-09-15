@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seafile-client: 9.0.14 -> 9.0.15
-Date: Mon, 15 Sep 2025 04:31:30 +0000
-Message-ID: <443042.r3222872866@nixpkgs.nixlore.dev>
-In-Reply-To: <443042@nixpkgs.nixlore.dev>
-References: <443042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-upgrade: 1.27.0 -> 1.28.0
+Date: Mon, 15 Sep 2025 04:31:42 +0000
+Message-ID: <443018.merged.1757910702@nixpkgs.nixlore.dev>
+In-Reply-To: <443018@nixpkgs.nixlore.dev>
+References: <443018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443042#pullrequestreview-3222872866
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443018
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice to add
-```nix
-meta.changelog = "https://github.com/haiwen/seafile-client/releases/tag/${src.tag}";
+Merged into master as ac802288a35703d264d94739f7371946e55276f4.
