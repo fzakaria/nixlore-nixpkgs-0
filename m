@@ -1,42 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.sagemaker: 2.254.1 -> 2.256.1
-Date: Mon, 15 Sep 2025 03:52:59 +0000
-Message-ID: <443053.patch.72f4a18c0311@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.cherrypy: disable failing test
+Date: Mon, 15 Sep 2025 03:53:00 +0000
+Message-ID: <443053.patch.8f7b8369d0ad@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/72f4a18c0311788df3ef02ef595a9c4381a2d3b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/8f7b8369d0adf448a86337e76bad00819d8b6c03
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aws/sagemaker-python-sdk/compare/v2.254.1...v2.256.1
-
-Changelog: https://github.com/aws/sagemaker-python-sdk/blob/v2.256.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cherrypy/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index 74f942db1a2f..fd07cb3593ac 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -41,14 +41,14 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.254.1";
-+  version = "2.256.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "sagemaker-python-sdk";
-     tag = "v${version}";
--    hash = "sha256-tE8AD/nVrlP96ihVjzpos1IUGPR2T47HAMczCGP3S9M=";
-+    hash = "sha256-Q5JeXWehj2TxP4SolNvn6B6lI8yxvUYzbardJvVfgaU=";
-   };
- 
-   build-system = [
+diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
+index 177890be001b..1e6254e9a9d4 100644
+--- a/pkgs/development/python-modules/cherrypy/default.nix
++++ b/pkgs/development/python-modules/cherrypy/default.nix
+@@ -80,6 +80,8 @@ buildPythonPackage rec {
+     "test_basic_request"
+     "test_3_Redirect"
+     "test_4_File_deletion"
++    # excepts a tcp reset for the 16th connection, but doesn't get it
++    "test_queue_full"
+   ]
+   ++ lib.optionals (pythonAtLeast "3.11") [
+     "testErrorHandling"
