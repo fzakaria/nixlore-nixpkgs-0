@@ -1,34 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.readme-renderer: fix docutils compat
-Date: Mon, 15 Sep 2025 03:52:49 +0000
-Message-ID: <443053.patch.be13dc16a379@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python3Packages.ml-dtypes: relax setuptools constraint
+Date: Mon, 15 Sep 2025 03:52:50 +0000
+Message-ID: <443053.patch.b4b62bbe24b2@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/be13dc16a3799ca8c2f3e626c834c3690ddafc50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/b4b62bbe24b2673f5c932a9040c42f7ab6ee792e
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/readme-renderer/default.nix | 5 +++++
+ pkgs/development/python-modules/ml-dtypes/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/readme-renderer/default.nix b/pkgs/development/python-modules/readme-renderer/default.nix
-index 4aa98f49e278..0132864c422c 100644
---- a/pkgs/development/python-modules/readme-renderer/default.nix
-+++ b/pkgs/development/python-modules/readme-renderer/default.nix
-@@ -29,6 +29,11 @@ buildPythonPackage rec {
-       url = "https://github.com/pypa/readme_renderer/commit/04d5cfe76850192364eff344be7fe27730af8484.patch";
-       hash = "sha256-QBU3zL3DB8gYYwtKrIC8+H8798pU9Sz3T9e/Q/dXksw=";
-     })
-+    (fetchpatch2 {
-+      name = "docutils-0.22-compat.patch";
-+      url = "https://github.com/pypa/readme_renderer/commit/d047a29755a204afca8873a6ecf30e686ccf6a27.patch";
-+      hash = "sha256-GHTfRuOZr5c4mwu4s8K5IpvG1ZP1o/qd0U4H09BzhE8=";
-+    })
-   ];
+diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
+index 5a6c426b2921..fb7f135e6462 100644
+--- a/pkgs/development/python-modules/ml-dtypes/default.nix
++++ b/pkgs/development/python-modules/ml-dtypes/default.nix
+@@ -30,6 +30,11 @@ buildPythonPackage rec {
+     fetchSubmodules = true;
+   };
  
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools~=" "setuptools>="
++  '';
++
    build-system = [ setuptools ];
+ 
+   dependencies = [ numpy ];
