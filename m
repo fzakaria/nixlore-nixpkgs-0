@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcpuid: 0.8.0 -> 0.8.1
-Date: Mon, 15 Sep 2025 05:18:02 +0000
-Message-ID: <435108.merged.1757913482@nixpkgs.nixlore.dev>
-In-Reply-To: <435108@nixpkgs.nixlore.dev>
-References: <435108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrasect: init at 2025-08-27
+Date: Mon, 15 Sep 2025 09:35:41 +0000
+Message-ID: <435093.c3291266139@nixpkgs.nixlore.dev>
+In-Reply-To: <435093@nixpkgs.nixlore.dev>
+References: <435093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435108
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435093#issuecomment-3291266139
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e56f0b05b27278870c628dc45095050b02f924ec.
+@qweered done - and thanks in advance!
