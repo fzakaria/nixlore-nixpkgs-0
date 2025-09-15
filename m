@@ -1,31 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.cherrypy: disable failing test
-Date: Mon, 15 Sep 2025 03:53:00 +0000
-Message-ID: <443053.patch.8f7b8369d0ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.overrides: fix pytest9 compat
+Date: Mon, 15 Sep 2025 03:53:01 +0000
+Message-ID: <443053.patch.dc5914413ccb@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/8f7b8369d0adf448a86337e76bad00819d8b6c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/dc5914413ccbf8eae2df17c845729f5287cb9fd5
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cherrypy/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/overrides/default.nix      | 11 ++++-------
+ .../overrides/pytest9-compat.patch            | 19 +++++++++++++++++++
+ 2 files changed, 23 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/python-modules/overrides/pytest9-compat.patch
 
-diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
-index 177890be001b..1e6254e9a9d4 100644
---- a/pkgs/development/python-modules/cherrypy/default.nix
-+++ b/pkgs/development/python-modules/cherrypy/default.nix
-@@ -80,6 +80,8 @@ buildPythonPackage rec {
-     "test_basic_request"
-     "test_3_Redirect"
-     "test_4_File_deletion"
-+    # excepts a tcp reset for the 16th connection, but doesn't get it
-+    "test_queue_full"
-   ]
-   ++ lib.optionals (pythonAtLeast "3.11") [
-     "testErrorHandling"
+diff --git a/pkgs/development/python-modules/overrides/default.nix b/pkgs/development/python-modules/overrides/default.nix
+index c938ee0d8506..6e039f28c807 100644
+--- a/pkgs/development/python-modules/overrides/default.nix
++++ b/pkgs/development/python-modules/overrides/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonAtLeast,
+   pytestCheckHook,
+   setuptools,
+ }:
+@@ -19,14 +18,12 @@ buildPythonPackage rec {
+     hash = "sha256-gQDw5/RpAFNYWFOuxIAArPkCOoBYWUnsDtv1FEFteHo=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  # https://github.com/mkorpela/overrides/pull/136
++  patches = [ ./pytest9-compat.patch ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [ setuptools ];
+ 
+-  disabledTests = lib.optionals (pythonAtLeast "3.12") [
+-    # KeyError: 'assertRaises'
+-    "test_enforcing_when_incompatible"
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "overrides" ];
+ 
+diff --git a/pkgs/development/python-modules/overrides/pytest9-compat.patch b/pkgs/development/python-modules/overrides/pytest9-compat.patch
+new file mode 100644
+index 000000000000..e810f60c76f5
+--- /dev/null
++++ b/pkgs/development/python-modules/overrides/pytest9-compat.patch
+@@ -0,0 +1,19 @@
++diff --git a/conftest.py b/conftest.py
++index a00ac4e..51f37fe 100644
++--- a/conftest.py
+++++ b/conftest.py
++@@ -1,11 +1,10 @@
++ import sys
+++from pathlib import Path
++ from typing import Optional
++ 
++-import py
++ 
++-
++-def pytest_ignore_collect(path: py.path.local, config: "Config") -> Optional[bool]:
+++def pytest_ignore_collect(collection_path: Path) -> Optional[bool]:
++     if sys.version_info[0] == 3 and sys.version_info[1] < 8:
++-        if str(path).endswith("__py38.py"):
+++        if str(collection_path.name).endswith("__py38.py"):
++             return True
++     return None
