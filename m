@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.zeroc-ice: 3.7.10.1 -> 3.8.0.post1
-Date: Mon, 15 Sep 2025 03:52:26 +0000
-Message-ID: <443053.patch.3dbb1e308238@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.zimports: 0.6.2 -> 0.7.0
+Date: Mon, 15 Sep 2025 03:52:27 +0000
+Message-ID: <443053.patch.898170acfc79@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/3dbb1e30823886261d1d2bf50c11ac9a0c03e3df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/898170acfc797f217a3abc7ba54bc631bdd8381c
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/zeroc-ice/default.nix | 4 ++--
+ pkgs/development/python-modules/zimports/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zeroc-ice/default.nix b/pkgs/development/python-modules/zeroc-ice/default.nix
-index f95f770d5652..e30a88321754 100644
---- a/pkgs/development/python-modules/zeroc-ice/default.nix
-+++ b/pkgs/development/python-modules/zeroc-ice/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/zimports/default.nix b/pkgs/development/python-modules/zimports/default.nix
+index f76f386e6a0e..d5a16beec9c1 100644
+--- a/pkgs/development/python-modules/zimports/default.nix
++++ b/pkgs/development/python-modules/zimports/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "zeroc-ice";
--  version = "3.7.10.1";
-+  version = "3.8.0.post1";
-   pyproject = true;
+   pname = "zimports";
+-  version = "0.6.2";
++  version = "0.7.0";
+   format = "setuptools";
  
-   # Upstream PR: https://github.com/zeroc-ice/ice/pull/2910
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "zeroc_ice";
-     inherit version;
--    hash = "sha256-sGOq/aNg33EfdpRVKbtUFXbyZr5B5dWi3Xf10yDBhmQ=";
-+    hash = "sha256-SwR/4BSH/8+cYWVKA7aE3bnFOL52fWzynFehZr5VC9c=";
+   # upstream technically support 3.7 through 3.9, but 3.10 happens to work while 3.11 breaks with an import error
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "sqlalchemyorg";
+     repo = "zimports";
+     tag = "v${version}";
+-    hash = "sha256-yI/ZTNqVIu76xivXJ+MoLpPupf0RQjQOnP6OWMPajBo=";
++    hash = "sha256-5RSVRI1sgCXkkkMQo4azKj8AlShxDWEF6qQoU3VfoI8=";
    };
  
-   build-system = [ setuptools ];
+   propagatedBuildInputs = [
