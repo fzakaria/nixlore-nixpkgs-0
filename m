@@ -1,54 +1,49 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mago: use `finalAttrs` pattern
-Date: Mon, 15 Sep 2025 09:05:39 +0000
-Message-ID: <443102.patch.e66f3eb102d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mago: use `versionCheckHook`
+Date: Mon, 15 Sep 2025 09:05:40 +0000
+Message-ID: <443102.patch.14789e1eace6@nixpkgs.nixlore.dev>
 In-Reply-To: <443102@nixpkgs.nixlore.dev>
 References: <443102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443102/commits/e66f3eb102d323592025727c959de9845a007e71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443102/commits/14789e1eace6b86f11e7c229bf08da1fbabd00c4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mago/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ma/mago/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index e3ae5a1b4ce6..d0d1057edcec 100644
+index d0d1057edcec..a90e4f75dc56 100644
 --- a/pkgs/by-name/ma/mago/package.nix
 +++ b/pkgs/by-name/ma/mago/package.nix
-@@ -8,15 +8,15 @@
-   mago,
+@@ -4,8 +4,7 @@
+   fetchFromGitHub,
+   pkg-config,
+   openssl,
+-  testers,
+-  mago,
++  versionCheckHook,
  }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mago";
-   version = "0.26.1";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -30,13 +29,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "carthage-software";
-     repo = "mago";
--    tag = version;
-     hash = "sha256-9WrSHjs1EdDqTXuB0HbIzQCQWp4okkdy3jTVl4J2wUg=";
-+    tag = finalAttrs.version;
-   };
+   buildInputs = [ openssl ];
  
-   cargoHash = "sha256-7/kbuWcy1IwAL7m87WPgyhwPidLL9K65u6ybpj0Ryl0=";
-@@ -39,11 +39,11 @@ rustPlatform.buildRustPackage rec {
-   };
+-  passthru = {
+-    tests.version = testers.testVersion {
+-      package = mago;
+-      command = "mago --version";
+-      version = "mago ${version}";
+-    };
+-  };
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
  
    meta = {
--    changelog = "https://github.com/carthage-software/mago/releases/tag/${version}";
-+    changelog = "https://github.com/carthage-software/mago/releases/tag/${finalAttrs.version}";
-     description = "Toolchain for PHP that aims to provide a set of tools to help developers write better code";
-     homepage = "https://github.com/carthage-software/mago";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ gaelreyrol ];
-     mainProgram = "mago";
-   };
--}
-+})
+     changelog = "https://github.com/carthage-software/mago/releases/tag/${finalAttrs.version}";
