@@ -1,31 +1,23 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.cabal2nix-unstable: 2025-09-09 -> 2025-09-15
-Date: Mon, 15 Sep 2025 17:39:47 +0000
-Message-ID: <443219.patch.726881ee5a1a@nixpkgs.nixlore.dev>
-In-Reply-To: <443219@nixpkgs.nixlore.dev>
-References: <443219@nixpkgs.nixlore.dev>
+Subject: The second Steering Committee election
+Date: Mon, 15 Sep 2025 17:40:07 +0000
+Message-ID: <443220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443219/commits/726881ee5a1a4cf1f6e9e0a1b6f932e7c023993e
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443220
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+One year has passed since the Nix community voted in the very first Nix Steering Committee. As some of their terms are coming to an end, the community must once again cast their ballots to form the next SC.
+Call to action
+
+* If you are an automatically eligible voter, add your email to the voter list:
+    https://github.com/NixOS/SC-election-2025/edit/main/eligible.csv
+* If you are not automatically eligible but significantly contributed to the official projects in one way or another, you may ask for an exception
+
+Full announcement: https://discourse.nixos.org/t/the-election-committee-announces-the-second-steering-committee-election/69354
+
 ---
- .../cabal2nix-unstable/cabal2nix.nix          |     6 +-
- .../distribution-nixpkgs.nix                  |     6 +-
- .../cabal2nix-unstable/hackage-db.nix         |     6 +-
- .../cabal2nix-unstable/language-nix.nix       |    15 +-
- .../haskell-modules/hackage-packages.nix      | 37166 ++++++++--------
- 5 files changed, 18604 insertions(+), 18595 deletions(-)
-
-[nixlore: this patch is 3051021 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/cabal2nix.nix
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/distribution-nixpkgs.nix
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/hackage-db.nix
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix b/pkgs/development/haskell-modules/cabal2nix-unstable/language-nix.nix
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/726881ee5a1a4cf1f6e9e0a1b6f932e7c023993e.patch
+GitHub: https://github.com/NixOS/nixpkgs/issues/443220
