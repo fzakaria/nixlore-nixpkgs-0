@@ -1,27 +1,15 @@
-From: "Kumpelinus" <Kumpelinus@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moribito: init at 0.2.6
-Date: Mon, 15 Sep 2025 17:34:04 +0000
-Message-ID: <443173.rc2349674687@nixpkgs.nixlore.dev>
-In-Reply-To: <443173.rc2349317446@nixpkgs.nixlore.dev>
-References: <443173@nixpkgs.nixlore.dev> <443173.rc2349317446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2025-09-03 -> 0-unstable-2025-09-09
+Date: Mon, 15 Sep 2025 17:37:17 +0000
+Message-ID: <443166.merged.1757957837@nixpkgs.nixlore.dev>
+In-Reply-To: <443166@nixpkgs.nixlore.dev>
+References: <443166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443173#discussion_r2349674687
-X-GitHub-Login: Kumpelinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443166
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moribito/package.nix b/pkgs/by-name/mo/moribito/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  meta = {
-> +    description = "Terminal LDAP explorer";
-> +    homepage = "https://github.com/ericschmar/moribito";
-> +    changelog = "https://github.com/ericschmar/moribito/releases/tag/v${version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ kumpelinus ];
-> +    mainProgram = "moribito";
-> +    platforms = lib.platforms.linux;
-
-Alright. I was under the impression that I should only include the platforms that I tested it on. Thank you for the info.
+Merged into master as 88ac91fa000850ec900d37bd9ace335889c5673a.
