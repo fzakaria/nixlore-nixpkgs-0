@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-shana: 0.3.15 -> 0.3.16
-Date: Mon, 15 Sep 2025 23:19:10 +0000
-Message-ID: <443143.merged.1757978350@nixpkgs.nixlore.dev>
-In-Reply-To: <443143@nixpkgs.nixlore.dev>
-References: <443143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: disable more flaky tests
+Date: Mon, 15 Sep 2025 23:27:28 +0000
+Message-ID: <443250.c3294311963@nixpkgs.nixlore.dev>
+In-Reply-To: <443250@nixpkgs.nixlore.dev>
+References: <443250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443143
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443250#issuecomment-3294311963
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5651f8ca23053d6314353eb1d4cd5f089c4f38d.
+What do you think of moving _all_ the tests into a `.tests.suite` passthru derivation?
+
+And do we want to report these to upstream?
