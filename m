@@ -1,32 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.langchain-tests: relax pytest & vcrpy constraint
-Date: Mon, 15 Sep 2025 03:53:09 +0000
-Message-ID: <443053.patch.19af444baa1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.krb5: relax cython constraint
+Date: Mon, 15 Sep 2025 03:53:10 +0000
+Message-ID: <443053.patch.394ec73e0ef1@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/19af444baa1a61624387366956d8325c9b4cc62b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/394ec73e0ef1c10dfc5f5e93460e3308c8a2cb77
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-tests/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/krb5/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
-index 15356490fd7a..bb08244095a2 100644
---- a/pkgs/development/python-modules/langchain-tests/default.nix
-+++ b/pkgs/development/python-modules/langchain-tests/default.nix
-@@ -48,7 +48,9 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/python-modules/krb5/default.nix b/pkgs/development/python-modules/krb5/default.nix
+index f587c629664c..163b0763cd48 100644
+--- a/pkgs/development/python-modules/krb5/default.nix
++++ b/pkgs/development/python-modules/krb5/default.nix
+@@ -20,6 +20,11 @@ buildPythonPackage rec {
+     hash = "sha256-TN0shf9HcBCO2vSP7fGYiM+Vb/N04ul+QPhBKwSMruY=";
+   };
  
-   pythonRelaxDeps = [
-+    "pytest"
-     "syrupy"
-+    "vcrpy"
-   ];
- 
-   dependencies = [
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "Cython ==" "Cython >="
++  '';
++
+   build-system = [
+     cython
+     setuptools
