@@ -1,29 +1,52 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph
-Date: Mon, 15 Sep 2025 10:04:10 +0000
-Message-ID: <442652.c3291379900@nixpkgs.nixlore.dev>
-In-Reply-To: <442652@nixpkgs.nixlore.dev>
-References: <442652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imake: add support for riscv and loongarch
+Date: Mon, 15 Sep 2025 10:11:56 +0000
+Message-ID: <442869.c3291414127@nixpkgs.nixlore.dev>
+In-Reply-To: <442869@nixpkgs.nixlore.dev>
+References: <442869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442652#issuecomment-3291379900
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442869#issuecomment-3291414127
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Adding `libtommath` to `buildInputs` fixes that but produces different errors:
+## `nixpkgs-review` result
 
-That's because Tcl/Tk 9.0 isn't supported by Python <3.12 Tkinter at all.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- https://github.com/python/cpython/issues/112672
-- https://github.com/python/cpython/pull/112681
+Command: `nixpkgs-review pr 442869`
+Commit: `daf339296fecabf9375ec2d56fffc9e580a53ffe`
 
-Also, regarding the missing `libtommath` header:
+---
+### `x86_64-linux`
 
-- https://github.com/python/cpython/issues/103839
-- https://github.com/python/cpython/pull/103842
+  :white_check_mark: 26 packages built:
 
-Tkinter tests are still not completely passing with Tcl/Tk 9.0 in the current version of the upcoming Python 3.14, even though this is currently being worked on, from what I can tell.
-
-I opened https://github.com/NixOS/nixpkgs/pull/442184 a few days ago to temporarily revert to building with Tcl/Tk 8.6 and to enable tests to hopefully catch Tcl/Tk incompatibilities like this in the future.
+- caffeine-ng
+- gbsplay
+- imake (xorg.imake)
+- koules
+- larswm
+- lwm
+- mlvwm
+- nas
+- nx-libs
+- oneko
+- vncrec
+- x11docker
+- x2goclient
+- x2goserver
+- xautolock
+- xcruiser
+- xearth
+- xlife
+- xmountains
+- xskat
+- xsok
+- xspim
+- xxgdb
+- xxkb
+- xxkb.man
+- xzoom
