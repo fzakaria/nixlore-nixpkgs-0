@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/murmur: Reverse order of allowed address families
+Subject: Re: [PATCH 0/2] python3Packages.unsloth 2025.8.9 -> 2025.9.4; unsloth-zoo 2025.8.8 -> 2025.9.5
 Date: Mon, 15 Sep 2025 19:19:53 +0000
-Message-ID: <441983.c3293580190@nixpkgs.nixlore.dev>
-In-Reply-To: <441983@nixpkgs.nixlore.dev>
-References: <441983@nixpkgs.nixlore.dev>
+Message-ID: <441988.merged.1757963993@nixpkgs.nixlore.dev>
+In-Reply-To: <441988@nixpkgs.nixlore.dev>
+References: <441988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441983#issuecomment-3293580190
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441988
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think Murmur will implement support for unix sockets, because there is no point in it. Then you would have to use something else as a proxy for tunneling the connections. Or only local clients would be able to connect, which doesn't make sense for a voip server.
+Merged into master as 2695d0e13a40b80e7f2c3d29cd4c9e38bab35c8c.
