@@ -1,37 +1,22 @@
-From: "chetgurevitch" <chetgurevitch@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_bcachefs-tools:_fs_usage/top_fail_with_=E2=80=9CInvalid_arg?= =?utf-8?q?ument=E2=80=9D?=
-Date: Mon, 15 Sep 2025 01:03:08 +0000
-Message-ID: <430637.c3290144772@nixpkgs.nixlore.dev>
-In-Reply-To: <430637@nixpkgs.nixlore.dev>
-References: <430637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages.llvm: avoid build directory references
+Date: Mon, 15 Sep 2025 15:29:08 +0000
+Message-ID: <430776.r3225224535@nixpkgs.nixlore.dev>
+In-Reply-To: <430776@nixpkgs.nixlore.dev>
+References: <430776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430637#issuecomment-3290144772
-X-GitHub-Login: chetgurevitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430776#pullrequestreview-3225224535
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adjusted overlay which works with the newly released 1.31.0 bcachefs-tools. If anyone needs to update them in the future you can just update the version and blank out the hashes, then update them when it gives you values.
-
-```
-nixpkgs.overlays = [
-  (final: prev: {
-    bcachefs-tools = prev.bcachefs-tools.overrideAttrs (previousAttrs: rec {
-      version = "1.31.0";
-
-      src = prev.fetchFromGitHub {
-        owner = "koverstreet";
-        repo = "bcachefs-tools";
-        rev = "v${version}";
-        hash = "sha256-wYlfU4PTcVSPSHbIIDbl8pBOJsBAAl44XBapwFZ528U=";
-      };
-
-      cargoDeps = prev.rustPlatform.fetchCargoVendor {
-        inherit src;
-        hash = "sha256-ZCzw3cDpQ8fb2jLYdIWrmlNTPStikIs09jx6jzzC2vM=";
-      };
-    });
-  })
-];
-```
+The PR's base branch is set to `staging`, but 12 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto f77e9a221df52340b3c1e89641cc912febc0e9f1 795f1c3ce4bca076cf689f769debdb8bff5527e4
+  git push --force-with-lease
+  ```
