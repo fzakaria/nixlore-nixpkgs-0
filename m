@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolibarr: 22.0.0 -> 22.0.1
-Date: Mon, 15 Sep 2025 22:09:57 +0000
-Message-ID: <443255.c3294134779@nixpkgs.nixlore.dev>
-In-Reply-To: <443255@nixpkgs.nixlore.dev>
-References: <443255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciinema_3: 3.0.0-rc.5 -> 3.0.0
+Date: Mon, 15 Sep 2025 22:22:43 +0000
+Message-ID: <443203.c3294176974@nixpkgs.nixlore.dev>
+In-Reply-To: <443203@nixpkgs.nixlore.dev>
+References: <443203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443255#issuecomment-3294134779
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443203#issuecomment-3294176974
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #443277
+Thanks for beating me to it! Good for review now, then.
