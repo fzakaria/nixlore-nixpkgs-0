@@ -1,13 +1,13 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] euporie: init at 2.8.12
-Date: Mon, 15 Sep 2025 11:11:43 +0000
-Message-ID: <440551.rc2348658910@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 11:13:22 +0000
+Message-ID: <440551.rc2348664866@nixpkgs.nixlore.dev>
 In-Reply-To: <440551.rc2348228468@nixpkgs.nixlore.dev>
 References: <440551@nixpkgs.nixlore.dev> <440551.rc2348228468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440551#discussion_r2348658910
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440551#discussion_r2348664866
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "A LaTeX math converter to unicode text";
 
-Maybe, but it's from pypi description :)
-
-https://pypi.org/project/flatlatex/
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
