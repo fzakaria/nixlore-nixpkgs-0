@@ -1,15 +1,17 @@
-From: "ckiyme" <ckiyme@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stremio
-Date: Mon, 15 Sep 2025 07:11:51 +0000
-Message-ID: <437992.c3290782167@nixpkgs.nixlore.dev>
-In-Reply-To: <437992@nixpkgs.nixlore.dev>
-References: <437992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.marcusolsson-calendar-panel: 4.0.1 -> 4.1.0
+Date: Mon, 15 Sep 2025 09:27:15 +0000
+Message-ID: <437696.r3223676581@nixpkgs.nixlore.dev>
+In-Reply-To: <437696@nixpkgs.nixlore.dev>
+References: <437696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437992#issuecomment-3290782167
-X-GitHub-Login: ckiyme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437696#pullrequestreview-3223676581
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tagging the package maintainers for reference: @abbradar  @griffi-gh
+Approved.
+
+Reviewed-by: nagisa <nagisa@users.noreply.github.com>
