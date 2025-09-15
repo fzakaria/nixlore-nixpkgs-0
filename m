@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lrcsnc: init at 0.1.0
-Date: Mon, 15 Sep 2025 12:41:02 +0000
-Message-ID: <441933.r3224425824@nixpkgs.nixlore.dev>
-In-Reply-To: <441933@nixpkgs.nixlore.dev>
-References: <441933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unsloth: add CUDA tests using GPU
+Date: Mon, 15 Sep 2025 12:42:01 +0000
+Message-ID: <441728.rc2348875733@nixpkgs.nixlore.dev>
+In-Reply-To: <441728.rc2348594960@nixpkgs.nixlore.dev>
+References: <441728@nixpkgs.nixlore.dev> <441728.rc2348594960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441933#pullrequestreview-3224425824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441728#discussion_r2348875733
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
+> @@ -78,13 +100,47 @@ buildPythonPackage rec {
+> [...]
+> +          import os
+> +          os.environ["CC"] = "${stdenv.cc}/bin/gcc"
+> +          os.environ["CXX"] = "${stdenv.cc}/bin/g++"
+> +
+> +          import sys
+> +          sys.path.insert(0, "${testSrc}")
+> +
+> +          ${builtins.readFile "${testSrc}/tests/qlora/test_unsloth_qlora_train_and_merge.py"}
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+import-from-derivation, try evaluating it with ``--option allow-import-from-derivation false``. IFD is forbidden on hydra.
