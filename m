@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-next: 3.7.1 -> 3.7.3
-Date: Mon, 15 Sep 2025 23:45:05 +0000
-Message-ID: <443282.r3226623014@nixpkgs.nixlore.dev>
-In-Reply-To: <443282@nixpkgs.nixlore.dev>
-References: <443282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 2.7.1 -> 2.7.2
+Date: Mon, 15 Sep 2025 23:45:12 +0000
+Message-ID: <443284.closed.1757979912@nixpkgs.nixlore.dev>
+In-Reply-To: <443284@nixpkgs.nixlore.dev>
+References: <443284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443282#pullrequestreview-3226623014
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443284
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Closed without merging.
