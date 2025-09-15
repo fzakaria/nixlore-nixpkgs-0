@@ -1,22 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages.llvm: avoid build directory references
-Date: Mon, 15 Sep 2025 15:29:08 +0000
-Message-ID: <430776.r3225224535@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 15:31:50 +0000
+Message-ID: <430776.c3292783430@nixpkgs.nixlore.dev>
 In-Reply-To: <430776@nixpkgs.nixlore.dev>
 References: <430776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430776#pullrequestreview-3225224535
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430776#issuecomment-3292783430
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 12 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto f77e9a221df52340b3c1e89641cc912febc0e9f1 795f1c3ce4bca076cf689f769debdb8bff5527e4
-  git push --force-with-lease
-  ```
+Rebased for LLVM drops, and did some patch clean‐up I missed previously.
