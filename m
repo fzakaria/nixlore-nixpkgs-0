@@ -1,52 +1,55 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundler: 2.7.1 -> 2.7.2
-Date: Mon, 15 Sep 2025 23:29:33 +0000
-Message-ID: <443284.patch.d8828896de09@nixpkgs.nixlore.dev>
-In-Reply-To: <443284@nixpkgs.nixlore.dev>
-References: <443284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa.llvmpipeHook: do not set LIBGL_DRIVERS_PATH
+Date: Mon, 15 Sep 2025 23:29:37 +0000
+Message-ID: <443285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443284/commits/d8828896de09084ab1da69a805a219525322501c
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443285
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bundler/package.nix                     | 4 ++--
- pkgs/development/interpreters/ruby/rubygems/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Since Mesa 24.2, LIBGL_DRIVERS_PATH has been dropped in favor of making all the GL frontends link directly to the Gallium backend driver.
 
-diff --git a/pkgs/by-name/bu/bundler/package.nix b/pkgs/by-name/bu/bundler/package.nix
-index e1e5c1fdbc36..1789ef0c7203 100644
---- a/pkgs/by-name/bu/bundler/package.nix
-+++ b/pkgs/by-name/bu/bundler/package.nix
-@@ -13,8 +13,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.7.1";
--  source.sha256 = "sha256-CtWgAqh5d2sqmL5lL1V6yHMb4zU2EtY/pO8bJwbcHgs=";
-+  version = "2.7.2";
-+  source.sha256 = "sha256-Heyvni4ay5G2WGopJcjz9tojNKgnMaYv8t7RuDwoOHE=";
-   dontPatchShebangs = true;
- 
-   postFixup = ''
-diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
-index 58295fb55547..0e676a64c2d3 100644
---- a/pkgs/development/interpreters/ruby/rubygems/default.nix
-+++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rubygems";
--  version = "3.7.1";
-+  version = "3.7.2";
- 
-   src = fetchurl {
-     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
--    hash = "sha256-dQyMdxGA1B7SNYNE5UYe3ugxWMCoG3eZaaEzmWG8EWM=";
-+    hash = "sha256-7+zgEiWlMvS1LPh2TSCgDg0p7W+Fsz2TAt9IlqkPpas=";
-   };
- 
-   patches = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443285
+base-commit: 5263bc6f38b908d53e3e27e3b023f9627c5ea136
