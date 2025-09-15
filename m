@@ -1,39 +1,79 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mari0: 1.6.2 -> 1.6.2-unstable-2023-08-08
-Date: Mon, 15 Sep 2025 12:35:39 +0000
-Message-ID: <443148.patch.7aa09595a3a6@nixpkgs.nixlore.dev>
-In-Reply-To: <443148@nixpkgs.nixlore.dev>
-References: <443148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.4.4 -> 0.4.6
+Date: Mon, 15 Sep 2025 12:38:38 +0000
+Message-ID: <443115.c3291977909@nixpkgs.nixlore.dev>
+In-Reply-To: <443115@nixpkgs.nixlore.dev>
+References: <443115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443148/commits/7aa09595a3a62abe5da0fd7eb2c0e1c72a899753
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443115#issuecomment-3291977909
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mari0/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mari0/package.nix b/pkgs/by-name/ma/mari0/package.nix
-index 385df03910ee..d18e20da557e 100644
---- a/pkgs/by-name/ma/mari0/package.nix
-+++ b/pkgs/by-name/ma/mari0/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mari0";
--  version = "1.6.2";
-+  version = "1.6.2-unstable-2023-08-08";
- 
-   src = fetchFromGitHub {
-     owner = "Stabyourself";
-     repo = "mari0";
--    rev = version;
--    sha256 = "1zqaq4w599scsjvy1rsb21fd2r8j3srx9vym4ir9bh666dp36gxa";
-+    rev = "57829fd23e783d1a2993b9d64a7f7e6b131e572f";
-+    sha256 = "sha256-rmsj6gMTleeWx911j5/sfpfQG54HDtsfsTyPDbEkLhE=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443115`
+Commit: [`8d5a7f1e02a1f5c2fd33954b4c4df7c2287a18c8`](https://github.com/NixOS/nixpkgs/commit/8d5a7f1e02a1f5c2fd33954b4c4df7c2287a18c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d5a7f1e02a1f5c2fd33954b4c4df7c2287a18c8..pull/443115/head))
+Merge: [`d761d1434ed723a6629ebf49a7bed2b4029ad477`](https://github.com/NixOS/nixpkgs/commit/d761d1434ed723a6629ebf49a7bed2b4029ad477)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17731877500
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.moyopy
+- python312Packages.moyopy.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.moyopy
+- python312Packages.moyopy.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.moyopy
+- python312Packages.moyopy.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.moyopy
+- python312Packages.moyopy.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
