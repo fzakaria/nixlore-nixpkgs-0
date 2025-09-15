@@ -1,27 +1,20 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: remove installed-test that always timeouts
-Date: Mon, 15 Sep 2025 13:38:34 +0000
-Message-ID: <443124.rc2349037988@nixpkgs.nixlore.dev>
-In-Reply-To: <443124.rc2348884211@nixpkgs.nixlore.dev>
-References: <443124@nixpkgs.nixlore.dev> <443124.rc2348884211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprlandPlugins.mkHyprlandPlugin: support finalAttrs through lib.extendMkDerivation; update hyprland plugins
+Date: Mon, 15 Sep 2025 13:38:45 +0000
+Message-ID: <443076.r3224678439@nixpkgs.nixlore.dev>
+In-Reply-To: <443076@nixpkgs.nixlore.dev>
+References: <443076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443124#discussion_r2349037988
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443076#pullrequestreview-3224678439
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-> @@ -241,9 +241,12 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  postUnpack = ''
-> -    patchShebangs ${finalAttrs.src.name}/doc/*.py
-> -    patchShebangs ${finalAttrs.src.name}/doc/input-filter-h.sh
-> +  postPatch = ''
-> +    patchShebangs doc/*.py
-> +    patchShebangs doc/input-filter-h.sh
-> +
-> +    # Remove installed-test that runs forever
+Approved.
 
-Done.
+I had an issue with my config.
+Looks good to me.
+
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
