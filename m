@@ -1,13 +1,13 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openssl: Enable tests, add missing patch comments
-Date: Mon, 15 Sep 2025 15:35:33 +0000
-Message-ID: <443190.rc2349400884@nixpkgs.nixlore.dev>
-In-Reply-To: <443190.patch.a31a53ecffd7@nixpkgs.nixlore.dev>
-References: <443190@nixpkgs.nixlore.dev> <443190.patch.a31a53ecffd7@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 15:36:49 +0000
+Message-ID: <443190.rc2349404065@nixpkgs.nixlore.dev>
+In-Reply-To: <443190.rc2349400884@nixpkgs.nixlore.dev>
+References: <443190@nixpkgs.nixlore.dev> <443190.rc2349400884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443190#discussion_r2349400884
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443190#discussion_r2349404065
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +      });
 
-I don't see `doCheck = false` in the main derivation though; 
-so doesn't building it by default do the checks as the test?
+Contrary to popular belief, `doCheck` is false by default for `mkDerivation` :upside_down_face:
