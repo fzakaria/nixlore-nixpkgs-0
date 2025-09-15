@@ -1,49 +1,42 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mago: use `versionCheckHook`
-Date: Mon, 15 Sep 2025 09:05:40 +0000
-Message-ID: <443102.patch.14789e1eace6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mago: 0.26.1 -> 1.0.0-beta.14
+Date: Mon, 15 Sep 2025 09:05:41 +0000
+Message-ID: <443102.patch.3fa4584a965b@nixpkgs.nixlore.dev>
 In-Reply-To: <443102@nixpkgs.nixlore.dev>
 References: <443102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443102/commits/14789e1eace6b86f11e7c229bf08da1fbabd00c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443102/commits/3fa4584a965bc364e7e1badf10bdc8394a706c91
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mago/package.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/by-name/ma/mago/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index d0d1057edcec..a90e4f75dc56 100644
+index a90e4f75dc56..315685e76a36 100644
 --- a/pkgs/by-name/ma/mago/package.nix
 +++ b/pkgs/by-name/ma/mago/package.nix
-@@ -4,8 +4,7 @@
-   fetchFromGitHub,
-   pkg-config,
-   openssl,
--  testers,
--  mago,
-+  versionCheckHook,
- }:
+@@ -9,16 +9,16 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -30,13 +29,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mago";
+-  version = "0.26.1";
++  version = "1.0.0-beta.14";
  
-   buildInputs = [ openssl ];
+   src = fetchFromGitHub {
+     owner = "carthage-software";
+     repo = "mago";
+-    hash = "sha256-9WrSHjs1EdDqTXuB0HbIzQCQWp4okkdy3jTVl4J2wUg=";
+     tag = finalAttrs.version;
++    hash = "sha256-UKoq4RkFcLS47DZHPY/MhrRuLQoWYLoOzO2BeeJZoQw=";
+   };
  
--  passthru = {
--    tests.version = testers.testVersion {
--      package = mago;
--      command = "mago --version";
--      version = "mago ${version}";
--    };
--  };
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
+-  cargoHash = "sha256-7/kbuWcy1IwAL7m87WPgyhwPidLL9K65u6ybpj0Ryl0=";
++  cargoHash = "sha256-/THZFU3lJbgJGA4lxWt6fyiHqIgQ539vj57iKoQfXZo=";
  
-   meta = {
-     changelog = "https://github.com/carthage-software/mago/releases/tag/${finalAttrs.version}";
+   env = {
+     # Get openssl-sys to use pkg-config
