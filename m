@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seniorpw: init at 0.8.1
-Date: Mon, 15 Sep 2025 14:39:20 +0000
-Message-ID: <442983.rc2349234222@nixpkgs.nixlore.dev>
-In-Reply-To: <442983.patch.6b4d87c084f5@nixpkgs.nixlore.dev>
-References: <442983@nixpkgs.nixlore.dev> <442983.patch.6b4d87c084f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ncclient: fix hash
+Date: Mon, 15 Sep 2025 14:49:21 +0000
+Message-ID: <442775.c3292586490@nixpkgs.nixlore.dev>
+In-Reply-To: <442775@nixpkgs.nixlore.dev>
+References: <442775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442983#discussion_r2349234222
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442775#issuecomment-3292586490
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seniorpw/package.nix b/pkgs/by-name/se/seniorpw/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "seniorpw";
-> +  version = "0.8.1";
-> +
-> +  src = fetchFromGitLab {
-> +    owner = "retirement-home";
-> +    repo = "seniorpw";
-> +    rev = "${version}";
-
-```suggestion
-    tag = "${version}";
-```
+@HarisDotParis @robsliwi Hi! This will fix ansible too
