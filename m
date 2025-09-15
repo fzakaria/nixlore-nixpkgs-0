@@ -1,44 +1,61 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3.pkgs.numba: use writableTmpDirAsHomeHook
-Date: Mon, 15 Sep 2025 03:53:18 +0000
-Message-ID: <443053.patch.08ffb38f35a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3.pkgs.numba: categorise expression arguments
+Date: Mon, 15 Sep 2025 03:53:19 +0000
+Message-ID: <443053.patch.06195a0c24d5@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/08ffb38f35a429db57b363abf99ee1a50f5a99fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/06195a0c24d5ea98d3ff1535340a3984c10f2ba3
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numba/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/numba/default.nix          | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-index cb85f56a40f4..1511aad23cab 100644
+index 1511aad23cab..57adb9fd39b0 100644
 --- a/pkgs/development/python-modules/numba/default.nix
 +++ b/pkgs/development/python-modules/numba/default.nix
-@@ -12,6 +12,7 @@
-   writers,
+@@ -2,19 +2,23 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  python,
+   buildPythonPackage,
++  replaceVars,
++
++  # nativeBuildInputs
+   setuptools,
+-  numpy,
+-  numpy_1,
++
++  # dependencies
+   llvmlite,
+-  replaceVars,
+-  writers,
++  numpy,
++
++  # tests
    numba,
    pytestCheckHook,
-+  writableTmpDirAsHomeHook,
+   writableTmpDirAsHomeHook,
+-
+-  config,
++  numpy_1,
++  writers,
++  python,
  
-   config,
+   # CUDA-only dependencies:
+   addDriverRunpath,
+@@ -22,6 +26,7 @@
+   cudaPackages,
  
-@@ -86,11 +87,11 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    writableTmpDirAsHomeHook
-   ];
- 
-+  # https://github.com/NixOS/nixpkgs/issues/255262
-   preCheck = ''
--    export HOME="$(mktemp -d)"
--    # https://github.com/NixOS/nixpkgs/issues/255262
-     cd $out
-   '';
- 
+   # CUDA flags:
++  config,
+   cudaSupport ? config.cudaSupport,
+   testsWithoutSandbox ? false,
+   doFullCheck ? false,
