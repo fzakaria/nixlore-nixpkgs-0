@@ -1,19 +1,53 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] hyprlandPlugins.mkHyprlandPlugin: support finalAttrs through lib.extendMkDerivation; update hyprland plugins
-Date: Mon, 15 Sep 2025 06:45:35 +0000
-Message-ID: <443076.r3223122173@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 06:49:04 +0000
+Message-ID: <443076.c3290717182@nixpkgs.nixlore.dev>
 In-Reply-To: <443076@nixpkgs.nixlore.dev>
 References: <443076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443076#pullrequestreview-3223122173
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443076#issuecomment-3290717182
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-diff LGTM
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Command: `nixpkgs-review pr 443076`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/17724318686
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
