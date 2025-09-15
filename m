@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.cffi: disable failing tests
-Date: Mon, 15 Sep 2025 03:52:38 +0000
-Message-ID: <443053.patch.892d0a56abbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.sqlalchemy: 2.0.45 -> 2.0.46
+Date: Mon, 15 Sep 2025 03:52:39 +0000
+Message-ID: <443053.patch.81baa9715033@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/892d0a56abbc517386ca2de919d594c5678a13d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/81baa9715033f5bf263a086fdd457f7d19ddd57f
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_46
 ---
- pkgs/development/python-modules/cffi/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
-index 0c837d51ffce..8be0bfc0872d 100644
---- a/pkgs/development/python-modules/cffi/default.nix
-+++ b/pkgs/development/python-modules/cffi/default.nix
-@@ -33,6 +33,15 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index 40c59e716df4..f3f8e36d3e29 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -43,14 +43,14 @@
  
-   doCheck = !(stdenv.hostPlatform.isMusl || stdenv.hostPlatform.useLLVM or false);
+ buildPythonPackage rec {
+   pname = "sqlalchemy";
+-  version = "2.0.45";
++  version = "2.0.46";
+   pyproject = true;
  
-+  disabledTests = [
-+    # parse errror
-+    "test_dont_remove_comment_in_line_directives"
-+    "test_multiple_line_directives"
-+    "test_commented_line_directive"
-+    # exception mismatch
-+    "test_unknown_name"
-+  ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
+   src = fetchFromGitHub {
+     owner = "sqlalchemy";
+     repo = "sqlalchemy";
+     tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-ZAiRR456KkSdXkCiy+TXjdeOJwrLlmVxJfl1x8/XHIs=";
++    hash = "sha256-R0d8ipiaj7IL6mHV4c1Kyd6hV+kn5NhZexruRQsyL8c=";
+   };
  
-   meta = {
+   postPatch = ''
