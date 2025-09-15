@@ -1,54 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] globus-cli: 3.38.0 -> 3.41.0
-Date: Mon, 15 Sep 2025 03:52:47 +0000
-Message-ID: <443053.patch.ce140c713f01@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.pyee: fix tests
+Date: Mon, 15 Sep 2025 03:52:48 +0000
+Message-ID: <443053.patch.13508c232b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/ce140c713f01c98890d7771b6a3004b5e56d2f86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/13508c232b5f1b81bb8730b34f39a4bf3a58a977
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/globus/globus-cli/releases/tag/3.41.0
 ---
- pkgs/by-name/gl/globus-cli/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyee/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/gl/globus-cli/package.nix b/pkgs/by-name/gl/globus-cli/package.nix
-index 7b0e8c765957..cd101d19950b 100644
---- a/pkgs/by-name/gl/globus-cli/package.nix
-+++ b/pkgs/by-name/gl/globus-cli/package.nix
-@@ -8,18 +8,18 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "globus-cli";
--  version = "3.38.0";
-+  version = "3.41.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "globus";
-     repo = "globus-cli";
-     tag = version;
--    hash = "sha256-TjJ0GBXRYSMbWfCkGJSBzToHEjoN5ZJAzZe2yiRJhtg=";
-+    hash = "sha256-bTS4dXQU49asmPmgUnf4VjAWJ34+1YbXmCJ4KOeOoMI=";
+diff --git a/pkgs/development/python-modules/pyee/default.nix b/pkgs/development/python-modules/pyee/default.nix
+index eb61c6b0b880..b006dc85785f 100644
+--- a/pkgs/development/python-modules/pyee/default.nix
++++ b/pkgs/development/python-modules/pyee/default.nix
+@@ -23,6 +23,11 @@ buildPythonPackage rec {
+     hash = "sha256-s5HjxaQ00fURiiVhUAHbyPZpz0EKtn0ExNTgfFVIHDc=";
    };
  
-   build-system = with python3Packages; [
--    setuptools
-+    flit-core
-     ruamel-yaml
-   ];
- 
-@@ -32,6 +32,8 @@ python3Packages.buildPythonApplication rec {
-     requests
-   ];
- 
-+  pythonRelaxDeps = [ "globus-sdk" ];
++  postPatch = ''
++    # specifies a string for addopts, but must be a list since pytest9
++    sed -i '/addopts/d' pyproject.toml
++  '';
 +
-   nativeBuildInputs = [ installShellFiles ];
- 
-   nativeCheckInputs = with python3Packages; [
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm
