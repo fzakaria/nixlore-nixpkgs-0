@@ -1,90 +1,19 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.r8126: init at 10.016.00
-Date: Mon, 15 Sep 2025 13:53:49 +0000
-Message-ID: <443168.patch.3e35732909ac@nixpkgs.nixlore.dev>
-In-Reply-To: <443168@nixpkgs.nixlore.dev>
-References: <443168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildKernelModule: init
+Date: Mon, 15 Sep 2025 13:58:31 +0000
+Message-ID: <443122.c3292318122@nixpkgs.nixlore.dev>
+In-Reply-To: <443122@nixpkgs.nixlore.dev>
+References: <443122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443168/commits/3e35732909ac8dde51700e81a3e06fed2317e253
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443122#issuecomment-3292318122
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/r8126/default.nix | 51 ++++++++++++++++++++++++
- pkgs/top-level/linux-kernels.nix         |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/os-specific/linux/r8126/default.nix
+I agree, this should be documented in the manual, to help reach a point where all kernel modules are packaged like this, so in case of future changes affecting all modules (been there, done that) we can just alter the helper.
 
-diff --git a/pkgs/os-specific/linux/r8126/default.nix b/pkgs/os-specific/linux/r8126/default.nix
-new file mode 100644
-index 000000000000..46fd5e876808
---- /dev/null
-+++ b/pkgs/os-specific/linux/r8126/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  kernel,
-+  kernelModuleMakeFlags,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "r8126";
-+  version = "10.016.00";
-+
-+  src = fetchFromGitHub {
-+    owner = "openwrt";
-+    repo = "rtl8126";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Smf512av6B8b5dAwOLVRelBf6goLdLqSJ0bLCf+f2b8=";
-+  };
-+
-+  hardeningDisable = [ "pic" ];
-+
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-+  preBuild = ''
-+    substituteInPlace Makefile --replace-fail "BASEDIR :=" "BASEDIR ?="
-+    substituteInPlace Makefile --replace-fail "modules_install" "INSTALL_MOD_PATH=$out modules_install"
-+  '';
-+
-+  makeFlags = kernelModuleMakeFlags ++ [
-+    "BASEDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-+  ];
-+
-+  buildFlags = [ "modules" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/realtek
-+    cp r8126.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/realtek/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/openwrt/rtl8126";
-+    description = "Realtek r8126 5G Ethernet driver";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.andresilva ];
-+  };
-+})
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index d64f7f282c8e..db0632154aa5 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -509,6 +509,8 @@ in
- 
-         r8125 = callPackage ../os-specific/linux/r8125 { };
- 
-+        r8126 = callPackage ../os-specific/linux/r8126 { };
-+
-         r8168 = callPackage ../os-specific/linux/r8168 { };
- 
-         rtl8188eus-aircrack = callPackage ../os-specific/linux/rtl8188eus-aircrack { };
+> Documentation about how to use these derivations in the NixOS manual. The first conversion is rtl8821cu which is part of kernel packages. Is this build helper suitable for pkgs/by-name? If a derivation were packaged there, how would someone use it? Is there a passthru or meta attribute for the name that ought to go in boot.kernelModules? Is that always going to be pname? How about what's in boot.extraModulePackages?
+
+I don't think that these aspects require special handling, though: kernel modules should under no circumstances be part of by-name, but part of a kernel-specific package-set and nothing changes on how the modules are consumed, i.e. via boot.kernelModules and that's _already_ documented.
