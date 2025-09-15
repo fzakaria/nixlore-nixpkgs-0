@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.14.0 -> 7.15.0
-Date: Mon, 15 Sep 2025 17:04:59 +0000
-Message-ID: <435890.merged.1757955899@nixpkgs.nixlore.dev>
-In-Reply-To: <435890@nixpkgs.nixlore.dev>
-References: <435890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jenkins: Apply hardening options
+Date: Mon, 15 Sep 2025 19:09:41 +0000
+Message-ID: <435751.r3225939974@nixpkgs.nixlore.dev>
+In-Reply-To: <435751@nixpkgs.nixlore.dev>
+References: <435751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435890
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435751#pullrequestreview-3225939974
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b36cf083b3886268451d209393d5bff5e24ed5f7.
+Approved.
+
+Reviewed-by: pilz0 <pilz0@users.noreply.github.com>
