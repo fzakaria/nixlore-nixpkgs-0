@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: build from source at 17.5.1
-Date: Mon, 15 Sep 2025 19:52:02 +0000
-Message-ID: <441012.rc2349956160@nixpkgs.nixlore.dev>
-In-Reply-To: <441012.rc2336610950@nixpkgs.nixlore.dev>
-References: <441012@nixpkgs.nixlore.dev> <441012.rc2336610950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto-rust: 0.21.2 -> 0.21.4
+Date: Mon, 15 Sep 2025 20:04:12 +0000
+Message-ID: <441032.r3226092439@nixpkgs.nixlore.dev>
+In-Reply-To: <441032@nixpkgs.nixlore.dev>
+References: <441032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441012#discussion_r2349956160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441032#pullrequestreview-3226092439
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix b/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  pnpm,
-> +  nodejs,
-> +  vscode-utils,
-> +  nix-update-script,
-> +}:
-> +
-> +let
-> +  vscode-src = fetchFromGitHub {
+Approved.
 
-Can we use vscodium maybe?
+Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
