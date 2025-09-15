@@ -1,18 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp_202508: init at 20250814.0
-Date: Mon, 15 Sep 2025 12:07:54 +0000
-Message-ID: <442736.c3291839334@nixpkgs.nixlore.dev>
-In-Reply-To: <442736@nixpkgs.nixlore.dev>
-References: <442736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code-bin: init at 0.0.12
+Date: Mon, 15 Sep 2025 12:08:10 +0000
+Message-ID: <442843.rc2348788912@nixpkgs.nixlore.dev>
+In-Reply-To: <442843.rc2348585610@nixpkgs.nixlore.dev>
+References: <442843@nixpkgs.nixlore.dev> <442843.rc2348585610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442736#issuecomment-3291839334
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442843#discussion_r2348788912
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we should at some point start cleaning up unused versions of abseil-cpp
+> diff --git a/pkgs/by-name/qw/qwen-code-bin/package.nix b/pkgs/by-name/qw/qwen-code-bin/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    nodejs
+> +    makeWrapper
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -D "$src" "$out/bin/qwen"
 
-Good idea. I opened #443133 to drop the two currently unused versions `202501` and `202505`.
-The older ones still have in-tree consumers. There was no trivial way to update these packages to use more recent versions of `abseil-cpp`.
+Sorry，i don't really understand this, can you explain it in more detail?
