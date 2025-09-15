@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pshash: 0.1.15.1 -> 0.1.16.0
-Date: Mon, 15 Sep 2025 12:58:05 +0000
-Message-ID: <443153.patch.04a95b896398@nixpkgs.nixlore.dev>
-In-Reply-To: <443153@nixpkgs.nixlore.dev>
-References: <443153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: remove installed-test that always timeouts
+Date: Mon, 15 Sep 2025 12:59:15 +0000
+Message-ID: <443124.rc2348920235@nixpkgs.nixlore.dev>
+In-Reply-To: <443124.rc2348884211@nixpkgs.nixlore.dev>
+References: <443124@nixpkgs.nixlore.dev> <443124.rc2348884211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443153/commits/04a95b8963988eaadf7c3598156df02f73cedaa1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443124#discussion_r2348920235
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/pshash/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+> @@ -241,9 +241,12 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  postUnpack = ''
+> -    patchShebangs ${finalAttrs.src.name}/doc/*.py
+> -    patchShebangs ${finalAttrs.src.name}/doc/input-filter-h.sh
+> +  postPatch = ''
+> +    patchShebangs doc/*.py
+> +    patchShebangs doc/input-filter-h.sh
+> +
+> +    # Remove installed-test that runs forever
 
-diff --git a/pkgs/by-name/ps/pshash/package.nix b/pkgs/by-name/ps/pshash/package.nix
-index 95abcae42bf8..8f7579fe23d1 100644
---- a/pkgs/by-name/ps/pshash/package.nix
-+++ b/pkgs/by-name/ps/pshash/package.nix
-@@ -5,12 +5,12 @@
- }:
- haskellPackages.mkDerivation rec {
-   pname = "pshash";
--  version = "0.1.15.1";
-+  version = "0.1.16.0";
-   src = fetchFromGitHub {
-     owner = "thornoar";
-     repo = "pshash";
-     tag = "v${version}";
--    hash = "sha256-TnMXT0sgUkHCbZ2YgDmSgOg8A2DKk/LyKK2XXwabrYc=";
-+    hash = "sha256-3Qe52Hto3Z96b5q9TLz7XB7BzMfdNBd4p8V6dknH6VM=";
-   };
- 
-   postPatch = ''
+I will change it back.
+Although it seemed more correct to apply the patchShebang during the patch phase, and running it in postPatch has the added benefit of the pwd set to the root of the source too.
+I am fine with either way.
