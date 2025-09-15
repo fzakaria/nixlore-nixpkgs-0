@@ -1,25 +1,51 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.apfs: 0.3.14 -> 0.3.15
-Date: Mon, 15 Sep 2025 05:16:12 +0000
-Message-ID: <442915.c3290519861@nixpkgs.nixlore.dev>
-In-Reply-To: <442915@nixpkgs.nixlore.dev>
-References: <442915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code-bin: init at 0.0.12
+Date: Mon, 15 Sep 2025 05:26:31 +0000
+Message-ID: <442843.c3290538677@nixpkgs.nixlore.dev>
+In-Reply-To: <442843@nixpkgs.nixlore.dev>
+References: <442843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442915#issuecomment-3290519861
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442843#issuecomment-3290538677
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see how this is useful since the information is already included in the kernel package itself
+## `nixpkgs-review` result
 
-This is useful for knowing which kernel version this module is built for, from the outpath.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> Several other kernel packages in Nixpkgs don't do this
+Command: `nixpkgs-review pr 442843`
+Commit: [`137d6bb4cc117ea5e350de211e39cb9337196f31`](https://github.com/NixOS/nixpkgs/commit/137d6bb4cc117ea5e350de211e39cb9337196f31) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/137d6bb4cc117ea5e350de211e39cb9337196f31..pull/442843/head))
+Merge: [`d2a9a90e521097e754d5cc3ace2f085a30fe7738`](https://github.com/NixOS/nixpkgs/commit/d2a9a90e521097e754d5cc3ace2f085a30fe7738)
 
-They should be.
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/17722675381
 
-> Example code in the NixOS wiki no longer includes the kernel version: https://wiki.nixos.org/w/index.php?title=Linux_kernel&oldid=17621#Packaging_out-of-tree_kernel_modules
+---
+### `x86_64-linux`
 
-NixOS wiki doesn't necessarily always follow the convention we set on Nixpkgs.
+  :white_check_mark: 1 package built:
+
+- qwen-code-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code-bin
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code-bin
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code-bin
