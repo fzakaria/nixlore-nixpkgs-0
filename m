@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.wrf-python: 1.4.0 -> 1.4.2
-Date: Mon, 15 Sep 2025 03:52:03 +0000
-Message-ID: <443053.patch.a725e9285f04@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.wsproto: 1.2.0 -> 1.3.2
+Date: Mon, 15 Sep 2025 03:52:04 +0000
+Message-ID: <443053.patch.47d8d05af976@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/a725e9285f041c649b578c8b66e2b8e0c00be0da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/47d8d05af97678ffa3e5a397d9e2017df9792da1
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/wrf-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/wsproto/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wrf-python/default.nix b/pkgs/development/python-modules/wrf-python/default.nix
-index f2c4609b4510..7b0b942fa909 100644
---- a/pkgs/development/python-modules/wrf-python/default.nix
-+++ b/pkgs/development/python-modules/wrf-python/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/wsproto/default.nix b/pkgs/development/python-modules/wsproto/default.nix
+index 4e4d6988067f..4f45ac1343a0 100644
+--- a/pkgs/development/python-modules/wsproto/default.nix
++++ b/pkgs/development/python-modules/wsproto/default.nix
+@@ -2,21 +2,24 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   h11,
+   pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "wrf-python";
--  version = "1.4.0";
-+  version = "1.4.2";
-   format = "setuptools";
+   pname = "wsproto";
+-  version = "1.2.0";
+-  format = "setuptools";
++  version = "1.3.2";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "NCAR";
-     repo = "wrf-python";
-     tag = "v${version}";
--    hash = "sha256-LvNorZ28j/O8fs9z6jhYWC8RcCDIwh7k5iR9iumCvnQ=";
-+    hash = "sha256-4k0HsWIthFdkXQ5ld65vEcUtR1vqwKuH08lgQdcDh2E=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-rVZfJuy5JYij5DvD2WFk3oTNmQJIKxMNDduqlmSoUGU=";
++    hash = "sha256-uGiF3PKU4VIEkZlQ9mbgb/xsfBFMqQCwYNbhYpNSgpQ=";
    };
  
-   nativeBuildInputs = [ gfortran ];
+-  propagatedBuildInputs = [ h11 ];
++  build-system = [ setuptools ];
++
++  dependencies = [ h11 ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
