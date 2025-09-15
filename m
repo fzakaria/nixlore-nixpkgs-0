@@ -1,41 +1,51 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ijq: 1.1.2 -> 1.2.0
-Date: Mon, 15 Sep 2025 22:13:55 +0000
-Message-ID: <443269.c3294143110@nixpkgs.nixlore.dev>
-In-Reply-To: <443269@nixpkgs.nixlore.dev>
-References: <443269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] dolibarr: 22.0.0 -> 22.0.1
+Date: Mon, 15 Sep 2025 22:22:48 +0000
+Message-ID: <443277.c3294177243@nixpkgs.nixlore.dev>
+In-Reply-To: <443277@nixpkgs.nixlore.dev>
+References: <443277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443269#issuecomment-3294143110
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443277#issuecomment-3294177243
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 443269`
-Commit: `49c5cfd30723951a35d570f54b2c6277e3effa8b`
+Command: `nixpkgs-review pr 443277`
+Commit: [`4494b42079bbe1c7de026817fad1ca7b89cceec9`](https://github.com/NixOS/nixpkgs/commit/4494b42079bbe1c7de026817fad1ca7b89cceec9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4494b42079bbe1c7de026817fad1ca7b89cceec9..pull/443277/head))
+Merge: [`669c2a896fe62e7125ae883576f187320c92c019`](https://github.com/NixOS/nixpkgs/commit/669c2a896fe62e7125ae883576f187320c92c019)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17748079320
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 1 package built:
 
-- ijq
-- python312Packages.flake8-import-order
-- python312Packages.flake8-import-order.dist
-- python313Packages.flake8-import-order
-- python313Packages.flake8-import-order.dist
-- vimPlugins.blink-cmp
-- vimPlugins.blink-cmp-words
-- vimPlugins.blink-emoji-nvim
-- vimPlugins.blink-nerdfont-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.parrot-nvim
-- vimPlugins.vectorcode-nvim
+- dolibarr
 
-Well, that list doesn't really make sense. I think I've seen this before, rerunning to see if I get a different result. Either way, `ijq` is ONE of the items it built.
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
