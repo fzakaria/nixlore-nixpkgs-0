@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-grafana: 0.6.4 -> 0.6.5
-Date: Mon, 15 Sep 2025 15:30:54 +0000
-Message-ID: <443180.merged.1757950254@nixpkgs.nixlore.dev>
-In-Reply-To: <443180@nixpkgs.nixlore.dev>
-References: <443180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_104: init at 0.2.104
+Date: Mon, 15 Sep 2025 15:31:31 +0000
+Message-ID: <443183.c3292782205@nixpkgs.nixlore.dev>
+In-Reply-To: <443183@nixpkgs.nixlore.dev>
+References: <443183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443180
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183#issuecomment-3292782205
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9aec6b8115a1af5cbbc0cead68a6f271fac3f5e.
+Why are we keeping every version in the tree? @Rizary
