@@ -1,40 +1,49 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.125.1 -> 1.126.0
-Date: Mon, 15 Sep 2025 15:26:00 +0000
-Message-ID: <443189.patch.c8a31e68b3b7@nixpkgs.nixlore.dev>
-In-Reply-To: <443189@nixpkgs.nixlore.dev>
-References: <443189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.6.4 -> 0.6.5
+Date: Mon, 15 Sep 2025 15:27:20 +0000
+Message-ID: <443180.c3292762892@nixpkgs.nixlore.dev>
+In-Reply-To: <443180@nixpkgs.nixlore.dev>
+References: <443180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443189/commits/c8a31e68b3b7ca9aac72cde2aceaaec64fc5f056
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443180#issuecomment-3292762892
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.126.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.125.1...v1.126.0
----
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#443180](https://github.com/NixOS/nixpkgs/pull/443180)
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 979924e90a8a..692fcc486f16 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.125.1";
-+  version = "1.126.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pRYazo13K5mjdwQD3VJcX9Js4xEG9dgz7MbM8HvxWV0=";
-+    hash = "sha256-QVeg/F7oPPgSRTi5jcfTj15bD/7fQoPopahpUP9b0UA=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443180`
+
+Logs: https://github.com/pilz0/nixpkgs-review-gha/actions/runs/17737828143
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-grafana
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-grafana
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mcp-grafana
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mcp-grafana
