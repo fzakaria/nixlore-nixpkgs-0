@@ -1,60 +1,19 @@
-From: "vivax3794" <vivax3794@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_wasm-bindgen-cli_0.2.100_=E2=86=92_0.2.101?=
-Date: Mon, 15 Sep 2025 12:27:48 +0000
-Message-ID: <443144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/umurmur: fix settings freeformType
+Date: Mon, 15 Sep 2025 12:28:37 +0000
+Message-ID: <443123.r3224374787@nixpkgs.nixlore.dev>
+In-Reply-To: <443123@nixpkgs.nixlore.dev>
+References: <443123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443144
-X-GitHub-Login: vivax3794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443123#pullrequestreview-3224374787
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.11)
+Looks good to me. Thanks for fixing.
 
-### Package name
-
-wasm-bindgen-cli
-
-### Upstream version
-
-0.2.101
-
-### Nixpkgs version
-
-0.2.100
-
-### Changelog
-
-https://github.com/wasm-bindgen/wasm-bindgen/blob/main/CHANGELOG.md#02101
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/443144
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
