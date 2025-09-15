@@ -1,17 +1,15 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jenkins: Apply hardening options
-Date: Mon, 15 Sep 2025 19:09:41 +0000
-Message-ID: <435751.r3225939974@nixpkgs.nixlore.dev>
-In-Reply-To: <435751@nixpkgs.nixlore.dev>
-References: <435751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromSavannah: deprecate
+Date: Mon, 15 Sep 2025 23:49:30 +0000
+Message-ID: <435964.c3294360079@nixpkgs.nixlore.dev>
+In-Reply-To: <435964@nixpkgs.nixlore.dev>
+References: <435964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435751#pullrequestreview-3225939974
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435964#issuecomment-3294360079
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pilz0 <pilz0@users.noreply.github.com>
+@philiptaron @jian-lin Bump, Force pushed and resolved merge conflicts on current master.
