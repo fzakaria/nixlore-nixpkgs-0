@@ -1,21 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildKernelModule: init
-Date: Mon, 15 Sep 2025 18:32:41 +0000
-Message-ID: <443122.c3293434529@nixpkgs.nixlore.dev>
-In-Reply-To: <443122@nixpkgs.nixlore.dev>
-References: <443122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.34.0 -> 0.36.0
+Date: Mon, 15 Sep 2025 18:33:14 +0000
+Message-ID: <443228.merged.1757961194@nixpkgs.nixlore.dev>
+In-Reply-To: <443228@nixpkgs.nixlore.dev>
+References: <443228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443122#issuecomment-3293434529
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443228
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Documentation about how to use these derivations in the NixOS manual.
-
-Mentioned it in Nixpkgs manual.
-
-NixOS manual's kernel module section points to Nixpkgs manual, so didn't change that.
-
-https://github.com/user-attachments/assets/84062f7a-25cc-4577-9dc4-e895776c6a78
+Merged into master as 4486776d371e89e941868fa9ea3f471ea1214842.
