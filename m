@@ -1,37 +1,45 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.unsloth: add CUDA tests using GPU
-Date: Mon, 15 Sep 2025 14:46:25 +0000
-Message-ID: <441728.rc2349256008@nixpkgs.nixlore.dev>
-In-Reply-To: <441728.rc2348594960@nixpkgs.nixlore.dev>
-References: <441728@nixpkgs.nixlore.dev> <441728.rc2348594960@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 14:54:58 +0000
+Message-ID: <441728.rc2349281661@nixpkgs.nixlore.dev>
+In-Reply-To: <441728.rc2338118745@nixpkgs.nixlore.dev>
+References: <441728@nixpkgs.nixlore.dev> <441728.rc2338118745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441728#discussion_r2349256008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441728#discussion_r2349281661
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
-> @@ -78,13 +100,47 @@ buildPythonPackage rec {
-> [...]
-> +          import os
-> +          os.environ["CC"] = "${stdenv.cc}/bin/gcc"
-> +          os.environ["CXX"] = "${stdenv.cc}/bin/g++"
-> +
-> +          import sys
-> +          sys.path.insert(0, "${testSrc}")
-> +
-> +          ${builtins.readFile "${testSrc}/tests/qlora/test_unsloth_qlora_train_and_merge.py"}
+> @@ -112,19 +127,22 @@ buildPythonPackage rec {
+>        cudaPackages312 = cudaPackages.overrideScope (final: prev: {
+>          python3Packages = python.pkgs;
 
-@hoh you're reading this file, which is in the output of a derivation (the FOD that fetches from github), during the nix eval (because you're creating a string containing the contents of that file during eval). That's what's called IFD, and it isn't allowed in nixpkgs, mainly because of perf issues.
+I guess like this:
 
-So instead you need to read that file at build time (build time wrt the derivation, which is the runtime of this script). I guess you can do something like this:
+```nix
+{
+  ...,
 
-```python
-with open("${testSrc}/...") as f:
-    eval(f.read())
+ pythonPackages,
+}:
+
+...
+
+ passthru.tests = {
+    qlora-train-and-merge =
+      let
+        cudaPackages312 = cudaPackages.overrideScope (
+          final: prev: {
+            python3Packages = pythonPackages;
+          }
+        );
+      in
+      ...
 ```
 
-But maybe there are better ways as well, I don't have a lot of context here.
-Putting the out path of the derivation in the string is fine, because that path is known at eval time (since it only depends on the derivation).
+(I'm not very familiar with how splicing works for python stuff, just trying to help interpreting the comments above.)
+
+I also don't know if you want to get a matching version of `pythonPackages`, since you mention `3.12` for the CUDA package set.
