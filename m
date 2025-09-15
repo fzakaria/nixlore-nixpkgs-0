@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xformers: 0.0.30 -> 0.0.32.post2
-Date: Mon, 15 Sep 2025 20:15:54 +0000
-Message-ID: <442999.merged.1757967354@nixpkgs.nixlore.dev>
-In-Reply-To: <442999@nixpkgs.nixlore.dev>
-References: <442999@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Mon, 15 Sep 2025 20:30:26 +0000
+Message-ID: <442652.c3293834962@nixpkgs.nixlore.dev>
+In-Reply-To: <442652@nixpkgs.nixlore.dev>
+References: <442652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442999
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442652#issuecomment-3293834962
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d7c15863b251a7a50265e57c1dca1a7add2e291.
+> Moving to Python 3.12 is probably the way forward here, for the reasons @eclairevoyant and @emilazy already stated.
+
+I will note that Blender also needs to move as it is currently on 3.11. I got this error when one of Blender packages I added (ipython to have better console inside) pulled in tkintern.
