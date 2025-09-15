@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: 1.39 -> 1.40
-Date: Mon, 15 Sep 2025 21:34:29 +0000
-Message-ID: <443141.merged.1757972069@nixpkgs.nixlore.dev>
-In-Reply-To: <443141@nixpkgs.nixlore.dev>
-References: <443141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 1.6.0 -> 1.7.0
+Date: Mon, 15 Sep 2025 21:39:48 +0000
+Message-ID: <443218.r3226417639@nixpkgs.nixlore.dev>
+In-Reply-To: <443218@nixpkgs.nixlore.dev>
+References: <443218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443141
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443218#pullrequestreview-3226417639
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c309732ca03abf9c5ee1e8b293b66c99174aaf48.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
