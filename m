@@ -1,79 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.readchar: fix pytest 9 compat
-Date: Mon, 15 Sep 2025 03:53:06 +0000
-Message-ID: <443053.patch.28210b02fe7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.uv-build: 0.9.9 -> 0.9.26
+Date: Mon, 15 Sep 2025 03:53:07 +0000
+Message-ID: <443053.patch.6ac6d40fb3de@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/28210b02fe7b689565fb56237e125c3a28706a71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/6ac6d40fb3def45c4e6fd8fa3abc3e35c3075dc4
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/astral-sh/uv/blob/0.9.26/CHANGELOG.md
 ---
- .../python-modules/readchar/default.nix       |  3 ++
- .../readchar/pytest9-compat.patch             | 39 +++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/readchar/pytest9-compat.patch
+ pkgs/development/python-modules/uv-build/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/readchar/default.nix b/pkgs/development/python-modules/readchar/default.nix
-index 1e21838fdc2d..1fb0049f76e9 100644
---- a/pkgs/development/python-modules/readchar/default.nix
-+++ b/pkgs/development/python-modules/readchar/default.nix
-@@ -25,6 +25,9 @@ buildPythonPackage rec {
-     hash = "sha256-r+dKGv0a7AU+Ef94AGCCJLQolLqTTxaNmqRQYkxk15s=";
+diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
+index 02db3b5064ae..6f8f768761fe 100644
+--- a/pkgs/development/python-modules/uv-build/default.nix
++++ b/pkgs/development/python-modules/uv-build/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "uv-build";
+-  version = "0.9.9";
++  version = "0.9.26";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     tag = version;
+-    hash = "sha256-i9vdpHA9EfXmw5fhK1tTZG0T2zOlDbjPCGBIizvQzZw=";
++    hash = "sha256-qvfMB62/0Hvc7m5h+QitvUcS6YZWAV1uGPg8JpCKPNU=";
    };
  
-+  # https://github.com/magmax/python-readchar/pull/129
-+  patches = [ ./pytest9-compat.patch ];
-+
-   postPatch = ''
-     # Tags on GitHub still have a postfix (-dev0)
-     sed -i 's/\(version = "\)[^"]*\(".*\)/\1${version}\2/' pyproject.toml
-diff --git a/pkgs/development/python-modules/readchar/pytest9-compat.patch b/pkgs/development/python-modules/readchar/pytest9-compat.patch
-new file mode 100644
-index 000000000000..4641eb82f604
---- /dev/null
-+++ b/pkgs/development/python-modules/readchar/pytest9-compat.patch
-@@ -0,0 +1,39 @@
-+From 5165992002f211fe85175bcbb4f9a60d5e90fdac Mon Sep 17 00:00:00 2001
-+From: Martin Weinelt <hexa@darmstadt.ccc.de>
-+Date: Sun, 25 Jan 2026 02:05:23 +0100
-+Subject: [PATCH] Fix pytest 9 compatibility
-+
-+The path argument has been deprecated in favor of the collection_path
-+argument beecause the former uses the deprecated py library, where the
-+latter uses pathlib.
-+---
-+ tests/linux/conftest.py   | 2 +-
-+ tests/windows/conftest.py | 2 +-
-+ 2 files changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/tests/linux/conftest.py b/tests/linux/conftest.py
-+index 038203f..3283724 100644
-+--- a/tests/linux/conftest.py
-++++ b/tests/linux/conftest.py
-+@@ -8,7 +8,7 @@
-+ 
-+ 
-+ # ignore all tests in this folder if not on linux
-+-def pytest_ignore_collect(path, config):
-++def pytest_ignore_collect(collection_path, config):
-+     if not sys.platform.startswith("linux"):
-+         return True
-+ 
-+diff --git a/tests/windows/conftest.py b/tests/windows/conftest.py
-+index 492d7d7..e0264e8 100644
-+--- a/tests/windows/conftest.py
-++++ b/tests/windows/conftest.py
-+@@ -4,7 +4,7 @@
-+ 
-+ 
-+ # ignore all tests in this folder if not on windows
-+-def pytest_ignore_collect(path, config):
-++def pytest_ignore_collect(collection_path, config):
-+     if sys.platform not in ("win32", "cygwin"):
-+         return True
-+ 
+   nativeBuildInputs = [
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-RZkIjHQElqrj+UAz+q6w1CYW3E5/YW9uy2E5KpKvw+w=";
++    hash = "sha256-3ncKhauappl1MR3EG1bwYVrwhM7gCFRcRyRvYrsDaok=";
+   };
+ 
+   buildAndTestSubdir = "crates/uv-build";
