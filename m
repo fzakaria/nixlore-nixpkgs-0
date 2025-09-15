@@ -1,209 +1,92 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/immich: add enableVectors option
-Date: Mon, 15 Sep 2025 12:31:03 +0000
-Message-ID: <443145.patch.000dc7815976@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/immich: add VectorChord migration docs
+Date: Mon, 15 Sep 2025 12:31:04 +0000
+Message-ID: <443145.patch.9e3a0154d32b@nixpkgs.nixlore.dev>
 In-Reply-To: <443145@nixpkgs.nixlore.dev>
 References: <443145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443145/commits/000dc781597605959296f6e477c8d6f0018521c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443145/commits/9e3a0154d32b7ba9473d8fedb1ba39df0284ca1f
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 0b93bf6c2200343b6c5c6b5ecbca04c92c35e7f0)
+(cherry picked from commit a9c17c34b1caa83a097177eb003604755a19d404)
 ---
- nixos/modules/services/web-apps/immich.nix    | 36 +++++++---
- nixos/tests/all-tests.nix                     |  1 +
- .../web-apps/immich-vectorchord-migration.nix | 71 +++++++++++++++++++
- pkgs/by-name/im/immich/package.nix            |  2 +-
- 4 files changed, 101 insertions(+), 9 deletions(-)
- create mode 100644 nixos/tests/web-apps/immich-vectorchord-migration.nix
+ nixos/doc/manual/redirects.json            |  6 ++++
+ nixos/modules/services/web-apps/immich.md  | 32 ++++++++++++++++++++++
+ nixos/modules/services/web-apps/immich.nix |  5 +++-
+ 3 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/web-apps/immich.md
 
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index aec2e4181092..9b8f5459e797 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -539,6 +539,12 @@
+   "module-services-suwayomi-server-extra-config": [
+     "index.html#module-services-suwayomi-server-extra-config"
+   ],
++  "module-services-immich": [
++    "index.html#module-services-immich"
++  ],
++  "module-services-immich-vectorchord-migration": [
++    "index.html#module-services-immich-vectorchord-migration"
++  ],
+   "module-services-plausible": [
+     "index.html#module-services-plausible"
+   ],
+diff --git a/nixos/modules/services/web-apps/immich.md b/nixos/modules/services/web-apps/immich.md
+new file mode 100644
+index 000000000000..2987d584e646
+--- /dev/null
++++ b/nixos/modules/services/web-apps/immich.md
+@@ -0,0 +1,32 @@
++# Immich {#module-services-immich}
++
++[Immich](https://immich.app/) is a self-hosted photo and video management
++solution, similar to SaaS offerings like Google Photos.
++
++## Migrating from `pgvecto-rs` to VectorChord (pre-25.11 installations) {#module-services-immich-vectorchord-migration}
++
++Immich instances that were setup before 25.11 (as in
++`system.stateVersion = 25.11;`) will be automatically migrated to VectorChord.
++Note that this migration is not reversible, so database dumps should be created
++if desired.
++
++See [Immich documentation][vectorchord-migration-docs] for more details about
++the automatic migration.
++
++After a successful migration, `pgvecto-rs` should be removed from the database
++installation, unless other applications depend on it.
++
++1. Make sure VectorChord is enabled ([](#opt-services.immich.database.enableVectorChord)) and Immich has completed the migration. Refer to the [Immich documentation][vectorchord-migration-docs] for details.
++2. Run the following two statements in the PostgreSQL database using a superuser role in Immich's database.
++
++    ```sql
++    DROP EXTENSION vectors;
++    DROP SCHEMA vectors;
++    ```
++
++    - You may use the following command to run these statements against the database: `sudo -u postgres psql immich` (Replace `immich` with the value of [](#opt-services.immich.database.name))
++
++3. Disable `pgvecto-rs` by setting [](#opt-services.immich.database.enableVectors) to `false`.
++4. Rebuild and switch.
++
++[vectorchord-migration-docs]: https://immich.app/docs/administration/postgres-standalone/#migrating-to-vectorchord
 diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-index 15a92a64154e..52b9e8bf7152 100644
+index 52b9e8bf7152..415a79790519 100644
 --- a/nixos/modules/services/web-apps/immich.nix
 +++ b/nixos/modules/services/web-apps/immich.nix
-@@ -187,6 +187,12 @@ in
-         // {
-           default = true;
-         };
-+      enableVectors =
-+        mkEnableOption "pgvecto.rs in the database. You may disable this, if you have migrated to VectorChord and deleted the `vectors` schema."
-+        // {
-+          default = lib.versionOlder config.system.stateVersion "25.11";
-+          defaultText = lib.literalExpression "lib.versionOlder config.system.stateVersion \"25.11\"";
-+        };
-       createDB = mkEnableOption "the automatic creation of the database for immich." // {
-         default = true;
-       };
-@@ -236,6 +242,17 @@ in
-         assertion = !isPostgresUnixSocket -> cfg.secretsFile != null;
-         message = "A secrets file containing at least the database password must be provided when unix sockets are not used.";
-       }
-+      {
-+        # When removing this assertion, please adjust the nixosTests accordingly.
-+        assertion =
-+          (cfg.database.enable && cfg.database.enableVectors)
-+          -> lib.versionOlder config.services.postgresql.package.version "17";
-+        message = "Immich doesn't support PostgreSQL 17+ when using pgvecto.rs. Consider disabling it using services.immich.database.enableVectors if it is not needed anymore.";
-+      }
-+      {
-+        assertion = cfg.database.enable -> (cfg.database.enableVectorChord || cfg.database.enableVectors);
-+        message = "At least one of services.immich.database.enableVectorChord and services.immich.database.enableVectors has to be enabled.";
-+      }
-     ];
- 
-     services.postgresql = mkIf cfg.database.enable {
-@@ -250,16 +267,17 @@ in
-       ];
-       extensions =
-         ps:
--        [ ps.pgvecto-rs ]
-+        lib.optionals cfg.database.enableVectors [ ps.pgvecto-rs ]
-         ++ lib.optionals cfg.database.enableVectorChord [
--          ps.vectors
-+          ps.pgvector
-           ps.vectorchord
-         ];
-       settings = {
--        shared_preload_libraries = [
--          "vectors.so"
--        ]
--        ++ lib.optionals cfg.database.enableVectorChord [ "vchord.so" ];
-+        shared_preload_libraries =
-+          lib.optionals cfg.database.enableVectors [
-+            "vectors.so"
-+          ]
-+          ++ lib.optionals cfg.database.enableVectorChord [ "vchord.so" ];
-         search_path = "\"$user\", public, vectors";
-       };
+@@ -436,5 +436,8 @@ in
      };
-@@ -268,11 +286,13 @@ in
-         extensions = [
-           "unaccent"
-           "uuid-ossp"
--          "vectors"
-           "cube"
-           "earthdistance"
-           "pg_trgm"
-         ]
-+        ++ lib.optionals cfg.database.enableVectors [
-+          "vectors"
-+        ]
-         ++ lib.optionals cfg.database.enableVectorChord [
-           "vector"
-           "vchord"
-@@ -281,7 +301,7 @@ in
-           ${lib.concatMapStringsSep "\n" (ext: "CREATE EXTENSION IF NOT EXISTS \"${ext}\";") extensions}
- 
-           ALTER SCHEMA public OWNER TO ${cfg.database.user};
--          ALTER SCHEMA vectors OWNER TO ${cfg.database.user};
-+          ${lib.optionalString cfg.database.enableVectors "ALTER SCHEMA vectors OWNER TO ${cfg.database.user};"}
-           GRANT SELECT ON TABLE pg_vector_index_stat TO ${cfg.database.user};
- 
-           ${lib.concatMapStringsSep "\n" (ext: "ALTER EXTENSION \"${ext}\" UPDATE;") extensions}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index c39028519e87..1c64ff4bda80 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -640,6 +640,7 @@ in
-   image-contents = handleTest ./image-contents.nix { };
-   immich = handleTest ./web-apps/immich.nix { };
-   immich-public-proxy = handleTest ./web-apps/immich-public-proxy.nix { };
-+  immich-vectorchord-migration = runTest ./web-apps/immich-vectorchord-migration.nix;
-   incron = handleTest ./incron.nix { };
-   incus = pkgs.recurseIntoAttrs (
-     handleTest ./incus {
-diff --git a/nixos/tests/web-apps/immich-vectorchord-migration.nix b/nixos/tests/web-apps/immich-vectorchord-migration.nix
-new file mode 100644
-index 000000000000..786a624c4ec3
---- /dev/null
-+++ b/nixos/tests/web-apps/immich-vectorchord-migration.nix
-@@ -0,0 +1,71 @@
-+{ ... }:
-+{
-+  name = "immich-vectorchord-migration";
-+
-+  nodes.machine =
-+    { lib, pkgs, ... }:
-+    {
-+      # These tests need a little more juice
-+      virtualisation = {
-+        cores = 2;
-+        memorySize = 2048;
-+        diskSize = 4096;
-+      };
-+
-+      environment.systemPackages = with pkgs; [ immich-cli ];
-+
-+      services.immich = {
-+        enable = true;
-+        environment.IMMICH_LOG_LEVEL = "verbose";
-+        # Simulate an existing setup
-+        database.enableVectorChord = lib.mkDefault false;
-+        database.enableVectors = lib.mkDefault true;
-+      };
-+
-+      # TODO: Remove when PostgreSQL 17 is supported.
-+      services.postgresql.package = pkgs.postgresql_16;
-+
-+      specialisation."immich-vectorchord-enabled".configuration = {
-+        services.immich.database.enableVectorChord = true;
-+      };
-+
-+      specialisation."immich-vectorchord-only".configuration = {
-+        services.immich.database = {
-+          enableVectorChord = true;
-+          enableVectors = false;
-+        };
-+      };
-+    };
-+
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      specBase = "${nodes.machine.system.build.toplevel}/specialisation";
-+      vectorchordEnabled = "${specBase}/immich-vectorchord-enabled";
-+      vectorchordOnly = "${specBase}/immich-vectorchord-only";
-+    in
-+    ''
-+      def psql(command: str):
-+        machine.succeed(f"sudo -u postgres psql -d ${nodes.machine.services.immich.database.name} -c '{command}'")
-+
-+      def immich_works():
-+        machine.wait_for_unit("immich-server.service")
-+
-+        machine.wait_for_open_port(2283) # Server
-+        machine.wait_for_open_port(3003) # Machine learning
-+        machine.succeed("curl --fail http://localhost:2283/")
-+
-+      immich_works()
-+
-+      machine.succeed("${vectorchordEnabled}/bin/switch-to-configuration test")
-+
-+      immich_works()
-+
-+      psql("DROP EXTENSION vectors;")
-+      psql("DROP SCHEMA vectors;")
-+
-+      machine.succeed("${vectorchordOnly}/bin/switch-to-configuration test")
-+
-+      immich_works()
-+    '';
-+}
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index f97adcb51b98..5fd4926b2caa 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -249,7 +249,7 @@ stdenv.mkDerivation {
- 
-   passthru = {
-     tests = {
--      inherit (nixosTests) immich;
-+      inherit (nixosTests) immich immich-vectorchord-migration;
-     };
- 
-     machine-learning = immich-machine-learning;
+     users.groups = mkIf (cfg.group == "immich") { immich = { }; };
+   };
+-  meta.maintainers = with lib.maintainers; [ jvanbruegge ];
++  meta = {
++    maintainers = with lib.maintainers; [ jvanbruegge ];
++    doc = ./immich.md;
++  };
+ }
