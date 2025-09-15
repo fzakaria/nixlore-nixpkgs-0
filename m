@@ -1,45 +1,44 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] llvmPackages.compiler-rt: drop fake libgcc
-Date: Mon, 15 Sep 2025 05:02:58 +0000
-Message-ID: <443065.patch.ae46b9256d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] llvmPackages.libunwind: drop fake libgcc
+Date: Mon, 15 Sep 2025 05:02:59 +0000
+Message-ID: <443065.patch.ebeb0ea541e7@nixpkgs.nixlore.dev>
 In-Reply-To: <443065@nixpkgs.nixlore.dev>
 References: <443065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443065/commits/ae46b9256d9f9b5ceb9bb01c48f1d167376e4989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443065/commits/ebeb0ea541e735067e3be2aeb97215aff89e8738
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/common/compiler-rt/default.nix        | 9 ---------
- 1 file changed, 9 deletions(-)
+ .../compilers/llvm/common/libunwind/default.nix           | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index 12e989a2b0d5..36daa5abd2d0 100644
---- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -15,12 +15,6 @@
-   linuxHeaders,
-   freebsd,
- 
--  # Some platforms have switched to using compiler-rt, but still want a
--  # libgcc.a for ABI compat purposes. The use case would be old code that
--  # expects to link `-lgcc` but doesn't care exactly what its contents
--  # are, so long as it provides some builtins.
--  doFakeLibgcc ? stdenv.hostPlatform.isFreeBSD,
--
-   # Whether to build the set of __atomic_* routines that would typically
-   # be provided by libatomic in gcc environments.
-   withAtomics ?
-@@ -279,9 +273,6 @@ stdenv.mkDerivation (finalAttrs: {
-       ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
-       ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
-     ''
--    + lib.optionalString doFakeLibgcc ''
--      ln -s $out/lib/*/libclang_rt.builtins-*.a $out/lib/libgcc.a
+diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+index bbd33110149f..42ceaa5ab344 100644
+--- a/pkgs/development/compilers/llvm/common/libunwind/default.nix
++++ b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+@@ -12,7 +12,6 @@
+   python3,
+   libcxx,
+   enableShared ? !stdenv.hostPlatform.isStatic,
+-  doFakeLibgcc ? stdenv.hostPlatform.useLLVM && !stdenv.hostPlatform.isStatic,
+   devExtraCmakeFlags ? [ ],
+   getVersionFile,
+ }:
+@@ -65,13 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
+       ''
+     + lib.optionalString (enableShared && stdenv.hostPlatform.isWindows) ''
+       ln -s $out/lib/libunwind.dll.a $out/lib/libunwind_shared.dll.a
 -    ''
-     + lib.optionalString forceLinkCompilerRt ''
-       ln -s $out/lib/*/libclang_rt.builtins-*.a $out/lib/libcompiler_rt.a
-     ''
+-    + lib.optionalString (doFakeLibgcc && !stdenv.hostPlatform.isWindows) ''
+-      ln -s $out/lib/libunwind.so $out/lib/libgcc_s.so
+-      ln -s $out/lib/libunwind.so $out/lib/libgcc_s.so.1
+-    ''
+-    + lib.optionalString (doFakeLibgcc && stdenv.hostPlatform.isWindows) ''
+-      ln -s $out/lib/libunwind.dll.a $out/lib/libgcc_s.dll.a
+     '';
+ 
+   meta = llvm_meta // {
