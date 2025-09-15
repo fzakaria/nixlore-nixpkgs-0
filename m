@@ -1,94 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.pyeiscp: drop
-Date: Mon, 15 Sep 2025 03:52:42 +0000
-Message-ID: <443053.patch.0ab1b009af9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.pytest-regressions: disable failing tests
+Date: Mon, 15 Sep 2025 03:52:43 +0000
+Message-ID: <443053.patch.66cb62d8570e@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/0ab1b009af9f36c055db631706a2a21a319b4ea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/66cb62d8570eba2ac8c4781c78025be72222e066
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was previously a home-assistant dependency, but dropped mid 2025.
+Various dataframes have representation and compat issues.
 ---
- .../python-modules/pyeiscp/default.nix        | 41 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyeiscp/default.nix
+ .../python-modules/pytest-regressions/default.nix      | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyeiscp/default.nix b/pkgs/development/python-modules/pyeiscp/default.nix
-deleted file mode 100644
-index c951f0b9ff86..000000000000
---- a/pkgs/development/python-modules/pyeiscp/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  netifaces,
--}:
--
--buildPythonPackage {
--  pname = "pyeiscp";
--  version = "0.0.7";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "winterscar";
--    repo = "python-eiscp";
--    rev = "5f9ab5428ffa27a813dbfb00d392a0f76055137a"; # this is 0.0.7; tags are weird and from the original project this was forked from
--    hash = "sha256-jmOPX0PnrKOs9kQZxlEpvp6Ck0kYXfWE6TgtKsOAHfs=";
--  };
--
--  build-system = [
--    setuptools
--  ];
--
--  dependencies = [
--    netifaces
--  ];
--
--  doCheck = false; # no useful tests
--
--  pythonImportsCheck = [
--    "pyeiscp"
--  ];
--
--  meta = {
--    description = "Python asyncio module to interface with Anthem AVM and MRX receivers";
--    homepage = "https://github.com/winterscar/python-eiscp";
--    license = lib.licenses.mit;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 2fe396a51c42..b886a77fd4ca 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -343,6 +343,7 @@ mapAliases {
-   pycrc = throw "'pycrc' has been removed because its source is unavailable"; # Added 2025-12-22
-   pydns = throw "'pydns' has been renamed to/replaced by 'py3dns'"; # Converted to throw 2025-10-29
-   pyechonest = throw "pyechonest was removed because it was broken and unmaintained"; # added 2025-08-26
-+  pyeiscp = throw "'pyeiscp' was removed because it was an unmaintained leaf package."; # added 2026-01-22
-   pyezviz = throw "pyeziz has been removed in favor of pyevizapi, where development continues"; # added 2025-06-11
-   pyfantom = throw "pyfantom has been removed because it does not work with python3 and has not been updated for 12 years"; # added 2025-03-25
-   pyflick = throw "pyflick was removed because Flick Electric no longer exists"; # added 2025-12-03
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6e52a30c78e..e483cd45b820 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13440,8 +13440,6 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/pytest-regressions/default.nix b/pkgs/development/python-modules/pytest-regressions/default.nix
+index 0ada5d9a238a..bc07443a8ccc 100644
+--- a/pkgs/development/python-modules/pytest-regressions/default.nix
++++ b/pkgs/development/python-modules/pytest-regressions/default.nix
+@@ -61,7 +61,15 @@ buildPythonPackage rec {
+     "-Wignore::DeprecationWarning"
+   ];
  
-   pyeight = callPackage ../development/python-modules/pyeight { };
- 
--  pyeiscp = callPackage ../development/python-modules/pyeiscp { };
--
-   pyelectra = callPackage ../development/python-modules/pyelectra { };
- 
-   pyelftools = callPackage ../development/python-modules/pyelftools { };
+-  disabledTests = lib.optionals (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isBigEndian) [
++  disabledTests = [
++    # https://github.com/ESSS/pytest-regressions/issues/225
++    "test_categorical"
++    "test_dataframe_with"
++    "test_different_data_types"
++    "test_nonrange_index"
++    "test_string_array"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isBigEndian) [
+     # https://github.com/ESSS/pytest-regressions/issues/156
+     # i686-linux not listed in the report, but seems to have this issue as well
+     "test_different_data_types"
