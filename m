@@ -1,13 +1,13 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: 11.0.1 -> 11.6.0
-Date: Mon, 15 Sep 2025 17:37:39 +0000
-Message-ID: <443207.c3293244896@nixpkgs.nixlore.dev>
-In-Reply-To: <443207@nixpkgs.nixlore.dev>
-References: <443207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrivegui: 1.2.1 -> 1.2.2
+Date: Mon, 15 Sep 2025 17:37:40 +0000
+Message-ID: <443217.c3293244975@nixpkgs.nixlore.dev>
+In-Reply-To: <443217@nixpkgs.nixlore.dev>
+References: <443217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443207#issuecomment-3293244896
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443217#issuecomment-3293244975
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,33 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 443207`
-Commit: [`d8e33b335c6ba30f9651f448732c4e623b4bff73`](https://github.com/NixOS/nixpkgs/commit/d8e33b335c6ba30f9651f448732c4e623b4bff73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8e33b335c6ba30f9651f448732c4e623b4bff73..pull/443207/head))
-Merge: [`13b2773754aebce71e69858f305b288837fa0a8c`](https://github.com/NixOS/nixpkgs/commit/13b2773754aebce71e69858f305b288837fa0a8c)
+Command: `nixpkgs-review pr 443217`
+Commit: [`eb497d15d4ceccb38e0610a81bb71ee99bac7770`](https://github.com/NixOS/nixpkgs/commit/eb497d15d4ceccb38e0610a81bb71ee99bac7770) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb497d15d4ceccb38e0610a81bb71ee99bac7770..pull/443217/head))
+Merge: [`b00415a10bfe178aae21c6631e085f8dc6293653`](https://github.com/NixOS/nixpkgs/commit/b00415a10bfe178aae21c6631e085f8dc6293653)
 
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/17741425781
+Logs: https://github.com/PhiliPdB/nixpkgs-review-gha/actions/runs/17741449132
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- insomnia
+- onedrivegui
+- onedrivegui.dist
 
 ---
 ### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- onedrivegui
+- onedrivegui.dist
+
+---
+### `x86_64-darwin`
 :white_check_mark: *No rebuilds*
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- insomnia
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- insomnia
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
