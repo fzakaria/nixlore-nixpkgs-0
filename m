@@ -1,35 +1,53 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: disable more flaky tests
-Date: Mon, 15 Sep 2025 19:36:57 +0000
-Message-ID: <443250.patch.2fefb13dbb16@nixpkgs.nixlore.dev>
-In-Reply-To: <443250@nixpkgs.nixlore.dev>
-References: <443250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh: replace `util-linux` with `util-linuxMinimal`
+Date: Mon, 15 Sep 2025 19:38:42 +0000
+Message-ID: <443251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443250/commits/2fefb13dbb1671aba0ca5cdbca8e3f5f5047bed1
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443251
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Things done
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index 8be72836cf2d..5f658dfdd693 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -489,6 +489,12 @@ stdenv.mkDerivation (finalAttrs: {
-     disable_test t5319-multi-pack-index
-     disable_test t6421-merge-partial-clone
-     disable_test t7504-commit-msg-hook
-+    disable_test t5515-fetch-merge-logic
-+    disable_test t4104-apply-boundary
-+    disable_test t7002-mv-sparse-checkout
-+    disable_test t4122-apply-symlink-inside
-+    disable_test t7513-interpret-trailers
-+    disable_test t2200-add-update
- 
-     # Fails reproducibly on ZFS on Linux with formD normalization
-     disable_test t0021-conversion
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443251
+base-commit: ec4b2f26647a6cb8f50ee6c2cad26ea081c45507
