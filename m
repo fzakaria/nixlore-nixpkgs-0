@@ -1,56 +1,53 @@
-From: "insipx" <insipx@users.noreply.github.com>
+From: "Andrew Plaza" <github@andrewplaza.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wasm-bindgen-cli_0_2_104: init at 0.2.104
-Date: Mon, 15 Sep 2025 15:12:54 +0000
-Message-ID: <443183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add insipx
+Date: Mon, 15 Sep 2025 15:12:55 +0000
+Message-ID: <443183.patch.382c96146add@nixpkgs.nixlore.dev>
+In-Reply-To: <443183@nixpkgs.nixlore.dev>
+References: <443183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183/commits/382c96146adda6e7388a735d02f0109916e560da
 X-GitHub-Login: insipx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added wasm-bindgen-cli version 0.2.104 package
-closes #443144 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix                 | 7 +++++++
+ pkgs/build-support/wasm-bindgen-cli/default.nix | 5 ++++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443183
-base-commit: b447d2a2caa5e185e4b73f0c685961d73b1c069b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 13942931a005..c2de3fad6416 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11067,6 +11067,13 @@
+     githubId = 54999;
+     name = "Ariel Nunez";
+   };
++  insipx = {
++    email = "github@andrewplaza.dev";
++    github = "insipx";
++    githubId = 6452260;
++    name = "Andrew Plaza";
++    keys = [ { fingerprint = "843D 72A9 EB79 A869 2C58  5B3A E773 8A7A 0F5C DB89"; } ];
++  };
+   Intuinewin = {
+     email = "antoinelabarussias@gmail.com";
+     github = "Intuinewin";
+diff --git a/pkgs/build-support/wasm-bindgen-cli/default.nix b/pkgs/build-support/wasm-bindgen-cli/default.nix
+index 112e999323ed..feb51f88313c 100644
+--- a/pkgs/build-support/wasm-bindgen-cli/default.nix
++++ b/pkgs/build-support/wasm-bindgen-cli/default.nix
+@@ -44,7 +44,10 @@ rustPlatform.buildRustPackage {
+       mit
+     ];
+     description = "Facilitating high-level interactions between wasm modules and JavaScript";
+-    maintainers = with lib.maintainers; [ rizary ];
++    maintainers = with lib.maintainers; [
++      rizary
++      insipx
++    ];
+     mainProgram = "wasm-bindgen";
+   };
+ }
