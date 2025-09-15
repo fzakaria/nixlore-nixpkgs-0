@@ -1,48 +1,57 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pantheon.elementary-session-settings: Drop x11 session
-Date: Mon, 15 Sep 2025 23:56:25 +0000
-Message-ID: <443289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/pantheon: Always use `pgrep -xf`
+Date: Mon, 15 Sep 2025 23:56:26 +0000
+Message-ID: <443289.patch.a9ce047de60d@nixpkgs.nixlore.dev>
+In-Reply-To: <443289@nixpkgs.nixlore.dev>
+References: <443289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443289/commits/a9ce047de60d1c22863ef2e20dbc4d2fe8696211
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc https://github.com/NixOS/nixpkgs/pull/440720
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+To make sure we are e.g. starting the correct GSD.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/443289
-base-commit: 4d857999614392871c2110be0cd0b461ecaa263b
+ nixos/tests/pantheon.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/tests/pantheon.nix b/nixos/tests/pantheon.nix
+index b44065ebacdb..336f84a061b4 100644
+--- a/nixos/tests/pantheon.nix
++++ b/nixos/tests/pantheon.nix
+@@ -75,11 +75,19 @@
+           machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
+ 
+       with subtest("Check if Pantheon components actually start"):
+-          # We specifically check gsd-xsettings here since it is manually pulled up by gala.
+-          # https://github.com/elementary/gala/pull/2140
+-          for i in ["gala", "io.elementary.wingpanel", "io.elementary.dock", "gsd-media-keys", "gsd-xsettings", "io.elementary.desktop.agent-polkit"]:
+-              machine.wait_until_succeeds(f"pgrep -f {i}")
+-          machine.wait_until_succeeds("pgrep -xf ${pkgs.pantheon.elementary-files}/libexec/io.elementary.files.xdg-desktop-portal")
++          pgrep_list = [
++              "${pkgs.pantheon.gala}/bin/gala",
++              "io.elementary.wingpanel",
++              "io.elementary.dock",
++              "${pkgs.pantheon.gnome-settings-daemon}/libexec/gsd-media-keys",
++              # We specifically check gsd-xsettings here since it is manually pulled up by gala.
++              # https://github.com/elementary/gala/pull/2140
++              "${pkgs.pantheon.gnome-settings-daemon}/libexec/gsd-xsettings",
++              "${pkgs.pantheon.pantheon-agent-polkit}/libexec/policykit-1-pantheon/io.elementary.desktop.agent-polkit",
++              "${pkgs.pantheon.elementary-files}/libexec/io.elementary.files.xdg-desktop-portal"
++          ]
++          for i in pgrep_list:
++              machine.wait_until_succeeds(f"pgrep -xf {i}")
+ 
+       with subtest("Check if various environment variables are set"):
+           cmd = "xargs --null --max-args=1 echo < /proc/$(pgrep -xf ${pkgs.pantheon.gala}/bin/gala)/environ"
+@@ -93,7 +101,7 @@
+           machine.succeed(f"{cmd} | grep 'SSH_AUTH_SOCK' | grep 'gcr'")
+ 
+       with subtest("Wait for elementary videos autostart"):
+-          machine.wait_until_succeeds("pgrep -f io.elementary.videos")
++          machine.wait_until_succeeds("pgrep -xf /run/current-system/sw/bin/io.elementary.videos")
+           machine.wait_for_text("No Videos Open")
+           machine.screenshot("videos")
+ 
