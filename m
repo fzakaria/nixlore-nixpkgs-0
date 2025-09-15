@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctagdrc: init at 0.1.1
-Date: Mon, 15 Sep 2025 06:52:42 +0000
-Message-ID: <443017.rc2348034722@nixpkgs.nixlore.dev>
-In-Reply-To: <443017.patch.d20cfa8f5f4b@nixpkgs.nixlore.dev>
-References: <443017@nixpkgs.nixlore.dev> <443017.patch.d20cfa8f5f4b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-09-07_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 15 Sep 2025 07:01:09 +0000
+Message-ID: <443041.c3290750527@nixpkgs.nixlore.dev>
+In-Reply-To: <443041@nixpkgs.nixlore.dev>
+References: <443041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443017#discussion_r2348034722
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443041#issuecomment-3290750527
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ct/ctagdrc/package.nix b/pkgs/by-name/ct/ctagdrc/package.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +      "-lXdmcp"
-> +    ]
-> +  );
-> +
-> +  meta = with lib; {
-> +    description = "audio compressor plugin created with JUCE";
-> +    homepage = "https://github.com/BillyDM/CTAGDRC";
-> +    license = licenses.gpl3Plus;
-
-```suggestion
-    license = lib.licenses.gpl3Plus;
-```
+Thanks for the fix. I have commented upstream on the PR with the change, since I suspect this is an unintentional side effect: https://github.com/llvm/llvm-project/pull/155844#issuecomment-3290746467
