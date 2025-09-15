@@ -1,15 +1,20 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jello: 2.0.0 -> 2.1.0
-Date: Fri, 11 Dec 2026 08:01:33 +0000
-Message-ID: <600666.patch.c5e59d9077a7@nixpkgs.nixlore.dev>
-In-Reply-To: <600666@nixpkgs.nixlore.dev>
-References: <600666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/invoiceplane: block access to ipconfig.php
+Date: Mon, 15 Sep 2025 19:57:54 +0000
+Message-ID: <443256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600666/commits/c5e59d9077a770f977bef0f46afbd9dc436bad20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443256
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c5e59d9077a770f977bef0f46afbd9dc436bad20 is not available, so this message has no patch.]
+Bot-based backport to `release-25.05`, triggered by a label in #439996.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443256
+base-commit: 1cadcec514faf3a400de4c3362f3150d9b817258
