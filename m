@@ -1,16 +1,27 @@
-From: "lgbishop" <lgbishop@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pychess: 1.0.5 -> 1.0.6
-Date: Mon, 15 Sep 2025 10:42:40 +0000
-Message-ID: <442646.c3291525077@nixpkgs.nixlore.dev>
-In-Reply-To: <442646@nixpkgs.nixlore.dev>
-References: <442646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code-bin: init at 0.0.12
+Date: Mon, 15 Sep 2025 10:42:50 +0000
+Message-ID: <442843.rc2348585610@nixpkgs.nixlore.dev>
+In-Reply-To: <442843.patch.8c8f0db754bf@nixpkgs.nixlore.dev>
+References: <442843@nixpkgs.nixlore.dev> <442843.patch.8c8f0db754bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442646#issuecomment-3291525077
-X-GitHub-Login: lgbishop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442843#discussion_r2348585610
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @Chaostheorie for both prompting upstream and doing this update :slightly_smiling_face:
-LGTM, everything seems to work well :+1:
+> diff --git a/pkgs/by-name/qw/qwen-code-bin/package.nix b/pkgs/by-name/qw/qwen-code-bin/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    nodejs
+> +    makeWrapper
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -D "$src" "$out/bin/qwen"
+
+We must use the file from cwd as otherwise eg. patches have no effect.
