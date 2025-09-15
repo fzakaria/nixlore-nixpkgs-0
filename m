@@ -1,40 +1,73 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] xandikos: 0.2.12 -> 0.3.4
-Date: Mon, 15 Sep 2025 03:53:21 +0000
-Message-ID: <443053.patch.bc5c7a6fcee3@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] poetry: 2.2.1 -> 2.3.1
+Date: Mon, 15 Sep 2025 03:53:22 +0000
+Message-ID: <443053.patch.75fe1ce7ba70@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/bc5c7a6fcee3b7ef358e7cce07a77e1ffec510b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/75fe1ce7ba70bb0032b94ed786161d0ccf6e67bc
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jelmer/xandikos/blob/v0.3.4/NEWS
+https://github.com/python-poetry/poetry/blob/2.3.1/CHANGELOG.md
 ---
- pkgs/by-name/xa/xandikos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/poetry/package.nix   | 4 ++--
+ pkgs/by-name/po/poetry/unwrapped.nix | 6 ++++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/xa/xandikos/package.nix b/pkgs/by-name/xa/xandikos/package.nix
-index 3d9650a1b5a5..4343f0acf839 100644
---- a/pkgs/by-name/xa/xandikos/package.nix
-+++ b/pkgs/by-name/xa/xandikos/package.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/by-name/po/poetry/package.nix b/pkgs/by-name/po/poetry/package.nix
+index 26cd52f672a6..749858239819 100644
+--- a/pkgs/by-name/po/poetry/package.nix
++++ b/pkgs/by-name/po/poetry/package.nix
+@@ -18,12 +18,12 @@ let
+       # We keep the override around even when the versions match, as
+       # it's likely to become relevant again after the next Poetry update.
+       poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
+-        version = "2.2.1";
++        version = "2.3.0";
+         src = fetchFromGitHub {
+           owner = "python-poetry";
+           repo = "poetry-core";
+           tag = version;
+-          hash = "sha256-l5WTjKa+A66QfWLmrjCQq7ZrSaeuylGIRZr8jsiYq+A=";
++          hash = "sha256-oE0kv6ofe+qBFJq+OrgDIHsaysN+y5D9bIy8IB5n5y8=";
+         };
+       });
+     }
+diff --git a/pkgs/by-name/po/poetry/unwrapped.nix b/pkgs/by-name/po/poetry/unwrapped.nix
+index 3c8591cc2c2e..30d1d4d27d96 100644
+--- a/pkgs/by-name/po/poetry/unwrapped.nix
++++ b/pkgs/by-name/po/poetry/unwrapped.nix
+@@ -32,18 +32,19 @@
+   httpretty,
+   pytest-mock,
+   pytest-xdist,
++  responses,
+ }:
  
- python3Packages.buildPythonApplication rec {
-   pname = "xandikos";
--  version = "0.2.12";
-+  version = "0.3.4";
+ buildPythonPackage rec {
+   pname = "poetry";
+-  version = "2.2.1";
++  version = "2.3.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jelmer";
-     repo = "xandikos";
-     tag = "v${version}";
--    hash = "sha256-wdEwIVN9dkLVj8oe+2eh5n258pZRfKgLgzVCmwafCis=";
-+    hash = "sha256-udKhJUsWFcyapEzYJOoujpq/VioFLGCCKq5WAlXsHnU=";
+     owner = "python-poetry";
+     repo = "poetry";
+     tag = version;
+-    hash = "sha256-oPHRDYci4lrZBY3MC4QU1juwbMJYFDJjARg1Y8us4FQ=";
++    hash = "sha256-JhSseoXoNc4NZ/fuvf3ztQD6MhyaErE2pqmLLeBf0ak=";
    };
  
-   build-system = with python3Packages; [
+   build-system = [
+@@ -105,6 +106,7 @@ buildPythonPackage rec {
+     httpretty
+     pytest-mock
+     pytest-xdist
++    responses
+   ];
+ 
+   preCheck = (
