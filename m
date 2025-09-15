@@ -1,17 +1,29 @@
-From: "evan-goode" <evan-goode@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Processing_4.3.2_=E2=86=92_4.4.7?=
-Date: Mon, 15 Sep 2025 15:06:08 +0000
-Message-ID: <441815.c3292672900@nixpkgs.nixlore.dev>
-In-Reply-To: <441815@nixpkgs.nixlore.dev>
-References: <441815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unsloth: add CUDA tests using GPU
+Date: Mon, 15 Sep 2025 15:24:39 +0000
+Message-ID: <441728.rc2349369034@nixpkgs.nixlore.dev>
+In-Reply-To: <441728.rc2348594960@nixpkgs.nixlore.dev>
+References: <441728@nixpkgs.nixlore.dev> <441728.rc2348594960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441815#issuecomment-3292672900
-X-GitHub-Login: evan-goode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441728#discussion_r2349369034
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure when I'll have time to work on this, help would be appreciated. My previous attempts at packaging Gradle projects in Nix have never gone well. But a full rewrite of this derivation will be a good thing since it's currently a mess.
+> diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
+> @@ -78,13 +100,47 @@ buildPythonPackage rec {
+> [...]
+> +          import os
+> +          os.environ["CC"] = "${stdenv.cc}/bin/gcc"
+> +          os.environ["CXX"] = "${stdenv.cc}/bin/g++"
+> +
+> +          import sys
+> +          sys.path.insert(0, "${testSrc}")
+> +
+> +          ${builtins.readFile "${testSrc}/tests/qlora/test_unsloth_qlora_train_and_merge.py"}
 
-Relevant doc: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/gradle.section.md
+Thanks, I added this fixup commit that seems to fix it and tests still work: https://github.com/NixOS/nixpkgs/pull/441728/commits/e2563ed7b645124e08642284075b526c8b331807
+
+If that seems okay to you, I'll squash it.
