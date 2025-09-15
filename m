@@ -1,27 +1,22 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpgme2: init at 2.0.1; gpgmepp, gpgmepy: init at 2.0.0
-Date: Mon, 15 Sep 2025 07:58:11 +0000
-Message-ID: <434821.rc2348166417@nixpkgs.nixlore.dev>
-In-Reply-To: <434821.rc2347302880@nixpkgs.nixlore.dev>
-References: <434821@nixpkgs.nixlore.dev> <434821.rc2347302880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pyroscope: init
+Date: Mon, 15 Sep 2025 09:02:38 +0000
+Message-ID: <434658.rc2348331678@nixpkgs.nixlore.dev>
+In-Reply-To: <434658.patch.8d367a5f2b3c@nixpkgs.nixlore.dev>
+References: <434658@nixpkgs.nixlore.dev> <434658.patch.8d367a5f2b3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434821#discussion_r2348166417
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434658#discussion_r2348331678
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpgme2/package.nix b/pkgs/by-name/gp/gpgme2/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +      management.
-> +    '';
-> +    license = with lib.licenses; [
-> +      lgpl21Plus
-> +      gpl3Plus
-> +    ];
-> +    platforms = lib.platforms.unix;
-> +    maintainers = with lib.maintainers; [ dotlambda ];
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -1422,6 +1422,7 @@
+>    ./services/printing/cups-pdf.nix
+>    ./services/printing/cupsd.nix
+>    ./services/printing/ipp-usb.nix
+> +  ./services/profiling/pyroscope.nix
 
-Please see https://github.com/NixOS/nixpkgs/pull/434821#issuecomment-3263699557 and https://github.com/NixOS/nixpkgs/pull/434821#issuecomment-3267772135
+Instead of creating an entire new sub-directory, it might make more sense to add this to `services/monitoring`
