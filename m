@@ -1,31 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.2.21 -> 1.2.22
-Date: Mon, 15 Sep 2025 20:02:40 +0000
-Message-ID: <443249.c3293724189@nixpkgs.nixlore.dev>
-In-Reply-To: <443249@nixpkgs.nixlore.dev>
-References: <443249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] abseil-cpp_20250{1,5}: drop
+Date: Mon, 15 Sep 2025 20:04:06 +0000
+Message-ID: <443133.c3293728252@nixpkgs.nixlore.dev>
+In-Reply-To: <443133@nixpkgs.nixlore.dev>
+References: <443133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443249#issuecomment-3293724189
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443133#issuecomment-3293728252
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443249`
-Commit: `0fe9e0d61d795f7ed180b5bfb23e5627160b351c`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- bun
-- gleam
-- helix-gpt
-- models-dev
-- opencode
+@GaetanLepage out of curiosity why staging ? if they were unused, i assume rebuild count should be 0 ?
