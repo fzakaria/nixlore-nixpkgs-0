@@ -1,17 +1,19 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update AppArmor policies
-Date: Mon, 15 Sep 2025 19:40:37 +0000
-Message-ID: <443245.c3293667069@nixpkgs.nixlore.dev>
-In-Reply-To: <443245@nixpkgs.nixlore.dev>
-References: <443245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.2.21 -> 1.2.22
+Date: Mon, 15 Sep 2025 19:42:00 +0000
+Message-ID: <443249.r3226029601@nixpkgs.nixlore.dev>
+In-Reply-To: <443249@nixpkgs.nixlore.dev>
+References: <443249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443245#issuecomment-3293667069
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443249#pullrequestreview-3226029601
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it.
+Approved.
 
-I'll also add the apparmor maintainers as reviewers since the bots didn't figure that out.
+built and ran on `x86_64-linux`
+
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
