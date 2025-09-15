@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hamrs-pro: 2.43.0 -> 2.44.0
-Date: Mon, 15 Sep 2025 14:32:31 +0000
-Message-ID: <442998.c3292491107@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 14:32:41 +0000
+Message-ID: <442998.c3292491791@nixpkgs.nixlore.dev>
 In-Reply-To: <442998@nixpkgs.nixlore.dev>
 References: <442998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442998#issuecomment-3292491107
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442998#issuecomment-3292491791
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merge completed (#306934)
