@@ -1,99 +1,61 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hm: init at 18.0
-Date: Mon, 15 Sep 2025 15:17:36 +0000
-Message-ID: <443186.patch.e938ba4da9c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kvazaar: enable doCheck
+Date: Mon, 15 Sep 2025 15:17:37 +0000
+Message-ID: <443186.patch.1f675f274494@nixpkgs.nixlore.dev>
 In-Reply-To: <443186@nixpkgs.nixlore.dev>
 References: <443186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443186/commits/e938ba4da9c74458ed7734a886fd480526263636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443186/commits/1f675f274494393f5007b2367ed21c7c2bc5aa03
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hm/hm/package.nix | 74 ++++++++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/hm/hm/package.nix
+ pkgs/by-name/kv/kvazaar/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/by-name/hm/hm/package.nix b/pkgs/by-name/hm/hm/package.nix
-new file mode 100644
-index 000000000000..4b07d5281eae
---- /dev/null
-+++ b/pkgs/by-name/hm/hm/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  fetchpatch,
-+  gitUpdater,
-+  cmake,
-+  llvmPackages,
-+}:
+diff --git a/pkgs/by-name/kv/kvazaar/package.nix b/pkgs/by-name/kv/kvazaar/package.nix
+index dae5ad8d19cf..c6eb811852fc 100644
+--- a/pkgs/by-name/kv/kvazaar/package.nix
++++ b/pkgs/by-name/kv/kvazaar/package.nix
+@@ -5,6 +5,9 @@
+   gitUpdater,
+   testers,
+   cmake,
++  libtool,
++  ffmpeg-headless,
++  hm,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -21,10 +24,19 @@ stdenv.mkDerivation (finalAttrs: {
+   # https://github.com/ultravideo/kvazaar/pull/426
+   postPatch = ''
+     substituteInPlace CMakeLists.txt --replace-fail 'NOT LINUX' 'NOT LINUX AND NOT BSD'
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hm";
-+  version = "18.0";
++    substituteInPlace tests/util.sh --replace-fail '../libtool' '${lib.getExe libtool}'
++    substituteInPlace tests/util.sh --replace-fail 'TAppDecoderStatic' '${lib.getExe' hm "TAppDecoder"}'
 +
-+  src = fetchFromGitLab {
-+    domain = "vcgit.hhi.fraunhofer.de";
-+    owner = "jvet";
-+    repo = "HM";
-+    tag = "HM-${finalAttrs.version}";
-+    hash = "sha256-zWBwrnCNKi2sIopdu2XQj/7IoTsJQzlcIFNNKM0glDQ=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-building-on-arm.patch";
-+      url = "https://vcgit.hhi.fraunhofer.de/jvet/HM/-/commit/fd37cd88f557478b591dc0b9157d027354d82e2f.patch";
-+      hash = "sha256-xP54lBvDabc9Dy1UklH2BJH7fUGLTA4sf9WLt7WzoU8=";
-+    })
++    chmod +x tests/util.sh
+   '';
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  nativeCheckInputs = [
++    ffmpeg-headless
 +  ];
 +
-+  cmakeFlags = [
-+    (lib.cmakeBool "HIGH_BITDEPTH" true)
-+  ];
+   outputs = [
+     "out"
+     "lib"
+@@ -32,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+   ];
+ 
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 +
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    llvmPackages.openmp
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    [
-+      "-Wno-error=array-bounds"
-+    ]
-+    ++ lib.optionals stdenv.cc.isClang [
-+      "-Wno-error=bitwise-instead-of-logical"
-+      "-Wno-error=missing-braces"
-+    ]
-+  );
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm 755 -t $out/bin ../bin/umake/*/*/release/*
-+
-+    runHook postInstall
-+  '';
-+
-+  strictDeps = true;
-+
-+  passthru = {
-+    updateScript = gitUpdater { rev-prefix = "HM-"; };
-+  };
-+
-+  meta = {
-+    description = "Reference software for HEVC";
-+    homepage = "https://vcgit.hhi.fraunhofer.de/jvet/HM";
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ jopejoe1 ];
-+  };
-+})
+   passthru = {
+     updateScript = gitUpdater { rev-prefix = "v"; };
+     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
