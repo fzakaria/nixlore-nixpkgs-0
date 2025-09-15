@@ -1,17 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] toml11: 3.7.1 -> 4.4.0
-Date: Mon, 15 Sep 2025 18:45:49 +0000
-Message-ID: <442682.c3293476283@nixpkgs.nixlore.dev>
-In-Reply-To: <442682@nixpkgs.nixlore.dev>
-References: <442682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsigsegv: disable stackoverflow tests on x86_64-darwin
+Date: Mon, 15 Sep 2025 18:46:19 +0000
+Message-ID: <442969.rc2349827779@nixpkgs.nixlore.dev>
+In-Reply-To: <442969.rc2347658132@nixpkgs.nixlore.dev>
+References: <442969@nixpkgs.nixlore.dev> <442969.rc2347658132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442682#issuecomment-3293476283
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442969#discussion_r2349827779
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixVersions.git` would be fixed by a bump, as would `lixPackageSets.git.nix` (see https://github.com/NixOS/nixpkgs/pull/424775). Discussed with @xokdvium and breaking `nixVersions.git` for now seems okay. `nixStatic` failure is pre‐existing. `tests.devShellTools.nixos` looks obviously unrelated.
+> diff --git a/pkgs/by-name/li/libsigsegv/package.nix b/pkgs/by-name/li/libsigsegv/package.nix
 
-`foundationdb` and `nanoboyadvance` are real regressions. I will take a brief look at those, but don’t think we need to block long on them.
+> I see, so it's something we can only detect at build time.
+
+Yes, that would be my understanding of how Nixpkgs runs on Rosetta (i.e. it's the entire x86_64-darwin Nixpkgs as if it were running on an actual x86_64), and how Hydra can populate the x86_64 binary cache from M* machines, since as far as I know you cannot do that via cross compiling.
