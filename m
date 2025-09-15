@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] whph: init at 0.16.5
-Date: Mon, 15 Sep 2025 08:58:05 +0000
-Message-ID: <440683.rc2348319185@nixpkgs.nixlore.dev>
-In-Reply-To: <440683.rc2327868034@nixpkgs.nixlore.dev>
-References: <440683@nixpkgs.nixlore.dev> <440683.rc2327868034@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 09:01:45 +0000
+Message-ID: <440683.c3291133782@nixpkgs.nixlore.dev>
+In-Reply-To: <440683@nixpkgs.nixlore.dev>
+References: <440683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440683#discussion_r2348319185
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440683#issuecomment-3291133782
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/whph/package.nix b/pkgs/by-name/wh/whph/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  buildInputs =
-> +    with gst_all_1;
-> +    [
-> +      gstreamer
-> +      gst-plugins-base
-> +      gst-plugins-good
-> +    ]
-
-forgot this one
+@acid-bong Sorry :facepalm:
