@@ -1,40 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.pillow-heif: 1.1.1 -> 1.2.0
-Date: Mon, 15 Sep 2025 03:52:54 +0000
-Message-ID: <443053.patch.ec9a6e307c32@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] Revert "python3Packages.pandas: 2.3.3 -> 3.0.0"
+Date: Mon, 15 Sep 2025 03:52:55 +0000
+Message-ID: <443053.patch.ab147f3188e6@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/ec9a6e307c324d2832515385c5de60afdeff53d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/ab147f3188e67961c8d1fbf2b6d54e9dbec94d02
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bigcat88/pillow_heif/releases/tag/v1.2.0
----
- pkgs/development/python-modules/pillow-heif/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reverts commits 2ad5e32bd7e0f48571f8c7d198be1bcc1e6cee20 and
+178b97cdc815288976dcc16af8eb7ad319a07f9c.
 
-diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
-index f18cf4eeb124..e71dd2b293d5 100644
---- a/pkgs/development/python-modules/pillow-heif/default.nix
-+++ b/pkgs/development/python-modules/pillow-heif/default.nix
-@@ -27,14 +27,14 @@
+Pandas was just released as this cycle began and we picked it up less
+than two hours after its release. This is too early for various packages
+that couldn't yet deal with its breaking changes.
+---
+ .../python-modules/pandas/default.nix         | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index 2e4f488abb8a..1b6138529d56 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -63,19 +63,32 @@
+ let
+   pandas = buildPythonPackage rec {
+     pname = "pandas";
+-    version = "3.0.0";
++    version = "2.3.3";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "pillow-heif";
--  version = "1.1.1";
-+  version = "1.2.0";
-   pyproject = true;
+     src = fetchFromGitHub {
+       owner = "pandas-dev";
+       repo = "pandas";
+       tag = "v${version}";
+-      postFetch = ''
+-        sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${src.tag})"/' $out/pandas/_version.py
+-      '';
+-      hash = "sha256-sUOPZZalTJBJwcqyXwDkmT9UX7Ni71vUa3YdFRwSiJY=";
++      hash = "sha256-jY1uM9HmJzoFk26ilbtzJnxAsQhmXS19r73JcFeFWRQ=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "bigcat88";
-     repo = "pillow_heif";
-     tag = "v${version}";
--    hash = "sha256-hYBQA9DcY87e17SezK853xF6tRk8DoStmFryb/tQdRk=";
-+    hash = "sha256-szpS6sl/Wj8nBZ2cYUt3r+8TvZKaB0DngGjjyG3kYrg=";
-   };
++    # A NOTE regarding the Numpy version relaxing: Both Numpy versions 1.x &
++    # 2.x are supported. However upstream wants to always build with Numpy 2,
++    # and with it to still be able to run with a Numpy 1 or 2. We insist to
++    # perform this substitution even though python3.pkgs.numpy is of version 2
++    # nowadays, because our ecosystem unfortunately doesn't allow easily
++    # separating runtime and build-system dependencies. See also:
++    #
++    # https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790
++    #
++    # Being able to build (& run) with Numpy 1 helps for python environments
++    # that override globally the `numpy` attribute to point to `numpy_1`.
++    postPatch = ''
++      substituteInPlace pyproject.toml \
++        --replace-fail "numpy>=2.0" numpy
++    '';
++
+     build-system = [
+       cython
+       meson-python
+@@ -92,6 +105,7 @@ let
+     dependencies = [
+       numpy
+       python-dateutil
++      pytz
+       tzdata
+     ];
  
-   postPatch = ''
+@@ -151,7 +165,6 @@ let
+           ];
+           spss = [ pyreadstat ];
+           sql-other = [ sqlalchemy ];
+-          timezone = [ pytz ];
+           xml = [ lxml ];
+         };
+       in
