@@ -1,35 +1,55 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.05] nixos/immich: add support for VectorChord
-Date: Mon, 15 Sep 2025 16:15:29 +0000
-Message-ID: <443145.rc2349496526@nixpkgs.nixlore.dev>
-In-Reply-To: <443145.rc2348848280@nixpkgs.nixlore.dev>
-References: <443145@nixpkgs.nixlore.dev> <443145.rc2348848280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeexport,{pidginPackages.,}pidgin-skypeweb: drop
+Date: Mon, 15 Sep 2025 16:16:03 +0000
+Message-ID: <443197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443145#discussion_r2349496526
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443197
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -182,6 +182,17 @@ in
->          // {
->            default = true;
->          };
-> +      enableVectorChord =
-> +        mkEnableOption "the new VectorChord extension for full-text search in Postgres"
-> +        // {
-> +          default = true;
+Removes these packages as Skype was shut down in May 2025. Does not touch the haskell or emacs package sets.
 
-> > make enableVectors throw an eval warning in unstable now
-> 
-> What's the point given the migration happens automatically? The option will be removed eventually and people won't even notice. We could print a warning if `enableVectorchord` is off.
+## Things done
 
-We should inform users of a breaking change and instruct them to clean leftovers of pgvecto-rs.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Throwing an eval warning for when VectorChord is disabled won't really be effective as starting with 25.11 it will be on by default.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-I honestly don't know how breaking changes like this were handled before. I wish we had a better way of notifying users of manual interventions than assertions and (long) release notes
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443197
+base-commit: 789dbebe144b5f7d29197d27de9a01125ffb2e4b
