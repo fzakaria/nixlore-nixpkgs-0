@@ -1,57 +1,108 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dumpyara: init at 1.1.0
-Date: Mon, 15 Sep 2025 09:24:38 +0000
-Message-ID: <443108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.sebaubuntu-libs: init at 2.0.0
+Date: Mon, 15 Sep 2025 09:24:39 +0000
+Message-ID: <443108.patch.64620c3bf687@nixpkgs.nixlore.dev>
+In-Reply-To: <443108@nixpkgs.nixlore.dev>
+References: <443108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443108/commits/64620c3bf687f144b0f2169ebe2bf7766e09b4a9
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add dumpyara, a tool for dumping Android firmware.
-
-I have integrated a basic test to check if dumping firmware works. The test creates a SquashFS file containing a simple text file inside a ZIP archive which is then extracted using dumpyara.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
+ .../sebaubuntu-libs/default.nix               | 68 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sebaubuntu-libs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443108
-base-commit: feef49826f89069128c17e53d17be2c7709ab2b0
+diff --git a/pkgs/development/python-modules/sebaubuntu-libs/default.nix b/pkgs/development/python-modules/sebaubuntu-libs/default.nix
+new file mode 100644
+index 000000000000..91a1429d2bcd
+--- /dev/null
++++ b/pkgs/development/python-modules/sebaubuntu-libs/default.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  nix-update-script,
++  android-image-kitchen,
++  gitpython,
++  poetry-core,
++  pyelftools,
++  requests,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "sebaubuntu-libs";
++  version = "2.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "sebaubuntu-python";
++    repo = "sebaubuntu_libs";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LV7Me+GmgOvDh0XGoLaftCKtP/fnB5xVqb8nArOMIys=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    gitpython
++    pyelftools
++    requests
++  ];
++
++  postPatch = ''
++    # Patch libaik to use AIK from nixpkgs
++    substituteInPlace sebaubuntu_libs/libaik/__init__.py \
++      --replace-fail \
++        "Repo.clone_from(AIK_REPO, self.path)" "" \
++      --replace-fail \
++        "unpackimg.sh" "${lib.getExe' android-image-kitchen "aik-unpackimg"}" \
++      --replace-fail \
++        "repack.sh" "${lib.getExe' android-image-kitchen "aik-repackimg"}" \
++      --replace-fail \
++        "cleanup.sh" "${lib.getExe' android-image-kitchen "aik-cleanup"}" \
++      --replace-fail \
++        'command = [self.path / script, "--nosudo", *args]' \
++        'command = [script, "--nosudo", *args]' \
++      --replace-fail \
++        'return check_output(command, stderr=STDOUT, universal_newlines=True, encoding="utf-8")' \
++        'return check_output(command, stderr=STDOUT, universal_newlines=True, encoding="utf-8",
++          cwd=self.path)'
++  '';
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "sebaubuntu_libs" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "SebaUbuntu's shared libs";
++    homepage = "https://github.com/sebaubuntu-python/sebaubuntu_libs";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ungeskriptet ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2f8c149f03c9..7cc328b84589 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17393,6 +17393,8 @@ self: super: with self; {
+ 
+   seatconnect = callPackage ../development/python-modules/seatconnect { };
+ 
++  sebaubuntu-libs = callPackage ../development/python-modules/sebaubuntu-libs { };
++
+   seccomp = callPackage ../development/python-modules/seccomp { };
+ 
+   secp256k1 = callPackage ../development/python-modules/secp256k1 { inherit (pkgs) secp256k1; };
