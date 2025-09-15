@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bootdev-cli: 1.20.2 -> 1.20.3
-Date: Mon, 15 Sep 2025 12:55:12 +0000
-Message-ID: <443151.patch.0965be0ffec2@nixpkgs.nixlore.dev>
-In-Reply-To: <443151@nixpkgs.nixlore.dev>
-References: <443151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stack: requires Cabal < 3.12
+Date: Mon, 15 Sep 2025 12:55:54 +0000
+Message-ID: <443130.rc2348910597@nixpkgs.nixlore.dev>
+In-Reply-To: <443130.rc2348774909@nixpkgs.nixlore.dev>
+References: <443130@nixpkgs.nixlore.dev> <443130.rc2348774909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443151/commits/0965be0ffec23a910315d1ff7cea3ec9087a91ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443130#discussion_r2348910597
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bootdev-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2198,6 +2198,70 @@ with haskellLib;
+> [...]
+> +        (super.stack.overrideScope (
+> +          self: super:
+> +          let
+> +            downgradeCabal =
+> +              drv:
+> +              lib.pipe drv [
+> +                # Since Cabal and Cabal-syntax are in the global package db anyways,
+> +                # we can't remove them the available packages, so we pass a constraint.
 
-diff --git a/pkgs/by-name/bo/bootdev-cli/package.nix b/pkgs/by-name/bo/bootdev-cli/package.nix
-index 783340f7d4d3..9fe878d52ea7 100644
---- a/pkgs/by-name/bo/bootdev-cli/package.nix
-+++ b/pkgs/by-name/bo/bootdev-cli/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "bootdev-cli";
--  version = "1.20.2";
-+  version = "1.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "bootdotdev";
-     repo = "bootdev";
-     tag = "v${version}";
--    hash = "sha256-TjldTmLX6H0k5mvq0SXoEuoFVxcmg+hMIXpCIVk1m3g=";
-+    hash = "sha256-vjWlD31NCWCtcmhwh+DCjXZHE12VZxj+PdIQx/A6tOY=";
-   };
- 
-   vendorHash = "sha256-jhRoPXgfntDauInD+F7koCaJlX4XDj+jQSe/uEEYIMM=";
+Fixed.
