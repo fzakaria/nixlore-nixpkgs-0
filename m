@@ -1,29 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptcpdump: init at 0.37.0
-Date: Mon, 15 Sep 2025 05:39:36 +0000
-Message-ID: <437003.rc2347922124@nixpkgs.nixlore.dev>
-In-Reply-To: <437003.patch.bea5958c63ff@nixpkgs.nixlore.dev>
-References: <437003@nixpkgs.nixlore.dev> <437003.patch.bea5958c63ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt-wayland-session: add passthru.providedSessions
+Date: Mon, 15 Sep 2025 12:46:27 +0000
+Message-ID: <436750.c3292005018@nixpkgs.nixlore.dev>
+In-Reply-To: <436750@nixpkgs.nixlore.dev>
+References: <436750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437003#discussion_r2347922124
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436750#issuecomment-3292005018
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pt/ptcpdump/package.nix b/pkgs/by-name/pt/ptcpdump/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    in
-> +    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/mozillazg/ptcpdump/";
-> +    description = "Process-aware, eBPF-based tcpdump";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ neilmayhew ];
-
-```suggestion
-    maintainers = with lib.maintainers; [ neilmayhew ];
-```
+Successfully created backport PR for `release-25.05`:
+- #443149
