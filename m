@@ -1,15 +1,15 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] assetripper: init at 1.3.0
-Date: Mon, 15 Sep 2025 15:22:02 +0000
-Message-ID: <442954.r3225188955@nixpkgs.nixlore.dev>
-In-Reply-To: <442954@nixpkgs.nixlore.dev>
-References: <442954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ncclient: fix hash
+Date: Mon, 15 Sep 2025 15:24:36 +0000
+Message-ID: <442775.c3292750130@nixpkgs.nixlore.dev>
+In-Reply-To: <442775@nixpkgs.nixlore.dev>
+References: <442775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442954#pullrequestreview-3225188955
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442775#issuecomment-3292750130
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works on my machine.
+Closing in favor of #443164
