@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stylua: 2.1.0 -> 2.2.0
-Date: Mon, 15 Sep 2025 00:50:48 +0000
-Message-ID: <443034.patch.7ca8735bfc4c@nixpkgs.nixlore.dev>
-In-Reply-To: <443034@nixpkgs.nixlore.dev>
-References: <443034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.nethack: init
+Date: Mon, 15 Sep 2025 00:56:36 +0000
+Message-ID: <442997.rc2347695309@nixpkgs.nixlore.dev>
+In-Reply-To: <442997.rc2347639570@nixpkgs.nixlore.dev>
+References: <442997@nixpkgs.nixlore.dev> <442997.rc2347639570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443034/commits/7ca8735bfc4c11aec27af02eabc58d6ca7f7ccf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442997#discussion_r2347695309
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stylua/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/nethack/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/nethack/default.nix
 
-diff --git a/pkgs/by-name/st/stylua/package.nix b/pkgs/by-name/st/stylua/package.nix
-index 159ab6ffb5d8..56b39c91b1dd 100644
---- a/pkgs/by-name/st/stylua/package.nix
-+++ b/pkgs/by-name/st/stylua/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "stylua";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "johnnymorganz";
-     repo = "stylua";
-     rev = "v${version}";
--    sha256 = "sha256-yVie8/aey77WbeUGM6rzuKBKLmAH1Jhhj9Y7LxbvIUw=";
-+    sha256 = "sha256-PBe3X4YUFUV2xQdYYOdPNgJCnCOzrzogP/2sECef4ck=";
-   };
- 
--  cargoHash = "sha256-ow8lldu36qBHcXFgeBhHo2u+sSAFCEFbxUk2oZI7sj4=";
-+  cargoHash = "sha256-C9g6kA+xc0nixiPAijc5MIF9xHbbeXBHtmdM4QRdf/Q=";
- 
-   # remove cargo config so it can find the linker on aarch64-unknown-linux-gnu
-   postPatch = ''
+I understand that manual packages introduce additional maintenance burden are reserved only for packages where tooling for (M)ELPA packages does not suffice—the reason I included it here was because it requires a somewhat bespoke build process that is tightly coupled to NetHack's own build process, but it does not belong with NetHack itself. If you think it's more idiomatic to put this in `melpa-overrides.nix` instead and fetch the source from MELPA, I'll close this PR.
