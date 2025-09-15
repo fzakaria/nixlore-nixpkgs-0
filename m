@@ -1,34 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anyrun: 25.9.0 -> 25.9.2
-Date: Mon, 15 Sep 2025 00:11:49 +0000
-Message-ID: <442972.c3290074664@nixpkgs.nixlore.dev>
-In-Reply-To: <442972@nixpkgs.nixlore.dev>
-References: <442972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.firedrake-fiat: 2025.4.1 -> 2025.4.2
+Date: Mon, 15 Sep 2025 00:11:58 +0000
+Message-ID: <442837.r3222597120@nixpkgs.nixlore.dev>
+In-Reply-To: <442837@nixpkgs.nixlore.dev>
+References: <442837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442972#issuecomment-3290074664
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442837#pullrequestreview-3222597120
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+python3Packages.firedrake broken due to upstream python3Packages.islpy broken (will be fixed when switching to isl_0_27).
+This upgrade should be compatible with python3Packages.firedrake.
 
-Command: `nixpkgs-review pr 442972`
-Commit: `1774ee876526a7d2ba540d41391c738663304aa6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anyrun
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anyrun
+Reviewed-by: qbisi <qbisi@users.noreply.github.com>
