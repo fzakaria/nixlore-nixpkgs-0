@@ -1,19 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] objfw: 1.3.2 -> 1.4.1; add an option for ssl support; enable darwin
-Date: Mon, 15 Sep 2025 21:53:31 +0000
-Message-ID: <441043.c3294081884@nixpkgs.nixlore.dev>
-In-Reply-To: <441043@nixpkgs.nixlore.dev>
-References: <441043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onyx: init at 2.0.12
+Date: Mon, 15 Sep 2025 22:38:58 +0000
+Message-ID: <440913.c3294209831@nixpkgs.nixlore.dev>
+In-Reply-To: <440913@nixpkgs.nixlore.dev>
+References: <440913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441043#issuecomment-3294081884
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440913#issuecomment-3294209831
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error on darwin:
-```
-objfw-aarch64-darwin> /nix/store/k385hp16fsc8llfacr3phmmwnlfymdrz-bash-5.3p3/bin/bash: line 2: /usr/bin/libtool: Operation not permitted
-objfw-aarch64-darwin> Failed to link exceptions.lib.a!
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440913`
+Commit: `f004867c7f8193468850cf5b990ba70006992f10`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- onyx
+- onyx.debug
+- onyx.pubcache
