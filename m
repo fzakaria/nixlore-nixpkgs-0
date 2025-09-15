@@ -1,12 +1,12 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lldap: create user and group
-Date: Mon, 15 Sep 2025 11:30:18 +0000
-Message-ID: <442324.rc2348705318@nixpkgs.nixlore.dev>
-In-Reply-To: <442324.patch.e4fd3218d1cd@nixpkgs.nixlore.dev>
-References: <442324@nixpkgs.nixlore.dev> <442324.patch.e4fd3218d1cd@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 11:36:27 +0000
+Message-ID: <442324.rc2348717907@nixpkgs.nixlore.dev>
+In-Reply-To: <442324.rc2343742085@nixpkgs.nixlore.dev>
+References: <442324@nixpkgs.nixlore.dev> <442324.rc2343742085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442324#discussion_r2348705318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442324#discussion_r2348717907
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
 > @@ -231,12 +243,17 @@ in
->          StateDirectoryMode = "0750";
->          WorkingDirectory = "%S/lldap";
->          UMask = "0027";
-> -        User = "lldap";
-> -        Group = "lldap";
-> -        DynamicUser = true;
-> +        User = cfg.user;
-> +        Group = cfg.group;
+> [...]
+>        inherit (cfg) environment;
+>      };
+> +
+> +    users.groups."${cfg.group}" = { };
+> +    users.users."${cfg.user}" = {
+> +      isSystemUser = true;
+> +      group = cfg.group;
+> +    };
 
-From https://0pointer.net/blog/dynamic-users-with-systemd.html
+Considering that systemd has logic to transition between static and dynamic users (see my other review comment), I'm wondering if we need to create the system user here at all ...
 
-> If you pick a user name with User= and combine it with DynamicUser= and the user already exists statically it will be used for the service and the dynamic user logic is automatically disabled. This permits automatic up- and downgrades between static and dynamic UIDs.
+Anybody needing static users for secret management can introduce them in their own config (in fact, I've been running with static users forever), and everybody else can enjoy the security benefits of dynamic users.
+
+Does that seem reasonable?
