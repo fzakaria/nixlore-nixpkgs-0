@@ -1,111 +1,57 @@
-From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
+From: "oidro" <oidro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyheif: drop
-Date: Mon, 15 Sep 2025 20:08:03 +0000
-Message-ID: <443260.patch.c104adb7daa4@nixpkgs.nixlore.dev>
-In-Reply-To: <443260@nixpkgs.nixlore.dev>
-References: <443260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: add `StartupNotify=false` to umpv.desktop
+Date: Mon, 15 Sep 2025 20:16:36 +0000
+Message-ID: <443261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443260/commits/c104adb7daa452c321f7bebdff5ab91c11bab04e
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443261
+X-GitHub-Login: oidro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2511.section.md          |  2 +
- .../python-modules/pyheif/default.nix         | 45 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 4 files changed, 3 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyheif/default.nix
+Adds `StartupNotify=false` to the desktop file for umpv.
+This clarifies that desktop environments will not be notified when mpv has started, as umpv is just a script.
+On Plasma, this fixes the launch animation playing (until some timeout) even after mpv has started.
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 128780d3078d..9eed43b2ac35 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -177,6 +177,8 @@
- 
- - `python3Packages.heif-image-plugin` has been dropped due to lack of upstream maintenance and breakage. Use `python3Packages.pillow-heif` instead.
- 
-+- `python3Packages.pyheif` has been dropped due to lack of upstream maintenance and breakage. Use `python3Packages.pillow-heif` instead.
-+
- ## Other Notable Changes {#sec-nixpkgs-release-25.11-notable-changes}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/pkgs/development/python-modules/pyheif/default.nix b/pkgs/development/python-modules/pyheif/default.nix
-deleted file mode 100644
-index 55e649722d18..000000000000
---- a/pkgs/development/python-modules/pyheif/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  cffi,
--  libheif,
--  piexif,
--  pillow,
--  pytestCheckHook,
--}:
--
--buildPythonPackage rec {
--  pname = "pyheif";
--  version = "0.8.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "carsales";
--    repo = "pyheif";
--    tag = "release-${version}";
--    hash = "sha256-7De8ekDceSkUcOgK7ppKad5W5qE0yxdS4kbgYVjxTGg=";
--  };
--
--  build-system = [ setuptools ];
--
--  buildInputs = [ libheif ];
--
--  dependencies = [ cffi ];
--
--  pythonImportsCheck = [ "pyheif" ];
--
--  nativeCheckInputs = [
--    piexif
--    pillow
--    pytestCheckHook
--  ];
--
--  meta = with lib; {
--    homepage = "https://github.com/carsales/pyheif";
--    description = "Python interface to libheif library";
--    license = licenses.asl20;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 95e66c0b5fbe..9a4da035be1e 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -577,6 +577,7 @@ mapAliases ({
-   pygbm = throw "pygbm has been removed, since it is abandoned and broken"; # added 2023-06-20
-   PyGithub = pygithub; # added 2023-02-19
-   pyGtkGlade = throw "Glade support for pygtk has been removed"; # added 2022-01-15
-+  pyheif = throw "pyheif has been removed due to lack of upstream maintenance and breakage. Use `pillow-heif` instead."; # added 2025-09-17
-   pycallgraph = throw "pycallgraph has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-01-18
-   pychef = throw "pychef has been removed because it's been archived upstream and abandoned since 2017."; # added 2022-11-14
-   PyChromecast = pychromecast; # added 2023-02-19
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6c38b8ec5bd9..b59cf687af9e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13138,8 +13138,6 @@ self: super: with self; {
- 
-   pyheck = callPackage ../development/python-modules/pyheck { };
- 
--  pyheif = callPackage ../development/python-modules/pyheif { };
--
-   pyheos = callPackage ../development/python-modules/pyheos { };
- 
-   pyhepmc = callPackage ../development/python-modules/pyhepmc { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443261
+base-commit: 0d7c15863b251a7a50265e57c1dca1a7add2e291
