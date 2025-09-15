@@ -1,53 +1,90 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.r8126: init at 10.016.00
-Date: Mon, 15 Sep 2025 13:53:48 +0000
-Message-ID: <443168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.r8126: init at 10.016.00
+Date: Mon, 15 Sep 2025 13:53:49 +0000
+Message-ID: <443168.patch.3e35732909ac@nixpkgs.nixlore.dev>
+In-Reply-To: <443168@nixpkgs.nixlore.dev>
+References: <443168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443168/commits/3e35732909ac8dde51700e81a3e06fed2317e253
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/r8126/default.nix | 51 ++++++++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix         |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/r8126/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443168
-base-commit: 795f1c3ce4bca076cf689f769debdb8bff5527e4
+diff --git a/pkgs/os-specific/linux/r8126/default.nix b/pkgs/os-specific/linux/r8126/default.nix
+new file mode 100644
+index 000000000000..46fd5e876808
+--- /dev/null
++++ b/pkgs/os-specific/linux/r8126/default.nix
+@@ -0,0 +1,51 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  kernel,
++  kernelModuleMakeFlags,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "r8126";
++  version = "10.016.00";
++
++  src = fetchFromGitHub {
++    owner = "openwrt";
++    repo = "rtl8126";
++    tag = finalAttrs.version;
++    hash = "sha256-Smf512av6B8b5dAwOLVRelBf6goLdLqSJ0bLCf+f2b8=";
++  };
++
++  hardeningDisable = [ "pic" ];
++
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
++  preBuild = ''
++    substituteInPlace Makefile --replace-fail "BASEDIR :=" "BASEDIR ?="
++    substituteInPlace Makefile --replace-fail "modules_install" "INSTALL_MOD_PATH=$out modules_install"
++  '';
++
++  makeFlags = kernelModuleMakeFlags ++ [
++    "BASEDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
++  ];
++
++  buildFlags = [ "modules" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/realtek
++    cp r8126.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/realtek/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/openwrt/rtl8126";
++    description = "Realtek r8126 5G Ethernet driver";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.andresilva ];
++  };
++})
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index d64f7f282c8e..db0632154aa5 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -509,6 +509,8 @@ in
+ 
+         r8125 = callPackage ../os-specific/linux/r8125 { };
+ 
++        r8126 = callPackage ../os-specific/linux/r8126 { };
++
+         r8168 = callPackage ../os-specific/linux/r8168 { };
+ 
+         rtl8188eus-aircrack = callPackage ../os-specific/linux/rtl8188eus-aircrack { };
