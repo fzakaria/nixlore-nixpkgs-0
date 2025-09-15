@@ -1,32 +1,47 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python313Packages.pysdl2: skip failing test_SDL_GetSetWindowMouseRect
-Date: Mon, 15 Sep 2025 03:53:27 +0000
-Message-ID: <443053.patch.f8ebd89b6d40@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.azure-core: pin to pytest 8.3
+Date: Mon, 15 Sep 2025 03:53:28 +0000
+Message-ID: <443053.patch.d4e091f5a50b@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/f8ebd89b6d403e9d6f220b0cfc411e54943e6b40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/d4e091f5a50b441679dd92f7620b86b7d83e5ba9
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tries to set a mark on a fixture, which is not supported.
 ---
- pkgs/development/python-modules/pysdl2/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/azure-core/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysdl2/default.nix b/pkgs/development/python-modules/pysdl2/default.nix
-index dfcc76bb132b..66fb3a4664aa 100644
---- a/pkgs/development/python-modules/pysdl2/default.nix
-+++ b/pkgs/development/python-modules/pysdl2/default.nix
-@@ -85,6 +85,9 @@ buildPythonPackage rec {
-     # AssertionError:
-     # clip: Could not set clip rect SDL_Rect(x=2, y=2, w=0, h=0)
-     "test_SDL_GetSetClipRect"
-+
-+    # AssertionError: That operation is not supported
-+    "test_SDL_GetSetWindowMouseRect"
-   ];
- 
-   meta = {
+diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
+index f4f018fcb958..fc2f2e07de42 100644
+--- a/pkgs/development/python-modules/azure-core/default.nix
++++ b/pkgs/development/python-modules/azure-core/default.nix
+@@ -11,10 +11,9 @@
+   opentelemetry-instrumentation,
+   opentelemetry-instrumentation-requests,
+   opentelemetry-sdk,
+-  pytest,
+   pytest-asyncio,
+   pytest-trio,
+-  pytestCheckHook,
++  pytest8_3CheckHook,
+   requests,
+   setuptools,
+   six,
+@@ -55,10 +54,9 @@ buildPythonPackage rec {
+     opentelemetry-instrumentation
+     opentelemetry-instrumentation-requests
+     opentelemetry-sdk
+-    pytest
+     pytest-trio
+     pytest-asyncio
+-    pytestCheckHook
++    pytest8_3CheckHook
+     trio
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
