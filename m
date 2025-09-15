@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regclient: 0.9.1 -> 0.9.2
-Date: Sun, 14 Sep 2025 21:30:42 +0000
-Message-ID: <440518.r3222469529@nixpkgs.nixlore.dev>
-In-Reply-To: <440518@nixpkgs.nixlore.dev>
-References: <440518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix rust-gdb, rust-gdbgui and rust-lldb on cross compilers
+Date: Mon, 15 Sep 2025 04:40:32 +0000
+Message-ID: <440482.merged.1757911232@nixpkgs.nixlore.dev>
+In-Reply-To: <440482@nixpkgs.nixlore.dev>
+References: <440482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440518#pullrequestreview-3222469529
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440482
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, and `{regbot,regctl,regsync}  --help` works.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as 03738e5632be8e68bafa438471d952066d501291.
