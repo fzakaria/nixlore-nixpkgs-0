@@ -1,15 +1,17 @@
-From: "outfoxxed" <outfoxxed@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyprlandPlugins.mkHyprlandPlugin: support finalAttrs through lib.extendMkDerivation; update hyprland plugins
-Date: Mon, 15 Sep 2025 08:16:24 +0000
-Message-ID: <443076.c3290975782@nixpkgs.nixlore.dev>
-In-Reply-To: <443076@nixpkgs.nixlore.dev>
-References: <443076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-make: 0.60.0 -> 0.61.0
+Date: Mon, 15 Sep 2025 08:18:38 +0000
+Message-ID: <443084.r3223411340@nixpkgs.nixlore.dev>
+In-Reply-To: <443084@nixpkgs.nixlore.dev>
+References: <443084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443076#issuecomment-3290975782
-X-GitHub-Login: outfoxxed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443084#pullrequestreview-3223411340
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor tagged
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
