@@ -1,33 +1,60 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "vivax3794" <vivax3794@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildKernelModule: init
-Date: Mon, 15 Sep 2025 12:27:30 +0000
-Message-ID: <443122.rc2348834910@nixpkgs.nixlore.dev>
-In-Reply-To: <443122.patch.13061d0c58bc@nixpkgs.nixlore.dev>
-References: <443122@nixpkgs.nixlore.dev> <443122.patch.13061d0c58bc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_wasm-bindgen-cli_0.2.100_=E2=86=92_0.2.101?=
+Date: Mon, 15 Sep 2025 12:27:48 +0000
+Message-ID: <443144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443122#discussion_r2348834910
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443144
+X-GitHub-Login: vivax3794
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/build-kernel-module.nix b/pkgs/build-support/kernel/build-kernel-module.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +    {
-> +      name = "${pname}-${kernel.version}-${version}";
-> +      nativeBuildInputs = nativeBuildInputs ++ kernel.moduleBuildDependencies;
-> +
-> +      meta = args.meta // {
-> +        platforms = args.meta.platforms or lib.platforms.linux or [ ];
-> +      };
+### Nixpkgs version
 
-```suggestion
-      meta = args.meta // {
-        platforms = args.meta.platforms or lib.platforms.linux;
-      };
-```
+- Unstable (25.11)
 
-Since `lib.platforms.linux` is always there, right?
+### Package name
+
+wasm-bindgen-cli
+
+### Upstream version
+
+0.2.101
+
+### Nixpkgs version
+
+0.2.100
+
+### Changelog
+
+https://github.com/wasm-bindgen/wasm-bindgen/blob/main/CHANGELOG.md#02101
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/443144
