@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_latest.prl-tools: 26.0.0-57238 -> 26.0.1-57243
-Date: Mon, 15 Sep 2025 08:31:57 +0000
-Message-ID: <441097.merged.1757925117@nixpkgs.nixlore.dev>
-In-Reply-To: <441097@nixpkgs.nixlore.dev>
-References: <441097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.volkovlabs-echarts-panel: 7.0.0 -> 7.1.0
+Date: Mon, 15 Sep 2025 09:26:33 +0000
+Message-ID: <441128.r3223671834@nixpkgs.nixlore.dev>
+In-Reply-To: <441128@nixpkgs.nixlore.dev>
+References: <441128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441097
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441128#pullrequestreview-3223671834
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa54acd34af0e86f49d55ea52823031e2da399df.
+Approved.
+
+Reviewed-by: nagisa <nagisa@users.noreply.github.com>
