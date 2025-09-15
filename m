@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] dua: 2.31.0 -> 2.32.0
-Date: Mon, 15 Sep 2025 19:17:17 +0000
-Message-ID: <443244.merged.1757963837@nixpkgs.nixlore.dev>
-In-Reply-To: <443244@nixpkgs.nixlore.dev>
-References: <443244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] percona-server: 8.4.5-5 -> 8.4.6-6
+Date: Mon, 15 Sep 2025 19:19:34 +0000
+Message-ID: <443239.r3225965867@nixpkgs.nixlore.dev>
+In-Reply-To: <443239@nixpkgs.nixlore.dev>
+References: <443239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443244
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443239#pullrequestreview-3225965867
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 54d4b3f4456267fee5f8c2f78a666449bdd256b7.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
