@@ -1,27 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclone-scheme: 0.34.0 -> 0.36.0
-Date: Mon, 15 Sep 2025 09:57:59 +0000
-Message-ID: <443104.c3291353970@nixpkgs.nixlore.dev>
-In-Reply-To: <443104@nixpkgs.nixlore.dev>
-References: <443104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-nginx-exporter: 1.4.2 -> 1.5.0
+Date: Mon, 15 Sep 2025 10:07:37 +0000
+Message-ID: <443095.r3223851502@nixpkgs.nixlore.dev>
+In-Reply-To: <443095@nixpkgs.nixlore.dev>
+References: <443095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443104#issuecomment-3291353970
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443095#pullrequestreview-3223851502
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443104`
-Commit: `63a7dae8bdb7a2ed25f9e6b65f16c09fd62034a9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cyclone-scheme
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
