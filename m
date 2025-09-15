@@ -1,18 +1,17 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.botan-bindings: Fix broken package AND haskellPackages.botan-low: Skip failing tests
-Date: Fri, 12 Sep 2025 11:58:33 +0000
-Message-ID: <430146.c3284998796@nixpkgs.nixlore.dev>
-In-Reply-To: <430146@nixpkgs.nixlore.dev>
-References: <430146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sideswap: init updateScript, 1.8.0 -> 1.8.2
+Date: Mon, 15 Sep 2025 00:58:44 +0000
+Message-ID: <430117.r3222643112@nixpkgs.nixlore.dev>
+In-Reply-To: <430117@nixpkgs.nixlore.dev>
+References: <430117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430146#issuecomment-3284998796
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430117#pullrequestreview-3222643112
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for the reference I'm linking few issues and PRs here:
-https://github.com/haskell-cryptography/botan/issues/21
-https://github.com/haskell-cryptography/botan/pull/23
-https://github.com/haskell-cryptography/botan/pull/22
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
