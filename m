@@ -1,19 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcomet: 2.15.0 -> 2.19.2
-Date: Mon, 15 Sep 2025 05:04:15 +0000
-Message-ID: <440069.r3222921164@nixpkgs.nixlore.dev>
-In-Reply-To: <440069@nixpkgs.nixlore.dev>
-References: <440069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
+Date: Mon, 15 Sep 2025 21:21:17 +0000
+Message-ID: <440251.closed.1757971277@nixpkgs.nixlore.dev>
+In-Reply-To: <440251@nixpkgs.nixlore.dev>
+References: <440251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440069#pullrequestreview-3222921164
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Closed without merging.
