@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
-Date: Mon, 15 Sep 2025 21:21:17 +0000
-Message-ID: <440251.closed.1757971277@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 21:21:18 +0000
+Message-ID: <440251.reopened.1757971278@nixpkgs.nixlore.dev>
 In-Reply-To: <440251@nixpkgs.nixlore.dev>
 References: <440251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
