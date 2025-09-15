@@ -1,27 +1,15 @@
-From: "claes" <claes@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seniorpw: init at 0.8.1
-Date: Mon, 15 Sep 2025 17:37:35 +0000
-Message-ID: <442983.rc2349681655@nixpkgs.nixlore.dev>
-In-Reply-To: <442983.rc2349233219@nixpkgs.nixlore.dev>
-References: <442983@nixpkgs.nixlore.dev> <442983.rc2349233219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.quantile-forest: 1.4.0 -> 1.4.1
+Date: Mon, 15 Sep 2025 17:44:55 +0000
+Message-ID: <442868.c3293276640@nixpkgs.nixlore.dev>
+In-Reply-To: <442868@nixpkgs.nixlore.dev>
+References: <442868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442983#discussion_r2349681655
-X-GitHub-Login: claes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442868#issuecomment-3293276640
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seniorpw/package.nix b/pkgs/by-name/se/seniorpw/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    cargoRoot = "src/seniorpw";
-> +    hash = "sha256-6/GSrjikqC6pr7iRYFP48k2iTQLO1/djzu4/PVvGgf8=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace Makefile \
-> +      --replace '--locked ' '--offline ' \
-> +      --replace '$(PREFIX)/local/bin' '$(PREFIX)/bin' \
-
-Addressed
+https://github.com/NixOS/nixpkgs/pull/443222
