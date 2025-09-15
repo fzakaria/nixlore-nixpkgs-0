@@ -1,53 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "chetgurevitch" <chetgurevitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyprlandPlugins.mkHyprlandPlugin: support finalAttrs through lib.extendMkDerivation; update hyprland plugins
-Date: Mon, 15 Sep 2025 06:49:04 +0000
-Message-ID: <443076.c3290717182@nixpkgs.nixlore.dev>
-In-Reply-To: <443076@nixpkgs.nixlore.dev>
-References: <443076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.25.3 -> 1.31.0
+Date: Mon, 15 Sep 2025 06:59:01 +0000
+Message-ID: <443062.c3290744900@nixpkgs.nixlore.dev>
+In-Reply-To: <443062@nixpkgs.nixlore.dev>
+References: <443062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443076#issuecomment-3290717182
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443062#issuecomment-3290744900
+X-GitHub-Login: chetgurevitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 443076`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/17724318686
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprscrolling
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprlandPlugins.xtra-dispatchers
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprscrolling
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprlandPlugins.xtra-dispatchers
+Running 1.31.0 with a subvolume impermanence setup on 25.05, no issues.
