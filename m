@@ -1,27 +1,29 @@
 From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] euporie: init at 2.8.12
-Date: Mon, 15 Sep 2025 11:08:13 +0000
-Message-ID: <440551.rc2348648071@nixpkgs.nixlore.dev>
-In-Reply-To: <440551.rc2348204529@nixpkgs.nixlore.dev>
-References: <440551@nixpkgs.nixlore.dev> <440551.rc2348204529@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 11:11:43 +0000
+Message-ID: <440551.rc2348658910@nixpkgs.nixlore.dev>
+In-Reply-To: <440551.rc2348228468@nixpkgs.nixlore.dev>
+References: <440551@nixpkgs.nixlore.dev> <440551.rc2348228468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440551#discussion_r2348648071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440551#discussion_r2348658910
 X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/euporie/default.nix b/pkgs/development/python-modules/euporie/default.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/development/python-modules/flatlatex/default.nix b/pkgs/development/python-modules/flatlatex/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +    "mdit-py-plugins"
-> +    "platformdirs"
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "flatlatex"
 > +  ];
 > +
 > +  meta = {
-> +    description = "Jupyter notebooks in the terminal";
-> +    homepage = "https://euporie.readthedocs.io/";
-> +    license = lib.licenses.mit;
+> +    description = "A LaTeX math converter to unicode text";
 
-Is the package name not used by default?
+Maybe, but it's from pypi description :)
+
+https://pypi.org/project/flatlatex/
