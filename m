@@ -1,24 +1,30 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unsloth: add CUDA tests using GPU
-Date: Mon, 15 Sep 2025 15:31:38 +0000
-Message-ID: <441728.rc2349389454@nixpkgs.nixlore.dev>
-In-Reply-To: <441728.rc2338118745@nixpkgs.nixlore.dev>
-References: <441728@nixpkgs.nixlore.dev> <441728.rc2338118745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.05] {electron-source.electron_38,electron_38-bin,electron-chromedriver_38}: init at 38.0.0
+Date: Mon, 15 Sep 2025 16:05:55 +0000
+Message-ID: <441732.c3292914999@nixpkgs.nixlore.dev>
+In-Reply-To: <441732@nixpkgs.nixlore.dev>
+References: <441732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441728#discussion_r2349389454
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441732#issuecomment-3292914999
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
-> @@ -112,19 +127,22 @@ buildPythonPackage rec {
->        cudaPackages312 = cudaPackages.overrideScope (final: prev: {
->          python3Packages = python.pkgs;
+## `nixpkgs-review` result
 
-Should I simply remove this limitation and use the default Python? Users may see the following errors when using Python 3.13:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-       error: tensorflow-bin: unsupported configuration: x86_64-linux_313_gpu
-```
+Command: `nixpkgs-review pr 441732`
+Commit: `5a3a53e545aaf92c9134dc795d3cb98e1fac59e5`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- electron-chromedriver_38
+- electron_38
+- electron_38-bin
+- gclient2nix
