@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nushell: 0.106.1 -> 0.107.0, nushellPlugins.*: update
-Date: Mon, 15 Sep 2025 07:44:43 +0000
-Message-ID: <439871.c3290877615@nixpkgs.nixlore.dev>
-In-Reply-To: <439871@nixpkgs.nixlore.dev>
-References: <439871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cider-2: 3.0.0 -> 3.1.1, fix update script
+Date: Mon, 15 Sep 2025 09:27:52 +0000
+Message-ID: <439656.c3291232435@nixpkgs.nixlore.dev>
+In-Reply-To: <439656@nixpkgs.nixlore.dev>
+References: <439656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439871#issuecomment-3290877615
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439656#issuecomment-3291232435
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2546
+@l0r3v @itsvic-dev Bump, could one of you review / test these changes? 🙏🏻
