@@ -1,35 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nss_latest: 3.115.1 -> 3.116
-Date: Mon, 15 Sep 2025 21:19:28 +0000
-Message-ID: <443267.patch.69f01f4f16ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nss_3_115: init at 3.115.1
+Date: Mon, 15 Sep 2025 21:19:29 +0000
+Message-ID: <443267.patch.472efdf15424@nixpkgs.nixlore.dev>
 In-Reply-To: <443267@nixpkgs.nixlore.dev>
 References: <443267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443267/commits/69f01f4f16ca35132640ab89723344395cdc1897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443267/commits/472efdf15424072cb83cb75c2f9ac17e68b2f2cd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_116.rst
-(cherry picked from commit 010779701fd072726fb57eb150224eafabf434d4)
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Required for Firefox 143.
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 85caeb11d41c..ce7f34a1a542 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+(cherry picked from commit b400ff0bb7b407d137c0697d8b48a3dd89cb8691)
+---
+ pkgs/development/libraries/nss/3_115.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix          | 1 +
+ 2 files changed, 7 insertions(+)
+ create mode 100644 pkgs/development/libraries/nss/3_115.nix
+
+diff --git a/pkgs/development/libraries/nss/3_115.nix b/pkgs/development/libraries/nss/3_115.nix
+new file mode 100644
+index 000000000000..7436aee6c513
+--- /dev/null
++++ b/pkgs/development/libraries/nss/3_115.nix
+@@ -0,0 +1,6 @@
++import ./generic.nix {
++  version = "3.115.1";
++  hash = "sha256-SuXNqRW0lBPioYxmoGa3ZbfxC7ud6TW3xVpakVwtm14=";
++  filename = "3_115.nix";
++  versionRegex = "NSS_(3)_(115)(?:_(\\d+))?_RTM";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91d181d5e86d..c4c002a07fdb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9211,6 +9211,7 @@ with pkgs;
+   };
  
- import ./generic.nix {
--  version = "3.115.1";
--  hash = "sha256-SuXNqRW0lBPioYxmoGa3ZbfxC7ud6TW3xVpakVwtm14=";
-+  version = "3.116";
-+  hash = "sha256-df/xzelMk6IvcmZvzc69WhEaO3SQzSfEy0xXKhSo/Nk=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+   nss_latest = callPackage ../development/libraries/nss/latest.nix { };
++  nss_3_115 = callPackage ../development/libraries/nss/3_115.nix { };
+   nss_3_114 = callPackage ../development/libraries/nss/3_114.nix { };
+   nss_esr = callPackage ../development/libraries/nss/esr.nix { };
+   nss = nss_esr;
