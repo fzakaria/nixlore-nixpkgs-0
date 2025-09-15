@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.unsloth 2025.8.9 -> 2025.9.4; unsloth-zoo 2025.8.8 -> 2025.9.5
-Date: Mon, 15 Sep 2025 19:19:53 +0000
-Message-ID: <441988.merged.1757963993@nixpkgs.nixlore.dev>
-In-Reply-To: <441988@nixpkgs.nixlore.dev>
-References: <441988@nixpkgs.nixlore.dev>
+Subject: Re: nixt: test failures
+Date: Mon, 15 Sep 2025 20:32:46 +0000
+Message-ID: <441987.c3293845689@nixpkgs.nixlore.dev>
+In-Reply-To: <441987@nixpkgs.nixlore.dev>
+References: <441987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441988
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441987#issuecomment-3293845689
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2695d0e13a40b80e7f2c3d29cd4c9e38bab35c8c.
+Doesn't appear anymore in the most recent version.
