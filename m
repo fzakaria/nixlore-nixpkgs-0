@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.4.1 -> 1.4.2
-Date: Mon, 15 Sep 2025 23:20:40 +0000
-Message-ID: <442343.merged.1757978440@nixpkgs.nixlore.dev>
-In-Reply-To: <442343@nixpkgs.nixlore.dev>
-References: <442343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: 1.2.1 -> 1.2.2
+Date: Mon, 15 Sep 2025 23:21:15 +0000
+Message-ID: <442300.merged.1757978475@nixpkgs.nixlore.dev>
+In-Reply-To: <442300@nixpkgs.nixlore.dev>
+References: <442300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442300
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35874d87b11f8e5666a149332ec01bf3ccbfda48.
+Merged into master as 17704a8c14932f5c69f80489f760efc759af93aa.
