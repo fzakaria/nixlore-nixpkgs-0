@@ -1,109 +1,45 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dumpyara: init at 1.1.0
-Date: Mon, 15 Sep 2025 09:24:40 +0000
-Message-ID: <443108.patch.2da27b8c58f1@nixpkgs.nixlore.dev>
-In-Reply-To: <443108@nixpkgs.nixlore.dev>
-References: <443108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plasma-applet-resources-monitor: init at 3.1.1
+Date: Mon, 15 Sep 2025 09:25:53 +0000
+Message-ID: <443059.c3291224228@nixpkgs.nixlore.dev>
+In-Reply-To: <443059@nixpkgs.nixlore.dev>
+References: <443059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443108/commits/2da27b8c58f189e1249902f0182e4a1cc333c94b
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443059#issuecomment-3291224228
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/by-name/du/dumpyara/package.nix | 83 ++++++++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/du/dumpyara/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/du/dumpyara/package.nix b/pkgs/by-name/du/dumpyara/package.nix
-new file mode 100644
-index 000000000000..3ace3aafdc9d
---- /dev/null
-+++ b/pkgs/by-name/du/dumpyara/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  lib,
-+  runCommand,
-+  python3Packages,
-+  fetchFromGitHub,
-+  callPackage,
-+  nix-update-script,
-+  _7zz,
-+  android-tools,
-+  cpio,
-+  dumpyara,
-+  erofs-utils,
-+  squashfsTools,
-+  zip,
-+}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "dumpyara";
-+  version = "1.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sebaubuntu-python";
-+    repo = "dumpyara";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-V7SX1XR+De3py6B3Fmqn1IehN0sGPxUKJ0YlGpBPHG4=";
-+  };
-+
-+  build-system = with python3Packages; [ poetry-core ];
-+
-+  dependencies = with python3Packages; [
-+    brotli
-+    liblp
-+    lz4
-+    protobuf5
-+    py7zr
-+    sebaubuntu-libs
-+    zstandard
-+  ];
-+
-+  makeWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [
-+      _7zz
-+      android-tools
-+      cpio
-+      erofs-utils
-+    ])
-+  ];
-+
-+  passthru = {
-+    tests.requiredTools =
-+      runCommand "check-required-tools"
-+        {
-+          nativeBuildInputs = [
-+            android-tools
-+            dumpyara
-+            squashfsTools
-+            zip
-+          ];
-+        }
-+        ''
-+          echo foo > bar.txt
-+          mkbootimg --kernel bar.txt -o boot.img
-+          mksquashfs bar.txt system.img
-+          zip system.zip *.img
-+          dumpyara system.zip
-+          touch $out
-+        '';
-+    updateScript = nix-update-script { };
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Android firmware dumper";
-+    homepage = "https://github.com/sebaubuntu-python/dumpyara";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "dumpyara";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443059`
+Commit: [`69a5709a847368b5826712a0f7841e5024a27816`](https://github.com/NixOS/nixpkgs/commit/69a5709a847368b5826712a0f7841e5024a27816) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69a5709a847368b5826712a0f7841e5024a27816..pull/443059/head))
+Merge: [`0fb1ebc4aa4db3cdc2f3ea185390c9f38613c56c`](https://github.com/NixOS/nixpkgs/commit/0fb1ebc4aa4db3cdc2f3ea185390c9f38613c56c)
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/17728176173
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plasma-applet-resources-monitor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plasma-applet-resources-monitor
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
