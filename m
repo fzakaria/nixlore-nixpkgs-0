@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] podman: patch CVE-2025-9566
-Date: Mon, 15 Sep 2025 12:58:39 +0000
-Message-ID: <443023.merged.1757941119@nixpkgs.nixlore.dev>
-In-Reply-To: <443023@nixpkgs.nixlore.dev>
-References: <443023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pantheon: Default to wayland session
+Date: Mon, 15 Sep 2025 13:00:44 +0000
+Message-ID: <442810.merged.1757941244@nixpkgs.nixlore.dev>
+In-Reply-To: <442810@nixpkgs.nixlore.dev>
+References: <442810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443023
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442810
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 7ff837017c3b82bd3671932599a119d7bc672ff0.
+Merged into master as c718a7eca49a03ec19488c101bd11fb7689e4e08.
