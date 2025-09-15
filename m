@@ -1,31 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: Enable tests, add missing patch comments
-Date: Mon, 15 Sep 2025 15:44:06 +0000
-Message-ID: <443190.rc2349422977@nixpkgs.nixlore.dev>
-In-Reply-To: <443190.rc2349400884@nixpkgs.nixlore.dev>
-References: <443190@nixpkgs.nixlore.dev> <443190.rc2349400884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: 0.17.1 -> 0.17.2
+Date: Mon, 15 Sep 2025 15:45:25 +0000
+Message-ID: <443169.r3225290738@nixpkgs.nixlore.dev>
+In-Reply-To: <443169@nixpkgs.nixlore.dev>
+References: <443169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443190#discussion_r2349422977
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443169#pullrequestreview-3225290738
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -310,6 +310,13 @@ let
-> [...]
->        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-> +      # Increases the build time from ~5 to ~13 minutes
-> +      passthru.tests.withChecks = finalAttrs.finalPackage.overrideAttrs (attrs: {
-> +        doCheck = true;
-> +        preCheck = ''
-> +          patchShebangs util
-> +        '';
-> +      });
+Approved.
 
-Yeah indeed, it's true by default for `buildPythonPackage`, although it's kind of more `doInstallCheck` there.
+Changes look good and livebook seems to work fine.
 
-> What's the difference between setting doCheck and the approach here in tests for my edification?
+To test, I ran the command below and checked that the notebooks in the Learn tab work.
 
-It avoids having to run the tests (which almost triple the build time) when doing stdenv rebuilds, while still running the tests in ofborg PRs and allowing to run them on demand. Not a big fan of doing this tbh, but we can still enable them always later if wanted.
+```
+LIVEBOOK_PORT=9082 LIVEBOOK_IFRAME_PORT=9083 nix run github:r-ryantm/nixpkgs/auto-update/livebook#livebook -- start
+```
+
+Reviewed-by: scvalex <scvalex@users.noreply.github.com>
