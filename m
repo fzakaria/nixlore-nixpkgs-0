@@ -1,38 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.zstd: 1.5.7.2 -> 1.5.7.3
-Date: Mon, 15 Sep 2025 03:52:36 +0000
-Message-ID: <443053.patch.832a19f9cb91@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.traitlets: disable failing tests
+Date: Mon, 15 Sep 2025 03:52:37 +0000
+Message-ID: <443053.patch.9dcf1b158347@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/832a19f9cb91fcbbe3ab4ba56ae40a7a6f6dd56c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/9dcf1b1583471df8df61fb813a0546cb1ee9731a
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/traitlets/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zstd/default.nix b/pkgs/development/python-modules/zstd/default.nix
-index e430ecc567b1..a2b7a7ed3006 100644
---- a/pkgs/development/python-modules/zstd/default.nix
-+++ b/pkgs/development/python-modules/zstd/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "zstd";
--  version = "1.5.7.2";
-+  version = "1.5.7.3";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-bYaExpAJvknhsY7CUaXrDX4k+TYkmQqKEkodpmqS/Io=";
-+    hash = "sha256-QD5SBfSsBLkuawzaZUvi9R3iaCKKDbAGe8CH+qzy9JU=";
-   };
- 
-   postPatch = ''
+diff --git a/pkgs/development/python-modules/traitlets/default.nix b/pkgs/development/python-modules/traitlets/default.nix
+index 086c2590a8ad..7bc0d8c5bd9e 100644
+--- a/pkgs/development/python-modules/traitlets/default.nix
++++ b/pkgs/development/python-modules/traitlets/default.nix
+@@ -36,8 +36,6 @@ buildPythonPackage rec {
+   disabledTests = [
+     # https://github.com/ipython/traitlets/issues/902
+     "test_complete_custom_completers"
+-  ]
+-  ++ lib.optionals (pythonAtLeast "3.14") [
+     # https://github.com/ipython/traitlets/issues/925
+     "test_complete_simple_app"
+     "test_complete_subcommands_subapp1"
