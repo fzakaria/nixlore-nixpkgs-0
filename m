@@ -1,40 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.sqlalchemy: 2.0.45 -> 2.0.46
-Date: Mon, 15 Sep 2025 03:52:39 +0000
-Message-ID: <443053.patch.81baa9715033@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.scipy: fix build
+Date: Mon, 15 Sep 2025 03:52:40 +0000
+Message-ID: <443053.patch.3cadb0cf9084@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/81baa9715033f5bf263a086fdd457f7d19ddd57f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/3cadb0cf908455a617a29bc08ab317a28aecec11
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_46
 ---
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/scipy/default.nix          | 20 ++-----------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 40c59e716df4..f3f8e36d3e29 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -43,14 +43,14 @@
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index e4c065629e46..43f471b1638d 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -28,7 +28,7 @@
+   pybind11,
+   pooch,
+   xsimd,
+-  boost188,
++  boost189,
+   qhull,
  
- buildPythonPackage rec {
-   pname = "sqlalchemy";
--  version = "2.0.45";
-+  version = "2.0.46";
-   pyproject = true;
+   # dependencies
+@@ -64,22 +64,6 @@ buildPythonPackage (finalAttrs: {
+       excludes = [ "doc/source/dev/contributor/meson_advanced.rst" ];
+     })
+   ];
+-  # A NOTE regarding the Numpy version relaxing: Both Numpy versions 1.x &
+-  # 2.x are supported. However upstream wants to always build with Numpy 2,
+-  # and with it to still be able to run with a Numpy 1 or 2. We insist to
+-  # perform this substitution even though python3.pkgs.numpy is of version 2
+-  # nowadays, because our ecosystem unfortunately doesn't allow easily
+-  # separating runtime and build-system dependencies. See also:
+-  #
+-  # https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790
+-  #
+-  # Being able to build (& run) with Numpy 1 helps for python environments
+-  # that override globally the `numpy` attribute to point to `numpy_1`.
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "Cython>=3.0.8,<3.2.0" "Cython>=3.0.8" \
+-      --replace-fail "numpy>=2.0.0,<2.6" numpy
+-  '';
  
-   src = fetchFromGitHub {
-     owner = "sqlalchemy";
-     repo = "sqlalchemy";
-     tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-ZAiRR456KkSdXkCiy+TXjdeOJwrLlmVxJfl1x8/XHIs=";
-+    hash = "sha256-R0d8ipiaj7IL6mHV4c1Kyd6hV+kn5NhZexruRQsyL8c=";
-   };
+   build-system = [
+     cython
+@@ -104,7 +88,7 @@ buildPythonPackage (finalAttrs: {
+     pybind11
+     pooch
+     xsimd
+-    boost188
++    boost189
+     qhull
+   ];
  
-   postPatch = ''
