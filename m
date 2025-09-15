@@ -1,107 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.flet: various fixes to the build
-Date: Mon, 15 Sep 2025 03:53:31 +0000
-Message-ID: <443053.patch.7ba632469338@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.asyncpg: use pytest_8_3
+Date: Mon, 15 Sep 2025 03:53:32 +0000
+Message-ID: <443053.patch.806c228695ab@nixpkgs.nixlore.dev>
 In-Reply-To: <443053@nixpkgs.nixlore.dev>
 References: <443053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/7ba63246933892e54a2f1511863a53f1732405a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053/commits/806c228695ab50d42523add4a934f4566667a07b
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flet/default.nix           | 42 ++++++++++++-------
- 1 file changed, 27 insertions(+), 15 deletions(-)
+Otherwise the tests fail with errors like
 
-diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
-index c7e2775fe153..b89bb04671d6 100644
---- a/pkgs/development/python-modules/flet/default.nix
-+++ b/pkgs/development/python-modules/flet/default.nix
-@@ -4,12 +4,12 @@
-   flet-client-flutter,
- 
-   # build-system
--  poetry-core,
+    execnet.gateway_base.DumpError: can't serialize <class 'decimal.Decimal'>
+---
+ pkgs/development/python-modules/asyncpg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncpg/default.nix b/pkgs/development/python-modules/asyncpg/default.nix
+index 11c666f4126f..18ba323d79eb 100644
+--- a/pkgs/development/python-modules/asyncpg/default.nix
++++ b/pkgs/development/python-modules/asyncpg/default.nix
+@@ -9,7 +9,7 @@
+   postgresql,
+   pythonOlder,
+   pytest-xdist,
 -  pytestCheckHook,
-+  setuptools,
- 
--  # propagates
-+  # dependencies
-   fastapi,
-   httpx,
-+  msgpack,
-   oauthlib,
-   packaging,
-   qrcode,
-@@ -19,6 +19,13 @@
-   watchdog,
-   websocket-client,
-   websockets,
-+
-+  # tests
-+  numpy,
-+  pillow,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  scikit-image,
++  pytest8_3CheckHook,
+   setuptools,
+   distro,
  }:
- 
- buildPythonPackage rec {
-@@ -28,9 +35,7 @@ buildPythonPackage rec {
- 
-   sourceRoot = "${src.name}/sdk/python/packages/flet";
- 
--  build-system = [ poetry-core ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
-+  build-system = [ setuptools ];
- 
-   makeWrapperArgs = [
-     "--prefix"
-@@ -40,7 +45,7 @@ buildPythonPackage rec {
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     postgresql
+     postgresql.pg_config
+     pytest-xdist
+-    pytestCheckHook
++    pytest8_3CheckHook
+     distro
    ];
  
-   _flet_version = ''
--    version = "${version}"
-+    flet_version = "${version}"
-     def update_version():
-       pass
-   '';
-@@ -56,19 +61,26 @@ buildPythonPackage rec {
-   '';
- 
-   dependencies = [
-+    cookiecutter
-     fastapi
--    uvicorn
--    websocket-client
--    watchdog
--    oauthlib
--    websockets
-     httpx
-+    msgpack
-+    oauthlib
-     packaging
--    repath
-     qrcode
--    cookiecutter
--    fastapi
-+    repath
-     uvicorn
-+    watchdog
-+    websocket-client
-+    websockets
-+  ];
-+
-+  nativeCheckInputs = [
-+    numpy
-+    pillow
-+    pytest-asyncio
-+    pytestCheckHook
-+    scikit-image
-   ];
- 
-   pythonImportsCheck = [ "flet" ];
