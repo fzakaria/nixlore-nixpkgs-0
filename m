@@ -1,27 +1,20 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sniffnet: 1.3.2 -> 1.4.1
-Date: Mon, 15 Sep 2025 10:34:26 +0000
-Message-ID: <443116.rc2348565114@nixpkgs.nixlore.dev>
-In-Reply-To: <443116.patch.8907f31de0eb@nixpkgs.nixlore.dev>
-References: <443116@nixpkgs.nixlore.dev> <443116.patch.8907f31de0eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ci/github-script/labels: don't add stale if issue was mentioned
+Date: Mon, 15 Sep 2025 10:41:12 +0000
+Message-ID: <443118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443116#discussion_r2348565114
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443118
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/sniffnet/package.nix b/pkgs/by-name/sn/sniffnet/package.nix
-> @@ -75,15 +84,21 @@ rustPlatform.buildRustPackage rec {
-> [...]
->      homepage = "https://github.com/gyulyvgc/sniffnet";
-> -    changelog = "https://github.com/gyulyvgc/sniffnet/blob/v${version}/CHANGELOG.md";
-> +    changelog = "https://github.com/gyulyvgc/sniffnet/blob/v${finalAttrs.version}/CHANGELOG.md";
->      license = with lib.licenses; [
->        mit # or
->        asl20
->      ];
->      maintainers = with lib.maintainers; [ figsoda ];
+Bot-based backport to `release-25.05`, triggered by a label in #443016.
 
-Could you also add the NGI team to the maintainers, please? Since it's an [NGI project](https://nlnet.nl/project/Sniffnet/).
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443118
+base-commit: 0dcfeb89478818f3536066e2f1fb0a5a25b079d4
