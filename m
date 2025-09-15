@@ -1,17 +1,19 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pyroscope: init
-Date: Mon, 15 Sep 2025 09:15:56 +0000
-Message-ID: <434658.r3223587737@nixpkgs.nixlore.dev>
-In-Reply-To: <434658@nixpkgs.nixlore.dev>
-References: <434658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: Add tests.withChecks passthru to run tests
+Date: Mon, 15 Sep 2025 16:17:57 +0000
+Message-ID: <435033.c3292960816@nixpkgs.nixlore.dev>
+In-Reply-To: <435033@nixpkgs.nixlore.dev>
+References: <435033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434658#pullrequestreview-3223587737
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435033#issuecomment-3292960816
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+10 more tests were failing on Darwin, so I now just marked the test derivation as broken on Darwin because I don't want to bother trying to make them work or marking them as broken individually.
 
-Not a blocker, but can you add a basic nixos test to check if the service comes up and responds to requests?
+If we spend more time on this, let's focus on the Linux tests first.
+
+I now also changed the test patch to collect all failures instead of just failing at the first one
