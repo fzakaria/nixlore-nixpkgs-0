@@ -1,53 +1,59 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclone-scheme: 0.34.0 -> 0.36.0
-Date: Mon, 15 Sep 2025 09:22:30 +0000
-Message-ID: <443104.c3291210710@nixpkgs.nixlore.dev>
-In-Reply-To: <443104@nixpkgs.nixlore.dev>
-References: <443104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [backport 25.05] local-content-share init and updates
+Date: Mon, 15 Sep 2025 09:23:16 +0000
+Message-ID: <443107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443104#issuecomment-3291210710
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443107
+X-GitHub-Login: e-v-o-l-v-e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/NixOS/nixpkgs/pull/421331
+https://github.com/NixOS/nixpkgs/pull/432080
+https://github.com/NixOS/nixpkgs/pull/433657
+https://github.com/NixOS/nixpkgs/pull/437230
+https://github.com/NixOS/nixpkgs/pull/437230
 
-Command: `nixpkgs-review pr 443104`
-Commit: `f366860da2788349c3791a33cdb882be9f510fc7`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- cyclone-scheme
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-darwin`
-
-cyclone-scheme
-<pre>a - bn_s_mp_mul_high_digs_fast.o
-a - bn_s_mp_prime_is_divisible.o
-a - bn_s_mp_rand_jenkins.o
-a - bn_s_mp_rand_platform.o
-a - bn_s_mp_reverse.o
-a - bn_s_mp_sqr.o
-a - bn_s_mp_sqr_fast.o
-a - bn_s_mp_sub.o
-a - bn_s_mp_toom_mul.o
-a - bn_s_mp_toom_sqr.o
-ranlib libcyclonebn.a
-make[1]: Leaving directory '/private/tmp/nix-build-cyclone-0.36.0.drv-0/source/third-party/libtommath-1.2.0'
-libtool -static -o libcyclone.a runtime.o gc.o ffi.o mstreams.o hashset.o libcyclonebn.a
-cyclone -I . -CLNK '-L.' cyclone.scm
-Error: Invalid type: expected string, found :
-Cyc_display: bad tag x=112
-Error: Unable to compile library:
-(scheme base)
-
-make: *** [Makefile:184: cyclone] Error 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/443107
+base-commit: 0dcfeb89478818f3536066e2f1fb0a5a25b079d4
