@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ctagdrc: init at 0.1.1
-Date: Mon, 15 Sep 2025 06:51:41 +0000
-Message-ID: <443017.rc2348032257@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 06:51:53 +0000
+Message-ID: <443017.rc2348032816@nixpkgs.nixlore.dev>
 In-Reply-To: <443017.patch.d20cfa8f5f4b@nixpkgs.nixlore.dev>
 References: <443017@nixpkgs.nixlore.dev> <443017.patch.d20cfa8f5f4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443017#discussion_r2348032257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443017#discussion_r2348032816
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ct/ctagdrc/package.nix b/pkgs/by-name/ct/ctagdrc/package.nix
 > @@ -0,0 +1,140 @@
 > [...]
-> +      "-lXrandr"
 > +      "-lXrender"
 > +      "-lXtst"
 > +      "-lXdmcp"
@@ -23,7 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  );
 > +
 > +  meta = with lib; {
+> +    description = "audio compressor plugin created with JUCE";
 
 ```suggestion
-  meta = {
+    description = "Audio compressor plugin created with JUCE";
 ```
