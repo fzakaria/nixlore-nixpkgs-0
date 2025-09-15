@@ -1,79 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.4.4 -> 0.4.6
-Date: Mon, 15 Sep 2025 12:38:38 +0000
-Message-ID: <443115.c3291977909@nixpkgs.nixlore.dev>
-In-Reply-To: <443115@nixpkgs.nixlore.dev>
-References: <443115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stack: requires Cabal < 3.12
+Date: Mon, 15 Sep 2025 12:43:39 +0000
+Message-ID: <443130.rc2348880086@nixpkgs.nixlore.dev>
+In-Reply-To: <443130.rc2348777329@nixpkgs.nixlore.dev>
+References: <443130@nixpkgs.nixlore.dev> <443130.rc2348777329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443115#issuecomment-3291977909
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443130#discussion_r2348880086
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2198,6 +2198,70 @@ with haskellLib;
+> [...]
+> +              hash = "sha256-MVwYIvFwiuBx9r6QUR0dHejmsQxVI6KFoZlujSXYJPM=";
+> +              includes = [
+> +                "src/Stack/Prelude.hs"
+> +                "src/Stack/Types/CompilerBuild.hs"
+> +              ];
+> +            }
+> +          ))
+> +        ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 443115`
-Commit: [`8d5a7f1e02a1f5c2fd33954b4c4df7c2287a18c8`](https://github.com/NixOS/nixpkgs/commit/8d5a7f1e02a1f5c2fd33954b4c4df7c2287a18c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d5a7f1e02a1f5c2fd33954b4c4df7c2287a18c8..pull/443115/head))
-Merge: [`d761d1434ed723a6629ebf49a7bed2b4029ad477`](https://github.com/NixOS/nixpkgs/commit/d761d1434ed723a6629ebf49a7bed2b4029ad477)
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17731877500
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.moyopy
-- python312Packages.moyopy.dist
-- python312Packages.pymatgen
-- python312Packages.pymatgen.dist
-- python312Packages.sumo
-- python312Packages.sumo.dist
-- python313Packages.moyopy
-- python313Packages.moyopy.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.moyopy
-- python312Packages.moyopy.dist
-- python312Packages.pymatgen
-- python312Packages.pymatgen.dist
-- python312Packages.sumo
-- python312Packages.sumo.dist
-- python313Packages.moyopy
-- python313Packages.moyopy.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.moyopy
-- python312Packages.moyopy.dist
-- python312Packages.pymatgen
-- python312Packages.pymatgen.dist
-- python312Packages.sumo
-- python312Packages.sumo.dist
-- python313Packages.moyopy
-- python313Packages.moyopy.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.moyopy
-- python312Packages.moyopy.dist
-- python312Packages.pymatgen
-- python312Packages.pymatgen.dist
-- python312Packages.sumo
-- python312Packages.sumo.dist
-- python313Packages.moyopy
-- python313Packages.moyopy.dist
+As noted, this commit also changes some code relating to Cabal and I wasn't interested in trying to manually verify that this causes no change in behavior. stack can be sensitive to hpack and Cabal version changes which causes issues when using Nixpkgs stack and non Nixpkgs stack in the same project.
