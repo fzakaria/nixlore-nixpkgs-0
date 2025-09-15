@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.charset-normalizer: 3.4.2 -> 3.4.3
-Date: Sun, 14 Sep 2025 22:46:59 +0000
-Message-ID: <432848.merged.1757890019@nixpkgs.nixlore.dev>
-In-Reply-To: <432848@nixpkgs.nixlore.dev>
-References: <432848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-desktop: 1.60.1 -> 2.10.0
+Date: Mon, 15 Sep 2025 16:01:37 +0000
+Message-ID: <432676.c3292899686@nixpkgs.nixlore.dev>
+In-Reply-To: <432676@nixpkgs.nixlore.dev>
+References: <432676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432848
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432676#issuecomment-3292899686
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0d9917c5371a9f4cbff35288fb53c6f47819e1a9.
+Successfully created backport PR for `release-25.05`:
+- #443194
