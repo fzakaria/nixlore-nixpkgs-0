@@ -1,17 +1,22 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2-proxy: fix nginx variables
-Date: Mon, 15 Sep 2025 07:53:24 +0000
-Message-ID: <442825.c3290905107@nixpkgs.nixlore.dev>
-In-Reply-To: <442825@nixpkgs.nixlore.dev>
-References: <442825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/labels: don't add stale if issue was mentioned
+Date: Mon, 15 Sep 2025 07:58:31 +0000
+Message-ID: <443016.rc2348167476@nixpkgs.nixlore.dev>
+In-Reply-To: <443016.rc2348082338@nixpkgs.nixlore.dev>
+References: <443016@nixpkgs.nixlore.dev> <443016.rc2348082338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442825#issuecomment-3290905107
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443016#discussion_r2348167476
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we need to backport this?
+> diff --git a/ci/github-script/labels.js b/ci/github-script/labels.js
+> @@ -263,6 +263,8 @@ module.exports = async ({ github, context, core, dry }) => {
+>                'assigned',
+>                'commented', // uses updated_at, because that could be > created_at
+>                'committed', // uses committer.date
+> +              'connected',
 
-No idea. I personally use nixos-unstable, and nobody else complained :)
+Makes sense, removed
