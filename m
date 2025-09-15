@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-iam-authenticator: 0.7.5 -> 0.7.7
-Date: Mon, 15 Sep 2025 04:16:59 +0000
-Message-ID: <443056.patch.d32af8da6f00@nixpkgs.nixlore.dev>
-In-Reply-To: <443056@nixpkgs.nixlore.dev>
-References: <443056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terminus_font: correct license
+Date: Mon, 15 Sep 2025 04:20:42 +0000
+Message-ID: <443057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443056/commits/d32af8da6f00390e990e0dd5f6a0332a0d1c5368
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443057
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-iam-authenticator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+From the official website:
+> *Terminus Font is licensed under the SIL Open Font License, Version 1.1. The license is included as OFL.TXT, and is also available with a FAQ at http://scripts.sil.org/OFL*
+> *The font includes two variants of unicode range 2800-28FF, but does not support Braille in any way.*
+> *The files configure, configure.help, bdftopsf.pl, ucstoany.pl, fcp.c and terminus.nsi are distributed under the GNU General Public License version 2.0 or (at your choice) any later version.*
 
-diff --git a/pkgs/by-name/aw/aws-iam-authenticator/package.nix b/pkgs/by-name/aw/aws-iam-authenticator/package.nix
-index 443879996c7e..95555e74eeb5 100644
---- a/pkgs/by-name/aw/aws-iam-authenticator/package.nix
-+++ b/pkgs/by-name/aw/aws-iam-authenticator/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "aws-iam-authenticator";
--  version = "0.7.5";
-+  version = "0.7.7";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "aws-iam-authenticator";
-     tag = "v${version}";
--    hash = "sha256-FvXK4yrWPtM7uhXb0eJB2Hs1eE/+h3R79xVbHFSX2hQ=";
-+    hash = "sha256-nnl5QPJWG0hGp15dwcMdhWCPn5Z4noydLA/Nn5koQCU=";
-   };
- 
--  vendorHash = "sha256-fLA+dPAqvCPo8p+NUdmziAhUbi7wQVp2gnzv4493zr8=";
-+  vendorHash = "sha256-oa0wOI7fbMjuG20g+8u5V2tbX+1R3pcRR7kn1iWMp4Y=";
- 
-   ldflags =
-     let
+We are not providing of the above mentioned gplv2 files.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443057
+base-commit: 249ee24ce41b81c660296bd0f1cb79f2e2eb3194
