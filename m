@@ -1,32 +1,43 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: fix pkgsStatic build
-Date: Tue, 16 Sep 2025 15:58:59 +0000
-Message-ID: <443375.rc2352973079@nixpkgs.nixlore.dev>
-In-Reply-To: <443375.rc2352804904@nixpkgs.nixlore.dev>
-References: <443375@nixpkgs.nixlore.dev> <443375.rc2352804904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] various: refactor package definitions
+Date: Tue, 16 Sep 2025 16:00:14 +0000
+Message-ID: <443475.c3299417302@nixpkgs.nixlore.dev>
+In-Reply-To: <443475@nixpkgs.nixlore.dev>
+References: <443475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443375#discussion_r2352973079
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443475#issuecomment-3299417302
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-> @@ -209,8 +218,8 @@ rustPlatform.buildRustPackage {
->  
->    postInstall = ''
->      PREFIX=$out make install
-> -    ${lib.optionalString (!enableShared) "rm $out/lib/*.so{,.*}"}
-> -    ${lib.optionalString (!enableStatic) "rm $out/lib/*.a"}
-> +    ${lib.optionalString (!enableShared) "rm -f $out/lib/*.so{,.*}"}
-> +    ${lib.optionalString (!enableStatic) "rm -f $out/lib/*.a"}
+## `nixpkgs-review` result
 
-I think it depends? For example with `pkgs.tree-sitter` they do exist, with `pkgsStatic.tree-sitter` rust will log a
-```
-warning: dropping unsupported crate type `cdylib` for target `x86_64-unknown-linux-musl`
-```
-and then not create `.so` files.
-This comes from rustc, and not the Rust hooks from what I can see; so I don't know if there's a way we can know reliably ahead of time?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-In my previous PR (#443365) I didn't even realize that it would impact pkgsStatic like that, so I'm not sure about the details here, guess I'll ask around.
+Command: `nixpkgs-review pr 443475`
+Commit: [`cc9b0e8e88627ec0b18a3cc79112f18dd5d7db7a`](https://github.com/NixOS/nixpkgs/commit/cc9b0e8e88627ec0b18a3cc79112f18dd5d7db7a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc9b0e8e88627ec0b18a3cc79112f18dd5d7db7a..pull/443475/head))
+Merge: [`951ad2eb0f08a5d89b2ccb4e2eb0668e1cd41f63`](https://github.com/NixOS/nixpkgs/commit/951ad2eb0f08a5d89b2ccb4e2eb0668e1cd41f63)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/17771580616
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
