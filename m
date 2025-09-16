@@ -1,27 +1,15 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: add prebuilt binary for darwin
-Date: Tue, 16 Sep 2025 13:53:26 +0000
-Message-ID: <443390.rc2352598969@nixpkgs.nixlore.dev>
-In-Reply-To: <443390.rc2352585379@nixpkgs.nixlore.dev>
-References: <443390@nixpkgs.nixlore.dev> <443390.rc2352585379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Firefox: 142.1.0 -> 143.0; 140.2.0esr -> 140.3.0esr
+Date: Tue, 16 Sep 2025 13:53:40 +0000
+Message-ID: <443288.merged.1758030820@nixpkgs.nixlore.dev>
+In-Reply-To: <443288@nixpkgs.nixlore.dev>
+References: <443288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443390#discussion_r2352598969
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443288
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
-> @@ -54,6 +49,34 @@ let
-> [...]
-> +        sha256 = "sha256-Gk6l7yuja9/6wI1KODHyYP2VG7YoUEz9wVKNry/kPJE";
-> +      };
-> +    };
-> +    x86_64-linux = src-linux;
-> +    aarch64-linux = src-linux;
-> +    i686-linux = src-linux;
-> +  };
-> +  source = sources.${stdenv.hostPlatform.system};
-
-Let's not specify the architectures on Linux in case others try to build it on their computer.
+Merged into master as 23797645c9177c0e45fcf42ea1974541100ff0d7.
