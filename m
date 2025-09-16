@@ -1,36 +1,55 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "qemu: disable debug info on aarch64-linux"
-Date: Tue, 16 Sep 2025 20:18:50 +0000
-Message-ID: <443557.patch.ffacd242d6cf@nixpkgs.nixlore.dev>
-In-Reply-To: <443557@nixpkgs.nixlore.dev>
-References: <443557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fheroes2: 1.1.10 -> 1.1.11
+Date: Tue, 16 Sep 2025 20:21:30 +0000
+Message-ID: <443558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443557/commits/ffacd242d6cff96796176370953bde9ea079248d
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443558
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The debug output is now 1.8 GiB, and in the meantime Hydra's output
-limit has grown, so this is no longer even approaching the limit.
+Changes: https://github.com/ihhub/fheroes2/releases/tag/1.1.11
 
-This reverts commit c3131d5c325c892aa900a5c3485a9f63b3acaa97.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/applications/virtualization/qemu/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 7c78704ef8c6..bbdf7f6515ef 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -261,8 +261,7 @@ stdenv.mkDerivation (finalAttrs: {
-   dontAddStaticConfigureFlags = true;
- 
-   outputs = [ "out" ] ++ lib.optional enableDocs "doc" ++ lib.optional guestAgentSupport "ga";
--  # On aarch64-linux we would shoot over the Hydra's 2G output limit.
--  separateDebugInfo = !(stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux);
-+  separateDebugInfo = true;
- 
-   patches = [
-     ./fix-qemu-ga.patch
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443558
+base-commit: d1f95f29b68e3f788c60ea071943b13bfc50ccbd
