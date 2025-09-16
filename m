@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/types: submodule fix description with freeformType
-Date: Tue, 16 Sep 2025 11:43:50 +0000
-Message-ID: <443134.rc2352155699@nixpkgs.nixlore.dev>
+Date: Tue, 16 Sep 2025 11:45:47 +0000
+Message-ID: <443134.rc2352164639@nixpkgs.nixlore.dev>
 In-Reply-To: <443134.patch.717bb9db24be@nixpkgs.nixlore.dev>
 References: <443134@nixpkgs.nixlore.dev> <443134.patch.717bb9db24be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443134#discussion_r2352155699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443134#discussion_r2352164639
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,12 @@ Content-Transfer-Encoding: 8bit
 >                in
 > -              docsEval._module.freeformType.description or name;
 > +              if docsEval._module.freeformType ? description then
-> +                "open ${name} of ${docsEval._module.freeformType.description}"
 
-Do we also need to specify a different description _class_ when the description contains an "of"?
+I guess we don't need:
 
-My grammar is a little fuzzy, but I wonder if this preposition is causing the description to become a "compound" or "composite" (etc)?
+
+```suggestion
+              if docsEval ? _module.freeformType.description then
+```
+
+...because `_module.freeformType` is an option guaranteed to be declared by evalModules itself.
