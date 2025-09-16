@@ -1,56 +1,34 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipopt: adopt
-Date: Tue, 16 Sep 2025 07:51:07 +0000
-Message-ID: <443362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipopt: adopt
+Date: Tue, 16 Sep 2025 07:51:08 +0000
+Message-ID: <443362.patch.42379efbd4a6@nixpkgs.nixlore.dev>
+In-Reply-To: <443362@nixpkgs.nixlore.dev>
+References: <443362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443362/commits/42379efbd4a69f6ec7a664b24ec02c77b7ab177b
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref. #443268
-cc @qbisi
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: qbisicwate <84267544+qbisi@users.noreply.github.com>
 ---
+ pkgs/by-name/ip/ipopt/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443362
-base-commit: 64334fda8d632bec7c80c9bef668ad9633a8dd64
+diff --git a/pkgs/by-name/ip/ipopt/package.nix b/pkgs/by-name/ip/ipopt/package.nix
+index e97d3d11192a..547f8365f6e4 100644
+--- a/pkgs/by-name/ip/ipopt/package.nix
++++ b/pkgs/by-name/ip/ipopt/package.nix
+@@ -70,6 +70,9 @@ stdenv.mkDerivation rec {
+     homepage = "https://projects.coin-or.org/Ipopt";
+     license = lib.licenses.epl10;
+     platforms = lib.platforms.unix;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [
++      nim65s
++      qbisi
++    ];
+   };
+ }
