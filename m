@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: fix pkgsStatic build
-Date: Tue, 16 Sep 2025 14:59:20 +0000
-Message-ID: <443375.rc2352804904@nixpkgs.nixlore.dev>
-In-Reply-To: <443375.patch.2b9bb8c6898a@nixpkgs.nixlore.dev>
-References: <443375@nixpkgs.nixlore.dev> <443375.patch.2b9bb8c6898a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.97 -> 0.8.98
+Date: Tue, 16 Sep 2025 15:00:04 +0000
+Message-ID: <443431.merged.1758034804@nixpkgs.nixlore.dev>
+In-Reply-To: <443431@nixpkgs.nixlore.dev>
+References: <443431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443375#discussion_r2352804904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443431
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-> @@ -209,8 +218,8 @@ rustPlatform.buildRustPackage {
->  
->    postInstall = ''
->      PREFIX=$out make install
-> -    ${lib.optionalString (!enableShared) "rm $out/lib/*.so{,.*}"}
-> -    ${lib.optionalString (!enableStatic) "rm $out/lib/*.a"}
-> +    ${lib.optionalString (!enableShared) "rm -f $out/lib/*.so{,.*}"}
-> +    ${lib.optionalString (!enableStatic) "rm -f $out/lib/*.a"}
-
-Do the files not exist? If so we should rather adjust the condition if possible or is that not possible?
+Merged into master as 43aef6c111abc1251af8cfb86ebdedbb8235c7e6.
