@@ -1,34 +1,30 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] adwsteamgtk: add maintainer iedame
-Date: Tue, 16 Sep 2025 23:29:47 +0000
-Message-ID: <443599.patch.9e687fc583ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] ludusavi: add maintainer iedame
+Date: Tue, 16 Sep 2025 23:29:48 +0000
+Message-ID: <443599.patch.8701374136e6@nixpkgs.nixlore.dev>
 In-Reply-To: <443599@nixpkgs.nixlore.dev>
 References: <443599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443599/commits/9e687fc583ad9f70f6cb55d50748c7c95feadddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443599/commits/8701374136e6917d1ec57cdeda586b3a029e4696
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adwsteamgtk/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/lu/ludusavi/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ad/adwsteamgtk/package.nix b/pkgs/by-name/ad/adwsteamgtk/package.nix
-index 6d8f07f8ac08..ea511de07ff4 100644
---- a/pkgs/by-name/ad/adwsteamgtk/package.nix
-+++ b/pkgs/by-name/ad/adwsteamgtk/package.nix
-@@ -46,7 +46,10 @@ python3Packages.buildPythonApplication rec {
-     description = "Simple Gtk wrapper for Adwaita-for-Steam";
-     homepage = "https://github.com/Foldex/AdwSteamGtk";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ lib.maintainers.reedrw ];
-+    maintainers = with lib.maintainers; [
-+      reedrw
+diff --git a/pkgs/by-name/lu/ludusavi/package.nix b/pkgs/by-name/lu/ludusavi/package.nix
+index acc6dc154f3e..b1d4711ff5f0 100644
+--- a/pkgs/by-name/lu/ludusavi/package.nix
++++ b/pkgs/by-name/lu/ludusavi/package.nix
+@@ -125,6 +125,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       pasqui23
+       megheaiulian
 +      iedame
-+    ];
-     mainProgram = "adwaita-steam-gtk";
-     platforms = lib.platforms.linux;
+     ];
+     mainProgram = "ludusavi";
    };
