@@ -1,10 +1,12 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: fix userborn-immutable-etc test
-Date: Tue, 16 Sep 2025 12:06:23 +0000
-Message-ID: <443409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: fix userborn-immutable-etc test
+Date: Tue, 16 Sep 2025 12:06:24 +0000
+Message-ID: <443409.patch.84f6bb745426@nixpkgs.nixlore.dev>
+In-Reply-To: <443409@nixpkgs.nixlore.dev>
+References: <443409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443409/commits/84f6bb74542606adcfa7c300e2148012657d709c
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,19 @@ Content-Transfer-Encoding: 8bit
 /etc/resolvconf.conf tries to modify files in /etc which obviously
 doesn't work with an immutable /etc. Use systemd-networkd instead which
 doesn't touch files in /etc.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/userborn-immutable-etc.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443409
-base-commit: b780ce5f517649d8c0a36b566282ff69aaf6704f
+diff --git a/nixos/tests/userborn-immutable-etc.nix b/nixos/tests/userborn-immutable-etc.nix
+index e95fba23063b..b4b1b56fc2fd 100644
+--- a/nixos/tests/userborn-immutable-etc.nix
++++ b/nixos/tests/userborn-immutable-etc.nix
+@@ -6,6 +6,7 @@ let
+   common = {
+     services.userborn.enable = true;
+     boot.initrd.systemd.enable = true;
++    networking.useNetworkd = true;
+     system.etc.overlay = {
+       enable = true;
+       mutable = false;
