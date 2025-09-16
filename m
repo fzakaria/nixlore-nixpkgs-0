@@ -1,15 +1,15 @@
-From: "DerHalbGrieche" <DerHalbGrieche@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bambu-studio: crash when login to bambu lab cloud
-Date: Tue, 16 Sep 2025 17:56:18 +0000
-Message-ID: <440951.c3299789830@nixpkgs.nixlore.dev>
-In-Reply-To: <440951@nixpkgs.nixlore.dev>
-References: <440951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_jdbc: add junixsocket-common and junixsocket-native-common
+Date: Tue, 16 Sep 2025 18:14:10 +0000
+Message-ID: <440965.merged.1758046450@nixpkgs.nixlore.dev>
+In-Reply-To: <440965@nixpkgs.nixlore.dev>
+References: <440965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440951#issuecomment-3299789830
-X-GitHub-Login: DerHalbGrieche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440965
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though this may not be a real solution for some: I wanted to state that I switched to orca-slicer for now, as it supports bambu lab printers to the same degree as bambu-studio
+Merged into master as aa93b44ba6925dfafe4ce34f002f8940936218d4.
