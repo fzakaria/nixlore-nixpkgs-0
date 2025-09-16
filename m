@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postfix: add sasl authentication tests
-Date: Tue, 16 Sep 2025 08:14:15 +0000
-Message-ID: <441019.merged.1758010455@nixpkgs.nixlore.dev>
-In-Reply-To: <441019@nixpkgs.nixlore.dev>
-References: <441019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.hostapd: add assertions and warnings to detect conflict with `networking.wireless.iwd` or `networking.wireless`
+Date: Tue, 16 Sep 2025 12:47:39 +0000
+Message-ID: <440932.rc2352398126@nixpkgs.nixlore.dev>
+In-Reply-To: <440932.rc2328703499@nixpkgs.nixlore.dev>
+References: <440932@nixpkgs.nixlore.dev> <440932.rc2328703499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441019
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440932#discussion_r2352398126
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bc506997a6379ab235d7cb4faf3424a8c0cb99c.
+> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+> @@ -1330,6 +1330,21 @@ in
+> [...]
+> +            hostapdInterfaces = lib.attrNames cfg.radios;
+> +            hasInterfaceConflict = lib.intersectLists hostapdInterfaces wirelessInterfaces != [ ];
+> +          in
+> +          !wirelessEnabled || (wirelessInterfaces != [ ] && !hasInterfaceConflict);
+> +        message = "Can't use interface in hostapd, as wpa_supplicant already uses it. Either specify `networking.wireless.interfaces` and exclude those in `services.hostapd.radios` or disable `networking.wireless.enable`";
+> +      }
+> +      {
+> +        assertion = !config.networking.wireless.iwd.enable;
+
+@rnhmjoj done
