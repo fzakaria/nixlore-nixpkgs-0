@@ -1,15 +1,39 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.1623 -> 9.1.1765
-Date: Tue, 16 Sep 2025 23:28:13 +0000
-Message-ID: <443530.merged.1758065293@nixpkgs.nixlore.dev>
-In-Reply-To: <443530@nixpkgs.nixlore.dev>
-References: <443530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot: 4.4.1-stable -> 4.5-stable
+Date: Tue, 16 Sep 2025 23:44:23 +0000
+Message-ID: <443435.c3300685163@nixpkgs.nixlore.dev>
+In-Reply-To: <443435@nixpkgs.nixlore.dev>
+References: <443435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443530
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443435#issuecomment-3300685163
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4c90cc5b3d3d18c88f89e39c1efecef84ad69803.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443435`
+Commit: `fd5fbeb2cb468d504f5db8f2f04ea20aec248d70`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- find-billy
+- godot (godotPackages.godot, godotPackages_4.godot, godotPackages_4_5.godot, godot_4, godot_4_5)
+- godot-export-templates-bin (godotPackages.export-templates-bin, godotPackages_4.export-templates-bin, godotPackages_4_5.export-templates-bin, godot_4-export-templates-bin, godot_4_5-export-templates-bin)
+- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_5.godot-mono, godot_4-mono, godot_4_5-mono)
+- godot-mono.debug (godotPackages.godot-mono.debug, godotPackages_4.godot-mono.debug, godotPackages_4_5.godot-mono.debug, godot_4-mono.debug, godot_4_5-mono.debug)
+- godot-mono.man (godotPackages.godot-mono.man, godotPackages_4.godot-mono.man, godotPackages_4_5.godot-mono.man, godot_4-mono.man, godot_4_5-mono.man)
+- godot.debug (godotPackages.godot.debug, godotPackages_4.godot.debug, godotPackages_4_5.godot.debug, godot_4.debug, godot_4_5.debug)
+- godot.man (godotPackages.godot.man, godotPackages_4.godot.man, godotPackages_4_5.godot.man, godot_4.man, godot_4_5.man)
+- godotPackages.export-template (godotPackages_4.export-template, godotPackages_4_5.export-template)
+- godotPackages.export-template-mono (godotPackages_4.export-template-mono, godotPackages_4_5.export-template-mono)
+- godotPackages.export-template-mono.debug (godotPackages_4.export-template-mono.debug, godotPackages_4_5.export-template-mono.debug)
+- godotPackages.export-template.debug (godotPackages_4.export-template.debug, godotPackages_4_5.export-template.debug)
+- godotPackages.export-templates-mono-bin (godotPackages_4.export-templates-mono-bin, godotPackages_4_5.export-templates-mono-bin)
