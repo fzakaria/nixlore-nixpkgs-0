@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mohammedlalam" <mohammedlalam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gopass: use `finalAttrs` pattern
-Date: Tue, 16 Sep 2025 15:29:01 +0000
-Message-ID: <443383.r3230554110@nixpkgs.nixlore.dev>
-In-Reply-To: <443383@nixpkgs.nixlore.dev>
-References: <443383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Qdrant 1.14.0
+Date: Tue, 16 Sep 2025 15:29:22 +0000
+Message-ID: <443414.c3299295200@nixpkgs.nixlore.dev>
+In-Reply-To: <443414@nixpkgs.nixlore.dev>
+References: <443414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443383#pullrequestreview-3230554110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443414#issuecomment-3299295200
+X-GitHub-Login: mohammedlalam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi,
 
-LGTM
+Thanks a lot liberodark ! Would it be possible to also update the web-UI ?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Best Regards
