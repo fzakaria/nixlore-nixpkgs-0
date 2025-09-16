@@ -1,54 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Niklas Thorild" <niklas@thorild.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefly-iii: 6.3.2 -> 6.4.0
+Subject: [PATCH 1/2] maintainers: add niklasthorild
 Date: Tue, 16 Sep 2025 13:45:08 +0000
-Message-ID: <443438.patch.c4e696ae1947@nixpkgs.nixlore.dev>
-In-Reply-To: <443438@nixpkgs.nixlore.dev>
-References: <443438@nixpkgs.nixlore.dev>
+Message-ID: <443439.patch.522768e1d01e@nixpkgs.nixlore.dev>
+In-Reply-To: <443439@nixpkgs.nixlore.dev>
+References: <443439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443438/commits/c4e696ae1947579435722273949aa5c7baae699d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443439/commits/522768e1d01ec92c9475fd86d7fe9dd4db7d9ad3
+X-GitHub-Login: niklasthorild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firefly-iii/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-index 405888e0793d..0fb3df084bdd 100644
---- a/pkgs/by-name/fi/firefly-iii/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii";
--  version = "6.3.2";
-+  version = "6.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "firefly-iii";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pXnz2a8Z9KRl6L4PUOq/zfxYaRZmxB9whE4fS6d+5x4=";
-+    hash = "sha256-X/rihS5iOVAFJsqTG2Bq1V/G1ITFxxJIS+YDI0TKfE4=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 13942931a005..b33ffa5a6827 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18361,6 +18361,13 @@
+     github = "niklaskorz";
+     githubId = 590517;
    };
- 
-   buildInputs = [ php84 ];
-@@ -38,13 +38,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     composerNoScripts = true;
-     composerStrictValidation = true;
-     strictDeps = true;
--    vendorHash = "sha256-I/SoFoCquuLqRoe6ibqkwPXg66uZQt+0zx3BQ/S9ucs=";
-+    vendorHash = "sha256-ICoOD0cJrsSphJ9Ke86qO9/cOZst30pwAXDjerV+Ds4=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     name = "${finalAttrs.pname}-npm-deps";
--    hash = "sha256-XxQseVs11XxxgBMBOxM5aCq2acfzEj5gD+HTQolwEUs=";
-+    hash = "sha256-6SMXXc1aJiHpWloRuY6Rd6NhuS5xQ0QuInlu5fLUHvk=";
-   };
- 
-   preInstall = ''
++  niklasthorild = {
++    name = "Niklas Thorild";
++    email = "niklas@thorild.se";
++    github = "niklasthorild";
++    githubId = 224864856;
++    keys = [ { fingerprint = "D116 2896 7DD7 4341 DF3C  AB2D 285C 222F EC9C 0336"; } ];
++  };
+   NiklasVousten = {
+     name = "Niklas Vousten";
+     email = "nixpkgs@vousten.dev";
