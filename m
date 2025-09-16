@@ -1,114 +1,61 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: add units for capsule support
-Date: Tue, 16 Sep 2025 17:10:02 +0000
-Message-ID: <443510.patch.6e3bccdd2d08@nixpkgs.nixlore.dev>
-In-Reply-To: <443510@nixpkgs.nixlore.dev>
-References: <443510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grooveauthor: init at 1.1.3
+Date: Tue, 16 Sep 2025 17:11:46 +0000
+Message-ID: <443511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443510/commits/6e3bccdd2d083fa07007b52eee4cfeb5923482e2
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443511
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd.nix      |  4 ++
- nixos/modules/system/boot/systemd/user.nix |  1 +
- nixos/tests/all-tests.nix                  |  1 +
- nixos/tests/systemd-capsules.nix           | 47 ++++++++++++++++++++++
- 4 files changed, 53 insertions(+)
- create mode 100644 nixos/tests/systemd-capsules.nix
+Add GrooveAuthor, an editor for StepMania charts.
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 26ee1c46caf4..e010181eba13 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -208,6 +208,10 @@ let
-   ++ [
-     "systemd-exit.service"
-     "systemd-update-done.service"
-+
-+    # Capsule support
-+    "capsule@.service"
-+    "capsule.slice"
-   ]
-   ++ cfg.additionalUpstreamSystemUnits;
- 
-diff --git a/nixos/modules/system/boot/systemd/user.nix b/nixos/modules/system/boot/systemd/user.nix
-index 802893cecf13..48903742a919 100644
---- a/nixos/modules/system/boot/systemd/user.nix
-+++ b/nixos/modules/system/boot/systemd/user.nix
-@@ -30,6 +30,7 @@ let
-     "background.slice"
-     "basic.target"
-     "bluetooth.target"
-+    "capsule@.target"
-     "default.target"
-     "exit.target"
-     "graphical-session-pre.target"
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 93243f29082a..466fff654e07 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1411,6 +1411,7 @@ in
-   systemd-binfmt = handleTestOn [ "x86_64-linux" ] ./systemd-binfmt.nix { };
-   systemd-boot = handleTest ./systemd-boot.nix { };
-   systemd-bpf = runTest ./systemd-bpf.nix;
-+  systemd-capsules = runTest ./systemd-capsules.nix;
-   systemd-confinement = handleTest ./systemd-confinement { };
-   systemd-coredump = runTest ./systemd-coredump.nix;
-   systemd-credentials-tpm2 = runTest ./systemd-credentials-tpm2.nix;
-diff --git a/nixos/tests/systemd-capsules.nix b/nixos/tests/systemd-capsules.nix
-new file mode 100644
-index 000000000000..d794a454a9af
---- /dev/null
-+++ b/nixos/tests/systemd-capsules.nix
-@@ -0,0 +1,47 @@
-+{ lib, ... }:
-+{
-+  name = "systemd-capsules";
-+
-+  meta.maintainers = with lib.maintainers; [ fpletz ];
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      environment.systemPackages = [ pkgs.hello ];
-+      systemd.user.services.alice-sleep = {
-+        wantedBy = [ "capsule@alice.target" ];
-+        serviceConfig = {
-+          ExecStart = "${pkgs.coreutils}/bin/sleep 999";
-+        };
-+      };
-+    };
-+
-+  testScript = # python
-+    ''
-+      machine.wait_for_unit("multi-user.target")
-+
-+      with subtest("capsule setup"):
-+        machine.succeed("systemctl start capsule@alice.service")
-+
-+      with subtest("imperative user service in capsule"):
-+        machine.succeed("systemd-run --capsule=alice --unit=sleeptest.service /run/current-system/sw/bin/sleep 999")
-+        machine.succeed("systemctl --capsule=alice status sleeptest.service")
-+
-+      with subtest("declarative user service in capsule"):
-+        machine.succeed("systemctl --capsule=alice status alice-sleep.service")
-+        machine.succeed("systemctl --capsule=alice stop alice-sleep.service")
-+        machine.fail("systemctl --capsule=alice status alice-sleep.service")
-+        machine.succeed("systemctl --capsule=alice start alice-sleep.service")
-+        machine.succeed("systemctl --capsule=alice status alice-sleep.service")
-+
-+      with subtest("interactive shell with terminal in capsule"):
-+        hello_output = machine.succeed("systemd-run -t --capsule=alice /run/current-system/sw/bin/bash -i -c 'hello | tee ~/hello'")
-+        assert hello_output == "Hello, world!\r\n"
-+        machine.copy_from_vm("/var/lib/capsules/alice/hello")
-+
-+      with subtest("capsule cleanup"):
-+        machine.succeed("systemctl --capsule=alice stop sleeptest.service")
-+        machine.succeed("systemctl stop capsule@alice.service")
-+        machine.succeed("systemctl clean --all capsule@alice.service")
-+    '';
-+}
+I was unfortunately unable to build GrooveAuthor from source due to dependency on MonoGame which requires a Wine environment during build time for Linux targets to compile DirectX shaders.
+
+Cc: @rehtlaw
+
+Can be tested using `nix run github:ungeskriptet/nixpkgs/grooveauthor#grooveauthor`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443511
+base-commit: da2d25bfc99ad19e744b784cad642ef90b81095f
