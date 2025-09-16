@@ -1,39 +1,48 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu: 2506a -> 2509
-Date: Tue, 16 Sep 2025 13:33:47 +0000
-Message-ID: <443433.patch.6d7166c69465@nixpkgs.nixlore.dev>
-In-Reply-To: <443433@nixpkgs.nixlore.dev>
-References: <443433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cinnamon: 6.4.11 -> 6.4.12
+Date: Tue, 16 Sep 2025 13:35:52 +0000
+Message-ID: <443434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443433/commits/6d7166c69465cfa1812951a294e305f0c006194d
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443434
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blogpost: https://dolphin-emu.org/blog/2025/09/16/dolphin-progress-report-release-2509/
----
- pkgs/by-name/do/dolphin-emu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/linuxmint/cinnamon/compare/6.4.11...6.4.12
 
-diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-index c25ea0359c01..ad023d50a0d6 100644
---- a/pkgs/by-name/do/dolphin-emu/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu/package.nix
-@@ -54,13 +54,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dolphin-emu";
--  version = "2506a";
-+  version = "2509";
- 
-   src = fetchFromGitHub {
-     owner = "dolphin-emu";
-     repo = "dolphin";
-     tag = finalAttrs.version;
--    hash = "sha256-xYGq2Yt4Gqb/QDA6HZajs7JCwETufuqigk3bZbsgdEM=";
-+    hash = "sha256-ZTNg8DRgtC1jS3MoYK1wwzjJbMkLNdkRub+KOg3NmYM=";
-     fetchSubmodules = true;
-     leaveDotGit = true;
-     postFetch = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443434
+base-commit: 08b8f92ac6354983f5382124fef6006cade4a1c1
