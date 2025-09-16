@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwdsafety: 0.4.0 -> 0.4.1
-Date: Tue, 16 Sep 2025 16:06:40 +0000
-Message-ID: <443163.merged.1758038800@nixpkgs.nixlore.dev>
-In-Reply-To: <443163@nixpkgs.nixlore.dev>
-References: <443163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2025-08-12 -> 0-unstable-2025-09-13
+Date: Tue, 16 Sep 2025 16:21:19 +0000
+Message-ID: <443147.r3230770055@nixpkgs.nixlore.dev>
+In-Reply-To: <443147@nixpkgs.nixlore.dev>
+References: <443147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443163
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443147#pullrequestreview-3230770055
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 021cd13e387955e7cecbefe5243d020a80704966.
+Approved.
+
+Thanks.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
