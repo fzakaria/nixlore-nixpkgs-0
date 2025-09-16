@@ -1,21 +1,17 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.thriftpy2: apply upstream patch to remove toml dep
-Date: Tue, 16 Sep 2025 02:55:06 +0000
-Message-ID: <443318.c3294659528@nixpkgs.nixlore.dev>
-In-Reply-To: <443318@nixpkgs.nixlore.dev>
-References: <443318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trelby: Update homepage
+Date: Tue, 16 Sep 2025 03:08:28 +0000
+Message-ID: <443308.r3226905625@nixpkgs.nixlore.dev>
+In-Reply-To: <443308@nixpkgs.nixlore.dev>
+References: <443308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443318#issuecomment-3294659528
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443308#pullrequestreview-3226905625
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`parquet` is already broken.
+Approved.
 
-https://hydra.nixos.org/eval/1818555?filter=parquet&compare=1818540&full=
-
-`flowlogs` is already broken and breaks because `parquet` is a dependency.
-
-https://hydra.nixos.org/eval/1818555?filter=flowlogs&compare=1818540&full=
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
