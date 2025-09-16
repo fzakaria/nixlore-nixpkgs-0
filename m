@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nss_latest: 3.115.1 -> 3.116"
-Date: Tue, 16 Sep 2025 13:54:27 +0000
-Message-ID: <443398.c3298887498@nixpkgs.nixlore.dev>
-In-Reply-To: <443398@nixpkgs.nixlore.dev>
-References: <443398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: add prebuilt binary for darwin
+Date: Tue, 16 Sep 2025 13:55:08 +0000
+Message-ID: <443390.r3230101920@nixpkgs.nixlore.dev>
+In-Reply-To: <443390@nixpkgs.nixlore.dev>
+References: <443390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443398#issuecomment-3298887498
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443390#pullrequestreview-3230101920
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed that for the firefox-devedition update which I just merged an ~hour ago. 😭
+Changes requested.
+
+Other changes LGTM
