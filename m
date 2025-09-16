@@ -1,12 +1,12 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pypy: fix installPhase
-Date: Tue, 16 Sep 2025 09:56:46 +0000
-Message-ID: <442224.rc2351755545@nixpkgs.nixlore.dev>
+Date: Tue, 16 Sep 2025 10:01:37 +0000
+Message-ID: <442224.rc2351771231@nixpkgs.nixlore.dev>
 In-Reply-To: <442224.rc2351736112@nixpkgs.nixlore.dev>
 References: <442224@nixpkgs.nixlore.dev> <442224.rc2351736112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442224#discussion_r2351755545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442224#discussion_r2351771231
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      cp "$buildir/_sysconfigdata__$quadruplet.py" $out/lib_pypy/
 > +      ln -rs "$out/lib_pypy/_sysconfigdata__$quadruplet.py" $out/lib/pypy*/
 
-We still need this manual symlink as we used lndir to symlinkjoin lib_pypy and lib-python/3.
+Or, ~~we put lndir in preFixup after generating sysconfigdata~~ We can't find sysconfigdata module before we lndir.
