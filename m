@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 0-unstable-2025-08-12 -> 0-unstable-2025-09-13
-Date: Tue, 16 Sep 2025 16:25:08 +0000
-Message-ID: <443147.c3299503399@nixpkgs.nixlore.dev>
-In-Reply-To: <443147@nixpkgs.nixlore.dev>
-References: <443147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.125.1 -> 1.126.0
+Date: Tue, 16 Sep 2025 16:28:43 +0000
+Message-ID: <443189.merged.1758040123@nixpkgs.nixlore.dev>
+In-Reply-To: <443189@nixpkgs.nixlore.dev>
+References: <443189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443147#issuecomment-3299503399
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443189
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #443497
+Merged into master as f1a1d055da5c4581137d45a298feb8114810639a.
