@@ -1,18 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: build from source
-Date: Tue, 16 Sep 2025 08:43:52 +0000
-Message-ID: <442910.c3296669934@nixpkgs.nixlore.dev>
-In-Reply-To: <442910@nixpkgs.nixlore.dev>
-References: <442910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] tbb: tbb_2020 -> tbb_2022; tbb_2020: drop; onetbb: rename from `tbb_2022`
+Date: Tue, 16 Sep 2025 08:53:16 +0000
+Message-ID: <442977.c3296741179@nixpkgs.nixlore.dev>
+In-Reply-To: <442977@nixpkgs.nixlore.dev>
+References: <442977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#issuecomment-3296669934
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442977#issuecomment-3296741179
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe only have the newest Nextcloud version in pkgs/by-name
-
-The problem is that Nextcloud only allows upgrading from one major version to the next without skipping one.
-It can happen that two major Nextcloud versions are released within one NixOS release cycle, leaving everyone who upgrades with an annoying upgrade path. They might need to manually update the used package multiple times, so I don't see a benefit in this.
+Glad to see only "one" tbb.
