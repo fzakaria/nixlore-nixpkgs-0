@@ -1,19 +1,32 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/murmur: Hard-code log directory to /var/log/murmur
-Date: Tue, 16 Sep 2025 20:31:15 +0000
-Message-ID: <442806.r3231601887@nixpkgs.nixlore.dev>
-In-Reply-To: <442806@nixpkgs.nixlore.dev>
-References: <442806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imake: add support for riscv and loongarch
+Date: Tue, 16 Sep 2025 20:52:15 +0000
+Message-ID: <442869.c3300316746@nixpkgs.nixlore.dev>
+In-Reply-To: <442869@nixpkgs.nixlore.dev>
+References: <442869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442806#pullrequestreview-3231601887
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442869#issuecomment-3300316746
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-looks reasonable enough. But strictly speaking, you could use `ReadWritePaths` explicitly to make the log dir accessible in the context of `ProtectSystem="strict"` (likely a worse option...)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Command: `nixpkgs-review pr 442869`
+Commit: `daf339296fecabf9375ec2d56fffc9e580a53ffe`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- imake (xorg.imake)
+- oneko
+- xearth
+- xmountains
+- xskat
+- xsok
