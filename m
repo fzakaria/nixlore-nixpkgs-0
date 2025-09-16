@@ -1,359 +1,100 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] proj: move to `by-name`
-Date: Tue, 16 Sep 2025 03:17:37 +0000
-Message-ID: <443325.patch.5fc1d4322e3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] yaml-cpp_0_3: drop
+Date: Tue, 16 Sep 2025 03:17:38 +0000
+Message-ID: <443325.patch.a7b76dbe5a0b@nixpkgs.nixlore.dev>
 In-Reply-To: <443325@nixpkgs.nixlore.dev>
 References: <443325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443325/commits/5fc1d4322e3ea2374c0a9e3e04aee33af2c7fdf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443325/commits/a7b76dbe5a0b0df38c159df72fcf9e9ecf4731a8
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../only-add-curl-for-static-builds.patch     | 37 ++++++++
- pkgs/by-name/pr/proj/package.nix              | 93 +++++++++++++++++++
- pkgs/by-name/pr/proj/tests.nix                | 10 ++
- pkgs/development/libraries/proj/default.nix   | 93 -------------------
- .../only-add-curl-for-static-builds.patch     | 37 --------
- pkgs/development/libraries/proj/tests.nix     | 10 --
+ pkgs/development/libraries/yaml-cpp/0.3.0.nix | 39 -------------------
+ pkgs/top-level/aliases.nix                    |  3 +-
  pkgs/top-level/all-packages.nix               |  2 -
- 7 files changed, 140 insertions(+), 142 deletions(-)
- create mode 100644 pkgs/by-name/pr/proj/only-add-curl-for-static-builds.patch
- create mode 100644 pkgs/by-name/pr/proj/package.nix
- create mode 100644 pkgs/by-name/pr/proj/tests.nix
- delete mode 100644 pkgs/development/libraries/proj/default.nix
- delete mode 100644 pkgs/development/libraries/proj/only-add-curl-for-static-builds.patch
- delete mode 100644 pkgs/development/libraries/proj/tests.nix
+ 3 files changed, 1 insertion(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/libraries/yaml-cpp/0.3.0.nix
 
-diff --git a/pkgs/by-name/pr/proj/only-add-curl-for-static-builds.patch b/pkgs/by-name/pr/proj/only-add-curl-for-static-builds.patch
-new file mode 100644
-index 000000000000..394476787a91
---- /dev/null
-+++ b/pkgs/by-name/pr/proj/only-add-curl-for-static-builds.patch
-@@ -0,0 +1,37 @@
-+From 54b1dbc550b3daa2a7834a9bfd73a0c2f8aeba6a Mon Sep 17 00:00:00 2001
-+From: Even Rouault <even.rouault@spatialys.com>
-+Date: Tue, 5 Jul 2022 19:40:53 +0200
-+Subject: [PATCH] proj-config.cmake generation: only add find_dependency(CURL)
-+ for static builds
-+
-+---
-+ cmake/project-config.cmake.in | 12 ++++++++----
-+ 1 file changed, 8 insertions(+), 4 deletions(-)
-+
-+diff --git a/cmake/project-config.cmake.in b/cmake/project-config.cmake.in
-+index 3f359668..db886396 100644
-+--- a/cmake/project-config.cmake.in
-++++ b/cmake/project-config.cmake.in
-+@@ -19,11 +19,15 @@ include(CMakeFindDependencyMacro)
-+ # Cf https://gitlab.kitware.com/cmake/cmake/-/issues/17612
-+ cmake_policy(PUSH)
-+ cmake_policy(SET CMP0012 NEW)
-+-if("@ENABLE_TIFF@")
-+-    set(PROJ_CONFIG_FIND_TIFF_DEP ON)
-++if(NOT "@BUILD_SHARED_LIBS@")
-++    if("@ENABLE_TIFF@")
-++        set(PROJ_CONFIG_FIND_TIFF_DEP ON)
-++    endif()
-+ endif()
-+-if("@CURL_ENABLED@")
-+-    set(PROJ_CONFIG_FIND_CURL_DEP ON)
-++if(NOT "@BUILD_SHARED_LIBS@")
-++    if("@CURL_ENABLED@")
-++        set(PROJ_CONFIG_FIND_CURL_DEP ON)
-++    endif()
-+ endif()
-+ cmake_policy(POP)
-+ 
-+-- 
-+2.41.0
-+
-diff --git a/pkgs/by-name/pr/proj/package.nix b/pkgs/by-name/pr/proj/package.nix
-new file mode 100644
-index 000000000000..be79b8659203
---- /dev/null
-+++ b/pkgs/by-name/pr/proj/package.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  buildPackages,
-+  callPackage,
-+  sqlite,
-+  libtiff,
-+  curl,
-+  gtest,
-+  nlohmann_json,
-+  python3,
-+  cacert,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "proj";
-+  version = "9.6.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "OSGeo";
-+    repo = "PROJ";
-+    rev = finalAttrs.version;
-+    hash = "sha256-81wrwBB11SKhq2dTBrvbuUd97iYkTYYrYyKpk2IlHAA=";
-+  };
-+
-+  patches = [
-+    # https://github.com/OSGeo/PROJ/pull/3252
-+    ./only-add-curl-for-static-builds.patch
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    sqlite
-+    libtiff
-+    curl
-+    nlohmann_json
-+  ];
-+
-+  nativeCheckInputs = [
-+    cacert
-+    gtest
-+  ];
-+
-+  cmakeFlags = [
-+    "-DUSE_EXTERNAL_GTEST=ON"
-+    "-DRUN_NETWORK_DEPENDENT_TESTS=OFF"
-+    "-DNLOHMANN_JSON_ORIGIN=external"
-+    "-DEXE_SQLITE3=${buildPackages.sqlite}/bin/sqlite3"
-+  ];
-+  CXXFLAGS = [
-+    # GCC 13: error: 'int64_t' in namespace 'std' does not name a type
-+    "-include cstdint"
-+  ];
-+
-+  preCheck =
-+    let
-+      libPathEnvVar = if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
-+    in
-+    ''
-+      export HOME=$TMPDIR
-+      export TMP=$TMPDIR
-+      export ${libPathEnvVar}=$PWD/lib
-+    '';
-+
-+  doCheck = true;
-+
-+  passthru.tests = {
-+    python = python3.pkgs.pyproj;
-+    proj = callPackage ./tests.nix { proj = finalAttrs.finalPackage; };
-+  };
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/OSGeo/PROJ/blob/${finalAttrs.src.rev}/NEWS.md";
-+    description = "Cartographic Projections Library";
-+    homepage = "https://proj.org/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dotlambda ];
-+    teams = [ teams.geospatial ];
-+    platforms = platforms.unix;
-+  };
-+})
-diff --git a/pkgs/by-name/pr/proj/tests.nix b/pkgs/by-name/pr/proj/tests.nix
-new file mode 100644
-index 000000000000..93ec7e17a72b
---- /dev/null
-+++ b/pkgs/by-name/pr/proj/tests.nix
-@@ -0,0 +1,10 @@
-+{ runCommand, proj }:
-+
-+let
-+  inherit (proj) pname;
-+in
-+runCommand "${pname}-tests" { meta.timeout = 60; } ''
-+  ${proj}/bin/projinfo EPSG:4326 \
-+    | grep '+proj=longlat +datum=WGS84 +no_defs +type=crs'
-+  touch $out
-+''
-diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
+diff --git a/pkgs/development/libraries/yaml-cpp/0.3.0.nix b/pkgs/development/libraries/yaml-cpp/0.3.0.nix
 deleted file mode 100644
-index be79b8659203..000000000000
---- a/pkgs/development/libraries/proj/default.nix
+index e1103c33a036..000000000000
+--- a/pkgs/development/libraries/yaml-cpp/0.3.0.nix
 +++ /dev/null
-@@ -1,93 +0,0 @@
+@@ -1,39 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
 -  cmake,
--  pkg-config,
--  buildPackages,
--  callPackage,
--  sqlite,
--  libtiff,
--  curl,
--  gtest,
--  nlohmann_json,
--  python3,
--  cacert,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "proj";
--  version = "9.6.1";
+-stdenv.mkDerivation rec {
+-  pname = "yaml-cpp";
+-  version = "0.3.0";
 -
 -  src = fetchFromGitHub {
--    owner = "OSGeo";
--    repo = "PROJ";
--    rev = finalAttrs.version;
--    hash = "sha256-81wrwBB11SKhq2dTBrvbuUd97iYkTYYrYyKpk2IlHAA=";
+-    owner = "jbeder";
+-    repo = "yaml-cpp";
+-    rev = "release-${version}";
+-    hash = "sha256-pmgcULTXhl83+Wc8ZsGebnJ1t0XybHhUEJxDnEZE5x8=";
 -  };
 -
--  patches = [
--    # https://github.com/OSGeo/PROJ/pull/3252
--    ./only-add-curl-for-static-builds.patch
--  ];
--
--  outputs = [
--    "out"
--    "dev"
--  ];
+-  strictDeps = true;
 -
 -  nativeBuildInputs = [
 -    cmake
--    pkg-config
--  ];
--
--  buildInputs = [
--    sqlite
--    libtiff
--    curl
--    nlohmann_json
--  ];
--
--  nativeCheckInputs = [
--    cacert
--    gtest
 -  ];
 -
 -  cmakeFlags = [
--    "-DUSE_EXTERNAL_GTEST=ON"
--    "-DRUN_NETWORK_DEPENDENT_TESTS=OFF"
--    "-DNLOHMANN_JSON_ORIGIN=external"
--    "-DEXE_SQLITE3=${buildPackages.sqlite}/bin/sqlite3"
--  ];
--  CXXFLAGS = [
--    # GCC 13: error: 'int64_t' in namespace 'std' does not name a type
--    "-include cstdint"
+-    "-DYAML_CPP_BUILD_TOOLS=${lib.boolToString doCheck}"
+-    "-DBUILD_SHARED_LIBS=${lib.boolToString (!stdenv.hostPlatform.isStatic)}"
 -  ];
 -
--  preCheck =
--    let
--      libPathEnvVar = if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
--    in
--    ''
--      export HOME=$TMPDIR
--      export TMP=$TMPDIR
--      export ${libPathEnvVar}=$PWD/lib
--    '';
--
--  doCheck = true;
--
--  passthru.tests = {
--    python = python3.pkgs.pyproj;
--    proj = callPackage ./tests.nix { proj = finalAttrs.finalPackage; };
--  };
+-  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 -
 -  meta = with lib; {
--    changelog = "https://github.com/OSGeo/PROJ/blob/${finalAttrs.src.rev}/NEWS.md";
--    description = "Cartographic Projections Library";
--    homepage = "https://proj.org/";
+-    description = "YAML parser and emitter for C++";
+-    homepage = "https://github.com/jbeder/yaml-cpp";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ dotlambda ];
--    teams = [ teams.geospatial ];
--    platforms = platforms.unix;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ OPNA2608 ];
 -  };
--})
-diff --git a/pkgs/development/libraries/proj/only-add-curl-for-static-builds.patch b/pkgs/development/libraries/proj/only-add-curl-for-static-builds.patch
-deleted file mode 100644
-index 394476787a91..000000000000
---- a/pkgs/development/libraries/proj/only-add-curl-for-static-builds.patch
-+++ /dev/null
-@@ -1,37 +0,0 @@
--From 54b1dbc550b3daa2a7834a9bfd73a0c2f8aeba6a Mon Sep 17 00:00:00 2001
--From: Even Rouault <even.rouault@spatialys.com>
--Date: Tue, 5 Jul 2022 19:40:53 +0200
--Subject: [PATCH] proj-config.cmake generation: only add find_dependency(CURL)
-- for static builds
--
-----
-- cmake/project-config.cmake.in | 12 ++++++++----
-- 1 file changed, 8 insertions(+), 4 deletions(-)
--
--diff --git a/cmake/project-config.cmake.in b/cmake/project-config.cmake.in
--index 3f359668..db886396 100644
----- a/cmake/project-config.cmake.in
--+++ b/cmake/project-config.cmake.in
--@@ -19,11 +19,15 @@ include(CMakeFindDependencyMacro)
-- # Cf https://gitlab.kitware.com/cmake/cmake/-/issues/17612
-- cmake_policy(PUSH)
-- cmake_policy(SET CMP0012 NEW)
---if("@ENABLE_TIFF@")
---    set(PROJ_CONFIG_FIND_TIFF_DEP ON)
--+if(NOT "@BUILD_SHARED_LIBS@")
--+    if("@ENABLE_TIFF@")
--+        set(PROJ_CONFIG_FIND_TIFF_DEP ON)
--+    endif()
-- endif()
---if("@CURL_ENABLED@")
---    set(PROJ_CONFIG_FIND_CURL_DEP ON)
--+if(NOT "@BUILD_SHARED_LIBS@")
--+    if("@CURL_ENABLED@")
--+        set(PROJ_CONFIG_FIND_CURL_DEP ON)
--+    endif()
-- endif()
-- cmake_policy(POP)
-- 
---- 
--2.41.0
--
-diff --git a/pkgs/development/libraries/proj/tests.nix b/pkgs/development/libraries/proj/tests.nix
-deleted file mode 100644
-index 93ec7e17a72b..000000000000
---- a/pkgs/development/libraries/proj/tests.nix
-+++ /dev/null
-@@ -1,10 +0,0 @@
--{ runCommand, proj }:
--
--let
--  inherit (proj) pname;
--in
--runCommand "${pname}-tests" { meta.timeout = 60; } ''
--  ${proj}/bin/projinfo EPSG:4326 \
--    | grep '+proj=longlat +datum=WGS84 +no_defs +type=crs'
--  touch $out
--''
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index de21703fc4b1..2bb8e830460b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1352,8 +1352,6 @@ mapAliases {
+   libvpx_1_8 = throw "libvpx_1_8 has been removed because it is impacted by security issues and not used in nixpkgs, move to 'libvpx'"; # Added 2024-07-26
+   libwnck3 = libwnck; # Added 2021-06-23
+   libxplayer-plparser = throw "libxplayer-plparser has been removed as the upstream project was archived"; # Added 2024-12-27
+-  libyamlcpp = yaml-cpp; # Added 2023-01-29
+-  libyamlcpp_0_3 = yaml-cpp_0_3; # Added 2023-01-29
+   libzapojit = throw "'libzapojit' has been removed due to lack of upstream maintenance and archival"; # Added 2025-04-16
+   licensor = throw "'licensor' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   lightdm_gtk_greeter = lightdm-gtk-greeter; # Added 2022-08-01
+@@ -2657,6 +2655,7 @@ mapAliases {
+   ### Y ###
+ 
+   yacc = throw "'yacc' has been renamed to/replaced by 'bison'"; # Converted to throw 2024-10-17
++  yaml-cpp_0_3 = throw "yaml-cpp_0_3 has been removed, as it was unused"; # Added 2025-09-16
+   yesplaymusic = throw "YesPlayMusic has been removed as it was broken, unmaintained, and used deprecated Node and Electron versions"; # Added 2024-12-13
+   yafaray-core = libyafaray; # Added 2022-09-23
+   yandex-browser = throw "'yandex-browser' has been removed, as it was broken and unmaintained"; # Added 2025-04-17
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e1e0bed5e8a7..158a68831710 100644
+index 158a68831710..d427348761af 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8639,8 +8639,6 @@ with pkgs;
-     utils = true;
-   };
+@@ -8327,8 +8327,6 @@ with pkgs;
  
--  proj = callPackage ../development/libraries/proj { };
+   yaml-cpp = callPackage ../development/libraries/yaml-cpp { };
+ 
+-  yaml-cpp_0_3 = callPackage ../development/libraries/yaml-cpp/0.3.0.nix { };
 -
-   prospector = callPackage ../development/tools/prospector { };
- 
-   protobuf = protobuf_32;
+   liquid-dsp = callPackage ../development/libraries/liquid-dsp {
+     inherit (darwin) autoSignDarwinBinariesHook;
+   };
