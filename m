@@ -1,70 +1,229 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] proj_7: drop
-Date: Tue, 16 Sep 2025 03:17:36 +0000
-Message-ID: <443325.patch.61b477f6726e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] proj: move to `by-name`
+Date: Tue, 16 Sep 2025 03:17:37 +0000
+Message-ID: <443325.patch.5fc1d4322e3e@nixpkgs.nixlore.dev>
 In-Reply-To: <443325@nixpkgs.nixlore.dev>
 References: <443325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443325/commits/61b477f6726e915b19b33e445d20f33ff8a2b743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443325/commits/5fc1d4322e3ea2374c0a9e3e04aee33af2c7fdf2
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/proj/7.nix         | 76 -------------------
- .../libraries/proj/tests-sqlite-3.39.patch    | 13 ----
- pkgs/top-level/aliases.nix                    |  1 +
+ .../only-add-curl-for-static-builds.patch     | 37 ++++++++
+ pkgs/by-name/pr/proj/package.nix              | 93 +++++++++++++++++++
+ pkgs/by-name/pr/proj/tests.nix                | 10 ++
+ pkgs/development/libraries/proj/default.nix   | 93 -------------------
+ .../only-add-curl-for-static-builds.patch     | 37 --------
+ pkgs/development/libraries/proj/tests.nix     | 10 --
  pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 1 insertion(+), 91 deletions(-)
- delete mode 100644 pkgs/development/libraries/proj/7.nix
- delete mode 100644 pkgs/development/libraries/proj/tests-sqlite-3.39.patch
+ 7 files changed, 140 insertions(+), 142 deletions(-)
+ create mode 100644 pkgs/by-name/pr/proj/only-add-curl-for-static-builds.patch
+ create mode 100644 pkgs/by-name/pr/proj/package.nix
+ create mode 100644 pkgs/by-name/pr/proj/tests.nix
+ delete mode 100644 pkgs/development/libraries/proj/default.nix
+ delete mode 100644 pkgs/development/libraries/proj/only-add-curl-for-static-builds.patch
+ delete mode 100644 pkgs/development/libraries/proj/tests.nix
 
-diff --git a/pkgs/development/libraries/proj/7.nix b/pkgs/development/libraries/proj/7.nix
+diff --git a/pkgs/by-name/pr/proj/only-add-curl-for-static-builds.patch b/pkgs/by-name/pr/proj/only-add-curl-for-static-builds.patch
+new file mode 100644
+index 000000000000..394476787a91
+--- /dev/null
++++ b/pkgs/by-name/pr/proj/only-add-curl-for-static-builds.patch
+@@ -0,0 +1,37 @@
++From 54b1dbc550b3daa2a7834a9bfd73a0c2f8aeba6a Mon Sep 17 00:00:00 2001
++From: Even Rouault <even.rouault@spatialys.com>
++Date: Tue, 5 Jul 2022 19:40:53 +0200
++Subject: [PATCH] proj-config.cmake generation: only add find_dependency(CURL)
++ for static builds
++
++---
++ cmake/project-config.cmake.in | 12 ++++++++----
++ 1 file changed, 8 insertions(+), 4 deletions(-)
++
++diff --git a/cmake/project-config.cmake.in b/cmake/project-config.cmake.in
++index 3f359668..db886396 100644
++--- a/cmake/project-config.cmake.in
+++++ b/cmake/project-config.cmake.in
++@@ -19,11 +19,15 @@ include(CMakeFindDependencyMacro)
++ # Cf https://gitlab.kitware.com/cmake/cmake/-/issues/17612
++ cmake_policy(PUSH)
++ cmake_policy(SET CMP0012 NEW)
++-if("@ENABLE_TIFF@")
++-    set(PROJ_CONFIG_FIND_TIFF_DEP ON)
+++if(NOT "@BUILD_SHARED_LIBS@")
+++    if("@ENABLE_TIFF@")
+++        set(PROJ_CONFIG_FIND_TIFF_DEP ON)
+++    endif()
++ endif()
++-if("@CURL_ENABLED@")
++-    set(PROJ_CONFIG_FIND_CURL_DEP ON)
+++if(NOT "@BUILD_SHARED_LIBS@")
+++    if("@CURL_ENABLED@")
+++        set(PROJ_CONFIG_FIND_CURL_DEP ON)
+++    endif()
++ endif()
++ cmake_policy(POP)
++ 
++-- 
++2.41.0
++
+diff --git a/pkgs/by-name/pr/proj/package.nix b/pkgs/by-name/pr/proj/package.nix
+new file mode 100644
+index 000000000000..be79b8659203
+--- /dev/null
++++ b/pkgs/by-name/pr/proj/package.nix
+@@ -0,0 +1,93 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  buildPackages,
++  callPackage,
++  sqlite,
++  libtiff,
++  curl,
++  gtest,
++  nlohmann_json,
++  python3,
++  cacert,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "proj";
++  version = "9.6.1";
++
++  src = fetchFromGitHub {
++    owner = "OSGeo";
++    repo = "PROJ";
++    rev = finalAttrs.version;
++    hash = "sha256-81wrwBB11SKhq2dTBrvbuUd97iYkTYYrYyKpk2IlHAA=";
++  };
++
++  patches = [
++    # https://github.com/OSGeo/PROJ/pull/3252
++    ./only-add-curl-for-static-builds.patch
++  ];
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    sqlite
++    libtiff
++    curl
++    nlohmann_json
++  ];
++
++  nativeCheckInputs = [
++    cacert
++    gtest
++  ];
++
++  cmakeFlags = [
++    "-DUSE_EXTERNAL_GTEST=ON"
++    "-DRUN_NETWORK_DEPENDENT_TESTS=OFF"
++    "-DNLOHMANN_JSON_ORIGIN=external"
++    "-DEXE_SQLITE3=${buildPackages.sqlite}/bin/sqlite3"
++  ];
++  CXXFLAGS = [
++    # GCC 13: error: 'int64_t' in namespace 'std' does not name a type
++    "-include cstdint"
++  ];
++
++  preCheck =
++    let
++      libPathEnvVar = if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
++    in
++    ''
++      export HOME=$TMPDIR
++      export TMP=$TMPDIR
++      export ${libPathEnvVar}=$PWD/lib
++    '';
++
++  doCheck = true;
++
++  passthru.tests = {
++    python = python3.pkgs.pyproj;
++    proj = callPackage ./tests.nix { proj = finalAttrs.finalPackage; };
++  };
++
++  meta = with lib; {
++    changelog = "https://github.com/OSGeo/PROJ/blob/${finalAttrs.src.rev}/NEWS.md";
++    description = "Cartographic Projections Library";
++    homepage = "https://proj.org/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++    teams = [ teams.geospatial ];
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/by-name/pr/proj/tests.nix b/pkgs/by-name/pr/proj/tests.nix
+new file mode 100644
+index 000000000000..93ec7e17a72b
+--- /dev/null
++++ b/pkgs/by-name/pr/proj/tests.nix
+@@ -0,0 +1,10 @@
++{ runCommand, proj }:
++
++let
++  inherit (proj) pname;
++in
++runCommand "${pname}-tests" { meta.timeout = 60; } ''
++  ${proj}/bin/projinfo EPSG:4326 \
++    | grep '+proj=longlat +datum=WGS84 +no_defs +type=crs'
++  touch $out
++''
+diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
 deleted file mode 100644
-index 58b54feee0bf..000000000000
---- a/pkgs/development/libraries/proj/7.nix
+index be79b8659203..000000000000
+--- a/pkgs/development/libraries/proj/default.nix
 +++ /dev/null
-@@ -1,76 +0,0 @@
+@@ -1,93 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
 -  cmake,
 -  pkg-config,
+-  buildPackages,
+-  callPackage,
 -  sqlite,
 -  libtiff,
 -  curl,
 -  gtest,
--  fetchpatch,
+-  nlohmann_json,
+-  python3,
+-  cacert,
 -}:
 -
--stdenv.mkDerivation rec {
+-stdenv.mkDerivation (finalAttrs: {
 -  pname = "proj";
--  version = "7.2.1";
+-  version = "9.6.1";
 -
 -  src = fetchFromGitHub {
 -    owner = "OSGeo";
 -    repo = "PROJ";
--    rev = version;
--    sha256 = "0mymvfvs8xggl4axvlj7kc1ksd9g94kaz6w1vdv0x2y5mqk93gx9";
+-    rev = finalAttrs.version;
+-    hash = "sha256-81wrwBB11SKhq2dTBrvbuUd97iYkTYYrYyKpk2IlHAA=";
 -  };
 -
 -  patches = [
--    (fetchpatch {
--      # https://github.com/OSGeo/PROJ/issues/2557
--      name = "gie_self_tests-fail.diff"; # included in >= 8.0.1
--      url = "https://github.com/OSGeo/PROJ/commit/6f1a3c4648bf06862dca0b3725cbb3b7ee0284e3.diff";
--      sha256 = "0gapny0a9c3r0x9szjgn86sspjrrf4vwbija77b17w6ci5cq4pdf";
--    })
--    ./tests-sqlite-3.39.patch
+-    # https://github.com/OSGeo/PROJ/pull/3252
+-    ./only-add-curl-for-static-builds.patch
 -  ];
--
--  postPatch = lib.optionalString (version == "7.2.1") ''
--    substituteInPlace CMakeLists.txt \
--      --replace "MAJOR 7 MINOR 2 PATCH 0" "MAJOR 7 MINOR 2 PATCH 1"
--  '';
 -
 -  outputs = [
 -    "out"
@@ -80,69 +239,120 @@ index 58b54feee0bf..000000000000
 -    sqlite
 -    libtiff
 -    curl
+-    nlohmann_json
 -  ];
 -
--  nativeCheckInputs = [ gtest ];
+-  nativeCheckInputs = [
+-    cacert
+-    gtest
+-  ];
 -
 -  cmakeFlags = [
 -    "-DUSE_EXTERNAL_GTEST=ON"
+-    "-DRUN_NETWORK_DEPENDENT_TESTS=OFF"
+-    "-DNLOHMANN_JSON_ORIGIN=external"
+-    "-DEXE_SQLITE3=${buildPackages.sqlite}/bin/sqlite3"
 -  ];
 -  CXXFLAGS = [
 -    # GCC 13: error: 'int64_t' in namespace 'std' does not name a type
 -    "-include cstdint"
 -  ];
 -
+-  preCheck =
+-    let
+-      libPathEnvVar = if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
+-    in
+-    ''
+-      export HOME=$TMPDIR
+-      export TMP=$TMPDIR
+-      export ${libPathEnvVar}=$PWD/lib
+-    '';
+-
 -  doCheck = true;
 -
--  meta = with lib; {
--    broken = true; # undefined reference to `TIFFReadEncodedStrip'
--    description = "Cartographic Projections Library";
--    homepage = "https://proj4.org";
--    license = licenses.mit;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ dotlambda ];
+-  passthru.tests = {
+-    python = python3.pkgs.pyproj;
+-    proj = callPackage ./tests.nix { proj = finalAttrs.finalPackage; };
 -  };
--}
-diff --git a/pkgs/development/libraries/proj/tests-sqlite-3.39.patch b/pkgs/development/libraries/proj/tests-sqlite-3.39.patch
-deleted file mode 100644
-index 0654ff5eadb6..000000000000
---- a/pkgs/development/libraries/proj/tests-sqlite-3.39.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--Drop tests that time out with newest sqlite.
--https://github.com/OSGeo/PROJ/issues/3254
 -
----- a/test/cli/CMakeLists.txt
--+++ b/test/cli/CMakeLists.txt
--@@ -16 +15,0 @@
---proj_add_test_script_sh("testprojinfo" PROJINFO_BIN)
----- a/test/unit/CMakeLists.txt
--+++ b/test/unit/CMakeLists.txt
--@@ -144,3 +143,0 @@
---add_test(NAME proj_test_cpp_api COMMAND proj_test_cpp_api)
---set_property(TEST proj_test_cpp_api
---  PROPERTY ENVIRONMENT ${PROJ_TEST_ENVIRONMENT})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ebf5268a7f39..de21703fc4b1 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2069,6 +2069,7 @@ mapAliases {
-   private-gpt = throw "'private-gpt' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2025-07-28
-   probe-rs = probe-rs-tools; # Added 2024-05-23
-   probe-run = throw "probe-run is deprecated upstream.  Use probe-rs instead."; # Added 2024-05-23
-+  proj_7 = throw "proj_7 has been removed, as it was broken and unused"; # Added 2025-09-16
-   prometheus-dmarc-exporter = dmarc-metrics-exporter; # added 2022-05-31
-   prometheus-dovecot-exporter = dovecot_exporter; # Added 2024-06-10
-   prometheus-openldap-exporter = throw "'prometheus-openldap-exporter' has been removed from nixpkgs, as it was unmaintained"; # Added 2024-09-01
+-  meta = with lib; {
+-    changelog = "https://github.com/OSGeo/PROJ/blob/${finalAttrs.src.rev}/NEWS.md";
+-    description = "Cartographic Projections Library";
+-    homepage = "https://proj.org/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ dotlambda ];
+-    teams = [ teams.geospatial ];
+-    platforms = platforms.unix;
+-  };
+-})
+diff --git a/pkgs/development/libraries/proj/only-add-curl-for-static-builds.patch b/pkgs/development/libraries/proj/only-add-curl-for-static-builds.patch
+deleted file mode 100644
+index 394476787a91..000000000000
+--- a/pkgs/development/libraries/proj/only-add-curl-for-static-builds.patch
++++ /dev/null
+@@ -1,37 +0,0 @@
+-From 54b1dbc550b3daa2a7834a9bfd73a0c2f8aeba6a Mon Sep 17 00:00:00 2001
+-From: Even Rouault <even.rouault@spatialys.com>
+-Date: Tue, 5 Jul 2022 19:40:53 +0200
+-Subject: [PATCH] proj-config.cmake generation: only add find_dependency(CURL)
+- for static builds
+-
+----
+- cmake/project-config.cmake.in | 12 ++++++++----
+- 1 file changed, 8 insertions(+), 4 deletions(-)
+-
+-diff --git a/cmake/project-config.cmake.in b/cmake/project-config.cmake.in
+-index 3f359668..db886396 100644
+---- a/cmake/project-config.cmake.in
+-+++ b/cmake/project-config.cmake.in
+-@@ -19,11 +19,15 @@ include(CMakeFindDependencyMacro)
+- # Cf https://gitlab.kitware.com/cmake/cmake/-/issues/17612
+- cmake_policy(PUSH)
+- cmake_policy(SET CMP0012 NEW)
+--if("@ENABLE_TIFF@")
+--    set(PROJ_CONFIG_FIND_TIFF_DEP ON)
+-+if(NOT "@BUILD_SHARED_LIBS@")
+-+    if("@ENABLE_TIFF@")
+-+        set(PROJ_CONFIG_FIND_TIFF_DEP ON)
+-+    endif()
+- endif()
+--if("@CURL_ENABLED@")
+--    set(PROJ_CONFIG_FIND_CURL_DEP ON)
+-+if(NOT "@BUILD_SHARED_LIBS@")
+-+    if("@CURL_ENABLED@")
+-+        set(PROJ_CONFIG_FIND_CURL_DEP ON)
+-+    endif()
+- endif()
+- cmake_policy(POP)
+- 
+--- 
+-2.41.0
+-
+diff --git a/pkgs/development/libraries/proj/tests.nix b/pkgs/development/libraries/proj/tests.nix
+deleted file mode 100644
+index 93ec7e17a72b..000000000000
+--- a/pkgs/development/libraries/proj/tests.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{ runCommand, proj }:
+-
+-let
+-  inherit (proj) pname;
+-in
+-runCommand "${pname}-tests" { meta.timeout = 60; } ''
+-  ${proj}/bin/projinfo EPSG:4326 \
+-    | grep '+proj=longlat +datum=WGS84 +no_defs +type=crs'
+-  touch $out
+-''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e60748213ea..e1e0bed5e8a7 100644
+index e1e0bed5e8a7..158a68831710 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8641,8 +8641,6 @@ with pkgs;
+@@ -8639,8 +8639,6 @@ with pkgs;
+     utils = true;
+   };
  
-   proj = callPackage ../development/libraries/proj { };
- 
--  proj_7 = callPackage ../development/libraries/proj/7.nix { };
+-  proj = callPackage ../development/libraries/proj { };
 -
    prospector = callPackage ../development/tools/prospector { };
  
