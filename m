@@ -1,18 +1,27 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtk: 9.5.0 -> 9.5.1; vtkWithQt5: drop
-Date: Tue, 16 Sep 2025 16:45:33 +0000
-Message-ID: <440560.c3299570302@nixpkgs.nixlore.dev>
-In-Reply-To: <440560@nixpkgs.nixlore.dev>
-References: <440560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ostui: init at 1.0.4
+Date: Tue, 16 Sep 2025 18:59:51 +0000
+Message-ID: <440684.rc2353386115@nixpkgs.nixlore.dev>
+In-Reply-To: <440684.rc2347176539@nixpkgs.nixlore.dev>
+References: <440684@nixpkgs.nixlore.dev> <440684.rc2347176539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440560#issuecomment-3299570302
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#discussion_r2353386115
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @bcdarwin dipy failed after version upgrade 1.8.2 -> 1.9.0. 
-cc @fab expliot failed due to its overrided dependency python3Packages.cmd2 failed.
+> diff --git a/pkgs/by-name/os/ostui/package.nix b/pkgs/by-name/os/ostui/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    "-s"
+> +    "-w"
+> +    "-X main.Version=${finalAttrs.version}"
+> +  ];
+> +
+> +  env = {
+> +    CGO_ENABLED = "1";
+> +  };
 
-all failure are related to recent python bulk upgrade. safe to upgrade vtk.
+I've looked upstream, and indeed the checks are not that significant, and I think we can skip the check on Darwin. Perhaps in the future, it might somehow start working properly, but as of now, I think your approach is the most appropriated.
