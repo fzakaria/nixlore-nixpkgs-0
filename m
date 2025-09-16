@@ -1,19 +1,26 @@
-From: "dairyisscary" <dairyisscary@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 8.7.0 -> 8.10.0
-Date: Tue, 16 Sep 2025 16:47:41 +0000
-Message-ID: <442196.c3299576300@nixpkgs.nixlore.dev>
-In-Reply-To: <442196@nixpkgs.nixlore.dev>
-References: <442196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-required-mounts: support new versions of Nix
+Date: Tue, 16 Sep 2025 17:43:40 +0000
+Message-ID: <442389.rc2353217064@nixpkgs.nixlore.dev>
+In-Reply-To: <442389.rc2344460592@nixpkgs.nixlore.dev>
+References: <442389@nixpkgs.nixlore.dev> <442389.rc2344460592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442196#issuecomment-3299576300
-X-GitHub-Login: dairyisscary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442389#discussion_r2353217064
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you test your changes against #439761, because current calibre is unhappy about the piper-tts bump.
+> diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
+> @@ -61,11 +61,18 @@ def symlink_parents(p: Path) -> List[Path]:
+>      return out
+>  
+>  
+> -def get_strings(drv_env: dict, name: str) -> List[str]:
+> -    if "__json" in drv_env:
+> -        return list(json.loads(drv_env["__json"]).get(name, []))
+> +def get_required_system_features(parsed_drv: dict) -> List[str]:
+> +    drv_env = parsed_drv.get("env", {})
 
-Oh brilliant, @mweinelt! It seems the latest nixpkgs' version of `espeak-ng` works without the override I previously had. Maybe those patches applied there?
-
-And yes, I wasn't able to build `calibre` on master or this branch _without_ switching the `buildInputs` order of `piper-tts`. It appears patchshebangs was picking up the wrong python interpreter (from `piper-tts` instead of the desired `calibre` python package).
+Done in latest
