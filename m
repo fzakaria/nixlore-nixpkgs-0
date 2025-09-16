@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xdoctest: 1.2.0 -> 1.3.0
-Date: Tue, 16 Sep 2025 19:59:21 +0000
-Message-ID: <443553.patch.019e8d2d2474@nixpkgs.nixlore.dev>
-In-Reply-To: <443553@nixpkgs.nixlore.dev>
-References: <443553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nushell: init module
+Date: Tue, 16 Sep 2025 20:01:37 +0000
+Message-ID: <443544.c3300171772@nixpkgs.nixlore.dev>
+In-Reply-To: <443544@nixpkgs.nixlore.dev>
+References: <443544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443553/commits/019e8d2d2474096cde7e00949d2ac8af45b6121a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443544#issuecomment-3300171772
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xdoctest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> 1. The proper title would be `nixos/nushell: init module` (for both commit and PR)
+> 
+>     2. You also need to mention the module in NixOS release notes (in the same commit)
 
-diff --git a/pkgs/development/python-modules/xdoctest/default.nix b/pkgs/development/python-modules/xdoctest/default.nix
-index 4c22f44105a4..101b0376a41c 100644
---- a/pkgs/development/python-modules/xdoctest/default.nix
-+++ b/pkgs/development/python-modules/xdoctest/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "xdoctest";
--  version = "1.2.0";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Erotemic";
-     repo = "xdoctest";
-     tag = "v${version}";
--    hash = "sha256-1c3wnQ30J2OfnBffzGfPPt9St8VpLGmFGbifzbw+cOc=";
-+    hash = "sha256-kxisUcpfAxhB7wd2QLY5jkoUXXDYrkJx7bNB1wMVB30=";
-   };
- 
-   nativeBuildInputs = [
+Thanks. That's the first module I write and I've haven't found the corresponding entry for this in the manual
