@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qidi-studio-bin: init at 2.02.00.61
-Date: Tue, 16 Sep 2025 16:42:00 +0000
-Message-ID: <443439.c3299559652@nixpkgs.nixlore.dev>
-In-Reply-To: <443439@nixpkgs.nixlore.dev>
-References: <443439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm-oracle_25: 25-ea-36 -> 25
+Date: Tue, 16 Sep 2025 16:42:44 +0000
+Message-ID: <443470.merged.1758040964@nixpkgs.nixlore.dev>
+In-Reply-To: <443470@nixpkgs.nixlore.dev>
+References: <443470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443439#issuecomment-3299559652
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443470
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vice versa, maintainers before packages
+Merged into master as d08ac9ee72085a288460674d7bff3a09b37c9a80.
