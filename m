@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.125.1 -> 1.126.0
-Date: Tue, 16 Sep 2025 16:28:43 +0000
-Message-ID: <443189.merged.1758040123@nixpkgs.nixlore.dev>
-In-Reply-To: <443189@nixpkgs.nixlore.dev>
-References: <443189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_104: init at 0.2.104
+Date: Tue, 16 Sep 2025 17:00:08 +0000
+Message-ID: <443183.c3299614719@nixpkgs.nixlore.dev>
+In-Reply-To: <443183@nixpkgs.nixlore.dev>
+References: <443183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443189
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183#issuecomment-3299614719
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1a1d055da5c4581137d45a298feb8114810639a.
+I'd love to have someone from the greater Rust team in Nixpkgs review this.
