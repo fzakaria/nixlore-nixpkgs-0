@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team/bazel: add boltzmannrain
-Date: Tue, 16 Sep 2025 18:28:04 +0000
-Message-ID: <441549.merged.1758047284@nixpkgs.nixlore.dev>
-In-Reply-To: <441549@nixpkgs.nixlore.dev>
-References: <441549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.39.4 -> 4.39.8
+Date: Tue, 16 Sep 2025 19:18:36 +0000
+Message-ID: <441319.r3231353171@nixpkgs.nixlore.dev>
+In-Reply-To: <441319@nixpkgs.nixlore.dev>
+References: <441319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441549
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441319#pullrequestreview-3231353171
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d45fb7984602b9d90dc24ff791b8cca77928005.
+Approved.
+
+Seems like the problem with the incorrect hash on darwin (see #424767) has resolved itself: https://github.com/nicomem/nixpkgs-review-gha/actions/runs/17776059753 😃
+
+Reviewed-by: nicomem <nicomem@users.noreply.github.com>
