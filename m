@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "antoncuranz" <antoncuranz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] airwindows: 0-unstable-2025-08-24 -> 0-unstable-2025-09-20
-Date: Tue, 16 Sep 2025 16:53:22 +0000
-Message-ID: <443503.patch.059eeab822ff@nixpkgs.nixlore.dev>
-In-Reply-To: <443503@nixpkgs.nixlore.dev>
-References: <443503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] iterm2: 3.5.14 -> 3.6.0
+Date: Tue, 16 Sep 2025 16:53:47 +0000
+Message-ID: <443504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443503/commits/059eeab822fffb63958efd4970335f619261d460
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443504
+X-GitHub-Login: antoncuranz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ai/airwindows/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ai/airwindows/package.nix b/pkgs/by-name/ai/airwindows/package.nix
-index 5a762c1f3c30..4b318e98d64b 100644
---- a/pkgs/by-name/ai/airwindows/package.nix
-+++ b/pkgs/by-name/ai/airwindows/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation {
-   pname = "airwindows";
--  version = "0-unstable-2025-08-24";
-+  version = "0-unstable-2025-09-20";
- 
-   src = fetchFromGitHub {
-     owner = "airwindows";
-     repo = "airwindows";
--    rev = "05cb274c275139dc3fd12922b88fa0a101595d99";
--    hash = "sha256-MPGkB2WkP5wpAc1FFKY4+9Itj6JM76FoaDikxVeMGsQ=";
-+    rev = "3381f94bfef51551e3b060f45057ab613129fb35";
-+    hash = "sha256-6CUAAxuqfEMb4zhrkBLHccFfaSHhP/PTiBFJAZmFMnE=";
-   };
- 
-   # we patch helpers because honestly im spooked out by where those variables
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443504
+base-commit: afd41790bb0e0687ab52ddaba3f30e58069677a1
