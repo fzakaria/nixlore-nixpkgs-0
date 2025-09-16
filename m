@@ -1,39 +1,48 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.prompt-toolkit: 3.0.51 -> 3.0.52
-Date: Tue, 16 Sep 2025 23:40:12 +0000
-Message-ID: <443601.patch.48d7ac0d04e8@nixpkgs.nixlore.dev>
-In-Reply-To: <443601@nixpkgs.nixlore.dev>
-References: <443601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cinnamon, cjs: Backport fixes to support GLib 2.86.0 typelibs
+Date: Tue, 16 Sep 2025 23:42:00 +0000
+Message-ID: <443602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443601/commits/48d7ac0d04e893fd779d66a0a24b4c65eb598007
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443602
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/prompt-toolkit/python-prompt-toolkit/blob/3.0.52/CHANGELOG
----
- pkgs/development/python-modules/prompt-toolkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+cc https://github.com/NixOS/nixpkgs/pull/440720
 
-diff --git a/pkgs/development/python-modules/prompt-toolkit/default.nix b/pkgs/development/python-modules/prompt-toolkit/default.nix
-index 415d869aa48a..b88ff4b53bab 100644
---- a/pkgs/development/python-modules/prompt-toolkit/default.nix
-+++ b/pkgs/development/python-modules/prompt-toolkit/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "prompt-toolkit";
--  version = "3.0.51";
-+  version = "3.0.52";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "prompt_toolkit";
-     inherit version;
--    hash = "sha256-kxoWLjsn/JDIbxtIux+yxSjCdhR15XycBt4TMRx7VO0=";
-+    hash = "sha256-KM3hkpKcjnMh3oXeHdvnNvE3UUiwLy4X7dhABCsb6FU=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443602
+base-commit: e15f529969f55c3babb5073b8f56b2e6d4963174
