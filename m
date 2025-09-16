@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter335: fix android build
-Date: Tue, 16 Sep 2025 16:17:30 +0000
-Message-ID: <435027.merged.1758039450@nixpkgs.nixlore.dev>
-In-Reply-To: <435027@nixpkgs.nixlore.dev>
-References: <435027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: 7.5.3 -> 8.2.1
+Date: Tue, 16 Sep 2025 19:52:59 +0000
+Message-ID: <434597.c3300147252@nixpkgs.nixlore.dev>
+In-Reply-To: <434597@nixpkgs.nixlore.dev>
+References: <434597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435027
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434597#issuecomment-3300147252
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 895fd1610f626008860e3cbda3f227cc4caffc6b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2550
