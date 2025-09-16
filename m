@@ -1,46 +1,163 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] libmusicbrainz5: move to aliases
-Date: Tue, 16 Sep 2025 02:26:14 +0000
-Message-ID: <443319.patch.e5d6c617cf56@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] libmusicbrainz: move to `by-name`
+Date: Tue, 16 Sep 2025 02:26:15 +0000
+Message-ID: <443319.patch.443539a91c24@nixpkgs.nixlore.dev>
 In-Reply-To: <443319@nixpkgs.nixlore.dev>
 References: <443319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443319/commits/e5d6c617cf5673b6f66da328c46cde954047c672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443319/commits/443539a91c246cbbf76cca57fdbb9cbb20b78be6
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 4 +---
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libmusicbrainz/package.nix    | 58 +++++++++++++++++++
+ .../libraries/libmusicbrainz/5.x.nix          | 58 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 58 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/by-name/li/libmusicbrainz/package.nix
+ delete mode 100644 pkgs/development/libraries/libmusicbrainz/5.x.nix
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a4ccecbed5aa..15adefb7b937 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1315,6 +1315,7 @@ mapAliases {
-   liblastfm = throw "'liblastfm' has been renamed to/replaced by 'libsForQt5.liblastfm'"; # Converted to throw 2024-10-17
-   libmp3splt = throw "'libmp3splt' has been removed due to lack of maintenance upstream."; # Added 2025-05-17
-   libmusicbrainz3 = throw "libmusicbrainz3 has been removed as it was obsolete and unused"; # Added 2025-09-16
-+  libmusicbrainz5 = libmusicbrainz; # Added 2025-09-16
-   libmx = throw "'libmx' has been removed due to lack of maintenance upstream."; # Added 2024-12-04
-   liboop = throw "liboop has been removed as it is unmaintained upstream."; # Added 2024-08-14
-   libosmo-sccp = libosmo-sigtran; # Added 2024-12-20
+diff --git a/pkgs/by-name/li/libmusicbrainz/package.nix b/pkgs/by-name/li/libmusicbrainz/package.nix
+new file mode 100644
+index 000000000000..8b6a622965c8
+--- /dev/null
++++ b/pkgs/by-name/li/libmusicbrainz/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  neon,
++  libdiscid,
++  libxml2,
++  pkg-config,
++}:
++
++stdenv.mkDerivation rec {
++  version = "5.1.0";
++  pname = "libmusicbrainz";
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  buildInputs = [
++    neon
++    libdiscid
++    libxml2
++  ];
++
++  src = fetchFromGitHub {
++    owner = "metabrainz";
++    repo = "libmusicbrainz";
++    sha256 = "0ah9kaf3g3iv1cps2vs1hs33nfbjfx1xscpjgxr1cg28p4ri6jhq";
++    rev = "release-${version}";
++  };
++
++  patches = [
++    # Fix build with libxml2 2.12
++    (fetchpatch {
++      url = "https://github.com/metabrainz/libmusicbrainz/commit/9ba00067a15479a52262a5126bcb6889da5884b7.patch";
++      hash = "sha256-4VxTohLpjUNnNZGIoRpBjUz71mLP3blg4oFL7itnJnY=";
++    })
++    (fetchpatch {
++      url = "https://github.com/metabrainz/libmusicbrainz/commit/558c9ba0e6d702d5c877f75be98176f57abf1b02.patch";
++      hash = "sha256-hKYY4BJLh/Real3NugLwzc4gPBQ3NB/F63iI/aV8Wh8=";
++    })
++  ];
++
++  dontUseCmakeBuildDir = true;
++
++  meta = with lib; {
++    homepage = "http://musicbrainz.org/doc/libmusicbrainz";
++    description = "MusicBrainz Client Library (5.x version)";
++    longDescription = ''
++      The libmusicbrainz (also known as mb_client or MusicBrainz Client
++      Library) is a development library geared towards developers who wish to
++      add MusicBrainz lookup capabilities to their applications.'';
++    platforms = platforms.all;
++    license = licenses.lgpl21;
++  };
++}
+diff --git a/pkgs/development/libraries/libmusicbrainz/5.x.nix b/pkgs/development/libraries/libmusicbrainz/5.x.nix
+deleted file mode 100644
+index 8b6a622965c8..000000000000
+--- a/pkgs/development/libraries/libmusicbrainz/5.x.nix
++++ /dev/null
+@@ -1,58 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  cmake,
+-  neon,
+-  libdiscid,
+-  libxml2,
+-  pkg-config,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  version = "5.1.0";
+-  pname = "libmusicbrainz";
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-  buildInputs = [
+-    neon
+-    libdiscid
+-    libxml2
+-  ];
+-
+-  src = fetchFromGitHub {
+-    owner = "metabrainz";
+-    repo = "libmusicbrainz";
+-    sha256 = "0ah9kaf3g3iv1cps2vs1hs33nfbjfx1xscpjgxr1cg28p4ri6jhq";
+-    rev = "release-${version}";
+-  };
+-
+-  patches = [
+-    # Fix build with libxml2 2.12
+-    (fetchpatch {
+-      url = "https://github.com/metabrainz/libmusicbrainz/commit/9ba00067a15479a52262a5126bcb6889da5884b7.patch";
+-      hash = "sha256-4VxTohLpjUNnNZGIoRpBjUz71mLP3blg4oFL7itnJnY=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/metabrainz/libmusicbrainz/commit/558c9ba0e6d702d5c877f75be98176f57abf1b02.patch";
+-      hash = "sha256-hKYY4BJLh/Real3NugLwzc4gPBQ3NB/F63iI/aV8Wh8=";
+-    })
+-  ];
+-
+-  dontUseCmakeBuildDir = true;
+-
+-  meta = with lib; {
+-    homepage = "http://musicbrainz.org/doc/libmusicbrainz";
+-    description = "MusicBrainz Client Library (5.x version)";
+-    longDescription = ''
+-      The libmusicbrainz (also known as mb_client or MusicBrainz Client
+-      Library) is a development library geared towards developers who wish to
+-      add MusicBrainz lookup capabilities to their applications.'';
+-    platforms = platforms.all;
+-    license = licenses.lgpl21;
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03f04766c314..b4b71a3845d3 100644
+index b4b71a3845d3..857018200432 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8183,9 +8183,7 @@ with pkgs;
+@@ -8183,8 +8183,6 @@ with pkgs;
  
    libmicrohttpd = libmicrohttpd_1_0;
  
--  libmusicbrainz5 = callPackage ../development/libraries/libmusicbrainz/5.x.nix { };
+-  libmusicbrainz = callPackage ../development/libraries/libmusicbrainz/5.x.nix { };
 -
--  libmusicbrainz = libmusicbrainz5;
-+  libmusicbrainz = callPackage ../development/libraries/libmusicbrainz/5.x.nix { };
- 
    libosmscout = libsForQt5.callPackage ../development/libraries/libosmscout { };
  
+   libpeas = callPackage ../development/libraries/libpeas { };
