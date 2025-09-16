@@ -1,19 +1,21 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsigsegv: disable stackoverflow tests on x86_64-darwin
-Date: Tue, 16 Sep 2025 07:45:09 +0000
-Message-ID: <442969.rc2351279331@nixpkgs.nixlore.dev>
-In-Reply-To: <442969.rc2347658132@nixpkgs.nixlore.dev>
-References: <442969@nixpkgs.nixlore.dev> <442969.rc2347658132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] homepage-dashboard: add unixtools.ping to PATH
+Date: Tue, 16 Sep 2025 08:10:53 +0000
+Message-ID: <442572.c3296474431@nixpkgs.nixlore.dev>
+In-Reply-To: <442572@nixpkgs.nixlore.dev>
+References: <442572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442969#discussion_r2351279331
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442572#issuecomment-3296474431
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libsigsegv/package.nix b/pkgs/by-name/li/libsigsegv/package.nix
+@parthiv-krishna that would be great - I assume you know the process to add yourself as a maintainer? If not let me know and I'll help you and we can get it approved/merged.
 
-> As in: let’s not even bother with the `uname` stuff, just disable them.
+I'm not *out out*, so I will probably still be around to answer some questions, but I removed myself because I'm not using the package at the moment, and don't have regular access to a NixOS machine to test properly.
 
-My reasoning was to keep the checks for the vanishing number of people building libsigsegv on native x86... although I for one hope I won't have to build libsigsegv again.
+> Adding to the PATH via the package wrapper seems to work. I am guessing the preferred approach here will be to force-push a clean branch with just the commit editing the package?
+
+Yeh exactly that :-)
