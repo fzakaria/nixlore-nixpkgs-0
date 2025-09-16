@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixfmt:_1.0.0_=E2=86=92_1.0.1?=
-Date: Tue, 16 Sep 2025 21:49:12 +0000
-Message-ID: <443560.merged.1758059352@nixpkgs.nixlore.dev>
-In-Reply-To: <443560@nixpkgs.nixlore.dev>
-References: <443560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] authelia: 4.39.4 -> 4.39.8
+Date: Tue, 16 Sep 2025 21:49:52 +0000
+Message-ID: <443578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443560
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2f9f8e4df6b81b8b66b5b953dcf394f6211f9f0.
+Bot-based backport to `release-25.05`, triggered by a label in #441319.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443578
+base-commit: 4e5c11030abb793acf36e7fe9534bde3011997b5
