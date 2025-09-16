@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: 2025-09-09 -> 2025-09-15
-Date: Tue, 16 Sep 2025 19:45:30 +0000
-Message-ID: <443219.c3300126045@nixpkgs.nixlore.dev>
-In-Reply-To: <443219@nixpkgs.nixlore.dev>
-References: <443219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 346 -> 345.2
+Date: Tue, 16 Sep 2025 20:07:24 +0000
+Message-ID: <443109.c3300188091@nixpkgs.nixlore.dev>
+In-Reply-To: <443109@nixpkgs.nixlore.dev>
+References: <443109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443219#issuecomment-3300126045
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443109#issuecomment-3300188091
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What kind of merge conflicts? I think everything that touches hackage-packages.nix on master has a high chance of becoming a merge conflict anyway, not sure whether it would make a meaningful difference at this stage in the cycle.
+Downgrade.
