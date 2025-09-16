@@ -1,15 +1,31 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/image/repart: allow replacing `/nix/store`
-Date: Tue, 16 Sep 2025 07:15:11 +0000
-Message-ID: <443200.c3296128823@nixpkgs.nixlore.dev>
-In-Reply-To: <443200@nixpkgs.nixlore.dev>
-References: <443200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostty{,-bin}: 1.1.3 -> 1.2.0
+Date: Tue, 16 Sep 2025 07:29:45 +0000
+Message-ID: <443221.c3296233477@nixpkgs.nixlore.dev>
+In-Reply-To: <443221@nixpkgs.nixlore.dev>
+References: <443221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443200#issuecomment-3296128823
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443221#issuecomment-3296233477
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test appliance-repart-image appliance-repart-image-verity-store
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443221`
+Commit: `b3fd043d72839a569a085784e03e332fcd222358`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- ghostty
+- ghostty.man
+- ghostty.shell_integration
+- ghostty.terminfo
+- ghostty.vim
