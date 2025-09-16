@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-llms-ollama: 0.7.1 -> 0.7.3
-Date: Tue, 16 Sep 2025 23:15:53 +0000
-Message-ID: <443595.patch.daa4ad3f5f47@nixpkgs.nixlore.dev>
-In-Reply-To: <443595@nixpkgs.nixlore.dev>
-References: <443595@nixpkgs.nixlore.dev>
+Subject: godot-mono: should co-exist with godot package
+Date: Tue, 16 Sep 2025 23:21:45 +0000
+Message-ID: <443596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443595/commits/daa4ad3f5f47fe3bba85cedc8ac1668dade050c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443596
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-llms-ollama/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Should be possible to have both `godot` and `godot-mono` co-existing in the same system.
 
-diff --git a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
-index d21ff84b8267..8317d2893296 100644
---- a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
-+++ b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-llms-ollama";
--  version = "0.7.1";
-+  version = "0.7.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_llms_ollama";
-     inherit version;
--    hash = "sha256-GJtl6iXAPGYMEFuA27UQnE/qjaaPHpBZKuv9/d5wiSg=";
-+    hash = "sha256-Zkofjv6tyoKGyqL/lBimv662yExLsvm4IRzu2ewIPi4=";
-   };
- 
-   build-system = [ hatchling ];
+Attempting to install both packages yields:
+
+https://github.com/user-attachments/assets/cdfa0441-24a5-46a6-9c8b-c2f04834d650
+
+Godot-Maintainers: @shiryel @corngood
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/443596
