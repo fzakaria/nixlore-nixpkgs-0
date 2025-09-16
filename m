@@ -1,15 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "niklasthorild" <niklasthorild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turnon: 2.7.4 -> 2.9.3
-Date: Tue, 16 Sep 2025 16:35:00 +0000
-Message-ID: <443407.c3299536074@nixpkgs.nixlore.dev>
-In-Reply-To: <443407@nixpkgs.nixlore.dev>
-References: <443407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qidi-studio-bin: init at 2.02.00.61
+Date: Tue, 16 Sep 2025 16:37:25 +0000
+Message-ID: <443439.rc2353074277@nixpkgs.nixlore.dev>
+In-Reply-To: <443439.rc2353057949@nixpkgs.nixlore.dev>
+References: <443439@nixpkgs.nixlore.dev> <443439.rc2353057949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443407#issuecomment-3299536074
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443439#discussion_r2353074277
+X-GitHub-Login: niklasthorild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update your PR title, should be of `turnon: SUMMARY` format
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18361,6 +18361,13 @@
+> [...]
+>    };
+> +  niklasthorild = {
+> +    name = "Niklas Thorild";
+> +    email = "niklas@thorild.se";
+> +    github = "niklasthorild";
+> +    githubId = 224864856;
+> +    keys = [ { fingerprint = "D116 2896 7DD7 4341 DF3C  AB2D 285C 222F EC9C 0336"; } ];
+> +  };
+
+@acid-bong fixed now
