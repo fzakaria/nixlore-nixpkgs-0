@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnscontrol: 4.24.0 -> 4.25.0
-Date: Tue, 16 Sep 2025 12:32:10 +0000
-Message-ID: <443413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnscontrol: 4.24.0 -> 4.25.0
+Date: Tue, 16 Sep 2025 12:32:11 +0000
+Message-ID: <443413.patch.40e003d0623b@nixpkgs.nixlore.dev>
+In-Reply-To: <443413@nixpkgs.nixlore.dev>
+References: <443413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443413/commits/40e003d0623bb9e5b97e1740d9d28e6b3bbd455c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/StackExchange/dnscontrol/compare/v4.24.0...v4.25.0
 
 Changelog: https://github.com/StackExchange/dnscontrol/releases/tag/v4.25.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dn/dnscontrol/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443413
-base-commit: 0909fd8ca5de3dc5b10443035c79fb6a3eeeb021
+diff --git a/pkgs/by-name/dn/dnscontrol/package.nix b/pkgs/by-name/dn/dnscontrol/package.nix
+index 5acd2f141f8b..233d07edff16 100644
+--- a/pkgs/by-name/dn/dnscontrol/package.nix
++++ b/pkgs/by-name/dn/dnscontrol/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGo125Module rec {
+   pname = "dnscontrol";
+-  version = "4.24.0";
++  version = "4.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "StackExchange";
+     repo = "dnscontrol";
+     tag = "v${version}";
+-    hash = "sha256-DAH6XpRZz6KnkUYcQVWqLc3GP//dgojYH5AUvJ/X7v8=";
++    hash = "sha256-8VNo2IPchplTlI97BzsGcc6i0z7V79oHkSVtCLY8558=";
+   };
+ 
+-  vendorHash = "sha256-lY4E0ediBPsOXL/1KKu0QeYC0llswzYYV4JvtxMQ+PE=";
++  vendorHash = "sha256-Ob6TP81pnsX/uzEh0ekz+koVoC/tqC/3P4wAShnQOVc=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
