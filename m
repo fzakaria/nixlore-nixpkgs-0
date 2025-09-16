@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pypy: fix installPhase
-Date: Tue, 16 Sep 2025 15:11:47 +0000
-Message-ID: <442224.r3230485142@nixpkgs.nixlore.dev>
-In-Reply-To: <442224@nixpkgs.nixlore.dev>
-References: <442224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXpresent: 1.0.1 -> 1.0.2
+Date: Tue, 16 Sep 2025 15:37:13 +0000
+Message-ID: <442306.r3230594565@nixpkgs.nixlore.dev>
+In-Reply-To: <442306@nixpkgs.nixlore.dev>
+References: <442306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442224#pullrequestreview-3230485142
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442306#pullrequestreview-3230594565
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
