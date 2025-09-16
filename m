@@ -1,38 +1,20 @@
-From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alt-tab-macos: 7.27.0 -> 7.28.0
-Date: Tue, 16 Sep 2025 07:44:06 +0000
-Message-ID: <443358.patch.b573b2247dc6@nixpkgs.nixlore.dev>
-In-Reply-To: <443358@nixpkgs.nixlore.dev>
-References: <443358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-25.05] libapparmor: 4.1.1 -> 4.1.2
+Date: Tue, 16 Sep 2025 07:45:21 +0000
+Message-ID: <443359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443358/commits/b573b2247dc67843d430a4b57fb011ba0c2d6d02
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443359
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lwouis/alt-tab-macos/releases/tag/v7.28.0
-Diff: https://github.com/lwouis/alt-tab-macos/compare/v7.27.0...v7.28.0
----
- pkgs/by-name/al/alt-tab-macos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.05`, triggered by a label in #442481.
 
-diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
-index e802523417af..455e5aca54c7 100644
---- a/pkgs/by-name/al/alt-tab-macos/package.nix
-+++ b/pkgs/by-name/al/alt-tab-macos/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "alt-tab-macos";
--  version = "7.27.0";
-+  version = "7.28.0";
- 
-   src = fetchurl {
-     url = "https://github.com/lwouis/alt-tab-macos/releases/download/v${finalAttrs.version}/AltTab-${finalAttrs.version}.zip";
--    hash = "sha256-jjtgpfKzLj2cAUvpjlC9STmp8EN3y+rdQVKJvTHzoXM=";
-+    hash = "sha256-Wdn/NwVHePYyO9VGu8qXbzCFWXcX1jM9pN4p+BNOxsI=";
-   };
- 
-   sourceRoot = ".";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443359
+base-commit: e166d6fe71faecb378d3d7f463141a586d07f48e
