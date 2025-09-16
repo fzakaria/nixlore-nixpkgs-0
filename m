@@ -1,59 +1,17 @@
-From: "usertam" <code@usertam.dev>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightway: 0-unstable-2025-09-04 -> 0-unstable-2025-09-19
-Date: Tue, 16 Sep 2025 17:51:23 +0000
-Message-ID: <443524.patch.1d57d3428515@nixpkgs.nixlore.dev>
-In-Reply-To: <443524@nixpkgs.nixlore.dev>
-References: <443524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aic8800: init at 4.0+git20250410.b99ca8b6-2
+Date: Tue, 16 Sep 2025 17:52:42 +0000
+Message-ID: <443520.c3299778735@nixpkgs.nixlore.dev>
+In-Reply-To: <443520@nixpkgs.nixlore.dev>
+References: <443520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443524/commits/1d57d34285150d3086f320476fe6a4a64475b5c2
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#issuecomment-3299778735
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also drop the debug flag and fix ARM builds.
----
- pkgs/by-name/li/lightway/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+> Is this supposed to be a kernel out-of-tree module or a standalone program/library?
 
-diff --git a/pkgs/by-name/li/lightway/package.nix b/pkgs/by-name/li/lightway/package.nix
-index 051d056855e6..0bf4c6a92840 100644
---- a/pkgs/by-name/li/lightway/package.nix
-+++ b/pkgs/by-name/li/lightway/package.nix
-@@ -10,17 +10,16 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "lightway";
--  version = "0-unstable-2025-09-04";
-+  version = "0-unstable-2025-09-19";
- 
-   src = fetchFromGitHub {
-     owner = "expressvpn";
-     repo = "lightway";
--    rev = "4eb836158607c83d47226703de5a043519586782";
--    hash = "sha256-sNhTdJTxNxHMVswyzizgBfGbmJhYmMZY/5nVD7ScLjM=";
-+    rev = "dac72eb8af0994de020d71d24114717ecfb9804d";
-+    hash = "sha256-oHxHJ4D/Xg/zAFiI0bMX3Dc05HXIjk+ZHuGY03cwY+c=";
-   };
- 
--  cargoHash = "sha256-3/6yEyGntyxxCqrMy2M9dtV2pWiD4M0Rtnb52I4n9nU=";
--  cargoDepsName = "lightway";
-+  cargoHash = "sha256-RFlac10XFJXT3Giayy31kZ3Nn1Q+YsPt/zCdkSV0Atk=";
- 
-   cargoBuildFlags = lib.cli.toGNUCommandLine { } {
-     package = [
-@@ -33,9 +32,10 @@ rustPlatform.buildRustPackage {
-     ];
-   };
- 
--  # Some tests rely on debug_assert! and fail in release.
--  # https://github.com/expressvpn/lightway/issues/274
--  checkType = "debug";
-+  # Enable ARM crypto extensions, overrides the default stdenv.hostPlatform.gcc.arch.
-+  env.NIX_CFLAGS_COMPILE =
-+    with stdenv.hostPlatform;
-+    lib.optionalString (isAarch && isLinux) "-march=${gcc.arch}+crypto";
- 
-   # For wolfSSL.
-   nativeBuildInputs = [
+kernel out-of-tree module
