@@ -1,24 +1,27 @@
-From: "Midar" <Midar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] objfw: 1.3.2 -> 1.4.1; add an option for ssl support; enable darwin
-Date: Tue, 16 Sep 2025 16:27:27 +0000
-Message-ID: <441043.rc2353048386@nixpkgs.nixlore.dev>
-In-Reply-To: <441043@nixpkgs.nixlore.dev>
-References: <441043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/irqbalance: add nixos test
+Date: Tue, 16 Sep 2025 17:14:28 +0000
+Message-ID: <440903.rc2353154518@nixpkgs.nixlore.dev>
+In-Reply-To: <440903.patch.4d63ee76205d@nixpkgs.nixlore.dev>
+References: <440903@nixpkgs.nixlore.dev> <440903.patch.4d63ee76205d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441043#discussion_r2353048386
-X-GitHub-Login: Midar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440903#discussion_r2353154518
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
-> @@ -25,7 +27,8 @@ clangStdenv.mkDerivation (finalAttrs: {
->      automake
->      autogen
->      autoconf
-> -  ];
-> +  ]
-> +  ++ lib.optional openSslSupport openssl;
+> diff --git a/nixos/tests/irqbalance.nix b/nixos/tests/irqbalance.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +        ""
+> +        "${lib.getExe config.services.irqbalance.package} --journal --debug"
+> +      ];
+> +    };
+> +
+> +  testScript = ''
+> +    machine.wait_for_unit("irqbalance.service")
+> +    machine.wait_until_succeeds("journalctl -u irqbalance.service --grep='Package 0'")
 
-There is also support for GnuTLS and MbedTLS, in case you want to support those, too.
+Is this the best match in the "successful" output we can get?
