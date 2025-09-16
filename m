@@ -1,23 +1,24 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: add xwayland-satellite option
-Date: Tue, 16 Sep 2025 03:44:41 +0000
-Message-ID: <442948.c3294753634@nixpkgs.nixlore.dev>
-In-Reply-To: <442948@nixpkgs.nixlore.dev>
-References: <442948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andcli: 2.4.0 -> 2.4.1
+Date: Tue, 16 Sep 2025 04:04:20 +0000
+Message-ID: <442747.c3294842329@nixpkgs.nixlore.dev>
+In-Reply-To: <442747@nixpkgs.nixlore.dev>
+References: <442747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442948#issuecomment-3294753634
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442747#issuecomment-3294842329
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this is most easily done by moving this addition into a separate file (like `programs/wayland/niri/xwayland-satellite.nix`)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-So I should create a new `niri` folder and migrate the current module to `niri/default.nix`?
-
-> this option should probably be enabled by default.
-
-I initially left this on by default, but the xwayland service in the module was disabled so I turned it off.
-
-https://github.com/NixOS/nixpkgs/blob/1543ecffbd1122d3e8e4b65d07c7451d2ca50166/nixos/modules/programs/wayland/niri.nix#L46
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-442747-to-release-25.05 origin/release-25.05
+cd .worktree/backport-442747-to-release-25.05
+git switch --create backport-442747-to-release-25.05
+git cherry-pick -x 7e53099454fec85d576b7259c4284eb737cbf0d8
+```
