@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nirius: init at 0.4.3
-Date: Mon, 15 Sep 2025 23:06:00 +0000
-Message-ID: <435170.c3294268482@nixpkgs.nixlore.dev>
-In-Reply-To: <435170@nixpkgs.nixlore.dev>
-References: <435170@nixpkgs.nixlore.dev>
+Subject: Re: RFD: `dontWrapPythonPrograms = true` for `buildPythonPackage` but not `buildPythonApplication` by default?
+Date: Tue, 16 Sep 2025 01:45:23 +0000
+Message-ID: <435069.c3294545874@nixpkgs.nixlore.dev>
+In-Reply-To: <435069@nixpkgs.nixlore.dev>
+References: <435069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435170#issuecomment-3294268482
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435069#issuecomment-3294545874
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5865
+I guess there are only a few pythonPackages need WrapPythonPrograms. python3Packages.build been one of them as we call {python3Packages.build}/bin/pyproject-build direclty in pypaBuildHook without having {python3Packages.build} in PYTHONPATH.
+PythonApplication converted from pythonPackage will need WrapPythonPrograms.
