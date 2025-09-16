@@ -1,55 +1,97 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.uradvd: init
-Date: Tue, 16 Sep 2025 10:34:16 +0000
-Message-ID: <443391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.uradvd: init
+Date: Tue, 16 Sep 2025 10:34:17 +0000
+Message-ID: <443391.patch.53d9020b84be@nixpkgs.nixlore.dev>
+In-Reply-To: <443391@nixpkgs.nixlore.dev>
+References: <443391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443391/commits/53d9020b84bee28185ed907684d0d98a277045e0
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 introduce a help text test and two launch tests, one successful, one not.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - ~Package update: when the change is major or breaking.~
-- NixOS Release Notes
-  - ~Module addition: when adding a new NixOS module.~
-  - ~Module update: when the change is significant.~
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/all-tests.nix          |  1 +
+ nixos/tests/uradvd.nix             | 33 ++++++++++++++++++++++++++++++
+ pkgs/by-name/ur/uradvd/package.nix |  8 ++++++++
+ 3 files changed, 42 insertions(+)
+ create mode 100644 nixos/tests/uradvd.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443391
-base-commit: dc48627a707e6e18bdb71c8ae8e0c7bf76b954bc
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 93243f29082a..43ba29077eed 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1545,6 +1545,7 @@ in
+   upnp.nftables = handleTest ./upnp.nix { useNftables = true; };
+   uptermd = runTest ./uptermd.nix;
+   uptime-kuma = runTest ./uptime-kuma.nix;
++  uradvd = runTest ./uradvd.nix;
+   urn-timer = runTest ./urn-timer.nix;
+   usbguard = runTest ./usbguard.nix;
+   user-activation-scripts = runTest ./user-activation-scripts.nix;
+diff --git a/nixos/tests/uradvd.nix b/nixos/tests/uradvd.nix
+new file mode 100644
+index 000000000000..73513a0c7961
+--- /dev/null
++++ b/nixos/tests/uradvd.nix
+@@ -0,0 +1,33 @@
++{ pkgs, ... }:
++{
++  name = "uradvd";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ aiyion ];
++  };
++
++  nodes.machine =
++    { config, pkgs, ... }:
++    {
++      environment.systemPackages = [ pkgs.uradvd ];
++    };
++
++  testScript = ''
++    machine.wait_for_unit("default.target")
++
++    with subtest("help text does not report unexpected features"):
++        expected_help_text = ("Usage: uradvd [-h] -i <interface> -a/-p <prefix> [ -a/-p <prefix> ... ]\n"
++                              "[ --default-lifetime <seconds> ] [ --rdnss <ip> ... ]\n"
++                              "[ --valid-lifetime <seconds> ] [ --preferred-lifetime <seconds> ]\n"
++                              "[ --max-router-adv-interval <seconds> ] [ --min-router-adv-interval <seconds> ]\n"
++                             )
++        print(expected_help_text)
++        actual_help_text = machine.succeed("uradvd -h 2>&1")
++        assert actual_help_text == expected_help_text
++
++    with subtest("uradvd fails without mandatory arguments"):
++        machine.fail("uradvd")
++
++    with subtest("uradvd launches"):
++        machine.succeed("uradvd -i eth1 -p 2001:db8:1::/64 >&2 &")
++  '';
++}
+diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
+index a1f22521d654..d4da0ba0901d 100644
+--- a/pkgs/by-name/ur/uradvd/package.nix
++++ b/pkgs/by-name/ur/uradvd/package.nix
+@@ -2,6 +2,8 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++
++  nixosTests,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -31,4 +33,10 @@ stdenv.mkDerivation {
+     maintainers = with lib.maintainers; [ aiyion ];
+     mainProgram = "uradvd";
+   };
++
++  passthru = {
++    tests = {
++      nixosTest = nixosTests.uradvd;
++    };
++  };
+ }
