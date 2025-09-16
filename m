@@ -1,27 +1,20 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm-oracle_25: 25-ea-36 -> 25
-Date: Tue, 16 Sep 2025 16:03:24 +0000
-Message-ID: <443470.c3299429418@nixpkgs.nixlore.dev>
-In-Reply-To: <443470@nixpkgs.nixlore.dev>
-References: <443470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] rspamd: add option to use hyperscan or vectorscan
+Date: Tue, 16 Sep 2025 16:03:28 +0000
+Message-ID: <443480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443470#issuecomment-3299429418
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443480
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #443372.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443470`
-Commit: `c55440b17bf89e4ca2f1b6a4dd683a291bf33573`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- graalvmPackages.graalvm-oracle_25
+GitHub: https://github.com/NixOS/nixpkgs/pull/443480
+base-commit: 8c7107b491900f14f4bd2b92c9ae03d26d9d64c4
