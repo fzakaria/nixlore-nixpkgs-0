@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyexploitdb: 0.2.97 -> 0.2.98
-Date: Tue, 16 Sep 2025 18:26:03 +0000
-Message-ID: <443490.c3299878710@nixpkgs.nixlore.dev>
-In-Reply-To: <443490@nixpkgs.nixlore.dev>
-References: <443490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.checkdmarc: 5.10.5 -> 5.10.8
+Date: Tue, 16 Sep 2025 18:27:14 +0000
+Message-ID: <443487.c3299881903@nixpkgs.nixlore.dev>
+In-Reply-To: <443487@nixpkgs.nixlore.dev>
+References: <443487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443490#issuecomment-3299878710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443487#issuecomment-3299881903
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 443490`
-Commit: `d1cd0afadc2baf086ff9dce4f863c3546399abad`
+Command: `nixpkgs-review pr 443487`
+Commit: `701010b622d05882d359655695801800a66c664f`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python312Packages.pyexploitdb
-- python312Packages.pyexploitdb.dist
-- python313Packages.pyexploitdb
-- python313Packages.pyexploitdb.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
