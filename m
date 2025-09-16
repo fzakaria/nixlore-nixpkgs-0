@@ -1,55 +1,60 @@
-From: "mksafavi" <mksafavi@gmail.com>
+From: "yankscally" <yankscally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turnon: 2.7.4 -> 2.9.3
-Date: Tue, 16 Sep 2025 12:04:57 +0000
-Message-ID: <443407.patch.c4184c3a521b@nixpkgs.nixlore.dev>
-In-Reply-To: <443407@nixpkgs.nixlore.dev>
-References: <443407@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_godot_4.4.1_=E2=86=92_4.5?=
+Date: Tue, 16 Sep 2025 12:06:21 +0000
+Message-ID: <443408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443407/commits/c4184c3a521b9ce1975b1874a35e686a108745a8
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443408
+X-GitHub-Login: yankscally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove Devel suffix from APPID and disabled dbusactivatable
----
- pkgs/by-name/tu/turnon/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/tu/turnon/package.nix b/pkgs/by-name/tu/turnon/package.nix
-index 69f4ee1e4974..1fa81fb30e80 100644
---- a/pkgs/by-name/tu/turnon/package.nix
-+++ b/pkgs/by-name/tu/turnon/package.nix
-@@ -14,7 +14,7 @@
- }:
- 
- let
--  version = "2.7.4";
-+  version = "2.9.3";
- in
- rustPlatform.buildRustPackage {
-   pname = "turnon";
-@@ -25,10 +25,10 @@ rustPlatform.buildRustPackage {
-     owner = "swsnr";
-     repo = "turnon";
-     rev = "v${version}";
--    hash = "sha256-RTLFajUMJHZoXKhy83G3c7a2fZ+P6CZXadFpbcPFLY8=";
-+    hash = "sha256-2dPvIuD7gVfhr/E5szJ5rqWL5yRJKZoj2lV+W9CyCjI=";
-   };
- 
--  cargoHash = "sha256-8vqsQPbl3c2++8T5bjDjAWzm00qSDogT1YaumOC7qzk=";
-+  cargoHash = "sha256-e0Hds/y3qh7Th+ZTqHIfVleh3vmDlKKJ5Bwt64g5c60=";
- 
-   doCheck = true;
- 
-@@ -59,7 +59,9 @@ rustPlatform.buildRustPackage {
-     substituteInPlace justfile \
-         --replace-fail "version := \`git describe\`" "version := \"${version}\"" \
-         --replace-fail "DESTPREFIX := '/app'" "DESTPREFIX := '$out'" \
-+        --replace-fail "APPID := 'de.swsnr.turnon.Devel'" "APPID := 'de.swsnr.turnon'" \
-         --replace-fail "just --list" "just compile" # Replacing the default recipe with the compile command as just-hook-buildPhase runs the default recipe to compile the package.
-+    substituteInPlace de.swsnr.turnon.desktop --replace-fail "DBusActivatable=true" "DBusActivatable=false"
-   '';
- 
-   postBuild = ''
+- Unstable (25.11)
+
+### Package name
+
+godot
+
+### Upstream version
+
+4.5
+
+### Nixpkgs version
+
+4.4.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@shiryel 
+@corngood 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/443408
