@@ -1,38 +1,44 @@
 From: "polyfloyd" <floyd@polyfloyd.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lief: 0.16.6 -> 0.17.0
-Date: Tue, 16 Sep 2025 15:27:39 +0000
-Message-ID: <443471.patch.f49c602fc3b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lief: Fix failing build
+Date: Tue, 16 Sep 2025 15:27:40 +0000
+Message-ID: <443471.patch.0898e7bc0d41@nixpkgs.nixlore.dev>
 In-Reply-To: <443471@nixpkgs.nixlore.dev>
 References: <443471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443471/commits/f49c602fc3b2e17df012260524fc0e00cde6eb40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443471/commits/0898e7bc0d416f2af0a55a089fcbba417c622309
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lief/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/lief/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/lief/package.nix b/pkgs/by-name/li/lief/package.nix
-index c01e98410526..dbee168fa05a 100644
+index dbee168fa05a..bb1cfa8adf7f 100644
 --- a/pkgs/by-name/li/lief/package.nix
 +++ b/pkgs/by-name/li/lief/package.nix
-@@ -17,13 +17,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lief";
--  version = "0.16.6";
-+  version = "0.17.0";
+@@ -47,7 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
+     scikit-build-core
+   ];
  
-   src = fetchFromGitHub {
-     owner = "lief-project";
-     repo = "LIEF";
-     tag = finalAttrs.version;
--    hash = "sha256-SvwFyhIBuG0u5rE7+1OaO7VZu4/X4jVI6oFOm5+yCd8=";
-+    hash = "sha256-icwRW9iY/MiG/x3VHqRfAU2Yk4q2hXLJsfN5Lwx37gw=";
-   };
+-  cmakeFlags = [ (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic)) ];
++  cmakeFlags = [
++    (lib.cmakeBool "LIEF_PYTHON_API" true)
++    (lib.cmakeBool "LIEF_EXAMPLES" false)
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++  ];
  
-   outputs = [
+   postBuild = ''
+     pushd ../api/python
+@@ -61,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
+     popd
+   '';
+ 
++  pythonImportsCheck = [ "lief" ];
++
+   meta = with lib; {
+     description = "Library to Instrument Executable Formats";
+     homepage = "https://lief.quarkslab.com/";
