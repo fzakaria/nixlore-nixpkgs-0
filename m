@@ -1,31 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioridwell: 2024.01.0 -> 2025.09.0
-Date: Tue, 16 Sep 2025 18:48:57 +0000
-Message-ID: <443537.c3299947356@nixpkgs.nixlore.dev>
-In-Reply-To: <443537@nixpkgs.nixlore.dev>
-References: <443537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot: 4.4.1-stable -> 4.5-stable
+Date: Tue, 16 Sep 2025 18:50:25 +0000
+Message-ID: <443435.rc2353365072@nixpkgs.nixlore.dev>
+In-Reply-To: <443435.patch.fd5fbeb2cb46@nixpkgs.nixlore.dev>
+References: <443435@nixpkgs.nixlore.dev> <443435.patch.fd5fbeb2cb46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443537#issuecomment-3299947356
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443435#discussion_r2353365072
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+> @@ -59,7 +59,8 @@ rec {
+>  
+>    godotPackages_4_3 = mkGodotPackages "4.3";
+>    godotPackages_4_4 = mkGodotPackages "4.4";
+> -  godotPackages_4 = godotPackages_4_4;
+> +  godotPackages_4_5 = mkGodotPackages "4.5";
+> +  godotPackages_4 = godotPackages_4_5;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443537`
-Commit: `b72bc569d53e0b3e9d948f600190f4c1dc0148e4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.ridwell
-- python312Packages.aioridwell
-- python312Packages.aioridwell.dist
-- python313Packages.aioridwell
-- python313Packages.aioridwell.dist
+If we decide to backport this, we'd probably want to keep _4 pointing to _4_4.  Perhaps it's worth making this a separate commit, so the breaking and non-breaking changes are separate?
