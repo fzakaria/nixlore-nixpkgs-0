@@ -1,45 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nss_3_115: init at 3.115.1
-Date: Tue, 16 Sep 2025 15:23:07 +0000
-Message-ID: <443469.patch.b400ff0bb7b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Reapply "nss_latest: 3.115.1 -> 3.116"
+Date: Tue, 16 Sep 2025 15:23:08 +0000
+Message-ID: <443469.patch.0c97b7bcf544@nixpkgs.nixlore.dev>
 In-Reply-To: <443469@nixpkgs.nixlore.dev>
 References: <443469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443469/commits/b400ff0bb7b407d137c0697d8b48a3dd89cb8691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443469/commits/0c97b7bcf5449907cd2874aa206f17046380f1f9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for Firefox 143.
+This reverts commit 92a54ec20a7b5eb2021fb7c0ef90900ea40f842e.
 ---
- pkgs/development/libraries/nss/3_115.nix | 6 ++++++
- pkgs/top-level/all-packages.nix          | 1 +
- 2 files changed, 7 insertions(+)
- create mode 100644 pkgs/development/libraries/nss/3_115.nix
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/3_115.nix b/pkgs/development/libraries/nss/3_115.nix
-new file mode 100644
-index 000000000000..7436aee6c513
---- /dev/null
-+++ b/pkgs/development/libraries/nss/3_115.nix
-@@ -0,0 +1,6 @@
-+import ./generic.nix {
-+  version = "3.115.1";
-+  hash = "sha256-SuXNqRW0lBPioYxmoGa3ZbfxC7ud6TW3xVpakVwtm14=";
-+  filename = "3_115.nix";
-+  versionRegex = "NSS_(3)_(115)(?:_(\\d+))?_RTM";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 535e0930689e..025335a43164 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8466,6 +8466,7 @@ with pkgs;
-   };
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 85caeb11d41c..ce7f34a1a542 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,8 +5,8 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
  
-   nss_latest = callPackage ../development/libraries/nss/latest.nix { };
-+  nss_3_115 = callPackage ../development/libraries/nss/3_115.nix { };
-   nss_3_114 = callPackage ../development/libraries/nss/3_114.nix { };
-   nss_esr = callPackage ../development/libraries/nss/esr.nix { };
-   nss = nss_esr;
+ import ./generic.nix {
+-  version = "3.115.1";
+-  hash = "sha256-SuXNqRW0lBPioYxmoGa3ZbfxC7ud6TW3xVpakVwtm14=";
++  version = "3.116";
++  hash = "sha256-df/xzelMk6IvcmZvzc69WhEaO3SQzSfEy0xXKhSo/Nk=";
+   filename = "latest.nix";
+   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
+ }
