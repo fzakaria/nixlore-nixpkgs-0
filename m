@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charset-normalizer: fix build with pypy
-Date: Tue, 16 Sep 2025 15:13:09 +0000
-Message-ID: <435696.closed.1758035589@nixpkgs.nixlore.dev>
-In-Reply-To: <435696@nixpkgs.nixlore.dev>
-References: <435696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] curl: enable HTTP/3 support by default
+Date: Tue, 16 Sep 2025 18:48:41 +0000
+Message-ID: <435914.c3299946679@nixpkgs.nixlore.dev>
+In-Reply-To: <435914@nixpkgs.nixlore.dev>
+References: <435914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435696
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435914#issuecomment-3299946679
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+ngtcp2 + OpenSSL seems to be still marked as experimental, not sure if we actually want to ship this then
+https://github.com/ngtcp2/ngtcp2/blob/2334b653df8a8ec9bafe6a1f2bf3ed30db6e9ef1/README.rst?plain=1#L69
