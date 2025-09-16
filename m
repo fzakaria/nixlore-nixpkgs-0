@@ -1,27 +1,22 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: build from source at 17.5.1
-Date: Tue, 16 Sep 2025 03:55:28 +0000
-Message-ID: <441012.rc2350659815@nixpkgs.nixlore.dev>
-In-Reply-To: <441012.rc2336610950@nixpkgs.nixlore.dev>
-References: <441012@nixpkgs.nixlore.dev> <441012.rc2336610950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: init at 4.91.0
+Date: Tue, 16 Sep 2025 07:58:27 +0000
+Message-ID: <440997.rc2351327817@nixpkgs.nixlore.dev>
+In-Reply-To: <440997.rc2347609969@nixpkgs.nixlore.dev>
+References: <440997@nixpkgs.nixlore.dev> <440997.rc2347609969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441012#discussion_r2350659815
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440997#discussion_r2351327817
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix b/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  pnpm,
-> +  nodejs,
-> +  vscode-utils,
-> +  nix-update-script,
-> +}:
-> +
-> +let
-> +  vscode-src = fetchFromGitHub {
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -2771,6 +2771,8 @@ let
+>            };
+>          };
+>  
+> +      kilocode.Kilo-Code = callPackage ./kilocode.Kilo-Code { };
 
-No, it not include vscode github src, also.
+The current documentation requires lowercase. https://github.com/NixOS/nixpkgs/blob/64334fda8d632bec7c80c9bef668ad9633a8dd64/pkgs/applications/editors/vscode/extensions/README.md?plain=1#L5
