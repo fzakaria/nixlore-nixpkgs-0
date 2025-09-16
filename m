@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "smelc" <smelc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dart.objectbox_flutter_libs: mark as unfree, move to bluebubbles
-Date: Tue, 16 Sep 2025 08:36:41 +0000
-Message-ID: <442299.r3228399803@nixpkgs.nixlore.dev>
-In-Reply-To: <442299@nixpkgs.nixlore.dev>
-References: <442299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-git: add --no-add-path argument
+Date: Tue, 16 Sep 2025 08:48:27 +0000
+Message-ID: <442337.c3296703392@nixpkgs.nixlore.dev>
+In-Reply-To: <442337@nixpkgs.nixlore.dev>
+References: <442337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442299#pullrequestreview-3228399803
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442337#issuecomment-3296703392
+X-GitHub-Login: smelc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Thanks @philiptaron for having taken a look :slightly_smiling_face:
