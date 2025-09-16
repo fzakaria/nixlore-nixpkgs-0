@@ -1,41 +1,26 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 6442 -> 6479
-Date: Tue, 16 Sep 2025 01:26:57 +0000
-Message-ID: <443311.patch.65b0da63a357@nixpkgs.nixlore.dev>
-In-Reply-To: <443311@nixpkgs.nixlore.dev>
-References: <443311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Firefox: 142.1.0 -> 143.0; 140.2.0esr -> 140.3.0esr
+Date: Tue, 16 Sep 2025 01:30:00 +0000
+Message-ID: <443288.c3294522617@nixpkgs.nixlore.dev>
+In-Reply-To: <443288@nixpkgs.nixlore.dev>
+References: <443288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443311/commits/65b0da63a357fbf03de75f2dc1e0e6298f836d66
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443288#issuecomment-3294522617
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes fix for v_dot2_f32_f16 being used on ISAs without that instruction.
+```
+firefox-unwrapped-aarch64-darwin>  0:20.36(B /nix/store/k385hp16fsc8llfacr3phmmwnlfymdrz-bash-5.3p3/bin/bash: line 1: /nix/store/gkiablz98g8k7azs59lpaqbriy64llil-wasm32-unknown-wasi-clang-wrapper-19.1.7/bin/wasm32-unknown-wasi-cc: No such file or directory(B(B
+firefox-unwrapped-aarch64-darwin>  0:20.36(B make[1]: *** [/private/tmp/nix-build-firefox-unwrapped-143.0.drv-0/firefox-143.0/config/rules.mk:586: wasm2c_sandbox_wrapper.wasm] Error 127(B(B
+firefox-unwrapped-aarch64-darwin>  0:20.36(B make[1]: *** Waiting for unfinished jobs....(B(B
+firefox-unwrapped-aarch64-darwin>  0:20.37(B /nix/store/k385hp16fsc8llfacr3phmmwnlfymdrz-bash-5.3p3/bin/bash: line 1: /nix/store/gkiablz98g8k7azs59lpaqbriy64llil-wasm32-unknown-wasi-clang-wrapper-19.1.7/bin/wasm32-unknown-wasi-c++: No such file or directory(B(B
+firefox-unwrapped-aarch64-darwin>  0:20.38(B make[1]: *** [/private/tmp/nix-build-firefox-unwrapped-143.0.drv-0/firefox-143.0/config/rules.mk:676: AAFilter.wasm] Error 127(B(B
+firefox-unwrapped-aarch64-darwin>  0:20.38(B make[1]: Leaving directory '/private/tmp/nix-build-firefox-unwrapped-143.0.drv-0/firefox-143.0/objdir/media/libsoundtouch/src'(B(B
+firefox-unwrapped-aarch64-darwin>  0:20.38(B make: *** [/private/tmp/nix-build-firefox-unwrapped-143.0.drv-0/firefox-143.0/config/recurse.mk:72: media/libsoundtouch/src/target-objects] Error 2(B(B
+firefox-unwrapped-aarch64-darwin>  0:20.38(B make: *** Waiting for unfinished jobs....(B(B
+```
 
-https://github.com/ggml-org/llama.cpp/pull/15927
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index c3ae8e1dc0c7..0b2f7c9b3a21 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -75,13 +75,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "6442";
-+  version = "6479";
- 
-   src = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-YNH7gvFtkHaZDnABg9pxJjnsASQfrRU4iqKqVa79MO8=";
-+    hash = "sha256-wgfYjG9m/ainCI85FlCb12Dz01R+pZfFeDX613M4xpQ=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+during installPhase, cc @booxter
