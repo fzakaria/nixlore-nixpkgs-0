@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-readers-llama-parse: 0.5.0 -> 0.5.1
-Date: Tue, 16 Sep 2025 18:54:24 +0000
-Message-ID: <443527.r3231279666@nixpkgs.nixlore.dev>
-In-Reply-To: <443527@nixpkgs.nixlore.dev>
-References: <443527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot: 4.4.1-stable -> 4.5-stable
+Date: Tue, 16 Sep 2025 18:55:54 +0000
+Message-ID: <443435.c3299967692@nixpkgs.nixlore.dev>
+In-Reply-To: <443435@nixpkgs.nixlore.dev>
+References: <443435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443527#pullrequestreview-3231279666
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443435#issuecomment-3299967692
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@corngood Thanks for the digging and upstream report, building fine now! I attributed you as co-author.
