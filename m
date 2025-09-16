@@ -1,17 +1,36 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reth: 1.6.0 -> 1.7.0
-Date: Tue, 16 Sep 2025 02:40:55 +0000
-Message-ID: <443215.r3226865923@nixpkgs.nixlore.dev>
-In-Reply-To: <443215@nixpkgs.nixlore.dev>
-References: <443215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyclone-scheme: 0.34.0 -> 0.36.0
+Date: Tue, 16 Sep 2025 03:03:50 +0000
+Message-ID: <443104.c3294671068@nixpkgs.nixlore.dev>
+In-Reply-To: <443104@nixpkgs.nixlore.dev>
+References: <443104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443215#pullrequestreview-3226865923
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443104#issuecomment-3294671068
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@justinethier I get a different tag each time:
 
-Reviewed-by: mitchmindtree <mitchmindtree@users.noreply.github.com>
+```
+       > Error: Invalid type: expected string, found :
+       > Cyc_display: bad tag x=95
+       > Error: Unable to compile library:
+       > (srfi 2)
+```
+
+```
+       > Error: Invalid type: expected string, found :
+       > Cyc_display: bad tag x=64
+       > Error: Unable to compile library:
+       > (scheme base)
+```
+
+```
+       > Error: Invalid type: expected string, found :
+       > Cyc_display: bad tag x=137
+       > Error: Unable to compile library:
+       > (scheme base)
+```
