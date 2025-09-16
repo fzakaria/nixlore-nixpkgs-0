@@ -1,13 +1,13 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ostui: init at 1.0.4
-Date: Tue, 16 Sep 2025 18:59:51 +0000
-Message-ID: <440684.rc2353386115@nixpkgs.nixlore.dev>
+Date: Tue, 16 Sep 2025 19:23:14 +0000
+Message-ID: <440684.rc2353438804@nixpkgs.nixlore.dev>
 In-Reply-To: <440684.rc2347176539@nixpkgs.nixlore.dev>
 References: <440684@nixpkgs.nixlore.dev> <440684.rc2347176539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#discussion_r2353386115
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#discussion_r2353438804
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    CGO_ENABLED = "1";
 > +  };
 
-I've looked upstream, and indeed the checks are not that significant, and I think we can skip the check on Darwin. Perhaps in the future, it might somehow start working properly, but as of now, I think your approach is the most appropriated.
+Thanks for taking the time to double check with upstream, @M0streng0, very much appreciated! Glad to hear you come to the same conclusion that tests on darwin can be skipped for the time being.
