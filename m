@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.sumologic: 3.1.4 -> 3.1.5
-Date: Tue, 16 Sep 2025 16:30:40 +0000
-Message-ID: <443498.patch.22ee61e9458e@nixpkgs.nixlore.dev>
-In-Reply-To: <443498@nixpkgs.nixlore.dev>
-References: <443498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qidi-studio-bin: init at 2.02.00.61
+Date: Tue, 16 Sep 2025 16:30:52 +0000
+Message-ID: <443439.rc2353057949@nixpkgs.nixlore.dev>
+In-Reply-To: <443439.patch.522768e1d01e@nixpkgs.nixlore.dev>
+References: <443439@nixpkgs.nixlore.dev> <443439.patch.522768e1d01e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443498/commits/22ee61e9458efb43500b5eab6ec8e8260eea129a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443439#discussion_r2353057949
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18361,6 +18361,13 @@
+> [...]
+>    };
+> +  niklasthorild = {
+> +    name = "Niklas Thorild";
+> +    email = "niklas@thorild.se";
+> +    github = "niklasthorild";
+> +    githubId = 224864856;
+> +    keys = [ { fingerprint = "D116 2896 7DD7 4341 DF3C  AB2D 285C 222F EC9C 0336"; } ];
+> +  };
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7e5806291d69..318267789bcf 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1309,11 +1309,11 @@
-     "vendorHash": "sha256-9M1DsE/FPQK8TG7xCJWbU3HAJCK3p/7lxdzjO1oAfWs="
-   },
-   "sumologic": {
--    "hash": "sha256-plDFznbeeDd33+YSJy2BIDB0hALcgqTE2NdacH4MALQ=",
-+    "hash": "sha256-JraaacNoZBWDcu2tAozVAfX8K2i3RBWAnBaXNkpAn9I=",
-     "homepage": "https://registry.terraform.io/providers/SumoLogic/sumologic",
-     "owner": "SumoLogic",
-     "repo": "terraform-provider-sumologic",
--    "rev": "v3.1.4",
-+    "rev": "v3.1.5",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-IR6KjFW5GbsOIm3EEFyx3ctwhbifZlcNaZeGhbeK/Wo="
-   },
+maintainer addition must be its own commit (within **this** PR! don't open a new one), that precedes the new content
