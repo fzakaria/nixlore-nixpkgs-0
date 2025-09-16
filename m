@@ -1,19 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocsp-server: 0.6.0 -> 0.6.1
-Date: Tue, 16 Sep 2025 11:13:19 +0000
-Message-ID: <443397.r3229326388@nixpkgs.nixlore.dev>
-In-Reply-To: <443397@nixpkgs.nixlore.dev>
-References: <443397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nss_latest: 3.115.1 -> 3.116"
+Date: Tue, 16 Sep 2025 11:13:22 +0000
+Message-ID: <443398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443397#pullrequestreview-3229326388
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443398
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#442992
 
-LGTM
+Too early for 143.
 
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443398
+base-commit: d2cf0423a3bba81927c0706cbedd206596f87488
