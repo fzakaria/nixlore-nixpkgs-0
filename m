@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watchlog: 1.248.0 -> 1.250.0
-Date: Tue, 16 Sep 2025 12:59:22 +0000
-Message-ID: <443422.patch.4e464488d16b@nixpkgs.nixlore.dev>
-In-Reply-To: <443422@nixpkgs.nixlore.dev>
-References: <443422@nixpkgs.nixlore.dev>
+Subject: Test `nixosTests.podman`: sleep: command not found
+Date: Tue, 16 Sep 2025 13:00:39 +0000
+Message-ID: <443423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443422/commits/4e464488d16b6aabbfc0a06b28d0b1ef4b8e5ff4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443423
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/watchlog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+When running the podman NixOS test (in a nixpkgs checkout on Arch), there is a moment where the console is spammed with
 
-diff --git a/pkgs/by-name/wa/watchlog/package.nix b/pkgs/by-name/wa/watchlog/package.nix
-index f10aeadc5b73..17d045889bb6 100644
---- a/pkgs/by-name/wa/watchlog/package.nix
-+++ b/pkgs/by-name/wa/watchlog/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "watchlog";
--  version = "1.248.0";
-+  version = "1.250.0";
- 
-   src = fetchFromGitLab {
-     owner = "kevincox";
-     repo = "watchlog";
-     rev = "v${version}";
--    hash = "sha256-zi1tfndcjDoAT5IPj1ydjqeQyKAocR0O/jLeZTZAfO0=";
-+    hash = "sha256-a8x1fEYuHZu2Z/CE835HEqkNr7Mtbdtuq1vDRKfEl5U=";
-   };
- 
--  cargoHash = "sha256-/yUXaHGnhx/eOeXmAhLg9zWWHOuLGqbBBLjAJsB6JZw=";
-+  cargoHash = "sha256-b+xuMUt9btrfKLUluxtSFXdFKtOHmKVV0m1fPM5cNRA=";
- 
-   meta = {
-     description = "Easier monitoring of live logs";
+```
+rootless # [  238.585160] sh[9615]: /bin/sh: line 1: sleep: command not found
+rootless # [  238.601674] sh[9616]: inactive
+rootless # [  238.605276] sh[9617]: /bin/sh: line 1: sleep: command not found
+rootless # [  238.624374] sh[9618]: inactive
+```
+
+ending in 
+```
+rootless # [  239.181392] systemd[892]: podman-user-wait-network-online.service: start operation timed out. Terminating.
+rootless # [  239.187556] systemd[892]: podman-user-wait-network-online.service: Main process exited, code=killed, status=15/TERM
+rootless # [  239.190816] systemd[892]: podman-user-wait-network-online.service: Failed with result 'timeout'.
+rootless # [  239.193556] systemd[892]: Failed to start Wait for system level network-online.target as user..
+```
+
+The test still succeeds, but it does not feel right. 
+
+It occurs in the last subtest at `rootless.systemctl("start quadlet", "alice")`
+
+I've attached a run log (occurence is right before the end): [test-run.txt](https://github.com/user-attachments/files/22363189/test-run.txt)
+
+Maintainer Ping: @saschagrunert @vdemeester
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/443423
