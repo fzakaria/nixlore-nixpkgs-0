@@ -1,32 +1,15 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: 4.3.1 -> 4.3.3
-Date: Tue, 16 Sep 2025 22:14:53 +0000
-Message-ID: <443575.c3300514846@nixpkgs.nixlore.dev>
-In-Reply-To: <443575@nixpkgs.nixlore.dev>
-References: <443575@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_nixfmt:_1.0.0_?= =?utf-8?q?=E2=86=92_1.0.1?=
+Date: Tue, 16 Sep 2025 22:15:20 +0000
+Message-ID: <443584.merged.1758060920@nixpkgs.nixlore.dev>
+In-Reply-To: <443584@nixpkgs.nixlore.dev>
+References: <443584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443575#issuecomment-3300514846
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443584
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443575 --package glances --package nixosTests.glances`
-Commit: `909d40d69e84e0019ae95f2eb6e7c14a4e0a1e25`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.glances
-
-  :white_check_mark: 2 packages built:
-
-- glances
-- glances.dist (glances.dist.dist)
+Merged into release-25.05 as 933514477ff88d14f914c9b7963cf39bec67c266.
