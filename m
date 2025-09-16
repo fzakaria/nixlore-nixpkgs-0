@@ -1,17 +1,24 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "S0AndS0" <S0AndS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: NVIDIA version 570.181
-Date: Tue, 16 Sep 2025 19:55:58 +0000
-Message-ID: <440006.c3300155121@nixpkgs.nixlore.dev>
+Date: Tue, 16 Sep 2025 19:56:49 +0000
+Message-ID: <440006.c3300157175@nixpkgs.nixlore.dev>
 In-Reply-To: <440006@nixpkgs.nixlore.dev>
 References: <440006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440006#issuecomment-3300155121
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440006#issuecomment-3300157175
+X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this related to #429624 or #438396 ?
+I wanna say "nope" because errors here are mostly due to upstream not providing downloads, where expected, and their mirror triggering SSL/EOL sorts of errors.
 
-I don't think so. Those issues occur after the driver has been downloaded and is being built whereas this issue is that the driver cannot be downloaded.
+And skimming the linked to issues it seems;
+
+- #429624 -- `nvidia/nv-dmabuf.c:844:9: error: implicit declaration of function 'dma_buf_attachment_is_dynamic'`
+- #438396 -- `nvidia/nv-bpmp.c:26:10` ... file not found
+
+> I.E. those issues seem build related not download related.
+
+...  Though I also wanna say "yep" because all three seem to stem from upstream Q/A being dubious x-)
