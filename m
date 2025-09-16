@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.4.3 -> 4.4.4
-Date: Tue, 16 Sep 2025 20:32:49 +0000
-Message-ID: <443430.merged.1758054769@nixpkgs.nixlore.dev>
-In-Reply-To: <443430@nixpkgs.nixlore.dev>
-References: <443430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass-summon-provider: 1.15.16 -> 1.15.17
+Date: Tue, 16 Sep 2025 20:33:59 +0000
+Message-ID: <443292.r3231611346@nixpkgs.nixlore.dev>
+In-Reply-To: <443292@nixpkgs.nixlore.dev>
+References: <443292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443430
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443292#pullrequestreview-3231611346
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c9d32ef4936a8b6d46a79db1478765df126e2ff.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
