@@ -1,15 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] firefox-{devedition,beta}-unwrapped: 143.0b9 -> 144.0b1
-Date: Tue, 16 Sep 2025 13:58:27 +0000
-Message-ID: <443412.c3298905336@nixpkgs.nixlore.dev>
-In-Reply-To: <443412@nixpkgs.nixlore.dev>
-References: <443412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] osquery: 5.18.1 -> 5.19.0
+Date: Tue, 16 Sep 2025 13:59:34 +0000
+Message-ID: <443443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443412#issuecomment-3298905336
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443443
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs #443267
+Bot-based backport to `release-25.05`, triggered by a label in #441899.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443443
+base-commit: f929b9baa4f6b07a47f1bc253c14b0b3d0b5e636
