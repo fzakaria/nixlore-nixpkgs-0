@@ -1,16 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.1.6 -> 0.2.1
-Date: Tue, 16 Sep 2025 20:11:27 +0000
-Message-ID: <443004.c3300202353@nixpkgs.nixlore.dev>
-In-Reply-To: <443004@nixpkgs.nixlore.dev>
-References: <443004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.uosc: 5.11.0 -> 5.12.0
+Date: Tue, 16 Sep 2025 20:15:50 +0000
+Message-ID: <443043.r3231556517@nixpkgs.nixlore.dev>
+In-Reply-To: <443043@nixpkgs.nixlore.dev>
+References: <443043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443004#issuecomment-3300202353
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443043#pullrequestreview-3231556517
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/c81f2741-bbd6-44a1-a1e1-371d7696ad50)
-Seems like some crate is missing somehow?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
