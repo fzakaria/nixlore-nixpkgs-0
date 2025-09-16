@@ -1,33 +1,27 @@
-From: "winston" <hey@winston.sh>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: fix pkgsStatic build
-Date: Tue, 16 Sep 2025 08:20:06 +0000
-Message-ID: <443365.patch.08ff59ae8495@nixpkgs.nixlore.dev>
-In-Reply-To: <443365@nixpkgs.nixlore.dev>
-References: <443365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-25.05] libapparmor: 4.1.1 -> 4.1.2
+Date: Tue, 16 Sep 2025 08:20:46 +0000
+Message-ID: <443359.c3296521823@nixpkgs.nixlore.dev>
+In-Reply-To: <443359@nixpkgs.nixlore.dev>
+References: <443359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443365/commits/08ff59ae8495c9b9a9fbd183ed47212db3d5a514
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443359#issuecomment-3296521823
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasmtime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index 3d3df1df4dc7..642159e10f6f 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -65,8 +65,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     in
-     ''
-       moveToOutput lib $dev
--      ${lib.optionalString (!enableShared) "rm $dev/lib/*.so{,.*}"}
--      ${lib.optionalString (!enableStatic) "rm $dev/lib/*.a"}
-+      ${lib.optionalString (!enableShared) "rm -f $dev/lib/*.so{,.*}"}
-+      ${lib.optionalString (!enableStatic) "rm -f $dev/lib/*.a"}
- 
-       # copy the build.rs generated c-api headers
-       # https://github.com/rust-lang/cargo/issues/9661
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443359 --package nixosTests.apparmor`
+Commit: `267181267994fd5d314a37a890b53a3a80adc475`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.apparmor
