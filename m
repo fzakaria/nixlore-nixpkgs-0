@@ -1,46 +1,20 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql_jdbc: add junixsocket-common and junixsocket-native-common
-Date: Tue, 16 Sep 2025 18:14:55 +0000
-Message-ID: <443533.patch.8e367abf6708@nixpkgs.nixlore.dev>
-In-Reply-To: <443533@nixpkgs.nixlore.dev>
-References: <443533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nix-required-mounts: support new versions of Nix
+Date: Tue, 16 Sep 2025 18:14:56 +0000
+Message-ID: <443534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443533/commits/8e367abf6708b1c8f8b7e616a98dc4853d36026d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443534
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This way, every Java package that uses postgresql_jdbc has automatically
-support for PostgreSQL connections via unix socket using the JDBC URI
-syntax as described in the junixsocket manual:
+Bot-based backport to `release-25.05`, triggered by a label in #442389.
 
-https://kohlschutter.github.io/junixsocket/dependency.html#postgresql
-(cherry picked from commit 0d3b03812107a63811d4aa4727982041b3440b06)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/po/postgresql_jdbc/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/po/postgresql_jdbc/package.nix b/pkgs/by-name/po/postgresql_jdbc/package.nix
-index 0e9e057be160..6377ee613150 100644
---- a/pkgs/by-name/po/postgresql_jdbc/package.nix
-+++ b/pkgs/by-name/po/postgresql_jdbc/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   stdenv,
-   fetchMavenArtifact,
-+  junixsocket-common,
-+  junixsocket-native-common,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -18,6 +20,8 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
-     install -m444 -D $src/share/java/*postgresql-${version}.jar $out/share/java/postgresql-jdbc.jar
-+    ln -s ${junixsocket-common}/share/java/* $out/share/java/
-+    ln -s ${junixsocket-native-common}/share/java/* $out/share/java/
-     runHook postInstall
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/443534
+base-commit: 8a6bc47bd07e71f873edc045ce26b2c67bd7b11e
