@@ -1,121 +1,92 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "alsvartr" <alsvartr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grooveauthor: init at 1.1.3
-Date: Tue, 16 Sep 2025 17:11:47 +0000
-Message-ID: <443511.patch.5ee7dca6a11a@nixpkgs.nixlore.dev>
-In-Reply-To: <443511@nixpkgs.nixlore.dev>
-References: <443511@nixpkgs.nixlore.dev>
+Subject: cifs-utils: can't mount as user with credentials
+Date: Tue, 16 Sep 2025 17:12:33 +0000
+Message-ID: <443512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443511/commits/5ee7dca6a11aa71cf4e26dc7f1c8462dda15aa3c
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443512
+X-GitHub-Login: alsvartr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/by-name/gr/grooveauthor/package.nix | 95 ++++++++++++++++++++++++
- 1 file changed, 95 insertions(+)
- create mode 100644 pkgs/by-name/gr/grooveauthor/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gr/grooveauthor/package.nix b/pkgs/by-name/gr/grooveauthor/package.nix
-new file mode 100644
-index 000000000000..261ac7b44723
---- /dev/null
-+++ b/pkgs/by-name/gr/grooveauthor/package.nix
-@@ -0,0 +1,95 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  autoPatchelfHook,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  wrapGAppsHook3,
-+  alsa-lib,
-+  dotnetCorePackages,
-+  gtk3,
-+  libGL,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "grooveauthor";
-+  version = "1.1.3";
-+
-+  src = fetchzip {
-+    url = "https://github.com/PerryAsleep/GrooveAuthor/releases/download/v${finalAttrs.version}/GrooveAuthor-v${finalAttrs.version}-linux-x64.tar.gz";
-+    hash = "sha256-XuELs7Sj/M32ros5clKxKuVo/CdCja39Lwc+zsFGvFU=";
-+    stripRoot = false;
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    copyDesktopItems
-+    wrapGAppsHook3
-+  ];
-+
-+  runtimeDependencies = [ gtk3 ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      desktopName = "GrooveAuthor";
-+      name = finalAttrs.pname;
-+      genericName = "Editor for StepMania";
-+      icon = "GrooveAuthor";
-+      exec = "GrooveAuthor";
-+      categories = [
-+        "AudioVideo"
-+        "AudioVideoEditing"
-+      ];
-+      keywords = [
-+        "GrooveAuthor"
-+        "StepMania"
-+        "ITG"
-+        "ITGmania"
-+        "DDR"
-+        "PIU"
-+        "Pump It Up"
-+        "Dance"
-+        "StepF2"
-+        "StepP1"
-+      ];
-+      prefersNonDefaultGPU = true;
-+      singleMainWindow = true;
-+      terminal = false;
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm444 grooveauthor/Icon.svg $out/share/icons/hicolor/scalable/apps/GrooveAuthor.svg
-+    mv grooveauthor $out/bin
-+    rm $out/bin/{GrooveAuthor.desktop,Icon.svg}
-+    runHook postInstall
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --set DOTNET_ROOT ${dotnetCorePackages.runtime_8_0}/share/dotnet
-+      --suffix LD_LIBRARY_PATH : "${
-+        lib.makeLibraryPath [
-+          alsa-lib
-+          libGL
-+        ]
-+      }"
-+    )
-+  '';
-+
-+  meta = {
-+    description = "GrooveAuthor is an editor for authoring StepMania charts";
-+    homepage = "https://github.com/PerryAsleep/GrooveAuthor";
-+    license = with lib.licenses; [
-+      mit
-+      mspl
-+    ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "GrooveAuthor";
-+  };
-+})
+- Stable (25.05)
+
+### Describe the bug
+
+Can't mount samba share as user with credentials:
+
+> fileSystems."/media/share" = {
+>     device = "//server/share";
+>     fsType = "cifs";
+>     options = let
+>       automount_opts = "user,rw,x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s";
+>       in ["${automount_opts},credentials=${/etc/nixos/credentials}"];
+>   };
+
+Output when mounting as user:
+> Unable to set current process capabilities: Operation not permitted
+> error 2 (No such file or directory) opening credential file /etc/nixos/credentials
+
+But mounting as root works fine.
+
+### Steps to reproduce
+
+1. write fileSystems block with samba share with credentials file
+2. run mount as user
+
+### Expected behaviour
+
+Successfully mounted as user
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.47-xanmod1, NixOS, 25.05 (Warbler), 25.05.20250914.9a09444`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(alsvartr): `""`
+ - channels(root): `"nixos-25.05, nixos-unstable"`
+ - nixpkgs: `/nix/store/805qxiz47zwd8hm35hbpk3ifr8slpj2r-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/443512
