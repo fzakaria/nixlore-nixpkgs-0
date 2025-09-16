@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libapparmor: 4.1.1 -> 4.1.2
-Date: Tue, 16 Sep 2025 07:45:22 +0000
-Message-ID: <442481.c3296325212@nixpkgs.nixlore.dev>
-In-Reply-To: <442481@nixpkgs.nixlore.dev>
-References: <442481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mctc-lib: fix openmp cores in checkPhase
+Date: Tue, 16 Sep 2025 08:22:18 +0000
+Message-ID: <442441.merged.1758010938@nixpkgs.nixlore.dev>
+In-Reply-To: <442441@nixpkgs.nixlore.dev>
+References: <442441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442481#issuecomment-3296325212
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442441
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #443359
+Merged into master as 10b2c7a3e366b24d28b7366ce6a5038b25eac5bc.
