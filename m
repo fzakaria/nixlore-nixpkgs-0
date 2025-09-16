@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicedb: 1.45.3 -> 1.45.4
-Date: Tue, 16 Sep 2025 19:18:11 +0000
-Message-ID: <443543.patch.8f59a36ec9c3@nixpkgs.nixlore.dev>
-In-Reply-To: <443543@nixpkgs.nixlore.dev>
-References: <443543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] various: refactor package definitions
+Date: Tue, 16 Sep 2025 19:19:21 +0000
+Message-ID: <443475.c3300037733@nixpkgs.nixlore.dev>
+In-Reply-To: <443475@nixpkgs.nixlore.dev>
+References: <443475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443543/commits/8f59a36ec9c327ccde2e6a2a4a171eec97f36df1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443475#issuecomment-3300037733
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spicedb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spicedb/package.nix b/pkgs/by-name/sp/spicedb/package.nix
-index b5d0a70eb1cb..501fb8e22c54 100644
---- a/pkgs/by-name/sp/spicedb/package.nix
-+++ b/pkgs/by-name/sp/spicedb/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "spicedb";
--  version = "1.45.3";
-+  version = "1.45.4";
- 
-   src = fetchFromGitHub {
-     owner = "authzed";
-     repo = "spicedb";
-     tag = "v${version}";
--    hash = "sha256-V+JYWoZclA4agfqXl3oUhxdTlJXeuO3JQIPfqu2idy0=";
-+    hash = "sha256-q5szY9eJcmlxoA5FcBgOb81l5p8b9+SUSQffXV3KMgk=";
-   };
- 
--  vendorHash = "sha256-hr+xIfPjlrH9igRsYeqNOPgx/jWhDfu73gA+/NoWWxI=";
-+  vendorHash = "sha256-XqXbQYUAQiOZ0MjWwFSRe0suaQzXb6KQb+KoGAvvceM=";
- 
-   ldflags = [
-     "-X 'github.com/jzelinskie/cobrautil/v2.Version=${src.tag}'"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443475`
+Commit: [`99fcccafc184e9db3c385c51836c56edb949598b`](https://github.com/NixOS/nixpkgs/commit/99fcccafc184e9db3c385c51836c56edb949598b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99fcccafc184e9db3c385c51836c56edb949598b..pull/443475/head))
+Merge: [`6b5782a8f931934556d386c01be62084814ebcd4`](https://github.com/NixOS/nixpkgs/commit/6b5782a8f931934556d386c01be62084814ebcd4)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/17776325990
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
