@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secretspec: 0.3.1 -> 0.3.3
-Date: Tue, 16 Sep 2025 15:24:58 +0000
-Message-ID: <442737.r3230537928@nixpkgs.nixlore.dev>
-In-Reply-To: <442737@nixpkgs.nixlore.dev>
-References: <442737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] portmaster: init at 2.2.1; nixos/portmaster: init
+Date: Tue, 16 Sep 2025 15:25:37 +0000
+Message-ID: <442904.rc2352879398@nixpkgs.nixlore.dev>
+In-Reply-To: <442904.patch.1191021a7a48@nixpkgs.nixlore.dev>
+References: <442904@nixpkgs.nixlore.dev> <442904.patch.1191021a7a48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442737#pullrequestreview-3230537928
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#discussion_r2352879398
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
+> @@ -0,0 +1,402 @@
+> [...]
+> +    Comment=Free and open-source application firewall
+> +    Exec=portmaster --data /var/lib/portmaster --log-dir /var/lib/portmaster/logs
+> +    Icon=portmaster
+> +    Type=Application
+> +    Categories=Network;Security;
+> +    StartupNotify=false
+> +    Terminal=false
+> +    EOF
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Please use makeDesktopItem and copyDesktopItems
