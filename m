@@ -1,53 +1,38 @@
-From: "antoncuranz" <antoncuranz@users.noreply.github.com>
+From: "Anton Curanz" <anton@curanz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] iterm2: 3.5.14 -> 3.6.0
-Date: Tue, 16 Sep 2025 16:53:47 +0000
-Message-ID: <443504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] iterm2: 3.5.14 -> 3.6.0
+Date: Tue, 16 Sep 2025 16:53:48 +0000
+Message-ID: <443504.patch.5f536e9b9249@nixpkgs.nixlore.dev>
+In-Reply-To: <443504@nixpkgs.nixlore.dev>
+References: <443504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443504/commits/5f536e9b924987470e1d52dabb463cd1a7e43874
 X-GitHub-Login: antoncuranz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/it/iterm2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443504
-base-commit: afd41790bb0e0687ab52ddaba3f30e58069677a1
+diff --git a/pkgs/by-name/it/iterm2/package.nix b/pkgs/by-name/it/iterm2/package.nix
+index b441940fb430..74a2f4599b00 100644
+--- a/pkgs/by-name/it/iterm2/package.nix
++++ b/pkgs/by-name/it/iterm2/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "iterm2";
+-  version = "3.5.14";
++  version = "3.6.0";
+ 
+   src = fetchzip {
+     url = "https://iterm2.com/downloads/stable/iTerm2-${
+       lib.replaceStrings [ "." ] [ "_" ] version
+     }.zip";
+-    hash = "sha256-cF7gg4kT0z/7Qu7d6AyXpnvrSQ937JbFUgpXw5F4AWE=";
++    hash = "sha256-RYBajRsC0Ao8j+/I0zF1eKa4R67EKBI8AXvbna1ncuU=";
+   };
+ 
+   dontFixup = true;
