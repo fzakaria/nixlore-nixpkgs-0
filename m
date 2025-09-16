@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: Enable tests, add missing patch comments
-Date: Tue, 16 Sep 2025 12:22:41 +0000
-Message-ID: <443190.rc2352322521@nixpkgs.nixlore.dev>
-In-Reply-To: <443190.rc2349400884@nixpkgs.nixlore.dev>
-References: <443190@nixpkgs.nixlore.dev> <443190.rc2349400884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.django-guardian: 3.1.0 -> 3.1.3
+Date: Tue, 16 Sep 2025 12:35:11 +0000
+Message-ID: <443154.merged.1758026111@nixpkgs.nixlore.dev>
+In-Reply-To: <443154@nixpkgs.nixlore.dev>
+References: <443154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443190#discussion_r2352322521
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443154
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -310,6 +310,13 @@ let
-> [...]
->        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-> +      # Increases the build time from ~5 to ~13 minutes
-> +      passthru.tests.withChecks = finalAttrs.finalPackage.overrideAttrs (attrs: {
-> +        doCheck = true;
-> +        preCheck = ''
-> +          patchShebangs util
-> +        '';
-> +      });
-
-Alright then, done now. Confirmed that it gives the same drv hashes as with the `.overrideAttrs` before.
+Merged into master as 5d0bb94aa1c27cb3ae2f7423c13c134888f9f396.
