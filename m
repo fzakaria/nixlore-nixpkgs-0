@@ -1,59 +1,58 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] zookeeper: refactor to use finalAttrs
-Date: Tue, 16 Sep 2025 15:52:53 +0000
-Message-ID: <443475.patch.4a757396d8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] znapzend: fix CPAN src URL and qualify meta attributes
+Date: Tue, 16 Sep 2025 15:52:54 +0000
+Message-ID: <443475.patch.eb2768b312aa@nixpkgs.nixlore.dev>
 In-Reply-To: <443475@nixpkgs.nixlore.dev>
 References: <443475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443475/commits/4a757396d8dc7f5cc65b581fb6f7c595898dc613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443475/commits/eb2768b312aa4d1cb3c8029345f5c474391f96ad
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- wrap derivation in `stdenv.mkDerivation (finalAttrs: { ... })`
-- replace `${pname}`/`${version}` with `${finalAttrs.version}` in `src` URL
-- update `meta.changelog` to interpolate `finalAttrs.version`
+- hardcode `Mojo-Log-Clearable` in CPAN fetch URL instead of interpolating pname
+- drop `with lib;` in `meta` and fully qualify attributes:
+  - `lib.licenses.gpl3`
+  - `lib.maintainers`
+  - `lib.platforms.all`
 
-This removes reliance on `rec` and ensures attribute references are
-scoped through `finalAttrs`, improving clarity and consistency with
-current Nixpkgs conventions.
+This improves reproducibility of the CPAN dependency fetch and aligns
+the package with current Nixpkgs style for attribute qualification.
 ---
- pkgs/by-name/zo/zookeeper/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/zn/znapzend/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/zo/zookeeper/package.nix b/pkgs/by-name/zo/zookeeper/package.nix
-index f2f20529a3a5..75ed804993b9 100644
---- a/pkgs/by-name/zo/zookeeper/package.nix
-+++ b/pkgs/by-name/zo/zookeeper/package.nix
-@@ -13,12 +13,12 @@ let
-   # https://zookeeper.apache.org/doc/r3.9.2/zookeeperAdmin.html#sc_requiredSoftware
-   jre = jdk11_headless;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "zookeeper";
-   version = "3.9.3";
+diff --git a/pkgs/by-name/zn/znapzend/package.nix b/pkgs/by-name/zn/znapzend/package.nix
+index 3c8d4c8566f9..43ec11adbd5d 100644
+--- a/pkgs/by-name/zn/znapzend/package.nix
++++ b/pkgs/by-name/zn/znapzend/package.nix
+@@ -15,7 +15,7 @@ let
+     pname = "Mojo-Log-Clearable";
+     version = "1.001";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/D/DB/DBOOK/${pname}-${version}.tar.gz";
++      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-Log-Clearable-${version}.tar.gz";
+       hash = "sha256-guBqKdWemc4mC/xp77Wd7qeV2iRqY4wrQ5NRsHtsCnI=";
+     };
+     buildInputs = with perl.pkgs; [ ModuleBuildTiny ];
+@@ -70,14 +70,14 @@ stdenv.mkDerivation (finalAttrs: {
+     $out/bin/znapzend --version
+   '';
  
-   src = fetchurl {
--    url = "mirror://apache/zookeeper/${pname}-${version}/apache-${pname}-${version}-bin.tar.gz";
-+    url = "mirror://apache/zookeeper/zookeeper-${finalAttrs.version}/apache-zookeeper-${finalAttrs.version}-bin.tar.gz";
-     hash = "sha512-1E2HDBaRZi778ai68YWckBuCDcX/Fjs26BvrJ7b7880xtfHwdWl+2q9tPnpMsMyS+STc/2SylO8T1TVYm9rxQw==";
+-  meta = with lib; {
++  meta = {
+     description = "High performance open source ZFS backup with mbuffer and ssh support";
+     homepage = "https://www.znapzend.org";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [
+       otwieracz
+       ma27
+     ];
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
    };
- 
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://zookeeper.apache.org";
-     description = "Apache Zookeeper";
--    changelog = "https://zookeeper.apache.org/doc/r${version}/releasenotes.html";
-+    changelog = "https://zookeeper.apache.org/doc/r${finalAttrs.version}/releasenotes.html";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       nathan-gs
-@@ -62,4 +62,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.unix;
-     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-   };
--}
-+})
+ })
