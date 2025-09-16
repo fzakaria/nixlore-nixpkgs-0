@@ -1,25 +1,24 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zapret: mention that `blockcheck` requires `nftables` or `iptables`
-Date: Tue, 16 Sep 2025 14:39:09 +0000
-Message-ID: <442016.c3299084638@nixpkgs.nixlore.dev>
-In-Reply-To: <442016@nixpkgs.nixlore.dev>
-References: <442016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.4.4 -> 6.4.5
+Date: Tue, 16 Sep 2025 15:22:40 +0000
+Message-ID: <441718.c3299269740@nixpkgs.nixlore.dev>
+In-Reply-To: <441718@nixpkgs.nixlore.dev>
+References: <441718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442016#issuecomment-3299084638
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441718#issuecomment-3299269740
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you don't need a second -p arg
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Removed it.
-
-> btw, why making separate PRs about the same module, if you could make a single PR with multiple commits in it?
-
-They are logically unrelated changes, both of which ended up requiring some tweaking and could have raised objections, so I don't think there's a good reason to make them depend on each other.
-
-> Speaking of modules: since you're editing a module and not a package, the title prefix (in both commit and PR) should be `nixos/PROGRAMNAME`. Same applies to the rest of your Zapret-related PRs (I've only found one prior to commenting here)
-
-Fixed, thank you.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-441718-to-release-25.05 origin/release-25.05
+cd .worktree/backport-441718-to-release-25.05
+git switch --create backport-441718-to-release-25.05
+git cherry-pick -x 88c5e8e63d334a703b8867179088c9be8d8baa32
+```
