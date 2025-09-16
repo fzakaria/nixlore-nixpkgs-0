@@ -1,20 +1,27 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Nvidia
-Date: Tue, 16 Sep 2025 19:39:04 +0000
-Message-ID: <438396.c3300102660@nixpkgs.nixlore.dev>
-In-Reply-To: <438396@nixpkgs.nixlore.dev>
-References: <438396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeself: 2.4.5 -> 2.5.0
+Date: Tue, 16 Sep 2025 23:15:20 +0000
+Message-ID: <438276.rc2353851029@nixpkgs.nixlore.dev>
+In-Reply-To: <438276.patch.8f9cbdf54254@nixpkgs.nixlore.dev>
+References: <438276@nixpkgs.nixlore.dev> <438276.patch.8f9cbdf54254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438396#issuecomment-3300102660
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438276#discussion_r2353851029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/438396#issuecomment-3239313294 from @SteamRex25 :
-> I was trying to use the open module nvidia drivers
+> diff --git a/pkgs/by-name/ma/makeself/package.nix b/pkgs/by-name/ma/makeself/package.nix
+> @@ -9,15 +9,15 @@
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "2.4.5";
+> +  version = "2.5.0";
+>    pname = "makeself";
 
-Then it might be caused by the same problem than #429624 
-
-Could you please send the result of your fetch command (`fastfetch` / `neofetch` / …) ?
+```suggestion
+  pname = "makeself";
+  version = "2.5.0";
+```
