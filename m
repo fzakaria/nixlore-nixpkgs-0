@@ -1,17 +1,15 @@
-From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-09-07_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
-Date: Tue, 16 Sep 2025 20:17:49 +0000
-Message-ID: <443041.r3231561943@nixpkgs.nixlore.dev>
-In-Reply-To: <443041@nixpkgs.nixlore.dev>
-References: <443041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 4.131 -> 4.137
+Date: Tue, 16 Sep 2025 20:25:03 +0000
+Message-ID: <443024.merged.1758054303@nixpkgs.nixlore.dev>
+In-Reply-To: <443024@nixpkgs.nixlore.dev>
+References: <443024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443041#pullrequestreview-3231561943
-X-GitHub-Login: peterwaller-arm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443024
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: peterwaller-arm <peterwaller-arm@users.noreply.github.com>
+Merged into master as d724080305dd275f597ad457eaf27fde212aa761.
