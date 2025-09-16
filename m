@@ -1,55 +1,51 @@
-From: "Sean Gilligan" <sean@msgilligan.com>
+From: "vikrtd" <vikrtd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zulu*: fix top-level package error from nixpkgs-vet
-Date: Tue, 16 Sep 2025 17:28:00 +0000
-Message-ID: <443517.patch.a27db0ff606b@nixpkgs.nixlore.dev>
-In-Reply-To: <443517@nixpkgs.nixlore.dev>
-References: <443517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] filebot: 5.1.7 -> 5.2.0
+Date: Tue, 16 Sep 2025 17:28:05 +0000
+Message-ID: <443518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443517/commits/a27db0ff606bac12a4bbba07fc291a04eef3c7f0
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443518
+X-GitHub-Login: vikrtd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with help from @emilazy
----
- pkgs/top-level/all-packages.nix | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f885f384bb21..7dc34a8f90c6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5749,13 +5749,24 @@ with pkgs;
-   yosys-synlig = callPackage ../development/compilers/yosys/plugins/synlig.nix { };
-   yosys-symbiflow = callPackage ../development/compilers/yosys/plugins/symbiflow.nix { };
- 
--  zulu8 = callPackage ../development/compilers/zulu/8.nix { };
--  zulu11 = callPackage ../development/compilers/zulu/11.nix { };
--  zulu17 = callPackage ../development/compilers/zulu/17.nix { };
--  zulu21 = callPackage ../development/compilers/zulu/21.nix { };
--  zulu23 = callPackage ../development/compilers/zulu/23.nix { };
--  zulu24 = callPackage ../development/compilers/zulu/24.nix { };
--  zulu25 = callPackage ../development/compilers/zulu/25.nix { };
-+  inherit
-+    ({
-+      zulu8 = callPackage ../development/compilers/zulu/8.nix { };
-+      zulu11 = callPackage ../development/compilers/zulu/11.nix { };
-+      zulu17 = callPackage ../development/compilers/zulu/17.nix { };
-+      zulu21 = callPackage ../development/compilers/zulu/21.nix { };
-+      zulu23 = callPackage ../development/compilers/zulu/23.nix { };
-+      zulu24 = callPackage ../development/compilers/zulu/24.nix { };
-+      zulu25 = callPackage ../development/compilers/zulu/25.nix { };
-+    })
-+    zulu8
-+    zulu11
-+    zulu17
-+    zulu21
-+    zulu23
-+    zulu24
-+    zulu25
-+    ;
-   zulu = zulu21;
- 
-   ### DEVELOPMENT / INTERPRETERS
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443518
+base-commit: 93b1ca689db2d45504a9db2fba906547bd082029
