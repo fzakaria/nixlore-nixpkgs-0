@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onyx: init at 2.0.12
-Date: Mon, 15 Sep 2025 22:43:08 +0000
-Message-ID: <440913.merged.1757976188@nixpkgs.nixlore.dev>
-In-Reply-To: <440913@nixpkgs.nixlore.dev>
-References: <440913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: build from source at 17.5.1
+Date: Tue, 16 Sep 2025 03:55:28 +0000
+Message-ID: <441012.rc2350659815@nixpkgs.nixlore.dev>
+In-Reply-To: <441012.rc2336610950@nixpkgs.nixlore.dev>
+References: <441012@nixpkgs.nixlore.dev> <441012.rc2336610950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440913
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441012#discussion_r2350659815
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69aa0e0f2215e8b020353abe1cbcba5a606474dc.
+> diff --git a/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix b/pkgs/applications/editors/vscode/extensions/eamodio.gitlens/default.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +  pnpm,
+> +  nodejs,
+> +  vscode-utils,
+> +  nix-update-script,
+> +}:
+> +
+> +let
+> +  vscode-src = fetchFromGitHub {
+
+No, it not include vscode github src, also.
