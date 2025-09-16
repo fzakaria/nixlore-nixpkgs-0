@@ -1,85 +1,55 @@
 From: "NikSneMC" <NikSneMC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: spotifywm
-Date: Tue, 16 Sep 2025 06:37:05 +0000
-Message-ID: <443348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotifywm: fix build
+Date: Tue, 16 Sep 2025 06:39:16 +0000
+Message-ID: <443349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443349
 X-GitHub-Login: NikSneMC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Closes #443348
 
-- Unstable (25.11)
+## Things done
 
-### Steps to reproduce
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-1. Run `NIXPKGS_ALLOW_UNFREE=1 nix build .#spotifywm --impure` in the repo
-2. Get the error
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-https://github.com/user-attachments/assets/96cab677-3018-4bc1-9e42-55c06fe305fc
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-```console
-error: builder for '/nix/store/hb9d3d03vmdalrbs0xcyg9irjmwffyl4-spotifywm-0-unstable-2022-10-25.drv' failed with exit code 2;
-       last 15 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/9m6wlhrdmas4czlhm5wbya70br20s1d3-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > build flags: SHELL=/nix/store/q7sqwn7i6w2b67adw0bmix29pxg85x3w-bash-5.3p3/bin/bash
-       > g++ -Wall -Wextra -O3 -shared -fPIC -static-libgcc -lX11 -DSONAME="spotifywm.so" -o spotifywm.so spotifywm.cpp
-       > spotifywm.cpp:12:10: fatal error: xcb/xproto.h: No such file or directory
-       >    12 | #include <xcb/xproto.h>
-       >       |          ^~~~~~~~~~~~~~
-       > compilation terminated.
-       > make: *** [Makefile:10: spotifywm.so] Error 1
-       For full logs, run:
-         nix log /nix/store/hb9d3d03vmdalrbs0xcyg9irjmwffyl4-spotifywm-0-unstable-2022-10-25.drv
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.0, NixOS, 25.11 (Xantusia), 25.11.20250812.005433b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/2fyl9bwhakvmp7gykgv3dhnpvwp9j8mn-source`
-
-### Notify maintainers
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/443348
+GitHub: https://github.com/NixOS/nixpkgs/pull/443349
+base-commit: 72fadd0dd2094f9e427ad6773cc0146f2240ff8a
