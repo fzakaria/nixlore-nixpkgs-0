@@ -1,93 +1,299 @@
-From: "Emily" <vcs@emily.moe>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] libmusicbrainz: 5.1.0 -> 5.1.0-unstable-2025-07-12
-Date: Tue, 16 Sep 2025 02:26:16 +0000
-Message-ID: <443319.patch.8b2b6233df75@nixpkgs.nixlore.dev>
-In-Reply-To: <443319@nixpkgs.nixlore.dev>
-References: <443319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.thriftpy2: apply upstream patch to remove toml dep
+Date: Tue, 16 Sep 2025 02:33:14 +0000
+Message-ID: <443318.c3294629841@nixpkgs.nixlore.dev>
+In-Reply-To: <443318@nixpkgs.nixlore.dev>
+References: <443318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443319/commits/8b2b6233df75ef979c82af5a9c8aaf238522ffda
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443318#issuecomment-3294629841
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last stable release in 2014, trickle of mundane fix commits since
-then, including CMake 4 support. Try not to think about how long ago
-the 3.x version was released, by the way.
+## `nixpkgs-review` result
 
-Diff: https://github.com/metabrainz/libmusicbrainz/compare/release-5.1.0...4efbed3afae11ef68281816088d7cf3d0f704dfe
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443318`
+Commit: [`19da87792f417276c7d289200708b4af6fd2c6d6`](https://github.com/NixOS/nixpkgs/commit/19da87792f417276c7d289200708b4af6fd2c6d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19da87792f417276c7d289200708b4af6fd2c6d6..pull/443318/head))
+Merge: [`fd9c10f6316a475ebdd76fa0a6aa1b7da6ec4911`](https://github.com/NixOS/nixpkgs/commit/fd9c10f6316a475ebdd76fa0a6aa1b7da6ec4911)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/17752442160
+
 ---
- pkgs/by-name/li/libmusicbrainz/package.nix | 44 ++++++++--------------
- 1 file changed, 16 insertions(+), 28 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libmusicbrainz/package.nix b/pkgs/by-name/li/libmusicbrainz/package.nix
-index 8b6a622965c8..daf48ae5bd47 100644
---- a/pkgs/by-name/li/libmusicbrainz/package.nix
-+++ b/pkgs/by-name/li/libmusicbrainz/package.nix
-@@ -10,49 +10,37 @@
-   pkg-config,
- }:
- 
--stdenv.mkDerivation rec {
--  version = "5.1.0";
-+stdenv.mkDerivation {
-   pname = "libmusicbrainz";
-+  version = "5.1.0-unstable-2025-07-12";
-+
-+  src = fetchFromGitHub {
-+    owner = "metabrainz";
-+    repo = "libmusicbrainz";
-+    rev = "4efbed3afae11ef68281816088d7cf3d0f704dfe";
-+    hash = "sha256-2nMm+vm/uOT7AzTQIvfpmBsNYApZF0mekDEgt7tC6fw=";
-+  };
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-   ];
-+
-   buildInputs = [
-     neon
-     libdiscid
-     libxml2
-   ];
- 
--  src = fetchFromGitHub {
--    owner = "metabrainz";
--    repo = "libmusicbrainz";
--    sha256 = "0ah9kaf3g3iv1cps2vs1hs33nfbjfx1xscpjgxr1cg28p4ri6jhq";
--    rev = "release-${version}";
--  };
--
--  patches = [
--    # Fix build with libxml2 2.12
--    (fetchpatch {
--      url = "https://github.com/metabrainz/libmusicbrainz/commit/9ba00067a15479a52262a5126bcb6889da5884b7.patch";
--      hash = "sha256-4VxTohLpjUNnNZGIoRpBjUz71mLP3blg4oFL7itnJnY=";
--    })
--    (fetchpatch {
--      url = "https://github.com/metabrainz/libmusicbrainz/commit/558c9ba0e6d702d5c877f75be98176f57abf1b02.patch";
--      hash = "sha256-hKYY4BJLh/Real3NugLwzc4gPBQ3NB/F63iI/aV8Wh8=";
--    })
--  ];
--
--  dontUseCmakeBuildDir = true;
--
--  meta = with lib; {
-+  meta = {
-     homepage = "http://musicbrainz.org/doc/libmusicbrainz";
--    description = "MusicBrainz Client Library (5.x version)";
-+    description = "MusicBrainz Client Library";
-     longDescription = ''
-       The libmusicbrainz (also known as mb_client or MusicBrainz Client
-       Library) is a development library geared towards developers who wish to
--      add MusicBrainz lookup capabilities to their applications.'';
--    platforms = platforms.all;
--    license = licenses.lgpl21;
-+      add MusicBrainz lookup capabilities to their applications.
-+    '';
-+    platforms = lib.platforms.all;
-+    license = lib.licenses.lgpl21Plus;
-   };
- }
+  :x: 8 packages failed to build:
+
+- python312Packages.flowlogs-reader
+- python312Packages.flowlogs-reader.dist
+- python312Packages.parquet
+- python312Packages.parquet.dist
+- python313Packages.flowlogs-reader
+- python313Packages.flowlogs-reader.dist
+- python313Packages.parquet
+- python313Packages.parquet.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.thriftpy2
+- python312Packages.thriftpy2.dist
+- python313Packages.thriftpy2
+- python313Packages.thriftpy2.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.parquet
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: thriftpy2
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_bson\)\ and\ not\ \(testFromExample\)
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-8.4.1, pluggy-1.6.0
+rootdir: /build/source
+collecting ...
+collected 40 items / 1 error / 3 deselected / 37 selected
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_read_support.py __________________
+&#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_files)
+=========================== short test summary info ============================
+ERROR test/test_read_support.py::TestCompatibility - Failed: &#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 3 deselected, 1 error in 0.20s ========================</pre>
+
+python313Packages.parquet
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: thriftpy2
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_bson\)\ and\ not\ \(testFromExample\)
+============================= test session starts ==============================
+platform linux -- Python 3.13.7, pytest-8.4.1, pluggy-1.6.0
+rootdir: /build/source
+collecting ...
+collected 40 items / 1 error / 3 deselected / 37 selected
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_read_support.py __________________
+&#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_files)
+=========================== short test summary info ============================
+ERROR test/test_read_support.py::TestCompatibility - Failed: &#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 3 deselected, 1 error in 0.22s ========================</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.flowlogs-reader
+- python312Packages.flowlogs-reader.dist
+- python312Packages.parquet
+- python312Packages.parquet.dist
+- python313Packages.flowlogs-reader
+- python313Packages.flowlogs-reader.dist
+- python313Packages.parquet
+- python313Packages.parquet.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.thriftpy2
+- python312Packages.thriftpy2.dist
+- python313Packages.thriftpy2
+- python313Packages.thriftpy2.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+python312Packages.parquet
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: thriftpy2
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_bson\)\ and\ not\ \(testFromExample\)
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-8.4.1, pluggy-1.6.0
+rootdir: /build/source
+collecting ...
+collected 40 items / 1 error / 3 deselected / 37 selected
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_read_support.py __________________
+&#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_files)
+=========================== short test summary info ============================
+ERROR test/test_read_support.py::TestCompatibility - Failed: &#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 3 deselected, 1 error in 0.15s ========================</pre>
+
+python313Packages.parquet
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: thriftpy2
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_bson\)\ and\ not\ \(testFromExample\)
+============================= test session starts ==============================
+platform linux -- Python 3.13.7, pytest-8.4.1, pluggy-1.6.0
+rootdir: /build/source
+collecting ...
+collected 40 items / 1 error / 3 deselected / 37 selected
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_read_support.py __________________
+&#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_files)
+=========================== short test summary info ============================
+ERROR test/test_read_support.py::TestCompatibility - Failed: &#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 3 deselected, 1 error in 0.16s ========================</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 8 packages failed to build:
+
+- python312Packages.flowlogs-reader
+- python312Packages.flowlogs-reader.dist
+- python312Packages.parquet
+- python312Packages.parquet.dist
+- python313Packages.flowlogs-reader
+- python313Packages.flowlogs-reader.dist
+- python313Packages.parquet
+- python313Packages.parquet.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.thriftpy2
+- python312Packages.thriftpy2.dist
+- python313Packages.thriftpy2
+- python313Packages.thriftpy2.dist
+
+---
+
+Error logs: `x86_64-darwin`
+
+python312Packages.parquet
+<pre>Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: thriftpy2
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_bson\)\ and\ not\ \(testFromExample\)
+============================= test session starts ==============================
+platform darwin -- Python 3.12.11, pytest-8.4.1, pluggy-1.6.0
+rootdir: /nix/build/nix-build-python3.12-parquet-1.3.1.drv-15363-739808823/source
+collecting ...
+collecting 4 items
+collected 40 items / 1 error / 3 deselected / 37 selected
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_read_support.py __________________
+&#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_files)
+=========================== short test summary info ============================
+ERROR test/test_read_support.py::TestCompatibility - Failed: &#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 3 deselected, 1 error in 1.92s ========================</pre>
+
+python313Packages.parquet
+<pre>Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: thriftpy2
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_bson\)\ and\ not\ \(testFromExample\)
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.1, pluggy-1.6.0
+rootdir: /nix/build/nix-build-python3.13-parquet-1.3.1.drv-15363-739808824/source
+collecting ...
+collecting 4 items
+collected 40 items / 1 error / 3 deselected / 37 selected
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_read_support.py __________________
+&#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_files)
+=========================== short test summary info ============================
+ERROR test/test_read_support.py::TestCompatibility - Failed: &#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 3 deselected, 1 error in 1.90s ========================</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 8 packages failed to build:
+
+- python312Packages.flowlogs-reader
+- python312Packages.flowlogs-reader.dist
+- python312Packages.parquet
+- python312Packages.parquet.dist
+- python313Packages.flowlogs-reader
+- python313Packages.flowlogs-reader.dist
+- python313Packages.parquet
+- python313Packages.parquet.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.thriftpy2
+- python312Packages.thriftpy2.dist
+- python313Packages.thriftpy2
+- python313Packages.thriftpy2.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+python312Packages.parquet
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: thriftpy2
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_bson\)\ and\ not\ \(testFromExample\)
+============================= test session starts ==============================
+platform darwin -- Python 3.12.11, pytest-8.4.1, pluggy-1.6.0
+rootdir: /nix/build/nix-build-python3.12-parquet-1.3.1.drv-4636-2167854619/source
+collecting ...
+collected 40 items / 1 error / 3 deselected / 37 selected
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_read_support.py __________________
+&#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_files)
+=========================== short test summary info ============================
+ERROR test/test_read_support.py::TestCompatibility - Failed: &#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 3 deselected, 1 error in 0.15s ========================</pre>
+
+python313Packages.parquet
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: thriftpy2
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_bson\)\ and\ not\ \(testFromExample\)
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.1, pluggy-1.6.0
+rootdir: /nix/build/nix-build-python3.13-parquet-1.3.1.drv-4636-2167854618/source
+collecting ...
+collected 40 items / 1 error / 3 deselected / 37 selected
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting test/test_read_support.py __________________
+&#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_files)
+=========================== short test summary info ============================
+ERROR test/test_read_support.py::TestCompatibility - Failed: &#x27;yield&#x27; keyword is allowed in fixtures, but not in tests (test_all_...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 3 deselected, 1 error in 0.15s ========================</pre>
