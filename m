@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot: 4.4.1-stable -> 4.5-stable
-Date: Tue, 16 Sep 2025 22:50:15 +0000
-Message-ID: <443435.r3231931973@nixpkgs.nixlore.dev>
-In-Reply-To: <443435@nixpkgs.nixlore.dev>
-References: <443435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] Firefox: 142.1.0 -> 143.0; 140.2.0esr -> 140.3.0esr
+Date: Tue, 16 Sep 2025 22:56:03 +0000
+Message-ID: <443441.merged.1758063363@nixpkgs.nixlore.dev>
+In-Reply-To: <443441@nixpkgs.nixlore.dev>
+References: <443441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443435#pullrequestreview-3231931973
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443441
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Godot 4.5 is working for me as it is here. Tested migration in my projects (GDScript and Dotnet).
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into release-25.05 as 6e1382cbea182f52df1ca41b430af39f3b89498b.
