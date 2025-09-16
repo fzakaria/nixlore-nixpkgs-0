@@ -1,58 +1,59 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] znapzend: fix CPAN src URL and qualify meta attributes
-Date: Tue, 16 Sep 2025 15:52:54 +0000
-Message-ID: <443475.patch.eb2768b312aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] zile: refactor to use finalAttrs
+Date: Tue, 16 Sep 2025 15:52:55 +0000
+Message-ID: <443475.patch.72750a8f4688@nixpkgs.nixlore.dev>
 In-Reply-To: <443475@nixpkgs.nixlore.dev>
 References: <443475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443475/commits/eb2768b312aa4d1cb3c8029345f5c474391f96ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443475/commits/72750a8f4688e40f02ba29dcf6e0796dcba6b208
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- hardcode `Mojo-Log-Clearable` in CPAN fetch URL instead of interpolating pname
-- drop `with lib;` in `meta` and fully qualify attributes:
-  - `lib.licenses.gpl3`
-  - `lib.maintainers`
-  - `lib.platforms.all`
+- wrap derivation in `stdenv.mkDerivation (finalAttrs: { ... })`
+- replace `${pname}`/`${version}` with `${finalAttrs.version}` in `src` URL
+- update `meta.changelog` to interpolate `finalAttrs.version`
+- hardcode pname value in `src` URL
 
-This improves reproducibility of the CPAN dependency fetch and aligns
-the package with current Nixpkgs style for attribute qualification.
+This removes reliance on `rec` and ensures attribute references are
+scoped through `finalAttrs`, aligning with current Nixpkgs conventions.
 ---
- pkgs/by-name/zn/znapzend/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/zi/zile/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/zn/znapzend/package.nix b/pkgs/by-name/zn/znapzend/package.nix
-index 3c8d4c8566f9..43ec11adbd5d 100644
---- a/pkgs/by-name/zn/znapzend/package.nix
-+++ b/pkgs/by-name/zn/znapzend/package.nix
-@@ -15,7 +15,7 @@ let
-     pname = "Mojo-Log-Clearable";
-     version = "1.001";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DB/DBOOK/${pname}-${version}.tar.gz";
-+      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-Log-Clearable-${version}.tar.gz";
-       hash = "sha256-guBqKdWemc4mC/xp77Wd7qeV2iRqY4wrQ5NRsHtsCnI=";
-     };
-     buildInputs = with perl.pkgs; [ ModuleBuildTiny ];
-@@ -70,14 +70,14 @@ stdenv.mkDerivation (finalAttrs: {
-     $out/bin/znapzend --version
-   '';
+diff --git a/pkgs/by-name/zi/zile/package.nix b/pkgs/by-name/zi/zile/package.nix
+index 8278d2871aff..96162b13aca7 100644
+--- a/pkgs/by-name/zi/zile/package.nix
++++ b/pkgs/by-name/zi/zile/package.nix
+@@ -12,12 +12,12 @@
+   vala,
+ }:
  
--  meta = with lib; {
-+  meta = {
-     description = "High performance open source ZFS backup with mbuffer and ssh support";
-     homepage = "https://www.znapzend.org";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [
-       otwieracz
-       ma27
-     ];
--    platforms = platforms.all;
-+    platforms = lib.platforms.all;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "zile";
+   version = "2.6.4";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/zile/${pname}-${version}.tar.gz";
++    url = "mirror://gnu/zile/zile-${finalAttrs.version}.tar.gz";
+     hash = "sha256-1dRLhctJBkPQcH4aIYbzoymYwvbquqlIFHm2XK7uV8A=";
    };
- })
+ 
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     homepage = "https://www.gnu.org/software/zile/";
+-    changelog = "https://git.savannah.gnu.org/cgit/zile.git/plain/NEWS?h=v${version}";
++    changelog = "https://git.savannah.gnu.org/cgit/zile.git/plain/NEWS?h=v${finalAttrs.version}";
+     description = "Implements Lua Editors";
+     longDescription = ''
+       GNU Zile is a text editor development kit, so that you can (relatively)
+@@ -82,4 +82,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.unix;
+     mainProgram = "zile";
+   };
+-}
++})
