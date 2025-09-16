@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaralyzer: 1.0.6 -> 1.0.9
-Date: Tue, 16 Sep 2025 16:26:22 +0000
-Message-ID: <441871.merged.1758039982@nixpkgs.nixlore.dev>
-In-Reply-To: <441871@nixpkgs.nixlore.dev>
-References: <441871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mieru: 3.19.1 -> 3.19.2
+Date: Tue, 16 Sep 2025 17:13:05 +0000
+Message-ID: <441759.c3299653442@nixpkgs.nixlore.dev>
+In-Reply-To: <441759@nixpkgs.nixlore.dev>
+References: <441759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441871
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441759#issuecomment-3299653442
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cf9c99ed17802fdbcdd24e7b2ff84186a6c102a.
+> Try setting `__darwinAllowLocalNetworking = true;` instead.
+
+Done. Is this fixed?
