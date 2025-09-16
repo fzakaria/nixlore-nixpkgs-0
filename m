@@ -1,55 +1,58 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catch2_3: disable test broken by Clang 20 bug
-Date: Tue, 16 Sep 2025 01:41:33 +0000
-Message-ID: <443314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catch2_3: disable test broken by Clang 20 bug
+Date: Tue, 16 Sep 2025 01:41:34 +0000
+Message-ID: <443314.patch.c682be885739@nixpkgs.nixlore.dev>
+In-Reply-To: <443314@nixpkgs.nixlore.dev>
+References: <443314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443314/commits/c682be885739409c7bb54d6f3e581b82a99593f8
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change is all @reckenrode’s, except I added a conditional given that it’s apparently a Clang bug and not a standards violation in the test, and wrote the commit subject line when cherry‐picking it out of his Swift branch (with permission).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../catch2_3/clang-20-disable-broken-test.patch   | 15 +++++++++++++++
+ pkgs/by-name/ca/catch2_3/package.nix              |  6 ++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/by-name/ca/catch2_3/clang-20-disable-broken-test.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443314
-base-commit: b467b719bdf6b00f64afeb057cec649ea4b398f0
+diff --git a/pkgs/by-name/ca/catch2_3/clang-20-disable-broken-test.patch b/pkgs/by-name/ca/catch2_3/clang-20-disable-broken-test.patch
+new file mode 100644
+index 000000000000..372243455aed
+--- /dev/null
++++ b/pkgs/by-name/ca/catch2_3/clang-20-disable-broken-test.patch
+@@ -0,0 +1,15 @@
++diff --git a/tests/SelfTest/UsageTests/Misc.tests.cpp b/tests/SelfTest/UsageTests/Misc.tests.cpp
++index 3697f0695c..8c10aace7b 100644
++--- a/tests/SelfTest/UsageTests/Misc.tests.cpp
+++++ b/tests/SelfTest/UsageTests/Misc.tests.cpp
++@@ -384,10 +384,6 @@
++     REQUIRE(x.size() > 0);
++ }
++ 
++-TEMPLATE_PRODUCT_TEST_CASE("Product with differing arities", "[template][product]", std::tuple, (int, (int, double), (int, double, float))) {
++-    REQUIRE(std::tuple_size<TestType>::value >= 1);
++-}
++-
++ using MyTypes = std::tuple<int, char, float>;
++ TEMPLATE_LIST_TEST_CASE("Template test case with test types specified inside std::tuple", "[template][list]", MyTypes)
++ {
+diff --git a/pkgs/by-name/ca/catch2_3/package.nix b/pkgs/by-name/ca/catch2_3/package.nix
+index 58cb11c64144..269a445c48a4 100644
+--- a/pkgs/by-name/ca/catch2_3/package.nix
++++ b/pkgs/by-name/ca/catch2_3/package.nix
+@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-eeqqzHMeXLRiXzbY+ay8gJ/YDuxDj3f6+d6eXA1uZHE=";
+   };
+ 
++  patches = lib.optionals stdenv.cc.isClang [
++    # This test fails to compile with Clang 20
++    # See: https://github.com/catchorg/Catch2/issues/2991
++    ./clang-20-disable-broken-test.patch
++  ];
++
+   postPatch = ''
+     substituteInPlace CMake/*.pc.in \
+       --replace-fail "\''${prefix}/" ""
