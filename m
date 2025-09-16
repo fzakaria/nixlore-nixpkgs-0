@@ -1,100 +1,71 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] zap: refactor derivation for scope hygiene and consistency
-Date: Tue, 16 Sep 2025 15:52:47 +0000
-Message-ID: <443475.patch.87bc6308d377@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] yubikey-touch-detector: clean up source and meta attributes
+Date: Tue, 16 Sep 2025 15:52:48 +0000
+Message-ID: <443475.patch.245d2ce76708@nixpkgs.nixlore.dev>
 In-Reply-To: <443475@nixpkgs.nixlore.dev>
 References: <443475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443475/commits/87bc6308d377a64259903b1db6dd19c15c10c0d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443475/commits/245d2ce76708443126d0f107632e8ca2e57d3cbb
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Switch to `stdenv.mkDerivation (finalAttrs: { ... })` form
-  for better attribute scoping.
-- Replace `${version}` with `${finalAttrs.version}` in `src.url`.
-- Use `hash` instead of deprecated `sha256`.
-- Inline pname in paths (`share/zap`, `bin/zap`) instead of string
-  interpolation for clarity.
-- Reference `${finalAttrs.version_tag}` in wrapper script.
-- Qualify meta attributes explicitly:
-  - `license = lib.licenses.asl20;`
-  - `platforms = lib.platforms.linux;`
+- Use `tag = version;` instead of `rev = version;` in `fetchFromGitHub`
+  for clarity and correctness.
+- Inline pname in install paths (`share/doc/yubikey-touch-detector`,
+  `share/licenses/yubikey-touch-detector`) instead of string interpolation.
+- Drop `with lib;` in `meta`, qualify attributes explicitly:
   - `maintainers = with lib.maintainers; [...]`
+  - `license = lib.licenses.isc;`
+  - `platforms = lib.platforms.linux;`
 
-Improves reproducibility, scope hygiene, and alignment with
+Improves scope hygiene, reproducibility, and consistency with
 current Nixpkgs conventions.
 ---
- pkgs/by-name/za/zap/package.nix | 30 +++++++++++++++---------------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ pkgs/by-name/yu/yubikey-touch-detector/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/za/zap/package.nix b/pkgs/by-name/za/zap/package.nix
-index 3e5e23c2c8b7..5dbf70e3a184 100644
---- a/pkgs/by-name/za/zap/package.nix
-+++ b/pkgs/by-name/za/zap/package.nix
-@@ -8,12 +8,12 @@
-   runtimeShell,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "zap";
-   version = "2.16.1";
-   src = fetchurl {
--    url = "https://github.com/zaproxy/zaproxy/releases/download/v${version}/ZAP_${version}_Linux.tar.gz";
--    sha256 = "sha256-Wy64MZsIUSGm6K1Q1p1n2++MhnFm9xqTe/yIjSR6KsE=";
-+    url = "https://github.com/zaproxy/zaproxy/releases/download/v${finalAttrs.version}/ZAP_${finalAttrs.version}_Linux.tar.gz";
-+    hash = "sha256-Wy64MZsIUSGm6K1Q1p1n2++MhnFm9xqTe/yIjSR6KsE=";
+diff --git a/pkgs/by-name/yu/yubikey-touch-detector/package.nix b/pkgs/by-name/yu/yubikey-touch-detector/package.nix
+index 560de6887dad..fdd20ad21f90 100644
+--- a/pkgs/by-name/yu/yubikey-touch-detector/package.nix
++++ b/pkgs/by-name/yu/yubikey-touch-detector/package.nix
+@@ -16,7 +16,7 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "maximbaz";
+     repo = "yubikey-touch-detector";
+-    rev = version;
++    tag = version;
+     hash = "sha256-aHR/y8rAKS+dMvRdB3oAmOiI7hTA6qlF4Z05OjwYOO4=";
    };
+   vendorHash = "sha256-oHEcpu3QvcVC/YCtGtP7nNT9++BSU8BPT5pf8NdLrOo=";
+@@ -33,9 +33,9 @@ buildGoModule rec {
+   ];
  
-   desktopItems = [
-@@ -44,35 +44,35 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+-    install -Dm444 -t $out/share/doc/${pname} *.{md,example}
++    install -Dm444 -t $out/share/doc/yubikey-touch-detector *.{md,example}
  
-     mkdir -p $out/{bin,share}
+-    install -Dm444 -t $out/share/licenses/${pname} LICENSE
++    install -Dm444 -t $out/share/licenses/yubikey-touch-detector LICENSE
  
--    cp -pR . "$out/share/${pname}/"
-+    cp -pR . "$out/share/zap/"
+     install -Dm444 -t $out/share/icons/hicolor/128x128/apps yubikey-touch-detector.png
  
--    cat >> "$out/bin/${pname}" << EOF
-+    cat >> "$out/bin/zap" << EOF
-     #!${runtimeShell}
-     export PATH="${lib.makeBinPath [ jre ]}:\$PATH"
-     export JAVA_HOME='${jre}'
-     if ! [ -f "\$HOME/.ZAP/config.xml" ];then
-       mkdir -p "\$HOME/.ZAP"
--      head -n 2 $out/share/${pname}/xml/config.xml > "\$HOME/.ZAP/config.xml"
--      echo "<version>${version_tag}</version>" >> "\$HOME/.ZAP/config.xml"
--      tail -n +3 $out/share/${pname}/xml/config.xml >> "\$HOME/.ZAP/config.xml"
-+      head -n 2 $out/share/zap/xml/config.xml > "\$HOME/.ZAP/config.xml"
-+      echo "<version>${finalAttrs.version_tag}</version>" >> "\$HOME/.ZAP/config.xml"
-+      tail -n +3 $out/share/zap/xml/config.xml >> "\$HOME/.ZAP/config.xml"
-     fi
--    exec "$out/share/${pname}/zap.sh"  "\$@"
-+    exec "$out/share/zap/zap.sh"  "\$@"
-     EOF
- 
--    chmod u+x  "$out/bin/${pname}"
-+    chmod u+x  "$out/bin/zap"
- 
-     runHook postInstall
+@@ -48,12 +48,12 @@ buildGoModule rec {
+     installManPage yubikey-touch-detector.1
    '';
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://www.zaproxy.org/";
-     description = "Java application for web penetration testing";
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       mog
-       rafael
-     ];
+     description = "Tool to detect when your YubiKey is waiting for a touch";
+     homepage = "https://github.com/maximbaz/yubikey-touch-detector";
+-    maintainers = with maintainers; [ sumnerevans ];
+-    license = licenses.isc;
 -    platforms = platforms.linux;
--    license = licenses.asl20;
++    maintainers = with lib.maintainers; [ sumnerevans ];
++    license = lib.licenses.isc;
 +    platforms = lib.platforms.linux;
-+    license = lib.licenses.asl20;
-     mainProgram = "zap";
+     mainProgram = "yubikey-touch-detector";
    };
--}
-+})
+ }
