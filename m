@@ -1,37 +1,36 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] element-web-unwrapped: 1.11.111 -> 1.11.112
-Date: Tue, 16 Sep 2025 14:40:05 +0000
-Message-ID: <443455.patch.56e40166a180@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] element-desktop: 1.11.111 -> 1.11.112
+Date: Tue, 16 Sep 2025 14:40:06 +0000
+Message-ID: <443455.patch.c19a4e637921@nixpkgs.nixlore.dev>
 In-Reply-To: <443455@nixpkgs.nixlore.dev>
 References: <443455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443455/commits/56e40166a18075ede0ddf55e5dfd2ab4bacaaa91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443455/commits/c19a4e637921f34260a78f45a26e376ba432868f
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-web/releases/tag/v1.11.112
-Full changelog: https://github.com/element-hq/element-web/compare/v1.11.111...v1.11.112
+Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.11.112
+Full changelog: https://github.com/element-hq/element-desktop/compare/v1.11.111...v1.11.112
 
 Fix CVE-2025-59161 / GHSA-m6c8-98f4-75rr
 ---
- pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-index 193bd755d170..1f4402615d71 100644
---- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-+++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
+index 5b5d3cf370f4..38563cd82576 100644
+--- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
++++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
 @@ -1,7 +1,7 @@
  {
 -  "version" = "1.11.111";
 +  "version" = "1.11.112";
    "hashes" = {
--    "webSrcHash" = "sha256-dNkt8fybwTM0/27L+6o3QuhQJiwTDAN2ez+hUG/0VwE=";
--    "webYarnHash" = "sha256-2QKZu/HObwW1ugUUuSAn2zV3OESgLa6PNizL6hhCBjg=";
-+    "webSrcHash" = "sha256-rWbn3ibylEchBZR8ZF6lrPBSjJvF8Ezl/+7ZzgVhz7g=";
-+    "webYarnHash" = "sha256-ItrmxNlaRijNpp+gk1g3tTLw4roHuTqW2SnpapIH1Uk=";
+-    "desktopSrcHash" = "sha256-QRnMHlq/gBoptJ/0iBdKUXbnR/oLVeA+ybF/0YFVBlo=";
++    "desktopSrcHash" = "sha256-L4/2VwPHBusVTCi8DzxmAUbvW0p1d/ffbz9ZwUmgzEo=";
+     "desktopYarnHash" = "sha256-U+MuOe0N29AFrLCi7Xa9bDW70SmhQqqtjim+x7QAiJg=";
    };
  }
