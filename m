@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioshelly: 13.9.0 -> 13.10.0
-Date: Tue, 16 Sep 2025 20:08:42 +0000
-Message-ID: <443554.patch.88c093983b65@nixpkgs.nixlore.dev>
-In-Reply-To: <443554@nixpkgs.nixlore.dev>
-References: <443554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] element-{web,desktop}: 1.11.111 -> 1.11.112
+Date: Tue, 16 Sep 2025 20:12:12 +0000
+Message-ID: <443488.r3231547436@nixpkgs.nixlore.dev>
+In-Reply-To: <443488@nixpkgs.nixlore.dev>
+References: <443488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443554/commits/88c093983b65789cc0df6f26f47b07f2c463d0f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443488#pullrequestreview-3231547436
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index d7c62e7c3143..f4c3e6a2fbd5 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioshelly";
--  version = "13.9.0";
-+  version = "13.10.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "aioshelly";
-     tag = version;
--    hash = "sha256-G8iZmgrTR+hqrRLoEdnJnqzU8GFQUrOrGenL6hkjtps=";
-+    hash = "sha256-sN8Qr+ZgKBaZbTgQSGujdZmA3N0fBMFEPnUIWiBkPhg=";
-   };
- 
-   build-system = [ setuptools ];
+Everything builds, I made some tests with `element-desktop` everything looks OK
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443488`
+Commit: `3a065135a8517d5130c299ba4b0b1d113872dcc0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- element-desktop
+- element-web (element-web-unwrapped)
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
