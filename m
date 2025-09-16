@@ -1,65 +1,57 @@
-From: "Olivier Marty" <omarty@google.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rspamd: add option to use hyperscan or vectorscan
-Date: Tue, 16 Sep 2025 16:03:29 +0000
-Message-ID: <443480.patch.fbf43397e627@nixpkgs.nixlore.dev>
-In-Reply-To: <443480@nixpkgs.nixlore.dev>
-References: <443480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.holidays: 0.80 -> 0.81
+Date: Tue, 16 Sep 2025 16:04:39 +0000
+Message-ID: <443481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443480/commits/fbf43397e6278072ef9b8c09e575929cf2913682
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443481
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3aa03ba2fcf006adb93fa5df9cae3fd2005dbaa0)
----
- pkgs/by-name/rs/rspamd/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Diff: https://github.com/vacanza/python-holidays/compare/v0.80...v0.81
 
-diff --git a/pkgs/by-name/rs/rspamd/package.nix b/pkgs/by-name/rs/rspamd/package.nix
-index 1e5819b6cac9..98d301979f88 100644
---- a/pkgs/by-name/rs/rspamd/package.nix
-+++ b/pkgs/by-name/rs/rspamd/package.nix
-@@ -15,6 +15,7 @@
-   ragel,
-   fasttext,
-   icu,
-+  hyperscan,
-   vectorscan,
-   jemalloc,
-   blas,
-@@ -27,10 +28,15 @@
-   # Enabling blas support breaks bayes filter training from dovecot in nixos-mailserver tests
-   # https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/-/issues/321
-   withBlas ? false,
-+  withHyperscan ? false,
-   withLuaJIT ? stdenv.hostPlatform.isx86_64,
-+  withVectorscan ? true,
-   nixosTests,
- }:
- 
-+assert withHyperscan -> stdenv.hostPlatform.isx86_64;
-+assert (!withHyperscan) || (!withVectorscan);
-+
- stdenv.mkDerivation rec {
-   pname = "rspamd";
-   version = "3.11.1";
-@@ -66,14 +72,15 @@ stdenv.mkDerivation rec {
-     xxHash
-     zstd
-     libarchive
--    vectorscan
-   ]
-   ++ lib.optionals withBlas [
-     blas
-     lapack
-   ]
-+  ++ lib.optional withHyperscan hyperscan
-   ++ lib.optional withLuaJIT luajit
--  ++ lib.optional (!withLuaJIT) lua;
-+  ++ lib.optional (!withLuaJIT) lua
-+  ++ lib.optional withVectorscan vectorscan;
- 
-   cmakeFlags = [
-     # pcre2 jit seems to cause crashes: https://github.com/NixOS/nixpkgs/pull/181908
+Changelog: https://github.com/vacanza/python-holidays/releases/tag/v0.81
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443481
+base-commit: 1ea3c95a12c9feb3359a61107d91e154e97bb994
