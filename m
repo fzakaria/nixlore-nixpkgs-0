@@ -1,30 +1,30 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] ente-desktop: add maintainer iedame
-Date: Tue, 16 Sep 2025 23:29:50 +0000
-Message-ID: <443599.patch.b4724095f569@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] ente-auth: add maintainer iedame
+Date: Tue, 16 Sep 2025 23:29:51 +0000
+Message-ID: <443599.patch.9a597c77e327@nixpkgs.nixlore.dev>
 In-Reply-To: <443599@nixpkgs.nixlore.dev>
 References: <443599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443599/commits/b4724095f569fcf5272e77611a10663fdb4a8118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443599/commits/9a597c77e327c42200e23bb3f2fc1070cf8b0a38
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/en/ente-desktop/package.nix | 1 +
+ pkgs/by-name/en/ente-auth/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/en/ente-desktop/package.nix b/pkgs/by-name/en/ente-desktop/package.nix
-index 06e57581f319..9b971204ff7a 100644
---- a/pkgs/by-name/en/ente-desktop/package.nix
-+++ b/pkgs/by-name/en/ente-desktop/package.nix
-@@ -142,6 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       pinpox
-       yuka
+diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
+index d76b94b09ac6..58cd35d42140 100644
+--- a/pkgs/by-name/en/ente-auth/package.nix
++++ b/pkgs/by-name/en/ente-auth/package.nix
+@@ -111,6 +111,7 @@ flutter324.buildFlutterApplication rec {
+       schnow265
+       zi3m5f
+       gepbird
 +      iedame
      ];
-     platforms = lib.platforms.all;
-   };
+     mainProgram = "enteauth";
+     platforms = [
