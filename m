@@ -1,126 +1,46 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] treewide: libmusicbrainz5 -> libmusicbrainz
-Date: Tue, 16 Sep 2025 02:26:13 +0000
-Message-ID: <443319.patch.bb35c2a6b7fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] libmusicbrainz5: move to aliases
+Date: Tue, 16 Sep 2025 02:26:14 +0000
+Message-ID: <443319.patch.e5d6c617cf56@nixpkgs.nixlore.dev>
 In-Reply-To: <443319@nixpkgs.nixlore.dev>
 References: <443319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443319/commits/bb35c2a6b7fccc90d3e02b24e76da2e3bbd7dd07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443319/commits/e5d6c617cf5673b6f66da328c46cde954047c672
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cantata/package.nix      | 4 ++--
- pkgs/by-name/cy/cyanrip/package.nix      | 4 ++--
- pkgs/by-name/ne/nemo-preview/package.nix | 4 ++--
- pkgs/by-name/so/sound-juicer/package.nix | 4 ++--
- pkgs/kde/gear/libkcddb/default.nix       | 4 ++--
- 5 files changed, 10 insertions(+), 10 deletions(-)
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 4 +---
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cantata/package.nix b/pkgs/by-name/ca/cantata/package.nix
-index 8671ce1e690f..52305fa26472 100644
---- a/pkgs/by-name/ca/cantata/package.nix
-+++ b/pkgs/by-name/ca/cantata/package.nix
-@@ -16,7 +16,7 @@
-   withLame ? false,
-   lame,
-   withMusicbrainz ? false,
--  libmusicbrainz5,
-+  libmusicbrainz,
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a4ccecbed5aa..15adefb7b937 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1315,6 +1315,7 @@ mapAliases {
+   liblastfm = throw "'liblastfm' has been renamed to/replaced by 'libsForQt5.liblastfm'"; # Converted to throw 2024-10-17
+   libmp3splt = throw "'libmp3splt' has been removed due to lack of maintenance upstream."; # Added 2025-05-17
+   libmusicbrainz3 = throw "libmusicbrainz3 has been removed as it was obsolete and unused"; # Added 2025-09-16
++  libmusicbrainz5 = libmusicbrainz; # Added 2025-09-16
+   libmx = throw "'libmx' has been removed due to lack of maintenance upstream."; # Added 2024-12-04
+   liboop = throw "liboop has been removed as it is unmaintained upstream."; # Added 2024-08-14
+   libosmo-sccp = libosmo-sigtran; # Added 2024-12-20
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 03f04766c314..b4b71a3845d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8183,9 +8183,7 @@ with pkgs;
  
-   withTaglib ? true,
-   taglib_1,
-@@ -129,7 +129,7 @@ let
-     {
-       names = [ "MUSICBRAINZ" ];
-       enable = withMusicbrainz;
--      pkgs = [ libmusicbrainz5 ];
-+      pkgs = [ libmusicbrainz ];
-     }
-     {
-       names = [ "ONLINE_SERVICES" ];
-diff --git a/pkgs/by-name/cy/cyanrip/package.nix b/pkgs/by-name/cy/cyanrip/package.nix
-index 2af30984eecc..0547ed7d6bf6 100644
---- a/pkgs/by-name/cy/cyanrip/package.nix
-+++ b/pkgs/by-name/cy/cyanrip/package.nix
-@@ -8,7 +8,7 @@
-   ffmpeg-headless,
-   libcdio,
-   libcdio-paranoia,
--  libmusicbrainz5,
-+  libmusicbrainz,
-   curl,
- }:
- stdenv.mkDerivation (finalAttrs: {
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ffmpeg-headless
-     libcdio
-     libcdio-paranoia
--    libmusicbrainz5
-+    libmusicbrainz
-     curl
-   ];
+   libmicrohttpd = libmicrohttpd_1_0;
  
-diff --git a/pkgs/by-name/ne/nemo-preview/package.nix b/pkgs/by-name/ne/nemo-preview/package.nix
-index 83d5742af99c..84223dcf99f9 100644
---- a/pkgs/by-name/ne/nemo-preview/package.nix
-+++ b/pkgs/by-name/ne/nemo-preview/package.nix
-@@ -10,7 +10,7 @@
-   cjs,
-   gtksourceview4,
-   gobject-introspection,
--  libmusicbrainz5,
-+  libmusicbrainz,
-   webkitgtk_4_1,
-   clutter-gtk,
-   clutter-gst,
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gtk3
-     cjs
-     gtksourceview4
--    libmusicbrainz5
-+    libmusicbrainz
-     webkitgtk_4_1
-     clutter-gtk
-     clutter-gst
-diff --git a/pkgs/by-name/so/sound-juicer/package.nix b/pkgs/by-name/so/sound-juicer/package.nix
-index 426ee4cfaa08..b949fdf00fa0 100644
---- a/pkgs/by-name/so/sound-juicer/package.nix
-+++ b/pkgs/by-name/so/sound-juicer/package.nix
-@@ -14,7 +14,7 @@
-   gnome,
-   adwaita-icon-theme,
-   gst_all_1,
--  libmusicbrainz5,
-+  libmusicbrainz,
-   libdiscid,
-   isocodes,
-   gsettings-desktop-schemas,
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     libcanberra-gtk3
-     adwaita-icon-theme
-     gsettings-desktop-schemas
--    libmusicbrainz5
-+    libmusicbrainz
-     libdiscid
-     isocodes
-     gst_all_1.gstreamer
-diff --git a/pkgs/kde/gear/libkcddb/default.nix b/pkgs/kde/gear/libkcddb/default.nix
-index fea14f50c6e3..b0fb7d408b86 100644
---- a/pkgs/kde/gear/libkcddb/default.nix
-+++ b/pkgs/kde/gear/libkcddb/default.nix
-@@ -1,9 +1,9 @@
- {
-   mkKdeDerivation,
--  libmusicbrainz5,
-+  libmusicbrainz,
- }:
- mkKdeDerivation {
-   pname = "libkcddb";
+-  libmusicbrainz5 = callPackage ../development/libraries/libmusicbrainz/5.x.nix { };
+-
+-  libmusicbrainz = libmusicbrainz5;
++  libmusicbrainz = callPackage ../development/libraries/libmusicbrainz/5.x.nix { };
  
--  extraBuildInputs = [ libmusicbrainz5 ];
-+  extraBuildInputs = [ libmusicbrainz ];
- }
+   libosmscout = libsForQt5.callPackage ../development/libraries/libosmscout { };
+ 
