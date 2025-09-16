@@ -1,15 +1,17 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wootility: 5.0.6 -> 5.1.0
-Date: Tue, 16 Sep 2025 05:35:34 +0000
-Message-ID: <443002.c3295488170@nixpkgs.nixlore.dev>
-In-Reply-To: <443002@nixpkgs.nixlore.dev>
-References: <443002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.1.6 -> 0.2.1
+Date: Tue, 16 Sep 2025 06:54:39 +0000
+Message-ID: <443004.c3295978446@nixpkgs.nixlore.dev>
+In-Reply-To: <443004@nixpkgs.nixlore.dev>
+References: <443004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443002#issuecomment-3295488170
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443004#issuecomment-3295978446
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do!
+> @knl before someone with merging permissions merge this, can you add `mainProgram` to the metadata?
+
+@leiserfg done
