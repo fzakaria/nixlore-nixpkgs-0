@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Firefox: 142.1.0 -> 143.0; 140.2.0esr -> 140.3.0esr
-Date: Tue, 16 Sep 2025 13:53:40 +0000
-Message-ID: <443288.merged.1758030820@nixpkgs.nixlore.dev>
-In-Reply-To: <443288@nixpkgs.nixlore.dev>
-References: <443288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] Firefox: 142.1.0 -> 143.0; 140.2.0esr -> 140.3.0esr
+Date: Tue, 16 Sep 2025 13:54:19 +0000
+Message-ID: <443441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443288
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443441
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23797645c9177c0e45fcf42ea1974541100ff0d7.
+Bot-based backport to `release-25.05`, triggered by a label in #443288.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443441
+base-commit: f929b9baa4f6b07a47f1bc253c14b0b3d0b5e636
