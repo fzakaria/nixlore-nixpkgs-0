@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mctc-lib: fix openmp cores in checkPhase
-Date: Tue, 16 Sep 2025 08:22:18 +0000
-Message-ID: <442441.merged.1758010938@nixpkgs.nixlore.dev>
-In-Reply-To: <442441@nixpkgs.nixlore.dev>
-References: <442441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.4.1 -> 1.4.2
+Date: Tue, 16 Sep 2025 08:30:40 +0000
+Message-ID: <442343.c3296583796@nixpkgs.nixlore.dev>
+In-Reply-To: <442343@nixpkgs.nixlore.dev>
+References: <442343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442441
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442343#issuecomment-3296583796
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10b2c7a3e366b24d28b7366ce6a5038b25eac5bc.
+Thank you!
