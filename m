@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/goldwarden,goldwarden: drop
-Date: Tue, 16 Sep 2025 19:09:31 +0000
-Message-ID: <443542.r3231322979@nixpkgs.nixlore.dev>
-In-Reply-To: <443542@nixpkgs.nixlore.dev>
-References: <443542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot: 4.4.1-stable -> 4.5-stable
+Date: Tue, 16 Sep 2025 19:12:39 +0000
+Message-ID: <443435.c3300016464@nixpkgs.nixlore.dev>
+In-Reply-To: <443435@nixpkgs.nixlore.dev>
+References: <443435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443542#pullrequestreview-3231322979
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443435#issuecomment-3300016464
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @niklaskorz would you mind confirming the problem with the update script?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Can confirm it fails without the fix, added the fix inbetween the 4.5 init and the godot default version change
