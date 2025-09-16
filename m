@@ -1,27 +1,17 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aic8800: init at 4.0+git20250410.b99ca8b6-2
-Date: Tue, 16 Sep 2025 19:29:21 +0000
-Message-ID: <443520.rc2353452386@nixpkgs.nixlore.dev>
-In-Reply-To: <443520.rc2353340025@nixpkgs.nixlore.dev>
-References: <443520@nixpkgs.nixlore.dev> <443520.rc2353340025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/goldwarden,goldwarden: drop
+Date: Tue, 16 Sep 2025 19:30:58 +0000
+Message-ID: <443542.r3231406038@nixpkgs.nixlore.dev>
+In-Reply-To: <443542@nixpkgs.nixlore.dev>
+References: <443542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#discussion_r2353452386
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443542#pullrequestreview-3231406038
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/aic8800/default.nix b/pkgs/os-specific/linux/aic8800/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    runHook preInstall
-> +
-> +    make $makeFlags M="$PWD"/src/PCIE/driver_fw/driver/aic8800/aic8800_fdrv
-> +    make $makeFlags M="$PWD"/src/SDIO/driver_fw/driver/aic8800
-> +    make $makeFlags M="$PWD"/src/USB/driver_fw/drivers/aic8800
-> +    make $makeFlags M="$PWD"/src/USB/driver_fw/drivers/aic_btusb
+Approved.
 
-aha, faster a lot
+Reviewed-by: iedame <iedame@users.noreply.github.com>
