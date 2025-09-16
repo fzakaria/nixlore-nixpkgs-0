@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-mockery: 3.5.4 -> 3.5.5
-Date: Tue, 16 Sep 2025 20:30:22 +0000
-Message-ID: <443563.patch.dd101dafea8c@nixpkgs.nixlore.dev>
-In-Reply-To: <443563@nixpkgs.nixlore.dev>
-References: <443563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 1.1.10 -> 1.1.11
+Date: Tue, 16 Sep 2025 20:35:17 +0000
+Message-ID: <443558.c3300271332@nixpkgs.nixlore.dev>
+In-Reply-To: <443558@nixpkgs.nixlore.dev>
+References: <443558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443563/commits/dd101dafea8ce66b65cbb24ffebb414610976f52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443558#issuecomment-3300271332
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-mockery/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-mockery/package.nix b/pkgs/by-name/go/go-mockery/package.nix
-index 1bd71db76364..e948a4dc8af8 100644
---- a/pkgs/by-name/go/go-mockery/package.nix
-+++ b/pkgs/by-name/go/go-mockery/package.nix
-@@ -10,17 +10,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-mockery";
--  version = "3.5.4";
-+  version = "3.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "vektra";
-     repo = "mockery";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-G2ROYZlIsl8sVpA41EYUxbNImxxC5vxj5SQZJB9BF/E=";
-+    hash = "sha256-paoI7KkpLbpQyEwS/oW8Ck9KiJRTUxzFzihsnFyhrCw=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-QHvD+hJLEPGpl4ZRux6JKwP6f5F2sfWFghSAtZGU+XM=";
-+  vendorHash = "sha256-YOhlytIMgMHwj2BM/6vOeheyQd4nUuDWpkwLdCqru8c=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443558`
+Commit: `f72cf3a4f87bc64cb5fb71d6c911baeb81e7da40`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fheroes2
