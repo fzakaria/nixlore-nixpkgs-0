@@ -1,31 +1,19 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] lunatask: 2.1.6 -> 2.1.7
-Date: Tue, 16 Sep 2025 18:53:57 +0000
-Message-ID: <443535.r3231278500@nixpkgs.nixlore.dev>
-In-Reply-To: <443535@nixpkgs.nixlore.dev>
-References: <443535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-readers-llama-parse: 0.5.0 -> 0.5.1
+Date: Tue, 16 Sep 2025 18:54:24 +0000
+Message-ID: <443527.r3231279666@nixpkgs.nixlore.dev>
+In-Reply-To: <443527@nixpkgs.nixlore.dev>
+References: <443527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443535#pullrequestreview-3231278500
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443527#pullrequestreview-3231279666
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+Change looks good to me.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443535`
-Commit: `0117a401ecd96f5d25db6f66d35a044e5d199309`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lunatask
-
-Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
