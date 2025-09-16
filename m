@@ -1,32 +1,37 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] levmar: install new header
-Date: Tue, 16 Sep 2025 10:39:40 +0000
-Message-ID: <443392.patch.e27f62e8a5ba@nixpkgs.nixlore.dev>
-In-Reply-To: <443392@nixpkgs.nixlore.dev>
-References: <443392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.102.7 -> 1.103.0
+Date: Tue, 16 Sep 2025 10:45:33 +0000
+Message-ID: <443388.c3297673226@nixpkgs.nixlore.dev>
+In-Reply-To: <443388@nixpkgs.nixlore.dev>
+References: <443388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443392/commits/e27f62e8a5bac183df324c0336cb91f8f6715b7f
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443388#issuecomment-3297673226
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lm.h only says it is deprecated and include levmar.h
----
- pkgs/by-name/le/levmar/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/levmar/package.nix b/pkgs/by-name/le/levmar/package.nix
-index 56421432aec3..9f88eef7e1d8 100644
---- a/pkgs/by-name/le/levmar/package.nix
-+++ b/pkgs/by-name/le/levmar/package.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p $out/include $out/lib
--    cp lm.h $out/include
-+    cp levmar.h lm.h $out/include
-     cp liblevmar.a $out/lib
-   '';
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443388`
+Commit: [`45d5f669f16e8087da83585d2749d5ece9c89730`](https://github.com/NixOS/nixpkgs/commit/45d5f669f16e8087da83585d2749d5ece9c89730) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45d5f669f16e8087da83585d2749d5ece9c89730..pull/443388/head))
+Merge: [`9b35e8206545c18213ce7836ed785d066fe95a97`](https://github.com/NixOS/nixpkgs/commit/9b35e8206545c18213ce7836ed785d066fe95a97)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/17763053428
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- raycast
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- raycast
