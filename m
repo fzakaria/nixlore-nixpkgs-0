@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-25.05] libapparmor: 4.1.1 -> 4.1.2
-Date: Tue, 16 Sep 2025 10:08:44 +0000
-Message-ID: <443359.merged.1758017324@nixpkgs.nixlore.dev>
-In-Reply-To: <443359@nixpkgs.nixlore.dev>
-References: <443359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rspamd: add option to use hyperscan or vectorscan
+Date: Tue, 16 Sep 2025 10:11:36 +0000
+Message-ID: <443372.c3297403989@nixpkgs.nixlore.dev>
+In-Reply-To: <443372@nixpkgs.nixlore.dev>
+References: <443372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443359
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443372#issuecomment-3297403989
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as 82495e637af49dc35ea1bf1af531805852757cdd.
+The bot's advice still stays tho. See CONTRIBUTING.md on branch workflow
