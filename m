@@ -1,89 +1,75 @@
 From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/podman: Introduce new option `extraRuntimes`
-Date: Tue, 16 Sep 2025 11:29:14 +0000
-Message-ID: <443399.patch.c26558c5cc1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/podman: Add test with podman without runc
+Date: Tue, 16 Sep 2025 11:29:15 +0000
+Message-ID: <443399.patch.f33ac79c242e@nixpkgs.nixlore.dev>
 In-Reply-To: <443399@nixpkgs.nixlore.dev>
 References: <443399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443399/commits/c26558c5cc1adaca32a99968e125d3e2fad1e804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443399/commits/f33ac79c242e42f2307f1e2cb956b0a09cb01d80
 X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This disables the hard, not overridable, dependency on `runc`.
-It also sharpens the description of `extraPackages` to highlight the
-difference between those options.
-
-Fixes #443274.
 ---
- .../modules/virtualisation/podman/default.nix | 42 ++++++++++++-------
- 1 file changed, 26 insertions(+), 16 deletions(-)
+ nixos/tests/podman/default.nix | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-index 962e5f494d15..f82fb5a99aee 100644
---- a/nixos/modules/virtualisation/podman/default.nix
-+++ b/nixos/modules/virtualisation/podman/default.nix
-@@ -103,13 +103,24 @@ in
-     extraPackages = mkOption {
-       type = with types; listOf package;
-       default = [ ];
-+      description = ''
-+        Extra dependencies for podman to be placed on $PATH in the wrapper.
-+      '';
-+    };
+diff --git a/nixos/tests/podman/default.nix b/nixos/tests/podman/default.nix
+index 164f769b1fb0..3975d176f64e 100644
+--- a/nixos/tests/podman/default.nix
++++ b/nixos/tests/podman/default.nix
+@@ -32,6 +32,12 @@ import ../make-test-python.nix (
+           boot.supportedFilesystems = [ "zfs" ];
+           networking.hostId = "00000000";
+         };
++      rootful_norunc =
++        { pkgs, ... }:
++        {
++          virtualisation.podman.enable = true;
++          virtualisation.podman.extraRuntimes = [ ];
++        };
+       rootless =
+         { pkgs, ... }:
+         {
+@@ -80,6 +86,7 @@ import ../make-test-python.nix (
+ 
+ 
+       rootful.wait_for_unit("sockets.target")
++      rootful_norunc.wait_for_unit("sockets.target")
+       rootless.wait_for_unit("sockets.target")
+       dns.wait_for_unit("sockets.target")
+       docker.wait_for_unit("sockets.target")
+@@ -112,6 +119,31 @@ import ../make-test-python.nix (
+           rootful.succeed("podman stop sleeping")
+           rootful.succeed("podman rm sleeping")
+ 
++      # now without installed runc
++      with subtest("Run runc-less container as root with runc"):
++          rootful_norunc.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
++          rootful_norunc.fail(
++              "podman run --runtime=runc -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++          )
 +
-+    extraRuntimes = mkOption {
-+      type = with types; listOf package;
-+      # keep the default in sync with the podman package
-+      default = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.runc ];
-+      defaultText = lib.literalExpression ''lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.runc ]'';
-       example = lib.literalExpression ''
-         [
-           pkgs.gvisor
-         ]
-       '';
-       description = ''
--        Extra packages to be installed in the Podman wrapper.
-+        Extra runtime packages to be installed in the Podman wrapper.
-+        Those are then placed in libexec/podman, i.e. are seen as podman internal commands.
-       '';
-     };
- 
-@@ -161,21 +172,20 @@ in
-                 config.systemd.package # To allow systemd-based container healthchecks
-               ]
-               ++ lib.optional (config.boot.supportedFilesystems.zfs or false) config.boot.zfs.package;
--            extraRuntimes = [
--              pkgs.runc
--            ]
--            ++
--              lib.optionals
--                (
--                  config.virtualisation.containers.containersConf.settings.network.default_rootless_network_cmd or ""
--                  == "slirp4netns"
--                )
--                (
--                  with pkgs;
--                  [
--                    slirp4netns
--                  ]
--                );
-+            extraRuntimes =
-+              cfg.extraRuntimes
-+              ++
-+                lib.optionals
-+                  (
-+                    config.virtualisation.containers.containersConf.settings.network.default_rootless_network_cmd or ""
-+                    == "slirp4netns"
-+                  )
-+                  (
-+                    with pkgs;
-+                    [
-+                      slirp4netns
-+                    ]
-+                  );
-           };
-       };
- 
++      with subtest("Run runc-less container as root with crun"):
++          rootful_norunc.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
++          rootful_norunc.succeed(
++              "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++          )
++          rootful_norunc.succeed("podman ps | grep sleeping")
++          rootful_norunc.succeed("podman stop sleeping")
++          rootful_norunc.succeed("podman rm sleeping")
++
++      with subtest("Run runc-less container as root with the default backend"):
++          rootful_norunc.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
++          rootful_norunc.succeed(
++              "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++          )
++          rootful_norunc.succeed("podman ps | grep sleeping")
++          rootful_norunc.succeed("podman stop sleeping")
++          rootful_norunc.succeed("podman rm sleeping")
++
+       # start systemd session for rootless
+       rootless.succeed("loginctl enable-linger alice")
+       rootless.succeed(su_cmd("whoami"))
