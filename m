@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_json=5Fc:_don=E2=80=99t_build_apps?=
-Date: Tue, 16 Sep 2025 04:09:01 +0000
-Message-ID: <443327.closed.1757995741@nixpkgs.nixlore.dev>
+Date: Tue, 16 Sep 2025 04:09:02 +0000
+Message-ID: <443327.reopened.1757995742@nixpkgs.nixlore.dev>
 In-Reply-To: <443327@nixpkgs.nixlore.dev>
 References: <443327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
