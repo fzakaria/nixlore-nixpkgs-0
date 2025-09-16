@@ -1,56 +1,46 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meowlnir: 0.7.0 -> 26.01
-Date: Tue, 16 Sep 2025 14:45:40 +0000
-Message-ID: <443460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meowlnir: 0.7.0 -> 26.01
+Date: Tue, 16 Sep 2025 14:45:41 +0000
+Message-ID: <443460.patch.24d3327e5282@nixpkgs.nixlore.dev>
+In-Reply-To: <443460@nixpkgs.nixlore.dev>
+References: <443460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443460/commits/24d3327e5282f9a169b53c93443ba02a7ee36c38
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mau.fi/blog/2025-09-mautrix-release/
-https://github.com/maunium/meowlnir/releases/v0.8.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/me/meowlnir/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443460
-base-commit: e451b2b43101392c513ff709124bd84cb42d93fb
+diff --git a/pkgs/by-name/me/meowlnir/package.nix b/pkgs/by-name/me/meowlnir/package.nix
+index bc00dad687e9..c0e3d35c4e49 100644
+--- a/pkgs/by-name/me/meowlnir/package.nix
++++ b/pkgs/by-name/me/meowlnir/package.nix
+@@ -9,18 +9,19 @@
+ 
+ buildGoModule rec {
+   pname = "meowlnir";
+-  version = "0.7.0";
++  version = "26.01";
++  tag = "v0.2601.0";
+ 
+   src = fetchFromGitHub {
+     owner = "maunium";
+     repo = "meowlnir";
+-    tag = "v${version}";
+-    hash = "sha256-S0GrM8uKfWJh0/oAQp2f7P+yj99N0bovCNscM8b7tB8=";
++    inherit tag;
++    hash = "sha256-vrj19+YuhCFwluR+f73WPOJ4bMVxzoG3WjWrN3QuhZ0=";
+   };
+ 
+   buildInputs = [ olm ];
+ 
+-  vendorHash = "sha256-gzigJ2gg9jaREbFdX+38sUV8I/gcB5x+lYaABnS2Mbk=";
++  vendorHash = "sha256-l6H6NqAq3C0OBYaea3ed6g/wHdNmo5tVkgizx+vU09E=";
+ 
+   doCheck = true;
+   doInstallCheck = true;
