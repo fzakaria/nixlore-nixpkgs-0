@@ -1,15 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] curl: enable HTTP/3 support by default
-Date: Tue, 16 Sep 2025 13:06:47 +0000
-Message-ID: <435914.c3298690203@nixpkgs.nixlore.dev>
+Date: Tue, 16 Sep 2025 13:35:21 +0000
+Message-ID: <435914.c3298809921@nixpkgs.nixlore.dev>
 In-Reply-To: <435914@nixpkgs.nixlore.dev>
 References: <435914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435914#issuecomment-3298690203
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435914#issuecomment-3298809921
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin I'm not sure I understand what you are suggesting. This PR also uses ngtcp2 (and OpenSSL for crypto) for curl's http/3 support
+This PR release changes the QUIC protocol implementation in ngtcp2 from OpenSSL 3.5, which is not supported by other projects. This may lead to bugs.
