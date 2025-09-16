@@ -1,15 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: add option to use hyperscan or vectorscan
-Date: Tue, 16 Sep 2025 10:11:36 +0000
-Message-ID: <443372.c3297403989@nixpkgs.nixlore.dev>
-In-Reply-To: <443372@nixpkgs.nixlore.dev>
-References: <443372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoci: fix program name for shell completion
+Date: Tue, 16 Sep 2025 10:15:16 +0000
+Message-ID: <443385.r3228970018@nixpkgs.nixlore.dev>
+In-Reply-To: <443385@nixpkgs.nixlore.dev>
+References: <443385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443372#issuecomment-3297403989
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443385#pullrequestreview-3228970018
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bot's advice still stays tho. See CONTRIBUTING.md on branch workflow
+Approved.
+
+Thanks.
+
+Trivy is my go-to for just copying this stuff for other/new packages 😅
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
