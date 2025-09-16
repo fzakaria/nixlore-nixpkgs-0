@@ -1,46 +1,63 @@
-From: "Szymon Pajka" <szymon.pajka@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify/darwin: 1.2.70.409 -> 1.2.72.438
-Date: Tue, 16 Sep 2025 20:44:56 +0000
-Message-ID: <443564.patch.841b38dc79c3@nixpkgs.nixlore.dev>
-In-Reply-To: <443564@nixpkgs.nixlore.dev>
-References: <443564@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixfmt:_1.0.0_=E2=86=92_1.0.1?=
+Date: Tue, 16 Sep 2025 20:45:01 +0000
+Message-ID: <443560.c3300298428@nixpkgs.nixlore.dev>
+In-Reply-To: <443560@nixpkgs.nixlore.dev>
+References: <443560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443564/commits/841b38dc79c3299d79e3ea52b6d0fa8a660b7d6a
-X-GitHub-Login: szympajka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443560#issuecomment-3300298428
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spotify/darwin.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spotify/darwin.nix b/pkgs/by-name/sp/spotify/darwin.nix
-index cb9ddae6591e..82dac7568b5a 100644
---- a/pkgs/by-name/sp/spotify/darwin.nix
-+++ b/pkgs/by-name/sp/spotify/darwin.nix
-@@ -11,18 +11,18 @@
- stdenv.mkDerivation {
-   inherit pname;
- 
--  version = "1.2.70.409";
-+  version = "1.2.72.438";
- 
-   src =
-     if stdenv.hostPlatform.isAarch64 then
-       (fetchurl {
--        url = "https://web.archive.org/web/20250826093914/https://download.scdn.co/SpotifyARM64.dmg";
--        hash = "sha256-bs+rSMfIFG0FyHGDUtuk6tSbd5l6r6qUNH20hQQjZC0=";
-+        url = "https://web.archive.org/web/20250912003756/https://download.scdn.co/SpotifyARM64.dmg";
-+        hash = "sha256-K+dwlT4hd/SWbQT23ESZY8gGQ8bf5x5CpepMz5Wd6Ng=";
-       })
-     else
-       (fetchurl {
--        url = "https://web.archive.org/web/20250826093142/https://download.scdn.co/Spotify.dmg";
--        hash = "sha256-i1mHX7zo/07sHrGm8c6SQdFekRuJXOmqCcOk2IYPeLI=";
-+        url = "https://web.archive.org/web/20250912003614/https://download.scdn.co/Spotify.dmg";
-+        hash = "sha256-qGoU8wWfuGvAZR4/998kvoPTqkaJPHASTRyZL8Kitzs=";
-       });
- 
-   nativeBuildInputs = [ undmg ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443560`
+Commit: [`a7502898db67000a9d5c7fe1f0359ee5fd6dbe65`](https://github.com/NixOS/nixpkgs/commit/a7502898db67000a9d5c7fe1f0359ee5fd6dbe65) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7502898db67000a9d5c7fe1f0359ee5fd6dbe65..pull/443560/head))
+Merge: [`09e01abdef56192f7340f9c50fdfc7db25f379db`](https://github.com/NixOS/nixpkgs/commit/09e01abdef56192f7340f9c50fdfc7db25f379db)
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/17778220926
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nil
+- nixfmt
+- nixfmt-tree
+- tests.texlive.tlpdbNix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nil
+- nixfmt
+- nixfmt-tree
+- tests.texlive.tlpdbNix
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- nil
+- nixfmt
+- nixfmt-tree
+- tests.texlive.tlpdbNix
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- nil
+- nixfmt
+- nixfmt-tree
+- tests.texlive.tlpdbNix
