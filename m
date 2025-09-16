@@ -1,17 +1,23 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: exaile: plugin says "TLS Support is not available"
-Date: Tue, 16 Sep 2025 02:24:00 +0000
-Message-ID: <442879.c3294614776@nixpkgs.nixlore.dev>
-In-Reply-To: <442879@nixpkgs.nixlore.dev>
-References: <442879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/niri: add xwayland-satellite option
+Date: Tue, 16 Sep 2025 03:44:41 +0000
+Message-ID: <442948.c3294753634@nixpkgs.nixlore.dev>
+In-Reply-To: <442948@nixpkgs.nixlore.dev>
+References: <442948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442879#issuecomment-3294614776
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442948#issuecomment-3294753634
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems reasonable, but I can't reproduce on my nixos-25.05/sway system -- the wikipedia plugin works fine.
+> this is most easily done by moving this addition into a separate file (like `programs/wayland/niri/xwayland-satellite.nix`)
 
-The most reasonable pattern I'm seeing in nixpkgs seems to be adding `--prefix GIO_EXTRA_MODULES : ${glib-networking}/lib/gio/modules` to `wrapProgram`. I don't really want to submit a patch myself at this point unless I can verify it resolves the issue. Would be nice to understand what environmental factors cause the issue on some systems and not others too.
+So I should create a new `niri` folder and migrate the current module to `niri/default.nix`?
+
+> this option should probably be enabled by default.
+
+I initially left this on by default, but the xwayland service in the module was disabled so I turned it off.
+
+https://github.com/NixOS/nixpkgs/blob/1543ecffbd1122d3e8e4b65d07c7451d2ca50166/nixos/modules/programs/wayland/niri.nix#L46
