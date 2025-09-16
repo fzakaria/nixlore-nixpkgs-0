@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] onnxruntime: 1.22.0 -> 1.22.2
-Date: Tue, 16 Sep 2025 13:50:13 +0000
-Message-ID: <437307.c3298870911@nixpkgs.nixlore.dev>
-In-Reply-To: <437307@nixpkgs.nixlore.dev>
-References: <437307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wpa_supplicant: add option to pass additional configuration files
+Date: Tue, 16 Sep 2025 17:21:06 +0000
+Message-ID: <437247.c3299676544@nixpkgs.nixlore.dev>
+In-Reply-To: <437247@nixpkgs.nixlore.dev>
+References: <437247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437307#issuecomment-3298870911
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437247#issuecomment-3299676544
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to nss 3.116 update, which was reverted a few hours ago.
+added your patch now and tested that with the local setup. it works fine, thank you! and yeah, this is most likely the cleaner way than attempting to concat config files
