@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanactl: 0.1.3 -> 0.1.4
-Date: Tue, 16 Sep 2025 18:14:10 +0000
-Message-ID: <443515.merged.1758046450@nixpkgs.nixlore.dev>
-In-Reply-To: <443515@nixpkgs.nixlore.dev>
-References: <443515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] postgresql_jdbc: add junixsocket-common and junixsocket-native-common
+Date: Tue, 16 Sep 2025 18:14:54 +0000
+Message-ID: <443533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443515
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443533
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84b045b94da4d4b5d5f2657096bf48b74a763ba8.
+Bot-based backport to `release-25.05`, triggered by a label in #440965.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443533
+base-commit: e3ef25525e0caff525bd9904c31cbd187c8b0d7b
