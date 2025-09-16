@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pikepdf: 9.8.1 -> 9.11.0
-Date: Tue, 16 Sep 2025 00:08:48 +0000
-Message-ID: <425668.merged.1757981328@nixpkgs.nixlore.dev>
-In-Reply-To: <425668@nixpkgs.nixlore.dev>
-References: <425668@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: virbr0 always DOWN
+Date: Tue, 16 Sep 2025 10:48:38 +0000
+Message-ID: <425874.c3297697897@nixpkgs.nixlore.dev>
+In-Reply-To: <425874@nixpkgs.nixlore.dev>
+References: <425874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425668
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425874#issuecomment-3297697897
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6d327d9a7653febed6980ac1990daaea94fcd2da.
+related https://github.com/NixOS/nixpkgs/pull/432610
+so this problem should be fixed
