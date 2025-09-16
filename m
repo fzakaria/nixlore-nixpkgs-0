@@ -1,37 +1,60 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_nixfmt:_1.0.0_=E2=86=92_1.0.1?=
-Date: Tue, 16 Sep 2025 20:29:08 +0000
-Message-ID: <443560.patch.a7502898db67@nixpkgs.nixlore.dev>
-In-Reply-To: <443560@nixpkgs.nixlore.dev>
-References: <443560@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_inputplumber_0.60.8_=E2=86=92_0.63.1?=
+Date: Tue, 16 Sep 2025 20:29:38 +0000
+Message-ID: <443561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443560/commits/a7502898db67000a9d5c7fe1f0359ee5fd6dbe65
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443561
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixfmt/releases/tag/v1.0.1
----
- pkgs/by-name/ni/nixfmt/generated-package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ni/nixfmt/generated-package.nix b/pkgs/by-name/ni/nixfmt/generated-package.nix
-index 03e7998038e4..df4a00eb9cf1 100644
---- a/pkgs/by-name/ni/nixfmt/generated-package.nix
-+++ b/pkgs/by-name/ni/nixfmt/generated-package.nix
-@@ -23,10 +23,10 @@
- }:
- mkDerivation {
-   pname = "nixfmt";
--  version = "1.0.0";
-+  version = "1.0.1";
-   src = fetchzip {
--    url = "https://github.com/nixos/nixfmt/archive/v1.0.0.tar.gz";
--    sha256 = "0iy2p893b2b5y4mvhy0d62675a7nd8fc6jm9mr32v9h2baj9ii3p";
-+    url = "https://github.com/nixos/nixfmt/archive/v1.0.1.tar.gz";
-+    sha256 = "00ra92pq3926vr96wjzn9109zljbv1qy64nv9p2vgabnwwhx5nll";
-   };
-   isLibrary = true;
-   isExecutable = true;
+- Unstable (25.11)
+
+### Package name
+
+inputplumber
+
+### Upstream version
+
+0.63.1
+
+### Nixpkgs version
+
+0.60.8
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+This adds support for polkit, with polkit checks disabled by default. However, `$out/share/polkit-1` should still be present. If the existing tooling doesn't handle this correctly this might need manual fixing.
+
+### Notify maintainers
+
+@ShadowApex 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/443561
