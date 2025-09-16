@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onetbb: fix build on exotic platforms
-Date: Tue, 16 Sep 2025 21:15:37 +0000
-Message-ID: <442996.c3300378792@nixpkgs.nixlore.dev>
-In-Reply-To: <442996@nixpkgs.nixlore.dev>
-References: <442996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxigraph: 0.4.11 -> 0.5.0
+Date: Tue, 16 Sep 2025 21:27:55 +0000
+Message-ID: <442720.c3300410537@nixpkgs.nixlore.dev>
+In-Reply-To: <442720@nixpkgs.nixlore.dev>
+References: <442720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442996#issuecomment-3300378792
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442720#issuecomment-3300410537
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs rebasing on `staging` for the `onetbb` rename. Otherwise LGTM!
+I also tested the "import dataset and run queries" usecase on aarch64-darwin.
