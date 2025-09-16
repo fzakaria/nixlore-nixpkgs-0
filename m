@@ -1,167 +1,100 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: update
-Date: Tue, 16 Sep 2025 15:20:32 +0000
-Message-ID: <443427.c3299261734@nixpkgs.nixlore.dev>
-In-Reply-To: <443427@nixpkgs.nixlore.dev>
-References: <443427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.optax: 0.2.5 -> 0.2.6
+Date: Tue, 16 Sep 2025 15:20:49 +0000
+Message-ID: <443279.c3299262772@nixpkgs.nixlore.dev>
+In-Reply-To: <443279@nixpkgs.nixlore.dev>
+References: <443279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443427#issuecomment-3299261734
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443279#issuecomment-3299262772
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 443427`
-Commit: [`f207e0cc38e37ffdf8a50621bde767f207fc0936`](https://github.com/NixOS/nixpkgs/commit/f207e0cc38e37ffdf8a50621bde767f207fc0936) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f207e0cc38e37ffdf8a50621bde767f207fc0936..pull/443427/head))
-Merge: [`41397d76b04bac3f2b7f41a1cf56bf4d99dbc01b`](https://github.com/NixOS/nixpkgs/commit/41397d76b04bac3f2b7f41a1cf56bf4d99dbc01b)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17770097300
+Command: `nixpkgs-review pr 443279`
+Commit: `8795f77e6d33c89f0bd62785509990697d77c4cd`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 30 packages built:
+  :white_check_mark: 74 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-ce
-- python312Packages.mypy-boto3-ce.dist
-- python312Packages.mypy-boto3-medical-imaging
-- python312Packages.mypy-boto3-medical-imaging.dist
-- python312Packages.mypy-boto3-payment-cryptography
-- python312Packages.mypy-boto3-payment-cryptography.dist
-- python312Packages.mypy-boto3-s3control
-- python312Packages.mypy-boto3-s3control.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-ce
-- python313Packages.mypy-boto3-ce.dist
-- python313Packages.mypy-boto3-medical-imaging
-- python313Packages.mypy-boto3-medical-imaging.dist
-- python313Packages.mypy-boto3-payment-cryptography
-- python313Packages.mypy-boto3-payment-cryptography.dist
-- python313Packages.mypy-boto3-s3control
-- python313Packages.mypy-boto3-s3control.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 30 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-ce
-- python312Packages.mypy-boto3-ce.dist
-- python312Packages.mypy-boto3-medical-imaging
-- python312Packages.mypy-boto3-medical-imaging.dist
-- python312Packages.mypy-boto3-payment-cryptography
-- python312Packages.mypy-boto3-payment-cryptography.dist
-- python312Packages.mypy-boto3-s3control
-- python312Packages.mypy-boto3-s3control.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-ce
-- python313Packages.mypy-boto3-ce.dist
-- python313Packages.mypy-boto3-medical-imaging
-- python313Packages.mypy-boto3-medical-imaging.dist
-- python313Packages.mypy-boto3-payment-cryptography
-- python313Packages.mypy-boto3-payment-cryptography.dist
-- python313Packages.mypy-boto3-s3control
-- python313Packages.mypy-boto3-s3control.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 30 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-ce
-- python312Packages.mypy-boto3-ce.dist
-- python312Packages.mypy-boto3-medical-imaging
-- python312Packages.mypy-boto3-medical-imaging.dist
-- python312Packages.mypy-boto3-payment-cryptography
-- python312Packages.mypy-boto3-payment-cryptography.dist
-- python312Packages.mypy-boto3-s3control
-- python312Packages.mypy-boto3-s3control.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-ce
-- python313Packages.mypy-boto3-ce.dist
-- python313Packages.mypy-boto3-medical-imaging
-- python313Packages.mypy-boto3-medical-imaging.dist
-- python313Packages.mypy-boto3-payment-cryptography
-- python313Packages.mypy-boto3-payment-cryptography.dist
-- python313Packages.mypy-boto3-s3control
-- python313Packages.mypy-boto3-s3control.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 30 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-ce
-- python312Packages.mypy-boto3-ce.dist
-- python312Packages.mypy-boto3-medical-imaging
-- python312Packages.mypy-boto3-medical-imaging.dist
-- python312Packages.mypy-boto3-payment-cryptography
-- python312Packages.mypy-boto3-payment-cryptography.dist
-- python312Packages.mypy-boto3-s3control
-- python312Packages.mypy-boto3-s3control.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-ce
-- python313Packages.mypy-boto3-ce.dist
-- python313Packages.mypy-boto3-medical-imaging
-- python313Packages.mypy-boto3-medical-imaging.dist
-- python313Packages.mypy-boto3-payment-cryptography
-- python313Packages.mypy-boto3-payment-cryptography.dist
-- python313Packages.mypy-boto3-s3control
-- python313Packages.mypy-boto3-s3control.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.optax
+- python312Packages.optax.dist
+- python312Packages.optax.testsout
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.paramax
+- python312Packages.paramax.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.equinox
+- python313Packages.equinox.dist
+- python313Packages.flowmc
+- python313Packages.flowmc.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.optax
+- python313Packages.optax.dist
+- python313Packages.optax.testsout
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+- python313Packages.paramax
+- python313Packages.paramax.dist
