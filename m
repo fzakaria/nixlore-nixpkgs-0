@@ -1,27 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seniorpw: init at 0.8.1
-Date: Tue, 16 Sep 2025 07:38:18 +0000
-Message-ID: <442983.rc2351254897@nixpkgs.nixlore.dev>
-In-Reply-To: <442983.rc2349229210@nixpkgs.nixlore.dev>
-References: <442983@nixpkgs.nixlore.dev> <442983.rc2349229210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsigsegv: disable stackoverflow tests on x86_64-darwin
+Date: Tue, 16 Sep 2025 07:45:09 +0000
+Message-ID: <442969.rc2351279331@nixpkgs.nixlore.dev>
+In-Reply-To: <442969.rc2347658132@nixpkgs.nixlore.dev>
+References: <442969@nixpkgs.nixlore.dev> <442969.rc2347658132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442983#discussion_r2351254897
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442969#discussion_r2351279331
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seniorpw/package.nix b/pkgs/by-name/se/seniorpw/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    [source.vendored-sources]
-> +    directory = "${cargoDeps}"
-> +    EOF
-> +        export CARGO_NET_OFFLINE=true
-> +        make
-> +  '';
-> +
-> +  installPhase = ''
+> diff --git a/pkgs/by-name/li/libsigsegv/package.nix b/pkgs/by-name/li/libsigsegv/package.nix
 
-Why? The current way of writing is incorrect
+> As in: let’s not even bother with the `uname` stuff, just disable them.
+
+My reasoning was to keep the checks for the vanishing number of people building libsigsegv on native x86... although I for one hope I won't have to build libsigsegv again.
