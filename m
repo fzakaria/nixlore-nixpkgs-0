@@ -1,15 +1,38 @@
-From: "antoncuranz" <antoncuranz@users.noreply.github.com>
+From: "Anton Curanz" <anton@curanz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Merge branch 'NixOS:master' into master
-Date: Tue, 16 Sep 2025 16:53:49 +0000
-Message-ID: <443504.patch.e9a47ce3da9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] iterm2: 3.6.0 -> 3.6.4
+Date: Tue, 16 Sep 2025 16:53:50 +0000
+Message-ID: <443504.patch.f1ed7401b77b@nixpkgs.nixlore.dev>
 In-Reply-To: <443504@nixpkgs.nixlore.dev>
 References: <443504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443504/commits/e9a47ce3da9b9eba6453e5b40d777acd3774f9a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443504/commits/f1ed7401b77b4f9ae471163ac0280abdec08322e
 X-GitHub-Login: antoncuranz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e9a47ce3da9b9eba6453e5b40d777acd3774f9a0 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/it/iterm2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/it/iterm2/package.nix b/pkgs/by-name/it/iterm2/package.nix
+index 74a2f4599b00..08b358430503 100644
+--- a/pkgs/by-name/it/iterm2/package.nix
++++ b/pkgs/by-name/it/iterm2/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "iterm2";
+-  version = "3.6.0";
++  version = "3.6.4";
+ 
+   src = fetchzip {
+     url = "https://iterm2.com/downloads/stable/iTerm2-${
+       lib.replaceStrings [ "." ] [ "_" ] version
+     }.zip";
+-    hash = "sha256-RYBajRsC0Ao8j+/I0zF1eKa4R67EKBI8AXvbna1ncuU=";
++    hash = "";
+   };
+ 
+   dontFixup = true;
