@@ -1,26 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Firefox: 142.1.0 -> 143.0; 140.2.0esr -> 140.3.0esr
-Date: Tue, 16 Sep 2025 01:30:00 +0000
-Message-ID: <443288.c3294522617@nixpkgs.nixlore.dev>
-In-Reply-To: <443288@nixpkgs.nixlore.dev>
-References: <443288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 6442 -> 6479
+Date: Tue, 16 Sep 2025 01:32:24 +0000
+Message-ID: <443311.c3294526109@nixpkgs.nixlore.dev>
+In-Reply-To: <443311@nixpkgs.nixlore.dev>
+References: <443311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443288#issuecomment-3294522617
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443311#issuecomment-3294526109
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-firefox-unwrapped-aarch64-darwin>  0:20.36(B /nix/store/k385hp16fsc8llfacr3phmmwnlfymdrz-bash-5.3p3/bin/bash: line 1: /nix/store/gkiablz98g8k7azs59lpaqbriy64llil-wasm32-unknown-wasi-clang-wrapper-19.1.7/bin/wasm32-unknown-wasi-cc: No such file or directory(B(B
-firefox-unwrapped-aarch64-darwin>  0:20.36(B make[1]: *** [/private/tmp/nix-build-firefox-unwrapped-143.0.drv-0/firefox-143.0/config/rules.mk:586: wasm2c_sandbox_wrapper.wasm] Error 127(B(B
-firefox-unwrapped-aarch64-darwin>  0:20.36(B make[1]: *** Waiting for unfinished jobs....(B(B
-firefox-unwrapped-aarch64-darwin>  0:20.37(B /nix/store/k385hp16fsc8llfacr3phmmwnlfymdrz-bash-5.3p3/bin/bash: line 1: /nix/store/gkiablz98g8k7azs59lpaqbriy64llil-wasm32-unknown-wasi-clang-wrapper-19.1.7/bin/wasm32-unknown-wasi-c++: No such file or directory(B(B
-firefox-unwrapped-aarch64-darwin>  0:20.38(B make[1]: *** [/private/tmp/nix-build-firefox-unwrapped-143.0.drv-0/firefox-143.0/config/rules.mk:676: AAFilter.wasm] Error 127(B(B
-firefox-unwrapped-aarch64-darwin>  0:20.38(B make[1]: Leaving directory '/private/tmp/nix-build-firefox-unwrapped-143.0.drv-0/firefox-143.0/objdir/media/libsoundtouch/src'(B(B
-firefox-unwrapped-aarch64-darwin>  0:20.38(B make: *** [/private/tmp/nix-build-firefox-unwrapped-143.0.drv-0/firefox-143.0/config/recurse.mk:72: media/libsoundtouch/src/target-objects] Error 2(B(B
-firefox-unwrapped-aarch64-darwin>  0:20.38(B make: *** Waiting for unfinished jobs....(B(B
-```
+## `nixpkgs-review` result
 
-during installPhase, cc @booxter
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443311`
+Commit: `65b0da63a357fbf03de75f2dc1e0e6298f836d66`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- llama-cpp
+- llama-cpp-rocm
+- llama-cpp-vulkan
+- ramalama
+- ramalama.dist
+- tabby
