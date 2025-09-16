@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] clash-verge-rev-bin: init at 2.4.2
-Date: Tue, 16 Sep 2025 08:03:51 +0000
-Message-ID: <443129.c3296435310@nixpkgs.nixlore.dev>
-In-Reply-To: <443129@nixpkgs.nixlore.dev>
-References: <443129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stack: requires Cabal < 3.12
+Date: Tue, 16 Sep 2025 09:02:50 +0000
+Message-ID: <443130.r3228553527@nixpkgs.nixlore.dev>
+In-Reply-To: <443130@nixpkgs.nixlore.dev>
+References: <443130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443129#issuecomment-3296435310
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443130#pullrequestreview-3228553527
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not asking to build from source. nixpkgs usually don't use the -bin suffix, you can put this into clash-verge-rev.
+Approved.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
