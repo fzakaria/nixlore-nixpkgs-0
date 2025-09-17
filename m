@@ -1,55 +1,109 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "Sapphire" <imsapphire0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vrcx: make more overridable
-Date: Wed, 17 Sep 2025 20:57:49 +0000
-Message-ID: <443865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vrcx: make overridable
+Date: Wed, 17 Sep 2025 20:57:50 +0000
+Message-ID: <443865.patch.991df1e96a49@nixpkgs.nixlore.dev>
+In-Reply-To: <443865@nixpkgs.nixlore.dev>
+References: <443865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443865/commits/991df1e96a49faf4d071b05559a8c55098c02ec7
 X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses `finalAttrs` argument to access src and version, and moves the `backend` definition to `passthru`. The goal of this was to make the package overridable, for example to use a newer version or add extra patches.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vr/vrcx/package.nix | 53 +++++++++++++++-----------------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443865
-base-commit: f6bf53c73226d0809b9f1e5bcf9a58ba00234738
+diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
+index c6f81c42fc2e..20cd2f40a8ff 100644
+--- a/pkgs/by-name/vr/vrcx/package.nix
++++ b/pkgs/by-name/vr/vrcx/package.nix
+@@ -11,10 +11,12 @@
+   stdenv,
+ }:
+ let
+-  pname = "vrcx";
+-  version = "2025.09.10";
+   dotnet = dotnetCorePackages.dotnet_9;
+   electron = electron_37;
++in
++buildNpmPackage (finalAttrs: {
++  pname = "vrcx";
++  version = "2025.09.10";
+ 
+   src = fetchFromGitHub {
+     owner = "vrcx-team";
+@@ -23,29 +25,6 @@ let
+     hash = "sha256-7axYnsImG+VllQE1rhr8NmuMCm5t3bgNYGIIn9j2wMk=";
+   };
+ 
+-  backend = buildDotnetModule {
+-    inherit version src;
+-    pname = "${pname}-backend";
+-
+-    dotnet-sdk = dotnet.sdk;
+-    dotnet-runtime = dotnet.runtime;
+-    projectFile = "Dotnet/VRCX-Electron.csproj";
+-
+-    nugetDeps = ./deps.json;
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out/build/Electron
+-      cp -r build/Electron/* $out/build/Electron/
+-
+-      runHook postInstall
+-    '';
+-  };
+-in
+-buildNpmPackage {
+-  inherit pname version src;
+-
+   npmDepsHash = "sha256-VFYWXPhZrg3q2PW4kWfVr5/DY8W6Uf1mvnwfB4mVBrs=";
+   npmFlags = [ "--ignore-scripts" ];
+   makeCacheWritable = true;
+@@ -76,7 +55,7 @@ buildNpmPackage {
+     mkdir -p "$out/share/vrcx"
+     cp -r build/*-unpacked/resources "$out/share/vrcx/"
+     mkdir -p "$out/share/vrcx/resources/app.asar.unpacked/build/Electron"
+-    cp -r ${backend}/build/Electron/* "$out/share/vrcx/resources/app.asar.unpacked/build/Electron/"
++    cp -r ${finalAttrs.passthru.backend}/build/Electron/* "$out/share/vrcx/resources/app.asar.unpacked/build/Electron/"
+ 
+     makeWrapper '${electron}/bin/electron' "$out/bin/vrcx"  \
+       --add-flags "--ozone-platform-hint=auto"              \
+@@ -107,7 +86,25 @@ buildNpmPackage {
+   ];
+ 
+   passthru = {
+-    inherit backend;
++    backend = buildDotnetModule {
++      pname = "${finalAttrs.pname}-backend";
++      inherit (finalAttrs) version src;
++
++      dotnet-sdk = dotnet.sdk;
++      dotnet-runtime = dotnet.runtime;
++      projectFile = "Dotnet/VRCX-Electron.csproj";
++
++      nugetDeps = ./deps.json;
++
++      installPhase = ''
++        runHook preInstall
++
++        mkdir -p $out/build/Electron
++        cp -r build/Electron/* $out/build/Electron/
++
++        runHook postInstall
++      '';
++    };
+   };
+ 
+   meta = {
+@@ -126,4 +123,4 @@ buildNpmPackage {
+     platforms = lib.platforms.linux;
+     broken = !stdenv.hostPlatform.isx86_64;
+   };
+-}
++})
