@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRebar3: fix OTP 28 compatibility
-Date: Wed, 17 Sep 2025 13:51:00 +0000
-Message-ID: <443648.merged.1758117060@nixpkgs.nixlore.dev>
-In-Reply-To: <443648@nixpkgs.nixlore.dev>
-References: <443648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-roborock: 2.39.0 -> 2.44.0
+Date: Wed, 17 Sep 2025 13:53:03 +0000
+Message-ID: <443619.r3234588616@nixpkgs.nixlore.dev>
+In-Reply-To: <443619@nixpkgs.nixlore.dev>
+References: <443619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443648
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443619#pullrequestreview-3234588616
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd61dc6e9af305f09a96dc2f1478b591b7dae62b.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
