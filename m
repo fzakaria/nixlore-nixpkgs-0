@@ -1,29 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycurl-requests: init at 0.5.0
-Date: Wed, 17 Sep 2025 14:58:06 +0000
-Message-ID: <443760.rc2355829957@nixpkgs.nixlore.dev>
-In-Reply-To: <443760.patch.5413138246b0@nixpkgs.nixlore.dev>
-References: <443760@nixpkgs.nixlore.dev> <443760.patch.5413138246b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ovn: reduce default closure size; use ovs-lib and other tools from openvswitch
+Date: Wed, 17 Sep 2025 14:58:57 +0000
+Message-ID: <443589.r3234922043@nixpkgs.nixlore.dev>
+In-Reply-To: <443589@nixpkgs.nixlore.dev>
+References: <443589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443760#discussion_r2355829957
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443589#pullrequestreview-3234922043
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycurl-requests/default.nix b/pkgs/development/python-modules/pycurl-requests/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    setuptools
-> +  ];
-> +
-> +  dependencies = [
-> +    chardet
-> +    pycurl
-> +  ];
-> +
+Approved.
 
-```suggestion
-nativeCheckInputs = [ pytestCheckHook ];
-```
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
