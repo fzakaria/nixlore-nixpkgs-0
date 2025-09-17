@@ -1,22 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: clean up 'meta = with' pattern
-Date: Wed, 17 Sep 2025 14:18:03 +0000
-Message-ID: <443046.rc2355689472@nixpkgs.nixlore.dev>
-In-Reply-To: <443046.rc2348976677@nixpkgs.nixlore.dev>
-References: <443046@nixpkgs.nixlore.dev> <443046.rc2348976677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knot-dns, xdp-tools: fix cross compilation
+Date: Wed, 17 Sep 2025 14:43:27 +0000
+Message-ID: <442827.r3234845470@nixpkgs.nixlore.dev>
+In-Reply-To: <442827@nixpkgs.nixlore.dev>
+References: <442827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443046#discussion_r2355689472
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442827#pullrequestreview-3234845470
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/release.nix b/nixos/release.nix
-> @@ -121,7 +121,7 @@ let
->      // {
->        meta = {
->          description = "NixOS system tarball for ${system} - ${stdenv.hostPlatform.linux-kernel.name}";
-> -        maintainers = map (x: lib.maintainers.${x}) maintainers;
-
-I will spend some time on the refactoring rules this week. It's on my radar.
+Yep, same here, works for me! Thanks!
