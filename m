@@ -1,106 +1,147 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pidginPackages.pidgin-mra: drop
-Date: Wed, 17 Sep 2025 06:14:49 +0000
-Message-ID: <443669.patch.091724ed5c8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pidginPackages.purple-facebook: drop
+Date: Wed, 17 Sep 2025 06:14:50 +0000
+Message-ID: <443669.patch.9e3b4e7f3087@nixpkgs.nixlore.dev>
 In-Reply-To: <443669@nixpkgs.nixlore.dev>
 References: <443669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443669/commits/091724ed5c8e8b37ba67308ab103f11fbb27476f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443669/commits/9e3b4e7f3087019835c006c4b7b55964203fc901
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pidgin/pidgin-plugins/default.nix         |  3 +-
- .../pidgin-plugins/pidgin-mra/default.nix     | 39 -------------------
+ .../pidgin/pidgin-plugins/default.nix         |  4 +-
+ .../purple-facebook/default.nix               | 79 -------------------
  pkgs/top-level/aliases.nix                    |  2 +-
- 3 files changed, 2 insertions(+), 42 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-mra/default.nix
+ 3 files changed, 2 insertions(+), 83 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-facebook/default.nix
 
 diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-index d1e934dde494..74a1a469eec1 100644
+index 74a1a469eec1..effb8d554474 100644
 --- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-@@ -26,8 +26,6 @@ lib.makeScope newScope (
-       texLive = texliveBasic;
-     };
+@@ -57,9 +57,6 @@ lib.makeScope newScope (
+     tdlib-purple = callPackage ./tdlib-purple { };
  
--    pidgin-mra = callPackage ./pidgin-mra { };
+     pidgin-opensteamworks = callPackage ./pidgin-opensteamworks { };
 -
-     pidgin-carbons = callPackage ./carbons { };
- 
-     pidgin-xmpp-receipts = callPackage ./pidgin-xmpp-receipts { };
-@@ -68,5 +66,6 @@ lib.makeScope newScope (
-     pidgin-skypeweb = throw "'pidginPackages.pidgin-skypeweb' has been removed since Skype was shut down in May 2025.";
+-    purple-facebook = callPackage ./purple-facebook { };
+-
+   }
+   // lib.optionalAttrs config.allowAliases {
+     purple-matrix = throw "'pidginPackages.purple-matrix' has been unmaintained since April 2022, so it was removed.";
+@@ -67,5 +64,6 @@ lib.makeScope newScope (
      purple-hangouts = throw "'pidginPackages.purple-hangouts' has been removed as Hangouts Classic is obsolete and migrated to Google Chat.";
      pidgin-msn-pecan = throw "'pidginPackages.pidgin-msn-pecan' has been removed as it's unmaintained upstream and doesn't work with escargot";
-+    pidgin-mra = throw "'pidginPackages.pidgin-mra' has been removed since mail.ru agent service has stopped functioning in 2024.";
+     pidgin-mra = throw "'pidginPackages.pidgin-mra' has been removed since mail.ru agent service has stopped functioning in 2024.";
++    purple-facebook = throw "'pidginPackages.purple-facebook' has been removed as it is unmaintained and doesn't support e2ee enforced by facebook.";
    }
  )
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-mra/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-mra/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-facebook/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-facebook/default.nix
 deleted file mode 100644
-index 447944b0e32d..000000000000
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-mra/default.nix
+index 2a7a5238ec41..000000000000
+--- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-facebook/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,79 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
--  pkg-config,
+-  fetchhg,
 -  pidgin,
+-  glib,
+-  json-glib,
+-  autoreconfHook,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "pidgin-mra";
--  version = "unstable-2014-07-08";
--
--  src = fetchFromGitHub {
--    owner = "dreadatour";
--    repo = "pidgin-mra";
--    rev = "54b299266265cde800289b2d51f13b81f6bf379c";
--    sha256 = "sha256-fKdEOaijW2LfsH8RHlVGbMpL7Zhu+x2vW4fPEN4puKk=";
+-let
+-  pidginHg = fetchhg {
+-    url = "https://bitbucket.org/pidgin/main";
+-    # take from VERSION file
+-    rev = "9ff9acf9fa14";
+-    sha256 = "06imlhsps4wrjgjb92zpaxprxfxl2pjb2x9pl859c8cryssrz2jv";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ pidgin ];
+-in
+-stdenv.mkDerivation rec {
+-  pname = "purple-facebook";
+-  version = "0.9.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "dequis";
+-    repo = "purple-facebook";
+-    rev = "v${version}-9ff9acf9fa14";
+-    sha256 = "0a1860bkzrmyxahm9rlxi80z335w491wzdaqaw6j9ccavbymhwhs";
+-  };
 -
 -  postPatch = ''
--    sed -i 's|-I/usr/include/libpurple|$(shell pkg-config --cflags purple)|' Makefile
+-    # we do all patching from update.sh in preAutoreconf
+-    echo "#!${stdenv.shell}" > update.sh
+-  '';
+-
+-  preAutoreconf = ''
+-    for FILE in $(cat MANIFEST_PIDGIN); do
+-        install -Dm644 "${pidginHg}/$FILE" "pidgin/$FILE" || true
+-    done
+-
+-    touch $(cat MANIFEST_VOIDS)
+-
+-    patchdir="$(pwd)/patches"
+-    pushd pidgin
+-
+-    for patch in $(ls -1 "$patchdir"); do
+-      patch -p1 -i "$patchdir/$patch"
+-    done
+-    popd
+-
+-    ./autogen.sh
 -  '';
 -
 -  makeFlags = [
--    "DESTDIR=/"
--    "LIBDIR=${placeholder "out"}/lib"
--    "DATADIR=${placeholder "out"}/share"
+-    "PLUGIN_DIR_PURPLE=/lib/pidgin/"
+-    "DATA_ROOT_DIR_PURPLE=/share"
 -  ];
 -
--  meta = {
--    homepage = "https://github.com/dreadatour/pidgin-mra";
--    description = "Mail.ru Agent plugin for Pidgin / libpurple";
--    license = lib.licenses.gpl2;
--    platforms = lib.platforms.linux;
+-  installPhase = ''
+-    mkdir -p $out/lib/purple-2
+-    cp pidgin/libpurple/protocols/facebook/.libs/*.so $out/lib/purple-2/
+-  '';
+-
+-  nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = [
+-    pidgin
+-    glib
+-    json-glib
+-  ];
+-
+-  meta = with lib; {
+-    inherit (src.meta) homepage;
+-    description = "Facebook protocol plugin for libpurple";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ davorb ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 53624b8c8c73..98ed5cc28115 100644
+index 98ed5cc28115..c2ef9fc528f6 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1968,6 +1968,7 @@ mapAliases {
-   phlare = throw "'phlare' has been removed as the upstream project was archived."; # Added 2025-03-27
-   picom-next = picom; # Added 2024-02-13
-   pict-rs_0_3 = throw "pict-rs_0_3 has been removed, as it was an outdated version and no longer compiled"; # Added 2024-08-20
-+  pidgin-mra = throw "'pidgin-mra' has been removed since mail.ru agent service has stopped functioning in 2024."; # Added 2025-09-17
-   pidgin-msn-pecan = throw "'pidgin-msn-pecan' has been removed as it's unmaintained upstream and doesn't work with escargot"; # Added 2025-09-17
-   pidgin-skypeweb = throw "'pidgin-skypeweb' has been removed since Skype was shut down in May 2025"; # Added 2025-09-15
-   pilipalax = throw "'pilipalax' has been removed from nixpkgs due to it not being maintained"; # Added 2025-07-25
-@@ -2753,7 +2754,6 @@ mapAliases {
-   inherit (pidginPackages)
-     pidgin-indicator
-     pidgin-latex
--    pidgin-mra
-     pidgin-carbons
-     pidgin-xmpp-receipts
-     pidgin-otr
+@@ -2098,6 +2098,7 @@ mapAliases {
+   psensor = throw "'psensor' has been removed due to lack of maintenance upstream. Consider using 'mission-center', 'resources' or 'monitorets' instead"; # Added 2024-09-14
+   psstop = throw "'psstop' has been removed because the upstream repo has been archived"; # Added 2025-05-10
+   ptask = throw "'ptask' has been removed because its upstream is unavailable"; # Added 2025-05-10
++  purple-facebook = throw "'purple-facebook' has been removed as it is unmaintained and doesn't support e2ee enforced by facebook."; # Added 2025-09-17
+   purple-signald = throw "'purple-signald' has been removed due to lack of upstream maintenance"; # Added 2025-05-17
+   purple-matrix = throw "'purple-matrix' has been unmaintained since April 2022, so it was removed."; # Added 2025-09-01
+   purple-hangouts = throw "'purple-hangouts' has been removed as Hangouts Classic is obsolete and migrated to Google Chat."; # Added 2025-09-17
+@@ -2770,7 +2771,6 @@ mapAliases {
+     purple-xmpp-http-upload
+     tdlib-purple
+     pidgin-opensteamworks
+-    purple-facebook
+     ;
+ 
+ }
