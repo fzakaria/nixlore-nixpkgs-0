@@ -1,15 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yggdrasil-keygen: init at 0.3.0
-Date: Wed, 17 Sep 2025 08:11:47 +0000
-Message-ID: <440910.closed.1758096707@nixpkgs.nixlore.dev>
-In-Reply-To: <440910@nixpkgs.nixlore.dev>
-References: <440910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] applesauce: init at 0.5.19
+Date: Wed, 17 Sep 2025 08:30:15 +0000
+Message-ID: <441001.r3233297358@nixpkgs.nixlore.dev>
+In-Reply-To: <441001@nixpkgs.nixlore.dev>
+References: <441001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440910
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441001#pullrequestreview-3233297358
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
