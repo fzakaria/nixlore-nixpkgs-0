@@ -1,17 +1,30 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nightfox-gtk-theme: 0-unstable-2025-09-02 -> 0-unstable-2025-09-09
-Date: Wed, 17 Sep 2025 19:12:05 +0000
-Message-ID: <443829.r3235894376@nixpkgs.nixlore.dev>
-In-Reply-To: <443829@nixpkgs.nixlore.dev>
-References: <443829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] onnxruntime: fix build with CMake 4
+Date: Wed, 17 Sep 2025 19:14:11 +0000
+Message-ID: <443820.c3304254446@nixpkgs.nixlore.dev>
+In-Reply-To: <443820@nixpkgs.nixlore.dev>
+References: <443820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443829#pullrequestreview-3235894376
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443820#issuecomment-3304254446
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443820 --package firefox --package onnxruntime`
+Commit: `abeb58159817209035548716e43024db6ce8e9dd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- firefox
+- onnxruntime
+- onnxruntime.dev (onnxruntime.dev.dev, onnxruntime.dev.dist)
+- onnxruntime.dist (onnxruntime.dist.dev, onnxruntime.dist.dist)
