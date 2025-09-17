@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib/modules: add suggestions to invalid option name errors
-Date: Wed, 17 Sep 2025 09:46:45 +0000
-Message-ID: <442263.rc2354941661@nixpkgs.nixlore.dev>
-In-Reply-To: <442263.patch.60072f71ab65@nixpkgs.nixlore.dev>
-References: <442263@nixpkgs.nixlore.dev> <442263.patch.60072f71ab65@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 10:02:31 +0000
+Message-ID: <442263.rc2354984865@nixpkgs.nixlore.dev>
+In-Reply-To: <442263.rc2354941661@nixpkgs.nixlore.dev>
+References: <442263@nixpkgs.nixlore.dev> <442263.rc2354941661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442263#discussion_r2354941661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442263#discussion_r2354984865
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,17 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +                lev = levenshtein (last firstDef.prefix);
 > +                closest = if adj' == [ ] then null else head (sort (p: q: lev p < lev q) adj');
 
-`levenshtein`/`lev` can be slow and indeed I observe multi-second slowdowns for large names in NixOS `services`.
-
-`callPackageWith` solves this problem by first filtering efficiently with `levenshteinAtMost 2`
-https://github.com/NixOS/nixpkgs/blob/a48aa7995c23fd89d781cdfdf51196f4395e0473/lib/customisation.nix#L283-L285
-Could you apply that here?
-
-Additionally it would be possible to run this approach on sets of a limited size. You could then also pre-compute the distances before doing any sorting, so that it's _n_ `lev` calls instead of O(_n_ log _n_).
-This additional solution is nice to have and not required for this PR necessarily.
-```bash
-time nix eval --impure --expr 'with import ./. {}; (nixos { fileSystems."/".device = "/"; boot.loader.grub.enable = false; services.gitlab-runner-clear-docker-cache.enable = true; }).config.system.build.toplevel.outPath'
+It would be helpful to suggest alternatives rather than just the first.
+Somehow, I get the following, and I'd be surprised if the next one isn't the intended one (`nginx`)
 ```
-It's a systemd service, not a NixOS service, but still a realistic example
+services.ngnix.enable = true;
+-> Did you mean `services.guix'?
+```
 
-It ran in 9 seconds, vs 2 without that enable option.
+Makes me wonder if a more human-like metric should be used, but that's a research project, not this PR.
+More suggestions would be useful.
