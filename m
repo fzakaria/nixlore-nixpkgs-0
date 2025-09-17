@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.incus: 0.4.0 -> 0.5.1
-Date: Wed, 17 Sep 2025 00:24:07 +0000
-Message-ID: <443610.patch.faa73fe8f836@nixpkgs.nixlore.dev>
-In-Reply-To: <443610@nixpkgs.nixlore.dev>
-References: <443610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove bower
+Date: Wed, 17 Sep 2025 00:27:30 +0000
+Message-ID: <443594.rc2353926674@nixpkgs.nixlore.dev>
+In-Reply-To: <443594.patch.a71bf6cd30a7@nixpkgs.nixlore.dev>
+References: <443594@nixpkgs.nixlore.dev> <443594.patch.a71bf6cd30a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443610/commits/faa73fe8f8360dae89febc4c4710bdaba772614d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443594#discussion_r2353926674
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -20,6 +20,8 @@
+>  
+>  - `mono4` and `mono5` have been removed. Use `mono6` or `mono` instead.
+>  
+> +- Everything related to `bower` got removed as the last in-tree user of it migrated away from it.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7e5806291d69..66e05983e4b3 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -678,13 +678,13 @@
-     "vendorHash": null
-   },
-   "incus": {
--    "hash": "sha256-b6UOHTonjvC9Gqt2bmK/gd5WPYYL4OW1E+H/jFbefHY=",
-+    "hash": "sha256-ecTodsExnc96AoyYKutPLNu5UQrVObcWQwFUcv9oCB4=",
-     "homepage": "https://registry.terraform.io/providers/lxc/incus",
-     "owner": "lxc",
-     "repo": "terraform-provider-incus",
--    "rev": "v0.4.0",
-+    "rev": "v0.5.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-vj9MbNe8ZAYYbi8p+0LT7IW32C5UnYdndtKtHWBvbBs="
-+    "vendorHash": "sha256-gyU+RiCtf5gl5RDuAalYHgXqvU2sioxnL6ZfOwn6vYE="
-   },
-   "infoblox": {
-     "hash": "sha256-uxzWgxetwgzj9L5+yxw2EoMzdx6NbR2kEb4fGw3Wxn0=",
+```suggestion
+- Everything related to `bower` was removed, as it is deprecated and not used by anything in nixpkgs.
+```
