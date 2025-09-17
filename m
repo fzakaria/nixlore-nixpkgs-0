@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-windows-ai-studio.windows-ai-studio: 0.18.3 -> 0.20.0
-Date: Wed, 17 Sep 2025 12:08:01 +0000
-Message-ID: <443716.patch.70d91d522361@nixpkgs.nixlore.dev>
-In-Reply-To: <443716@nixpkgs.nixlore.dev>
-References: <443716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
+Date: Wed, 17 Sep 2025 12:08:38 +0000
+Message-ID: <443679.c3302687399@nixpkgs.nixlore.dev>
+In-Reply-To: <443679@nixpkgs.nixlore.dev>
+References: <443679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443716/commits/70d91d52236176084f849f676c9b7a07eff89d97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#issuecomment-3302687399
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ms-windows-ai-studio.windows-ai-studio/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We might want to run this change through a security audit tool like [bundler-audit](https://github.com/rubysec/bundler-audit).
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix b/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-index ed6563fb7421..8ae694f9ea43 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "windows-ai-studio";
-     publisher = "ms-windows-ai-studio";
--    version = "0.18.3";
--    hash = "sha256-F9anvTj8oNN9TaAWcRvZVTcgREyCqeVLRtnIo7XNHXk=";
-+    version = "0.20.0";
-+    hash = "sha256-oRbNML3+Ynnv7rQamv03TJphun3nAKVeDtVxRXTkoK0=";
-   };
- 
-   meta = {
+Update: Wrote a [wrapper](https://github.com/NixOS/nixpkgs/pull/443737) which checks for vulnerabilities.
