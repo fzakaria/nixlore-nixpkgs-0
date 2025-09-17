@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-mermaid: 0.15.0 -> 0.16.0
-Date: Wed, 17 Sep 2025 13:48:15 +0000
-Message-ID: <443731.merged.1758116895@nixpkgs.nixlore.dev>
-In-Reply-To: <443731@nixpkgs.nixlore.dev>
-References: <443731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] pyroaring: Override Cython version for tests/build
+Date: Wed, 17 Sep 2025 13:48:22 +0000
+Message-ID: <443730.r3234568132@nixpkgs.nixlore.dev>
+In-Reply-To: <443730@nixpkgs.nixlore.dev>
+References: <443730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443731
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443730#pullrequestreview-3234568132
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92278b1bdcf9ac948008d3359a898a0dcd8feaad.
+Approved.
+
+LGTM.
+
+Reviewed-by: shymega <shymega@users.noreply.github.com>
