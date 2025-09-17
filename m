@@ -1,15 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] toml11: 3.7.1 -> 4.4.0
-Date: Wed, 17 Sep 2025 13:33:22 +0000
-Message-ID: <442682.c3303039680@nixpkgs.nixlore.dev>
-In-Reply-To: <442682@nixpkgs.nixlore.dev>
-References: <442682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: clean up 'meta = with' pattern
+Date: Wed, 17 Sep 2025 14:18:03 +0000
+Message-ID: <443046.rc2355689472@nixpkgs.nixlore.dev>
+In-Reply-To: <443046.rc2348976677@nixpkgs.nixlore.dev>
+References: <443046@nixpkgs.nixlore.dev> <443046.rc2348976677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442682#issuecomment-3303039680
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443046#discussion_r2355689472
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for sticking with this :)
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -121,7 +121,7 @@ let
+>      // {
+>        meta = {
+>          description = "NixOS system tarball for ${system} - ${stdenv.hostPlatform.linux-kernel.name}";
+> -        maintainers = map (x: lib.maintainers.${x}) maintainers;
+
+I will spend some time on the refactoring rules this week. It's on my radar.
