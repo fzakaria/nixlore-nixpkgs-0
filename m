@@ -1,28 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alsvartr" <alsvartr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.callPackage: preserve functionArgs
-Date: Wed, 17 Sep 2025 18:48:43 +0000
-Message-ID: <443442.rc2356444866@nixpkgs.nixlore.dev>
-In-Reply-To: <443442.rc2355165824@nixpkgs.nixlore.dev>
-References: <443442@nixpkgs.nixlore.dev> <443442.rc2355165824@nixpkgs.nixlore.dev>
+Subject: Re: cifs-utils: can't mount as user with credentials
+Date: Wed, 17 Sep 2025 19:02:33 +0000
+Message-ID: <443512.c3304218365@nixpkgs.nixlore.dev>
+In-Reply-To: <443512@nixpkgs.nixlore.dev>
+References: <443512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443442#discussion_r2356444866
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443512#issuecomment-3304218365
+X-GitHub-Login: alsvartr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -107,29 +107,35 @@ let
->        # is that nix has no way to "passthrough" args while preserving the reflection
->        # info that callPackage uses to determine the arguments).
+I managed to solve this by rebuilding cifs-utils with libcap_ng:
 
-> I think `haskellPackages` could probably be ported to `makeScopeWithSplicing` and I have been planning to do this at some point™ for a long time, but never got around to it.
+```
+inputs: final: prev:
 
-Same, although not as long as you, surely.
-
-> I am somewhat fearful that such a change would require breaking existing behavior, though.
-
-Same!
-
-Good to know that the intent is there, though, maybe I will experiment with it a bit eventually.
+{
+  cifs-utils = prev.cifs-utils.overrideAttrs (oldAttrs: {
+    buildInputs = (final.lib.filter (x: x != prev.libcap) (oldAttrs.buildInputs or [ ]))
+      ++ [ final.libcap_ng ];
+  });
+}
+```
