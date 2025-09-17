@@ -1,15 +1,23 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aribb24: make use of autoreconfHook
-Date: Wed, 17 Sep 2025 13:07:11 +0000
-Message-ID: <443184.merged.1758114431@nixpkgs.nixlore.dev>
-In-Reply-To: <443184@nixpkgs.nixlore.dev>
-References: <443184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: use full grep path
+Date: Wed, 17 Sep 2025 13:16:00 +0000
+Message-ID: <443167.c3302971952@nixpkgs.nixlore.dev>
+In-Reply-To: <443167@nixpkgs.nixlore.dev>
+References: <443167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443184
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443167#issuecomment-3302971952
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bf9eb4f84b9d7466509004172b3fcd365cc8a5a.
+Ok, after a quick test with `nix repl`:
+```nix
+nix-repl> {}.a == null
+error: attribute 'a' missing
+       at «string»:1:1:
+            1| {}.a == null
+             | ^
+```
+If I'm not mistaken, that's the issue what you mean, right? I'm currently not able to test it out https://tornaxo7.de/emojis/hideThePain.png
