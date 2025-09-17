@@ -1,78 +1,55 @@
-From: "Emily" <vcs@emily.moe>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kdePackages.qmlbox2d: revendor Box2D
-Date: Wed, 17 Sep 2025 14:17:25 +0000
-Message-ID: <443757.patch.72c53ae24791@nixpkgs.nixlore.dev>
-In-Reply-To: <443757@nixpkgs.nixlore.dev>
-References: <443757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang_28: 28.0.4 -> 28.1
+Date: Wed, 17 Sep 2025 14:20:35 +0000
+Message-ID: <443758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443757/commits/72c53ae24791e37bf9b237185baa080a4c0d38cd
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443758
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They require an older version than our main `box2d_2` package (which
-itself is only used for LibreOffice). Our package works fine with
-CMake 4, as does the CMake build system they use in their vendored
-version, but the upstream release of the old version does not. Since
-this is a somewhat pointless single‐package use of `overrideAttrs`,
-just let it handle the Box2D build itself.
----
- .../libraries/qmlbox2d/default.nix            | 29 -------------------
- 1 file changed, 29 deletions(-)
+https://github.com/erlang/otp/releases/tag/OTP-28.1
 
-diff --git a/pkgs/development/libraries/qmlbox2d/default.nix b/pkgs/development/libraries/qmlbox2d/default.nix
-index 3a1552d6596a..2a8ca5de0c37 100644
---- a/pkgs/development/libraries/qmlbox2d/default.nix
-+++ b/pkgs/development/libraries/qmlbox2d/default.nix
-@@ -6,33 +6,9 @@
-   fetchFromGitHub,
-   cmake,
-   pkg-config,
--  box2d,
-   unstableGitUpdater,
- }:
- 
--let
--  inherit (lib) cmakeBool;
--
--  # 2.3.1 is the only supported version
--  box2d' = box2d.overrideAttrs (old: rec {
--    version = "2.3.1";
--    src = fetchFromGitHub {
--      owner = "erincatto";
--      repo = "box2d";
--      tag = "v${version}";
--      hash = "sha256-Z2J17YMzQNZqABIa5eyJDT7BWfXveymzs+DWsrklPIs=";
--    };
--    patches = [ ];
--    postPatch = "";
--    sourceRoot = "${src.name}/Box2D";
--    cmakeFlags = old.cmakeFlags or [ ] ++ [
--      (cmakeBool "BOX2D_INSTALL" true)
--      (cmakeBool "BOX2D_BUILD_SHARED" true)
--      (cmakeBool "BOX2D_BUILD_EXAMPLES" false)
--    ];
--  });
--
--in
- stdenv.mkDerivation {
-   pname = "qml-box2d";
-   version = "0-unstable-2024-04-15";
-@@ -52,15 +28,10 @@ stdenv.mkDerivation {
-   ];
- 
-   buildInputs = [
--    box2d'
-     qtbase
-     qtdeclarative
-   ];
- 
--  cmakeFlags = [
--    (cmakeBool "USE_SYSTEM_BOX2D" true)
--  ];
--
-   passthru = {
-     updateScript = unstableGitUpdater {
-       hardcodeZeroVersion = true;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443758
+base-commit: 6743f3687e0ca62085977e8b6c1f21c568f990d3
