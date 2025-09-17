@@ -1,46 +1,35 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "kai-tub" <kai-tub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.12.4 -> 0.12.5
-Date: Wed, 17 Sep 2025 08:17:05 +0000
-Message-ID: <443685.patch.a331d44863d1@nixpkgs.nixlore.dev>
-In-Reply-To: <443685@nixpkgs.nixlore.dev>
-References: <443685@nixpkgs.nixlore.dev>
+Subject: `services.wyoming.piper` uses unknown option `cuda` (should probably be `useCUDA`)
+Date: Wed, 17 Sep 2025 08:25:58 +0000
+Message-ID: <443686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443685/commits/a331d44863d1f05e73157c2b8ac44b0e335bddbb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443686
+X-GitHub-Login: kai-tub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86eb7043e8276d346827e7f3fb250a763e0cb0b4)
----
- pkgs/by-name/ma/mautrix-whatsapp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Enabling a `wyoming.piper` service fails with:
 
-diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-index cc85083e552f..d50272233831 100644
---- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-+++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-@@ -14,19 +14,19 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.12.4";
-+  version = "0.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-FduZKeWApGR/SmjiZsVDC0KJZq8XRtfCFQUZhxlVswM=";
-+    hash = "sha256-FywU4nT/EjEqiC+67FWi3Ni63NI8nqJka6bPdfq1c30=";
-   };
- 
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
- 
--  vendorHash = "sha256-Ujk/bJWo4tU7wQxyF7VP1JLqNh+VuNy5n31x9AWyEZA=";
-+  vendorHash = "sha256-LjlI5zqM1GS+7Sx1mqiwZHM4mPifX7MyLbqEckb90Jo=";
- 
-   doCheck = false;
- 
+```
+error: attribute 'cuda' missing
+       at /nix/store/1xqlsrcmdw26ld0jicx7h5phds5c82mj-source/nixos/modules/services/home-automation/wyoming/piper.nix:178:32:
+          177|               ]
+          178|               ++ lib.optionals options.cuda [
+             |                                ^
+          179|                 "--use-cuda"
+```
+
+and references an non-existing option `cuda`:
+
+https://github.com/NixOS/nixpkgs/blob/08b8f92ac6354983f5382124fef6006cade4a1c1/nixos/modules/services/home-automation/wyoming/piper.nix#L178-L180
+
+and I believe it should be `useCUDA`
+
+https://github.com/NixOS/nixpkgs/blob/069253cc0436d3a57081aeacd307cf268c288fa9/nixos/modules/services/home-automation/wyoming/piper.nix#L104
+
+@mweinelt if I can further help with debugging please let me know :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/443686
