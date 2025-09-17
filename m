@@ -1,19 +1,19 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poco: 1.14.1 -> 1.14.2
-Date: Wed, 17 Sep 2025 19:31:17 +0000
-Message-ID: <443831.r3235955181@nixpkgs.nixlore.dev>
-In-Reply-To: <443831@nixpkgs.nixlore.dev>
-References: <443831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.vytautassurvila.csharp-ls: init at 0.0.27
+Date: Wed, 17 Sep 2025 19:32:53 +0000
+Message-ID: <443838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443831#pullrequestreview-3235955181
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443838
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+vscode-extensions.vytautassurvila.csharp-ls: init at 0.0.27
 
-Diff lgtm. Thank you for the quick response!
+https://marketplace.visualstudio.com/items?itemName=vytautassurvila.csharp-ls
 
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443838
+base-commit: b6f6c613838dd776620c34e8f15fe4d8a9cdf9c0
