@@ -1,58 +1,101 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pgbackrest: 2.55.1 -> 2.56.0
-Date: Wed, 17 Sep 2025 12:10:18 +0000
-Message-ID: <443717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/pgbackrest: add commands option for specific settings
+Date: Wed, 17 Sep 2025 12:10:19 +0000
+Message-ID: <443717.patch.813e73365785@nixpkgs.nixlore.dev>
+In-Reply-To: <443717@nixpkgs.nixlore.dev>
+References: <443717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443717/commits/813e73365785f6fa47c6857d744fcce89883360f
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/pull/427240
-changelog: https://github.com/pgbackrest/pgbackrest/releases/tag/release%2F2.56.0
+These settings are documented here:
+https://pgbackrest.org/configuration.html
 
-wip
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+It's useful to be able to define specific configuration for separate
+commands, for example for fixing a failing test in the next update.
 ---
+ nixos/modules/services/backup/pgbackrest.nix | 53 +++++++++++++++++++-
+ 1 file changed, 52 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443717
-base-commit: 8216b012eecdde64717fd6b38ebaa1bb36aae6f6
+diff --git a/nixos/modules/services/backup/pgbackrest.nix b/nixos/modules/services/backup/pgbackrest.nix
+index 381589bc742d..d6dd7b1f04c8 100644
+--- a/nixos/modules/services/backup/pgbackrest.nix
++++ b/nixos/modules/services/backup/pgbackrest.nix
+@@ -55,6 +55,9 @@ let
+   fullConfig = {
+     global = normalize (cfg.settings // flattenWithIndex cfg.repos "repo");
+   }
++  // lib.mapAttrs' (
++    cmd: settings: lib.nameValuePair "global:${cmd}" (normalize settings)
++  ) cfg.commands
+   // lib.mapAttrs (
+     _: cfg': normalize (cfg'.settings // flattenWithIndex cfg'.instances "pg")
+   ) cfg.stanzas;
+@@ -95,7 +98,6 @@ in
+   };
+ 
+   # TODO: Add enableServer option and corresponding pgBackRest TLS server service.
+-  # TODO: Allow command-specific options
+   # TODO: Write wrapper around pgbackrest to turn --repo=<name> into --repo=<number>
+   # The following two are dependent on improvements upstream:
+   #   https://github.com/pgbackrest/pgbackrest/issues/2621
+@@ -328,6 +330,55 @@ in
+         }
+       '';
+     };
++
++    commands =
++      lib.genAttrs
++        [
++          # List of commands from https://pgbackrest.org/command.html:
++          "annotate"
++          "archive-get"
++          "archive-push"
++          "backup"
++          "check"
++          "expire"
++          "help"
++          "info"
++          "repo-get"
++          "repo-ls"
++          "restore"
++          "server"
++          "server-ping"
++          "stanza-create"
++          "stanza-delete"
++          "stanza-upgrade"
++          "start"
++          "stop"
++          "verify"
++          "version"
++        ]
++        (
++          command:
++          lib.mkOption {
++            type = lib.types.submodule {
++              freeformType = settingsType;
++
++              # The following options are not fully supported / tested, yet, but point to files with secrets.
++              # Users can already set those options, but we'll force non-store paths.
++              options.tls-server-cert-file = secretPathOption;
++              options.tls-server-key-file = secretPathOption;
++            };
++            default = { };
++            description = ''
++              Options for the '${command}' command.
++
++              An attribute set of options as described in:
++              <https://pgbackrest.org/configuration.html>
++
++              All globally available options, i.e. all except stanza options, can be used.
++              Repository options should be set via [`repos`](#opt-services.pgbackrest.repos) instead.
++            '';
++          }
++        );
+   };
+ 
+   config = lib.mkIf cfg.enable (
