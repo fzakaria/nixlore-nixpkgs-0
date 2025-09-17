@@ -1,19 +1,23 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] applesauce: init at 0.5.19
-Date: Wed, 17 Sep 2025 09:06:04 +0000
-Message-ID: <441001.r3233440605@nixpkgs.nixlore.dev>
-In-Reply-To: <441001@nixpkgs.nixlore.dev>
-References: <441001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireguard-go: 0.0.20230223 -> 0.0.20250522 and refactorings
+Date: Wed, 17 Sep 2025 09:08:12 +0000
+Message-ID: <440959.rc2354841074@nixpkgs.nixlore.dev>
+In-Reply-To: <440959.rc2347463484@nixpkgs.nixlore.dev>
+References: <440959@nixpkgs.nixlore.dev> <440959.rc2347463484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441001#pullrequestreview-3233440605
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440959#discussion_r2354841074
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wi/wireguard-go/package.nix b/pkgs/by-name/wi/wireguard-go/package.nix
+> @@ -6,30 +6,26 @@
+>    wireguard-go,
+>  }:
+>  
+> +let
+> +  version = "0.0.20250522";
 
-Successfully tested by compressing my local clone of nixpkgs
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+I don't see a reason to not use it if it's already there tbh.
