@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] ci.eval.compare: extend the performance comparison script
-Date: Wed, 17 Sep 2025 18:40:52 +0000
-Message-ID: <443620.rc2356409618@nixpkgs.nixlore.dev>
-In-Reply-To: <443620.rc2355099323@nixpkgs.nixlore.dev>
-References: <443620@nixpkgs.nixlore.dev> <443620.rc2355099323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm-oracle_24: drop
+Date: Wed, 17 Sep 2025 18:40:55 +0000
+Message-ID: <443634.r3235756897@nixpkgs.nixlore.dev>
+In-Reply-To: <443634@nixpkgs.nixlore.dev>
+References: <443634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443620#discussion_r2356409618
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443634#pullrequestreview-3235756897
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/cmp-stats.py b/ci/eval/compare/cmp-stats.py
-> @@ -95,25 +95,16 @@ def dataframe_to_markdown(df: pd.DataFrame) -> str:
-> [...]
-> +            row["metric"],
-> +            # Check for no change and NaN in p_value/t_stat
-> +            *[None if np.isnan(val) or np.allclose(val, 0) else val for val in row[1:]],
-> +        ]
-> +        for _, row in df.iterrows()
-> +    ]
-> +
-> +    return tabulate(table, headers, tablefmt="github", floatfmt=",.3f", intfmt=",", missingval="-")
+Approved.
 
-Nah, I'm more in favor of reproducibility than anything else.
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
