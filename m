@@ -1,19 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crewai: 0.175.0 -> 0.186.1
-Date: Wed, 17 Sep 2025 12:21:51 +0000
-Message-ID: <443120.c3302736503@nixpkgs.nixlore.dev>
-In-Reply-To: <443120@nixpkgs.nixlore.dev>
-References: <443120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aws-*: update
+Date: Wed, 17 Sep 2025 12:42:29 +0000
+Message-ID: <443152.merged.1758112949@nixpkgs.nixlore.dev>
+In-Reply-To: <443152@nixpkgs.nixlore.dev>
+References: <443152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443120#issuecomment-3302736503
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443152
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-Please wait before merge i need time to test.
-
-Best Regards
+Merged into staging as ef8916177e9d3dccde543ae02b682898b8f84c76.
