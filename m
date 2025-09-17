@@ -1,10 +1,12 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.mkCoqDerivation: add support for release.<version>.hash
-Date: Wed, 17 Sep 2025 12:32:32 +0000
-Message-ID: <443726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.mkCoqDerivation: add support for release.<version>.hash
+Date: Wed, 17 Sep 2025 12:32:33 +0000
+Message-ID: <443726.patch.f289f9c97f51@nixpkgs.nixlore.dev>
+In-Reply-To: <443726@nixpkgs.nixlore.dev>
+References: <443726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443726/commits/f289f9c97f51db6f6a5bb5e9a98f41dbb6e7b4b3
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +16,90 @@ Per https://github.com/NixOS/nixpkgs/pull/436779 review comment.
 
 This is the first step to support SRI hashes for Rocq packages.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Vincent Laporte <Vincent.Laporte@gmail.com>
 ---
+ pkgs/build-support/coq/meta-fetch/default.nix | 36 ++++++++++++++-----
+ 1 file changed, 28 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443726
-base-commit: db5d517d4fe3d5e46c2257260bf539741495fbed
+diff --git a/pkgs/build-support/coq/meta-fetch/default.nix b/pkgs/build-support/coq/meta-fetch/default.nix
+index 84819993c48a..bec347fe9e96 100644
+--- a/pkgs/build-support/coq/meta-fetch/default.nix
++++ b/pkgs/build-support/coq/meta-fetch/default.nix
+@@ -12,7 +12,7 @@ let
+ 
+   inherit (lib)
+     attrNames
+-    fakeSha256
++    fakeHash
+     filter
+     findFirst
+     head
+@@ -29,6 +29,7 @@ let
+     switch-if
+     versionOlder
+     versions
++    warn
+     ;
+ 
+   inherit (lib.strings) match split;
+@@ -40,6 +41,7 @@ let
+       repo,
+       rev,
+       name ? "source",
++      hash ? null,
+       sha256 ? null,
+       artifact ? null,
+       ...
+@@ -57,7 +59,7 @@ let
+               };
+             }
+             {
+-              cond = args ? sha256;
++              cond = args ? hash || args ? sha256;
+               out = {
+                 ext = "zip";
+                 fmt = "zip";
+@@ -96,7 +98,16 @@ let
+           out = "https://www.mpi-sws.org/~${owner}/${repo}/download/${repo}-${rev}.${ext}";
+         }
+       ] (throw "meta-fetch: no fetcher found for domain ${domain} on ${rev}");
+-      fetch = x: fetchfun (if args ? sha256 then (x // { inherit sha256; }) else x);
++      fetch =
++        x:
++        fetchfun (
++          if args ? hash then
++            (x // { inherit hash; })
++          else if args ? sha256 then
++            (x // { inherit sha256; })
++          else
++            x
++        );
+     in
+     fetch { inherit url; };
+ in
+@@ -140,11 +151,20 @@ switch arg [
+     out =
+       let
+         v = if isVersion arg then arg else shortVersion arg;
+-        given-sha256 = release.${v}.sha256 or "";
+-        sha256 = if given-sha256 == "" then fakeSha256 else given-sha256;
+-        rv = release.${v} // {
+-          inherit sha256;
+-        };
++        r = release.${v};
++        rv =
++          r
++          // (
++            if r ? "hash" then
++              if r ? "sha256" then
++                throw "only one of `hash` (preferred) or `sha256` can be set"
++              else
++                { hash = if r.hash == "" then fakeHash else r.hash; }
++            else if r.sha256 or "" != "" then
++              { inherit (r) sha256; }
++            else
++              warn "Release `hash` not explicitly set, defaulting to `lib.fakeHash`" { hash = fakeHash; }
++          );
+       in
+       {
+         version = rv.version or v;
