@@ -1,56 +1,56 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "TheRealGramdalf" <gramdalftech@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.dashy: init
-Date: Wed, 17 Sep 2025 23:22:03 +0000
-Message-ID: <443896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dashy-ui: use remarshal instead of yq-go
+Date: Wed, 17 Sep 2025 23:22:04 +0000
+Message-ID: <443896.patch.60aaaa5a5bd0@nixpkgs.nixlore.dev>
+In-Reply-To: <443896@nixpkgs.nixlore.dev>
+References: <443896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443896/commits/60aaaa5a5bd0596d809274f4f8c20e2145b4c0ce
 X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added a `nixosTest` to `services.dashy`, testing that the package built is serveable by Nginx. The test spawns two nodes: one with the default configuration provided upstream, the second with a custom configuration applied.
-The first node is checked simply to see if the server responds with expected content. The second nodes `/conf.yml` is queried and compared to the YAML given to the builder to ensure that custom settings are applied as expected, returning the expected vs. received content if they differ.
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/da/dashy-ui/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443896
-base-commit: 7b38f24f2fe65231f1f957d7259e929acb260c1f
+diff --git a/pkgs/by-name/da/dashy-ui/package.nix b/pkgs/by-name/da/dashy-ui/package.nix
+index bb7be67a8035..4ee12f18c20b 100644
+--- a/pkgs/by-name/da/dashy-ui/package.nix
++++ b/pkgs/by-name/da/dashy-ui/package.nix
+@@ -10,7 +10,7 @@
+   prefetch-yarn-deps,
+   nodejs_20,
+   nodejs-slim_20,
+-  yq-go,
++  remarshal_0_17,
+   settings ? { },
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+@@ -30,11 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
+   # - Despite JSON being valid YAML (and the JSON passing the config validator),
+   # there seem to be some issues with JSON in the final build - potentially due to
+   # the way the client parses things
+-  # - Instead, we use `yq-go` to convert it to yaml
++  # - Instead, we use `remarshal` to convert it to yaml
+   # Config validation needs to happen after yarnConfigHook, since it's what sets the yarn offline cache
+   preBuild = lib.optional (settings != { }) ''
+     echo "Writing settings override..."
+-    yq --output-format yml '${builtins.toFile "conf.json" ''${builtins.toJSON settings}''}' > user-data/conf.yml
++    json2yaml '${builtins.toFile "conf.json" (builtins.toJSON settings)}' user-data/conf.yml
+     yarn validate-config --offline
+   '';
+   installPhase = ''
+@@ -59,8 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+     yarnBuildHook
+     nodejs_20
+-    # For yaml parsing
+-    yq-go
++    # For yaml conversion
++    remarshal_0_17
+   ];
+   doDist = false;
+   meta = {
