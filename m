@@ -1,34 +1,16 @@
-From: "Linschlager" <Linschlager@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2025.1 -> 2025.2.3
-Date: Wed, 17 Sep 2025 14:09:39 +0000
-Message-ID: <443404.c3303190338@nixpkgs.nixlore.dev>
-In-Reply-To: <443404@nixpkgs.nixlore.dev>
-References: <443404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapzap: 6.2 -> 6.2.1
+Date: Wed, 17 Sep 2025 14:14:44 +0000
+Message-ID: <443529.c3303217437@nixpkgs.nixlore.dev>
+In-Reply-To: <443529@nixpkgs.nixlore.dev>
+References: <443529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443404#issuecomment-3303190338
-X-GitHub-Login: Linschlager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443529#issuecomment-3303217437
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443404`
-Commit: `e7ffe18552a136b7904379a8b300e3fdaf75f793`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.goland
-- jetbrains.mps
-- jetbrains.pycharm-community-bin
-- jetbrains.pycharm-professional
-- jetbrains.rider
-- jetbrains.ruby-mine
+Minor update with only small fixes !
+@NixOS/nixpkgs-merge-bot merge
