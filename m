@@ -1,47 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncstorage-rs: 0.20.1 -> 0.21.0
-Date: Wed, 17 Sep 2025 10:47:07 +0000
-Message-ID: <443703.patch.4643be49280b@nixpkgs.nixlore.dev>
-In-Reply-To: <443703@nixpkgs.nixlore.dev>
-References: <443703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] ci.eval.compare: extend the performance comparison script
+Date: Wed, 17 Sep 2025 10:47:44 +0000
+Message-ID: <443620.rc2355099323@nixpkgs.nixlore.dev>
+In-Reply-To: <443620.patch.d80d4a77b707@nixpkgs.nixlore.dev>
+References: <443620@nixpkgs.nixlore.dev> <443620.patch.d80d4a77b707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443703/commits/4643be49280ba1e93f9b8f26229eedd19c435737
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443620#discussion_r2355099323
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncstorage-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/ci/eval/compare/cmp-stats.py b/ci/eval/compare/cmp-stats.py
+> @@ -95,25 +95,16 @@ def dataframe_to_markdown(df: pd.DataFrame) -> str:
+> [...]
+> +            row["metric"],
+> +            # Check for no change and NaN in p_value/t_stat
+> +            *[None if np.isnan(val) or np.allclose(val, 0) else val for val in row[1:]],
+> +        ]
+> +        for _, row in df.iterrows()
+> +    ]
+> +
+> +    return tabulate(table, headers, tablefmt="github", floatfmt=",.3f", intfmt=",", missingval="-")
 
-diff --git a/pkgs/by-name/sy/syncstorage-rs/package.nix b/pkgs/by-name/sy/syncstorage-rs/package.nix
-index 2f3613ffd003..46f6ed461417 100644
---- a/pkgs/by-name/sy/syncstorage-rs/package.nix
-+++ b/pkgs/by-name/sy/syncstorage-rs/package.nix
-@@ -22,13 +22,13 @@ in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "syncstorage-rs";
--  version = "0.20.1";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla-services";
-     repo = "syncstorage-rs";
-     tag = version;
--    hash = "sha256-6KgPV2fi3CWEIM2w69kwn3R9w5b5E0mIlE8q8LCy5LE=";
-+    hash = "sha256-B9eZmpNV7eOpnQZU7M6KSGgFjlCI7+Vh7rWsqKMNGm8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage rec {
-       --prefix PATH : ${lib.makeBinPath [ pyFxADeps ]}
-   '';
- 
--  cargoHash = "sha256-yJhhqaEPsHcjSuf21ZfdLhruPvpeaDDaangxwQZUCdA=";
-+  cargoHash = "sha256-3JW0vaTSYDF5tfjDa6nzhKA58QDODhtMEZNK3bah1VQ=";
- 
-   # almost all tests need a DB to test against
-   doCheck = false;
+These americans ;)
+
+After reading through https://en.wikipedia.org/wiki/Decimal_separator a bit, I think I prefer this style:
+
+```
+1 000 000,123
+```
+
+Aka `intfmt=" "` and `,` as decimal separator. Not sure whether that means `" ,3f" for floatfmt?
