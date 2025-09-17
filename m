@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: 4.39.4 -> 4.39.8
-Date: Tue, 16 Sep 2025 21:49:53 +0000
-Message-ID: <441319.c3300459355@nixpkgs.nixlore.dev>
-In-Reply-To: <441319@nixpkgs.nixlore.dev>
-References: <441319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: replace `systemd` with `systemdLibs`
+Date: Wed, 17 Sep 2025 06:47:33 +0000
+Message-ID: <441286.c3301551674@nixpkgs.nixlore.dev>
+In-Reply-To: <441286@nixpkgs.nixlore.dev>
+References: <441286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441319#issuecomment-3300459355
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441286#issuecomment-3301551674
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #443578
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2552
