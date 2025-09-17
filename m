@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miniserve: 0.31.0 -> 0.32.0
-Date: Wed, 17 Sep 2025 01:02:49 +0000
-Message-ID: <443622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miniserve: 0.31.0 -> 0.32.0
+Date: Wed, 17 Sep 2025 01:02:50 +0000
+Message-ID: <443622.patch.740ab639a87b@nixpkgs.nixlore.dev>
+In-Reply-To: <443622@nixpkgs.nixlore.dev>
+References: <443622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443622/commits/740ab639a87b39910cb2460520466633dd31afa8
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/svenstaro/miniserve/blob/v0.32.0/CHANGELOG.md
 Diff: https://github.com/svenstaro/miniserve/compare/v0.31.0...v0.32.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mi/miniserve/package.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443622
-base-commit: 353c72c9e6e74fc6d4d86fbcdc7d09bc8ed783b7
+diff --git a/pkgs/by-name/mi/miniserve/package.nix b/pkgs/by-name/mi/miniserve/package.nix
+index a7928033bb1c..25fdbfab5209 100644
+--- a/pkgs/by-name/mi/miniserve/package.nix
++++ b/pkgs/by-name/mi/miniserve/package.nix
+@@ -10,29 +10,20 @@
+   curl,
+   versionCheckHook,
+   nix-update-script,
+-  fetchpatch,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "miniserve";
+-  version = "0.31.0";
++  version = "0.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "svenstaro";
+     repo = "miniserve";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sSCS5jHhu0PBF/R3YqbR9krZghNNa2cPkLkK8kvWWd4=";
++    hash = "sha256-9x2LGJwPf6QEvHvGD8i9Bz3tV8DNAtd9Wp9tXsbI2qo=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "upload.patch";
+-      url = "https://github.com/svenstaro/miniserve/commit/d41ade0d79e2c175515701350f763dd461c55964.patch";
+-      hash = "sha256-2xQPcJFjlvrCeobuDXm+eVZzDsKoQoZL7OXEJxncX5k=";
+-    })
+-  ];
+-
+-  cargoHash = "sha256-Gb1k4sd2/OV1GskFZBn7EapZTlhb9LK19lJHVP7uCK0=";
++  cargoHash = "sha256-JVzWmo+28K1kG4QaiAkGgBr8kkdfqoylJBWi+Fo9L6c=";
+ 
+   nativeBuildInputs = [
+     pkg-config
