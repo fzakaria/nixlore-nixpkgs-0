@@ -1,27 +1,17 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thinkfan: 1.3.1 -> 2.0.0
-Date: Wed, 17 Sep 2025 08:11:15 +0000
-Message-ID: <441742.rc2354691538@nixpkgs.nixlore.dev>
-In-Reply-To: <441742.rc2354660460@nixpkgs.nixlore.dev>
-References: <441742@nixpkgs.nixlore.dev> <441742.rc2354660460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs: correct some option defaults
+Date: Wed, 17 Sep 2025 09:13:23 +0000
+Message-ID: <441948.r3233470317@nixpkgs.nixlore.dev>
+In-Reply-To: <441948@nixpkgs.nixlore.dev>
+References: <441948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441742#discussion_r2354691538
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441948#pullrequestreview-3233470317
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thinkfan/package.nix b/pkgs/by-name/th/thinkfan/package.nix
-> @@ -3,40 +3,42 @@
-> [...]
-> -        --replace /usr/bin/sleep ${coreutils}/bin/sleep
-> -    done
-> +  postPatch = # fix hardcoded install path
-> +  ''
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace-fail "/etc" "$out/etc"
-> +  ''
-> +  # fix command paths in unit files
+Approved.
 
-I think this makes it more readable.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
