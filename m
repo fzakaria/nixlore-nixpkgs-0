@@ -1,21 +1,15 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] joplin-desktop: use electron_36
-Date: Wed, 17 Sep 2025 17:41:25 +0000
-Message-ID: <442657.c3303980103@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 17:43:50 +0000
+Message-ID: <442657.c3303987903@nixpkgs.nixlore.dev>
 In-Reply-To: <442657@nixpkgs.nixlore.dev>
 References: <442657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442657#issuecomment-3303980103
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442657#issuecomment-3303987903
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't be backported because all of the recent commits haven't been either. On the `release-25.05` branch, this package is still being built from the AppImage – version 3.3.12, which uses Electron 35.2.1. What is the best course of action here?
-
-a) backport everything to `release-25.05` (possibly breaking changes, although no major breakage has been reported from `unstable` users)
-b) mark the package on `release-25.05` as insecure (should be no big deal for end users as it's a from-binary packaging)
-c) don't do anything?
-
-I think b would be best, what do you think @pyrox0? I can take care of it then.
+I'd prefer A, but if B makes your life easier then that's okay with me as well. Would it be possible to skip bumping the package and just bump the electron bin version it uses? Then we wouldn't have to mark insecure but wouldn't risk breaking changes for joplin users either.
