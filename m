@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: nixos/modules/misc/nixpkgs.nix options with wrong defaultText
-Date: Wed, 17 Sep 2025 09:16:25 +0000
-Message-ID: <441860.closed.1758100585@nixpkgs.nixlore.dev>
-In-Reply-To: <441860@nixpkgs.nixlore.dev>
-References: <441860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thinkfan: 1.3.1 -> 2.0.0
+Date: Wed, 17 Sep 2025 10:59:26 +0000
+Message-ID: <441742.c3302454698@nixpkgs.nixlore.dev>
+In-Reply-To: <441742@nixpkgs.nixlore.dev>
+References: <441742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441860
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441742#issuecomment-3302454698
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Is this update backward compatible or should there be a release note?
+
+Based on the release notes and commit history, there don’t appear to be breaking changes.
