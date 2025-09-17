@@ -1,27 +1,55 @@
-From: "augustomelo" <augustomelo@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/podman: Error: netavark: iptables: No such file or directory (os error 2)
-Date: Wed, 17 Sep 2025 14:13:25 +0000
-Message-ID: <443714.c3303209793@nixpkgs.nixlore.dev>
-In-Reply-To: <443714@nixpkgs.nixlore.dev>
-References: <443714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] godot_4_5: init at 4.5-stable
+Date: Wed, 17 Sep 2025 14:14:07 +0000
+Message-ID: <443755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443714#issuecomment-3303209793
-X-GitHub-Login: augustomelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443755
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing that is important to mention it that running podman through `virtualisation.podman` works, because on that PR the `iptables` and `nftables` was added to the `virtualisation.podman.extraPackages` as we can see [here](https://github.com/NixOS/nixpkgs/pull/365847/files#diff-fb00d73a1810e1d2abfe5e31847003f6cec5cb837b7f26d0c893a689eca9edf2R235-R238), if we just install the package it will not work:
+backport of #443435
 
-```
-$ nix shell nixpkgs#podman
+## Things done
 
-$ podman --version
-podman version 5.6.0
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-$ podman run --network podman --rm hello-world
-Error: netavark: iptables: No such file or directory (os error 2)
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I think the fix for this is either add back again iptables or add nftables to the [binPath](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/po/podman/package.nix#L42-L46) might solve the issue.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443755
+base-commit: 126caa58957300de7fdd6c7813f45b46ae1d2f23
