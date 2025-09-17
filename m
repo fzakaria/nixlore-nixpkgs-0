@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyroaring: Override Cython version for tests/build
-Date: Wed, 17 Sep 2025 13:27:14 +0000
-Message-ID: <436908.c3303016338@nixpkgs.nixlore.dev>
-In-Reply-To: <436908@nixpkgs.nixlore.dev>
-References: <436908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: add shell completions
+Date: Wed, 17 Sep 2025 13:46:01 +0000
+Message-ID: <436586.c3303088391@nixpkgs.nixlore.dev>
+In-Reply-To: <436586@nixpkgs.nixlore.dev>
+References: <436586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436908#issuecomment-3303016338
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436586#issuecomment-3303088391
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think so. I can do it manually.
+@dotlambda Since you did work on and merged PRs for this package in the past, could you take a loot at this please?
