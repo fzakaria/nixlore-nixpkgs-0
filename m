@@ -1,53 +1,46 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] automaticcomponenttoolkit: use `writableTmpDirAsHomeHook`
-Date: Wed, 17 Sep 2025 23:43:05 +0000
-Message-ID: <443903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] automaticcomponenttoolkit: use `writableTmpDirAsHomeHook`
+Date: Wed, 17 Sep 2025 23:43:06 +0000
+Message-ID: <443903.patch.a17caeaeb063@nixpkgs.nixlore.dev>
+In-Reply-To: <443903@nixpkgs.nixlore.dev>
+References: <443903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443903/commits/a17caeaeb063bc6293c56b050e9f539a9251bbeb
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/au/automaticcomponenttoolkit/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443903
-base-commit: 6104254f48be30b9dce26297942d617d0cdbff13
+diff --git a/pkgs/by-name/au/automaticcomponenttoolkit/package.nix b/pkgs/by-name/au/automaticcomponenttoolkit/package.nix
+index ab3dd790aa06..61471dcd6d79 100644
+--- a/pkgs/by-name/au/automaticcomponenttoolkit/package.nix
++++ b/pkgs/by-name/au/automaticcomponenttoolkit/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   fetchFromGitHub,
+   go,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,11 +17,13 @@ stdenv.mkDerivation rec {
+     sha256 = "1r0sbw82cf9dbcj3vgnbd4sc1lklzvijic2z5wgkvs21azcm0yzh";
+   };
+ 
+-  nativeBuildInputs = [ go ];
++  nativeBuildInputs = [
++    go
++    writableTmpDirAsHomeHook
++  ];
+ 
+   buildPhase = ''
+     cd Source
+-    export HOME=/tmp
+     go build -o act *.go
+   '';
+ 
