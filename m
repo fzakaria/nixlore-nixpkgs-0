@@ -1,58 +1,85 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "Testare" <Testare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy3: 7.3.19 -> 7.3.20
-Date: Wed, 17 Sep 2025 16:46:48 +0000
-Message-ID: <443765.c3303812473@nixpkgs.nixlore.dev>
-In-Reply-To: <443765@nixpkgs.nixlore.dev>
-References: <443765@nixpkgs.nixlore.dev>
+Subject: activemq+tomcat9: fails to build together in home manager (conflicting LICENSE subpaths)
+Date: Wed, 17 Sep 2025 16:53:50 +0000
+Message-ID: <443804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443765#issuecomment-3303812473
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443804
+X-GitHub-Login: Testare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 443765`
-Commit: [`8cb36f5d88d28b702fd7c7022a4b4476040ad8b8`](https://github.com/NixOS/nixpkgs/commit/8cb36f5d88d28b702fd7c7022a4b4476040ad8b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cb36f5d88d28b702fd7c7022a4b4476040ad8b8..pull/443765/head))
-Merge: [`575cb22d51a2e9afa693261293a87db3b67773b4`](https://github.com/NixOS/nixpkgs/commit/575cb22d51a2e9afa693261293a87db3b67773b4)
+### Describe the bug
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17801923031
+I am unable to include both packages (activemq and tomcat9) in my home manager configuration, when I do I get the error in the logs (two given paths contain a conflicting subpath: "LICENSE")
+
+### Steps to reproduce
+
+Add both packages into `home.packages` in home manager.
+```
+home.packages = with pkgs; [ activemq tomcat9 ];
+```
+
+### Expected behaviour
+
+Both packages being installed together without issue
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+error: builder for '/nix/store/9g1zd7xvah8hj8nb0f7ckshn7pqv6hc6-home-manager-path.drv' failed with exit code 25;
+       last 5 log lines:
+       > pkgs.buildEnv error: two given paths contain a conflicting subpath:
+       >   `/nix/store/iks75jxfdghzxj38w092ipp0z08d5z0j-apache-tomcat-9.0.108/LICENSE' and
+       >   `/nix/store/z0f5cgnb7wjzk126f5yyg1bfkxgnzzr2-activemq-6.1.7/LICENSE'
+       > hint: this may be caused by two different versions of the same package in buildEnv's `paths` parameter
+       > hint: `pkgs.nix-diff` can be used to compare derivations
+```
+
+### Additional context
+
+While debugging I found [this reddit thread](https://www.reddit.com/r/NixOS/comments/1ir70er/strange_collision_of_packages/) which suggests the course of action of opening up this issue and requesting the LICENSE file being moved out of the root of these packages into a subdirectory.
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.6.0, macOS 15.6.1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/baj76wzp79rg1l7lvygym26mz95a6czz-nixpkgs/nixpkgs`
+
+### Notify maintainers
+
+@anthonyroussel 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- pypy3 (pypy311)
-- tests.writers.simple.pypy3NoLibs
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :x: 1 package failed to build:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- tests.writers.simple.pypy3NoLibs
+### Is this issue important to you?
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [issues you find important].
 
-- pypy3 (pypy311)
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- pypy3 (pypy311)
-- tests.writers.simple.pypy3NoLibs
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- pypy3 (pypy311)
-- tests.writers.simple.pypy3NoLibs
+GitHub: https://github.com/NixOS/nixpkgs/issues/443804
