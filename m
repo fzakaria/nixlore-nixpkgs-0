@@ -1,55 +1,146 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] staruml: 6.3.4 -> 7.0.0
-Date: Wed, 17 Sep 2025 15:53:25 +0000
-Message-ID: <443785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] staruml: 6.3.4 -> 7.0.0
+Date: Wed, 17 Sep 2025 15:53:26 +0000
+Message-ID: <443785.patch.07d1e5169444@nixpkgs.nixlore.dev>
+In-Reply-To: <443785@nixpkgs.nixlore.dev>
+References: <443785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443785/commits/07d1e51694445620464acbf6caece8eafc0ba560
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://staruml.io/changelog/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/st/staruml/package.nix | 86 +++++++++++++++--------------
+ 1 file changed, 45 insertions(+), 41 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443785
-base-commit: 69839ccd402b503f7ff94908884aa765b2e58c91
+diff --git a/pkgs/by-name/st/staruml/package.nix b/pkgs/by-name/st/staruml/package.nix
+index c2ebe9fc8f34..69c661228528 100644
+--- a/pkgs/by-name/st/staruml/package.nix
++++ b/pkgs/by-name/st/staruml/package.nix
+@@ -24,48 +24,17 @@
+   at-spi2-core,
+   cups,
+   libxkbcommon,
++  bintools,
++  libGL,
+ }:
+ 
+-let
+-  LD_LIBRARY_PATH = lib.makeLibraryPath [
+-    glib
+-    gtk3
+-    xorg.libXdamage
+-    xorg.libX11
+-    xorg.libxcb
+-    xorg.libXcomposite
+-    xorg.libXcursor
+-    xorg.libXext
+-    xorg.libXfixes
+-    xorg.libXi
+-    xorg.libXrender
+-    xorg.libXtst
+-    xorg.libxshmfence
+-    libxkbcommon
+-    nss
+-    nspr
+-    atk
+-    at-spi2-atk
+-    dbus
+-    gdk-pixbuf
+-    pango
+-    cairo
+-    xorg.libXrandr
+-    expat
+-    libdrm
+-    libgbm
+-    alsa-lib
+-    at-spi2-core
+-    cups
+-  ];
+-in
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "6.3.4";
++  version = "7.0.0";
+   pname = "staruml";
+ 
+   src = fetchurl {
+-    url = "https://files.staruml.io/releases-v6/StarUML_${finalAttrs.version}_amd64.deb";
+-    sha256 = "sha256-Qo5hBdVl/pDBkfBYhNF31P3Tii/V6Iczc7BOvagxjxE=";
++    url = "https://files.staruml.io/releases-v7/StarUML_${finalAttrs.version}_amd64.deb";
++    hash = "sha256-z25qeE2G9F010IE1WFxwIifYqowjB4dpUDgRg38RtQc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -78,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+     mv opt $out
+ 
+@@ -85,22 +56,55 @@ stdenv.mkDerivation (finalAttrs: {
+     rm -rf $out/share/doc
+ 
+     substituteInPlace $out/share/applications/staruml.desktop \
+-      --replace "/opt/StarUML/staruml" "$out/bin/staruml"
++      --replace-fail "/opt/StarUML/staruml" "$out/bin/staruml"
+ 
+     mkdir -p $out/lib
+     ln -s ${lib.getLib stdenv.cc.cc}/lib/libstdc++.so.6 $out/lib/
+     ln -s ${lib.getLib systemd}/lib/libudev.so.1 $out/lib/libudev.so.0
+ 
+-    patchelf \
+-      --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      $out/opt/StarUML/staruml
++    patchelf --interpreter ${bintools.dynamicLinker} --add-needed libGL.so.1 $out/opt/StarUML/staruml
+ 
+     ln -s $out/opt/StarUML/staruml $out/bin/staruml
++
++    runHook postInstall
+   '';
+ 
+   preFixup = ''
+     gappsWrapperArgs+=(
+-      --prefix LD_LIBRARY_PATH ':' $out/lib:${LD_LIBRARY_PATH}
++      --prefix LD_LIBRARY_PATH : $out/lib:${
++        lib.makeLibraryPath [
++          glib
++          gtk3
++          xorg.libXdamage
++          xorg.libX11
++          xorg.libxcb
++          xorg.libXcomposite
++          xorg.libXcursor
++          xorg.libXext
++          xorg.libXfixes
++          xorg.libXi
++          xorg.libXrender
++          xorg.libXtst
++          xorg.libxshmfence
++          libxkbcommon
++          nss
++          nspr
++          atk
++          at-spi2-atk
++          dbus
++          gdk-pixbuf
++          pango
++          cairo
++          xorg.libXrandr
++          expat
++          libdrm
++          libgbm
++          alsa-lib
++          at-spi2-core
++          cups
++          libGL
++        ]
++      }
+     )
+   '';
+ 
