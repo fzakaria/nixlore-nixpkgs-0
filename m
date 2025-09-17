@@ -1,15 +1,17 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify/darwin: add warning to check timestamp
-Date: Wed, 17 Sep 2025 21:06:19 +0000
-Message-ID: <442057.merged.1758143179@nixpkgs.nixlore.dev>
-In-Reply-To: <442057@nixpkgs.nixlore.dev>
-References: <442057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android-translation-layer: 0-unstable-2025-08-06 -> 0-unstable-2025-09-14
+Date: Wed, 17 Sep 2025 21:32:47 +0000
+Message-ID: <442288.r3236346427@nixpkgs.nixlore.dev>
+In-Reply-To: <442288@nixpkgs.nixlore.dev>
+References: <442288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442057
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442288#pullrequestreview-3236346427
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 342bfd21dab8196eb9684364d9abce31ab6f56ed.
+Approved.
+
+Reviewed-by: hadilq <hadilq@users.noreply.github.com>
