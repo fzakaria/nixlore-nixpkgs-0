@@ -1,33 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.jnoortheen.nix-ide: 0.4.22 -> 0.4.23
-Date: Wed, 17 Sep 2025 13:29:50 +0000
-Message-ID: <443739.patch.15a4a160ff25@nixpkgs.nixlore.dev>
-In-Reply-To: <443739@nixpkgs.nixlore.dev>
-References: <443739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgbackrest: 2.55.1 -> 2.56.0
+Date: Wed, 17 Sep 2025 13:29:53 +0000
+Message-ID: <443717.c3303025877@nixpkgs.nixlore.dev>
+In-Reply-To: <443717@nixpkgs.nixlore.dev>
+References: <443717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443739/commits/15a4a160ff250e14d29ad35040d3cfa3ab738ff5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443717#issuecomment-3303025877
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This commit seems to have added a requirement for a lock to `restore`: [pgbackrest/pgbackrest@8cdd9ce#diff-fca94c6118f5942f673a94140c6f9134db3413250a31308848c578ca7f12eb1c](https://github.com/pgbackrest/pgbackrest/commit/8cdd9ce1c4ab6cca508932a41a3013374d7547ef#diff-fca94c6118f5942f673a94140c6f9134db3413250a31308848c578ca7f12eb1c)
+> 
+> The docs tell me that there is a `--lock-path` option that could potentially be helpful: https://pgbackrest.org/command.html
+> 
+> It's interesting that only the `sftp` test fails, but not the `posix` test. The commit mentioned above also mentions something like:
+> 
+> > Therefore, no lock is needed for restores with a remote role [...]
+> 
+> (continuing my investigation)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 183f2fbbffc9..90b4dc6cc47b 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2561,8 +2561,8 @@ let
-         mktplcRef = {
-           publisher = "jnoortheen";
-           name = "nix-ide";
--          version = "0.4.22";
--          hash = "sha256-j3V03Aa1mHO9rny3/hXmDbs3fmruqyzNzwFjiOlnaMU=";
-+          version = "0.4.23";
-+          hash = "sha256-MnuFMrP52CcWZTyf2OKSqQ/oqCS3PPivwEIja25N2D0=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/jnoortheen.nix-ide/changelog";
+That definitely explains why this a problem now and only with that test situation, but I'm not sure what would be the best approach without using a directory both users can write to during use, with --lock-path or by making sure the tmp folder is created and permissioned on boot.
