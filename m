@@ -1,19 +1,50 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zulu25: init at 25.0.0
-Date: Wed, 17 Sep 2025 16:13:11 +0000
-Message-ID: <443517.c3303697455@nixpkgs.nixlore.dev>
-In-Reply-To: <443517@nixpkgs.nixlore.dev>
-References: <443517@nixpkgs.nixlore.dev>
+Subject: Re: Test `nixosTests.podman`: sleep: command not found
+Date: Wed, 17 Sep 2025 17:14:11 +0000
+Message-ID: <443423.c3303896038@nixpkgs.nixlore.dev>
+In-Reply-To: <443423@nixpkgs.nixlore.dev>
+References: <443423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443517#issuecomment-3303697455
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443423#issuecomment-3303896038
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mentioned this in the previous (zulu25 EA) PR. I'm not sure I know the best way to fix it. I asked for help in the "NixOS JVM" Matrix room.
+So, the command that's timing out is:
+```
+rootless.systemctl("start quadlet", "alice")
+```
+which is not tested, so it's hard to see from the log.
 
-There was a similar issue with a Gradle PR I made which was merged anyway and then fixed with https://github.com/NixOS/nixpkgs/pull/436358. Would that be the right approach?
-
-Or should we try to move Zulu to `pkgs/by-name`?
+You can easily fix the `sleep` issue like this:
+```diff
+diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+index 27705ccd4366..c406bbaef20e 100644
+--- a/pkgs/by-name/po/podman/package.nix
++++ b/pkgs/by-name/po/podman/package.nix
+@@ -34,6 +34,8 @@
+   vfkit,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
++  coreutils,
++  runtimeShell,
+ }:
+ let
+   # do not add qemu to this wrapper, store paths get written to the podman vm config and break when GCed
+@@ -155,7 +157,11 @@ buildGoModule rec {
+     runHook postInstall
+   '';
+ 
+-  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++  postFixup = ''
++    substituteInPlace "$out/share/systemd/user/podman-user-wait-network-online.service" \
++      --replace-fail sleep '${coreutils}/bin/sleep' \
++      --replace-fail /bin/sh '${runtimeShell}'
++  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
+     RPATH=$(patchelf --print-rpath $out/bin/.podman-wrapped)
+     patchelf --set-rpath "${lib.makeLibraryPath [ systemd ]}":$RPATH $out/bin/.podman-wrapped
+   '';
+```
+but the actual problem is that `network-online.target` is not reached.
