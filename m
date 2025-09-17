@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: 2025-09-09 -> 2025-09-15
-Date: Wed, 17 Sep 2025 07:28:51 +0000
-Message-ID: <443219.c3301667044@nixpkgs.nixlore.dev>
-In-Reply-To: <443219@nixpkgs.nixlore.dev>
-References: <443219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Add package version tests to integration tests
+Date: Wed, 17 Sep 2025 07:33:20 +0000
+Message-ID: <443216.c3301680453@nixpkgs.nixlore.dev>
+In-Reply-To: <443216@nixpkgs.nixlore.dev>
+References: <443216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443219#issuecomment-3301667044
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443216#issuecomment-3301680453
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed another update for the libdevel drop in b54d02b11c14c7192adc4cbb5398b7b9e32a88aa, will open a backport for all 3 soon.
+> @LordGrimmauld It might just be a preference thing but personally I prefer using `assert` for checking command outputs (which is also what the rest of the tests in this file do).
+
+sure, but why not make both of them `assert` then, why test one with `grep` ?
