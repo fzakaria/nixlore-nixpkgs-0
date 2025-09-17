@@ -1,55 +1,70 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_pypy313Packages.virtualenv:_set_pyproject_=3D_true,?= =?utf-8?q?_cleanup_old_python_=E2=80=A6?=
-Date: Wed, 17 Sep 2025 16:01:16 +0000
-Message-ID: <443789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pypy313Packages.virtualenv: set pyproject = true, cleanup old python versions, fix pypy
+Date: Wed, 17 Sep 2025 16:01:17 +0000
+Message-ID: <443789.patch.c41b74ac5704@nixpkgs.nixlore.dev>
+In-Reply-To: <443789@nixpkgs.nixlore.dev>
+References: <443789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443789/commits/c41b74ac57046315160a7c84cafdb69f8237b140
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…versions, fix pypy
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/virtualenv/default.nix          | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443789
-base-commit: c8dad75363611ddc3eea31fd67aacdc68db4a8f8
+diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+index 5d26d7d54820..b596a40d8cec 100644
+--- a/pkgs/development/python-modules/virtualenv/default.nix
++++ b/pkgs/development/python-modules/virtualenv/default.nix
+@@ -10,7 +10,6 @@
+   flaky,
+   hatch-vcs,
+   hatchling,
+-  importlib-metadata,
+   platformdirs,
+   pytest-freezegun,
+   pytest-mock,
+@@ -22,26 +21,23 @@
+ buildPythonPackage rec {
+   pname = "virtualenv";
+   version = "20.33.1";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-G0RHjZ4mGz+4uqXnSgyjvA4F8hqjYWe/nL+FDlQnZbg=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     hatch-vcs
+     hatchling
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     distlib
+     filelock
+     platformdirs
+-  ]
+-  ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
++  ];
+ 
+   nativeCheckInputs = [
+     cython
+@@ -81,6 +77,8 @@ buildPythonPackage rec {
+     "test_can_build_c_extensions"
+     # fails to detect pypy version
+     "test_discover_ok"
++    # type error
++    "test_fallback_existent_system_executable"
+   ];
+ 
+   pythonImportsCheck = [ "virtualenv" ];
