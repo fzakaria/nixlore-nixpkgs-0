@@ -1,18 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osm2pgsql: 2.1.1 -> 2.2.0
-Date: Wed, 17 Sep 2025 20:58:35 +0000
-Message-ID: <443845.c3304544231@nixpkgs.nixlore.dev>
-In-Reply-To: <443845@nixpkgs.nixlore.dev>
-References: <443845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] erlang_28: 28.0.4 -> 28.1
+Date: Wed, 17 Sep 2025 20:59:58 +0000
+Message-ID: <443841.merged.1758142798@nixpkgs.nixlore.dev>
+In-Reply-To: <443841@nixpkgs.nixlore.dev>
+References: <443841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443845#issuecomment-3304544231
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443841
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [release notes](https://github.com/osm2pgsql-dev/osm2pgsql/releases/tag/2.2.0) mention a
-> New osm2pgsql-expire command
-
-but I can't see any evidence of that in `/nix/store/c6mj2k4ww8r7y6isxi5cwwvb9w816zjs-osm2pgsql-2.2.0/bin/`. Specifically, there is no `/nix/store/c6mj2k4ww8r7y6isxi5cwwvb9w816zjs-osm2pgsql-2.2.0/bin/osm2pgsql-expire`.
+Merged into release-25.05 as 797ca6e2f75ed5628167f7273e5caef910d5e410.
