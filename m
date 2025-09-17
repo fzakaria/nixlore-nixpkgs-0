@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
-Date: Wed, 17 Sep 2025 20:48:58 +0000
-Message-ID: <443679.c3304520807@nixpkgs.nixlore.dev>
-In-Reply-To: <443679@nixpkgs.nixlore.dev>
-References: <443679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] fastcdr: 2.3.0 -> 2.3.1
+Date: Wed, 17 Sep 2025 20:50:43 +0000
+Message-ID: <443864.c3304525460@nixpkgs.nixlore.dev>
+In-Reply-To: <443864@nixpkgs.nixlore.dev>
+References: <443864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#issuecomment-3304520807
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443864#issuecomment-3304525460
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we're going to have to split the main file into one per top-level package if we want this to work. Right now it seems like we're never going to get a reasonable set of packages because of all the interdependencies.
-
-not sure what you mean, buy if `a` is listed in Gemfile, and `a` depends on `b`, we expect `rubyPackages.a` and `rubyPackage.b` to be present, this is what we have today
+The [release notes](https://github.com/eProsima/Fast-CDR/releases/tag/v2.3.1) mention fixes for a fixed size string length issue and for wrong serialization of some fields. Seems like quite important fixes to me, hence requesting the backport.
