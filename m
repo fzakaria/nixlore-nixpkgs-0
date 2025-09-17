@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
-Date: Wed, 17 Sep 2025 20:27:10 +0000
-Message-ID: <443679.rc2356693938@nixpkgs.nixlore.dev>
-In-Reply-To: <443679.rc2355259698@nixpkgs.nixlore.dev>
-References: <443679@nixpkgs.nixlore.dev> <443679.rc2355259698@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 20:28:24 +0000
+Message-ID: <443679.rc2356696392@nixpkgs.nixlore.dev>
+In-Reply-To: <443679.rc2355259929@nixpkgs.nixlore.dev>
+References: <443679@nixpkgs.nixlore.dev> <443679.rc2355259929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2356693938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2356696392
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,10 +18,10 @@ Content-Transfer-Encoding: 8bit
 >      platforms = [ ];
 >      source = {
 >        remotes = [ "https://rubygems.org" ];
-> -      sha256 = "0dp89j7q4zllfn9yn5z0ld2v0sd8s6c9jkcbr6w1n0cy04lf2miw";
-> +      sha256 = "1b0cfdarhqm5cf1xy2ifrgb0iijp9cjjdllfgy60fyzq6a9hfb2z";
+> -      sha256 = "1la4h74fxbx0dlb7mh3mkyh0vns25l3q87221vm7fg9pcx9qfy91";
+> +      sha256 = "0myj0rii0pnmwfhd117dydx0x2g76012jdlakca0362z6lidnvi4";
 >        type = "gem";
 >      };
-> -    version = "4.0.9";
+> -    version = "4.28.0";
 
-not in Gemfile
+cf-uaac >= 4.28.0 is incompatible with github-pages-health-check < 1.3.0.
