@@ -1,57 +1,88 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sql-studio: 0.1.35 -> 0.1.45
-Date: Wed, 17 Sep 2025 17:45:15 +0000
-Message-ID: <443815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sql-studio: 0.1.35 -> 0.1.45
+Date: Wed, 17 Sep 2025 17:45:16 +0000
+Message-ID: <443815.patch.fb092b715ace@nixpkgs.nixlore.dev>
+In-Reply-To: <443815@nixpkgs.nixlore.dev>
+References: <443815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443815/commits/fb092b715ace69fd6ab335a82d97f5f882984c64
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/frectonz/sql-studio/compare/0.1.35...0.1.45
-
-https://github.com/frectonz/sql-studio/releases/tag/0.1.45
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sq/sql-studio/package.nix | 33 +++++++++++++++++++++-----
+ 1 file changed, 27 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443815
-base-commit: c754dfa1016efe2f0705ed084967a9e41bbf88f4
+diff --git a/pkgs/by-name/sq/sql-studio/package.nix b/pkgs/by-name/sq/sql-studio/package.nix
+index 49a76b5a1b4f..74194341cb8d 100644
+--- a/pkgs/by-name/sq/sql-studio/package.nix
++++ b/pkgs/by-name/sq/sql-studio/package.nix
+@@ -3,37 +3,58 @@
+   rustPlatform,
+   buildNpmPackage,
+   fetchFromGitHub,
++  pkg-config,
++  openssl,
++  nix-update-script,
+ }:
+ let
+   pname = "sql-studio";
+-  version = "0.1.35";
++  version = "0.1.45";
+ 
+   src = fetchFromGitHub {
+     owner = "frectonz";
+     repo = "sql-studio";
+-    rev = version;
+-    hash = "sha256-ZWGV4DYf+85LIGVDc8hcWSEJsM6UisuCB2Wd2kiw/sk=";
++    tag = version;
++    hash = "sha256-LAPJPYHCIBRrnz03s3VhFaVfmGAoIj1UrsY+u2/FaRQ=";
+   };
+ 
+   ui = buildNpmPackage {
++    pname = "sql-studio-ui";
+     inherit version src;
+-    pname = "${pname}-ui";
+-    npmDepsHash = "sha256-NCq8RuaC+dO6Zbgl1ucJxhJrVZ69Va3b2/gYn4fThAw=";
++    npmDepsHash = "sha256-RVVCmlfembWI+MLxt+96V2Xmczkscuw79aNPWtYlGG8=";
+     sourceRoot = "${src.name}/ui";
+     installPhase = ''
++      runHook preInstall
++
+       cp -pr --reflink=auto -- dist "$out/"
++
++      runHook postInstall
+     '';
+   };
+ in
+ rustPlatform.buildRustPackage {
+   inherit pname version src;
+ 
+-  cargoHash = "sha256-rWG5iPXiG7kCf0yLAqcQi8AM3qv/WTUiY4cVrjpUc/Y=";
++  cargoHash = "sha256-Dtstp9xEWGau+OJ6471gCEC5eWneiPj03pBMxYBr7DI=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
+ 
+   preBuild = ''
+     cp -pr --reflink=auto -- ${ui} ui/dist
+   '';
+ 
++  passthru = {
++    inherit ui;
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "ui"
++      ];
++    };
++  };
++
+   meta = {
+     description = "SQL Database Explorer [SQLite, libSQL, PostgreSQL, MySQL/MariaDB, ClickHouse, Microsoft SQL Server]";
+     homepage = "https://github.com/frectonz/sql-studio";
