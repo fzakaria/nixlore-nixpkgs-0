@@ -1,45 +1,41 @@
 From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] azure-cli-extensions.connectedk8s: init at 1.9.3
-Date: Wed, 17 Sep 2025 16:20:56 +0000
-Message-ID: <443796.patch.9a6753d4210a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] azure-cli-extensions.interactive: init at 1.0.0b1
+Date: Wed, 17 Sep 2025 16:20:57 +0000
+Message-ID: <443796.patch.4b41004047d1@nixpkgs.nixlore.dev>
 In-Reply-To: <443796@nixpkgs.nixlore.dev>
 References: <443796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443796/commits/9a6753d4210a1844389620fd8f87ad2a2bedce01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443796/commits/4b41004047d1296575b74d6f05b4c86840cf3d09
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/by-name/az/azure-cli/extensions-manual.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index 322ad2cb34c1..567b3239d05d 100644
+index 567b3239d05d..2712a97e68f9 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -194,6 +194,22 @@
-     };
+@@ -237,6 +237,18 @@
+     meta.maintainers = [ ];
    };
  
-+  connectedk8s = mkAzExtension rec {
-+    pname = "connectedk8s";
-+    version = "1.9.3";
-+    url = "https://azcliprod.blob.core.windows.net/cli-extensions/connectedk8s-${version}-py2.py3-none-any.whl";
-+    hash = "sha256-4OuN92PXzIWgOWhWu/S4ofQ4AbITH6XSG1soUOljY+8=";
-+    description = "Microsoft Azure Command-Line Tools Connectedk8s Extension";
++  interactive = mkAzExtension {
++    pname = "interactive";
++    version = "1.0.0b1";
++    url = "https://azcliprod.blob.core.windows.net/cli-extensions/interactive-1.0.0b1-py2.py3-none-any.whl";
++    hash = "sha256-COvHDhvsigEEMYlMQ2hHFKzjX7WwdkwfT9id6z+Sj7w=";
++    description = "Microsoft Azure Command-Line Interactive Shell";
 +    propagatedBuildInputs = with python3Packages; [
-+      azure-graphrbac
-+      azure-mgmt-hybridcompute
-+      kubernetes
-+      pycryptodome
-+      pyyaml
++      prompt-toolkit
 +    ];
 +    meta.maintainers = with lib.maintainers; [ techknowlogick ];
 +  };
 +
-   containerapp = mkAzExtension rec {
-     pname = "containerapp";
-     version = "1.2.0b4";
+   rdbms-connect = mkAzExtension rec {
+     pname = "rdbms-connect";
+     version = "1.0.7";
