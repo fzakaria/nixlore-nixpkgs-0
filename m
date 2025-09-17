@@ -1,56 +1,71 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cryptoparser: clean up package from unwanted files
-Date: Wed, 17 Sep 2025 12:30:00 +0000
-Message-ID: <443724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cryptoparser: fix directories exclude from python package
+Date: Wed, 17 Sep 2025 12:30:01 +0000
+Message-ID: <443724.patch.f1966361b680@nixpkgs.nixlore.dev>
+In-Reply-To: <443724@nixpkgs.nixlore.dev>
+References: <443724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443724/commits/f1966361b6803f5818053f66a5e9e02946f6bb70
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.cryptoparser: fix directories exclude from python package**
-- **python3Packages.cryptoparser: remove python bytecode from package**
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+* correctly exclude submodules directory
+* also exclude docs directory
 ---
+ .../python-modules/cryptoparser/default.nix   |  5 ++++
+ .../cryptoparser/fix-dirs-exclude.patch       | 27 +++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cryptoparser/fix-dirs-exclude.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443724
-base-commit: 7df55cbf47c5323ae5f15e5f7999e5d111afff23
+diff --git a/pkgs/development/python-modules/cryptoparser/default.nix b/pkgs/development/python-modules/cryptoparser/default.nix
+index 11425b4022ed..ad87757592ee 100644
+--- a/pkgs/development/python-modules/cryptoparser/default.nix
++++ b/pkgs/development/python-modules/cryptoparser/default.nix
+@@ -24,6 +24,11 @@ buildPythonPackage rec {
+     hash = "sha256-bEvhMVcm9sXlfhxUD2K4N10nusgxpGYFJQLtJE1/qok=";
+   };
+ 
++  patches = [
++    # https://gitlab.com/coroner/cryptoparser/-/merge_requests/2
++    ./fix-dirs-exclude.patch
++  ];
++
+   build-system = [
+     setuptools
+     setuptools-scm
+diff --git a/pkgs/development/python-modules/cryptoparser/fix-dirs-exclude.patch b/pkgs/development/python-modules/cryptoparser/fix-dirs-exclude.patch
+new file mode 100644
+index 000000000000..c667b3b1a8e5
+--- /dev/null
++++ b/pkgs/development/python-modules/cryptoparser/fix-dirs-exclude.patch
+@@ -0,0 +1,27 @@
++From 512b5d6e30784594db46bcd0071d63da7065e478 Mon Sep 17 00:00:00 2001
++From: Ivan Mincik <ivan.mincik@gmail.com>
++Date: Wed, 17 Sep 2025 14:09:31 +0200
++Subject: [PATCH] Fix directories exclude from package
++
++* correctly exclude submodules directory
++* also exclude docs directory
++---
++ pyproject.toml | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/pyproject.toml b/pyproject.toml
++index 73897d6..74d43e4 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -75,7 +75,7 @@ technical_name = 'cryptoparser'
++ license-files = ['LICENSE.txt']
++ 
++ [tool.setuptools.packages.find]
++-exclude = ['submodules']
+++exclude = ['submodules*', 'docs']
++ 
++ [tool.tox]
++ envlist = [
++-- 
++GitLab
++
