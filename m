@@ -1,27 +1,19 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
-Date: Wed, 17 Sep 2025 11:50:40 +0000
-Message-ID: <443679.rc2355255281@nixpkgs.nixlore.dev>
-In-Reply-To: <443679.patch.67d3432a25d5@nixpkgs.nixlore.dev>
-References: <443679@nixpkgs.nixlore.dev> <443679.patch.67d3432a25d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pidginPackages: drop broken packages
+Date: Wed, 17 Sep 2025 11:51:11 +0000
+Message-ID: <443669.r3234060420@nixpkgs.nixlore.dev>
+In-Reply-To: <443669@nixpkgs.nixlore.dev>
+References: <443669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2355255281
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443669#pullrequestreview-3234060420
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-> @@ -1799,336 +1800,86 @@
-> [...]
->      platforms = [ ];
->      source = {
->        remotes = [ "https://rubygems.org" ];
-> -      sha256 = "1p9fl2r4ni10lbx143zp41caldjs4hg27az5wg42sbwzb7s6z66m";
-> +      sha256 = "0y0szawdxs00qz13plxdfgy9njw40m0jcmg9l3ng2q0b2wnhf3cb";
->        type = "gem";
->      };
-> -    version = "2.6.1";
+Approved.
 
-Downgrade
+love this, rip to old deprecated stuff
+
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
