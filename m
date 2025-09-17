@@ -1,46 +1,53 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "ironm00n" <ironm00n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.craft-providers: use Incus socket
-Date: Wed, 17 Sep 2025 00:12:14 +0000
-Message-ID: <443606.patch.5ca58a757bbe@nixpkgs.nixlore.dev>
-In-Reply-To: <443606@nixpkgs.nixlore.dev>
-References: <443606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.autosubst-ocaml: 1.1+8.20 -> 1.1+9.0
+Date: Wed, 17 Sep 2025 00:15:41 +0000
+Message-ID: <443607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443606/commits/5ca58a757bbe7c1ad058e7272766f31fbb788043
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443607
+X-GitHub-Login: ironm00n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LXD has been removed from nixpkgs unstable due to
-lack of maintenance, but the Inxus socket should
-be a drop-in replacement.
+## Things done
 
-This commit switches the socket path to the Incus
-unix socket.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/craft-providers/default.nix        | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/craft-providers/default.nix b/pkgs/development/python-modules/craft-providers/default.nix
-index 3e39d50b2981..3e82158f1609 100644
---- a/pkgs/development/python-modules/craft-providers/default.nix
-+++ b/pkgs/development/python-modules/craft-providers/default.nix
-@@ -43,7 +43,16 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace craft_providers/lxd/installer.py \
--      --replace-fail "/var/snap/lxd/common/lxd/unix.socket" "/var/lib/lxd/unix.socket"
-+      --replace-fail "/var/snap/lxd/common/lxd/unix.socket" "/var/lib/incus/unix.socket" \
-+      --replace-fail "/var/lib/lxd/unix.socket" "/var/lib/incus/unix.socket" \
-+      --replace-fail 'which("lxd")' 'which("incus")'
-+
-+    substituteInPlace craft_providers/lxd/lxd.py \
-+      --replace-fail 'Path("lxd")' 'Path("incus")' \
-+      --replace-fail 'version_string.split()[0]' 'version_string.split()[2]'
-+
-+    substituteInPlace craft_providers/lxd/lxc.py \
-+      --replace-fail 'Path("lxc")' 'Path("incus")'
- 
-     substituteInPlace craft_providers/__init__.py \
-       --replace-fail "dev" "${version}"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443607
+base-commit: aa55ec1e1e2258fca4650d8bff1f3afe08178285
