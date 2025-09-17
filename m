@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/miniflux: use freeformType
-Date: Wed, 17 Sep 2025 15:03:50 +0000
-Message-ID: <443744.r3234942720@nixpkgs.nixlore.dev>
-In-Reply-To: <443744@nixpkgs.nixlore.dev>
-References: <443744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycurl-requests: init at 0.5.0
+Date: Wed, 17 Sep 2025 15:03:58 +0000
+Message-ID: <443760.rc2355846573@nixpkgs.nixlore.dev>
+In-Reply-To: <443760.rc2355829957@nixpkgs.nixlore.dev>
+References: <443760@nixpkgs.nixlore.dev> <443760.rc2355829957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443744#pullrequestreview-3234942720
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443760#discussion_r2355846573
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pycurl-requests/default.nix b/pkgs/development/python-modules/pycurl-requests/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    setuptools
+> +  ];
+> +
+> +  dependencies = [
+> +    chardet
+> +    pycurl
+> +  ];
+> +
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Good idea
