@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
-Date: Wed, 17 Sep 2025 12:08:38 +0000
-Message-ID: <443679.c3302687399@nixpkgs.nixlore.dev>
-In-Reply-To: <443679@nixpkgs.nixlore.dev>
-References: <443679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.142.0 -> 1.142.1
+Date: Wed, 17 Sep 2025 12:09:30 +0000
+Message-ID: <443588.merged.1758110970@nixpkgs.nixlore.dev>
+In-Reply-To: <443588@nixpkgs.nixlore.dev>
+References: <443588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#issuecomment-3302687399
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443588
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might want to run this change through a security audit tool like [bundler-audit](https://github.com/rubysec/bundler-audit).
-
-Update: Wrote a [wrapper](https://github.com/NixOS/nixpkgs/pull/443737) which checks for vulnerabilities.
+Merged into master as 9946a599e6f313e4060b5adcf6024c566a2e84e8.
