@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cv2-enumerate-cameras: init at 1.2.2
-Date: Wed, 17 Sep 2025 06:52:25 +0000
-Message-ID: <439863.merged.1758091945@nixpkgs.nixlore.dev>
-In-Reply-To: <439863@nixpkgs.nixlore.dev>
-References: <439863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg8: 3.1.1 -> 3.1.2
+Date: Wed, 17 Sep 2025 08:51:01 +0000
+Message-ID: <439961.c3301993150@nixpkgs.nixlore.dev>
+In-Reply-To: <439961@nixpkgs.nixlore.dev>
+References: <439961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439863
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439961#issuecomment-3301993150
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35bd00d6c73361b3e0c1b8dec95b37bdcaa9799f.
+https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.1.2
