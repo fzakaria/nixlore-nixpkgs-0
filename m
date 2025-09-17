@@ -1,60 +1,43 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "MartenBE" <MartenBE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.pyroaring: Revert of 5ad6143e2eb3bd376c6f7673bfbca680c8c479e9 necessary.
-Date: Wed, 17 Sep 2025 15:25:39 +0000
-Message-ID: <443777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vagrant_2.4.8_=E2=86=92_2.4.9?=
+Date: Wed, 17 Sep 2025 15:25:58 +0000
+Message-ID: <443778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443777
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443778
+X-GitHub-Login: MartenBE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Stable (25.05)
+- Unstable (25.11)
 
-### Describe the bug
+### Package name
 
-I created https://github.com/NixOS/nixpkgs/pull/436908 some time ago, and pinged for a merge. The fix was to override `cython` so that `pyroaring` would build correctly..
+vagrant
 
-However, https://github.com/NixOS/nixpkgs/pull/442181 fixed this before my PR got merged, and therefore we now have two differing solutions. One modifies `setup.py` (https://github.com/NixOS/nixpkgs/pull/442181) and the other overrides `cython` (my version).
+### Upstream version
 
-We should revert one or the other, and backport that to 25.05.
+2.4.9
 
-I am happy for my PR - https://github.com/NixOS/nixpkgs/pull/436908 - to be reverted.
+### Nixpkgs version
 
-cc/ @SuperSandro2000 - sorry for any confusion or mistake on my part, I simply didn't realise `pyroaring` had already been patched and merged in Nixpkgs.
+2.4.8
 
-### Steps to reproduce
+### Changelog
 
-See description - this is a revert request.
-
-### Expected behaviour
-
-See description - this is a revert request.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
+https://github.com/hashicorp/vagrant/blob/v2.4.9/CHANGELOG.md
 
 ### Additional context
 
-_No response_
-
-### System metadata
-
-See description - this is a revert request.
+Necessary for VirtualBox 7.2
 
 ### Notify maintainers
 
 
+@tylerjl 
 
 ---
 
@@ -63,8 +46,8 @@ See description - this is a revert request.
 
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -75,4 +58,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/443777
+GitHub: https://github.com/NixOS/nixpkgs/issues/443778
