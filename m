@@ -1,192 +1,53 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_28: 28.0.4 -> 28.1
-Date: Wed, 17 Sep 2025 15:00:59 +0000
-Message-ID: <443758.c3303424602@nixpkgs.nixlore.dev>
-In-Reply-To: <443758@nixpkgs.nixlore.dev>
-References: <443758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] etlegacy-unwrapped: enable `strictDeps`
+Date: Wed, 17 Sep 2025 15:03:15 +0000
+Message-ID: <443766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443758#issuecomment-3303424602
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443766
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 443758`
-Commit: `69df0c29b0cf4cf13cc3c2edaa71bdf21de136c3`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- beam28Packages.erlang-ls
-- beamMinimal28Packages.erlang-ls
-
-  :white_check_mark: 30 packages built:
-
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- beam28Packages.elixir-ls
-- beam28Packages.elixir_1_19
-- beam28Packages.elvis-erlang
-- erlang_28 (beam28Packages.erlang)
-- beam28Packages.erlfmt
-- beam28Packages.ex_doc
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam28Packages.pc
-- beam28Packages.rebar
-- beam28Packages.rebar3
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam28Packages.webdriver
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal28Packages.webdriver
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- beam28Packages.erlang-ls
-- beamMinimal28Packages.erlang-ls
-
-  :white_check_mark: 30 packages built:
-
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- beam28Packages.elixir-ls
-- beam28Packages.elixir_1_19
-- beam28Packages.elvis-erlang
-- erlang_28 (beam28Packages.erlang)
-- beam28Packages.erlfmt
-- beam28Packages.ex_doc
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam28Packages.pc
-- beam28Packages.rebar
-- beam28Packages.rebar3
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam28Packages.webdriver
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal28Packages.webdriver
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 32 packages built:
-
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- beam28Packages.elixir-ls
-- beam28Packages.elixir_1_19
-- beam28Packages.elvis-erlang
-- erlang_28 (beam28Packages.erlang)
-- beam28Packages.erlang-ls
-- beam28Packages.erlfmt
-- beam28Packages.ex_doc
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam28Packages.pc
-- beam28Packages.rebar
-- beam28Packages.rebar3
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam28Packages.webdriver
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlang-ls
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal28Packages.webdriver
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-beam28Packages.erlang-ls
-<pre>  {test_server,ts_tc,3,[{file,&quot;test_server.erl&quot;},{line,1796}]},
-  {test_server,run_test_case_eval1,6,[{file,&quot;test_server.erl&quot;},{line,1305}]}]}
-..............................
-%%% els_parser_macros_SUITE: .............
-%%% els_progress_SUITE: ...
-%%% els_rebar3_release_SUITE: .
-%%% els_references_SUITE: .........................
-%%% els_rename_SUITE: ..............
-%%% els_server_SUITE: .
-%%% els_signature_help_SUITE: .....
-%%% els_text_SUITE: ...
-%%% els_text_edit_SUITE: .
-%%% els_workspace_symbol_SUITE: ...
-%%% erlang_ls_SUITE: ..
-EXPERIMENTAL: Writing retry specification at /build/source/_build/test/logs/retry.spec
-              call rebar3 ct with &#x27;--retry&#x27; to re-run failing cases.
-Failed 5 tests. Passed 344 tests.
-Results written to &quot;/build/source/_build/test/logs/index.html&quot;.
-===&gt; Failures occurred running tests: 5
-</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `aarch64-linux`
-
-beam28Packages.erlang-ls
-<pre>  {test_server,ts_tc,3,[{file,&quot;test_server.erl&quot;},{line,1796}]},
-  {test_server,run_test_case_eval1,6,[{file,&quot;test_server.erl&quot;},{line,1305}]}]}
-..............................
-%%% els_parser_macros_SUITE: .............
-%%% els_progress_SUITE: ...
-%%% els_rebar3_release_SUITE: .
-%%% els_references_SUITE: .........................
-%%% els_rename_SUITE: ..............
-%%% els_server_SUITE: .
-%%% els_signature_help_SUITE: .....
-%%% els_text_SUITE: ...
-%%% els_text_edit_SUITE: .
-%%% els_workspace_symbol_SUITE: ...
-%%% erlang_ls_SUITE: ..
-EXPERIMENTAL: Writing retry specification at /build/source/_build/test/logs/retry.spec
-              call rebar3 ct with &#x27;--retry&#x27; to re-run failing cases.
-Failed 5 tests. Passed 344 tests.
-Results written to &quot;/build/source/_build/test/logs/index.html&quot;.
-===&gt; Failures occurred running tests: 5
-</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/443766
+base-commit: a6ed8157a4ba7362f4cc56507d1b0cecee229db6
