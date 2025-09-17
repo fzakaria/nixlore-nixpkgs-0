@@ -1,31 +1,49 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] audit: disable parallel checking
-Date: Wed, 17 Sep 2025 22:12:12 +0000
-Message-ID: <443881.patch.7b2119e808db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kbd: 2.8.0-unstable-2025-08-12 -> 2.9.0
+Date: Wed, 17 Sep 2025 22:12:13 +0000
+Message-ID: <443881.patch.193ae872da6f@nixpkgs.nixlore.dev>
 In-Reply-To: <443881@nixpkgs.nixlore.dev>
 References: <443881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443881/commits/7b2119e808db110fdb818b6b0995a6691032dc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443881/commits/193ae872da6f47c8066a07da5528c5810c638191
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On machines with a high CPU count these tests fail otherwise.
 ---
- pkgs/by-name/au/audit/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/kb/kbd/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-index 617d1f30f6d0..0d15f609d7dd 100644
---- a/pkgs/by-name/au/audit/package.nix
-+++ b/pkgs/by-name/au/audit/package.nix
-@@ -108,6 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
+index 75e20132fe86..5e89ce36d19b 100644
+--- a/pkgs/by-name/kb/kbd/package.nix
++++ b/pkgs/by-name/kb/kbd/package.nix
+@@ -23,16 +23,16 @@
+   withVlock ? true,
+ }:
  
-   pythonImportsCheck = [ "audit" ];
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "kbd";
+-  version = "2.8.0-unstable-2025-08-12";
++  version = "2.9.0";
  
-+  enableParallelChecking = false;
-   doCheck = true;
+   __structuredAttrs = true;
  
-   postInstall = ''
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git";
+-    rev = "46295167a55643e941c8cdcfd2cb76bd138c851c";
+-    hash = "sha256-m1aVfsEme/BnyJogOPvGcOrSJfli8B/TrGxOm4POt0w=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uUECxFdm/UhoHKLHLFe6/ygCQ+4mrQOZExKl+ReaTNw=";
+   };
+ 
+   # vlock is moved into its own output, since it depends on pam. This
+@@ -146,4 +146,4 @@ stdenv.mkDerivation {
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ davidak ];
+   };
+-}
++})
