@@ -1,22 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.callPackage: preserve functionArgs
-Date: Wed, 17 Sep 2025 11:13:58 +0000
-Message-ID: <443442.rc2355165824@nixpkgs.nixlore.dev>
-In-Reply-To: <443442.patch.1a14dc6e44ee@nixpkgs.nixlore.dev>
-References: <443442@nixpkgs.nixlore.dev> <443442.patch.1a14dc6e44ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.xcode: add 26
+Date: Wed, 17 Sep 2025 11:19:55 +0000
+Message-ID: <443493.rc2355178430@nixpkgs.nixlore.dev>
+In-Reply-To: <443493.patch.32dbba77cbc3@nixpkgs.nixlore.dev>
+References: <443493@nixpkgs.nixlore.dev> <443493.patch.32dbba77cbc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443442#discussion_r2355165824
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443493#discussion_r2355178430
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -107,29 +107,35 @@ let
->        # is that nix has no way to "passthrough" args while preserving the reflection
->        # info that callPackage uses to determine the arguments).
+> diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
+> @@ -9,6 +9,7 @@ let
+>      version: sha256:
+>      let
+>        xip = "Xcode_" + version + ".xip";
+> +      versionNumber = lib.removeSuffix "_Universal" (lib.removeSuffix "_Apple_silicon" version);
 
-This comment... reads very much like the thing that we're fixing here. Does that mean that the premise of "we can't use `callPackage`" might be wrong with a change like this (either here or elsewhere)?
+I'm not sure about smuggling this information in the `version` string. I think it'd be OK to add a `suffix` argument, which'd be an empty string for all the previous versions. Then you can simply add the `suffix` to the `xip` string, rather than strip a number of potentially varying suffixes over time.
 
-(this is a rather vague idea, I have not really looked into `make-package-set.nix` in depth, yet, but I have painfully noticed that we're rolling our own while I was working/experimenting on `lib.customisation.callPackageWith` - I would really like to find a way to reduce the rolling-our-own-factor here)
+Might be worth switching to a set argument at the same time so we can have a default suffix. Though there's no nice way to make either change backwards compatibly so I don't feel strongly either way.
