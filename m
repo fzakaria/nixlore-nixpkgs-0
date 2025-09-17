@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/types: submodule fix description with freeformType
-Date: Wed, 17 Sep 2025 16:57:29 +0000
-Message-ID: <443134.rc2356148373@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 17:18:39 +0000
+Message-ID: <443134.rc2356205591@nixpkgs.nixlore.dev>
 In-Reply-To: <443134.rc2355239046@nixpkgs.nixlore.dev>
 References: <443134@nixpkgs.nixlore.dev> <443134.rc2355239046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443134#discussion_r2356148373
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443134#discussion_r2356205591
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,34 @@ Content-Transfer-Encoding: 8bit
 > +        (submodule { freeformType = attrsOf int; }).description
 > +        == "open submodule of attribute set of signed integer";
 
-The freeformType extends the module somewhat like a union type (not a sum!), but the module can alter the freeformType arbitrarily, intersection, union, or unrelated, e.g. attrsOf str, with an int option.
-I only had the prior in mind, but clearly it's not such a great model, because unions are supposed to be symmetrical.
-So let's not use these set terms :+1: 
+While I appreciate the effort to use accurate terminology, I'd caution against getting overly technical in option-type descriptions, as these are _very_ user-facing and are consumed by users with _all_ levels of experience.
 
-`extending` is also not accurate, because the submodule may alter types, making them unrelated in terms of subtyping, and `extending` suggests subtyping (or Liskov principle in OO terms).
+I think the original "open submodule **of** attribute set of signed integer" is fine, but I appreciate if you want to avoid the inaccuracy.
 
-So then I think `open submodule over` remains.
-Haven't thought of something nicer. Only `submodule augmenting` came close, but it's not as good.
+Some alternative ideas to throw at the proverbial wall:
+
+```suggestion
+        == "submodule or attribute set of signed integer";
+```
+(could be confused with an `either` union)
+
+```suggestion
+        == "open submodule permitting attribute set of signed integer";
+```
+
+
+```suggestion
+        == "freeform submodule of attribute set of signed integer";
+```
+
+```suggestion
+        == "freeform submodule allowing attribute set of signed integer";
+```
+
+```suggestion
+        == "freeform submodule using attribute set of signed integer";
+```
+
+```suggestion
+        == "open submodule using attribute set of signed integer";
+```
