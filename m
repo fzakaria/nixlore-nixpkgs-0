@@ -1,37 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libssh: 0.11.2 -> 0.11.3
-Date: Wed, 17 Sep 2025 16:45:50 +0000
-Message-ID: <443803.patch.6abb118cfa9d@nixpkgs.nixlore.dev>
-In-Reply-To: <443803@nixpkgs.nixlore.dev>
-References: <443803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3: 7.3.19 -> 7.3.20
+Date: Wed, 17 Sep 2025 16:46:48 +0000
+Message-ID: <443765.c3303812473@nixpkgs.nixlore.dev>
+In-Reply-To: <443765@nixpkgs.nixlore.dev>
+References: <443765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443803/commits/6abb118cfa9df2ba63ed3974455dce4ae9b54fec
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443765#issuecomment-3303812473
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e3bf0d65e8177dcc1686d8c91adf8dc2b7a29ff9)
----
- pkgs/by-name/li/libssh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libssh/package.nix b/pkgs/by-name/li/libssh/package.nix
-index ed4aedfd2965..99b19b71e871 100644
---- a/pkgs/by-name/li/libssh/package.nix
-+++ b/pkgs/by-name/li/libssh/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libssh";
--  version = "0.11.2";
-+  version = "0.11.3";
- 
-   src = fetchurl {
-     url = "https://www.libssh.org/files/${lib.versions.majorMinor version}/libssh-${version}.tar.xz";
--    hash = "sha256-aVKfwY9bYB8Lrw5aRQGivCbfXi8Rb1+PB/Gfr6ptBOc=";
-+    hash = "sha256-fYoTYbsJTsP1EZZOeKWk26aJtZhuESr6vk9NDWxhJcM=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443765`
+Commit: [`8cb36f5d88d28b702fd7c7022a4b4476040ad8b8`](https://github.com/NixOS/nixpkgs/commit/8cb36f5d88d28b702fd7c7022a4b4476040ad8b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cb36f5d88d28b702fd7c7022a4b4476040ad8b8..pull/443765/head))
+Merge: [`575cb22d51a2e9afa693261293a87db3b67773b4`](https://github.com/NixOS/nixpkgs/commit/575cb22d51a2e9afa693261293a87db3b67773b4)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17801923031
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pypy3 (pypy311)
+- tests.writers.simple.pypy3NoLibs
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.writers.simple.pypy3NoLibs
+
+  :white_check_mark: 1 package built:
+
+- pypy3 (pypy311)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- pypy3 (pypy311)
+- tests.writers.simple.pypy3NoLibs
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- pypy3 (pypy311)
+- tests.writers.simple.pypy3NoLibs
