@@ -1,59 +1,52 @@
-From: "Stzx" <Stzx@users.noreply.github.com>
+From: "Stzx" <silence.m@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxgw-wenkai-screen: add mono version
-Date: Wed, 17 Sep 2025 05:39:30 +0000
-Message-ID: <443663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxgw-wenkai-screen: add mono version
+Date: Wed, 17 Sep 2025 05:39:31 +0000
+Message-ID: <443663.patch.81830239aefb@nixpkgs.nixlore.dev>
+In-Reply-To: <443663@nixpkgs.nixlore.dev>
+References: <443663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443663/commits/81830239aefb3235b7fb76872e067d9b4f79eb9d
 X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the Mono version of the font.
-
-Will `nixpkgs-update` work correctly?
-
-ping @lebensterben
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/lx/lxgw-wenkai-screen/package.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443663
-base-commit: 2a82523805b9e93091b98999eb1c20fc5256d7d7
+diff --git a/pkgs/by-name/lx/lxgw-wenkai-screen/package.nix b/pkgs/by-name/lx/lxgw-wenkai-screen/package.nix
+index 9c02ea875899..a14b302eadae 100644
+--- a/pkgs/by-name/lx/lxgw-wenkai-screen/package.nix
++++ b/pkgs/by-name/lx/lxgw-wenkai-screen/package.nix
+@@ -8,16 +8,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "lxgw-wenkai-screen";
+   version = "1.520";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/lxgw/LxgwWenKai-Screen/releases/download/v${finalAttrs.version}/LXGWWenKaiScreen.ttf";
+-    hash = "sha256-AxTlH8AZBu66WNbjv45cAuFRrItUeElEvyorEkXKQe4=";
+-  };
++  srcs = [
++    (fetchurl {
++      url = "https://github.com/lxgw/LxgwWenKai-Screen/releases/download/v${finalAttrs.version}/LXGWWenKaiScreen.ttf";
++      hash = "sha256-AxTlH8AZBu66WNbjv45cAuFRrItUeElEvyorEkXKQe4=";
++    })
++    (fetchurl {
++      url = "https://github.com/lxgw/LxgwWenKai-Screen/releases/download/v${finalAttrs.version}/LXGWWenKaiMonoScreen.ttf";
++      hash = "sha256-hyud3lwGi2W45bnz6qz1ovZuvR3bg6xhDdgXXIVjwsI=";
++    })
++  ];
+ 
+   dontUnpack = true;
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm644 "$src" "$out/share/fonts/truetype/LXGWWenKaiScreen.ttf"
++    for ttf in $srcs; do
++      install -Dm644 -T "$ttf" "$out/share/fonts/truetype/$(stripHash "$ttf")"
++    done
+     runHook postInstall
+   '';
+ 
