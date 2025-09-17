@@ -1,15 +1,21 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zulu_21.0.8_=E2=86=92_25.0.0?=
-Date: Wed, 17 Sep 2025 18:50:28 +0000
-Message-ID: <443811.c3304184091@nixpkgs.nixlore.dev>
-In-Reply-To: <443811@nixpkgs.nixlore.dev>
-References: <443811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook-plugins: init at 0.2.3
+Date: Wed, 17 Sep 2025 18:50:59 +0000
+Message-ID: <443828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443811#issuecomment-3304184091
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we will leave `zulu21`.  Zulu is especially important on macOS since we don't have an OpenJDK build that works there yet.
+Hi,
+
+This is a new package coming from [mdbook-plugins](https://github.com/RustForWeb/mdbook-plugins).
+
+This is my first Rust contributions to NixOS (and only second contribution to NixOS...), sorry if I overlooked anything.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443828
+base-commit: 8ba928c05b8c76c4bedde51c05aa69c85dc5b1fc
