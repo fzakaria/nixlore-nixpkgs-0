@@ -1,38 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] godot_4_5: init at 4.5-stable
-Date: Wed, 17 Sep 2025 17:26:53 +0000
-Message-ID: <443755.c3303935348@nixpkgs.nixlore.dev>
-In-Reply-To: <443755@nixpkgs.nixlore.dev>
-References: <443755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gophernicus: init at 3.1.1 with nixos module
+Date: Wed, 17 Sep 2025 17:28:51 +0000
+Message-ID: <443747.rc2356236133@nixpkgs.nixlore.dev>
+In-Reply-To: <443747.patch.e4c7d9771539@nixpkgs.nixlore.dev>
+References: <443747@nixpkgs.nixlore.dev> <443747.patch.e4c7d9771539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443755#issuecomment-3303935348
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443747#discussion_r2356236133
+X-GitHub-Login: felixalbrigtsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/gophernicus.nix b/nixos/modules/services/misc/gophernicus.nix
+> @@ -0,0 +1,223 @@
+> [...]
+> +      default = { };
+> +      example = {
+> +        u = "gopher_stuff";
+> +        w = 80;
+> +        np = true;
+> +        nx = true;
+> +      };
+> +    };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443755`
-Commit: `f33b73cd6ecd7b30eec058faf4163ae4e20b14cc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- godotPackages_4_5.export-template
-- godotPackages_4_5.export-template-mono
-- godotPackages_4_5.export-template-mono.debug
-- godotPackages_4_5.export-template.debug
-- godot_4_5-export-templates-bin (godotPackages_4_5.export-templates-bin)
-- godotPackages_4_5.export-templates-mono-bin
-- godot_4_5 (godotPackages_4_5.godot)
-- godot_4_5-mono (godotPackages_4_5.godot-mono)
-- godot_4_5-mono.debug (godotPackages_4_5.godot-mono.debug)
-- godot_4_5-mono.man (godotPackages_4_5.godot-mono.man)
-- godot_4_5.debug (godotPackages_4_5.godot.debug)
-- godot_4_5.man (godotPackages_4_5.godot.man)
+The [Gophernicus README](https://github.com/gophernicus/gophernicus)  specifies that you should set a hostname with `-h`, so this should probably be one of the explicitly defined/listed config options
