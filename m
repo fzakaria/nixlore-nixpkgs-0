@@ -1,10 +1,12 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rclone-ui: 1.7.1 -> 2.2.0
-Date: Wed, 17 Sep 2025 10:20:41 +0000
-Message-ID: <443698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rclone-ui: 1.7.1 -> 2.2.0
+Date: Wed, 17 Sep 2025 10:20:42 +0000
+Message-ID: <443698.patch.cfcea9c65814@nixpkgs.nixlore.dev>
+In-Reply-To: <443698@nixpkgs.nixlore.dev>
+References: <443698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443698/commits/cfcea9c6581454c0b7b46b4397d87f06718a24c6
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,47 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/rclone-ui/rclone-ui/compare/v1.7.1...v2.2.0
 Changelog: https://github.com/rclone-ui/rclone-ui/releases/tag/v2.2.0
-
-Closes #443495
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/rc/rclone-ui/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443698
-base-commit: b702ba8f49513eb21eabd04bc62d13667cf8e7d5
+diff --git a/pkgs/by-name/rc/rclone-ui/package.nix b/pkgs/by-name/rc/rclone-ui/package.nix
+index 703e3bb5f1bd..71a17ea300be 100644
+--- a/pkgs/by-name/rc/rclone-ui/package.nix
++++ b/pkgs/by-name/rc/rclone-ui/package.nix
+@@ -20,31 +20,33 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rclone-ui";
+-  version = "1.7.1";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rclone-ui";
+     repo = "rclone-ui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Rc3otUWcwzEjwDEe1NwWjqjlFK5/b59oKDOUzvvea00=";
++    hash = "sha256-gwZXI501lE3Tm9M8k6a2NJCsvbiPB3Y4yhhr4gkpkY4=";
+   };
+ 
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+     inherit (finalAttrs) src;
+     forceGitDeps = true;
+-    hash = "sha256-Rj0iv0TxOTnxpiHhA4gu2d9hdm3lhslZYvx4Jx1jmeU=";
++    hash = "sha256-OkPVPT4JBbkVcfGtSs6oi+VFA3sxp1b6fVr68ILtnPU=";
+   };
+ 
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+-  cargoHash = "sha256-OG0raNHwukMJkIlsmVvHVJ30FMhpxKeYjuyi6Clm104=";
++  cargoHash = "sha256-8RK1rrGyxRNCTARlYUJNXWaH9F/3hV31uyNXjvWJaFU=";
+ 
+   # Disable tauri bundle updater, can be removed when #389107 is merged
+   patches = [ ./remove_updater.patch ];
+ 
+   postPatch = ''
++    substituteInPlace src-tauri/tauri.conf.json \
++      --replace-fail '"mainBinaryName": "Rclone UI"' '"mainBinaryName": "${finalAttrs.pname}"'
+     substituteInPlace src-tauri/Cargo.toml \
+        --replace-fail 'name = "app"' 'name = "${finalAttrs.pname}"'
+   '';
