@@ -1,32 +1,34 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.9.1 -> 0.10.0
-Date: Wed, 17 Sep 2025 21:54:35 +0000
-Message-ID: <441191.c3304673732@nixpkgs.nixlore.dev>
-In-Reply-To: <441191@nixpkgs.nixlore.dev>
-References: <441191@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 21:59:10 +0000
+Message-ID: <441191.rc2356877446@nixpkgs.nixlore.dev>
+In-Reply-To: <441191.patch.77ad00c90db9@nixpkgs.nixlore.dev>
+References: <441191@nixpkgs.nixlore.dev> <441191.patch.77ad00c90db9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441191#issuecomment-3304673732
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441191#discussion_r2356877446
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
+> @@ -29,16 +29,21 @@
+> [...]
+>      repo = "tensordict";
+>      tag = "v${version}";
+> -    hash = "sha256-OdS9dw/BtSLZuY857O2njlFOMQj5IJ6v9c2aRP+H1Hc=";
+> +    hash = "sha256-yxyA9BfN2hp1C3s+g2zBM2gVtckH3LV7luWw8DshFUs=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ref:
+> This was solved by having
+two packages; the "nice" pybind11 package that stores the includes and CMake
+files inside the package, that you get access to via functions in the package,
+and a `pybind11-global` package that can be included via `pybind11[global]` if
+you want the more invasive but discoverable file locations.
 
-Command: `nixpkgs-review pr 441191`
-Commit: `21355e149a87977b72cef2113e718c71351f6096`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
+Yes, so this appears to be the right fix for us.
