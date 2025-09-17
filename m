@@ -1,58 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pypy3Packages.sphinx: ignore more failing tests
-Date: Wed, 17 Sep 2025 16:20:53 +0000
-Message-ID: <443797.patch.77ea77aa4dbb@nixpkgs.nixlore.dev>
-In-Reply-To: <443797@nixpkgs.nixlore.dev>
-References: <443797@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] azure-cli-extensions.cloud-service: init at 1.0.1
+Date: Wed, 17 Sep 2025 16:20:54 +0000
+Message-ID: <443796.patch.d7e8752fd9cd@nixpkgs.nixlore.dev>
+In-Reply-To: <443796@nixpkgs.nixlore.dev>
+References: <443796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443797/commits/77ea77aa4dbb8075f61e5ed9d297e5cf72867244
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443796/commits/d7e8752fd9cda2e21266f576ed804ee21fa6274f
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx/default.nix         | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ pkgs/by-name/az/azure-cli/extensions-manual.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-index 5d4b4d581fa4..2ca3085ff812 100644
---- a/pkgs/development/python-modules/sphinx/default.nix
-+++ b/pkgs/development/python-modules/sphinx/default.nix
-@@ -103,6 +103,17 @@ buildPythonPackage rec {
-     export HOME=$TMPDIR
-   '';
+diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+index bcf29ba3dd1e..d3c8681219f1 100644
+--- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
++++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+@@ -159,6 +159,18 @@
+     meta.maintainers = with lib.maintainers; [ mikut ];
+   };
  
-+  disabledTestPaths = lib.optionals isPyPy [
-+    # internals are asserted which are sightly different in PyPy
-+    "tests/test_extensions/test_ext_autodoc.py"
-+    "tests/test_extensions/test_ext_autodoc_autoclass.py"
-+    "tests/test_extensions/test_ext_autodoc_autofunction.py"
-+    "tests/test_extensions/test_ext_autodoc_automodule.py"
-+    "tests/test_extensions/test_ext_autodoc_preserve_defaults.py"
-+    "tests/test_util/test_util_inspect.py"
-+    "tests/test_util/test_util_typing.py"
-+  ];
++  cloud-service = mkAzExtension {
++    pname = "cloud-service";
++    version = "1.0.1";
++    url = "https://azcliprod.blob.core.windows.net/cli-extensions/cloud_service-1.0.1-py3-none-any.whl";
++    hash = "sha256-9rLYCn6rO6vTGFdBtGfgHQwceKbtf/t48DG4dQBzc+Q=";
++    description = "Microsoft Azure Command-Line Tools ComputeManagementClient Extension";
++    propagatedBuildInputs = with python3Packages; [
++      azure-mgmt-compute
++    ];
++    meta.maintainers = with lib.maintainers; [ techknowlogick ];
++  };
 +
-   disabledTests = [
-     # requires network access
-     "test_latex_images"
-@@ -145,13 +156,10 @@ buildPythonPackage rec {
-     # https://doc.pypy.org/en/latest/cpython_differences.html#miscellaneous
-     "test_autosummary_generate_content_for_module"
-     "test_autosummary_generate_content_for_module_skipped"
--    # internals are asserted which are sightly different in PyPy
--    "test_autodoc_inherited_members_None"
--    "test_automethod_for_builtin"
--    "test_builtin_function"
--    "test_isattributedescriptor"
--    "test_methoddescriptor"
--    "test_partialfunction"
-+    # Struct vs struct.Struct
-+    "test_restify"
-+    "test_stringify_annotation"
-+    "test_stringify_type_union_operator"
-   ];
- 
-   passthru.tests = {
+   confcom = mkAzExtension rec {
+     pname = "confcom";
+     version = "1.2.6";
