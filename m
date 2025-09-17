@@ -1,15 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canokey-qemu: mark broken
-Date: Wed, 17 Sep 2025 17:58:57 +0000
-Message-ID: <443806.r3235621320@nixpkgs.nixlore.dev>
-In-Reply-To: <443806@nixpkgs.nixlore.dev>
-References: <443806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [master] haskellPackages.cabal2nix-unstable: 2.3.0-unstable-2025-09-09 -> 2.3.0-unstable-2025-09-17
+Date: Wed, 17 Sep 2025 18:01:27 +0000
+Message-ID: <443675.merged.1758132087@nixpkgs.nixlore.dev>
+In-Reply-To: <443675@nixpkgs.nixlore.dev>
+References: <443675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443806#pullrequestreview-3235621320
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443675
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fine with this decision. But it would be good to have an alternative systemd FIDO2 test. I'm pretty sure there are many ones using it (including me) and it would be terrible to break accidentally, eg. during [systemd update](https://github.com/NixOS/nixpkgs/pull/427968).
+Merged into master as 520f41d0dea83c22aba36314a2cfe663e8d344b2.
