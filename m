@@ -1,41 +1,34 @@
 From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] azure-cli-extensions.cloud-service: init at 1.0.1
-Date: Wed, 17 Sep 2025 16:20:54 +0000
-Message-ID: <443796.patch.d7e8752fd9cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] azure-cli-extensions.confcom: set linux only
+Date: Wed, 17 Sep 2025 16:20:55 +0000
+Message-ID: <443796.patch.d7bd4ef4e0c1@nixpkgs.nixlore.dev>
 In-Reply-To: <443796@nixpkgs.nixlore.dev>
 References: <443796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443796/commits/d7e8752fd9cda2e21266f576ed804ee21fa6274f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443796/commits/d7bd4ef4e0c1028b3e13c704ba1dec04146740ad
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/az/azure-cli/extensions-manual.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index bcf29ba3dd1e..d3c8681219f1 100644
+index d3c8681219f1..322ad2cb34c1 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -159,6 +159,18 @@
-     meta.maintainers = with lib.maintainers; [ mikut ];
+@@ -188,7 +188,10 @@
+     postInstall = ''
+       chmod +x $out/${python3.sitePackages}/azext_confcom/bin/genpolicy-linux
+     '';
+-    meta.maintainers = with lib.maintainers; [ miampf ];
++    meta = {
++      maintainers = with lib.maintainers; [ miampf ];
++      platforms = lib.platforms.linux; # confcom is linux only
++    };
    };
  
-+  cloud-service = mkAzExtension {
-+    pname = "cloud-service";
-+    version = "1.0.1";
-+    url = "https://azcliprod.blob.core.windows.net/cli-extensions/cloud_service-1.0.1-py3-none-any.whl";
-+    hash = "sha256-9rLYCn6rO6vTGFdBtGfgHQwceKbtf/t48DG4dQBzc+Q=";
-+    description = "Microsoft Azure Command-Line Tools ComputeManagementClient Extension";
-+    propagatedBuildInputs = with python3Packages; [
-+      azure-mgmt-compute
-+    ];
-+    meta.maintainers = with lib.maintainers; [ techknowlogick ];
-+  };
-+
-   confcom = mkAzExtension rec {
-     pname = "confcom";
-     version = "1.2.6";
+   containerapp = mkAzExtension rec {
