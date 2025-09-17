@@ -1,53 +1,42 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] openbabel: unstable-06-12-23 -> 3.1.1-unstable-2024-12-21, fix build with CMake 4
-Date: Wed, 17 Sep 2025 20:06:43 +0000
-Message-ID: <443853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] coordgenlibs: fix build with CMake 4
+Date: Wed, 17 Sep 2025 20:06:44 +0000
+Message-ID: <443853.patch.293b5d5ad6bf@nixpkgs.nixlore.dev>
+In-Reply-To: <443853@nixpkgs.nixlore.dev>
+References: <443853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443853/commits/293b5d5ad6bf78d55258aeb4086b90812f1f4ad5
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: K900 <me@0upti.me>
 ---
+ pkgs/by-name/co/coordgenlibs/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443853
-base-commit: 8283aacd75f646355c20670fae175e81fc77a700
+diff --git a/pkgs/by-name/co/coordgenlibs/package.nix b/pkgs/by-name/co/coordgenlibs/package.nix
+index a02ce722480f..da3a3e554856 100644
+--- a/pkgs/by-name/co/coordgenlibs/package.nix
++++ b/pkgs/by-name/co/coordgenlibs/package.nix
+@@ -26,9 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
+     maeparser
+   ];
+ 
+-  env = lib.optionalAttrs stdenv.cc.isClang {
+-    NIX_CFLAGS_COMPILE = "-Wno-unused-but-set-variable";
+-  };
++  # Fix the build with CMake 4.
++  #
++  # See: <https://github.com/schrodinger/coordgenlibs/pull/130>
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail \
++        'cmake_minimum_required(VERSION 3.2)' \
++        'cmake_minimum_required(VERSION 3.5)'
++  '';
+ 
+   doCheck = true;
+ 
