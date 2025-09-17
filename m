@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_111{,-bin}: 1.11.6 -> 1.11.7
-Date: Wed, 17 Sep 2025 21:25:36 +0000
-Message-ID: <443590.c3304614172@nixpkgs.nixlore.dev>
-In-Reply-To: <443590@nixpkgs.nixlore.dev>
-References: <443590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] love2d: add Darwin platform support
+Date: Wed, 17 Sep 2025 21:26:59 +0000
+Message-ID: <443702.c3304617218@nixpkgs.nixlore.dev>
+In-Reply-To: <443702@nixpkgs.nixlore.dev>
+References: <443702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443590#issuecomment-3304614172
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443702#issuecomment-3304617218
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still testing on my machine; in the meantime, we seem to have forgot to update `julia_110-bin` to 1.10.10...
+I think it still doesn't eval
