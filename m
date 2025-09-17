@@ -1,14 +1,27 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stdenv: pURL implementation of FOD
-Date: Wed, 17 Sep 2025 09:49:54 +0000
-Message-ID: <443693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
+Date: Wed, 17 Sep 2025 09:52:08 +0000
+Message-ID: <443679.rc2354956566@nixpkgs.nixlore.dev>
+In-Reply-To: <443679.patch.67d3432a25d5@nixpkgs.nixlore.dev>
+References: <443679@nixpkgs.nixlore.dev> <443679.patch.67d3432a25d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443693
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2354956566
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/443693
+> diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+> @@ -210,20 +355,17 @@
+> [...]
+>      source = {
+>        remotes = [ "https://rubygems.org" ];
+> -      sha256 = "0inda495g1g4amlgxykdzh7j1ly4jpgpp91npwbvslgcli8wjzyh";
+> +      sha256 = "1q2a5x97pgnld0b8yziblp9fqkjyib4gfwv9gcyynyhswqwsldpf";
+>        type = "gem";
+>      };
+> -    version = "3.1.0";
+> +    version = "2.1.532";
+
+Intentional downgrade?
