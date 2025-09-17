@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: 14.5.6 -> 14.5.7
-Date: Wed, 17 Sep 2025 23:36:44 +0000
-Message-ID: <443870.c3304854378@nixpkgs.nixlore.dev>
-In-Reply-To: <443870@nixpkgs.nixlore.dev>
-References: <443870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tor-browser: 14.5.6 -> 14.5.7
+Date: Wed, 17 Sep 2025 23:37:52 +0000
+Message-ID: <443898.c3304856597@nixpkgs.nixlore.dev>
+In-Reply-To: <443898@nixpkgs.nixlore.dev>
+References: <443898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443870#issuecomment-3304854378
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443898#issuecomment-3304856597
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #443900
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443898`
+Commit: `e4faa50762ec5d4c6fae8e85d5b1a7ad7e4a0fbc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tor-browser
