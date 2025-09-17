@@ -1,40 +1,40 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/20] dxvk_1: windows -> windowsPackages
-Date: Wed, 17 Sep 2025 21:40:24 +0000
-Message-ID: <443874.patch.5ee535ac91b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/20] libpfm: windows -> windowsPackages
+Date: Wed, 17 Sep 2025 21:40:25 +0000
+Message-ID: <443874.patch.a6dd8dd1dd44@nixpkgs.nixlore.dev>
 In-Reply-To: <443874@nixpkgs.nixlore.dev>
 References: <443874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443874/commits/5ee535ac91b4f466280da52b9148568e5955576a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443874/commits/a6dd8dd1dd44da561a0c6f6c4a902b38bafe642e
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dx/dxvk_1/package.nix | 4 ++--
+ pkgs/by-name/li/libpfm/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dx/dxvk_1/package.nix b/pkgs/by-name/dx/dxvk_1/package.nix
-index 889a037eb501..cdef03a778f5 100644
---- a/pkgs/by-name/dx/dxvk_1/package.nix
-+++ b/pkgs/by-name/dx/dxvk_1/package.nix
-@@ -6,7 +6,7 @@
-   glslang,
-   meson,
-   ninja,
+diff --git a/pkgs/by-name/li/libpfm/package.nix b/pkgs/by-name/li/libpfm/package.nix
+index b564b7ebebb4..aeced664f1e6 100644
+--- a/pkgs/by-name/li/libpfm/package.nix
++++ b/pkgs/by-name/li/libpfm/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchurl,
+   enableShared ? !stdenv.hostPlatform.isStatic,
 -  windows,
 +  windowsPackages,
-   enableMoltenVKCompat ? false,
  }:
  
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-   ];
--  buildInputs = [ windows.pthreads ];
-+  buildInputs = [ windowsPackages.pthreads ];
+ stdenv.mkDerivation (finalAttrs: {
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+   env.NIX_CFLAGS_COMPILE = "-Wno-error";
+   env.CONFIG_PFMLIB_SHARED = if enableShared then "y" else "n";
  
-   mesonBuildType = "release";
+-  buildInputs = lib.optional stdenv.hostPlatform.isMinGW windows.libgnurx;
++  buildInputs = lib.optional stdenv.hostPlatform.isMinGW windowsPackages.libgnurx;
  
+   meta = with lib; {
+     description = "Helper library to program the performance monitoring events";
