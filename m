@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] go: build PIE by default
-Date: Wed, 17 Sep 2025 16:55:41 +0000
-Message-ID: <442965.c3303839897@nixpkgs.nixlore.dev>
-In-Reply-To: <442965@nixpkgs.nixlore.dev>
-References: <442965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] treewide: add --extra-experimental-features nix-command to nix hash invocations
+Date: Wed, 17 Sep 2025 17:07:56 +0000
+Message-ID: <442689.c3303878070@nixpkgs.nixlore.dev>
+In-Reply-To: <442689@nixpkgs.nixlore.dev>
+References: <442689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442965#issuecomment-3303839897
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442689#issuecomment-3303878070
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have all of `nix build .#{,pkgsCross.aarch64-multiplatform.,pkgsMusl.,pkgsStatic.}{syncthing,clickhouse-backup,go}` building with the latest commit, not sure if the approach is ok.
+Thanks for your work here Michael @mdaniels5757. As the author of this PR, I don't think I would backport it. Almost all the changes are in Nix update scripts, which are not appropriate in almost every case from being run on the release branch. So the backport work (if the PR includes changes to the merge script) is just to drop those changes.
