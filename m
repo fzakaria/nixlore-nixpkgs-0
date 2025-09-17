@@ -1,56 +1,73 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "polyfloyd" <floyd@polyfloyd.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prusa-slicer: 2.9.2 -> 2.9.3
-Date: Wed, 17 Sep 2025 16:32:00 +0000
-Message-ID: <443800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prusa-slicer: Set up automated updates
+Date: Wed, 17 Sep 2025 16:32:01 +0000
+Message-ID: <443800.patch.a2018bd2f777@nixpkgs.nixlore.dev>
+In-Reply-To: <443800@nixpkgs.nixlore.dev>
+References: <443800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443800/commits/a2018bd2f777b51fdd7ae84c53672e37312fab80
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #443559
-
-## Things done
-Also added `nix-update-script`.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../misc/prusa-slicer/default.nix             | 39 +++++++++++--------
+ 1 file changed, 23 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443800
-base-commit: d66b3a5bcc68580c08b2a43057fb9a7d9cefc524
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index dd149014ae99..3a44a7ee4736 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -39,6 +39,7 @@
+   systemd,
+   udevCheckHook,
+   z3,
++  nix-update-script,
+   wxGTK-override ? null,
+   opencascade-override ? null,
+ }:
+@@ -223,20 +224,26 @@ stdenv.mkDerivation (finalAttrs: {
+     "libslic3r_tests|sla_print_tests"
+   ];
+ 
+-  meta =
+-    with lib;
+-    {
+-      description = "G-code generator for 3D printer";
+-      homepage = "https://github.com/prusa3d/PrusaSlicer";
+-      license = licenses.agpl3Plus;
+-      maintainers = with maintainers; [
+-        tweber
+-        tmarkus
+-        fliegendewurst
+-      ];
+-      platforms = platforms.unix;
+-    }
+-    // lib.optionalAttrs (stdenv.hostPlatform.isDarwin) {
+-      mainProgram = "PrusaSlicer";
+-    };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^version_(.+)$"
++    ];
++  };
++
++  meta = {
++    description = "G-code generator for 3D printer";
++    homepage = "https://github.com/prusa3d/PrusaSlicer";
++    changelog = "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_${finalAttrs.version}";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [
++      tweber
++      tmarkus
++      fliegendewurst
++    ];
++    platforms = lib.platforms.unix;
++  }
++  // lib.optionalAttrs (stdenv.hostPlatform.isDarwin) {
++    mainProgram = "PrusaSlicer";
++  };
+ })
