@@ -1,72 +1,59 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackages: Add command to audit packages
-Date: Wed, 17 Sep 2025 13:15:24 +0000
-Message-ID: <443737.patch.82c23622c723@nixpkgs.nixlore.dev>
-In-Reply-To: <443737@nixpkgs.nixlore.dev>
-References: <443737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {openonload,tcpdirect}: init at 9.0
+Date: Wed, 17 Sep 2025 13:25:08 +0000
+Message-ID: <443738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443737/commits/82c23622c7232f8b57924d6d4ab59a6089b88d55
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443738
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For known security vulnerabilities.
+Adds `openonload` (high performance network stack for AMD Solarflare network cards) and `tcpdirect`(a kernel-bypass implementation of TCP and UDP for same hardware).
 
-Converts `pkgs/top-level/ruby-packages.nix` to a minimal `Gemfile.lock`
-for `bundler-audit`.
+The reason this is one PR is that the latter depends on the former.
+
+This was tested on-hardware and seems to work fine.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- doc/languages-frameworks/ruby.section.md          |  2 ++
- .../audit-ruby-packages/audit-ruby-packages.bash  |  6 ++++++
- .../scripts/audit-ruby-packages/default.nix       | 15 +++++++++++++++
- 3 files changed, 23 insertions(+)
- create mode 100755 maintainers/scripts/audit-ruby-packages/audit-ruby-packages.bash
- create mode 100644 maintainers/scripts/audit-ruby-packages/default.nix
 
-diff --git a/doc/languages-frameworks/ruby.section.md b/doc/languages-frameworks/ruby.section.md
-index 25c31de17e71..f1be5e04dd48 100644
---- a/doc/languages-frameworks/ruby.section.md
-+++ b/doc/languages-frameworks/ruby.section.md
-@@ -273,6 +273,8 @@ To test that it works, you can then try using the gem with:
- NIX_PATH=nixpkgs=$PWD nix-shell -p "ruby.withPackages (ps: with ps; [ name-of-your-gem ])"
- ```
- 
-+To check the gems for any security vulnerabilities, run `./maintainers/scripts/audit-ruby-packages/audit-ruby-packages.bash`.
-+
- ### Packaging applications {#packaging-applications}
- 
- A common task is to add a Ruby executable to Nixpkgs; popular examples would be `chef`, `jekyll`, or `sass`. A good way to do that is to use the `bundlerApp` function, that allows you to make a package that only exposes the listed executables. Otherwise, the package may cause conflicts through common paths like `bin/rake` or `bin/bundler` that aren't meant to be used.
-diff --git a/maintainers/scripts/audit-ruby-packages/audit-ruby-packages.bash b/maintainers/scripts/audit-ruby-packages/audit-ruby-packages.bash
-new file mode 100755
-index 000000000000..6459e38d9842
---- /dev/null
-+++ b/maintainers/scripts/audit-ruby-packages/audit-ruby-packages.bash
-@@ -0,0 +1,6 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p bundler-audit
-+
-+set -o errexit -o nounset -o pipefail
-+
-+bundle-audit check "$(nix-build --no-out-link maintainers/scripts/audit-ruby-packages/default.nix)"
-diff --git a/maintainers/scripts/audit-ruby-packages/default.nix b/maintainers/scripts/audit-ruby-packages/default.nix
-new file mode 100644
-index 000000000000..47d394cb7875
---- /dev/null
-+++ b/maintainers/scripts/audit-ruby-packages/default.nix
-@@ -0,0 +1,15 @@
-+let
-+  pkgs = import ../../.. { };
-+  lockFileBody = pkgs.lib.concatStringsSep "\n" (
-+    pkgs.lib.mapAttrsToList (name: props: "    ${name} (${props.version})") (
-+      pkgs.lib.filterAttrs (name: _props: name != "recurseForDerivations") pkgs.rubyPackages
-+    )
-+  );
-+in
-+pkgs.runCommand "bundle-audit" { } ''
-+  mkdir "$out"
-+  echo 'GEM' > "$out/Gemfile.lock"
-+  echo '  remote: https://rubygems.org/' >> "$out/Gemfile.lock"
-+  echo '  specs:' >> "$out/Gemfile.lock"
-+  echo '${lockFileBody}' >> "$out/Gemfile.lock"
-+''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443738
+base-commit: c5d830e0e0dceaf6c017865822dfb5ff5aa705ab
