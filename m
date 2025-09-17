@@ -1,12 +1,12 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pidginPackages.pidgin-opensteamworks: drop
-Date: Wed, 17 Sep 2025 06:14:51 +0000
-Message-ID: <443669.patch.a91f29a8b049@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pidginPackages.purple-vk-plugin: drop
+Date: Wed, 17 Sep 2025 06:14:52 +0000
+Message-ID: <443669.patch.9f1c1d700044@nixpkgs.nixlore.dev>
 In-Reply-To: <443669@nixpkgs.nixlore.dev>
 References: <443669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443669/commits/a91f29a8b0490480f868d2c0e4f89323654c7fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443669/commits/9f1c1d700044e7f5244c228d7b480af290ddb181
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,105 +14,95 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../pidgin/pidgin-plugins/default.nix         |  3 +-
- .../pidgin-opensteamworks/default.nix         | 51 -------------------
+ .../purple-vk-plugin/default.nix              | 41 -------------------
  pkgs/top-level/aliases.nix                    |  2 +-
- 3 files changed, 2 insertions(+), 54 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-opensteamworks/default.nix
+ 3 files changed, 2 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-vk-plugin/default.nix
 
 diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-index effb8d554474..7736684e5225 100644
+index 7736684e5225..5356d189112e 100644
 --- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-@@ -55,8 +55,6 @@ lib.makeScope newScope (
+@@ -50,8 +50,6 @@ lib.makeScope newScope (
+ 
+     purple-slack = callPackage ./purple-slack { };
+ 
+-    purple-vk-plugin = callPackage ./purple-vk-plugin { };
+-
      purple-xmpp-http-upload = callPackage ./purple-xmpp-http-upload { };
  
      tdlib-purple = callPackage ./tdlib-purple { };
--
--    pidgin-opensteamworks = callPackage ./pidgin-opensteamworks { };
-   }
-   // lib.optionalAttrs config.allowAliases {
-     purple-matrix = throw "'pidginPackages.purple-matrix' has been unmaintained since April 2022, so it was removed.";
-@@ -65,5 +63,6 @@ lib.makeScope newScope (
-     pidgin-msn-pecan = throw "'pidginPackages.pidgin-msn-pecan' has been removed as it's unmaintained upstream and doesn't work with escargot";
+@@ -64,5 +62,6 @@ lib.makeScope newScope (
      pidgin-mra = throw "'pidginPackages.pidgin-mra' has been removed since mail.ru agent service has stopped functioning in 2024.";
      purple-facebook = throw "'pidginPackages.purple-facebook' has been removed as it is unmaintained and doesn't support e2ee enforced by facebook.";
-+    pidgin-opensteamworks = throw "'pidginPackages.pidgin-opensteamworks' has been removed as it is unmaintained and no longer works with Steam.";
+     pidgin-opensteamworks = throw "'pidginPackages.pidgin-opensteamworks' has been removed as it is unmaintained and no longer works with Steam.";
++    purple-vk-plugin = throw "'pidginPackages.purple-vk-plugin' has been removed as upstream repository was deleted and no active forks are found.";
    }
  )
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-opensteamworks/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-opensteamworks/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-vk-plugin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-vk-plugin/default.nix
 deleted file mode 100644
-index 3e2231c887d3..000000000000
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-opensteamworks/default.nix
+index ad3ad0d088a5..000000000000
+--- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-vk-plugin/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
+@@ -1,41 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
--  pkg-config,
+-  fetchhg,
 -  pidgin,
--  glib,
--  json-glib,
--  nss,
--  nspr,
--  libsecret,
+-  cmake,
+-  libxml2,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "pidgin-opensteamworks";
--  version = "1.7.2";
+-let
+-  version = "40ddb6d";
+-in
+-stdenv.mkDerivation {
+-  pname = "purple-vk-plugin";
+-  inherit version;
 -
--  src = fetchFromGitHub {
--    owner = "EionRobb";
--    repo = "pidgin-opensteamworks";
+-  src = fetchhg {
+-    url = "https://bitbucket.org/olegoandreev/purple-vk-plugin";
 -    rev = version;
--    sha256 = "sha256-VWsoyFG+Ro+Y6ngSTMQ7yBYf6awCMNOc6U0WqNeg/jU=";
+-    sha256 = "02p57fgx8ml00cbrb4f280ak2802svz80836dzk9f1zwm1bcr2qc";
 -  };
 -
--  sourceRoot = "${src.name}/steam-mobile";
--
--  installFlags = [
--    "PLUGIN_DIR_PURPLE=${placeholder "out"}/lib/purple-2"
--    "DATA_ROOT_DIR_PURPLE=${placeholder "out"}/share"
--  ];
--
--  nativeBuildInputs = [
--    pkg-config
--  ];
+-  nativeBuildInputs = [ cmake ];
 -  buildInputs = [
 -    pidgin
--    glib
--    json-glib
--    nss
--    nspr
--    libsecret
+-    libxml2
 -  ];
 -
--  meta = with lib; {
--    homepage = "https://github.com/EionRobb/pidgin-opensteamworks";
--    description = "Plugin for Pidgin 2.x which implements Steam Friends/Steam IM compatibility";
--    license = licenses.gpl3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ arobyn ];
+-  preConfigure = ''
+-    sed -i -e 's|DESTINATION.*PURPLE_PLUGIN_DIR}|DESTINATION lib/purple-2|' CMakeLists.txt
+-  '';
+-
+-  cmakeFlags = [ "-DCMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT=1" ];
+-
+-  meta = {
+-    homepage = "https://bitbucket.org/olegoandreev/purple-vk-plugin";
+-    description = "Vk (russian social network) plugin for Pidgin / libpurple";
+-    license = lib.licenses.gpl3;
+-    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c2ef9fc528f6..a2ad31dbad30 100644
+index a2ad31dbad30..0eb069218f0b 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1970,6 +1970,7 @@ mapAliases {
-   pict-rs_0_3 = throw "pict-rs_0_3 has been removed, as it was an outdated version and no longer compiled"; # Added 2024-08-20
-   pidgin-mra = throw "'pidgin-mra' has been removed since mail.ru agent service has stopped functioning in 2024."; # Added 2025-09-17
-   pidgin-msn-pecan = throw "'pidgin-msn-pecan' has been removed as it's unmaintained upstream and doesn't work with escargot"; # Added 2025-09-17
-+  pidgin-opensteamworks = throw "'pidgin-opensteamworks' has been removed as it is unmaintained and no longer works with Steam."; # Added 2025-09-17
-   pidgin-skypeweb = throw "'pidgin-skypeweb' has been removed since Skype was shut down in May 2025"; # Added 2025-09-15
-   pilipalax = throw "'pilipalax' has been removed from nixpkgs due to it not being maintained"; # Added 2025-07-25
-   pio = throw "pio has been removed due to lack of upstream maintenance"; # Added 2025-01-25
-@@ -2770,7 +2771,6 @@ mapAliases {
-     purple-vk-plugin
+@@ -2103,6 +2103,7 @@ mapAliases {
+   purple-signald = throw "'purple-signald' has been removed due to lack of upstream maintenance"; # Added 2025-05-17
+   purple-matrix = throw "'purple-matrix' has been unmaintained since April 2022, so it was removed."; # Added 2025-09-01
+   purple-hangouts = throw "'purple-hangouts' has been removed as Hangouts Classic is obsolete and migrated to Google Chat."; # Added 2025-09-17
++  purple-vk-plugin = throw "'purple-vk-plugin' has been removed as upstream repository was deleted and no active forks are found."; # Added 2025-09-17
+   pwndbg = throw "'pwndbg' has been removed due to dependency version incompatibilities that are infeasible to maintain in nixpkgs. Use the downstream flake that pwndbg provides instead: https://github.com/pwndbg/pwndbg"; # Added 2025-02-09
+   pxlib = throw "pxlib has been removed due to failing to build and lack of upstream maintenance"; # Added 2025-04-28
+   pxview = throw "pxview has been removed due to failing to build and lack of upstream maintenance"; # Added 2025-04-28
+@@ -2768,7 +2769,6 @@ mapAliases {
+     purple-mm-sms
+     purple-plugin-pack
+     purple-slack
+-    purple-vk-plugin
      purple-xmpp-http-upload
      tdlib-purple
--    pidgin-opensteamworks
      ;
- 
- }
