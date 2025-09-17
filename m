@@ -1,17 +1,17 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaniko: 1.25.1 -> 1.25.2
-Date: Wed, 17 Sep 2025 06:23:07 +0000
-Message-ID: <443638.r3232842229@nixpkgs.nixlore.dev>
-In-Reply-To: <443638@nixpkgs.nixlore.dev>
-References: <443638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aks-mcp-server: init at v0.0.08
+Date: Wed, 17 Sep 2025 06:29:00 +0000
+Message-ID: <443662.r3232856674@nixpkgs.nixlore.dev>
+In-Reply-To: <443662@nixpkgs.nixlore.dev>
+References: <443662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443638#pullrequestreview-3232842229
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443662#pullrequestreview-3232856674
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+Use the PR template, it exists for a reason.
