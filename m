@@ -1,55 +1,47 @@
-From: "pathob" <pathob@users.noreply.github.com>
+From: "Patrick Hobusch" <patrick@hobusch.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terragrunt: 0.86.0 -> 0.86.3
-Date: Wed, 17 Sep 2025 15:42:05 +0000
-Message-ID: <443782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terragrunt: 0.86.0 -> 0.86.3
+Date: Wed, 17 Sep 2025 15:42:06 +0000
+Message-ID: <443782.patch.9d2567bb8f22@nixpkgs.nixlore.dev>
+In-Reply-To: <443782@nixpkgs.nixlore.dev>
+References: <443782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443782/commits/9d2567bb8f227bc70107785768f13ada52a7381e
 X-GitHub-Login: pathob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Terragrunt 0.86.0 contains a regression that prevents using environment variables for authenticating with an S3-compatible backend. Terragrunt 0.86.3 contains the fix, so I would like to see this update asap. However, Terragrunt 0.87.4 is also already available.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/te/terragrunt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443782
-base-commit: 9e1d6c8b389d7bfd086b413c9ceebb70096f7636
+diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
+index 9dd433b1024d..e06d140d7c0c 100644
+--- a/pkgs/by-name/te/terragrunt/package.nix
++++ b/pkgs/by-name/te/terragrunt/package.nix
+@@ -7,13 +7,13 @@
+ }:
+ buildGo125Module (finalAttrs: {
+   pname = "terragrunt";
+-  version = "0.86.0";
++  version = "0.86.3";
+ 
+   src = fetchFromGitHub {
+     owner = "gruntwork-io";
+     repo = "terragrunt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Xmka1391wEGufEEavQNoB5YuzR7npe6ky8MzKJnGQt8=";
++    hash = "sha256-sa0Jp9Lb6ECboYDySJcFx6eQDtpChnrIxcCo0UYdhuY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -25,7 +25,7 @@ buildGo125Module (finalAttrs: {
+     make generate-mocks
+   '';
+ 
+-  vendorHash = "sha256-aQzt7yeNoL1OF+mO6y2axeiuJbfuMBzoEAm0+Y9+Xr8=";
++  vendorHash = "sha256-X6lF18eIn5PtBH48rgxuSJfj5QiML1Bi1330PUDEsOs=";
+ 
+   doCheck = false;
+ 
