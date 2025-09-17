@@ -1,23 +1,15 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] objfw: 1.3.2 -> 1.4.1; add an option for ssl support; enable darwin
-Date: Wed, 17 Sep 2025 07:45:12 +0000
-Message-ID: <441043.rc2354625595@nixpkgs.nixlore.dev>
-In-Reply-To: <441043.rc2353046306@nixpkgs.nixlore.dev>
-References: <441043@nixpkgs.nixlore.dev> <441043.rc2353046306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.hostapd: add assertions and warnings to detect conflict with `networking.wireless.iwd` or `networking.wireless`
+Date: Wed, 17 Sep 2025 07:46:04 +0000
+Message-ID: <440932.merged.1758095164@nixpkgs.nixlore.dev>
+In-Reply-To: <440932@nixpkgs.nixlore.dev>
+References: <440932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441043#discussion_r2354625595
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440932
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
-> @@ -3,20 +3,22 @@
->    autogen,
->    automake,
->    clangStdenv,
-> -  fetchfossil,
-> +  fetchFromGitea,
-
-Yes, I looked for a forgejo fetcher in the nix stdlib, and there is none for now. It seems that the gitea fetcher is currently the standard approach in this case
+Merged into master as ab8c387f40f038c10b7d3f8ebe5d6556cb519ec3.
