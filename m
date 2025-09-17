@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [tracking] build-support: coqPackages modernization
-Date: Wed, 17 Sep 2025 12:35:50 +0000
-Message-ID: <436776.c3302784867@nixpkgs.nixlore.dev>
-In-Reply-To: <436776@nixpkgs.nixlore.dev>
-References: <436776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyroaring: Override Cython version for tests/build
+Date: Wed, 17 Sep 2025 12:41:16 +0000
+Message-ID: <436908.c3302806297@nixpkgs.nixlore.dev>
+In-Reply-To: <436908@nixpkgs.nixlore.dev>
+References: <436908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436776#issuecomment-3302784867
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436908#issuecomment-3302806297
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-simple one (allow the use of `hash`): https://github.com/NixOS/nixpkgs/pull/443726
+@SuperSandro2000 Thanks for merging this. Is there a way to make the @r-ryantm bot rebase https://github.com/NixOS/nixpkgs/pull/436489 against `master`, so it'll pass CI?
