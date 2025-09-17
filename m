@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsd: fix ubxtool failed to import pyserial
-Date: Wed, 17 Sep 2025 11:16:13 +0000
-Message-ID: <442603.merged.1758107773@nixpkgs.nixlore.dev>
-In-Reply-To: <442603@nixpkgs.nixlore.dev>
-References: <442603@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-09-07_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Wed, 17 Sep 2025 11:16:46 +0000
+Message-ID: <443041.c3302515788@nixpkgs.nixlore.dev>
+In-Reply-To: <443041@nixpkgs.nixlore.dev>
+References: <443041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442603
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443041#issuecomment-3302515788
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b702ba8f49513eb21eabd04bc62d13667cf8e7d5.
+flang fails
