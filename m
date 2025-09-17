@@ -1,55 +1,118 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] httptoolkit: use electron_37
-Date: Wed, 17 Sep 2025 21:56:12 +0000
-Message-ID: <443879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] httptoolkit: use electron_37
+Date: Wed, 17 Sep 2025 21:56:13 +0000
+Message-ID: <443879.patch.8f0c9db2ee8d@nixpkgs.nixlore.dev>
+In-Reply-To: <443879@nixpkgs.nixlore.dev>
+References: <443879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443879/commits/8f0c9db2ee8deafbd4ddf5b25e7fc6cef272a59f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/442413
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ht/httptoolkit/bump-node-abi.patch        | 59 +++++++++++++++++++
+ pkgs/by-name/ht/httptoolkit/package.nix       | 12 +++-
+ 2 files changed, 68 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/ht/httptoolkit/bump-node-abi.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443879
-base-commit: 7bba50d876b6c4bbb52a13b48e0b0de48853960a
+diff --git a/pkgs/by-name/ht/httptoolkit/bump-node-abi.patch b/pkgs/by-name/ht/httptoolkit/bump-node-abi.patch
+new file mode 100644
+index 000000000000..5c622a036dde
+--- /dev/null
++++ b/pkgs/by-name/ht/httptoolkit/bump-node-abi.patch
+@@ -0,0 +1,59 @@
++diff --git a/package-lock.json b/package-lock.json
++index 8823235..a014292 100644
++--- a/package-lock.json
+++++ b/package-lock.json
++@@ -498,10 +498,11 @@
++       }
++     },
++     "node_modules/@electron/rebuild/node_modules/node-abi": {
++-      "version": "3.74.0",
++-      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.74.0.tgz",
++-      "integrity": "sha512-c5XK0MjkGBrQPGYG24GBADZud0NCbznxNx0ZkS+ebUTrmV1qTDxPxSL8zEAPURXSbLRWVexxmP4986BziahL5w==",
+++      "version": "3.77.0",
+++      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.77.0.tgz",
+++      "integrity": "sha512-DSmt0OEcLoK4i3NuscSbGjOf3bqiDEutejqENSplMSFA/gmB8mkED9G4pKWnPl7MDU4rSHebKPHeitpDfyH0cQ==",
++       "dev": true,
+++      "license": "MIT",
++       "dependencies": {
++         "semver": "^7.3.5"
++       },
++@@ -5239,9 +5240,10 @@
++       }
++     },
++     "node_modules/node-abi": {
++-      "version": "2.30.0",
++-      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-2.30.0.tgz",
++-      "integrity": "sha512-g6bZh3YCKQRdwuO/tSZZYJAw622SjsRfJ2X0Iy4sSOHZ34/sPPdVBn8fev2tj7njzLwuqPw9uMtGsGkO5kIQvg==",
+++      "version": "2.30.1",
+++      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-2.30.1.tgz",
+++      "integrity": "sha512-/2D0wOQPgaUWzVSVgRMx+trKJRC2UG4SUc4oCJoXx9Uxjtp0Vy3/kt7zcbxHF8+Z/pK3UloLWzBISg72brfy1w==",
+++      "license": "MIT",
++       "dependencies": {
++         "semver": "^5.4.1"
++       }
++@@ -7774,9 +7776,9 @@
++           }
++         },
++         "node-abi": {
++-          "version": "3.74.0",
++-          "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.74.0.tgz",
++-          "integrity": "sha512-c5XK0MjkGBrQPGYG24GBADZud0NCbznxNx0ZkS+ebUTrmV1qTDxPxSL8zEAPURXSbLRWVexxmP4986BziahL5w==",
+++          "version": "3.77.0",
+++          "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.77.0.tgz",
+++          "integrity": "sha512-DSmt0OEcLoK4i3NuscSbGjOf3bqiDEutejqENSplMSFA/gmB8mkED9G4pKWnPl7MDU4rSHebKPHeitpDfyH0cQ==",
++           "dev": true,
++           "requires": {
++             "semver": "^7.3.5"
++@@ -11329,9 +11331,9 @@
++       "dev": true
++     },
++     "node-abi": {
++-      "version": "2.30.0",
++-      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-2.30.0.tgz",
++-      "integrity": "sha512-g6bZh3YCKQRdwuO/tSZZYJAw622SjsRfJ2X0Iy4sSOHZ34/sPPdVBn8fev2tj7njzLwuqPw9uMtGsGkO5kIQvg==",
+++      "version": "2.30.1",
+++      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-2.30.1.tgz",
+++      "integrity": "sha512-/2D0wOQPgaUWzVSVgRMx+trKJRC2UG4SUc4oCJoXx9Uxjtp0Vy3/kt7zcbxHF8+Z/pK3UloLWzBISg72brfy1w==",
++       "requires": {
++         "semver": "^5.4.1"
++       },
+diff --git a/pkgs/by-name/ht/httptoolkit/package.nix b/pkgs/by-name/ht/httptoolkit/package.nix
+index 36829a817622..49c69b1e5448 100644
+--- a/pkgs/by-name/ht/httptoolkit/package.nix
++++ b/pkgs/by-name/ht/httptoolkit/package.nix
+@@ -6,11 +6,12 @@
+   makeWrapper,
+   makeDesktopItem,
+   copyDesktopItems,
+-  electron_35,
++  electron_37,
+   httptoolkit-server,
+ }:
++
+ let
+-  electron = electron_35;
++  electron = electron_37;
+ in
+ buildNpmPackage rec {
+   pname = "httptoolkit";
+@@ -23,7 +24,12 @@ buildNpmPackage rec {
+     hash = "sha256-6iiXOBVtPLdW9MWUcu2Hggm7uPHudASebRPQ34JJTMQ=";
+   };
+ 
+-  npmDepsHash = "sha256-n4he0Z9XPQIZ8vZcWA7Vo36Oz5RGPGdnV2VJVu5OZRg=";
++  patches = [
++    # generated via running: `npm update node-abi`
++    ./bump-node-abi.patch
++  ];
++
++  npmDepsHash = "sha256-WtnL9Gf1zGWnIjMifh0l3fwaeur+iI1l/Vwta+X6EAM=";
+ 
+   makeCacheWritable = true;
+ 
