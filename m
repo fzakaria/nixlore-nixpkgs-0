@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] thinkfan: 1.3.1 -> 2.0.0
-Date: Wed, 17 Sep 2025 07:58:52 +0000
-Message-ID: <441742.rc2354660460@nixpkgs.nixlore.dev>
-In-Reply-To: <441742.patch.8101dc14557f@nixpkgs.nixlore.dev>
-References: <441742@nixpkgs.nixlore.dev> <441742.patch.8101dc14557f@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 08:11:15 +0000
+Message-ID: <441742.rc2354691538@nixpkgs.nixlore.dev>
+In-Reply-To: <441742.rc2354660460@nixpkgs.nixlore.dev>
+References: <441742@nixpkgs.nixlore.dev> <441742.rc2354660460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441742#discussion_r2354660460
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441742#discussion_r2354691538
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ''
 > +  # fix command paths in unit files
 
-What's the deal with breaking comments out of the script?
+I think this makes it more readable.
