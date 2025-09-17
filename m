@@ -1,15 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aldente: 1.34.1 -> 1.35.1
-Date: Wed, 17 Sep 2025 11:06:58 +0000
-Message-ID: <443528.merged.1758107218@nixpkgs.nixlore.dev>
-In-Reply-To: <443528@nixpkgs.nixlore.dev>
-References: <443528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc-typelits-natnormalise: restrict to < 0.8
+Date: Wed, 17 Sep 2025 11:09:46 +0000
+Message-ID: <443458.r3233913212@nixpkgs.nixlore.dev>
+In-Reply-To: <443458@nixpkgs.nixlore.dev>
+References: <443458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443528
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443458#pullrequestreview-3233913212
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8be337a51d715cfcffbeacf3a5ff163736035fe.
+Approved.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
