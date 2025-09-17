@@ -1,57 +1,95 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fetchgit: add a gitConfig argument and a config option to set a default
-Date: Wed, 17 Sep 2025 16:00:00 +0000
-Message-ID: <443788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fetchgit: add a `gitConfigFile` argument
+Date: Wed, 17 Sep 2025 16:00:01 +0000
+Message-ID: <443788.patch.296399ec68fc@nixpkgs.nixlore.dev>
+In-Reply-To: <443788@nixpkgs.nixlore.dev>
+References: <443788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443788/commits/296399ec68fcc1e9f3120b07d1cdeebec9614ab8
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a `gitConfig` argument to `fetchgit`, and a config option to provide a default for all `fetchgit` invocations.
-
-This is most useful for overriding URLs with custom mirrors, via `insteadOf` (as demonstrated in the example).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Passing a `gitConfigFile` argument as a string allows setting a custom
+git config (as `$GIT_CONFIG_GLOBAL`). The most obvious use is to
+override URLs with custom mirrors, but others are possible too.
 ---
+ pkgs/build-support/fetchgit/builder.sh  |  5 +++++
+ pkgs/build-support/fetchgit/default.nix |  4 ++++
+ pkgs/build-support/fetchgit/tests.nix   | 11 +++++++++++
+ 3 files changed, 20 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443788
-base-commit: 54b3d3a8dc831033e18e01b91329f370b5858e26
+diff --git a/pkgs/build-support/fetchgit/builder.sh b/pkgs/build-support/fetchgit/builder.sh
+index 393d0a57d163..8f72881d3b91 100644
+--- a/pkgs/build-support/fetchgit/builder.sh
++++ b/pkgs/build-support/fetchgit/builder.sh
+@@ -8,6 +8,11 @@ echo "exporting $url (rev $rev) into $out"
+ 
+ runHook preFetch
+ 
++if [ -n "$gitConfigFile" ]; then
++  echo "using GIT_CONFIG_GLOBAL=$gitConfigFile"
++  export GIT_CONFIG_GLOBAL="$gitConfigFile"
++fi
++
+ $SHELL $fetcher --builder --url "$url" --out "$out" --rev "$rev" --name "$name" \
+   ${leaveDotGit:+--leave-dotGit} \
+   ${fetchLFS:+--fetch-lfs} \
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index b2f5f15a309d..37a8c50eb928 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenvNoCC,
++  writeText,
+   git,
+   git-lfs,
+   cacert,
+@@ -64,6 +65,8 @@ lib.makeOverridable (
+       fetchTags ? false,
+       # make this subdirectory the root of the result
+       rootDir ? "",
++      # GIT_CONFIG_GLOBAL (as a file)
++      gitConfigFile ? null,
+     }:
+ 
+     /*
+@@ -148,6 +151,7 @@ lib.makeOverridable (
+           postFetch
+           fetchTags
+           rootDir
++          gitConfigFile
+           ;
+         rev = revWithTag;
+ 
+diff --git a/pkgs/build-support/fetchgit/tests.nix b/pkgs/build-support/fetchgit/tests.nix
+index 08eac5d59553..a39b8ad1bd93 100644
+--- a/pkgs/build-support/fetchgit/tests.nix
++++ b/pkgs/build-support/fetchgit/tests.nix
+@@ -7,6 +7,7 @@
+   cacert,
+   nix,
+   closureInfo,
++  lib,
+   ...
+ }:
+ {
+@@ -194,4 +195,14 @@
+         rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
+         hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
+       };
++
++  withGitConfig = testers.invalidateFetcherByDrvHash fetchgit {
++    name = "fetchgit-with-config";
++    url = "https://doesntexist.forsure/NixOS/nix";
++    rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
++    sha256 = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
++    gitConfigFile = builtins.toFile "gitconfig" (lib.generators.toGitINI {
++      url."https://github.com".insteadOf = "https://doesntexist.forsure";
++    });
++  };
+ }
