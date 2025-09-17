@@ -1,28 +1,55 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `pkgsTargetTarget` is empty
-Date: Wed, 17 Sep 2025 15:53:15 +0000
-Message-ID: <443784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] staruml: 6.3.4 -> 7.0.0
+Date: Wed, 17 Sep 2025 15:53:25 +0000
+Message-ID: <443785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443784
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443785
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When trying to run a cross-compiled test in a separate derivation on the target system (i.e. without virtualization), I would like to use `pkgsTargetTarget`, as this seems to be the intended use case for this cross stage.
-However, it's virtually empty:
+https://staruml.io/changelog/
 
-```nix
-nix-repl> legacyPackages.x86_64-linux.pkgsCross.aarch64-darwin.pkgsTargetTarget 
-{
-  __raw = true;
-  recurseForDerivations = false;
-  stdenv = { ... };
-}
-```
+## Things done
 
-I imagine this is not desirable for many users, who may not have a remote builder for the target platform, if that even makes sense at all, so perhaps it should be possible to explicitly disable this stage in such a way that it emits friendly messages about not being able to run `targetTarget` builds, rather than failing hard with a "missing attribute" error or similar.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/443784
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443785
+base-commit: 69839ccd402b503f7ff94908884aa765b2e58c91
