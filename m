@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meshcore: 2.1.6 -> 2.1.7
-Date: Wed, 17 Sep 2025 22:35:31 +0000
-Message-ID: <443887.patch.a5686da51536@nixpkgs.nixlore.dev>
-In-Reply-To: <443887@nixpkgs.nixlore.dev>
-References: <443887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nvidia-ml-py: 13.580.65 -> 13.580.82
+Date: Wed, 17 Sep 2025 22:37:07 +0000
+Message-ID: <443566.r3236477033@nixpkgs.nixlore.dev>
+In-Reply-To: <443566@nixpkgs.nixlore.dev>
+References: <443566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443887/commits/a5686da5153699dc60c235f80ba0c303f05b1e61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443566#pullrequestreview-3236477033
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meshcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/meshcore/default.nix b/pkgs/development/python-modules/meshcore/default.nix
-index e54376c4db2d..5065957daf5a 100644
---- a/pkgs/development/python-modules/meshcore/default.nix
-+++ b/pkgs/development/python-modules/meshcore/default.nix
-@@ -14,12 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "meshcore";
--  version = "2.1.6";
-+  version = "2.1.7";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-aEuY4N4QIJTPjonhtAYG97yIXnxKp1I5kt25pCiJjOM=";
-+    sha256 = "sha256-VEkpS6FTs7mCjhqFRL6+AisR0IKYrOWbx6irGfsucEc=";
-   };
- 
-   build-system = [ hatchling ];
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
