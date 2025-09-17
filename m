@@ -1,45 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlas: 0.36.1 -> 0.37.0
-Date: Wed, 17 Sep 2025 21:16:36 +0000
-Message-ID: <443868.patch.f2621f1cd8d5@nixpkgs.nixlore.dev>
-In-Reply-To: <443868@nixpkgs.nixlore.dev>
-References: <443868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
+Date: Wed, 17 Sep 2025 21:18:25 +0000
+Message-ID: <443679.c3304593813@nixpkgs.nixlore.dev>
+In-Reply-To: <443679@nixpkgs.nixlore.dev>
+References: <443679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443868/commits/f2621f1cd8d5b3aadcab05e9da25804f7c909a12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#issuecomment-3304593813
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atlas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > right now this is how ruby and python ecosystems are, do you have examples in nixpkgs that doesn't use flat list of packages? Also they are not build dependencies, which is probably why single list is easier to implement
+> 
+> Python doesn't use a global list of packages which all have to resolve together, though.
 
-diff --git a/pkgs/by-name/at/atlas/package.nix b/pkgs/by-name/at/atlas/package.nix
-index d652c14adbe0..585ecefbd613 100644
---- a/pkgs/by-name/at/atlas/package.nix
-+++ b/pkgs/by-name/at/atlas/package.nix
-@@ -8,19 +8,19 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "atlas";
--  version = "0.36.1";
-+  version = "0.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "ariga";
-     repo = "atlas";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ApZbZuREKEUkxDNLzTB1ZK2aVDh/c9Tf7RGwURlkefQ=";
-+    hash = "sha256-9OX2CmL9/5LzIbYHQKvC/wRCifGq9Ycycvr3uYck94Q=";
-   };
- 
-   modRoot = "cmd/atlas";
- 
-   proxyVendor = true;
--  vendorHash = "sha256-G78KpERRAP4lVsy3ur2ejT6jA6K5T257FHLb7afC/7c=";
-+  vendorHash = "sha256-wIDPTgfpWD0E9Afi5NHvL684k7YPjYkQIpHotNZeneY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Python uses global list of packages
+
+
+> Two packages can depend on disjoint sets of versions of a third package with no problem, AFAIK.
+
+Python doesn't allow multiple version of dependencies, only for apps not for libraries 
+
+
+> single Gemfile being the source of truth we should be able to update every package separately, which should improve the recency of most packages and avoid weird downgrades 
+
+We can update individual packages now, you can see past PRs to rubyPackages
