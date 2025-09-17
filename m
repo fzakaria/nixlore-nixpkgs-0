@@ -1,10 +1,12 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <git@tklk.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: 1.13.2 -> 1.13.3
-Date: Wed, 17 Sep 2025 13:57:33 +0000
-Message-ID: <443749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: 1.13.2 -> 1.13.3
+Date: Wed, 17 Sep 2025 13:57:34 +0000
+Message-ID: <443749.patch.7e5b3a3e8119@nixpkgs.nixlore.dev>
+In-Reply-To: <443749@nixpkgs.nixlore.dev>
+References: <443749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443749/commits/7e5b3a3e8119721b68ffff883ea4281fbcfaafeb
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,22 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/hashicorp/terraform/compare/v1.13.2...v1.13.3
 
 Changelog: https://github.com/hashicorp/terraform/blob/v1.13.3/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443749
-base-commit: bd61dc6e9af305f09a96dc2f1478b591b7dae62b
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 32effa80debb..12b0a90ed4b1 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -194,8 +194,8 @@ rec {
+   mkTerraform = attrs: pluggable (generic attrs);
+ 
+   terraform_1 = mkTerraform {
+-    version = "1.13.2";
+-    hash = "sha256-YzPX1PYm8lj3kxOtpenOsiE6zEW8Gq+4UifyP6qDqGw=";
++    version = "1.13.3";
++    hash = "sha256-8C6OxeTjitDMi3J2KIfI6Q+w4FASS6zxjZHfSo7eZko=";
+     vendorHash = "sha256-UcsB5cTae55meJ945fvgowch4EBdaTET2+t5KWvpPQ8=";
+     patches = [ ./provider-path-0_15.patch ];
+     passthru = {
