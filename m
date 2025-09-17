@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.feedparser: 6.0.11 -> 6.0.12
-Date: Wed, 17 Sep 2025 11:49:21 +0000
-Message-ID: <443633.r3234054814@nixpkgs.nixlore.dev>
-In-Reply-To: <443633@nixpkgs.nixlore.dev>
-References: <443633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
+Date: Wed, 17 Sep 2025 11:50:30 +0000
+Message-ID: <443679.rc2355254889@nixpkgs.nixlore.dev>
+In-Reply-To: <443679.patch.67d3432a25d5@nixpkgs.nixlore.dev>
+References: <443679@nixpkgs.nixlore.dev> <443679.patch.67d3432a25d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443633#pullrequestreview-3234054814
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2355254889
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+> @@ -1799,336 +1800,86 @@
+> [...]
+>      platforms = [ ];
+>      source = {
+>        remotes = [ "https://rubygems.org" ];
+> -      sha256 = "0622rwsn5i0m5xcyzdn86l68wgydqwji03lqixdfm1f1xdfqrq0d";
+> +      sha256 = "1sg0yzhzja2lw48w5l23l3612pig5c2x4hf883c8bgz0rvr81di1";
+>        type = "gem";
+>      };
+> -    version = "1.4.0";
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Downgrade
