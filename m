@@ -1,21 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.9.1 -> 0.10.0
-Date: Wed, 17 Sep 2025 22:25:56 +0000
-Message-ID: <441191.rc2356920935@nixpkgs.nixlore.dev>
-In-Reply-To: <441191.rc2356879175@nixpkgs.nixlore.dev>
-References: <441191@nixpkgs.nixlore.dev> <441191.rc2356879175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cobra-cli: fix generated zsh completion function
+Date: Wed, 17 Sep 2025 22:54:12 +0000
+Message-ID: <441206.c3304783623@nixpkgs.nixlore.dev>
+In-Reply-To: <441206@nixpkgs.nixlore.dev>
+References: <441206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441191#discussion_r2356920935
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441206#issuecomment-3304783623
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
-> @@ -29,16 +29,21 @@
->  
->  buildPythonPackage rec {
->    pname = "tensordict";
+## `nixpkgs-review` result
 
-Yes, I added it in `dependencies`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441206`
+Commit: `5e23831dc44d7ea5e8db1482f17b3962ca77b6fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cobra-cli
