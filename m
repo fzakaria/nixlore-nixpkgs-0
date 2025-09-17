@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove wackbyte
-Date: Wed, 17 Sep 2025 21:36:50 +0000
-Message-ID: <443872.merged.1758145010@nixpkgs.nixlore.dev>
-In-Reply-To: <443872@nixpkgs.nixlore.dev>
-References: <443872@nixpkgs.nixlore.dev>
+Subject: Re: `pkgsTargetTarget` is empty
+Date: Wed, 17 Sep 2025 21:37:21 +0000
+Message-ID: <443784.c3304639309@nixpkgs.nixlore.dev>
+In-Reply-To: <443784@nixpkgs.nixlore.dev>
+References: <443784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443872
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443784#issuecomment-3304639309
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31c033b8d26678261fcad82fc247aca6cb140af1.
+I misunderstood. `target-target` can still be cross-compiled. Derivation-`system` is not modeled by this.
