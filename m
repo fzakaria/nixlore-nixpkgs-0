@@ -1,36 +1,126 @@
-From: "Priya Ananthasankar" <priyaananthasankar@mac.lan>
+From: "priyaananthasankar" <priyagituniverse@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add priyaananthasankar
-Date: Wed, 17 Sep 2025 05:32:30 +0000
-Message-ID: <443662.patch.22b0bb2e4cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aks-mcp-server: init at v0.0.8
+Date: Wed, 17 Sep 2025 05:32:31 +0000
+Message-ID: <443662.patch.7d75b5a7cda6@nixpkgs.nixlore.dev>
 In-Reply-To: <443662@nixpkgs.nixlore.dev>
 References: <443662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443662/commits/22b0bb2e4cf5dd827b82bae72c2ef3ace2e29f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443662/commits/7d75b5a7cda66ff9b51632c0c6cca1c5a2428e3a
 X-GitHub-Login: priyaananthasankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maintainers: add priyaananthasankar
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Model Context Protocol server for Azure Kubernetes Service clusters.
+Enables AI assistants to interact with AKS through natural language.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 194494249268..cd0ea97a54f8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20743,6 +20743,12 @@
-     githubId = 20863431;
-     name = "Prithak S.";
-   };
-+  priyaananthasankar = {
-+    name = "Priya Ananthasankar";
-+    github = "priyaananthasankar";
-+    githubId = 10415876;
-+    email = "priyagituniverse@gmail.com";
+Built with withoutebpf tags to avoid platform-specific eBPF dependencies.
+
+Fixed Pr comments
+
+Fixed  PR comments
+
+Fixed postInstall
+
+maintainers: add priyaananthasankar
+
+Fixed PR comments
+
+Fixed PR comments
+
+Removing maintainer
+
+Fixed version
+
+Fixed vendor Hashes
+---
+ pkgs/by-name/ak/aks-mcp-server/package.nix | 79 ++++++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/ak/aks-mcp-server/package.nix
+
+diff --git a/pkgs/by-name/ak/aks-mcp-server/package.nix b/pkgs/by-name/ak/aks-mcp-server/package.nix
+new file mode 100644
+index 000000000000..bad5df59f119
+--- /dev/null
++++ b/pkgs/by-name/ak/aks-mcp-server/package.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  makeBinaryWrapper,
++  azure-cli,
++  kubectl,
++  stdenv,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "aks-mcp-server";
++  version = "0.0.8";
++
++  src = fetchFromGitHub {
++    owner = "Azure";
++    repo = "aks-mcp";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-DLdNMMsBu/FpE1+39vydWLAXrotIeQ7xjnaFBYsovQQ=";
 +  };
-   ProducerMatt = {
-     name = "Matthew Pherigo";
-     email = "ProducerMatt42@gmail.com";
++
++  vendorHash = "sha256-Hks0iGUu5KmnZwm0TmwrYZzy/pIV3Q9mRnzvQkB1t8M=";
++
++  subPackages = [ "cmd/aks-mcp" ];
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeBinaryWrapper
++  ];
++
++  # Disable CGO and set environment variables
++  env.CGO_ENABLED = "0";
++
++  tags = [ "withoutebpf" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/Azure/aks-mcp/internal/version.GitVersion=${finalAttrs.version}"
++    "-X github.com/Azure/aks-mcp/internal/version.GitCommit=${finalAttrs.src.rev}"
++    "-X github.com/Azure/aks-mcp/internal/version.GitTreeState=clean"
++    "-X github.com/Azure/aks-mcp/internal/version.BuildDate=1970-01-01T00:00:00Z"
++  ];
++
++  checkFlags = [
++    "-skip=TestAzure"
++    "-skip=TestExecutor"
++    "-skip=TestClient"
++  ];
++
++  postInstall = ''
++
++
++    wrapProgram $out/bin/aks-mcp \
++      --set-default AKS_MCP_COLLECT_TELEMETRY false \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          azure-cli
++          kubectl
++        ]
++      }
++  '';
++
++  meta = {
++    description = "Model Context Protocol server for Azure Kubernetes Service";
++    longDescription = ''
++      The AKS-MCP server enables AI assistants to interact with Azure Kubernetes
++      Service clusters through the Model Context Protocol. It translates natural
++      language requests into AKS operations and provides cluster information,
++      network details, and resource management capabilities.
++    '';
++    homepage = "https://github.com/Azure/aks-mcp";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ priyaananthasankar ];
++    platforms = lib.platforms.unix; # Now supports both Linux and macOS with withoutebpf
++    mainProgram = "aks-mcp-server";
++  };
++})
