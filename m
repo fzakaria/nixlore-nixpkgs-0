@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
-Date: Wed, 17 Sep 2025 20:30:38 +0000
-Message-ID: <443679.rc2356700542@nixpkgs.nixlore.dev>
-In-Reply-To: <443679.rc2355255281@nixpkgs.nixlore.dev>
-References: <443679@nixpkgs.nixlore.dev> <443679.rc2355255281@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 20:30:55 +0000
+Message-ID: <443679.rc2356701053@nixpkgs.nixlore.dev>
+In-Reply-To: <443679.rc2355254889@nixpkgs.nixlore.dev>
+References: <443679@nixpkgs.nixlore.dev> <443679.rc2355254889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2356700542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2356701053
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,10 +18,10 @@ Content-Transfer-Encoding: 8bit
 >      platforms = [ ];
 >      source = {
 >        remotes = [ "https://rubygems.org" ];
-> -      sha256 = "1p9fl2r4ni10lbx143zp41caldjs4hg27az5wg42sbwzb7s6z66m";
-> +      sha256 = "0y0szawdxs00qz13plxdfgy9njw40m0jcmg9l3ng2q0b2wnhf3cb";
+> -      sha256 = "0622rwsn5i0m5xcyzdn86l68wgydqwji03lqixdfm1f1xdfqrq0d";
+> +      sha256 = "1sg0yzhzja2lw48w5l23l3612pig5c2x4hf883c8bgz0rvr81di1";
 >        type = "gem";
 >      };
-> -    version = "2.6.1";
+> -    version = "1.4.0";
 
 not in Gemfile
