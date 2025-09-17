@@ -1,36 +1,20 @@
-From: "Benoit de Chezelles" <benoit.dechezelles@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maccy: 2.3.0 -> 2.5.1
-Date: Wed, 17 Sep 2025 15:20:39 +0000
-Message-ID: <443774.patch.d7c094937704@nixpkgs.nixlore.dev>
-In-Reply-To: <443774@nixpkgs.nixlore.dev>
-References: <443774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.buildstream-plugins: 2.4.0 -> 2.5.0
+Date: Wed, 17 Sep 2025 15:21:14 +0000
+Message-ID: <443775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443774/commits/d7c0949377042591d6ddfb04228d823b0a7fedac
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443775
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maccy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #436489.
 
-diff --git a/pkgs/by-name/ma/maccy/package.nix b/pkgs/by-name/ma/maccy/package.nix
-index f651c2f9d4ce..fd838fd7795d 100644
---- a/pkgs/by-name/ma/maccy/package.nix
-+++ b/pkgs/by-name/ma/maccy/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "maccy";
--  version = "2.3.0";
-+  version = "2.5.1";
- 
-   src = fetchurl {
-     url = "https://github.com/p0deje/Maccy/releases/download/${finalAttrs.version}/Maccy.app.zip";
--    hash = "sha256-Prr0t3OvPWUnUQ3cTE3D+jj1ASKKmDvGZInKlT1WsJ0=";
-+    hash = "sha256-pwMiCAS+1uEtEQv2e1UflxYuuh/qqYJbMcp2ZVvZBTA=";
-   };
- 
-   dontUnpack = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443775
+base-commit: 126caa58957300de7fdd6c7813f45b46ae1d2f23
