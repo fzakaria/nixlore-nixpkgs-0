@@ -1,68 +1,15 @@
-From: "fsagbuya" <fa@m-labs.ph>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rt: 5.0.5 -> 5.0.8
-Date: Wed, 17 Sep 2025 09:25:31 +0000
-Message-ID: <443689.patch.d9abc4036ec1@nixpkgs.nixlore.dev>
-In-Reply-To: <443689@nixpkgs.nixlore.dev>
-References: <443689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thorium-reader: init at 3.2.2
+Date: Wed, 17 Sep 2025 09:30:17 +0000
+Message-ID: <443639.c3302132539@nixpkgs.nixlore.dev>
+In-Reply-To: <443639@nixpkgs.nixlore.dev>
+References: <443639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443689/commits/d9abc4036ec1d6527b61c708dbdcd9c5c04bf59a
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443639#issuecomment-3302132539
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rt/rt/package.nix   |  4 ++--
- pkgs/top-level/perl-packages.nix | 10 +++++-----
- 2 files changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/rt/rt/package.nix b/pkgs/by-name/rt/rt/package.nix
-index d96d689b662b..11b172178f93 100644
---- a/pkgs/by-name/rt/rt/package.nix
-+++ b/pkgs/by-name/rt/rt/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rt";
--  version = "5.0.5";
-+  version = "5.0.8";
- 
-   src = fetchFromGitHub {
-     repo = "rt";
-     rev = "rt-${version}";
-     owner = "bestpractical";
--    hash = "sha256-4E6xEk1sIiNBKJT4jD+SNK8Fs+hX8EuTv+jD1U1g6qY=";
-+    hash = "sha256-4/iC1PjLgLAp7XWTafe8HW3bTkDWWQxtSEIOs8wluzE=";
-   };
- 
-   patches = [
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index bf64ea4cbe3d..e380e032a556 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -10327,10 +10327,10 @@ with self;
- 
-   DBIxSearchBuilder = buildPerlPackage {
-     pname = "DBIx-SearchBuilder";
--    version = "1.77";
-+    version = "1.82";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/B/BP/BPS/DBIx-SearchBuilder-1.77.tar.gz";
--      hash = "sha256-O/il1cjF/cYK0vY/Y/c90fZJP/TYJYcoOj4iM36P4HA=";
-+      url = "mirror://cpan/authors/id/B/BP/BPS/DBIx-SearchBuilder-1.82.tar.gz";
-+      hash = "sha256-3IDX5PRVdt4/2Ui2slD+3FAM/QCrzTC2qLLXeJV2uPE=";
-     };
-     buildInputs = [ DBDSQLite ];
-     propagatedBuildInputs = [
-@@ -16201,8 +16201,8 @@ with self;
-     pname = "HTML-RewriteAttributes";
-     version = "0.05";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TS/TSIBLEY/HTML-RewriteAttributes-0.05.tar.gz";
--      hash = "sha256-GAjsfN9A0nCFdf5hVaiPEDsX/sd5c6WDHC8kwlDnpYw=";
-+      url = "mirror://cpan/authors/id/B/BP/BPS/HTML-RewriteAttributes-0.06.tar.gz";
-+      hash = "sha256-vGQgAmEUL5pffgeG3FqySmMwvBm9Hj6btLbXwxYhtyI=";
-     };
-     propagatedBuildInputs = [ HTMLParser ];
-     meta = {
+May I ask why AppImage and not build from source? The source is FOS and is Typescript-based, so no heavy compilation is expected
