@@ -1,53 +1,73 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] garage_1: 1.2.0 -> 1.3.0, garage_2: 2.0.0 -> 2.1.0,
-Date: Wed, 17 Sep 2025 14:41:24 +0000
-Message-ID: <443762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] garage_1: 1.2.0 -> 1.3.0
+Date: Wed, 17 Sep 2025 14:41:25 +0000
+Message-ID: <443762.patch.7ecb5e0b29b3@nixpkgs.nixlore.dev>
+In-Reply-To: <443762@nixpkgs.nixlore.dev>
+References: <443762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443762/commits/7ecb5e0b29b395c3d2ddd435c0af53ab0ff464b9
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v1.3.0
+(cherry picked from commit 911f08c84b81a97ad3bbcb749a9ee2aef646848f)
 ---
+ pkgs/tools/filesystems/garage/default.nix | 14 ++++++--------
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443762
-base-commit: 126caa58957300de7fdd6c7813f45b46ae1d2f23
+diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+index c214247a9f95..8bef963c9715 100644
+--- a/pkgs/tools/filesystems/garage/default.nix
++++ b/pkgs/tools/filesystems/garage/default.nix
+@@ -89,9 +89,7 @@ let
+         "k2v::poll::test_poll_item"
+       ];
+ 
+-      passthru.tests =
+-        lib.optionalAttrs (lib.versionAtLeast version "1")
+-          nixosTests."garage_${lib.versions.major version}";
++      passthru.tests = nixosTests."garage_${lib.versions.major version}";
+ 
+       meta = {
+         description = "S3-compatible object store for small self-hosted geo-distributed deployments";
+@@ -130,10 +128,10 @@ rec {
+     cargoPatches = [ ./update-time.patch ];
+   };
+ 
+-  garage_1_2_0 = generic {
+-    version = "1.2.0";
+-    hash = "sha256-JoOwCbChSL7mjegnLHOH2Abfmsnw9BwNsjFj7nqBN6o=";
+-    cargoHash = "sha256-vcvD0Fn/etnAuXrM3+rj16cqpEmW2nzRmrjXsftKTFE=";
++  garage_1_3_0 = generic {
++    version = "1.3.0";
++    hash = "sha256-6w+jun0UmQHmoXcokGpPM95BbQyOKefTeAelAFKxNCM=";
++    cargoHash = "sha256-mWLsOTWxzMdDfzEDu+WHJ12SVscEVfBVuOTVFbfnk0g=";
+   };
+ 
+   garage_2_0_0 = generic {
+@@ -146,7 +144,7 @@ rec {
+ 
+   garage_0_9 = garage_0_9_4;
+ 
+-  garage_1_x = garage_1_2_0;
++  garage_1_x = garage_1_3_0;
+   garage_1 = garage_1_x;
+ 
+   garage_2 = garage_2_0_0;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afdaf0c09f04..7c6636166c89 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3043,7 +3043,7 @@ with pkgs;
+     garage_0_9
+     garage_0_8_7
+     garage_0_9_4
+-    garage_1_2_0
++    garage_1_3_0
+     garage_1_x
+     garage_1
+ 
