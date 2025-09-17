@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapzap: 6.2 -> 6.2.1
-Date: Wed, 17 Sep 2025 14:18:22 +0000
-Message-ID: <443529.merged.1758118702@nixpkgs.nixlore.dev>
-In-Reply-To: <443529@nixpkgs.nixlore.dev>
-References: <443529@nixpkgs.nixlore.dev>
+Subject: Re: floorp-bin: fails to launch on aarch64-darwin
+Date: Wed, 17 Sep 2025 14:36:17 +0000
+Message-ID: <443380.closed.1758119777@nixpkgs.nixlore.dev>
+In-Reply-To: <443380@nixpkgs.nixlore.dev>
+References: <443380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443529
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443380
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6743f3687e0ca62085977e8b6c1f21c568f990d3.
+Closed.
