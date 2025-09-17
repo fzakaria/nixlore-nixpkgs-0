@@ -1,43 +1,40 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] ocl-icd: windows -> windowsPackages
-Date: Wed, 17 Sep 2025 21:40:28 +0000
-Message-ID: <443874.patch.a952fa6044ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] openh264: windows -> windowsPackages
+Date: Wed, 17 Sep 2025 21:40:29 +0000
+Message-ID: <443874.patch.c530c4826360@nixpkgs.nixlore.dev>
 In-Reply-To: <443874@nixpkgs.nixlore.dev>
 References: <443874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443874/commits/a952fa6044ec214aa64b8bfadb25dffeb18db2a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443874/commits/c530c4826360114687aa5ccb09b8ab8f7684d8df
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/oc/ocl-icd/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/openh264/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/oc/ocl-icd/package.nix b/pkgs/by-name/oc/ocl-icd/package.nix
-index 9be8bfc2c38a..ad2be5f50096 100644
---- a/pkgs/by-name/oc/ocl-icd/package.nix
-+++ b/pkgs/by-name/oc/ocl-icd/package.nix
-@@ -5,7 +5,7 @@
-   ruby,
-   opencl-headers,
-   autoreconfHook,
+diff --git a/pkgs/by-name/op/openh264/package.nix b/pkgs/by-name/op/openh264/package.nix
+index dd3c0893c854..30c2e51e8796 100644
+--- a/pkgs/by-name/op/openh264/package.nix
++++ b/pkgs/by-name/op/openh264/package.nix
+@@ -8,7 +8,7 @@
+   ninja,
+   pkg-config,
+   stdenv,
 -  windows,
 +  windowsPackages,
  }:
  
- stdenv.mkDerivation rec {
-@@ -24,7 +24,10 @@ stdenv.mkDerivation rec {
-     ruby
+ stdenv.mkDerivation (finalAttrs: {
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtest
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isWindows [
+-    windows.pthreads
++    windowsPackages.pthreads
    ];
  
--  buildInputs = [ opencl-headers ] ++ lib.optionals stdenv.hostPlatform.isWindows [ windows.dlfcn ];
-+  buildInputs = [
-+    opencl-headers
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isWindows [ windowsPackages.dlfcn ];
- 
-   configureFlags = [
-     "--enable-custom-vendordir=/run/opengl-driver/etc/OpenCL/vendors"
+   strictDeps = true;
