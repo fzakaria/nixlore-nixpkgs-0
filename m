@@ -1,44 +1,93 @@
-From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gophernicus: init at 3.1.1 with nixos module
-Date: Wed, 17 Sep 2025 22:06:14 +0000
-Message-ID: <443747.rc2356888453@nixpkgs.nixlore.dev>
-In-Reply-To: <443747.rc2356385683@nixpkgs.nixlore.dev>
-References: <443747@nixpkgs.nixlore.dev> <443747.rc2356385683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh-doctor: init at 0.101.0
+Date: Wed, 17 Sep 2025 22:06:20 +0000
+Message-ID: <443876.c3304696078@nixpkgs.nixlore.dev>
+In-Reply-To: <443876@nixpkgs.nixlore.dev>
+References: <443876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443747#discussion_r2356888453
-X-GitHub-Login: felixalbrigtsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443876#issuecomment-3304696078
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gophernicus/package.nix b/pkgs/by-name/go/gophernicus/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +    substituteInPlace src/gophernicus.h \
-> +      --replace-fail 'SAFE_PATH    "/usr/bin:/bin"' 'SAFE_PATH    "/usr/bin:/bin:/run/gophernicus/bin"'
-> +  '';
-> +
-> +  configureFlags = [
-> +    "--gopherroot=${placeholder "out"}/share/gophernicus/gopher"
-> +    "--systemd=${placeholder "out"}/lib/systemd/system"
+## `nixpkgs-review` result
 
-It builds as in buildPhase, but fails on install.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
+Command: `nixpkgs-review pr 443876`
+Commit: [`790aec18276ae18a20d207a07e2362176457e606`](https://github.com/NixOS/nixpkgs/commit/790aec18276ae18a20d207a07e2362176457e606) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/790aec18276ae18a20d207a07e2362176457e606..pull/443876/head))
+Merge: [`82aff2bc78d916c58a161b455be49dd6e855f523`](https://github.com/NixOS/nixpkgs/commit/82aff2bc78d916c58a161b455be49dd6e855f523)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/17811484164
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-443876-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/6mabrxp18v8m8a25v819cppkllsdvqs3-iroh-doctor-0.91.0
 ```
-Running phase: installPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-install flags: SHELL=/nix/store/k385hp16fsc8llfacr3phmmwnlfymdrz-bash-5.3p3/bin/bash install
-/nix/store/wbs75n9ffs3ac1pmn4fc7wqs0m9r1z3c-coreutils-9.7/bin/install -d -m 755 //nix/store/f8nigipi2fmdpy9jvhd3lk982ps3v7cy-gophernicus-3.1.1/share/man/man8
-/nix/store/wbs75n9ffs3ac1pmn4fc7wqs0m9r1z3c-coreutils-9.7/bin/install -m 644 -t //nix/store/f8nigipi2fmdpy9jvhd3lk982ps3v7cy-gophernicus-3.1.1/share/man/man8 gophernicus.8
-/nix/store/wbs75n9ffs3ac1pmn4fc7wqs0m9r1z3c-coreutils-9.7/bin/install -d -m 755 //nix/store/f8nigipi2fmdpy9jvhd3lk982ps3v7cy-gophernicus-3.1.1/share/gophernicus/gopher
-/nix/store/wbs75n9ffs3ac1pmn4fc7wqs0m9r1z3c-coreutils-9.7/bin/install -m 644 gophermap.sample //nix/store/f8nigipi2fmdpy9jvhd3lk982ps3v7cy-gophernicus-3.1.1/share/gophernicus/gopher/gophermap
-/nix/store/wbs75n9ffs3ac1pmn4fc7wqs0m9r1z3c-coreutils-9.7/bin/install -m 644 init/org.gophernicus.server.plist //Library/LaunchDaemons
-install: cannot create regular file '//Library/LaunchDaemons/org.gophernicus.server.plist': Permission denied
-make: *** [Makefile:160: install-osx] Error 1
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-443876-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/r3ikicn734qsk23n69rlv7289y20wv3p-iroh-doctor-0.91.0
 ```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-443876-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/adf9iw45hs3n25mz6fpf4rka2y2s31j8-iroh-doctor-0.91.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-443876-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/n7ahbvkv54x01hlvxxj26qa5v04m2k44-iroh-doctor-0.91.0
+```
+---
+### `x86_64-linux`
 
-https://github.com/gophernicus/gophernicus/blob/master/Makefile.in#L159-L162 installs relative to "DESTDIR", which we should be able to change (https://github.com/gophernicus/gophernicus/blob/master/Makefile.in#L14) to install into $out.
+  :white_check_mark: 1 package built:
 
-`nix-locate -r "Library/Launch.*\.plist" | cut -d"." -f1 | sort | uniq | wc -l  ` shows that only 8 packages include any Launch{Agents|Daemons}/*.plist files anyways, so it is probably not uncommon to skip this step and only install the binary if you prefer.
+- iroh-doctor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iroh-doctor
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- iroh-doctor
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- iroh-doctor
