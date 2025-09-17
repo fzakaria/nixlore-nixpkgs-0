@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "charlieegan3" <charlieegan3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxboxlauncher: 0.2.1 -> 0.2.3
-Date: Wed, 17 Sep 2025 00:47:04 +0000
-Message-ID: <438206.merged.1758070024@nixpkgs.nixlore.dev>
-In-Reply-To: <438206@nixpkgs.nixlore.dev>
-References: <438206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opa-envoy-plugin: 1.7.1-envoy -> 1.8.0-envoy
+Date: Wed, 17 Sep 2025 10:10:26 +0000
+Message-ID: <438100.r3233690360@nixpkgs.nixlore.dev>
+In-Reply-To: <438100@nixpkgs.nixlore.dev>
+References: <438100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438206
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438100#pullrequestreview-3233690360
+X-GitHub-Login: charlieegan3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ce606ba8784f895ebc58bfb572125b2f7f45858.
+Approved.
+
+Reviewed-by: charlieegan3 <charlieegan3@users.noreply.github.com>
