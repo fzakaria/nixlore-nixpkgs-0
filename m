@@ -1,22 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
-Date: Wed, 17 Sep 2025 11:47:27 +0000
-Message-ID: <443679.rc2355247853@nixpkgs.nixlore.dev>
-In-Reply-To: <443679.rc2354962927@nixpkgs.nixlore.dev>
-References: <443679@nixpkgs.nixlore.dev> <443679.rc2354962927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-llms-openai: 0.5.4 -> 0.5.6
+Date: Wed, 17 Sep 2025 11:47:34 +0000
+Message-ID: <443692.merged.1758109654@nixpkgs.nixlore.dev>
+In-Reply-To: <443692@nixpkgs.nixlore.dev>
+References: <443692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2355247853
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443692
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-> @@ -3543,17 +3941,6 @@
->      };
->      version = "1.25.0";
->    };
-> -  ruby-enum = {
-
-commonmarker - see the diff.
+Merged into master as 40ad11719a9ee3aff3e39141ad0c8a1858031c07.
