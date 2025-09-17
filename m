@@ -1,17 +1,56 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "Vo1dSh4d0w" <Vo1dSh4d0w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] authelia: 4.39.4 -> 4.39.8
-Date: Wed, 17 Sep 2025 19:35:13 +0000
-Message-ID: <443578.r3235968908@nixpkgs.nixlore.dev>
-In-Reply-To: <443578@nixpkgs.nixlore.dev>
-References: <443578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vo1ded-panel: init at 1.0.0
+Date: Wed, 17 Sep 2025 19:35:43 +0000
+Message-ID: <443840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443578#pullrequestreview-3235968908
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443840
+X-GitHub-Login: Vo1dSh4d0w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Reviewed-by: nicomem <nicomem@users.noreply.github.com>
+
+## Things done
+Added [vo1ded-panel](https://github.com/Vo1dSh4d0w/vo1ded-panel), a simple shell for Hyprland based on ags.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443840
+base-commit: 8581a9708b16e60df04e4f5a5b101873e288ba89
