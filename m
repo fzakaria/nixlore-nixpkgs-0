@@ -1,16 +1,32 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: replace `systemd` with `systemdLibs`
-Date: Wed, 17 Sep 2025 21:04:34 +0000
-Message-ID: <441286.c3304559327@nixpkgs.nixlore.dev>
-In-Reply-To: <441286@nixpkgs.nixlore.dev>
-References: <441286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.9.1 -> 0.10.0
+Date: Wed, 17 Sep 2025 21:54:35 +0000
+Message-ID: <441191.c3304673732@nixpkgs.nixlore.dev>
+In-Reply-To: <441191@nixpkgs.nixlore.dev>
+References: <441191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441286#issuecomment-3304559327
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441191#issuecomment-3304673732
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's perfectly fine for waiting, no worries, thanks for doing it in advance. I'll fix the missing stuff I forgot, thanks for reminding me.
-Let me know if you want me to remove the `lib.optional` -> `lib.optionals` changes, no problem with that.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 441191`
+Commit: `21355e149a87977b72cef2113e718c71351f6096`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
