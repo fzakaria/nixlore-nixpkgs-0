@@ -1,27 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/miniflux: use freeformType
-Date: Wed, 17 Sep 2025 15:05:27 +0000
-Message-ID: <443744.rc2355850638@nixpkgs.nixlore.dev>
-In-Reply-To: <443744.patch.bc58ca994c64@nixpkgs.nixlore.dev>
-References: <443744@nixpkgs.nixlore.dev> <443744.patch.bc58ca994c64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.7.1 -> 2.7.2
+Date: Wed, 17 Sep 2025 15:08:12 +0000
+Message-ID: <443573.merged.1758121692@nixpkgs.nixlore.dev>
+In-Reply-To: <443573@nixpkgs.nixlore.dev>
+References: <443573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443744#discussion_r2355850638
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443573
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
-> @@ -44,25 +44,53 @@ in
-> [...]
-> +                Address to listen on. Use absolute path for a Unix socket.
-> +                Multiple addresses can be specified, separated by commas.
-> +              '';
-> +              example = "127.0.0.1:8080, 127.0.0.1:8081";
-> +            };
-> +            DATABASE_URL = mkOption {
-> +              type = types.str;
-> +              default = "user=miniflux host=/run/postgresql dbname=miniflux";
-
-this should only be set when `cfg.createDatabaseLocally` is true
+Merged into staging as f27f14ce059f8f330cc16d509057f2d0c7af7e13.
