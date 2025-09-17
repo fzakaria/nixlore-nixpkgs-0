@@ -1,27 +1,52 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "DannyDannyDanny" <DannyDannyDanny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] ci.eval.compare: extend the performance comparison script
-Date: Wed, 17 Sep 2025 10:39:56 +0000
-Message-ID: <443620.rc2355082031@nixpkgs.nixlore.dev>
-In-Reply-To: <443620.patch.d80d4a77b707@nixpkgs.nixlore.dev>
-References: <443620@nixpkgs.nixlore.dev> <443620.patch.d80d4a77b707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] love2d: add Darwin platform support
+Date: Wed, 17 Sep 2025 10:45:25 +0000
+Message-ID: <443702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443620#discussion_r2355082031
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443702
+X-GitHub-Login: DannyDannyDanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/cmp-stats.py b/ci/eval/compare/cmp-stats.py
-> @@ -152,8 +165,12 @@ def main():
-> [...]
-> -    parser.add_argument("before", help="directory containing baseline (data before)")
-> -    parser.add_argument("after", help="directory containing comparison (data after)")
-> +    parser.add_argument(
-> +        "before", help="File or directory containing baseline (data before)"
-> +    )
-> +    parser.add_argument(
-> +        "after", help="File or directory containing comparison (data after)"
-> +    )
+## Summary
+Adds macOS/Darwin support to the Love2D package, enabling Love2D game development on nix-darwin systems.
 
-Seems like some formatting changes in `ci.eval.compare: support passing single files to cmp-stats` should be in the commit prior.
+This is a clean resubmission of #442769 with pristine git history as requested by @7c6f434c.
+
+## Changes
+- Add conditional buildInputs for Linux vs Darwin platforms
+- Use lua5_1 instead of luajit on Darwin per upstream recommendation
+- Update platforms list to include Darwin
+- Fix libtool bundle/dylib linking issues on Darwin
+- Patch macOS function calls with stub implementations
+- Add postFixup to correct dylib path references
+
+Closes #369476
+Supersedes #442769
+
+## Testing
+- [x] Built successfully on aarch64-darwin
+- [x] Tested basic functionality (`love --version` works)
+- [x] Verified Love2D can run simple games
+- [x] Ran `nixpkgs-review wip` (no rebuilds triggered)
+- [x] Tested basic functionality of binary in `./result/bin/`
+
+## Platform Testing
+Built on platform:
+- [ ] x86_64-linux
+- [ ] aarch64-linux
+- [ ] x86_64-darwin
+- [x] aarch64-darwin
+
+Note: Only have access to aarch64-darwin for testing. Would appreciate cross-platform testing help from maintainers with other Darwin systems.
+
+## Things done
+- [x] Fits CONTRIBUTING.md and pkgs/README.md guidelines
+- [x] Ran `nixpkgs-review wip` on this change
+- [x] Tested basic functionality of all binary files in `./result/bin/`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443702
+base-commit: 532bf968dd494d2ce5a2a9d143ed3537baa4e96b
