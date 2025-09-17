@@ -1,35 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 4.1.169 -> 4.1.186
-Date: Wed, 17 Sep 2025 09:58:50 +0000
-Message-ID: <443694.patch.fc39e975cea1@nixpkgs.nixlore.dev>
-In-Reply-To: <443694@nixpkgs.nixlore.dev>
-References: <443694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
+Date: Wed, 17 Sep 2025 10:03:28 +0000
+Message-ID: <443679.rc2354987180@nixpkgs.nixlore.dev>
+In-Reply-To: <443679.rc2354956566@nixpkgs.nixlore.dev>
+References: <443679@nixpkgs.nixlore.dev> <443679.rc2354956566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443694/commits/fc39e975cea1b5c174c71f5d17c09d444c98276f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2354987180
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beeper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+> @@ -210,20 +355,17 @@
+> [...]
+>      source = {
+>        remotes = [ "https://rubygems.org" ];
+> -      sha256 = "0inda495g1g4amlgxykdzh7j1ly4jpgpp91npwbvslgcli8wjzyh";
+> +      sha256 = "1q2a5x97pgnld0b8yziblp9fqkjyib4gfwv9gcyynyhswqwsldpf";
+>        type = "gem";
+>      };
+> -    version = "3.1.0";
+> +    version = "2.1.532";
 
-diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
-index e37360f3d9a9..84480751e8f0 100644
---- a/pkgs/by-name/be/beeper/package.nix
-+++ b/pkgs/by-name/be/beeper/package.nix
-@@ -9,10 +9,10 @@
- }:
- let
-   pname = "beeper";
--  version = "4.1.169";
-+  version = "4.1.186";
-   src = fetchurl {
-     url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}.AppImage";
--    hash = "sha256-ZtFyIRhDpf8R/0aWhA83JqKjpNoxgAPVDesE1jRGVH8=";
-+    hash = "sha256-/SEBOQF5XzOLVyaCn0+a0iPvVz/JE38hEt9iNJgDRaU=";
-   };
-   appimageContents = appimageTools.extract {
-     inherit pname version src;
+pined this one as well
