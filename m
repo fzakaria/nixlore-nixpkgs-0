@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate: patch hardcoded path /media/frigate/clips/faces
-Date: Wed, 17 Sep 2025 10:33:36 +0000
-Message-ID: <443670.c3302371936@nixpkgs.nixlore.dev>
-In-Reply-To: <443670@nixpkgs.nixlore.dev>
-References: <443670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.142.0 -> 1.142.1
+Date: Wed, 17 Sep 2025 10:36:31 +0000
+Message-ID: <443588.r3233791408@nixpkgs.nixlore.dev>
+In-Reply-To: <443588@nixpkgs.nixlore.dev>
+References: <443588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443670#issuecomment-3302371936
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443588#pullrequestreview-3233791408
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed we're now waiting for tensorflow, before we can test this.
+Approved.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
