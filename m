@@ -1,15 +1,27 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zulu_21.0.8_=E2=86=92_25.0.0?=
-Date: Wed, 17 Sep 2025 18:39:06 +0000
-Message-ID: <443811.c3304150354@nixpkgs.nixlore.dev>
-In-Reply-To: <443811@nixpkgs.nixlore.dev>
-References: <443811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] ci.eval.compare: extend the performance comparison script
+Date: Wed, 17 Sep 2025 18:40:52 +0000
+Message-ID: <443620.rc2356409618@nixpkgs.nixlore.dev>
+In-Reply-To: <443620.rc2355099323@nixpkgs.nixlore.dev>
+References: <443620@nixpkgs.nixlore.dev> <443620.rc2355099323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443811#issuecomment-3304150354
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443620#discussion_r2356409618
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#443523 would close this issue. Zulu 25 will eventually be available through #443517.
+> diff --git a/ci/eval/compare/cmp-stats.py b/ci/eval/compare/cmp-stats.py
+> @@ -95,25 +95,16 @@ def dataframe_to_markdown(df: pd.DataFrame) -> str:
+> [...]
+> +            row["metric"],
+> +            # Check for no change and NaN in p_value/t_stat
+> +            *[None if np.isnan(val) or np.allclose(val, 0) else val for val in row[1:]],
+> +        ]
+> +        for _, row in df.iterrows()
+> +    ]
+> +
+> +    return tabulate(table, headers, tablefmt="github", floatfmt=",.3f", intfmt=",", missingval="-")
+
+Nah, I'm more in favor of reproducibility than anything else.
