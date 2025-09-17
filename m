@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] movit: 1.7.1 -> 1.7.2
-Date: Wed, 17 Sep 2025 22:55:35 +0000
-Message-ID: <443892.patch.0d20243eb649@nixpkgs.nixlore.dev>
-In-Reply-To: <443892@nixpkgs.nixlore.dev>
-References: <443892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glaxnimate: 0.5.4 -> 0.5.80
+Date: Wed, 17 Sep 2025 22:56:35 +0000
+Message-ID: <443852.rc2356957949@nixpkgs.nixlore.dev>
+In-Reply-To: <443852.rc2356682501@nixpkgs.nixlore.dev>
+References: <443852@nixpkgs.nixlore.dev> <443852.rc2356682501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443892/commits/0d20243eb6494389d34ba0ec613e5d5eca3f742b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443852#discussion_r2356957949
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/movit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/kde/misc/glaxnimate/default.nix b/pkgs/kde/misc/glaxnimate/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +        python3Packages.lottie
+> +      ]
+> +    }"
+> +  ];
+> +
+> +  passthru.tests.version = testers.testVersion {
+> +    package = glaxnimate;
+> +    command = "${lib.getExe xvfb-run} glaxnimate --version";
 
-diff --git a/pkgs/by-name/mo/movit/package.nix b/pkgs/by-name/mo/movit/package.nix
-index 46541f61c5c6..cbddbec7456b 100644
---- a/pkgs/by-name/mo/movit/package.nix
-+++ b/pkgs/by-name/mo/movit/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "movit";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchurl {
-     url = "https://movit.sesse.net/${pname}-${version}.tar.gz";
--    sha256 = "sha256-szBztwXwzLasSULPURUVFUB7QLtOmi3QIowcLLH7wRo=";
-+    sha256 = "sha256-AKwfjkbC0+OMdcu3oa8KYVdRwVjGEctwBTCUtl7P6NU=";
-   };
- 
-   outputs = [
+It actually 100% can’t, I think: `versionCheckHook` can only handle one argument, which isn’t enough when you need `xvfb-run`. (This is copied from the old package, FWIW.)
