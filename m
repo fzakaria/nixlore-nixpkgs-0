@@ -1,63 +1,17 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iroh-doctor: init at 0.101.0
-Date: Wed, 17 Sep 2025 21:43:15 +0000
-Message-ID: <443876.patch.b1752fdd6323@nixpkgs.nixlore.dev>
-In-Reply-To: <443876@nixpkgs.nixlore.dev>
-References: <443876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_111{,-bin}: 1.11.6 -> 1.11.7
+Date: Wed, 17 Sep 2025 21:43:47 +0000
+Message-ID: <443590.c3304653028@nixpkgs.nixlore.dev>
+In-Reply-To: <443590@nixpkgs.nixlore.dev>
+References: <443590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443876/commits/b1752fdd6323384b4dd86e5537de859be58151ce
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443590#issuecomment-3304653028
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/iroh-doctor/package.nix | 38 +++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ir/iroh-doctor/package.nix
+> Still testing on my machine; in the meantime, we seem to have forgot to update `julia_110-bin` to 1.10.10...
 
-diff --git a/pkgs/by-name/ir/iroh-doctor/package.nix b/pkgs/by-name/ir/iroh-doctor/package.nix
-new file mode 100644
-index 000000000000..9d9c92ebbef1
---- /dev/null
-+++ b/pkgs/by-name/ir/iroh-doctor/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "iroh-doctor";
-+  version = "0.101.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "n0-computer";
-+    repo = "iroh-doctor";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bLOptu5Gw9bf0PIZ+9VImdclQJfezyW9FYDba3NMoIo=";
-+  };
-+
-+  cargoHash = "sha256-iP5QOjv6YZWuXZJm+h94kNFIi9K1OH40+KdXsajxbU4=";
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool for testing iroh connectivity";
-+    homepage = "https://github.com/n0-computer/iroh-doctor";
-+    license = with lib.licenses; [
-+      asl20 # OR
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "iroh-doctor";
-+  };
-+})
+And julia_110, we just never did that upgrade.
