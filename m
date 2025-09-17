@@ -1,15 +1,21 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godot-mono: should co-exist with godot package
-Date: Wed, 17 Sep 2025 01:22:20 +0000
-Message-ID: <443596.c3300857797@nixpkgs.nixlore.dev>
-In-Reply-To: <443596@nixpkgs.nixlore.dev>
-References: <443596@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop: no tray icon
+Date: Wed, 17 Sep 2025 01:23:14 +0000
+Message-ID: <443580.c3300859060@nixpkgs.nixlore.dev>
+In-Reply-To: <443580@nixpkgs.nixlore.dev>
+References: <443580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443596#issuecomment-3300857797
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443580#issuecomment-3300859060
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we just need to add a "lib" output?  Are you just using default `outputsToInstall` with your environment?
+cc:
+@Ma27 
+@fadenb 
+@mguentner 
+@D4ndellion 
+@NickCao 
+@teutat3s
