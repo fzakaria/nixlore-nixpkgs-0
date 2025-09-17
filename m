@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.smpp-pdu: unstable-2022-09-02 -> 0.3
-Date: Wed, 17 Sep 2025 20:41:16 +0000
-Message-ID: <441197.c3304502216@nixpkgs.nixlore.dev>
-In-Reply-To: <441197@nixpkgs.nixlore.dev>
-References: <441197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] darwin: installBinaryPackage Add install darwin binary tests
+Date: Wed, 17 Sep 2025 20:41:22 +0000
+Message-ID: <441396.c3304502462@nixpkgs.nixlore.dev>
+In-Reply-To: <441396@nixpkgs.nixlore.dev>
+References: <441396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441197#issuecomment-3304502216
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441396#issuecomment-3304502462
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NickCao is marking this as draft the way to prevent r-ryantm from opening more PRs to try to downgrade this, like it already did before in #437804?
+@afh what do you think about this? As far as I can tell this is a much simpler way to test this, builds natively on darwin and doesn't require any linux VMs to execute.
 
-Yes, til we find a long-term solution.
+Also the zip based test fails, as far as I can tell because the sourceRoot cannot be reset to '' (empty string) from the derivation.
+
+What do you think? Perhaps with `darwin.fetchDMG` we may be able to simplify this even more?
