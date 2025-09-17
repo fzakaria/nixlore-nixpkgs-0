@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-09-07_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
-Date: Wed, 17 Sep 2025 19:10:54 +0000
-Message-ID: <443041.c3304244971@nixpkgs.nixlore.dev>
-In-Reply-To: <443041@nixpkgs.nixlore.dev>
-References: <443041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bcachefs: add boot.bcachefs.package
+Date: Wed, 17 Sep 2025 19:11:53 +0000
+Message-ID: <442667.c3304247828@nixpkgs.nixlore.dev>
+In-Reply-To: <442667@nixpkgs.nixlore.dev>
+References: <442667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443041#issuecomment-3304244971
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442667#issuecomment-3304247828
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #443833
+I am gonna go ahead and merge this, since there seems to be some usecases for this.
