@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pidginPackages: drop broken packages
-Date: Wed, 17 Sep 2025 11:54:22 +0000
-Message-ID: <443669.merged.1758110062@nixpkgs.nixlore.dev>
-In-Reply-To: <443669@nixpkgs.nixlore.dev>
-References: <443669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
+Date: Wed, 17 Sep 2025 11:54:49 +0000
+Message-ID: <443679.r3234058409@nixpkgs.nixlore.dev>
+In-Reply-To: <443679@nixpkgs.nixlore.dev>
+References: <443679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443669
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#pullrequestreview-3234058409
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a4e23f7835a8f561b4c83686a8069ecfa9707eb.
+Changes requested.
+
+There are still heaps of downgraded and deleted entries. I only reviewed a small fraction so far, but it's too many to review all of them.
