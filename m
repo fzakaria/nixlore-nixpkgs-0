@@ -1,33 +1,35 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] ci.eval.compare: extend the performance comparison script
-Date: Wed, 17 Sep 2025 18:28:58 +0000
-Message-ID: <443620.rc2356381368@nixpkgs.nixlore.dev>
-In-Reply-To: <443620.rc2355099323@nixpkgs.nixlore.dev>
-References: <443620@nixpkgs.nixlore.dev> <443620.rc2355099323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gophernicus: init at 3.1.1 with nixos module
+Date: Wed, 17 Sep 2025 18:31:05 +0000
+Message-ID: <443747.rc2356385683@nixpkgs.nixlore.dev>
+In-Reply-To: <443747.patch.e4c7d9771539@nixpkgs.nixlore.dev>
+References: <443747@nixpkgs.nixlore.dev> <443747.patch.e4c7d9771539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443620#discussion_r2356381368
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443747#discussion_r2356385683
+X-GitHub-Login: felixalbrigtsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/cmp-stats.py b/ci/eval/compare/cmp-stats.py
-> @@ -95,25 +95,16 @@ def dataframe_to_markdown(df: pd.DataFrame) -> str:
+> diff --git a/pkgs/by-name/go/gophernicus/package.nix b/pkgs/by-name/go/gophernicus/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +            row["metric"],
-> +            # Check for no change and NaN in p_value/t_stat
-> +            *[None if np.isnan(val) or np.allclose(val, 0) else val for val in row[1:]],
-> +        ]
-> +        for _, row in df.iterrows()
-> +    ]
 > +
-> +    return tabulate(table, headers, tablefmt="github", floatfmt=",.3f", intfmt=",", missingval="-")
+> +    substituteInPlace src/gophernicus.h \
+> +      --replace-fail 'SAFE_PATH    "/usr/bin:/bin"' 'SAFE_PATH    "/usr/bin:/bin:/run/gophernicus/bin"'
+> +  '';
+> +
+> +  configureFlags = [
+> +    "--gopherroot=${placeholder "out"}/share/gophernicus/gopher"
+> +    "--systemd=${placeholder "out"}/lib/systemd/system"
 
-> `1 000 000,123`
-
-As a brit, this is sacrilege!
-
-I think there's an argument that most English-speaking countries use `,` or `'` for thousands separation and `.` for decimal separation. 🤔 
-
-Maybe the ideal is for the script to use the system locale, at least when running locally. We'd still need to consider how it runs in CI; I'm guessing the GHA runners have their locale set to en_US.
+The `--systemd` and `--listener=systemd` flags should only be set on Linux. On aarch64-darwin, the build output fails with this message:
+```
+configure flags: --prefix=/nix/store/c2k43n1nhj19x0sk18574kz0c1rcp2w1-gophernicus-3.1.1 --gopherroot=/nix/store/c2k43n1nhj19x0sk18574kz0c1rcp2w1-gophernicus-3.1.1/share/gophernicus/gopher --systemd=/nix/store/c2k43n1nhj19x0sk18574kz0c1rcp2w1-gophernicus-3.1.1/lib/systemd/system --sysconfig=/nix/store/c2k43n1nhj19x0sk18574kz0c1rcp2w1-gophernicus-3.1.1/etc/default --default=/nix/store/c2k43n1nhj19x0sk18574kz0c1rcp2w1-gophernicus-3.1.1/etc/default --listener=systemd
+checking for working compiler... clang
+checking for uname... /nix/store/wbs75n9ffs3ac1pmn4fc7wqs0m9r1z3c-coreutils-9.7/bin/uname
+checking for OS... mac
+checking for install... /nix/store/wbs75n9ffs3ac1pmn4fc7wqs0m9r1z3c-coreutils-9.7/bin/install
+checking for listener... systemd listener only valid with linux
+```
