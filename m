@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-python-setup-py: init at 0.2.9
-Date: Tue, 16 Sep 2025 20:27:32 +0000
-Message-ID: <439269.c3300247816@nixpkgs.nixlore.dev>
-In-Reply-To: <439269@nixpkgs.nixlore.dev>
-References: <439269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] replace-workspace-values.py: fix missing key exception
+Date: Wed, 17 Sep 2025 01:08:07 +0000
+Message-ID: <439487.r3232137869@nixpkgs.nixlore.dev>
+In-Reply-To: <439487@nixpkgs.nixlore.dev>
+References: <439487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439269#issuecomment-3300247816
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439487#pullrequestreview-3232137869
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2551
+I think this is fine, thanks!
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
