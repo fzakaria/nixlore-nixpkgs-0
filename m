@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: add support for `npm-shrinkwrap.json`
-Date: Wed, 17 Sep 2025 20:12:21 +0000
-Message-ID: <443832.r3236116471@nixpkgs.nixlore.dev>
-In-Reply-To: <443832@nixpkgs.nixlore.dev>
-References: <443832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-09-02 -> 2025-09-17
+Date: Wed, 17 Sep 2025 20:12:26 +0000
+Message-ID: <443735.merged.1758139946@nixpkgs.nixlore.dev>
+In-Reply-To: <443735@nixpkgs.nixlore.dev>
+References: <443735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443832#pullrequestreview-3236116471
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443735
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Move this to staging, please (the threshold is 5000+ rebuilds). See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
+Merged into master as 4da22c3810275d9909b01bf2686fe3ae5350a8d2.
