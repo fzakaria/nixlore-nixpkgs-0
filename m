@@ -1,26 +1,17 @@
-From: "alsvartr" <alsvartr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cifs-utils: can't mount as user with credentials
-Date: Wed, 17 Sep 2025 19:02:33 +0000
-Message-ID: <443512.c3304218365@nixpkgs.nixlore.dev>
-In-Reply-To: <443512@nixpkgs.nixlore.dev>
-References: <443512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rapidocr: 3.3.1 -> 3.4.0
+Date: Wed, 17 Sep 2025 19:26:12 +0000
+Message-ID: <443457.r3235936490@nixpkgs.nixlore.dev>
+In-Reply-To: <443457@nixpkgs.nixlore.dev>
+References: <443457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443512#issuecomment-3304218365
-X-GitHub-Login: alsvartr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443457#pullrequestreview-3235936490
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to solve this by rebuilding cifs-utils with libcap_ng:
+Approved.
 
-```
-inputs: final: prev:
-
-{
-  cifs-utils = prev.cifs-utils.overrideAttrs (oldAttrs: {
-    buildInputs = (final.lib.filter (x: x != prev.libcap) (oldAttrs.buildInputs or [ ]))
-      ++ [ final.libcap_ng ];
-  });
-}
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
