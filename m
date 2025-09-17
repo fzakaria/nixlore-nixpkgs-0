@@ -1,31 +1,40 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] release-cross: windows -> windowsPackages
-Date: Wed, 17 Sep 2025 21:40:22 +0000
-Message-ID: <443874.patch.e3064a1f3112@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] dxvk_2: windows -> windowsPackages
+Date: Wed, 17 Sep 2025 21:40:23 +0000
+Message-ID: <443874.patch.6e25b744e8d5@nixpkgs.nixlore.dev>
 In-Reply-To: <443874@nixpkgs.nixlore.dev>
 References: <443874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443874/commits/e3064a1f31120c91b9b18a033ad72b748a5b6108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443874/commits/6e25b744e8d57bafe13c3f0acbc7ef641509a505
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-cross.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/dx/dxvk_2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index ec753700a532..be3af5a1511a 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -109,7 +109,7 @@ let
-     libffi = nativePlatforms;
-     libtool = nativePlatforms;
-     libunistring = nativePlatforms;
--    windows.pthreads = nativePlatforms;
-+    windowsPackages.pthreads = nativePlatforms;
-   };
+diff --git a/pkgs/by-name/dx/dxvk_2/package.nix b/pkgs/by-name/dx/dxvk_2/package.nix
+index e9aed076d0ac..30d2f5c23a28 100644
+--- a/pkgs/by-name/dx/dxvk_2/package.nix
++++ b/pkgs/by-name/dx/dxvk_2/package.nix
+@@ -7,7 +7,7 @@
+   meson,
+   ninja,
+   pkg-config,
+-  windows,
++  windowsPackages,
+   spirv-headers,
+   vulkan-headers,
+   SDL2,
+@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals sdl2Support [ SDL2 ]
+   ++ lib.optionals glfwSupport [ glfw ]
+-  ++ lib.optionals hostPlatform.isWindows [ windows.pthreads ];
++  ++ lib.optionals hostPlatform.isWindows [ windowsPackages.pthreads ];
  
-   wasiCommon = {
+   # Build with the Vulkan SDK in nixpkgs.
+   preConfigure = ''
