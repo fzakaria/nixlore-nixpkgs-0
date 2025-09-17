@@ -1,27 +1,27 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aks-mcp-server: init at v0.0.08
-Date: Wed, 17 Sep 2025 10:14:36 +0000
-Message-ID: <443662.rc2355016504@nixpkgs.nixlore.dev>
-In-Reply-To: <443662.rc2354470101@nixpkgs.nixlore.dev>
-References: <443662@nixpkgs.nixlore.dev> <443662.rc2354470101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
+Date: Wed, 17 Sep 2025 10:15:36 +0000
+Message-ID: <443679.rc2355018724@nixpkgs.nixlore.dev>
+In-Reply-To: <443679.rc2354964087@nixpkgs.nixlore.dev>
+References: <443679@nixpkgs.nixlore.dev> <443679.rc2354964087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443662#discussion_r2355016504
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2355018724
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ak/aks-mcp-server/package.nix b/pkgs/by-name/ak/aks-mcp-server/package.nix
-> @@ -0,0 +1,87 @@
+> diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+> @@ -3929,10 +4326,10 @@
 > [...]
-> +      Service clusters through the Model Context Protocol. It translates natural
-> +      language requests into AKS operations and provides cluster information,
-> +      network details, and resource management capabilities.
-> +    '';
-> +    homepage = "https://github.com/Azure/aks-mcp";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ];
-> +    platforms = platforms.unix; # Now supports both Linux and macOS with withoutebpf
+>      source = {
+>        remotes = [ "https://rubygems.org" ];
+> -      sha256 = "0b6v4d5y042qd9grsfr2hh82i3lvc7lkjlf0jab1037dy10926nv";
+> +      sha256 = "0i1h1kr5j6v8kzrcdfrjxdf1qnnrwhxl9i5vkr8wgbspp5raissq";
+>        type = "gem";
+>      };
+> -    version = "1.4.0";
+> +    version = "1.3.0";
 
-This should not be needed if all platforms (at least that nix currently runs on) are supported.
+cant find this in new diff anymore
