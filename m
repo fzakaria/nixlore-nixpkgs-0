@@ -1,95 +1,126 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fetchgit: add a `gitConfigFile` argument
-Date: Wed, 17 Sep 2025 16:00:01 +0000
-Message-ID: <443788.patch.296399ec68fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] config: add a `gitConfig`/`gitConfigFile` option
+Date: Wed, 17 Sep 2025 16:00:02 +0000
+Message-ID: <443788.patch.80d9975bd449@nixpkgs.nixlore.dev>
 In-Reply-To: <443788@nixpkgs.nixlore.dev>
 References: <443788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443788/commits/296399ec68fcc1e9f3120b07d1cdeebec9614ab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443788/commits/80d9975bd4496412085208ecc7adf9e7d4f023d3
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing a `gitConfigFile` argument as a string allows setting a custom
-git config (as `$GIT_CONFIG_GLOBAL`). The most obvious use is to
-override URLs with custom mirrors, but others are possible too.
+Adds a `gitConfig` option (and `gitConfigFile`), to set a default
+`gitConfigFile` argument for `fetchgit`.
 ---
- pkgs/build-support/fetchgit/builder.sh  |  5 +++++
- pkgs/build-support/fetchgit/default.nix |  4 ++++
- pkgs/build-support/fetchgit/tests.nix   | 11 +++++++++++
- 3 files changed, 20 insertions(+)
+ pkgs/build-support/fetchgit/default.nix |  3 ++-
+ pkgs/build-support/fetchgit/tests.nix   | 24 +++++++++--------
+ pkgs/top-level/config.nix               | 34 +++++++++++++++++++++++++
+ 3 files changed, 50 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/build-support/fetchgit/builder.sh b/pkgs/build-support/fetchgit/builder.sh
-index 393d0a57d163..8f72881d3b91 100644
---- a/pkgs/build-support/fetchgit/builder.sh
-+++ b/pkgs/build-support/fetchgit/builder.sh
-@@ -8,6 +8,11 @@ echo "exporting $url (rev $rev) into $out"
- 
- runHook preFetch
- 
-+if [ -n "$gitConfigFile" ]; then
-+  echo "using GIT_CONFIG_GLOBAL=$gitConfigFile"
-+  export GIT_CONFIG_GLOBAL="$gitConfigFile"
-+fi
-+
- $SHELL $fetcher --builder --url "$url" --out "$out" --rev "$rev" --name "$name" \
-   ${leaveDotGit:+--leave-dotGit} \
-   ${fetchLFS:+--fetch-lfs} \
 diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index b2f5f15a309d..37a8c50eb928 100644
+index 37a8c50eb928..45c7599b1c74 100644
 --- a/pkgs/build-support/fetchgit/default.nix
 +++ b/pkgs/build-support/fetchgit/default.nix
-@@ -1,6 +1,7 @@
+@@ -1,4 +1,5 @@
  {
++  config,
    lib,
    stdenvNoCC,
-+  writeText,
-   git,
-   git-lfs,
-   cacert,
-@@ -64,6 +65,8 @@ lib.makeOverridable (
-       fetchTags ? false,
+   writeText,
+@@ -66,7 +67,7 @@ lib.makeOverridable (
        # make this subdirectory the root of the result
        rootDir ? "",
-+      # GIT_CONFIG_GLOBAL (as a file)
-+      gitConfigFile ? null,
+       # GIT_CONFIG_GLOBAL (as a file)
+-      gitConfigFile ? null,
++      gitConfigFile ? config.gitConfigFile,
      }:
  
      /*
-@@ -148,6 +151,7 @@ lib.makeOverridable (
-           postFetch
-           fetchTags
-           rootDir
-+          gitConfigFile
-           ;
-         rev = revWithTag;
- 
 diff --git a/pkgs/build-support/fetchgit/tests.nix b/pkgs/build-support/fetchgit/tests.nix
-index 08eac5d59553..a39b8ad1bd93 100644
+index a39b8ad1bd93..9ccb3ff3058b 100644
 --- a/pkgs/build-support/fetchgit/tests.nix
 +++ b/pkgs/build-support/fetchgit/tests.nix
-@@ -7,6 +7,7 @@
+@@ -7,7 +7,6 @@
    cacert,
    nix,
    closureInfo,
-+  lib,
+-  lib,
    ...
  }:
  {
-@@ -194,4 +195,14 @@
-         rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
+@@ -196,13 +195,18 @@
          hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
        };
-+
-+  withGitConfig = testers.invalidateFetcherByDrvHash fetchgit {
-+    name = "fetchgit-with-config";
-+    url = "https://doesntexist.forsure/NixOS/nix";
-+    rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
-+    sha256 = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
-+    gitConfigFile = builtins.toFile "gitconfig" (lib.generators.toGitINI {
-+      url."https://github.com".insteadOf = "https://doesntexist.forsure";
-+    });
-+  };
+ 
+-  withGitConfig = testers.invalidateFetcherByDrvHash fetchgit {
+-    name = "fetchgit-with-config";
+-    url = "https://doesntexist.forsure/NixOS/nix";
+-    rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
+-    sha256 = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
+-    gitConfigFile = builtins.toFile "gitconfig" (lib.generators.toGitINI {
+-      url."https://github.com".insteadOf = "https://doesntexist.forsure";
+-    });
+-  };
++  withGitConfig =
++    let
++      pkgs = import ../../.. {
++        config.gitConfig = {
++          url."https://github.com".insteadOf = "https://doesntexist.forsure";
++        };
++      };
++    in
++    pkgs.testers.invalidateFetcherByDrvHash pkgs.fetchgit {
++      name = "fetchgit-with-config";
++      url = "https://doesntexist.forsure/NixOS/nix";
++      rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
++      sha256 = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
++    };
  }
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index c3c78e9d3e80..e969e1be3a36 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -105,6 +105,40 @@ let
+       '';
+     };
+ 
++    gitConfig = mkOption {
++      type = types.attrsOf (types.attrsOf types.anything);
++      description = ''
++        The default [git configuration](https://git-scm.com/docs/git-config#_variables) for all [`pkgs.fetchgit`](#fetchgit) calls.
++
++        Among many other potential uses, this can be used to override URLs to point to local mirrors.
++
++        Changing this will not cause any rebuilds because `pkgs.fetchgit` produces a [fixed-output derivation](https://nix.dev/manual/nix/stable/glossary.html?highlight=fixed-output%20derivation#gloss-fixed-output-derivation).
++
++        To set the configuration file directly, use the [`gitConfigFile`](#opt-gitConfigFile) option instead.
++
++        To set the configuration file for individual calls, use `fetchurl { gitConfigFile = "..."; }`.
++      '';
++      default = { };
++      example = {
++        url."https://my-github-mirror.local".insteadOf = [ "https://github.com" ];
++      };
++    };
++
++    # A rendered version of gitConfig that can be reused by all pkgs.fetchgit calls
++    gitConfigFile = mkOption {
++      type = types.nullOr types.path;
++      description = ''
++        A path to a [git configuration](https://git-scm.com/docs/git-config#_variables) file, to be used for all [`pkgs.fetchgit`](#fetchgit) calls.
++
++        This overrides the [`gitConfig`](#opt-gitConfig) option, see its documentation for more details.
++      '';
++      default =
++        if config.gitConfig != { } then
++          builtins.toFile "gitconfig" (lib.generators.toGitINI config.gitConfig)
++        else
++          null;
++    };
++
+     doCheckByDefault = mkMassRebuild {
+       feature = "run `checkPhase` by default";
+     };
