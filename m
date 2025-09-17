@@ -1,17 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: add units for capsule support
-Date: Wed, 17 Sep 2025 15:49:10 +0000
-Message-ID: <443510.c3303616440@nixpkgs.nixlore.dev>
-In-Reply-To: <443510@nixpkgs.nixlore.dev>
-References: <443510@nixpkgs.nixlore.dev>
+Subject: Re: Test `nixosTests.podman`: sleep: command not found
+Date: Wed, 17 Sep 2025 16:05:19 +0000
+Message-ID: <443423.c3303670893@nixpkgs.nixlore.dev>
+In-Reply-To: <443423@nixpkgs.nixlore.dev>
+References: <443423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443510#issuecomment-3303616440
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443423#issuecomment-3303670893
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add a small VM test, probably as simple as the example from the manpage you linked?
+Yes, this is likely. It does contain
+`ExecStart=/bin/sh -c 'until systemctl is-active network-online.target; do sleep 0.5; done'`
 
-This ensures we will notice it regressing.
+I'm unsure on how to solve it, though.
