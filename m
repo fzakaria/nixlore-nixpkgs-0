@@ -1,64 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: 0-unstable-2025-09-05 -> 0-unstable-2025-09-15
-Date: Wed, 17 Sep 2025 11:32:34 +0000
-Message-ID: <443516.c3302568324@nixpkgs.nixlore.dev>
-In-Reply-To: <443516@nixpkgs.nixlore.dev>
-References: <443516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] garage_1: 1.2.0 -> 1.3.0, garage_2: 2.0.0 -> 2.1.0, garage_0_9: remove
+Date: Wed, 17 Sep 2025 11:33:55 +0000
+Message-ID: <443428.merged.1758108835@nixpkgs.nixlore.dev>
+In-Reply-To: <443428@nixpkgs.nixlore.dev>
+References: <443428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443516#issuecomment-3302568324
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443428
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443516`
-Commit: `2dcb411f6b26eaef51ae7a20d0e2e5a59b020fa1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.omnigres
-- postgresql15Packages.omnigres
-- postgresql16Packages.omnigres
-- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
-- postgresql18Packages.omnigres
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.omnigres
-- postgresql15Packages.omnigres
-- postgresql16Packages.omnigres
-- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
-- postgresql18Packages.omnigres
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.omnigres
-- postgresql15Packages.omnigres
-- postgresql16Packages.omnigres
-- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
-- postgresql18Packages.omnigres
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.omnigres
-- postgresql15Packages.omnigres
-- postgresql16Packages.omnigres
-- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
-- postgresql18Packages.omnigres
+Merged into master as bf30ccad0f05a73b24180748ca35b8b0d8a74251.
