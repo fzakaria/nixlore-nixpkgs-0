@@ -1,27 +1,37 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qwen-code: 0.0.6 -> 0.0.11
-Date: Wed, 17 Sep 2025 14:05:42 +0000
-Message-ID: <442446.rc2355651659@nixpkgs.nixlore.dev>
-In-Reply-To: <442446.patch.3289fc5ed888@nixpkgs.nixlore.dev>
-References: <442446@nixpkgs.nixlore.dev> <442446.patch.3289fc5ed888@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 14:21:01 +0000
+Message-ID: <442446.c3303250284@nixpkgs.nixlore.dev>
+In-Reply-To: <442446@nixpkgs.nixlore.dev>
+References: <442446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442446#discussion_r2355651659
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442446#issuecomment-3303250284
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
-> @@ -2,25 +2,76 @@
-> [...]
-> +    ${jq}/bin/jq 'del(.dependencies."node-pty")' packages/core/package.json > packages/core/package.json.tmp && mv packages/core/package.json.tmp packages/core/package.json
-> +    ${jq}/bin/jq 'del(.dependencies."@lydell/node-pty-darwin-arm64")' packages/core/package.json > packages/core/package.json.tmp && mv packages/core/package.json.tmp packages/core/package.json
-> +    ${jq}/bin/jq 'del(.dependencies."@lydell/node-pty-darwin-x64")' packages/core/package.json > packages/core/package.json.tmp && mv packages/core/package.json.tmp packages/core/package.json
-> +    ${jq}/bin/jq 'del(.dependencies."@lydell/node-pty-linux-x64")' packages/core/package.json > packages/core/package.json.tmp && mv packages/core/package.json.tmp packages/core/package.json
-> +    ${jq}/bin/jq 'del(.dependencies."@lydell/node-pty-win32-arm64")' packages/core/package.json > packages/core/package.json.tmp && mv packages/core/package.json.tmp packages/core/package.json
-> +    ${jq}/bin/jq 'del(.dependencies."@lydell/node-pty-win32-x64")' packages/core/package.json > packages/core/package.json.tmp && mv packages/core/package.json.tmp packages/core/package.json
-> +
-> +    # remove node-pty dependencies from package-lock.json
+## `nixpkgs-review` result
 
-I don't think the deletion here does anything and can be undone
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 442446`
+Commit: [`3289fc5ed888ca23bf0789ab6e1c746323c29da1`](https://github.com/NixOS/nixpkgs/commit/3289fc5ed888ca23bf0789ab6e1c746323c29da1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3289fc5ed888ca23bf0789ab6e1c746323c29da1..pull/442446/head))
+Merge: [`bc97dc1ef91527cf69b249eef63d35ee79844aae`](https://github.com/NixOS/nixpkgs/commit/bc97dc1ef91527cf69b249eef63d35ee79844aae)
+
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/17800608154
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
