@@ -1,17 +1,43 @@
-From: "pathob" <pathob@users.noreply.github.com>
+From: "marie-bnl" <marie-bnl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.86.0 -> 0.86.3
-Date: Wed, 17 Sep 2025 17:39:07 +0000
-Message-ID: <443782.c3303970962@nixpkgs.nixlore.dev>
-In-Reply-To: <443782@nixpkgs.nixlore.dev>
-References: <443782@nixpkgs.nixlore.dev>
+Subject: Re: sddm-chili-theme: module "QtQuick.Controls" failed to load
+Date: Wed, 17 Sep 2025 17:41:17 +0000
+Message-ID: <443812.c3303979680@nixpkgs.nixlore.dev>
+In-Reply-To: <443812@nixpkgs.nixlore.dev>
+References: <443812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443782#issuecomment-3303970962
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443812#issuecomment-3303979680
+X-GitHub-Login: marie-bnl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please update to the latest release if there's no blockers. I'll approve incase anyone wants to just merge this but we don't typically update to an intermediate release.
+Adding `pkgs.libsForQt5.qt5.qtquickcontrols` to `environment.systemPackages` fixes the issue on the user side. There should be a fix on the package side though.
 
-If I can make a wish: I would like to see this on the unstable channel first so I can pin this working version. This patch release was such a big deal that they even released a couple of "alpha releases" beforehand as you can still see in the [Terragrunt releases](https://github.com/gruntwork-io/terragrunt/releases). I don't know yet what awaits us in the next minor release so I cannot answer the question regarding the blockers :)
+I have tried patching the package to add the dependency to its `buildInputs`:
+
+```nix
+environment.systemPackages = with pkgs; [
+    (sddm-chili-theme.overrideAttrs(oldAttrs: {
+      buildInputs = (oldAttrs.buildInputs or []) ++ [
+        libsForQt5.qt5.qtquickcontrols
+      ];
+    }))
+  ];
+```
+
+and `propagatedBuildInputs`:
+
+```nix
+environment.systemPackages = with pkgs; [
+    (sddm-chili-theme.overrideAttrs(oldAttrs: {
+      propagatedBuildInputs = (oldAttrs.propagatedBuildInputs or []) ++ [
+        libsForQt5.qt5.qtquickcontrols
+      ];
+    }))
+  ];
+```
+
+But none worked.
+
+~~Edit: It looks like adding it to `nativeBuildInputs` works.~~ Nevermind it doesn't work with `nativeBuildInputs` either.
