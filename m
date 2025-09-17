@@ -1,27 +1,19 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
-Date: Wed, 17 Sep 2025 11:50:30 +0000
-Message-ID: <443679.rc2355254889@nixpkgs.nixlore.dev>
-In-Reply-To: <443679.patch.67d3432a25d5@nixpkgs.nixlore.dev>
-References: <443679@nixpkgs.nixlore.dev> <443679.patch.67d3432a25d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-llms-ollama: 0.7.1 -> 0.7.3
+Date: Wed, 17 Sep 2025 11:50:35 +0000
+Message-ID: <443595.r3234058636@nixpkgs.nixlore.dev>
+In-Reply-To: <443595@nixpkgs.nixlore.dev>
+References: <443595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#discussion_r2355254889
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443595#pullrequestreview-3234058636
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-> @@ -1799,336 +1800,86 @@
-> [...]
->      platforms = [ ];
->      source = {
->        remotes = [ "https://rubygems.org" ];
-> -      sha256 = "0622rwsn5i0m5xcyzdn86l68wgydqwji03lqixdfm1f1xdfqrq0d";
-> +      sha256 = "1sg0yzhzja2lw48w5l23l3612pig5c2x4hf883c8bgz0rvr81di1";
->        type = "gem";
->      };
-> -    version = "1.4.0";
+Approved.
 
-Downgrade
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
