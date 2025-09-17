@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twill: 3.3 -> 3.3.1
-Date: Wed, 17 Sep 2025 19:50:50 +0000
-Message-ID: <443660.merged.1758138650@nixpkgs.nixlore.dev>
-In-Reply-To: <443660@nixpkgs.nixlore.dev>
-References: <443660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_28: 28.0.4 -> 28.1
+Date: Wed, 17 Sep 2025 19:51:00 +0000
+Message-ID: <443758.c3304368555@nixpkgs.nixlore.dev>
+In-Reply-To: <443758@nixpkgs.nixlore.dev>
+References: <443758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443660
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443758#issuecomment-3304368555
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64d82aa86252276799573cd6aed07eb24c1ac8c3.
+woops, this says erlang_29
