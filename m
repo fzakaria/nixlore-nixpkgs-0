@@ -1,103 +1,157 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kdePackage.glaxnimate: init at 0.5.80
-Date: Wed, 17 Sep 2025 20:04:37 +0000
-Message-ID: <443852.patch.179bdc02d698@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] glaxnimate: alias to `kdePackages.glaxnimate`
+Date: Wed, 17 Sep 2025 20:04:38 +0000
+Message-ID: <443852.patch.fda074786345@nixpkgs.nixlore.dev>
 In-Reply-To: <443852@nixpkgs.nixlore.dev>
 References: <443852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443852/commits/179bdc02d69884781172e4921f7a560280e4bf02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443852/commits/fda0747863457e1661a7ad3374f17aa9f9642595
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Beta for the upcoming 0.6.0 version; see
-<https://glaxnimate.org/news/releases/0.5.80/>.
+Qt 5 version from before the application was part of KDE; does not
+build with CMake 4.
 ---
- pkgs/kde/default.nix                 |  1 +
- pkgs/kde/misc/glaxnimate/default.nix | 63 ++++++++++++++++++++++++++++
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/kde/misc/glaxnimate/default.nix
+ .../applications/video/glaxnimate/default.nix | 103 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 1 insertion(+), 105 deletions(-)
+ delete mode 100644 pkgs/applications/video/glaxnimate/default.nix
 
-diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
-index d10821d91da3..334d409e970d 100644
---- a/pkgs/kde/default.nix
-+++ b/pkgs/kde/default.nix
-@@ -71,6 +71,7 @@ let
-         selenium-webdriver-at-spi = null; # Used for integration tests that we don't run, stub
+diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
+deleted file mode 100644
+index 498f5eef1fbf..000000000000
+--- a/pkgs/applications/video/glaxnimate/default.nix
++++ /dev/null
+@@ -1,103 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitLab,
+-  fetchpatch,
+-  cmake,
+-  zlib,
+-  potrace,
+-  ffmpeg,
+-  libarchive,
+-  python3,
+-  qtbase,
+-  qttools,
+-  wrapQtAppsHook,
+-  testers,
+-  qtsvg,
+-  qtimageformats,
+-  # For the tests
+-  glaxnimate, # Call itself, for the tests
+-  xvfb-run,
+-}:
+-let
+-  # TODO: try to add a python library, see toPythonModule in doc/languages-frameworks/python.section.md
+-  python3WithLibs = python3.withPackages (
+-    ps: with ps; [
+-      # In data/lib/python-lottie/requirements.txt
+-      numpy
+-      pillow
+-      cairosvg
+-      fonttools
+-      grapheme
+-      opencv4
+-      pyqt5
+-      qscintilla
+-      # Not sure if needed, but appears in some files
+-      pyyaml
+-      requests
+-      pybind11
+-    ]
+-  );
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "glaxnimate";
+-  version = "0.5.4";
+-
+-  src = fetchFromGitLab {
+-    domain = "invent.kde.org";
+-    owner = "graphics";
+-    repo = "glaxnimate";
+-    tag = finalAttrs.version;
+-    hash = "sha256-8oHJCQdP2xxSSDM0MDkSrG89WgCtMKm1AKlddnq3gig=";
+-    fetchSubmodules = true;
+-  };
+-
+-  patches = [
+-    # Backport fix for newer ffmpeg
+-    # FIXME: remove in next update
+-    (fetchpatch {
+-      url = "https://invent.kde.org/graphics/glaxnimate/-/commit/4fb2b67a0f0ce2fbffb6fe9f87c3bf7914c8a602.patch";
+-      hash = "sha256-QjCnscGa7n+zwrImA4mbQiTQb9jmDGm8Y/7TK8jZXvM=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    wrapQtAppsHook
+-    qttools
+-  ];
+-
+-  buildInputs = [
+-    zlib
+-    potrace
+-    # Upstream asks for libav dependency, which is fulfilled by ffmpeg
+-    ffmpeg
+-    libarchive
+-    qtbase
+-    qttools
+-    qtsvg
+-    qtimageformats
+-    python3WithLibs
+-  ];
+-
+-  # Translation needs to be separately compiled
+-  # https://gitlab.com/mattbas/glaxnimate/-/issues/648
+-  buildFlags = [ "translations" ];
+-
+-  qtWrapperArgs = [ ''--prefix PATH : ${python3WithLibs}/bin'' ];
+-
+-  passthru.tests.version = lib.optionalAttrs stdenv.hostPlatform.isLinux (
+-    testers.testVersion {
+-      package = glaxnimate;
+-      command = "${xvfb-run}/bin/xvfb-run glaxnimate --version";
+-    }
+-  );
+-
+-  meta = {
+-    homepage = "https://gitlab.com/mattbas/glaxnimate";
+-    description = "Simple vector animation program";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ tobiasBora ];
+-    mainProgram = "glaxnimate";
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5cbd55605913..de6b4f44fe70 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1039,6 +1039,7 @@ mapAliases {
+   givaro_3 = throw "'givaro_3' has been removed as it is end-of-life. Consider using the up-to-date 'givaro' instead"; # Added 2025-05-07
+   givaro_3_7 = throw "'givaro_3_7' has been removed as it is end-of-life. Consider using the up-to-date 'givaro' instead"; # Added 2025-05-07
+   gkraken = throw "'gkraken' has been deprecated by upstream. Consider using the replacement 'coolercontrol' instead."; # Added 2024-11-22
++  glaxnimate = kdePackages.glaxnimate; # Added 2025-09-17
+   glew-egl = lib.warnOnInstantiate "'glew-egl' is now provided by 'glew' directly" glew; # Added 2024-08-11
+   glfw-wayland = glfw; # Added 2024-04-19
+   glfw-wayland-minecraft = glfw3-minecraft; # Added 2024-05-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cdfb419f5279..b21887455437 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1695,8 +1695,6 @@ with pkgs;
  
-         alpaka = self.callPackage ./misc/alpaka { };
-+        glaxnimate = self.callPackage ./misc/glaxnimate { };
-         kdiagram = self.callPackage ./misc/kdiagram { };
-         kdevelop-pg-qt = self.callPackage ./misc/kdevelop-pg-qt { };
-         kdsoap-ws-discovery-client = self.callPackage ./misc/kdsoap-ws-discovery-client { };
-diff --git a/pkgs/kde/misc/glaxnimate/default.nix b/pkgs/kde/misc/glaxnimate/default.nix
-new file mode 100644
-index 000000000000..310d9d9d4185
---- /dev/null
-+++ b/pkgs/kde/misc/glaxnimate/default.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  mkKdeDerivation,
-+  fetchFromGitLab,
-+  qttools,
-+  potrace,
-+  ffmpeg,
-+  libarchive,
-+  python3Packages,
-+  testers,
-+  glaxnimate,
-+  xvfb-run,
-+}:
-+
-+mkKdeDerivation rec {
-+  pname = "glaxnimate";
-+  version = "0.5.80";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "graphics";
-+    repo = "glaxnimate";
-+    tag = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-+4vvp9nxtpKUOojgQL9T5Eyv9eMCGGwmDAex91XPwyA=";
-+  };
-+
-+  extraBuildInputs = [
-+    qttools
-+    potrace
-+    ffmpeg
-+    libarchive
-+    # Has vendored `qt-color-widgets` and `pybind11`.
-+  ];
-+
-+  qtWrapperArgs = [
-+    "--prefix PYTHONPATH : ${
-+      python3Packages.makePythonPath [
-+        python3Packages.pillow
-+        python3Packages.lottie
-+      ]
-+    }"
-+  ];
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = glaxnimate;
-+    command = "${lib.getExe xvfb-run} glaxnimate --version";
-+  };
-+
-+  meta = {
-+    homepage = "https://glaxnimate.org/";
-+    license = with lib.licenses; [
-+      bsd2
-+      cc-by-sa-40
-+      cc0
-+      gpl2Plus
-+      gpl3Plus
-+      unicodeTOU
-+    ];
-+    maintainers = [ lib.maintainers.tobiasBora ];
-+    mainProgram = "glaxnimate";
-+  };
-+}
+   glances = python3Packages.callPackage ../applications/system/glances { };
+ 
+-  glaxnimate = libsForQt5.callPackage ../applications/video/glaxnimate { };
+-
+   go2tv-lite = go2tv.override { withGui = false; };
+ 
+   guglielmo = libsForQt5.callPackage ../applications/radio/guglielmo { };
