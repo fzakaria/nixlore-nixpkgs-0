@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upcloud-cli: 3.22.0 -> 3.23.0
-Date: Thu, 18 Sep 2025 10:25:04 +0000
-Message-ID: <443996.patch.b0c44362c6da@nixpkgs.nixlore.dev>
-In-Reply-To: <443996@nixpkgs.nixlore.dev>
-References: <443996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: fix hash
+Date: Thu, 18 Sep 2025 10:25:44 +0000
+Message-ID: <443986.c3306691838@nixpkgs.nixlore.dev>
+In-Reply-To: <443986@nixpkgs.nixlore.dev>
+References: <443986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443996/commits/b0c44362c6dad643ad5f0669fb9be5ea441a9a68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443986#issuecomment-3306691838
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upcloud-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/up/upcloud-cli/package.nix b/pkgs/by-name/up/upcloud-cli/package.nix
-index a5e4b7173a08..7d5240c0c754 100644
---- a/pkgs/by-name/up/upcloud-cli/package.nix
-+++ b/pkgs/by-name/up/upcloud-cli/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGo125Module (finalAttrs: {
-   pname = "upcloud-cli";
--  version = "3.22.0";
-+  version = "3.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "UpCloudLtd";
-     repo = "upcloud-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-37e5eJdKqUMlipcViFC4bTtZSlL3PgjjPiTO3PJWpTw=";
-+    hash = "sha256-oATz3ZvOeFT0wJ7R69cleGdpD9ICWQVOINKelJguBR4=";
-   };
- 
--  vendorHash = "sha256-F1QUH0+FMmpt05G50PfDryfzbBHvDLCMQMb8qAo6BR4=";
-+  vendorHash = "sha256-Q/FokLGjc65ptbouRT5L0bxPIzzctTo87oFu9qd/NHs=";
- 
-   ldflags = [
-     "-s -w -X github.com/UpCloudLtd/upcloud-cli/v3/internal/config.Version=${finalAttrs.version}"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443986`
+Commit: [`1ec64b088e28dc36657ebd3bfe27da677f59d4d7`](https://github.com/NixOS/nixpkgs/commit/1ec64b088e28dc36657ebd3bfe27da677f59d4d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ec64b088e28dc36657ebd3bfe27da677f59d4d7..pull/443986/head))
+Merge: [`d45165e48b8e1123b2ef95b5de4480cd7a095716`](https://github.com/NixOS/nixpkgs/commit/d45165e48b8e1123b2ef95b5de4480cd7a095716)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17825424232
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
