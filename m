@@ -1,31 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma-language-server: init at 6.16.2
-Date: Thu, 18 Sep 2025 15:51:07 +0000
-Message-ID: <444038.rc2360013735@nixpkgs.nixlore.dev>
-In-Reply-To: <444038.patch.6e616015251a@nixpkgs.nixlore.dev>
-References: <444038@nixpkgs.nixlore.dev> <444038.patch.6e616015251a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci.eval.compare: keep warnings as warnings rather than raising them as errors
+Date: Thu, 18 Sep 2025 15:51:53 +0000
+Message-ID: <444044.c3308253907@nixpkgs.nixlore.dev>
+In-Reply-To: <444044@nixpkgs.nixlore.dev>
+References: <444044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444038#discussion_r2360013735
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444044#issuecomment-3308253907
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prisma-language-server/package.nix b/pkgs/by-name/pr/prisma-language-server/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  NODE_OPTIONS = "--openssl-legacy-provider";
-> +
-> +  meta = {
-> +    description = "Language server for Prisma";
-> +    homepage = "https://github.com/prisma/language-tools#readme";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ mmkaram ];
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-    maintainers = with lib.maintainers; [ mmkaram ];
-    mainProgram = "prisma-language-server";
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-444044-to-release-25.05 origin/release-25.05
+cd .worktree/backport-444044-to-release-25.05
+git switch --create backport-444044-to-release-25.05
+git cherry-pick -x 3d0e2841b8bd8cf58b59cb19752d8441fff17f4e
 ```
-the only executable must be set as `meta.mainProgram`
