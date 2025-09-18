@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tree-sitter-markdown: 0.5.0 -> 0.5.1
-Date: Thu, 18 Sep 2025 21:30:36 +0000
-Message-ID: <444135.patch.68f62a7ed616@nixpkgs.nixlore.dev>
-In-Reply-To: <444135@nixpkgs.nixlore.dev>
-References: <444135@nixpkgs.nixlore.dev>
+Subject: Re: amnezia-vpn: cant connect to amneziawg protocol
+Date: Thu, 18 Sep 2025 21:31:48 +0000
+Message-ID: <444094.c3309787115@nixpkgs.nixlore.dev>
+In-Reply-To: <444094@nixpkgs.nixlore.dev>
+References: <444094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444135/commits/68f62a7ed616395c9f980e3bbfb8b3a1919f93af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444094#issuecomment-3309787115
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tree-sitter-markdown/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You can use this overlay to override version in your configuration.nix
+But you'll need to build it from source :)
 
-diff --git a/pkgs/development/python-modules/tree-sitter-markdown/default.nix b/pkgs/development/python-modules/tree-sitter-markdown/default.nix
-index 2fcc34269bb8..7f66dd551faf 100644
---- a/pkgs/development/python-modules/tree-sitter-markdown/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter-markdown/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "tree-sitter-markdown";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tree-sitter-grammars";
-     repo = "tree-sitter-markdown";
-     tag = "v${version}";
--    hash = "sha256-I9KDE1yZce8KIGPLG5tmv5r/NCWwN95R6fIyvGdx+So=";
-+    hash = "sha256-IYqh6JT74deu1UU4Nyls9Eg88BvQeYEta2UXZAbuZek=";
-   };
- 
-   build-system = [
+```nix
+  nixpkgs.overlays = [
+    (final: prev: {
+      amneziawg-go = prev.amneziawg-go.overrideAttrs (
+        finalAttrs: prevAttrs: {
+          name = "amneziawg-go";
+          version = "0.2.13";
+
+          src = prev.fetchFromGitHub {
+            owner = "amnezia-vpn";
+            repo = "amneziawg-go";
+            tag = "v${finalAttrs.version}";
+            hash = "sha256-vXSPUGBMP37kXJ4Zn5TDLAzG8N+yO/IIj9nSKrZ+sFA=";
+          };
+
+          vendorHash = "sha256-9OtIb3UQXpAA0OzPhDIdb9lXZQHHiYCcmjHAU+vCtpk=";
+        }
+      );
+    })
+  ];
+```
