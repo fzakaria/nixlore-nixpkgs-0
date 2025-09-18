@@ -1,15 +1,27 @@
-From: "LennyPenny" <LennyPenny@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: Move shell completions to package
-Date: Thu, 18 Sep 2025 19:20:36 +0000
-Message-ID: <444067.c3309265800@nixpkgs.nixlore.dev>
-In-Reply-To: <444067@nixpkgs.nixlore.dev>
-References: <444067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm-ce-musl: only test --static on x86_64-linux
+Date: Thu, 18 Sep 2025 19:25:54 +0000
+Message-ID: <444088.c3309291438@nixpkgs.nixlore.dev>
+In-Reply-To: <444088@nixpkgs.nixlore.dev>
+References: <444088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444067#issuecomment-3309265800
-X-GitHub-Login: LennyPenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444088#issuecomment-3309291438
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw I'm unsure whether force pushing is preferred when a review has already started (might be nice to keep the commits)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444088`
+Commit: `112f6c82f3af0992f126c283fef89aa6d4519483`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- graalvmPackages.graalvm-ce-musl
