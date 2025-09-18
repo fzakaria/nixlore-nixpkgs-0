@@ -1,22 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages: Add command to audit packages
-Date: Thu, 18 Sep 2025 11:42:37 +0000
-Message-ID: <443737.rc2358781712@nixpkgs.nixlore.dev>
-In-Reply-To: <443737.patch.82c23622c723@nixpkgs.nixlore.dev>
-References: <443737@nixpkgs.nixlore.dev> <443737.patch.82c23622c723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] slack: 4.45.69 -> 4.46.96
+Date: Thu, 18 Sep 2025 11:44:34 +0000
+Message-ID: <444003.r3239123633@nixpkgs.nixlore.dev>
+In-Reply-To: <444003@nixpkgs.nixlore.dev>
+References: <444003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443737#discussion_r2358781712
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444003#pullrequestreview-3239123633
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/audit-ruby-packages/default.nix b/maintainers/scripts/audit-ruby-packages/default.nix
-> @@ -0,0 +1,15 @@
-> +let
-> +pkgs = import <nixpkgs> { };
+Approved.
 
-`<nixpkgs>` will not audit currently checkout git tree
-
-import ../../..
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
