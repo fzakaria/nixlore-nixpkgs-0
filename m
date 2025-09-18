@@ -1,53 +1,66 @@
-From: "vitorpavani" <vitorpavani@users.noreply.github.com>
+From: "Vitor Pavan" <vipavani@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] freelens: v1.5.3
-Date: Thu, 18 Sep 2025 12:07:22 +0000
-Message-ID: <444011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] add freelens package definition for AppImage support
+Date: Thu, 18 Sep 2025 12:07:23 +0000
+Message-ID: <444011.patch.b7009036dd62@nixpkgs.nixlore.dev>
+In-Reply-To: <444011@nixpkgs.nixlore.dev>
+References: <444011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444011/commits/b7009036dd6241f5b16a0ba17a1d2f8fb842445b
 X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fr/freelens/package.nix | 40 ++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/fr/freelens/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444011
-base-commit: b355b79dd7e1a20ee8711f5036f4e7cec57dfc8d
+diff --git a/pkgs/by-name/fr/freelens/package.nix b/pkgs/by-name/fr/freelens/package.nix
+new file mode 100644
+index 000000000000..a118e277a5f2
+--- /dev/null
++++ b/pkgs/by-name/fr/freelens/package.nix
+@@ -0,0 +1,40 @@
++{
++  appimageTools,
++  fetchurl,
++  makeWrapper,
++  lib,
++}: let
++  pname = "freelens";
++  version = "1.5.3";
++
++  src = fetchurl {
++    url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-linux-amd64.AppImage";
++    sha256 = "sha256-I6jmMGCkkdZPJoLNGfWhUc5SAjNcRzPJsVckxZ6eeng=";
++  };
++
++  appimageContents = appimageTools.extractType2 { inherit  pname version src; };
++    
++in
++  appimageTools.wrapType2 {
++    inherit pname version src;
++
++    nativeBuildInputs = [makeWrapper];
++
++    extraInstallCommands = ''
++      install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
++      install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/256x256/apps/${pname}.png
++      substituteInPlace $out/share/applications/${pname}.desktop --replace-fail 'Exec=AppRun' 'Exec=${pname}'
++      wrapProgram $out/bin/${pname} --set XDG_CURRENT_DESKTOP GNOME
++    '';
++
++    meta = {
++      description = "Freelens is a free and open-source user interface designed for managing Kubernetes clusters.";
++      homepage = "https://freelensapp.github.io/";
++      changelog = "https://github.com/freelensapp/freelens/releases/tag/v${version}";
++      license = lib.licenses.mit;
++      mainProgram = "freelens";
++      maintainers = with lib.maintainers; [ vitorpavani ];
++      platforms = [ "x86_64-linux" ];
++
++    };
++  }
+\ No newline at end of file
