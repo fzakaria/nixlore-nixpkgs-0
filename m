@@ -1,68 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "valpackett" <valpackett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python312Packages.mypy-boto3-*: update
-Date: Thu, 18 Sep 2025 21:15:22 +0000
-Message-ID: <444126.c3309750350@nixpkgs.nixlore.dev>
-In-Reply-To: <444126@nixpkgs.nixlore.dev>
-References: <444126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/top-level: fix cutoffPackages without initialRamdisk
+Date: Thu, 18 Sep 2025 21:17:02 +0000
+Message-ID: <444133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444126#issuecomment-3309750350
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444133
+X-GitHub-Login: valpackett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+In systems without initrd (e.g. containers) that also use system.replaceDependencies, we'd get:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+error: attribute 'initialRamdisk' missing
+at /nix/store/8vfhnwmmzqqzy97q9c5m4bzyaqqf63zy-source/nixos/modules/system/activation/top-level.nix:286:21:
+   285|       cutoffPackages = mkOption {
+   286|         default = [ config.system.build.initialRamdisk ];
+      |                     ^
+```
 
-Command: `nixpkgs-review pr 444126`
-Commit: `757cc801dcc51af39f2fdb8fdb6a4f161deb6b12`
+Make that initialRamdisk reference conditional on the initrd being enabled.
+
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 42 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-budgets
-- python312Packages.mypy-boto3-budgets.dist
-- python312Packages.mypy-boto3-chime-sdk-messaging
-- python312Packages.mypy-boto3-chime-sdk-messaging.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-ivs-realtime
-- python312Packages.mypy-boto3-ivs-realtime.dist
-- python312Packages.mypy-boto3-logs
-- python312Packages.mypy-boto3-logs.dist
-- python312Packages.mypy-boto3-network-firewall
-- python312Packages.mypy-boto3-network-firewall.dist
-- python312Packages.mypy-boto3-osis
-- python312Packages.mypy-boto3-osis.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-budgets
-- python313Packages.mypy-boto3-budgets.dist
-- python313Packages.mypy-boto3-chime-sdk-messaging
-- python313Packages.mypy-boto3-chime-sdk-messaging.dist
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-ec2.dist
-- python313Packages.mypy-boto3-ivs-realtime
-- python313Packages.mypy-boto3-ivs-realtime.dist
-- python313Packages.mypy-boto3-logs
-- python313Packages.mypy-boto3-logs.dist
-- python313Packages.mypy-boto3-network-firewall
-- python313Packages.mypy-boto3-network-firewall.dist
-- python313Packages.mypy-boto3-osis
-- python313Packages.mypy-boto3-osis.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444133
+base-commit: 963c59e0dd75758c82b5ec7919150fe063445b38
