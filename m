@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli-bin: 0.4.0 -> 0.7.0-nightly.20250918.2722473a
-Date: Thu, 18 Sep 2025 13:19:40 +0000
-Message-ID: <444028.patch.1fd20531b70f@nixpkgs.nixlore.dev>
-In-Reply-To: <444028@nixpkgs.nixlore.dev>
-References: <444028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] ci.eval.compare: extend the performance comparison script
+Date: Thu, 18 Sep 2025 13:21:39 +0000
+Message-ID: <443620.c3307427475@nixpkgs.nixlore.dev>
+In-Reply-To: <443620@nixpkgs.nixlore.dev>
+References: <443620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444028/commits/1fd20531b70f8a5b0f97634f13353c666001ed2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443620#issuecomment-3307427475
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Also I think "unchanged" should come after the "updated".
 
-diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index a701cc3bf434..77cbd6695219 100644
---- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -12,11 +12,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gemini-cli-bin";
--  version = "0.4.0";
-+  version = "0.7.0-nightly.20250918.2722473a";
- 
-   src = fetchurl {
-     url = "https://github.com/${owner}/${repo}/releases/download/v${finalAttrs.version}/${asset}";
--    hash = "sha256-5uPzphiVsqczo3XOVrT0c0Y9hkFRUsyaORPRgJSqpck=";
-+    hash = "sha256-pwq5Y/i0jfSoU7v5ykeIcskr/KqSqyJVTNy39XKAYls=";
-   };
- 
-   phases = [
+Actually it's for running in the terminal that I have it the other way. The bottom of the screen being the most important metrics is pretty important, yet I do want to sanity check the others when I run it. Hence that being the order.
+
+> Can we somehow hide some of these behind ``? Maybe just the unchanged variables entirely?
+
+Yeah, I'll gladly hide the unchanged variables behind ``, but TBH in context on the [eval summary page](https://github.com/NixOS/nixpkgs/actions/runs/17811935287?pr=443620) there's already so much gunk that it doesn't really matter. I didn't find a good way to hide the footnotes, but because that's near the bottom of the page with the GitHub mostly useless stuff it seemed fine.
