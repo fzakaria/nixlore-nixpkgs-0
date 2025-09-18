@@ -1,60 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: avoid builtin libraries where possible
-Date: Thu, 18 Sep 2025 20:04:36 +0000
-Message-ID: <444063.c3309477351@nixpkgs.nixlore.dev>
-In-Reply-To: <444063@nixpkgs.nixlore.dev>
-References: <444063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 142.0.1-1 -> 143.0-1
+Date: Thu, 18 Sep 2025 20:04:51 +0000
+Message-ID: <444065.c3309478531@nixpkgs.nixlore.dev>
+In-Reply-To: <444065@nixpkgs.nixlore.dev>
+References: <444065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444063#issuecomment-3309477351
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444065#issuecomment-3309478531
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Anyway, here's [logs](https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/17835924890), will be ready in half an hour, i guess
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 444063`
-Commit: `af0d5f6ea992d47b544c87d78393b92e59ae1fbc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 34 packages built:
-
-- arrow
-- find-billy
-- godot (godotPackages.godot, godotPackages_4.godot, godotPackages_4_5.godot, godot_4, godot_4_5)
-- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_5.godot-mono, godot_4-mono, godot_4_5-mono)
-- godot-mono.debug (godotPackages.godot-mono.debug, godotPackages_4.godot-mono.debug, godotPackages_4_5.godot-mono.debug, godot_4-mono.debug, godot_4_5-mono.debug)
-- godot-mono.man (godotPackages.godot-mono.man, godotPackages_4.godot-mono.man, godotPackages_4_5.godot-mono.man, godot_4-mono.man, godot_4_5-mono.man)
-- godot.debug (godotPackages.godot.debug, godotPackages_4.godot.debug, godotPackages_4_5.godot.debug, godot_4.debug, godot_4_5.debug)
-- godot.man (godotPackages.godot.man, godotPackages_4.godot.man, godotPackages_4_5.godot.man, godot_4.man, godot_4_5.man)
-- godotPackages.export-template (godotPackages_4.export-template, godotPackages_4_5.export-template)
-- godotPackages.export-template-mono (godotPackages_4.export-template-mono, godotPackages_4_5.export-template-mono)
-- godotPackages.export-template-mono.debug (godotPackages_4.export-template-mono.debug, godotPackages_4_5.export-template-mono.debug)
-- godotPackages.export-template.debug (godotPackages_4.export-template.debug, godotPackages_4_5.export-template.debug)
-- godotPackages_4_3.export-template
-- godotPackages_4_3.export-template-mono
-- godotPackages_4_3.export-template-mono.debug
-- godotPackages_4_3.export-template.debug
-- godot_4_3 (godotPackages_4_3.godot)
-- godot_4_3-mono (godotPackages_4_3.godot-mono)
-- godot_4_3-mono.debug (godotPackages_4_3.godot-mono.debug)
-- godot_4_3-mono.man (godotPackages_4_3.godot-mono.man)
-- godot_4_3.debug (godotPackages_4_3.godot.debug)
-- godot_4_3.man (godotPackages_4_3.godot.man)
-- godotPackages_4_4.export-template
-- godotPackages_4_4.export-template-mono
-- godotPackages_4_4.export-template-mono.debug
-- godotPackages_4_4.export-template.debug
-- godot_4_4 (godotPackages_4_4.godot)
-- godot_4_4-mono (godotPackages_4_4.godot-mono)
-- godot_4_4-mono.debug (godotPackages_4_4.godot-mono.debug)
-- godot_4_4-mono.man (godotPackages_4_4.godot-mono.man)
-- godot_4_4.debug (godotPackages_4_4.godot.debug)
-- godot_4_4.man (godotPackages_4_4.godot.man)
-- opengamepadui
-- pixelorama
+Haven't heard of that action before. But why is [the `x86_64-linux` job](https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/17835924890/job/50713000446) marked as succeeded even though the build has failed? :joy:
