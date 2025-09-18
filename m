@@ -1,48 +1,44 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] ci.eval.compare: assert types in flatten_data
-Date: Thu, 18 Sep 2025 13:40:43 +0000
-Message-ID: <444030.patch.17decc0429dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] ci.eval.compare: sort time metrics first, then GC metrics, then everything else
+Date: Thu, 18 Sep 2025 13:40:44 +0000
+Message-ID: <444030.patch.c84ffaef49e1@nixpkgs.nixlore.dev>
 In-Reply-To: <444030@nixpkgs.nixlore.dev>
 References: <444030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444030/commits/17decc0429dd7fdd875f4ea50eff192bb87f7827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444030/commits/c84ffaef49e1761c5a043b0e3efbce1460717aa0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e83e900874e10e17a4ba1e4e7ae720f48268ec1f)
+(cherry picked from commit 4eaa094f202006a7cefc10790c42139be73d847a)
 ---
- ci/eval/compare/cmp-stats.py | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ ci/eval/compare/cmp-stats.py | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/ci/eval/compare/cmp-stats.py b/ci/eval/compare/cmp-stats.py
-index 14bd4e029dea..c4d58732b87f 100644
+index c4d58732b87f..b059c486fa18 100644
 --- a/ci/eval/compare/cmp-stats.py
 +++ b/ci/eval/compare/cmp-stats.py
-@@ -29,12 +29,18 @@ def flatten_data(json_data: dict) -> dict:
-         dict: Flattened metrics with keys as metric names.
-     """
-     flat_metrics = {}
--    for k, v in json_data.items():
--        if isinstance(v, (int, float)):
--            flat_metrics[k] = v
--        elif isinstance(v, dict):
--            for sub_k, sub_v in v.items():
--                flat_metrics[f"{k}.{sub_k}"] = sub_v
-+    for key, value in json_data.items():
-+        if isinstance(value, (int, float)):
-+            flat_metrics[key] = value
-+        elif isinstance(value, dict):
-+            for subkey, subvalue in value.items():
-+                assert isinstance(subvalue, (int, float)), subvalue
-+                flat_metrics[f"{key}.{subkey}"] = subvalue
-+        else:
-+            assert isinstance(value, (float, int, dict)), (
-+                f"Value `{value}` has unexpected type"
-+            )
+@@ -78,8 +78,19 @@ def load_all_metrics(path: Path) -> dict:
+     return metrics
+ 
+ 
++def metric_sort_key(name: str) -> str:
++    if name in ("cpuTime", "time.cpu", "time.gc", "time.gcFraction"):
++        return (1, name)
++    elif name.startswith("gc"):
++        return (2, name)
++    else:
++        return (3, name)
 +
-     return flat_metrics
++
+ def dataframe_to_markdown(df: pd.DataFrame) -> str:
+-    df = df.sort_values(by=df.columns[0], ascending=True)
++    df = df.sort_values(
++        by=df.columns[0], ascending=True, key=lambda s: s.map(metric_sort_key)
++    )
  
- 
+     # Header (get column names and format them)
+     headers = [str(column) for column in df.columns]
