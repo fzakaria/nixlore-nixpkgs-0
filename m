@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
-Date: Thu, 18 Sep 2025 19:06:12 +0000
-Message-ID: <440251.r3241595271@nixpkgs.nixlore.dev>
-In-Reply-To: <440251@nixpkgs.nixlore.dev>
-References: <440251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonzo: init at 0.2.1
+Date: Thu, 18 Sep 2025 19:33:43 +0000
+Message-ID: <440232.c3309326694@nixpkgs.nixlore.dev>
+In-Reply-To: <440232@nixpkgs.nixlore.dev>
+References: <440232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#pullrequestreview-3241595271
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440232#issuecomment-3309326694
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Updated to `0.1.7`
