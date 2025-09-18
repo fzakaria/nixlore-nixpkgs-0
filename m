@@ -1,22 +1,40 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluffychat: 2.0.0 -> 2.1.1
-Date: Thu, 18 Sep 2025 19:54:46 +0000
-Message-ID: <444085.rc2360966800@nixpkgs.nixlore.dev>
-In-Reply-To: <444085.rc2360677442@nixpkgs.nixlore.dev>
-References: <444085@nixpkgs.nixlore.dev> <444085.rc2360677442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.git: 2.31pre20250712_b1245123 -> 2.32pre20250919_07b96c1d
+Date: Thu, 18 Sep 2025 19:54:56 +0000
+Message-ID: <444089.c3309432567@nixpkgs.nixlore.dev>
+In-Reply-To: <444089@nixpkgs.nixlore.dev>
+References: <444089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444085#discussion_r2360966800
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444089#issuecomment-3309432567
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
-> @@ -84,6 +89,13 @@ flutter332.buildFlutterApplication (
->        })
->      ];
->  
-> +    preBuild = ''
+## `nixpkgs-review` result
 
-that was the missing piece, thank you!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444089 --package nixVersions.git.tests`
+Commit: `20bd4f35831f8d5b31b946a5f7b1ce5dbd96c92b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- nixVersions.git.tests.misc
+- nixVersions.git.tests.nixStatic
+- nixVersions.git.tests.nixStatic.dev (nixVersions.git.tests.nixStatic.dev.dev, nixVersions.git.tests.nixStatic.dev.doc, nixVersions.git.tests.nixStatic.dev.man)
+- nixVersions.git.tests.nixStatic.doc (nixVersions.git.tests.nixStatic.doc.dev, nixVersions.git.tests.nixStatic.doc.doc, nixVersions.git.tests.nixStatic.doc.man)
+- nixVersions.git.tests.nixStatic.man (nixVersions.git.tests.nixStatic.man.dev, nixVersions.git.tests.nixStatic.man.doc, nixVersions.git.tests.nixStatic.man.man)
+- nixVersions.git.tests.nixi686
+- nixVersions.git.tests.nixi686.dev (nixVersions.git.tests.nixi686.dev.dev, nixVersions.git.tests.nixi686.dev.doc, nixVersions.git.tests.nixi686.dev.man)
+- nixVersions.git.tests.nixi686.doc (nixVersions.git.tests.nixi686.doc.dev, nixVersions.git.tests.nixi686.doc.doc, nixVersions.git.tests.nixi686.doc.man)
+- nixVersions.git.tests.nixi686.man (nixVersions.git.tests.nixi686.man.dev, nixVersions.git.tests.nixi686.man.doc, nixVersions.git.tests.nixi686.man.man)
+- nixVersions.git.tests.nixpkgs-lib
+- nixVersions.git.tests.pkg-config
+- nixVersions.git.tests.simpleUefiSystemdBoot
+- nixVersions.git.tests.srcVersion
+- nixVersions.git.tests.upgrade
