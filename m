@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test `nixosTests.podman`: sleep: command not found
-Date: Thu, 18 Sep 2025 08:08:53 +0000
-Message-ID: <443423.c3306027546@nixpkgs.nixlore.dev>
-In-Reply-To: <443423@nixpkgs.nixlore.dev>
-References: <443423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-signal: 0.8.6 -> 0.8.7
+Date: Thu, 18 Sep 2025 08:47:37 +0000
+Message-ID: <443464.r3238274018@nixpkgs.nixlore.dev>
+In-Reply-To: <443464@nixpkgs.nixlore.dev>
+References: <443464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443423#issuecomment-3306027546
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443464#pullrequestreview-3238274018
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's just the output of `systemctl is-active`, so it's working as intended. The service can be "fixed" by adding a`> /dev/null`, but that should be up to upstream.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
