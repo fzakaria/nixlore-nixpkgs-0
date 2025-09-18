@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "randomdude16671" <randomdude16671@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pantheon.elementary-session-settings: Drop x11 session
-Date: Thu, 18 Sep 2025 12:34:47 +0000
-Message-ID: <443289.merged.1758198887@nixpkgs.nixlore.dev>
-In-Reply-To: <443289@nixpkgs.nixlore.dev>
-References: <443289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: 2.17.1 -> 2.18.1
+Date: Thu, 18 Sep 2025 13:13:10 +0000
+Message-ID: <443545.c3307386514@nixpkgs.nixlore.dev>
+In-Reply-To: <443545@nixpkgs.nixlore.dev>
+References: <443545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443289
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443545#issuecomment-3307386514
+X-GitHub-Login: randomdude16671
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0147c2f1d54b30b5dd6d4a8c8542e8d7edf93b5d.
+Works, but as @t-monaghan said, it should be skipped for v2.18.1 instead. (nixpkgs-review tested)
