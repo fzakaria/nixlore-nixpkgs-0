@@ -1,19 +1,59 @@
-From: "Jonas-Sander" <Jonas-Sander@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: Unable to build Android apk (Could not create service of type OutputFilesRepository)
-Date: Thu, 18 Sep 2025 06:09:38 +0000
-Message-ID: <443842.c3305563129@nixpkgs.nixlore.dev>
-In-Reply-To: <443842@nixpkgs.nixlore.dev>
-References: <443842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/netbird: update path to desktop icon
+Date: Thu, 18 Sep 2025 06:17:04 +0000
+Message-ID: <443956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443842#issuecomment-3305563129
-X-GitHub-Login: Jonas-Sander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443956
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The situation on the master branch may vary.
+Hopefully fix this issue in KDE:
 
-I picked the commit and tried several others from here https://github.com/NixOS/nixpkgs/commits/nixos-unstable/pkgs/development/compilers/flutter (branch: nixos-unstable) so this shouldn't reflect the situation only from master. Or am I confused about how this works?
+https://github.com/user-attachments/assets/f7744f16-deda-4075-8e27-d93b640f8077
 
-But even so if it should reflect master, shouldnt this be fixed anyways?
+I was not able to test it yet.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443956
+base-commit: e83f597b0de4a63a331b020601d68b545fcc905f
