@@ -1,19 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
-Date: Thu, 18 Sep 2025 18:11:43 +0000
-Message-ID: <440410.c3308914376@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 18:12:55 +0000
+Message-ID: <440410.c3308921928@nixpkgs.nixlore.dev>
 In-Reply-To: <440410@nixpkgs.nixlore.dev>
 References: <440410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3308914376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3308921928
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For example, we may not immediately notice that 9.6.7 can't bootstrap 9.10.4 when 9.6.3 can.
+> We should probably try and look into this soon since we'd ideally want to avoid `haskellPackages` requiring a chain of two source built GHCs to start building…
 
-Should this really happen, and before we can figure out better bootstrap paths via GHC 9.8.4 or so, we can always go back and revert this commit.
-
-Targeted staging now, let's do it!
+Right. Instead of discussing over a darwin bootstrap path through 9.6.3 or 9.6.7 for ages, let's focus on that - that path is indeed too long, especially for the soon-to-be-default-version. Will start building a few things.
