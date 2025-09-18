@@ -1,22 +1,19 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "mmkaram" <mmkaram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_graalvm-ce:_24.0.2_=E2=86=92_25.0.0?=
-Date: Thu, 18 Sep 2025 19:52:20 +0000
-Message-ID: <444049.c3309419533@nixpkgs.nixlore.dev>
-In-Reply-To: <444049@nixpkgs.nixlore.dev>
-References: <444049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma-language-server: init at 6.16.2
+Date: Thu, 18 Sep 2025 19:52:47 +0000
+Message-ID: <444038.rc2360959738@nixpkgs.nixlore.dev>
+In-Reply-To: <444038.rc2360935937@nixpkgs.nixlore.dev>
+References: <444038@nixpkgs.nixlore.dev> <444038.rc2360935937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444049#issuecomment-3309419533
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444038#discussion_r2360959738
+X-GitHub-Login: mmkaram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Outstanding issues are:
+> diff --git a/pkgs/by-name/pr/prisma-language-server/package-lock.json b/pkgs/by-name/pr/prisma-language-server/package-lock.json
 
-* PR #444088 
-* Issue #444069 
+~~Their lockfile is broken. [According to the matrix](https://matrix.to/#/!NhAsaYbbgmzHtXTPQJ:funklause.de/$ZiKhqM0WNNVxGVh1crveTPFnDmgaGAPont_w6qztM0k?via=nixos.org&via=matrix.org&via=nixos.dev) it is caused by an issue that has been known for years and it wouldn't build on my machine unless I recomputed with `npm install --package-lock-only`.~~
 
-The fix from 444088 is the first commit in this PR, so we could just merge this PR to get that fix.
-
-We can either wait for a fix to #444069 (which is an easy fix, I think) or we could try modifying the `graalvm-ce` packaging so we could have multiple versions (e.g. 24.0.2 and 25) simultaneously and leave 24.0.2 as the default initially.
+Just tried it again and it worked fine. Will amend. Not sure what happened when I tried it the first time...
