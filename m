@@ -1,27 +1,38 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages: Add command to audit packages
+Subject: [PATCH 2/3] prometheus-knot-exporter: 3.4.8 -> 3.5.0
 Date: Thu, 18 Sep 2025 11:38:32 +0000
-Message-ID: <443737.rc2358762979@nixpkgs.nixlore.dev>
-In-Reply-To: <443737.rc2356954274@nixpkgs.nixlore.dev>
-References: <443737@nixpkgs.nixlore.dev> <443737.rc2356954274@nixpkgs.nixlore.dev>
+Message-ID: <444006.patch.05cf1dbdd2c2@nixpkgs.nixlore.dev>
+In-Reply-To: <444006@nixpkgs.nixlore.dev>
+References: <444006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443737#discussion_r2358762979
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444006/commits/05cf1dbdd2c227ac6f5616874de9f62f44a61918
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/audit-ruby-packages b/maintainers/scripts/audit-ruby-packages
-> @@ -0,0 +1,29 @@
-> [...]
-> +  echo "Keeping working directory for debugging: ${work_dir-not set}" >&2
-> +  trap - EXIT
-> +}
-> +trap error ERR
-> +
-> +work_dir="$(mktemp --directory)"
-> +
-> +nix eval .#legacyPackages.x86_64-linux --raw --apply '
+---
+ pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Done!
+diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
+index 307dd99487df..308f1af399ff 100644
+--- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
+@@ -7,13 +7,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "knot-exporter";
+-  version = "3.4.8";
++  version = "3.5.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "knot_exporter";
+     inherit version;
+-    hash = "sha256-MmxjwHYFoUebrnqjU4XC6sZAbIqbrnFokzrSk8PBhcU=";
++    hash = "sha256-uFCIM+pZiJ6nvapEKjgHRrIuc5p5uq5q1ToD36e19zk=";
+   };
+ 
+   build-system = [
