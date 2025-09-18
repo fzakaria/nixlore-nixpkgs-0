@@ -1,15 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osm2pgsql: 2.1.1 -> 2.2.0
-Date: Thu, 18 Sep 2025 07:39:38 +0000
-Message-ID: <443845.merged.1758181178@nixpkgs.nixlore.dev>
-In-Reply-To: <443845@nixpkgs.nixlore.dev>
-References: <443845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadps4: 0.10.0 -> 0.11.0
+Date: Thu, 18 Sep 2025 07:40:07 +0000
+Message-ID: <443965.c3305875661@nixpkgs.nixlore.dev>
+In-Reply-To: <443965@nixpkgs.nixlore.dev>
+References: <443965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443845
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443965#issuecomment-3305875661
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e8fda4fef9b52d1d71b6bd3dd4125e989000aef.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443965`
+Commit: `fdc6b9a4ed1789811aaa6d04bb63a3b8ed143584`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shadps4
