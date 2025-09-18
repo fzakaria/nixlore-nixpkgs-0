@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 140.0.7339.127 -> 140.0.7339.185
-Date: Thu, 18 Sep 2025 00:41:26 +0000
-Message-ID: <443869.c3304987895@nixpkgs.nixlore.dev>
-In-Reply-To: <443869@nixpkgs.nixlore.dev>
-References: <443869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshcore: 2.1.6 -> 2.1.7
+Date: Thu, 18 Sep 2025 00:45:34 +0000
+Message-ID: <443887.merged.1758156334@nixpkgs.nixlore.dev>
+In-Reply-To: <443887@nixpkgs.nixlore.dev>
+References: <443887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443869#issuecomment-3304987895
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443887
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #443916
+Merged into master as 31f4d2378757443369c4763a0dde2ed624e462e8.
