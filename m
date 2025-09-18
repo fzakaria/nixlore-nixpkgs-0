@@ -1,19 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "scottstephens" <scottstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonzo: init at 0.2.1
-Date: Thu, 18 Sep 2025 19:51:00 +0000
-Message-ID: <440232.r3241810010@nixpkgs.nixlore.dev>
-In-Reply-To: <440232@nixpkgs.nixlore.dev>
-References: <440232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
+Date: Thu, 18 Sep 2025 20:38:48 +0000
+Message-ID: <440251.c3309639060@nixpkgs.nixlore.dev>
+In-Reply-To: <440251@nixpkgs.nixlore.dev>
+References: <440251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440232#pullrequestreview-3241810010
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#issuecomment-3309639060
+X-GitHub-Login: scottstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: FKouhai <FKouhai@users.noreply.github.com>
+What test caught that shell script problem? That would be handy to run locally.
