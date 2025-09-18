@@ -1,15 +1,24 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] metis: 5.1.0 -> 5.2.1 + cmake4 patch; gklib: init at 5.1.1-unstable-2025-07-15
-Date: Thu, 18 Sep 2025 20:11:25 +0000
-Message-ID: <444054.c3309511256@nixpkgs.nixlore.dev>
-In-Reply-To: <444054@nixpkgs.nixlore.dev>
-References: <444054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rido: init at 0.6.0
+Date: Thu, 18 Sep 2025 20:11:36 +0000
+Message-ID: <443904.rc2361033524@nixpkgs.nixlore.dev>
+In-Reply-To: <443904.rc2357062799@nixpkgs.nixlore.dev>
+References: <443904@nixpkgs.nixlore.dev> <443904.rc2357062799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054#issuecomment-3309511256
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443904#discussion_r2361033524
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @qbisi @sheepforce @costrouc how bad is it if parmetis gets broken? It seems like upstream hasn't been maintaining it and it doesn't build with bumped gklib/metis.
+> diff --git a/pkgs/by-name/ri/rido/package.nix b/pkgs/by-name/ri/rido/package.nix
+> @@ -0,0 +1,28 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  openssl,
+> +  pkg-config,
+
+Alright, that's fine then.
