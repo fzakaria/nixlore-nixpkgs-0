@@ -1,38 +1,38 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] prometheus-knot-exporter: 3.4.8 -> 3.5.0
-Date: Thu, 18 Sep 2025 11:38:32 +0000
-Message-ID: <444006.patch.05cf1dbdd2c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.libknot: 3.4.8 -> 3.5.0
+Date: Thu, 18 Sep 2025 11:38:33 +0000
+Message-ID: <444006.patch.7852c02cd7c7@nixpkgs.nixlore.dev>
 In-Reply-To: <444006@nixpkgs.nixlore.dev>
 References: <444006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444006/commits/05cf1dbdd2c227ac6f5616874de9f62f44a61918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444006/commits/7852c02cd7c79a7031f9340db8c7448fb55ad673
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is needed for the prometheus exporter to work (SONAME change).
 ---
- pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
+ pkgs/development/python-modules/libknot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-index 307dd99487df..308f1af399ff 100644
---- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
+index 86105bae42d9..c315fe05b90b 100644
+--- a/pkgs/development/python-modules/libknot/default.nix
++++ b/pkgs/development/python-modules/libknot/default.nix
+@@ -12,12 +12,12 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "knot-exporter";
+ buildPythonPackage rec {
+   pname = "libknot";
 -  version = "3.4.8";
 +  version = "3.5.0";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "knot_exporter";
-     inherit version;
--    hash = "sha256-MmxjwHYFoUebrnqjU4XC6sZAbIqbrnFokzrSk8PBhcU=";
-+    hash = "sha256-uFCIM+pZiJ6nvapEKjgHRrIuc5p5uq5q1ToD36e19zk=";
+     inherit pname version;
+-    hash = "sha256-mQAHjHBI4mTm4X54kzFRg7cV42/AktRQyNd2gT+n0KU=";
++    hash = "sha256-8sWO70le3qmhNiU4xEEM3IOrrc20+WT2Y2UBSPBEFkk=";
    };
  
-   build-system = [
+   postPatch = ''
