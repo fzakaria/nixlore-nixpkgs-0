@@ -1,98 +1,94 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] ci.eval.compare: support passing single files to cmp-stats
-Date: Thu, 18 Sep 2025 13:40:40 +0000
-Message-ID: <444030.patch.87aef29e197e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] ci.eval.compare: instead of manually tabulating, use tabulate
+Date: Thu, 18 Sep 2025 13:40:41 +0000
+Message-ID: <444030.patch.59b03676e9b5@nixpkgs.nixlore.dev>
 In-Reply-To: <444030@nixpkgs.nixlore.dev>
 References: <444030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444030/commits/87aef29e197e531a95355e42b88a8a23dda51ca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444030/commits/59b03676e9b5ccc51f9950c1281e04cfc05ff546
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7818a245f794fb1f38e581cf93810cc0c6ee02a7)
+(cherry picked from commit e4101ea3a9a018c8ec7f50880ab82d5c0f795aa6)
 ---
- ci/eval/compare/cmp-stats.py | 43 +++++++++++++++++++++++++-----------
- 1 file changed, 30 insertions(+), 13 deletions(-)
+ ci/eval/compare/cmp-stats.py | 34 +++++++++++++---------------------
+ ci/eval/compare/default.nix  |  1 +
+ 2 files changed, 14 insertions(+), 21 deletions(-)
 
 diff --git a/ci/eval/compare/cmp-stats.py b/ci/eval/compare/cmp-stats.py
-index e05b63401973..3443a6d364e2 100644
+index 3443a6d364e2..82127d0ac809 100644
 --- a/ci/eval/compare/cmp-stats.py
 +++ b/ci/eval/compare/cmp-stats.py
-@@ -40,23 +40,36 @@ def flatten_data(json_data: dict) -> dict:
-     return flat_metrics
+@@ -6,6 +6,7 @@ import pandas as pd
  
+ from pathlib import Path
+ from scipy.stats import ttest_rel
++from tabulate import tabulate
  
--def load_all_metrics(directory: Path) -> dict:
-+def load_all_metrics(path: Path) -> dict:
-     """
--    Loads all stats JSON files in the specified directory and extracts metrics.
-+    Loads all stats JSON files in the specified file or directory and extracts metrics.
-+    These stats JSON files are created by Nix when the `NIX_SHOW_STATS` environment variable is set.
-+
-+    If the provided path is a directory, it must have the structure $path/$system/$stats,
-+    where $path is the provided path, $system is some system from `lib.systems.doubles.*`,
-+    and $stats is a stats JSON file.
-+
-+    If the provided path is a file, it is a stats JSON file.
+ # Define metrics of interest (can be expanded as needed)
+ METRIC_PREFIXES = ("nr", "gc")
+@@ -76,37 +77,28 @@ def load_all_metrics(path: Path) -> dict:
  
-     Args:
--        directory (Path): Directory containing JSON files.
-+        path (Path): Directory containing JSON files or a stats JSON file.
-+
-     Returns:
-         dict: Dictionary with filenames as keys and extracted metrics as values.
-     """
-     metrics = {}
--    for system_dir in directory.iterdir():
--        assert system_dir.is_dir()
-+    if path.is_dir():
-+        for system_dir in path.iterdir():
-+            assert system_dir.is_dir()
-+
-+            for chunk_output in system_dir.iterdir():
-+                with chunk_output.open() as f:
-+                    data = json.load(f)
+ def dataframe_to_markdown(df: pd.DataFrame) -> str:
+     df = df.sort_values(by=df.columns[0], ascending=True)
+-    markdown_lines = []
  
--        for chunk_output in system_dir.iterdir():
--            with chunk_output.open() as f:
--                data = json.load(f)
--            metrics[f"{system_dir.name}/${chunk_output.name}"] = flatten_data(data)
-+                metrics[f"{system_dir.name}/${chunk_output.name}"] = flatten_data(data)
-+    else:
-+        with path.open() as f:
-+            metrics[path.name] = flatten_data(json.load(f))
+     # Header (get column names and format them)
+-    header = "\n| " + " | ".join(df.columns) + " |"
+-    markdown_lines.append(header)
+-    markdown_lines.append("| - " * (len(df.columns)) + "|")  # Separator line
++    headers = [str(column) for column in df.columns]
++    table = []
  
-     return metrics
- 
-@@ -105,11 +118,11 @@ def perform_pairwise_tests(before_metrics: dict, after_metrics: dict) -> pd.Data
-             for metric_keys in file_metrics.keys()
-         }
-     )
+     # Iterate over rows to build Markdown rows
+     for _, row in df.iterrows():
+-        # TODO: define threshold for highlighting
+-        highlight = False
 -
-     results = []
+-        fmt = lambda x: f"**{x}**" if highlight else f"{x}"
+-
+         # Check for no change and NaN in p_value/t_stat
+         row_values = []
+         for val in row:
+-            if isinstance(val, float) and np.isnan(
+-                val
+-            ):  # For NaN values in p-value or t-stat
+-                row_values.append("-")  # Custom symbol for NaN
+-            elif isinstance(val, float) and val == 0:  # For no change (mean_diff == 0)
+-                row_values.append("-")  # Custom symbol for no change
++            if isinstance(val, (float, int)):
++                if np.isnan(val):
++                    row_values.append("-")  # Custom symbol for NaN
++                elif val == 0:
++                    row_values.append("-")  # Custom symbol for no change
++                else:
++                    row_values.append(f"{val:.4f}")
+             else:
+-                row_values.append(
+-                    fmt(f"{val:.4f}" if isinstance(val, float) else str(val))
+-                )
+-
+-        markdown_lines.append("| " + " | ".join(row_values) + " |")
++                row_values.append(str(val))
++        table.append(row_values)
  
-     for key in all_keys:
--        before_vals, after_vals = [], []
-+        before_vals = []
-+        after_vals = []
+-    return "\n".join(markdown_lines)
++    return tabulate(table, headers, tablefmt="github")
  
-         for fname in common_files:
-             if key in before_metrics[fname] and key in after_metrics[fname]:
-@@ -151,8 +164,12 @@ def main():
-     parser = argparse.ArgumentParser(
-         description="Performance comparison of Nix evaluation statistics"
-     )
--    parser.add_argument("before", help="directory containing baseline (data before)")
--    parser.add_argument("after", help="directory containing comparison (data after)")
-+    parser.add_argument(
-+        "before", help="File or directory containing baseline (data before)"
-+    )
-+    parser.add_argument(
-+        "after", help="File or directory containing comparison (data after)"
-+    )
  
-     options = parser.parse_args()
+ def perform_pairwise_tests(before_metrics: dict, after_metrics: dict) -> pd.DataFrame:
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index b0b56cce570a..7b9f03e602a8 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -13,6 +13,7 @@ let
+     ps.numpy
+     ps.pandas
+     ps.scipy
++    ps.tabulate
+   ]);
  
+   cmp-stats = stdenvNoCC.mkDerivation {
