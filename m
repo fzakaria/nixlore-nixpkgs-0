@@ -1,17 +1,35 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.itemdb: fix build
-Date: Thu, 18 Sep 2025 11:01:57 +0000
-Message-ID: <443988.r3238889285@nixpkgs.nixlore.dev>
-In-Reply-To: <443988@nixpkgs.nixlore.dev>
-References: <443988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] garage_1: 1.2.0 -> 1.3.0, garage_2: 2.0.0 -> 2.1.0,
+Date: Thu, 18 Sep 2025 11:03:04 +0000
+Message-ID: <443762.c3306833827@nixpkgs.nixlore.dev>
+In-Reply-To: <443762@nixpkgs.nixlore.dev>
+References: <443762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443988#pullrequestreview-3238889285
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443762#issuecomment-3306833827
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443762 --package nixosTests.garage_1 --package garage_2 --package garage_1 --package nixosTests.garage_2`
+Commit: `660f0a87fa8e15f5e7807f28620bcd75bda388d3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.garage_1.basic
+- nixosTests.garage_1.with-3node-replication
+- nixosTests.garage_2.basic
+- nixosTests.garage_2.with-3node-replication
+
+  :white_check_mark: 2 packages built:
+
+- garage_1
+- garage_2
