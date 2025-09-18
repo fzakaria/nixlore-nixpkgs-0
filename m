@@ -1,58 +1,60 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost-desktop: 5.12.1 -> 5.13.1
-Date: Thu, 18 Sep 2025 11:18:09 +0000
-Message-ID: <444002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost-desktop: 5.12.1 -> 5.13.1
+Date: Thu, 18 Sep 2025 11:18:10 +0000
+Message-ID: <444002.patch.e27dc8113cfe@nixpkgs.nixlore.dev>
+In-Reply-To: <444002@nixpkgs.nixlore.dev>
+References: <444002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444002/commits/e27dc8113cfef883ae9242793ad2c9a94a1888f5
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/mattermost/desktop/compare/refs/tags/v5.12.1...refs/tags/v5.13.1
+
 Changelog: https://github.com/mattermost/desktop/releases/tag/v5.13.1
-
-Also bumps electron version to 37, following upstream https://github.com/mattermost/desktop/blob/v5.13.1/package.json#L134.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/mattermost-desktop/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444002
-base-commit: 481174a1e79672cae2272ff6db8d79571889b918
+diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
+index b3bd0df9b95e..8ba10e49bf26 100644
+--- a/pkgs/by-name/ma/mattermost-desktop/package.nix
++++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   buildNpmPackage,
+-  electron_35,
++  electron_37,
+   makeWrapper,
+   testers,
+   mattermost-desktop,
+@@ -10,21 +10,21 @@
+ }:
+ 
+ let
+-  electron = electron_35;
++  electron = electron_37;
+ in
+ 
+ buildNpmPackage rec {
+   pname = "mattermost-desktop";
+-  version = "5.12.1";
++  version = "5.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mattermost";
+     repo = "desktop";
+     tag = "v${version}";
+-    hash = "sha256-Sn6gKkeN+wRgTnFtQ9ewAFvRsRdXVo11ibaxFvSG7dg=";
++    hash = "sha256-0SEA5zka7Uv82bFS0vqnzipu0Yhb5EJ/20sBkf150cc=";
+   };
+ 
+-  npmDepsHash = "sha256-U6pmvSfps1VzKFnzJ0yij2r0uLrtnujZv+LVediX1Bo=";
++  npmDepsHash = "sha256-KYaagZBdOSAwb+zefXn1AAe5pIuCKF0enb/rds60Vmc=";
+   npmBuildScript = "build-prod";
+   makeCacheWritable = true;
+ 
