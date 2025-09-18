@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacectl: 1.15.1 -> 1.15.2
-Date: Thu, 18 Sep 2025 21:06:52 +0000
-Message-ID: <444041.merged.1758229612@nixpkgs.nixlore.dev>
-In-Reply-To: <444041@nixpkgs.nixlore.dev>
-References: <444041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texmacs: update fonts url
+Date: Thu, 18 Sep 2025 21:08:38 +0000
+Message-ID: <443992.c3309731974@nixpkgs.nixlore.dev>
+In-Reply-To: <443992@nixpkgs.nixlore.dev>
+References: <443992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444041
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443992#issuecomment-3309731974
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c48eeabd04d344ebda1169fa0654a242ebb035a5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443992`
+Commit: `a7032dd18e2806a1e400f05784cb079715b6c044`
