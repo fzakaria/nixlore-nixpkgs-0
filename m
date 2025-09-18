@@ -1,61 +1,30 @@
-From: "beeb" <703631+beeb@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lintspec: 0.9.0 -> 0.9.1
-Date: Thu, 18 Sep 2025 21:10:28 +0000
-Message-ID: <444132.patch.19d12a463c54@nixpkgs.nixlore.dev>
-In-Reply-To: <444132@nixpkgs.nixlore.dev>
-References: <444132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freelens: init at 1.5.3
+Date: Thu, 18 Sep 2025 21:11:25 +0000
+Message-ID: <444099.rc2361210408@nixpkgs.nixlore.dev>
+In-Reply-To: <444099.patch.781fdd547b6a@nixpkgs.nixlore.dev>
+References: <444099@nixpkgs.nixlore.dev> <444099.patch.781fdd547b6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444132/commits/19d12a463c545d6c7f23f2383b66ab0c57eff3a6
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444099#discussion_r2361210408
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lintspec/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/fr/freelens/package.nix b/pkgs/by-name/fr/freelens/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    description = "Freelens is a free and open-source user interface designed for managing Kubernetes clusters.";
+> +    homepage = "https://freelensapp.github.io/";
+> +    changelog = "https://github.com/freelensapp/freelens/releases/tag/v${version}";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "freelens";
+> +    maintainers = with lib.maintainers; [ vitorpavani ];
+> +    platforms = [ "x86_64-linux" ];
+> +
 
-diff --git a/pkgs/by-name/li/lintspec/package.nix b/pkgs/by-name/li/lintspec/package.nix
-index a785d1f5828e..9278a09056ff 100644
---- a/pkgs/by-name/li/lintspec/package.nix
-+++ b/pkgs/by-name/li/lintspec/package.nix
-@@ -6,18 +6,18 @@
-   stdenv,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lintspec";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "beeb";
-     repo = "lintspec";
--    tag = "v${version}";
--    hash = "sha256-5jNOMAohfzq/S+1LASQh0hvzqdMLQGdPYSb6rcGxmD8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NYa90VQiiT3XU0w3DciPOBpEM59XyZHk+ixtj8oTgO8=";
-   };
- 
--  cargoHash = "sha256-m9n9r3SJtGx3/MURmZak2XRCLkmQZU06nPMQpROfvVs=";
-+  cargoHash = "sha256-RjAZIARClm7oHnKSOObOzAHJqOrR+eyHCmtBq4RaWi0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Blazingly fast linter for NatSpec comments in Solidity code";
-     homepage = "https://github.com/beeb/lintspec";
--    changelog = "https://github.com/beeb/lintspec/releases/tag/v${version}";
-+    changelog = "https://github.com/beeb/lintspec/releases/tag/v${finalAttrs.version}";
-     license = with lib.licenses; [
-       mit
-       asl20
-@@ -38,4 +38,4 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with lib.maintainers; [ beeb ];
-     mainProgram = "lintspec";
-   };
--}
-+})
+Nitpick and not blocking at all, the new line
+
+```suggestion
+```
