@@ -1,15 +1,27 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_graalvm-ce:_24.0.2_=E2=86=92_25.0.0?=
-Date: Thu, 18 Sep 2025 17:43:09 +0000
-Message-ID: <444049.c3308764245@nixpkgs.nixlore.dev>
-In-Reply-To: <444049@nixpkgs.nixlore.dev>
-References: <444049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-plugins: init at 0.2.3
+Date: Thu, 18 Sep 2025 17:48:54 +0000
+Message-ID: <443828.rc2360508026@nixpkgs.nixlore.dev>
+In-Reply-To: <443828.rc2358069940@nixpkgs.nixlore.dev>
+References: <443828@nixpkgs.nixlore.dev> <443828.rc2358069940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444049#issuecomment-3308764245
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828#discussion_r2360508026
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just force-pushed an update that adds `-H:-CheckToolchain` to a `native-image` compile of `helloworld` in a test for `graalvm-ce-musl` to address one of the Linux build failures.
+> diff --git a/pkgs/by-name/ca/cargo-mdbook-tabs/package.nix b/pkgs/by-name/ca/cargo-mdbook-tabs/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  perl,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "cargo-mdbook-tab";
+
+Oh, you mean, I was missing an `s`, sorry, got it!
