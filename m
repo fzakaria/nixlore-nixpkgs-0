@@ -1,55 +1,86 @@
-From: "dav-wolff" <dav-wolff@users.noreply.github.com>
+From: "David Wolff" <nixpkgs@dav.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lldap: remove runtime reliance on third party CDNs
-Date: Thu, 18 Sep 2025 07:31:12 +0000
-Message-ID: <443964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lldap: remove runtime reliance on third party CDNs
+Date: Thu, 18 Sep 2025 07:31:13 +0000
+Message-ID: <443964.patch.e841187b3f9a@nixpkgs.nixlore.dev>
+In-Reply-To: <443964@nixpkgs.nixlore.dev>
+References: <443964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443964/commits/e841187b3f9a313a0f8f930a3d3f8d8409e2c04f
 X-GitHub-Login: dav-wolff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-External assets for the frontend are included in the package instead of being fetched from third party CDNs by clients. This is consistent with [upstream's docker image](https://github.com/lldap/lldap/blob/8a803bfb11faa11e04b8eb36cbc39acbcde948f0/Dockerfile#L87) and results in better offline availability and privacy.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+External assets for the frontend are included in
+the package instead of being fetched from third
+party CDNs by clients. This is consistent with
+upstream's docker image and results in better
+offline availability and privacy.
 ---
+ pkgs/by-name/ll/lldap/package.nix | 37 ++++++++++++++++++++++++++++++-
+ 1 file changed, 36 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/443964
-base-commit: 2a6021fc931e173da157d6e4b804329665e463b2
+diff --git a/pkgs/by-name/ll/lldap/package.nix b/pkgs/by-name/ll/lldap/package.nix
+index becae0dea4a3..e14a5d130be4 100644
+--- a/pkgs/by-name/ll/lldap/package.nix
++++ b/pkgs/by-name/ll/lldap/package.nix
+@@ -10,6 +10,10 @@
+   wasm-bindgen-cli_0_2_100,
+   wasm-pack,
+   which,
++  runCommand,
++  cacert,
++  curl,
++  staticAssetsHash ? "sha256-xVbHD9s3ofbtHCDvjYwmsWXDEJ9z9vRxQDRR6pW6rt8=",
+ }:
+ 
+ let
+@@ -29,7 +33,35 @@ let
+     cargoHash = "sha256-SO7+HiiXNB/KF3fjzSMeiTPjRQq/unEfsnplx4kZv9c=";
+   };
+ 
++  staticAssets =
++    src:
++    runCommand "${commonDerivationAttrs.pname}-static-assets"
++      {
++        outputHash = staticAssetsHash;
++        outputHashAlgo = "sha256";
++        outputHashMode = "recursive";
++
++        inherit src;
++
++        nativeBuildInputs = [
++          curl
++        ];
++
++        env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++      }
++      ''
++        mkdir $out
++        mkdir $out/fonts
++        for file in $(cat ${src}/app/static/libraries.txt); do
++          curl $file --location --remote-name --output-dir $out
++        done
++        for file in $(cat ${src}/app/static/fonts/fonts.txt); do
++          curl $file --location --remote-name --output-dir $out/fonts
++        done
++      '';
++
+   frontend = rustPlatform.buildRustPackage (
++    finalAttrs:
+     commonDerivationAttrs
+     // {
+       pname = commonDerivationAttrs.pname + "-frontend";
+@@ -49,7 +81,10 @@ let
+ 
+       installPhase = ''
+         mkdir -p $out
+-        cp -R app/{index.html,pkg,static} $out/
++        cp -R app/{pkg,static} $out/
++        cp app/index_local.html $out/index.html
++        cp -R ${staticAssets finalAttrs.src}/* $out/static
++        rm $out/static/libraries.txt $out/static/fonts/fonts.txt
+       '';
+ 
+       doCheck = false;
