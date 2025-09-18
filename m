@@ -1,13 +1,13 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shader-slang: 2025.16.1 -> 2025.17.1
-Date: Thu, 18 Sep 2025 01:44:29 +0000
-Message-ID: <443924.c3305095118@nixpkgs.nixlore.dev>
-In-Reply-To: <443924@nixpkgs.nixlore.dev>
-References: <443924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.0.12 -> 2.0.13
+Date: Thu, 18 Sep 2025 01:46:14 +0000
+Message-ID: <443928.c3305097665@nixpkgs.nixlore.dev>
+In-Reply-To: <443928@nixpkgs.nixlore.dev>
+References: <443928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443924#issuecomment-3305095118
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443928#issuecomment-3305097665
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 443924`
-Commit: `70ca6c738779eb77e68f8f4950e5ed8c31837780`
+Command: `nixpkgs-review pr 443928`
+Commit: `e58b12406ca79ea220e85a7519569c480a105ff7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- shader-slang
-- shader-slang.debug
-- shader-slang.dev
-- shader-slang.doc
+- home-assistant-custom-lovelace-modules.material-you-utilities
