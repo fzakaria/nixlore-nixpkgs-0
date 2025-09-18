@@ -1,18 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma-language-server: init at 6.16.2
-Date: Thu, 18 Sep 2025 19:58:03 +0000
-Message-ID: <444038.rc2360978984@nixpkgs.nixlore.dev>
-In-Reply-To: <444038.rc2360935937@nixpkgs.nixlore.dev>
-References: <444038@nixpkgs.nixlore.dev> <444038.rc2360935937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] metis: 5.1.0 -> 5.2.1 + cmake4 patch; gklib: init at 5.1.1-unstable-2025-07-15
+Date: Thu, 18 Sep 2025 19:58:20 +0000
+Message-ID: <444054.rc2360980171@nixpkgs.nixlore.dev>
+In-Reply-To: <444054.patch.7f8cf3a9557f@nixpkgs.nixlore.dev>
+References: <444054@nixpkgs.nixlore.dev> <444054.patch.7f8cf3a9557f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444038#discussion_r2360978984
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054#discussion_r2360980171
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prisma-language-server/package-lock.json b/pkgs/by-name/pr/prisma-language-server/package-lock.json
+> diff --git a/pkgs/by-name/me/metis/package.nix b/pkgs/by-name/me/metis/package.nix
+> @@ -31,4 +53,4 @@ stdenv.mkDerivation rec {
+>      license = lib.licenses.asl20;
 
-If it has been broken, we might also make upstream aware and ask them to fix it before creating our own.
-lock files highly increase the size of the repo and we might want to avoid them if possible (even tho the package seems to be quite small).
+homepage = "https://karypis.github.io/glaros/software/metis/overview.html";
