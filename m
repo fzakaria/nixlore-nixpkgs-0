@@ -1,20 +1,15 @@
-From: "lesbiannix" <lesbiannix@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.multipart_form-{eio,miou}: init at 0.7.0
-Date: Thu, 18 Sep 2025 21:13:29 +0000
-Message-ID: <443949.c3309745802@nixpkgs.nixlore.dev>
-In-Reply-To: <443949@nixpkgs.nixlore.dev>
-References: <443949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-macos: 1.29.2-2 -> 1.30.0-1
+Date: Thu, 18 Sep 2025 21:14:45 +0000
+Message-ID: <443688.merged.1758230085@nixpkgs.nixlore.dev>
+In-Reply-To: <443688@nixpkgs.nixlore.dev>
+References: <443688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443949#issuecomment-3309745802
-X-GitHub-Login: lesbiannix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443688
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443949`
-Commit: `a883bf082608738a6346869535636ae9897060a7`
+Merged into master as 9a45a0102b08b19764d27e1cfe5f031ed9275598.
