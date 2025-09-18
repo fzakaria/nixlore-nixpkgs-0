@@ -1,29 +1,35 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-kadmin-rs: fix build against krb5 v1.22
-Date: Thu, 18 Sep 2025 09:04:33 +0000
-Message-ID: <443983.c3306377697@nixpkgs.nixlore.dev>
-In-Reply-To: <443983@nixpkgs.nixlore.dev>
-References: <443983@nixpkgs.nixlore.dev>
+Subject: documentation: General advice on handling package name conflicts
+Date: Thu, 18 Sep 2025 09:04:41 +0000
+Message-ID: <443984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443983#issuecomment-3306377697
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443984
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Generally when two unrelated softwares have the same name by coincidence, how to name their packages respectively? There does not seem to be a clear documentation on this.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `0119e66ea615a61b54aabf8cf131806f5bf8f0c9`
+I encountered this at https://github.com/NixOS/nixpkgs/pull/389345#issuecomment-3091505635.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+Seems that this issue has effectively become a tracking issue for naming conflicts, so I am adding the tracking label.
 
-- authentik
-- python312Packages.python-kadmin-rs
-- python313Packages.python-kadmin-rs
+Packages with naming conflicts:
+
+- `celeste` (dropped in #562439) `celestegame`
+- `chatgpt-cli` `kardolus-chatgpt-cli`
+- `github-copilot-cli` https://github.com/NixOS/nixpkgs/issues/455655#issuecomment-3447838202
+- `lux` `lux-cli`
+- `vesta` `vesta-viewer`
+
+Unmerged packages with naming conflicts:
+
+- `bonsai` `bonsai-tui` #590588
+- `nexus` `matrix-nexus` #589765
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/443984
