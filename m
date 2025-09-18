@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ft2-clone: 1.98 -> 1.99
-Date: Thu, 18 Sep 2025 23:02:45 +0000
-Message-ID: <444157.patch.dc76fe035191@nixpkgs.nixlore.dev>
-In-Reply-To: <444157@nixpkgs.nixlore.dev>
-References: <444157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpanel: 0-unstable-2025-08-19 -> 0-unstable-2025-09-11
+Date: Thu, 18 Sep 2025 23:03:54 +0000
+Message-ID: <444153.c3309957686@nixpkgs.nixlore.dev>
+In-Reply-To: <444153@nixpkgs.nixlore.dev>
+References: <444153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444157/commits/dc76fe035191d2cefda1090f4df68fb56e6c283f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444153#issuecomment-3309957686
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ft/ft2-clone/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ft/ft2-clone/package.nix b/pkgs/by-name/ft/ft2-clone/package.nix
-index 3789904a8c01..4c4ff749ad56 100644
---- a/pkgs/by-name/ft/ft2-clone/package.nix
-+++ b/pkgs/by-name/ft/ft2-clone/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ft2-clone";
--  version = "1.98";
-+  version = "1.99";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "ft2-clone";
-     rev = "v${version}";
--    hash = "sha256-QF3BmQBmzEba9MLimwLBV9Z0XNZ6FEOidk5JE2DvGdM=";
-+    hash = "sha256-7FA6pd8rnobvOWHqHqJseJgUniAYhpzqmJnmqYyvpm0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444153`
+Commit: `c49983e75b5bab639185c591e6743113ad1c1387`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprpanel
