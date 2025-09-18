@@ -1,40 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.git: 2.31pre20250712_b1245123 -> 2.32pre20250919_07b96c1d
-Date: Thu, 18 Sep 2025 19:54:56 +0000
-Message-ID: <444089.c3309432567@nixpkgs.nixlore.dev>
-In-Reply-To: <444089@nixpkgs.nixlore.dev>
-References: <444089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readest: 0.9.78 -> 0.9.81
+Date: Thu, 18 Sep 2025 19:55:29 +0000
+Message-ID: <444075.c3309435031@nixpkgs.nixlore.dev>
+In-Reply-To: <444075@nixpkgs.nixlore.dev>
+References: <444075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444089#issuecomment-3309432567
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444075#issuecomment-3309435031
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Highlighting and annotations didn't seem to work for me, would appreceate another person to test.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 444089 --package nixVersions.git.tests`
-Commit: `20bd4f35831f8d5b31b946a5f7b1ce5dbd96c92b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- nixVersions.git.tests.misc
-- nixVersions.git.tests.nixStatic
-- nixVersions.git.tests.nixStatic.dev (nixVersions.git.tests.nixStatic.dev.dev, nixVersions.git.tests.nixStatic.dev.doc, nixVersions.git.tests.nixStatic.dev.man)
-- nixVersions.git.tests.nixStatic.doc (nixVersions.git.tests.nixStatic.doc.dev, nixVersions.git.tests.nixStatic.doc.doc, nixVersions.git.tests.nixStatic.doc.man)
-- nixVersions.git.tests.nixStatic.man (nixVersions.git.tests.nixStatic.man.dev, nixVersions.git.tests.nixStatic.man.doc, nixVersions.git.tests.nixStatic.man.man)
-- nixVersions.git.tests.nixi686
-- nixVersions.git.tests.nixi686.dev (nixVersions.git.tests.nixi686.dev.dev, nixVersions.git.tests.nixi686.dev.doc, nixVersions.git.tests.nixi686.dev.man)
-- nixVersions.git.tests.nixi686.doc (nixVersions.git.tests.nixi686.doc.dev, nixVersions.git.tests.nixi686.doc.doc, nixVersions.git.tests.nixi686.doc.man)
-- nixVersions.git.tests.nixi686.man (nixVersions.git.tests.nixi686.man.dev, nixVersions.git.tests.nixi686.man.doc, nixVersions.git.tests.nixi686.man.man)
-- nixVersions.git.tests.nixpkgs-lib
-- nixVersions.git.tests.pkg-config
-- nixVersions.git.tests.simpleUefiSystemdBoot
-- nixVersions.git.tests.srcVersion
-- nixVersions.git.tests.upgrade
+Yup, can reproduce the issue as well.
