@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oras: 1.2.3 -> 1.3.0
-Date: Thu, 18 Sep 2025 14:06:41 +0000
-Message-ID: <442041.c3307664102@nixpkgs.nixlore.dev>
-In-Reply-To: <442041@nixpkgs.nixlore.dev>
-References: <442041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/murmur: Set ProtectSystem to `strict`
+Date: Thu, 18 Sep 2025 16:46:36 +0000
+Message-ID: <442008.r3240933915@nixpkgs.nixlore.dev>
+In-Reply-To: <442008@nixpkgs.nixlore.dev>
+References: <442008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442041#issuecomment-3307664102
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442008#pullrequestreview-3240933915
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5871
+Deployed this to my server and it still works. Diff looks good as well. :+1:
+
+Reviewed-by: tnias <tnias@users.noreply.github.com>
