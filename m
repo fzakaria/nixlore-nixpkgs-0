@@ -1,19 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] authentik: 2025.6.4 -> 2025.8.3
-Date: Thu, 18 Sep 2025 15:05:28 +0000
-Message-ID: <444005.r3240345192@nixpkgs.nixlore.dev>
-In-Reply-To: <444005@nixpkgs.nixlore.dev>
-References: <444005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python314: 3.14.0rc2 -> 3.14.0rc3
+Date: Thu, 18 Sep 2025 15:05:48 +0000
+Message-ID: <444034.c3308005488@nixpkgs.nixlore.dev>
+In-Reply-To: <444034@nixpkgs.nixlore.dev>
+References: <444034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444005#pullrequestreview-3240345192
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444034#issuecomment-3308005488
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, thank you!
-
-Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>
+Build tested on the two -linux and -darwin platforms.
