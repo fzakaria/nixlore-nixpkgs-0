@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jsonwatch: 0.8.0 -> 0.9.0
-Date: Thu, 18 Sep 2025 20:27:42 +0000
-Message-ID: <443753.merged.1758227262@nixpkgs.nixlore.dev>
-In-Reply-To: <443753@nixpkgs.nixlore.dev>
-References: <443753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] metis: 5.1.0 -> 5.2.1 + cmake4 patch; gklib: init at 5.1.1-unstable-2025-07-15
+Date: Thu, 18 Sep 2025 20:28:04 +0000
+Message-ID: <444054.c3309590904@nixpkgs.nixlore.dev>
+In-Reply-To: <444054@nixpkgs.nixlore.dev>
+References: <444054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443753
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054#issuecomment-3309590904
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f94c36f404e0203974db642c32ef8e0ce5e400e5.
+my bad, got parmetis to work with the bumps
