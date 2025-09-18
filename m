@@ -1,15 +1,20 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnunet: 0.24.3 -> 0.25.0
-Date: Thu, 18 Sep 2025 13:45:36 +0000
-Message-ID: <443921.closed.1758203136@nixpkgs.nixlore.dev>
-In-Reply-To: <443921@nixpkgs.nixlore.dev>
-References: <443921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.247 -> 2.255
+Date: Thu, 18 Sep 2025 13:46:02 +0000
+Message-ID: <444031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443921
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444031
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.05`, triggered by a label in #444012.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444031
+base-commit: d6358756e0b6a26598c91aadd5b11dfce46eabc6
