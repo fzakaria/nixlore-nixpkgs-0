@@ -1,32 +1,19 @@
 From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libax25: new src target and enforce strictDeps
-Date: Thu, 18 Sep 2025 02:35:09 +0000
-Message-ID: <439888.c3305193610@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 03:40:58 +0000
+Message-ID: <439888.r3237168994@nixpkgs.nixlore.dev>
 In-Reply-To: <439888@nixpkgs.nixlore.dev>
 References: <439888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439888#issuecomment-3305193610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439888#pullrequestreview-3237168994
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Addition of `strictDeps` and `finalAttrs` looks good. Nice!
 
-Command: `nixpkgs-review pr 439888`
-Commit: `ff3cd2bce1ab1645f34e8ea3995f6d2e040a3e95`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ax25-apps
-- ax25-tools
-- ax25ms
-- libax25
-- pat
-- xastir
+Reviewed-by: djacu <djacu@users.noreply.github.com>
