@@ -1,39 +1,76 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 142.0.1-1 -> 143.0-1
-Date: Thu, 18 Sep 2025 16:59:35 +0000
-Message-ID: <444065.patch.a5c14641b5bd@nixpkgs.nixlore.dev>
-In-Reply-To: <444065@nixpkgs.nixlore.dev>
-References: <444065@nixpkgs.nixlore.dev>
+Subject: nixos/systemd-boot-builder: Failure partway during shutil.copyfile leaves bad file that is not fixed on rerun
+Date: Thu, 18 Sep 2025 17:04:54 +0000
+Message-ID: <444066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444065/commits/a5c14641b5bda3e96474a87f3582c19fd0a18ff7
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444066
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index c247bac2ebed..0eb4d5bf2c64 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "142.0.1-1",
-+  "packageVersion": "143.0-1",
-   "source": {
--    "rev": "142.0.1-1",
--    "hash": "sha256-frAMrNEGv36+SshorhjnOimT3bKe9uLaDjxbuqSp39c="
-+    "rev": "143.0-1",
-+    "hash": "sha256-eR5ArTe/XVz5CCEzgZ061i4ta+opX+hvbcChscsTBcs="
-   },
-   "firefox": {
--    "version": "142.0.1",
--    "hash": "sha512-/KG5xnoLLyFvHxH9XjoIkgmYkh49YetjPx3ef+actAzbtjpBod/E8QIlCdpkPjeRRn2I5i5+owspPr9p2Hu1hQ=="
-+    "version": "143.0",
-+    "hash": "sha512-Sf5eXbt1Ob4+TFF9PKxFPqm3OeYQQMSsGrzz1mZXMvul/5H7BA88ApSvD4woJCNalOYKycJuJcsU2J1LUMipEQ=="
-   }
- }
+- Unstable (25.11)
+
+### Describe the bug
+
+If `systemd-boot-builder.py` fails mid-way when copying a file during `nixos-rebuild boot`, the partially copied file is left there. On next `nixos-rebuild boot`, the truncated file is left there and assumed to be correct, leading to boot failure.
+
+To avoid this `systemd-boot-builder.py` should implement copying files as copying to a temporary file name first, and then renaming, instead of using `shutil.copyfile` directly. 
+
+### Steps to reproduce
+
+- Almost run out of space in `/boot`
+- `nixos-rebuild boot`, which expectedly fails with ENOSPC in the middle of copying some file
+- Clean out some old generations and files in `/boot`
+- `nixos-rebuild boot`
+
+
+### Expected behaviour
+
+A new complete file is written
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+This is not a theoretical issue, @iopq and @WenSimEHRP really ran into this problem
+
+### System metadata
+
+(I don't know because I didn't run into this personally. Shouldn't be necessary though.)
+
+### Notify maintainers
+
+@JulienMalka 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/444066
