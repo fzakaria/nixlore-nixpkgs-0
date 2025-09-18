@@ -1,15 +1,15 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sql-studio: 0.1.35 -> 0.1.45
-Date: Thu, 18 Sep 2025 17:37:38 +0000
-Message-ID: <443815.merged.1758217058@nixpkgs.nixlore.dev>
-In-Reply-To: <443815@nixpkgs.nixlore.dev>
-References: <443815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litmusctl: 1.17.0 -> 1.18.0
+Date: Thu, 18 Sep 2025 17:38:24 +0000
+Message-ID: <443968.merged.1758217104@nixpkgs.nixlore.dev>
+In-Reply-To: <443968@nixpkgs.nixlore.dev>
+References: <443968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443968
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70f946feec4daa53d66b7b2f7786173e47ebc5a7.
+Merged into master as f0d47f086c00a56e08931c38d08baa12f90ae192.
