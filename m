@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocl-icd: 2.3.3 -> 2.3.4
-Date: Thu, 18 Sep 2025 20:03:45 +0000
-Message-ID: <444112.patch.f43c15a4d2e5@nixpkgs.nixlore.dev>
-In-Reply-To: <444112@nixpkgs.nixlore.dev>
-References: <444112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users-groups: expand subuid/subgid ranges to fix UID allocation errors
+Date: Thu, 18 Sep 2025 20:04:03 +0000
+Message-ID: <444073.rc2361001977@nixpkgs.nixlore.dev>
+In-Reply-To: <444073.patch.8411cc5e1680@nixpkgs.nixlore.dev>
+References: <444073@nixpkgs.nixlore.dev> <444073.patch.8411cc5e1680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444112/commits/f43c15a4d2e5fcd52109c7ce9b88df08667fafbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444073#discussion_r2361001977
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/ocl-icd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
+> @@ -334,8 +334,11 @@ sub parseUser {
+>  sub allocSubUid {
+>      my ($name, @rest) = @_;
+>  
+> -    # TODO: No upper bounds?
+> -    my ($min, $max, $delta) = (100000, 100000 + 100 * 65536, 65536);
+> +    # The upper bound of 29000 users comes is derived from limits in
 
-diff --git a/pkgs/by-name/oc/ocl-icd/package.nix b/pkgs/by-name/oc/ocl-icd/package.nix
-index 9be8bfc2c38a..fb0df289ef62 100644
---- a/pkgs/by-name/oc/ocl-icd/package.nix
-+++ b/pkgs/by-name/oc/ocl-icd/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ocl-icd";
--  version = "2.3.3";
-+  version = "2.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "OCL-dev";
-     repo = "ocl-icd";
-     rev = "v${version}";
--    sha256 = "sha256-pt2ISb+xROgkBnbRvESsuaqzBIRKB1NCzAauRW15L8M=";
-+    sha256 = "sha256-7q5+33oWMA/PQOz6awC+LOBVTKeXNluHxDNAq8bJPYU=";
-   };
- 
-   nativeBuildInputs = [
+The wording here is a bit off?
