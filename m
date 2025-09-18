@@ -1,30 +1,27 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rido: init at 0.6.0
-Date: Thu, 18 Sep 2025 16:57:51 +0000
-Message-ID: <443904.rc2360310062@nixpkgs.nixlore.dev>
-In-Reply-To: <443904.rc2357062799@nixpkgs.nixlore.dev>
-References: <443904@nixpkgs.nixlore.dev> <443904.rc2357062799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: add completions for bash and zsh
+Date: Thu, 18 Sep 2025 16:57:56 +0000
+Message-ID: <443997.rc2360310314@nixpkgs.nixlore.dev>
+In-Reply-To: <443997.rc2360189627@nixpkgs.nixlore.dev>
+References: <443997@nixpkgs.nixlore.dev> <443997.rc2360189627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443904#discussion_r2360310062
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443997#discussion_r2360310314
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rido/package.nix b/pkgs/by-name/ri/rido/package.nix
-> @@ -0,0 +1,28 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +  openssl,
-> +  pkg-config,
+> diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
+> @@ -21,8 +22,12 @@ buildGoModule rec {
+> [...]
+>    '';
+>  
+> +  nativeBuildInputs = [ installShellFiles ];
+>    postInstall = ''
+>      rm $out/bin/dists
+> +    installShellCompletion --cmd scalingo \
+> +     --bash cmd/autocomplete/scripts/scalingo_complete.bash \
+> +     --zsh cmd/autocomplete/scripts/scalingo_complete.zsh
 
-I gave it a try. However, as the upstream project does not easily allow configuring the TLS implementation, it was harder than expected..
-
-Only patching the used features of the `reqwest` crate does not work.
-As its dependencies are changing dependent on the used features.
-This requires a change in the Cargo.lock file..
-
-So for now, I removed the superfluous lines as you recommended.
+defo not me, must've been my sleep deprivation. apologies for causing confusion :pray: OP, feel free to undo this change, i overthought it
