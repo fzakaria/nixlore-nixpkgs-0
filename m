@@ -1,25 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/top-level: fix cutoffPackages without initialRamdisk
-Date: Thu, 18 Sep 2025 23:53:01 +0000
-Message-ID: <444133.rc2361398170@nixpkgs.nixlore.dev>
-In-Reply-To: <444133.rc2361246408@nixpkgs.nixlore.dev>
-References: <444133@nixpkgs.nixlore.dev> <444133.rc2361246408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: do not try to copy closure when running dry-build
+Date: Thu, 18 Sep 2025 23:53:23 +0000
+Message-ID: <444166.c3310034697@nixpkgs.nixlore.dev>
+In-Reply-To: <444166@nixpkgs.nixlore.dev>
+References: <444166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444133#discussion_r2361398170
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444166#issuecomment-3310034697
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-> @@ -283,8 +283,8 @@ in
->        };
->  
->        cutoffPackages = mkOption {
-> -        default = [ config.system.build.initialRamdisk ];
-> -        defaultText = literalExpression "[ config.system.build.initialRamdisk ]";
-> +        default = lib.optional config.boot.initrd.enable [ config.system.build.initialRamdisk ];
-> +        defaultText = literalExpression "lib.optional config.boot.initrd.enable [ config.system.build.initialRamdisk ]";
-
-Given the original reasoning for having initrd in `cutoffPackages`, this seems fine still to me.
+I'll test in a moment. Just a curious thought: Isn't the copying also skippable when target_host == build_host?
