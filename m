@@ -1,63 +1,53 @@
-From: "FKouhai" <frandres00@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulletty: init at 0.1.7
-Date: Thu, 18 Sep 2025 20:30:05 +0000
-Message-ID: <444117.patch.a0ba392b048a@nixpkgs.nixlore.dev>
-In-Reply-To: <444117@nixpkgs.nixlore.dev>
-References: <444117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluffychat: 2.0.0 -> 2.1.1
+Date: Thu, 18 Sep 2025 20:30:40 +0000
+Message-ID: <444085.c3309603114@nixpkgs.nixlore.dev>
+In-Reply-To: <444085@nixpkgs.nixlore.dev>
+References: <444085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444117/commits/a0ba392b048a3b346c144c0a58d0e691ab9ee5e5
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444085#issuecomment-3309603114
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bulletty/package.nix | 38 ++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/bu/bulletty/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/bulletty/package.nix b/pkgs/by-name/bu/bulletty/package.nix
-new file mode 100644
-index 000000000000..39148ecfece4
---- /dev/null
-+++ b/pkgs/by-name/bu/bulletty/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  pkgs,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "bulletty";
-+  version = "0.1.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "CrociDB";
-+    repo = "bulletty";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ceXHrsxUSDx4orlHTOdynYKDID/uvp8NxVMei1EqDA8=";
-+  };
-+
-+  cargoHash = "sha256-vhZaklpNIGSMRSjD+WINphMVsAcepUJfw9WBnaxoK4c=";
-+
-+  # perl is required for bulletty package build for openssl
-+  nativeBuildInputs = with pkgs; [
-+    perl
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "bulletty is a feed reader for the terminal";
-+    homepage = "https://bulletty.croci.dev/";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.FKouhai ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444085`
+Commit: [`c8f9551e41e270c6decadfe6417c7c180b521050`](https://github.com/NixOS/nixpkgs/commit/c8f9551e41e270c6decadfe6417c7c180b521050) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c8f9551e41e270c6decadfe6417c7c180b521050..pull/444085/head))
+Merge: [`5d26a56636dca0ee24f251bffc26e52a139d9aaa`](https://github.com/NixOS/nixpkgs/commit/5d26a56636dca0ee24f251bffc26e52a139d9aaa)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/17840402353
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- fluffychat
+- fluffychat-web
+- fluffychat-web.pubcache
+- fluffychat.debug
+- fluffychat.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- fluffychat
+- fluffychat-web
+- fluffychat-web.pubcache
+- fluffychat.debug
+- fluffychat.pubcache
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
