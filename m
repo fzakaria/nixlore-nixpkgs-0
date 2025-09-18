@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cue: run tests correctly
-Date: Thu, 18 Sep 2025 18:56:43 +0000
-Message-ID: <431906.c3309156472@nixpkgs.nixlore.dev>
-In-Reply-To: <431906@nixpkgs.nixlore.dev>
-References: <431906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: allow extraMakeFlags to have arguments with spaces
+Date: Thu, 18 Sep 2025 23:32:45 +0000
+Message-ID: <431961.c3310002679@nixpkgs.nixlore.dev>
+In-Reply-To: <431961@nixpkgs.nixlore.dev>
+References: <431961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431906#issuecomment-3309156472
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431961#issuecomment-3310002679
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5873
+Seems the switch to `__structuredAttrs` was done in https://github.com/NixOS/nixpkgs/commit/9f9b582c693a12971a927dc5e22207f377343dc6.
