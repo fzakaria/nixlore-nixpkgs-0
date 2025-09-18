@@ -1,57 +1,35 @@
-From: "lesbiannix" <lesbiannix@users.noreply.github.com>
+From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vagrant: 2.4.8 -> 2.4.9
-Date: Thu, 18 Sep 2025 20:23:39 +0000
-Message-ID: <444115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vagrant: 2.4.8 -> 2.4.9 Necessary for VirtualBox 7.2 compatibility.
+Date: Thu, 18 Sep 2025 20:23:40 +0000
+Message-ID: <444115.patch.d186f38598cd@nixpkgs.nixlore.dev>
+In-Reply-To: <444115@nixpkgs.nixlore.dev>
+References: <444115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444115/commits/d186f38598cd28e8a4cf0bb4fbf138bba4ee455d
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Necessary for VirtualBox 7.2 compatibility.
-
 Resolves NixOS#443778
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/va/vagrant/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444115
-base-commit: 2334ce3a39c89af1d9af482d6d5b1caf4a972a27
+diff --git a/pkgs/by-name/va/vagrant/package.nix b/pkgs/by-name/va/vagrant/package.nix
+index 5b8ef95f743c..34f66e1028af 100644
+--- a/pkgs/by-name/va/vagrant/package.nix
++++ b/pkgs/by-name/va/vagrant/package.nix
+@@ -16,9 +16,9 @@
+ let
+   # NOTE: bumping the version and updating the hash is insufficient;
+   # you must use bundix to generate a new gemset.nix in the Vagrant source.
+-  version = "2.4.8";
++  version = "2.4.9";
+   url = "https://github.com/hashicorp/vagrant/archive/v${version}.tar.gz";
+-  hash = "sha256-AVagvZKbVT4RWrCJdskhABTunRM9tBb5+jovYM/VF+0=";
++  hash = "sha256-xlL0YLY5yG9Q2L93Ag1pO/F8LOp+JdcgrvWyw+bZP/I";
+ 
+   ruby = ruby_3_4;
+ 
