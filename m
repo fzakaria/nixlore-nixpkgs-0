@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] metis: 5.1.0 -> 5.2.1 + cmake4 patch; gklib: init at 5.1.1-unstable-2025-07-15
-Date: Thu, 18 Sep 2025 21:00:24 +0000
-Message-ID: <444054.r3242094655@nixpkgs.nixlore.dev>
-In-Reply-To: <444054@nixpkgs.nixlore.dev>
-References: <444054@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_graalvm-ce:_24.0.2_=E2=86=92_25.0.0?=
+Date: Thu, 18 Sep 2025 21:02:01 +0000
+Message-ID: <444049.merged.1758229321@nixpkgs.nixlore.dev>
+In-Reply-To: <444049@nixpkgs.nixlore.dev>
+References: <444049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054#pullrequestreview-3242094655
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444049
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a generally good idea.
+Merged into master as dd70959219f2c069fd9269e1c3f8df9262e849e3.
