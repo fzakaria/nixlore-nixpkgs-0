@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] ci.eval.compare: extend the performance comparison script
-Date: Thu, 18 Sep 2025 13:32:56 +0000
-Message-ID: <443620.r3239783431@nixpkgs.nixlore.dev>
-In-Reply-To: <443620@nixpkgs.nixlore.dev>
-References: <443620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] fish: 4.0.6 -> 4.0.8
+Date: Thu, 18 Sep 2025 13:36:06 +0000
+Message-ID: <444024.c3307503166@nixpkgs.nixlore.dev>
+In-Reply-To: <444024@nixpkgs.nixlore.dev>
+References: <444024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443620#pullrequestreview-3239783431
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444024#issuecomment-3307503166
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Didn't actually test it, but I like it!
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+At some point maybe I'll be motivated to look into why plugins and integrations fail for me on darwin, but it's not necessarily indicative of a problem as hydra builds them fine.
