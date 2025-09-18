@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses.eclipse-platform: 4.36 -> 4.37
-Date: Thu, 18 Sep 2025 20:33:01 +0000
-Message-ID: <441932.merged.1758227581@nixpkgs.nixlore.dev>
-In-Reply-To: <441932@nixpkgs.nixlore.dev>
-References: <441932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 5.20.0 -> 5.20.1
+Date: Thu, 18 Sep 2025 21:09:31 +0000
+Message-ID: <441922.merged.1758229771@nixpkgs.nixlore.dev>
+In-Reply-To: <441922@nixpkgs.nixlore.dev>
+References: <441922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441932
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441922
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f73d4f0ad010966973bc81f51705cef63683c2f2.
+Merged into master as 4e11b7fa511d39c77617c38c4ea395a45dc7adff.
