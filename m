@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Fix $dev/.../source/arch for arm64 COMPAT_VDSO=y
-Date: Thu, 18 Sep 2025 16:16:25 +0000
-Message-ID: <444051.reopened.1758212185@nixpkgs.nixlore.dev>
-In-Reply-To: <444051@nixpkgs.nixlore.dev>
-References: <444051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contact: 1.3.17 -> 1.4.0
+Date: Thu, 18 Sep 2025 16:17:19 +0000
+Message-ID: <443958.c3308376192@nixpkgs.nixlore.dev>
+In-Reply-To: <443958@nixpkgs.nixlore.dev>
+References: <443958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444051
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443958#issuecomment-3308376192
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443958`
+Commit: `f661cdea71f9b69d3e6fe40f42812762b44909b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- contact
+- contact.dist
