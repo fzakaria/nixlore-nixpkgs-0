@@ -1,19 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] emanote: remove at 1.4.0.0
-Date: Thu, 18 Sep 2025 21:02:04 +0000
-Message-ID: <444083.r3242104634@nixpkgs.nixlore.dev>
-In-Reply-To: <444083@nixpkgs.nixlore.dev>
-References: <444083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.32.0 -> 1.33.0
+Date: Thu, 18 Sep 2025 21:03:28 +0000
+Message-ID: <444077.c3309719272@nixpkgs.nixlore.dev>
+In-Reply-To: <444077@nixpkgs.nixlore.dev>
+References: <444077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444083#pullrequestreview-3242104634
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444077#issuecomment-3309719272
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-No, thanks. Haven’t been using it for years.
-
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
