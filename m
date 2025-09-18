@@ -1,59 +1,83 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pkgs-lib/pythonVars: add support for imports and lib.mkRaw
-Date: Thu, 18 Sep 2025 16:10:42 +0000
-Message-ID: <444053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pkgs-lib/pythonVars: add support for `imports` and `lib.mkRaw`
+Date: Thu, 18 Sep 2025 16:10:43 +0000
+Message-ID: <444053.patch.b37cd2921dec@nixpkgs.nixlore.dev>
+In-Reply-To: <444053@nixpkgs.nixlore.dev>
+References: <444053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444053/commits/b37cd2921dec0fa310ca65226fefe0cfc75a2f15
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR extends `formats.pythonVars` with the possibility of providing raw python statements, as well as adding imports to the top of the generated file. This can be useful when generating settings files for more complex python apps that expects you to import utils to help set your settings, as well as things like making the python application fetch secrets from the environment or from files.
-
-Also added test + docs.
-
-## Things done
-
-Built the nixos manual with `nix build .#htmlDocs.nixosManual.x86_64-linux` to make sure it looks somewhat sane.
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. (`pkgs/pkgs-lib/test/formats.txt`, `nix build .#pkgs.tests.pkgs-lib.formats`)
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-  - [ ] NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/pkgs-lib/formats.nix | 39 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 37 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444053
-base-commit: 7d0addafb0fed1bec1767a586a2aa6202d70208d
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index acbc088e28e1..58eda45da319 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -988,6 +988,14 @@ optionalAttrs allowAliases aliases
+             };
+         in
+         attrsOf valueType;
++
++      lib = {
++        mkRaw = value: {
++          inherit value;
++          _type = "raw";
++        };
++      };
++
+       generate =
+         name: value:
+         pkgs.callPackage (
+@@ -1002,16 +1010,43 @@ optionalAttrs allowAliases aliases
+                 python3
+                 black
+               ];
+-              value = builtins.toJSON value;
++              imports = builtins.toJSON (value._imports or [ ]);
++              value = builtins.toJSON (removeAttrs value [ "_imports" ]);
+               pythonGen = ''
+                 import json
+                 import os
+ 
++                def recursive_repr(value: any) -> str:
++                    if type(value) is list:
++                        return '\n'.join([
++                            "[",
++                            *[recursive_repr(x) + "," for x in value],
++                            "]",
++                        ])
++                    elif type(value) is dict and value.get("_type") == "raw":
++                        return value.get("value")
++                    elif type(value) is dict:
++                        return '\n'.join([
++                            "{",
++                            *[f"'{k.replace('\''', '\\\''')}': {recursive_repr(v)}," for k, v in value.items()],
++                            "}",
++                        ])
++                    else:
++                        return repr(value)
++
++                with open(os.environ["importsPath"], "r") as f:
++                    imports = json.load(f)
++                    if imports is not None:
++                        for i in imports:
++                            print(f"import {i}")
++                        print()
++
+                 with open(os.environ["valuePath"], "r") as f:
+                     for key, value in json.load(f).items():
+-                        print(f"{key} = {repr(value)}")
++                        print(f"{key} = {recursive_repr(value)}")
+               '';
+               passAsFile = [
++                "imports"
+                 "value"
+                 "pythonGen"
+               ];
