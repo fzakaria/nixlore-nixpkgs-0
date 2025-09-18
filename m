@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uxn: 1.0-unstable-2025-08-09 -> 1.0-unstable-2025-09-07
-Date: Thu, 18 Sep 2025 00:03:19 +0000
-Message-ID: <443908.patch.972699b30614@nixpkgs.nixlore.dev>
-In-Reply-To: <443908@nixpkgs.nixlore.dev>
-References: <443908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uradvd: 0-unstable-2025-08-16 -> r26-1e64364d
+Date: Thu, 18 Sep 2025 00:03:57 +0000
+Message-ID: <443901.c3304900901@nixpkgs.nixlore.dev>
+In-Reply-To: <443901@nixpkgs.nixlore.dev>
+References: <443901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443908/commits/972699b30614ab93b0b9818f744f90e7006f0e98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443901#issuecomment-3304900901
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ux/uxn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ux/uxn/package.nix b/pkgs/by-name/ux/uxn/package.nix
-index 4438bbbe03e0..5d4a725e2ccb 100644
---- a/pkgs/by-name/ux/uxn/package.nix
-+++ b/pkgs/by-name/ux/uxn/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uxn";
--  version = "1.0-unstable-2025-08-09";
-+  version = "1.0-unstable-2025-09-07";
- 
-   src = fetchFromSourcehut {
-     owner = "~rabbits";
-     repo = "uxn";
--    rev = "b56cb3501b741410188b00ffcac9010cfbe1783c";
--    hash = "sha256-chw6+67JSlzelVhoQ7K1w7i61OnbmnEDyqDyaGAbflE=";
-+    rev = "f2e858273890abcffe7451b0566669e610036f49";
-+    hash = "sha256-wFc8D16R9HR9riaC67SpaLxWyqiMfj7i/neL2JCnINI=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443901`
+Commit: `43c299f4a98aba1ad2a3d23a51edc5c9168728ae`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uradvd
