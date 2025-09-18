@@ -1,15 +1,15 @@
 From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: remove canonical craft packages
-Date: Thu, 18 Sep 2025 10:31:44 +0000
-Message-ID: <443998.c3306715786@nixpkgs.nixlore.dev>
-In-Reply-To: <443998@nixpkgs.nixlore.dev>
-References: <443998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.catkin-pkg: 1.0.0 -> 1.1.0
+Date: Thu, 18 Sep 2025 10:33:59 +0000
+Message-ID: <443606.c3306727688@nixpkgs.nixlore.dev>
+In-Reply-To: <443606@nixpkgs.nixlore.dev>
+References: <443606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443998#issuecomment-3306715786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443606#issuecomment-3306727688
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meeting with other package maintainers later on, so will wait for their +1 before merging.
+See #443998
