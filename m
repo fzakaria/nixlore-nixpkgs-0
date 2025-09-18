@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python312Packages.mypy-boto3-chime-sdk-messaging: 1.40.17 -> 1.40.34
-Date: Thu, 18 Sep 2025 20:54:07 +0000
-Message-ID: <444126.patch.7983bbd97672@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] python312Packages.mypy-boto3-ec2: 1.40.33 -> 1.40.34
+Date: Thu, 18 Sep 2025 20:54:08 +0000
+Message-ID: <444126.patch.fe70c202a744@nixpkgs.nixlore.dev>
 In-Reply-To: <444126@nixpkgs.nixlore.dev>
 References: <444126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444126/commits/7983bbd976724e33f7ba683123b950af550e7f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444126/commits/fe70c202a74428ddcd4c62aa7609069fd1eb7759
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 475defc1710c..5dab256671c9 100644
+index 5dab256671c9..eb8db9cdd639 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -202,8 +202,8 @@ rec {
-       "sha256-gTxOeRYnpZDUi207vzeDL1FFVFhwTZjtLdLPAyHV+8M=";
+@@ -446,8 +446,8 @@ rec {
+       "sha256-jtkx0kbI7SB74U5uWyGdVhKMlsy/T82lz3P89k8LMPA=";
  
-   mypy-boto3-chime-sdk-messaging =
--    buildMypyBoto3Package "chime-sdk-messaging" "1.40.17"
--      "sha256-TfpYINO0LCU2IMQwDaMJkjWq2Fsrqv7w7w1KhCKWIyU=";
-+    buildMypyBoto3Package "chime-sdk-messaging" "1.40.34"
-+      "sha256-knAtab953lppnI8SioY6V3nMN6pt/l5p4XEsE3CpDGc=";
+   mypy-boto3-ec2 =
+-    buildMypyBoto3Package "ec2" "1.40.33"
+-      "sha256-sXJhr2TCURYpVvDn3JDjjFK9GcqVpCxdoxvvSIfXA8A=";
++    buildMypyBoto3Package "ec2" "1.40.34"
++      "sha256-TA9tus7Ue+rqXXYsk2rogEQQAa2Y+VWml6RscNx6Fgk=";
  
-   mypy-boto3-chime-sdk-voice =
-     buildMypyBoto3Package "chime-sdk-voice" "1.40.19"
+   mypy-boto3-ec2-instance-connect =
+     buildMypyBoto3Package "ec2-instance-connect" "1.40.20"
