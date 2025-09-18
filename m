@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knot-dns, xdp-tools: fix cross compilation
-Date: Thu, 18 Sep 2025 12:05:35 +0000
-Message-ID: <442827.c3307091088@nixpkgs.nixlore.dev>
-In-Reply-To: <442827@nixpkgs.nixlore.dev>
-References: <442827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-docviewer-app: 3.1.2 -> 3.1.3
+Date: Thu, 18 Sep 2025 14:07:30 +0000
+Message-ID: <442739.r3239990097@nixpkgs.nixlore.dev>
+In-Reply-To: <442739@nixpkgs.nixlore.dev>
+References: <442739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442827#issuecomment-3307091088
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442739#pullrequestreview-3239990097
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, [knot-dns upgrade](https://github.com/NixOS/nixpkgs/pull/444006) was faster, but I _think_ it will be independent of this fix.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442739`
+Commit: `632a1e990f89e23840d08fbe31203cda3dd6ba6c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lomiri.lomiri-docviewer-app
+- nixpkgs-manual
+
+---
+
+`.passthru.tests` passes, LGTM. `ChangeLog` file stopped getting updated by upstream, I'll open an issue about it.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
