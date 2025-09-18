@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "augustomelo" <augustomelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-09-02 -> 2025-09-17
-Date: Thu, 18 Sep 2025 20:25:14 +0000
-Message-ID: <443849.c3309578047@nixpkgs.nixlore.dev>
-In-Reply-To: <443849@nixpkgs.nixlore.dev>
-References: <443849@nixpkgs.nixlore.dev>
+Subject: Re: nixos/podman: Error: netavark: iptables: No such file or directory (os error 2)
+Date: Thu, 18 Sep 2025 20:27:31 +0000
+Message-ID: <443714.c3309588330@nixpkgs.nixlore.dev>
+In-Reply-To: <443714@nixpkgs.nixlore.dev>
+References: <443714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443849#issuecomment-3309578047
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443714#issuecomment-3309588330
+X-GitHub-Login: augustomelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443849`
-Commit: `71ba8137e6bec7a83e289e5e7cb22e9d632bcdbe`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+Created a PR NixOS/nixpkgs#444116 could you @SuperSandro2000 or @rphillips  approve it ?
