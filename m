@@ -1,17 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.0.12 -> 2.0.13
-Date: Thu, 18 Sep 2025 01:47:05 +0000
-Message-ID: <443928.r3236923673@nixpkgs.nixlore.dev>
-In-Reply-To: <443928@nixpkgs.nixlore.dev>
-References: <443928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-wenkai-screen: add mono version
+Date: Thu, 18 Sep 2025 01:57:54 +0000
+Message-ID: <443663.rc2357283290@nixpkgs.nixlore.dev>
+In-Reply-To: <443663.rc2356948837@nixpkgs.nixlore.dev>
+References: <443663@nixpkgs.nixlore.dev> <443663.rc2356948837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443928#pullrequestreview-3236923673
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443663#discussion_r2357283290
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lx/lxgw-wenkai-screen/package.nix b/pkgs/by-name/lx/lxgw-wenkai-screen/package.nix
+> @@ -8,16 +8,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> +  ];
+>  
+>    dontUnpack = true;
+>  
+>    installPhase = ''
+>      runHook preInstall
+> -    install -Dm644 "$src" "$out/share/fonts/truetype/LXGWWenKaiScreen.ttf"
+> +    for ttf in $srcs; do
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Then we are at a higher risk of missing some newly added fonts in updates.
