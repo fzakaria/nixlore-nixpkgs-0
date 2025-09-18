@@ -1,27 +1,29 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] metis: 5.1.0 -> 5.2.1 + cmake4 patch; gklib: init at 5.1.1-unstable-2025-07-15
-Date: Thu, 18 Sep 2025 21:02:18 +0000
-Message-ID: <444054.rc2361192956@nixpkgs.nixlore.dev>
-In-Reply-To: <444054.rc2361185497@nixpkgs.nixlore.dev>
-References: <444054@nixpkgs.nixlore.dev> <444054.rc2361185497@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 21:02:23 +0000
+Message-ID: <444054.rc2361193091@nixpkgs.nixlore.dev>
+In-Reply-To: <444054.patch.725f147d8991@nixpkgs.nixlore.dev>
+References: <444054@nixpkgs.nixlore.dev> <444054.patch.725f147d8991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054#discussion_r2361192956
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054#discussion_r2361193091
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gk/gklib/package.nix b/pkgs/by-name/gk/gklib/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/by-name/pa/parmetis/package.nix b/pkgs/by-name/pa/parmetis/package.nix
+> @@ -3,31 +3,34 @@
 > [...]
-> +    (lib.cmakeBool "NO_X86" (!stdenv.hostPlatform.isx86_64))
-> +  ];
-> +
-> +  meta = {
-> +    description = "Library of various helper routines and frameworks used by many of the lab's software";
-> +    homepage = "https://github.com/KarypisLab/GKlib";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ natsukium ];
+>  
+>    configurePhase = ''
+>      runHook preConfigure
+>  
+> -    tar xf ${metis.src}
+> -    mv metis-* metis
+> -    make config metis_path=metis gklib_path=metis/GKlib prefix=$out
+> +    make config metis_path=${metis} gklib_path=${gklib} prefix=$out
 
-Yeah, #318147
+```suggestion
+    make config metis_path=${metis} gklib_path=${gklib} shared=${if stdenv.hostPlatform.isStatic then "0" else "1"} prefix=$out
+```
