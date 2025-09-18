@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushellPlugins.skim: 0.17.0 -> 0.19.0
-Date: Thu, 18 Sep 2025 17:56:48 +0000
-Message-ID: <444076.patch.5a6f866973de@nixpkgs.nixlore.dev>
-In-Reply-To: <444076@nixpkgs.nixlore.dev>
-References: <444076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hadolint: drop released patch
+Date: Thu, 18 Sep 2025 17:58:58 +0000
+Message-ID: <444071.r3241288575@nixpkgs.nixlore.dev>
+In-Reply-To: <444071@nixpkgs.nixlore.dev>
+References: <444071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444076/commits/5a6f866973ded385c3341fe0a7da4925a14ebe16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444071#pullrequestreview-3241288575
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/plugins/skim.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/shells/nushell/plugins/skim.nix b/pkgs/shells/nushell/plugins/skim.nix
-index 21ce29969134..cf6ad165372b 100644
---- a/pkgs/shells/nushell/plugins/skim.nix
-+++ b/pkgs/shells/nushell/plugins/skim.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_skim";
--  version = "0.17.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "idanarye";
-     repo = "nu_plugin_skim";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2ZrN+0qdz7fgBS9KPogUIemkzO+uJdAvSOEBkfl7MI4=";
-+    hash = "sha256-7yG1/HdapH/Jf6I/cw/1dCjVSwqMPd7XMAK9tG7IqRg=";
-   };
- 
--  cargoHash = "sha256-8oAfnZ+uIckoj3QXb8ypJw/kC2VnMWRMl/oOoRkbtok=";
-+  cargoHash = "sha256-FqB4EaHQYSOyT1Oda1FHSbmL4Wrza/9m3nkI01GowUE=";
- 
-   nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
- 
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
