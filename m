@@ -1,15 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "jjramsey" <jjramsey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.pysam: 0.22.1-unstable-2024-10-30 -> 0.23.3
-Date: Thu, 18 Sep 2025 11:31:28 +0000
-Message-ID: <438849.c3306957415@nixpkgs.nixlore.dev>
-In-Reply-To: <438849@nixpkgs.nixlore.dev>
-References: <438849@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_wayfire_0.9.0_=E2=86=92_0.10.0?=
+Date: Thu, 18 Sep 2025 14:21:12 +0000
+Message-ID: <439031.c3307738979@nixpkgs.nixlore.dev>
+In-Reply-To: <439031@nixpkgs.nixlore.dev>
+References: <439031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438849#issuecomment-3306957415
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439031#issuecomment-3307738979
+X-GitHub-Login: jjramsey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thunze any ideas what more can we do to get this and https://github.com/NixOS/nixpkgs/pull/438016 merged?
+Any updates on this? And do you think Wayfire can be updated before the 25.11 release?
