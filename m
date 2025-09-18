@@ -1,77 +1,59 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libloot: fix custom yaml-cpp build
-Date: Thu, 18 Sep 2025 16:10:17 +0000
-Message-ID: <444052.patch.17d05fce8557@nixpkgs.nixlore.dev>
-In-Reply-To: <444052@nixpkgs.nixlore.dev>
-References: <444052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pkgs-lib/pythonVars: add support for imports and lib.mkRaw
+Date: Thu, 18 Sep 2025 16:10:42 +0000
+Message-ID: <444053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444052/commits/17d05fce8557f2e61a4914e6e33d4f85575bb3d2
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444053
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libloot/package.nix | 20 ++++++++------------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+This PR extends `formats.pythonVars` with the possibility of providing raw python statements, as well as adding imports to the top of the generated file. This can be useful when generating settings files for more complex python apps that expects you to import utils to help set your settings, as well as things like making the python application fetch secrets from the environment or from files.
 
-diff --git a/pkgs/by-name/li/libloot/package.nix b/pkgs/by-name/li/libloot/package.nix
-index 898b59d43b1f..31e68c17dd7c 100644
---- a/pkgs/by-name/li/libloot/package.nix
-+++ b/pkgs/by-name/li/libloot/package.nix
-@@ -19,7 +19,6 @@
-   icu,
-   spdlog,
-   tbb_2022,
--  yaml-cpp,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -72,7 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (spdlog.override { fmt = fmt_11; })
-     tbb_2022
- 
--    finalAttrs.passthru.yaml-cpp # has merge-key support
-     finalAttrs.passthru.libloadorder
-     finalAttrs.passthru.esplugin
-     finalAttrs.passthru.loot-condition-interpreter
-@@ -83,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "LIBLOADORDER_LIBRARIES" "loadorder_ffi")
-     (lib.cmakeFeature "LCI_LIBRARIES" "loot_condition_interpreter_ffi")
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_TESTING-PLUGINS" "../testing-plugins")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_YAML-CPP" "${finalAttrs.passthru.yaml-cpp-src}")
-     (lib.cmakeBool "LIBLOOT_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-     (lib.cmakeBool "LIBLOOT_INSTALL_DOCS" withDocs)
-   ];
-@@ -116,6 +115,13 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-3Aa98EwqpuGA3YlsRF8luWzXVEFO/rs6JXisXdLyIK4=";
-     };
- 
-+    yaml-cpp-src = fetchFromGitHub {
-+      owner = "loot";
-+      repo = "yaml-cpp";
-+      tag = "0.8.0+merge-key-support.2";
-+      hash = "sha256-whYorebrLiDeO75LC2SMUX/8OD528BR0+DEgnJxxpoQ=";
-+    };
-+
-     buildRustFFIPackage =
-       args:
-       rustPlatform.buildRustPackage (
-@@ -185,16 +191,6 @@ stdenv.mkDerivation (finalAttrs: {
-       lang = "c";
-       header = "loot_condition_interpreter.h";
-     };
--
--    yaml-cpp = yaml-cpp.overrideAttrs rec {
--      version = "0.8.0+merge-key-support.2";
--      src = fetchFromGitHub {
--        owner = "loot";
--        repo = "yaml-cpp";
--        tag = version;
--        hash = "sha256-whYorebrLiDeO75LC2SMUX/8OD528BR0+DEgnJxxpoQ=";
--      };
--    };
-   };
- 
-   meta = {
+Also added test + docs.
+
+## Things done
+
+Built the nixos manual with `nix build .#htmlDocs.nixosManual.x86_64-linux` to make sure it looks somewhat sane.
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. (`pkgs/pkgs-lib/test/formats.txt`, `nix build .#pkgs.tests.pkgs-lib.formats`)
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+  - [ ] NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444053
+base-commit: 7d0addafb0fed1bec1767a586a2aa6202d70208d
