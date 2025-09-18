@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] throne: init at 1.0.8-unstable-2025-10-29 (renamed from nekoray); nixos/throne: rename from nekoray
-Date: Wed, 17 Sep 2025 17:06:02 +0000
-Message-ID: <430949.c3303872362@nixpkgs.nixlore.dev>
-In-Reply-To: <430949@nixpkgs.nixlore.dev>
-References: <430949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-fiddle: 0.36.5-unstable-2025-07-17 -> 0.37.2
+Date: Thu, 18 Sep 2025 21:07:45 +0000
+Message-ID: <430704.merged.1758229665@nixpkgs.nixlore.dev>
+In-Reply-To: <430704@nixpkgs.nixlore.dev>
+References: <430704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430949#issuecomment-3303872362
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430704
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No committer has reviewed it yet unfortunately
+Merged into master as 1bab037cf1d76b93985f79c2da0814092e1adf54.
