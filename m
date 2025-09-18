@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tangara-companion: 0.4.3 -> 0.5.0
-Date: Thu, 18 Sep 2025 08:39:36 +0000
-Message-ID: <443979.patch.09b176b85603@nixpkgs.nixlore.dev>
-In-Reply-To: <443979@nixpkgs.nixlore.dev>
-References: <443979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pfetch: 1.9.2 -> 1.9.3
+Date: Thu, 18 Sep 2025 08:40:47 +0000
+Message-ID: <443973.c3306282433@nixpkgs.nixlore.dev>
+In-Reply-To: <443973@nixpkgs.nixlore.dev>
+References: <443973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443979/commits/09b176b85603f4655e634d79f39d17d37ca14730
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443973#issuecomment-3306282433
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tangara-companion/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ta/tangara-companion/package.nix b/pkgs/by-name/ta/tangara-companion/package.nix
-index 7ba3843d2c17..8ab84283a3d7 100644
---- a/pkgs/by-name/ta/tangara-companion/package.nix
-+++ b/pkgs/by-name/ta/tangara-companion/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tangara-companion";
--  version = "0.4.3";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "haileys";
-     repo = "tangara-companion";
-     tag = "v${version}";
--    hash = "sha256-pTE+xlXWIOOt1oiKosnbXTCLYoAqP3CfXA283a//Ds0=";
-+    hash = "sha256-7uTcTAQy5ozIeXfSZ2SbeepFnZJtWBsWIfnezTnUgtM=";
-   };
- 
--  cargoHash = "sha256-C7Q3Oo/aBBH6pW1zSFQ2nD07+wu8uXfRSwNif2pVlW0=";
-+  cargoHash = "sha256-lvd9M81j69qFWWD8BZyAU7pisnw8EnU3pTvugoRAqnY=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+```console
+$ nix run github:nixos/nixpkgs/pull/443973/merge#pfetch
+  \\  \\ //     rithvij@iron
+ ==\\__\\/ //   os     NixOS 25.11 (Xantusia)
+   //   \\//    host   Inspiron 7570
+==//     //==   kernel 6.16.7
+ //\\___//      uptime 5h 54m
+// /\\  \\==    pkgs   2658
+  // \\  \\     memory 9716M / 15734M
+```
