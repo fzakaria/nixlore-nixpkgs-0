@@ -1,27 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lampghost: init at 0.3.1
-Date: Wed, 17 Sep 2025 21:53:31 +0000
-Message-ID: <439591.rc2356869749@nixpkgs.nixlore.dev>
-In-Reply-To: <439591.patch.17a544d22035@nixpkgs.nixlore.dev>
-References: <439591@nixpkgs.nixlore.dev> <439591.patch.17a544d22035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libax25: new src target and enforce strictDeps
+Date: Thu, 18 Sep 2025 02:35:09 +0000
+Message-ID: <439888.c3305193610@nixpkgs.nixlore.dev>
+In-Reply-To: <439888@nixpkgs.nixlore.dev>
+References: <439888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439591#discussion_r2356869749
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439888#issuecomment-3305193610
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lampghost/package.nix b/pkgs/by-name/la/lampghost/package.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +    npmHooks.npmConfigHook
-> +    copyDesktopItems
-> +    # Ensure pkg-config in strict deps setups finds webkit2gtk-4.1.pc
-> +    webkitgtk_4_1
-> +    gtk4
-> +    libsoup_3
-> +    gtk3
-> +    glib-networking
+## `nixpkgs-review` result
 
-They seem to belong in buildInputs.Having both GTK4 and GTK3 added at the same time looks a bit odd.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439888`
+Commit: `ff3cd2bce1ab1645f34e8ea3995f6d2e040a3e95`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ax25-apps
+- ax25-tools
+- ax25ms
+- libax25
+- pat
+- xastir
