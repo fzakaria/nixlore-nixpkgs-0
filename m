@@ -1,17 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.4.1 -> 0.5.3
-Date: Thu, 18 Sep 2025 12:43:57 +0000
-Message-ID: <443972.r3239445996@nixpkgs.nixlore.dev>
-In-Reply-To: <443972@nixpkgs.nixlore.dev>
-References: <443972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chhoto-url: 6.3.1 -> 6.3.2
+Date: Thu, 18 Sep 2025 12:44:33 +0000
+Message-ID: <444014.merged.1758199473@nixpkgs.nixlore.dev>
+In-Reply-To: <444014@nixpkgs.nixlore.dev>
+References: <444014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443972#pullrequestreview-3239445996
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444014
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
+Merged into master as 722eba67909b9544584bcebe771200bb02a921b2.
