@@ -1,47 +1,15 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocmPackages.rocm-device-libs: cmake 4 compat by applying upstream commit
-Date: Thu, 18 Sep 2025 04:48:22 +0000
-Message-ID: <443947.patch.d0a72884bb84@nixpkgs.nixlore.dev>
-In-Reply-To: <443947@nixpkgs.nixlore.dev>
-References: <443947@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_22?= =?utf-8?q?.0.0-unstable-2025-09-07_->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Thu, 18 Sep 2025 05:15:29 +0000
+Message-ID: <443833.merged.1758172529@nixpkgs.nixlore.dev>
+In-Reply-To: <443833@nixpkgs.nixlore.dev>
+References: <443833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443947/commits/d0a72884bb848a37725850c3a883a06c47136be8
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443833
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SET CMP0053 OLD is no longer supported in cmake 4, applied upstream patch
----
- .../rocm-modules/6/rocm-device-libs/default.nix        | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/rocm-modules/6/rocm-device-libs/default.nix b/pkgs/development/rocm-modules/6/rocm-device-libs/default.nix
-index 748b53914e7b..9bdc8d186533 100644
---- a/pkgs/development/rocm-modules/6/rocm-device-libs/default.nix
-+++ b/pkgs/development/rocm-modules/6/rocm-device-libs/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   cmake,
-   ninja,
-   libxml2,
-@@ -30,7 +31,14 @@ stdenv.mkDerivation {
-     cd amd/device-libs
-   '';
- 
--  patches = [ ./cmake.patch ];
-+  patches = [
-+    ./cmake.patch
-+    (fetchpatch {
-+      name = "cmake-4-compat-dont-set-cmp0053.patch";
-+      url = "https://github.com/ROCm/llvm-project/commit/a18cc4c7cb51f94182b6018c7c73acde1b8ebddb.patch";
-+      hash = "sha256-LNT7srxd4gXDAJ6lSsJXKnRQKSepkAbHeRNH+eZYIFk=";
-+    })
-+  ];
- 
-   nativeBuildInputs = [
-     cmake
+Merged into release-25.05 as 836026207f4c1b482a0a75949e1818fc9e54ec87.
