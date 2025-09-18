@@ -1,19 +1,19 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.dashy: init
-Date: Thu, 18 Sep 2025 09:35:26 +0000
-Message-ID: <443896.c3306486177@nixpkgs.nixlore.dev>
-In-Reply-To: <443896@nixpkgs.nixlore.dev>
-References: <443896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-kadmin-rs: fix build against krb5 v1.22
+Date: Thu, 18 Sep 2025 09:36:54 +0000
+Message-ID: <443983.r3238458341@nixpkgs.nixlore.dev>
+In-Reply-To: <443983@nixpkgs.nixlore.dev>
+References: <443983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443896#issuecomment-3306486177
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443983#pullrequestreview-3238458341
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think for the custom settings we could check the content of `<dashy.url>/conf.yml` and compare it to the settings. Here is the dirty draft of the implementation: https://github.com/TheRealGramdalf/nixpkgs/compare/dashy-ui-test...pedorich-n:dashy-ui-test-with-custom.
+Approved.
 
-I also changed from `yq-go` to `formats.yaml` because I was getting some weird 2 vs 4 spaces indentation issues.
+Nice, I was trying to figure out what was going on myself
 
-Do you think it's worth adding another test in this PR?
+Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>
