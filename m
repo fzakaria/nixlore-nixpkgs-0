@@ -1,13 +1,13 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: remove reference to clang
-Date: Thu, 18 Sep 2025 15:25:42 +0000
-Message-ID: <444023.c3308118024@nixpkgs.nixlore.dev>
-In-Reply-To: <444023@nixpkgs.nixlore.dev>
-References: <444023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.247 -> 2.255
+Date: Thu, 18 Sep 2025 15:30:32 +0000
+Message-ID: <444031.c3308142315@nixpkgs.nixlore.dev>
+In-Reply-To: <444031@nixpkgs.nixlore.dev>
+References: <444031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444023#issuecomment-3308118024
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444031#issuecomment-3308142315
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 444023 --package clickhouse-lts --package clickhouse-lts.tests --package clickhouse.tests --package clickhouse`
-Commit: `c7476eee9d89f2ca4791e7aa925fd0c13235ec4f`
+Command: `nixpkgs-review pr 444031`
+Commit: `0b98fed67a7c4a5a881667c6a81676ec518cce90`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 1 package built:
 
-- clickhouse
-- clickhouse-lts
-- clickhouse-lts.tests.base
-- clickhouse-lts.tests.kafka
-- clickhouse-lts.tests.keeper
-- clickhouse-lts.tests.s3
-- clickhouse.tests.base
-- clickhouse.tests.kafka
-- clickhouse.tests.keeper
-- clickhouse.tests.s3
+- ed-odyssey-materials-helper
