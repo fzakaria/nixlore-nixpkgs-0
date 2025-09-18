@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitra: 4.9.0 -> 4.10.0
-Date: Thu, 18 Sep 2025 22:22:13 +0000
-Message-ID: <443736.r3242252189@nixpkgs.nixlore.dev>
-In-Reply-To: <443736@nixpkgs.nixlore.dev>
-References: <443736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vscjava.vscode-gradle: 3.16.2024111106 -> 3.17.0
+Date: Thu, 18 Sep 2025 22:23:05 +0000
+Message-ID: <443721.r3242253388@nixpkgs.nixlore.dev>
+In-Reply-To: <443721@nixpkgs.nixlore.dev>
+References: <443721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443736#pullrequestreview-3242252189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443721#pullrequestreview-3242253388
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
