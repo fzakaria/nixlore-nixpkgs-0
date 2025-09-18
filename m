@@ -1,20 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-translation-layer: 0-unstable-2025-08-06 -> 0-unstable-2025-09-14
-Date: Thu, 18 Sep 2025 09:31:13 +0000
-Message-ID: <442288.c3306472210@nixpkgs.nixlore.dev>
-In-Reply-To: <442288@nixpkgs.nixlore.dev>
-References: <442288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: 30.0.14 -> 30.0.15, 31.0.8 -> 31.0.9
+Date: Thu, 18 Sep 2025 11:05:41 +0000
+Message-ID: <442416.c3306846612@nixpkgs.nixlore.dev>
+In-Reply-To: <442416@nixpkgs.nixlore.dev>
+References: <442416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442288#issuecomment-3306472210
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442416#issuecomment-3306846612
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> art/compiler/utils/arm/assembler_arm_vixl.h:34:10: fatal error: aarch32/macro-assembler-aarch32.h: No such file or directory
-> art/compiler/utils/arm64/assembler_arm64.h:37:10: fatal error: aarch64/disasm-aarch64.h: No such file or directory
-> ```
-
-we would need to package https://github.com/Linaro/vixl
+hi @fgaz could we have this one merged?
