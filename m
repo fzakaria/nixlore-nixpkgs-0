@@ -1,28 +1,21 @@
-From: "lesbiannix" <lesbiannix@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/top-level: fix cutoffPackages without initialRamdisk
-Date: Thu, 18 Sep 2025 22:05:14 +0000
-Message-ID: <444133.c3309856790@nixpkgs.nixlore.dev>
-In-Reply-To: <444133@nixpkgs.nixlore.dev>
-References: <444133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove MGlolenstine
+Date: Thu, 18 Sep 2025 22:09:26 +0000
+Message-ID: <444145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444133#issuecomment-3309856790
-X-GitHub-Login: lesbiannix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444145
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Inactive on nixpkgs since April, despite 5 PRs requesting their review.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/tree/99b4fe0118ad739cbd4f9d60d76c020317908135/maintainers#losing-maintainer-status)
 
-Command: `nixpkgs-review pr 444133`
-Commit: `313fa9dc99b2839cfee4dd2bcc6ce3e621466901`
+@MGlolenstine: if you'd like to stay involved, please respond to this PR within a week.
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+GitHub: https://github.com/NixOS/nixpkgs/pull/444145
+base-commit: 963c59e0dd75758c82b5ec7919150fe063445b38
