@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/murmur: Set ProtectSystem to `strict`
-Date: Thu, 18 Sep 2025 04:53:43 +0000
-Message-ID: <442008.c3305423135@nixpkgs.nixlore.dev>
-In-Reply-To: <442008@nixpkgs.nixlore.dev>
-References: <442008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cereal: cereal_1_3_0 -> cereal_1_3_2
+Date: Thu, 18 Sep 2025 05:40:34 +0000
+Message-ID: <441569.merged.1758174034@nixpkgs.nixlore.dev>
+In-Reply-To: <441569@nixpkgs.nixlore.dev>
+References: <441569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442008#issuecomment-3305423135
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441569
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems tests can't be triggered by pinging ofborg anymore. Did it change?
+Merged into staging as 1a3e0fcf9d91ffbb9a3de378521ad1afaf5b896e.
