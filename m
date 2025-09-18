@@ -1,43 +1,43 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.llvmlite: 0.45.0rc1 -> 0.45.0
-Date: Thu, 18 Sep 2025 23:42:03 +0000
-Message-ID: <444165.patch.423762ff1230@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.numba: 0.62.0rc1 -> 0.62.0
+Date: Thu, 18 Sep 2025 23:42:04 +0000
+Message-ID: <444165.patch.3a12614ab8c2@nixpkgs.nixlore.dev>
 In-Reply-To: <444165@nixpkgs.nixlore.dev>
 References: <444165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444165/commits/423762ff1230d7d88fe44751da0e4be4d6e3b75f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444165/commits/3a12614ab8c21f1f52af92c8c3d0ae22359db7e7
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/numba/llvmlite/compare/v0.45.0rc1...v0.45.0
+Diff: https://github.com/numba/numba/compare/0.62.0rc1...0.62.0
 
-Changelog: https://github.com/numba/llvmlite/blob/v0.45.0/CHANGE_LOG
+Changelog: https://numba.readthedocs.io/en/stable/release/0.62.0-notes.html
 ---
- pkgs/development/python-modules/llvmlite/default.nix | 4 ++--
+ pkgs/development/python-modules/numba/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llvmlite/default.nix b/pkgs/development/python-modules/llvmlite/default.nix
-index b81f40392fa3..18a36351c067 100644
---- a/pkgs/development/python-modules/llvmlite/default.nix
-+++ b/pkgs/development/python-modules/llvmlite/default.nix
-@@ -26,7 +26,7 @@ in
- 
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index 94159ab88b79..21320a651c2e 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -33,7 +33,7 @@ let
+   cudatoolkit = cudaPackages.cuda_nvcc;
+ in
  buildPythonPackage rec {
-   pname = "llvmlite";
--  version = "0.45.0rc1";
-+  version = "0.45.0";
+-  version = "0.62.0rc1";
++  version = "0.62.0";
+   pname = "numba";
    pyproject = true;
  
-   disabled = isPyPy || pythonAtLeast "3.14";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "numba";
-     repo = "llvmlite";
-     tag = "v${version}";
--    hash = "sha256-wMTNtUuslCjopyfF6FAtfJAR0zuWjL8N8G16UKiplN0=";
-+    hash = "sha256-xONYpDGsx6lhbAjAqwFx5Vo3PxeFsblhZxkxTSjMWOE=";
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${src.tag})"/' $out/numba/_version.py
+     '';
+-    hash = "sha256-YnozYetRsrCl5+UvK4y1QQykUqSMshi9vcv/K5A0dts=";
++    hash = "sha256-y/mvmzMwTHc/tWg4WFqFJOThbFiIF71OHLvtztkT+hE=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
