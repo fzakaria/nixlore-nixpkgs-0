@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tangara-companion: 0.4.3 -> 0.5.0
-Date: Thu, 18 Sep 2025 22:42:17 +0000
-Message-ID: <443979.merged.1758235337@nixpkgs.nixlore.dev>
-In-Reply-To: <443979@nixpkgs.nixlore.dev>
-References: <443979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-plugin-docs: 0.22.0 -> 0.23.0
+Date: Thu, 18 Sep 2025 22:42:34 +0000
+Message-ID: <443948.r3242282128@nixpkgs.nixlore.dev>
+In-Reply-To: <443948@nixpkgs.nixlore.dev>
+References: <443948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443948#pullrequestreview-3242282128
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e570c67d628bc406079dc3dcefc32ab0902c1921.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
