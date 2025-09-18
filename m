@@ -1,25 +1,172 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport 25.05] teleport_18: init at 18.1.1; teleport_16: 16.5.13 -> 16.5.15; teleport_17: 17.5.4 -> 17.7.3; teleport_18: 18.1.1 -> 18.2.0
-Date: Thu, 18 Sep 2025 13:05:11 +0000
-Message-ID: <441311.c3307347361@nixpkgs.nixlore.dev>
-In-Reply-To: <441311@nixpkgs.nixlore.dev>
-References: <441311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: replace `systemd` with `systemdLibs`
+Date: Thu, 18 Sep 2025 13:09:25 +0000
+Message-ID: <441286.c3307367714@nixpkgs.nixlore.dev>
+In-Reply-To: <441286@nixpkgs.nixlore.dev>
+References: <441286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441311#issuecomment-3307347361
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441286#issuecomment-3307367714
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We definitely don't _try_ to break it, but it's impossible to test all combinations. Here's the tracking issue for seeing if we can do better. 
+## `nixpkgs-review` result
 
-- https://github.com/NixOS/nixpkgs/issues/404946 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-There are some cases where breaking it is good. See this comment on that issue.
+Command: `nixpkgs-review pr 441286`
+Commit: `f6dd7779836f5c9329ec248cdc1cddf839e31271`
 
-- https://github.com/NixOS/nixpkgs/issues/404946#issuecomment-3224060807
+---
+### `x86_64-linux`
 
-In this case, we need something like @wolfgangwalther's PR to make `lib.makeOverridable` propagate `.override` to solve this case, or implement a specific fix for these `by-name` packages.
+  :x: 2 packages failed to build:
 
-- https://github.com/NixOS/nixpkgs/pull/441853
+- authentik
+- ddm
+
+  :white_check_mark: 141 packages built:
+
+- affine
+- affine-bin
+- antares
+- antimatter-dimensions
+- anytype
+- appium-inspector
+- aws-azure-login
+- bilibili
+- bitwarden-desktop
+- bitwarden-directory-connector
+- blockbench
+- breitbandmessung
+- bruno
+- bs-manager
+- camunda-modeler
+- caprine
+- chatd
+- cherry-studio
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- deltachat-desktop
+- drawio
+- drawio-headless
+- electron (electron_37)
+- electron-fiddle
+- electron_35
+- electron_36
+- element-desktop
+- ente-desktop
+- equibop
+- fast-cli (nodePackages.fast-cli)
+- fcast-receiver
+- feishin
+- figma-linux
+- flaci
+- flaresolverr
+- folo
+- freetube
+- gdlauncher-carbon
+- gfn-electron
+- gitify
+- goofcord
+- google-chat-linux
+- google-lighthouse
+- gotenberg
+- gotenberg.hyphen
+- grafana-kiosk
+- gridtracker2
+- headset
+- heroic
+- heroic-unwrapped
+- html2pdf
+- httptoolkit
+- itch
+- ivpn-ui
+- jitsi-meet-electron
+- joplin-desktop
+- kando
+- koodo-reader
+- kopia-ui
+- kuro
+- legcord
+- logseq
+- lx-music-desktop
+- marktext
+- mattermost-desktop
+- mermaid-cli
+- mermaid-filter
+- morgen
+- mqtt-explorer
+- netron
+- nix-tour
+- nodePackages_latest.fast-cli
+- obsidian
+- openfortivpn-webview
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- penpot-desktop
+- percollate
+- pocket-casts
+- podman-desktop
+- pritunl-client
+- proton-pass
+- protonmail-desktop
+- puppeteer-cli
+- python312Packages.mkdocs-drawio-exporter
+- python312Packages.mkdocs-drawio-exporter.dist
+- python313Packages.mkdocs-drawio-exporter
+- python313Packages.mkdocs-drawio-exporter.dist
+- r2modman
+- redisinsight
+- revolt-desktop
+- ride
+- rstudio
+- rstudioWrapper
+- selendroid
+- selenium-server-standalone
+- sharedown
+- shogihome
+- sieve-editor-gui
+- signal-desktop
+- single-file-cli
+- sitespeed-io
+- siyuan
+- slacky
+- splayer
+- standardnotes
+- stretchly
+- super-productivity
+- teams-for-linux
+- terra-station
+- tetrio-desktop
+- thedesk
+- threema-desktop
+- trilium-desktop
+- uhk-agent
+- uhk-udev-rules
+- uivonim
+- undetected-chromedriver
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vesktop
+- vhs
+- voicevox
+- vrcx
+- vscode-extensions.yzane.markdown-pdf
+- wayback
+- webcord
+- webcord-vencord
+- webtorrent_desktop
+- whalebird
+- whatsapp-electron
+- yandex-music
+- youtube-music
+- ytdownloader
+- ytmdesktop
+- zap-chip-gui
+- zepp-simulator
+- zulip
