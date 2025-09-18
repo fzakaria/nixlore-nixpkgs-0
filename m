@@ -1,19 +1,17 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/murmur: Set ProtectSystem to `strict`
-Date: Thu, 18 Sep 2025 16:46:36 +0000
-Message-ID: <442008.r3240933915@nixpkgs.nixlore.dev>
-In-Reply-To: <442008@nixpkgs.nixlore.dev>
-References: <442008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses.eclipse-platform: 4.36 -> 4.37
+Date: Thu, 18 Sep 2025 18:20:48 +0000
+Message-ID: <441932.c3308971132@nixpkgs.nixlore.dev>
+In-Reply-To: <441932@nixpkgs.nixlore.dev>
+References: <441932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442008#pullrequestreview-3240933915
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441932#issuecomment-3308971132
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This has been working fine for me all week; I'm ready to merge.
 
-Deployed this to my server and it still works. Diff looks good as well. :+1:
-
-Reviewed-by: tnias <tnias@users.noreply.github.com>
+cc @pbsds @kirillrdy
