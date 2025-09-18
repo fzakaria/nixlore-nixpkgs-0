@@ -1,38 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkchromecast: 2022-10-31 -> 0.3.8.1-unstable-2025-06-01, to by-name, clean-up
-Date: Wed, 17 Sep 2025 23:11:53 +0000
-Message-ID: <439377.rc2356975272@nixpkgs.nixlore.dev>
-In-Reply-To: <439377.patch.417307d0539c@nixpkgs.nixlore.dev>
-References: <439377@nixpkgs.nixlore.dev> <439377.patch.417307d0539c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: use Markers systemd unit property
+Date: Thu, 18 Sep 2025 01:24:39 +0000
+Message-ID: <439222.c3305056937@nixpkgs.nixlore.dev>
+In-Reply-To: <439222@nixpkgs.nixlore.dev>
+References: <439222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439377#discussion_r2356975272
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439222#issuecomment-3305056937
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mk/mkchromecast/package.nix b/pkgs/by-name/mk/mkchromecast/package.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +    python3Packages.psutil
-> +    python3Packages.mutagen
-> +    python3Packages.flask
-> +    python3Packages.netifaces
-> +    python3Packages.requests
-> +  ]
-> +  ++ lib.optionals enablePyqt [ python3Packages.pyqt5 ]
-> +  ++ lib.optionals enableSonos [ python3Packages.soco ];
-
-```suggestion
-  dependencies = with python3Packages; [
-    pychromecast
-    psutil
-    mutagen
-    flask
-    netifaces
-    requests
-  ]
-  ++ lib.optionals enablePyqt [ python3Packages.pyqt5 ]
-  ++ lib.optionals enableSonos [ python3Packages.soco ];
-```
+From the perspective of switch-to-configuration, we could do the equivalent of `systemctl show -p ExecStop` (of which it seems like there are a few (I'm seeing `ExecStop`, `ExecStopEx`, `ExecStopPost`, `ExecStopPostEx`, `ExecStopPre` from systemctl tab-completion on 257.8). If none are set, we could make the service restart instead of stop and start.
