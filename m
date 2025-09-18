@@ -1,23 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: documentation: General advice on handling package name conflicts
-Date: Thu, 18 Sep 2025 20:23:14 +0000
-Message-ID: <443984.c3309568253@nixpkgs.nixlore.dev>
-In-Reply-To: <443984@nixpkgs.nixlore.dev>
-References: <443984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] metis: 5.1.0 -> 5.2.1 + cmake4 patch; gklib: init at 5.1.1-unstable-2025-07-15
+Date: Thu, 18 Sep 2025 20:24:57 +0000
+Message-ID: <444054.rc2361086960@nixpkgs.nixlore.dev>
+In-Reply-To: <444054.rc2361016821@nixpkgs.nixlore.dev>
+References: <444054@nixpkgs.nixlore.dev> <444054.rc2361016821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443984#issuecomment-3309568253
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054#discussion_r2361086960
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a good question. 
-For the linked case, perhaps we could use `vesta-viewer`, `vesta-crystal`  or another similarly descriptive name?
+> diff --git a/pkgs/by-name/me/metis/package.nix b/pkgs/by-name/me/metis/package.nix
+> @@ -1,28 +1,50 @@
+> [...]
+> +  buildInputs = [ gklib ] ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp;
+> +
+> +  preConfigure = ''
+> +    make config
+> +  '';
+> +
+> +  cmakeFlags = [
+> +    (lib.cmakeFeature "GKLIB_PATH" "${gklib}")
 
-I'm also curious if there is a documented way to handle these naming conventions.
-
-Some examples I found, each with a different pattern:
-
-- [star and s-tar](https://search.nixos.org/packages?channel=unstable&query=star)
-- [amber, amber-secret, amber-lang and google-amber](https://search.nixos.org/packages?channel=unstable&query=amber)
+I think we don't need GKLIB_PATH if gcc/cmake can find the headers/libraries via NIX_CFLAGS_COMPILE/NIX_LDFLAGS
