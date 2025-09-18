@@ -1,22 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
-Date: Thu, 18 Sep 2025 18:09:15 +0000
-Message-ID: <440410.r3241335167@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 18:11:43 +0000
+Message-ID: <440410.c3308914376@nixpkgs.nixlore.dev>
 In-Reply-To: <440410@nixpkgs.nixlore.dev>
 References: <440410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#pullrequestreview-3241335167
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3308914376
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 256 commits from the `haskell-updates` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `haskell-updates` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/haskell-updates HEAD)
-  git rebase --onto c90d266b5d6feda0f0c6929e21c6d39566bf0a46 9379fa4d21bd07663e0d0863056a255b83eb386d
-  git push --force-with-lease
-  ```
+> For example, we may not immediately notice that 9.6.7 can't bootstrap 9.10.4 when 9.6.3 can.
+
+Should this really happen, and before we can figure out better bootstrap paths via GHC 9.8.4 or so, we can always go back and revert this commit.
+
+Targeted staging now, let's do it!
