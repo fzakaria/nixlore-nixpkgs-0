@@ -1,35 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: documentation: General advice on handling package name conflicts
-Date: Thu, 18 Sep 2025 09:04:41 +0000
-Message-ID: <443984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netbird: update path to desktop icon
+Date: Thu, 18 Sep 2025 09:07:03 +0000
+Message-ID: <443956.r3238343446@nixpkgs.nixlore.dev>
+In-Reply-To: <443956@nixpkgs.nixlore.dev>
+References: <443956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443984
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443956#pullrequestreview-3238343446
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally when two unrelated softwares have the same name by coincidence, how to name their packages respectively? There does not seem to be a clear documentation on this.
+Approved.
 
-I encountered this at https://github.com/NixOS/nixpkgs/pull/389345#issuecomment-3091505635.
-
----
-
-Seems that this issue has effectively become a tracking issue for naming conflicts, so I am adding the tracking label.
-
-Packages with naming conflicts:
-
-- `celeste` (dropped in #562439) `celestegame`
-- `chatgpt-cli` `kardolus-chatgpt-cli`
-- `github-copilot-cli` https://github.com/NixOS/nixpkgs/issues/455655#issuecomment-3447838202
-- `lux` `lux-cli`
-- `vesta` `vesta-viewer`
-
-Unmerged packages with naming conflicts:
-
-- `bonsai` `bonsai-tui` #590588
-- `nexus` `matrix-nexus` #589765
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/443984
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
