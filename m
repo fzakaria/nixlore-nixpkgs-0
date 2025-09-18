@@ -1,22 +1,20 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] metis: 5.1.0 -> 5.2.1 + cmake4 patch; gklib: init at 5.1.1-unstable-2025-07-15
-Date: Thu, 18 Sep 2025 19:04:44 +0000
-Message-ID: <444054.c3309192505@nixpkgs.nixlore.dev>
-In-Reply-To: <444054@nixpkgs.nixlore.dev>
-References: <444054@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_graalvm-ce:_24.0.2_=E2=86=92_25.0.0?=
+Date: Thu, 18 Sep 2025 19:21:42 +0000
+Message-ID: <444049.c3309271908@nixpkgs.nixlore.dev>
+In-Reply-To: <444049@nixpkgs.nixlore.dev>
+References: <444049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054#issuecomment-3309192505
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444049#issuecomment-3309271908
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @liberodark did you OOM? I'm partway into a run with far less failures
+It looks like `graalvm-ce-musl` 24 does not build for `aarch64-linux`. I made PR #444088 to fix that build (disable a test of a `native-image` feature that is not supported on `aarch64-linux`) and I have cherry-picked that fix onto a rebased version of this branch and force-pushed once again.
 
-Hi,
+At this point we are down to two issues (hopefully):
 
-Yes, I'm sure it's a problem on my end.
-Sorry, I'm in the middle of configuring a new builder for heavier loads.
-
-Best Regards
+* `mvnd` build failure, see Issue #444069 
+* possible out-of-memory build features that might have just been an issue with my VM used for nixpkgs-review.
