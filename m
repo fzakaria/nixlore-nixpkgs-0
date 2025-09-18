@@ -1,21 +1,57 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kbd: 2.8.0-unstable-2025-08-12 -> 2.9.0
-Date: Thu, 18 Sep 2025 10:20:38 +0000
-Message-ID: <443881.r3238659139@nixpkgs.nixlore.dev>
-In-Reply-To: <443881@nixpkgs.nixlore.dev>
-References: <443881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages_latest.rr-zen_workaround: fix build
+Date: Thu, 18 Sep 2025 10:23:54 +0000
+Message-ID: <443995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443881#pullrequestreview-3238659139
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443995
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Upstream has already merged this fix, but there's no release yet.
 
-Okay, checked kbd. `kbd` itself builds just fine, and the upstream commits after the unstable version picked here are mostly just build system and test changes, nothing that should really affect the actual behavior of the package.
+/cc @symphorien and https://github.com/rr-debugger/rr/issues/4004
 
-There were clang-related changes, but `pkgsLLVM.kbd` fails on some very early dependency, so testing that is not viable. Similarly, some audio webrtc thingy fails on the way to VM tests, so testing that isn't super viable either. I guess reading code will have to suffice here.
+## Things done
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443995
+base-commit: 10a275e22017a6c9bf3a38dbdcf504daa36f51c7
