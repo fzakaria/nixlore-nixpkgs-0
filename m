@@ -1,35 +1,30 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] sofa: patch to allow metis > 5.1
-Date: Thu, 18 Sep 2025 16:15:18 +0000
-Message-ID: <444054.patch.14ee50fdf0a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] metis: add qbisi to maintainers
+Date: Thu, 18 Sep 2025 16:15:19 +0000
+Message-ID: <444054.patch.7f8cf3a9557f@nixpkgs.nixlore.dev>
 In-Reply-To: <444054@nixpkgs.nixlore.dev>
 References: <444054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054/commits/14ee50fdf0a493252241872221ccfc34dbfe4400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054/commits/7f8cf3a9557f08b266f13495259dea3439a4a757
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/sofa/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/me/metis/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/so/sofa/package.nix b/pkgs/by-name/so/sofa/package.nix
-index 6d41ecdcb378..276ca9f8e779 100644
---- a/pkgs/by-name/so/sofa/package.nix
-+++ b/pkgs/by-name/so/sofa/package.nix
-@@ -40,6 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/sofa-framework/sofa/commit/700b6cdd94fe24a51b2a7014fb0fc83e6abe1fbc.patch";
-       hash = "sha256-czc1u03USQt18d7cMPmXYguBhSb5JOJLplPvoixp+3w=";
-     })
-+    (fetchpatch {
-+      # Compat with metis > 5.1
-+      name = "sofamatrix-allow-newer-metis-versions.patch";
-+      url = "https://github.com/sofa-framework/sofa/commit/f1a45da7c77776ea9559b1958576b0187a8b9958.patch";
-+      hash = "sha256-YPMBKG1Ju5XON14CmSYNqljpqEbFRvI5SgKwOnxs7+I=";
-+    })
-   ];
- 
-   propagatedNativeBuildInputs = [
+diff --git a/pkgs/by-name/me/metis/package.nix b/pkgs/by-name/me/metis/package.nix
+index 9e744a05669e..22f1e51e273d 100644
+--- a/pkgs/by-name/me/metis/package.nix
++++ b/pkgs/by-name/me/metis/package.nix
+@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Serial graph partitioning and fill-reducing matrix ordering";
+     homepage = "https://github.com/KarypisLab/METIS";
+     license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ qbisi ];
+     platforms = lib.platforms.all;
+   };
+ })
