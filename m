@@ -1,85 +1,74 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "pietruszka123" <pietruszka123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencv: invalidate Nix store paths used in version_string.inc
-Date: Thu, 18 Sep 2025 20:46:45 +0000
-Message-ID: <444123.patch.a1180e40d32e@nixpkgs.nixlore.dev>
-In-Reply-To: <444123@nixpkgs.nixlore.dev>
-References: <444123@nixpkgs.nixlore.dev>
+Subject: Build failure: alvr
+Date: Thu, 18 Sep 2025 20:47:52 +0000
+Message-ID: <444124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444123/commits/a1180e40d32e45924680af7043cd429c5676bb60
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444124
+X-GitHub-Login: pietruszka123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
----
- ...s.cmake-invalidate-Nix-store-paths-b.patch | 34 +++++++++++++++++++
- pkgs/development/libraries/opencv/4.x.nix     |  6 +---
- 2 files changed, 35 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/libraries/opencv/0001-cmake-OpenCVUtils.cmake-invalidate-Nix-store-paths-b.patch
+### Nixpkgs version
 
-diff --git a/pkgs/development/libraries/opencv/0001-cmake-OpenCVUtils.cmake-invalidate-Nix-store-paths-b.patch b/pkgs/development/libraries/opencv/0001-cmake-OpenCVUtils.cmake-invalidate-Nix-store-paths-b.patch
-new file mode 100644
-index 000000000000..03f912cef39a
---- /dev/null
-+++ b/pkgs/development/libraries/opencv/0001-cmake-OpenCVUtils.cmake-invalidate-Nix-store-paths-b.patch
-@@ -0,0 +1,34 @@
-+From fcc689e1887bcbeb9d1c4441266a63ea2114ae9f Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Thu, 18 Sep 2025 13:15:43 -0700
-+Subject: [PATCH] cmake/OpenCVUtils.cmake: invalidate Nix store paths before
-+ including in version_string.inc
-+
-+Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
-+---
-+ cmake/OpenCVUtils.cmake | 9 +++++++++
-+ 1 file changed, 9 insertions(+)
-+
-+diff --git a/cmake/OpenCVUtils.cmake b/cmake/OpenCVUtils.cmake
-+index 5886f4f3cb..9f3a3a74e9 100644
-+--- a/cmake/OpenCVUtils.cmake
-++++ b/cmake/OpenCVUtils.cmake
-+@@ -956,6 +956,15 @@ function(ocv_output_status msg)
-+     message(WARNING "String to be inserted to version_string.inc has an unexpected line break: '${msg}'")
-+     string(REPLACE "\n" "\\n" msg "${msg}")
-+   endif()
-++  # The hash portion of Nix store paths are 32 characters long. Replace them with an invalid hash to avoid bloating
-++  # the runtime closure by includnig references to the compiler and other build tools.
-++  # https://fzakaria.com/2025/03/28/what-s-in-a-nix-store-path
-++  # NOTE: This assumes the name of the Nix store is always /nix/store.
-++  # NOTE: The regex [a-z0-9] is larger than Nix's base32, but it simplifies things.
-++  # NOTE: This assumes all Nix store paths have additional characters after the hash.
-++  # NOTE: CMake doesn't support fixed-length matching. See:
-++  # https://cmake.org/cmake/help/latest/command/string.html#regex-specification
-++  string(REGEX REPLACE "/nix/store/[a-z0-9]+-" "/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-" msg "${msg}")
-+   set(OPENCV_BUILD_INFO_STR "${OPENCV_BUILD_INFO_STR}\"${msg}\\n\"\n" CACHE INTERNAL "")
-+ endfunction()
-+ 
-+-- 
-+2.48.1
-+
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index 26a49c1ae1af..8c169864bab2 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -298,6 +298,7 @@ effectiveStdenv.mkDerivation {
-   # Ensures that we use the system OpenEXR rather than the vendored copy of the source included with OpenCV.
-   patches = [
-     ./cmake-don-t-use-OpenCVFindOpenEXR.patch
-+    ./0001-cmake-OpenCVUtils.cmake-invalidate-Nix-store-paths-b.patch
-   ]
-   ++ optionals enableCuda [
-     ./cuda_opt_flow.patch
-@@ -321,11 +322,6 @@ effectiveStdenv.mkDerivation {
-       ${installExtraFiles wechat_qrcode}
-     '');
- 
--  postConfigure = ''
--    [ -e modules/core/version_string.inc ]
--    echo '"(build info elided)"' > modules/core/version_string.inc
--  '';
--
-   buildInputs = [
-     boost
-     gflags
+- Unstable (25.11)
+
+### Steps to reproduce
+
+adding alvr to environment.systemPackages
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: linking with `/nix/store/95k9rsn1zsw1yvir8mj824ldhf90i4qw-gcc-wrapper-14.3.0/bin/cc` failed: exit status: 1
+  |
+  = note:  "/nix/store/95k9rsn1zsw1yvir8mj824ldhf90i4qw-gcc-wrapper-14.3.0/bin/cc" "-Wl,--version-script=/build/rustcrU1big/list" "-Wl,--no-undefined-version" "-m64" "/>
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: /nix/store/c43ry7z24x3jhnjlj4gpay8a4g2p3x1h-binutils-2.44/bin/ld: cannot find -lgmp: No such file or directory
+          collect2: error: ld returned 1 exit status
+```
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.47, NixOS, 25.11 (Xantusia), 25.11.20250913.c23193b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/lvwgkdy9nrki8qcrdsqnpfrk7562m1dc-source`
+
+### Notify maintainers
+
+---
+@LuNeder 
+@jopejoe1
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/444124
