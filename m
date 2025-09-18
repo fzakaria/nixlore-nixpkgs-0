@@ -1,60 +1,99 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "griffi-gh" <prasol258@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] garage-webui: init at 1.1.0
-Date: Thu, 18 Sep 2025 22:29:18 +0000
-Message-ID: <444147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] garage-webui: init at 1.1.0
+Date: Thu, 18 Sep 2025 22:29:19 +0000
+Message-ID: <444147.patch.13568e4c6477@nixpkgs.nixlore.dev>
+In-Reply-To: <444147@nixpkgs.nixlore.dev>
+References: <444147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444147/commits/13568e4c6477caa5faa35b957f90aa92d242a177
 X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the `garage-webui` package
-
-https://github.com/khairul169/garage-webui
-> A simple admin web UI for [Garage](https://garagehq.deuxfleurs.fr/), a self-hosted, S3-compatible, distributed object storage service.
-
-I plan to follow this up by a NixOS module
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ga/garage-webui/package.nix | 74 ++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/ga/garage-webui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444147
-base-commit: 5cd1199f75d0c72cd0acbfdd8260e634520e760e
+diff --git a/pkgs/by-name/ga/garage-webui/package.nix b/pkgs/by-name/ga/garage-webui/package.nix
+new file mode 100644
+index 000000000000..ab70c5406b93
+--- /dev/null
++++ b/pkgs/by-name/ga/garage-webui/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildGoModule,
++  nodejs,
++  pnpm_9,
++  nix-update-script,
++}:
++let
++  pnpm = pnpm_9;
++in
++buildGoModule (finalAttrs: {
++  pname = "garage-webui";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "khairul169";
++    repo = "garage-webui";
++    tag = finalAttrs.version;
++    hash = "sha256-bqUAhZBSQkWZ1QsgPslEUDwt8NOg25Os0NGlPoyjPL4=";
++  };
++
++  frontend = stdenv.mkDerivation (finalAttrs': {
++    pname = "${finalAttrs.pname}-frontend";
++    inherit (finalAttrs) version src;
++
++    nativeBuildInputs = [
++      nodejs
++      pnpm.configHook
++    ];
++
++    pnpmDeps = pnpm.fetchDeps {
++      inherit (finalAttrs') pname version src;
++      fetcherVersion = 2;
++      hash = "sha256-8eQhR/fuDFNL8W529Ev7piCaseVaFahgZJQk3AJA3ng=";
++    };
++
++    buildPhase = ''
++      runHook preBuild
++      pnpm run build
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      cp -r dist $out/
++      runHook postInstall
++    '';
++  });
++
++  preBuild = ''
++    cp -r ${finalAttrs.frontend} ./ui/dist
++  '';
++
++  modRoot = "./backend";
++  tags = [ "prod" ];
++  env.CGO_ENABLED = 0;
++  vendorHash = "sha256-7z6r6w/SbBlYYHMxm11xFl/QEYZc2KebnOJZRgYRUYk=";
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Simple admin web UI for Garage";
++    homepage = "https://github.com/khairul169/garage-webui";
++    changelog = "https://github.com/khairul169/garage-webui/releases/tag/${finalAttrs.version}";
++    mainProgram = "garage-webui";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ griffi-gh ];
++  };
++})
