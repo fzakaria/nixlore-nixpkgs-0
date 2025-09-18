@@ -1,17 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: 2.31.1 -> 2.31.2
-Date: Thu, 18 Sep 2025 20:15:39 +0000
-Message-ID: <444079.r3241929284@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 20:19:12 +0000
+Message-ID: <444079.merged.1758226752@nixpkgs.nixlore.dev>
 In-Reply-To: <444079@nixpkgs.nixlore.dev>
 References: <444079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444079#pullrequestreview-3241929284
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444079
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xokdvium <xokdvium@users.noreply.github.com>
+Merged into master as 4998b6c35a8b6277dbbe86ff6247735980588ac2.
