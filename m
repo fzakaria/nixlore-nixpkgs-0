@@ -1,60 +1,17 @@
-From: "AyushmaanAggarwal" <AyushmaanAggarwal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_nss=5Flatest_115.1_=E2=86=92_116?=
-Date: Thu, 18 Sep 2025 22:12:40 +0000
-Message-ID: <444146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tree-sitter-markdown: 0.5.0 -> 0.5.1
+Date: Thu, 18 Sep 2025 22:13:01 +0000
+Message-ID: <444135.r3242239719@nixpkgs.nixlore.dev>
+In-Reply-To: <444135@nixpkgs.nixlore.dev>
+References: <444135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444146
-X-GitHub-Login: AyushmaanAggarwal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444135#pullrequestreview-3242239719
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.11)
-
-### Package name
-
-nss
-
-### Upstream version
-
-116
-
-### Nixpkgs version
-
-115.1
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-The stable and master branches have already been updated to 116, but the unstable branch is still stuck at 115.1. This causes firefox-beta 144 to fail building in nixos-unstable.
-
-### Notify maintainers
-
-@mweinelt @ajs124
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/444146
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
