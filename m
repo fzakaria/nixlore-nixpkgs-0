@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pythonqwt: 0.14.5 -> 0.14.6
-Date: Thu, 18 Sep 2025 18:35:00 +0000
-Message-ID: <444086.patch.72bea47fa43d@nixpkgs.nixlore.dev>
-In-Reply-To: <444086@nixpkgs.nixlore.dev>
-References: <444086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluffychat: 2.0.0 -> 2.1.1
+Date: Thu, 18 Sep 2025 18:35:23 +0000
+Message-ID: <444085.rc2360677442@nixpkgs.nixlore.dev>
+In-Reply-To: <444085.patch.c8f9551e41e2@nixpkgs.nixlore.dev>
+References: <444085@nixpkgs.nixlore.dev> <444085.patch.c8f9551e41e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444086/commits/72bea47fa43dee34d87a22144c51e80c6eb8a0b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444085#discussion_r2360677442
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pythonqwt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
+> @@ -84,6 +89,13 @@ flutter332.buildFlutterApplication (
+>        })
+>      ];
+>  
+> +    preBuild = ''
 
-diff --git a/pkgs/development/python-modules/pythonqwt/default.nix b/pkgs/development/python-modules/pythonqwt/default.nix
-index 992d667b32bb..ebc7969b5c48 100644
---- a/pkgs/development/python-modules/pythonqwt/default.nix
-+++ b/pkgs/development/python-modules/pythonqwt/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "pythonqwt";
--  version = "0.14.5";
-+  version = "0.14.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PlotPyStack";
-     repo = "PythonQwt";
-     tag = "v${version}";
--    hash = "sha256-VNeW5LOL/CM/RUrC5TUj6FnVlhmXaPRYjGPz8b01Tew=";
-+    hash = "sha256-D7iZ/737x+f63clnH41S8DtmBXDMf01A04UBKsHTJwA=";
-   };
- 
-   build-system = [
+1. This doesn't work, seems that it gets blown away when build starts?
+2. [`CMakeLists.txt`](https://github.com/flutter-webrtc/flutter-webrtc/blob/main/third_party/CMakeLists.txt) checks for the existence of this zip and downloads it if it's not there.
+3. Then it extracts it.
+
+I'm not sure how to get around this, maybe I need to patch the CMakeLists.txt to reference the file elsewhere?
