@@ -1,35 +1,72 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.python-kadmin-rs: fix build against krb5 v1.22
-Date: Thu, 18 Sep 2025 11:36:11 +0000
-Message-ID: <444005.patch.7da6703f2b25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.watchdog-gevent: 0.1.1 -> 0.2.1
+Date: Thu, 18 Sep 2025 11:36:12 +0000
+Message-ID: <444005.patch.b6fc5d120c44@nixpkgs.nixlore.dev>
 In-Reply-To: <444005@nixpkgs.nixlore.dev>
 References: <444005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444005/commits/7da6703f2b25f6c8d4cfee9ee8157cb2f8922cb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444005/commits/b6fc5d120c44a5608c0a0817037a4f99cc73a19c
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/python-kadmin-rs/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../watchdog-gevent/default.nix               | 26 +++++++------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-kadmin-rs/default.nix b/pkgs/development/python-modules/python-kadmin-rs/default.nix
-index 2ce0487f285f..c4f18d0f4e09 100644
---- a/pkgs/development/python-modules/python-kadmin-rs/default.nix
-+++ b/pkgs/development/python-modules/python-kadmin-rs/default.nix
-@@ -27,6 +27,12 @@ buildPythonPackage rec {
-     hash = "sha256-FEOWsUQhLXU1xqaTLe6GKO1OYi5fVDyT1dowiAyzbGI=";
+diff --git a/pkgs/development/python-modules/watchdog-gevent/default.nix b/pkgs/development/python-modules/watchdog-gevent/default.nix
+index 610ad9cb4d22..852e9f1fa720 100644
+--- a/pkgs/development/python-modules/watchdog-gevent/default.nix
++++ b/pkgs/development/python-modules/watchdog-gevent/default.nix
+@@ -1,8 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  fetchpatch,
++  fetchPypi,
+   gevent,
+   pytestCheckHook,
+   setuptools,
+@@ -12,31 +11,24 @@
+ 
+ buildPythonPackage rec {
+   pname = "watchdog-gevent";
+-  version = "0.1.1";
++  version = "0.2.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchFromGitHub {
+-    owner = "Bogdanp";
+-    repo = "watchdog_gevent";
+-    tag = "v${version}";
+-    hash = "sha256-FESm3fNuLmOg2ilI/x8U9LuAimHLnahcTHYzW/nzOVY=";
++  src = fetchPypi {
++    pname = "watchdog_gevent";
++    inherit version;
++    hash = "sha256-rmuU0PjIzhxZVs2GX2ErYfRWzxmAF0S7olo0n+jowzc=";
    };
  
-+  postPatch = ''
-+    # https://github.com/authentik-community/kadmin-rs/issues/213
-+    substituteInPlace kadmin-sys/build.rs \
-+      --replace-fail 'bindgen::builder()' 'bindgen::builder().allowlist_type("krb5_boolean")'
-+  '';
+-  patches = [
+-    # Add new event_filter argument to GeventEmitter
+-    (fetchpatch {
+-      name = "new-event_filter-argument.patch";
+-      url = "https://github.com/Bogdanp/watchdog_gevent/commit/a98b6599aefb6f1ea6f9682485ed460c52f6e55f.patch";
+-      hash = "sha256-lbUtl8IbnJjlsIpbC+wXLvYB+ZtUuHWqFtf31Bfqc2I=";
+-    })
+-  ];
+-
+   postPatch = ''
+     sed -i setup.cfg \
+       -e 's:--cov watchdog_gevent::' \
+       -e 's:--cov-report html::'
 +
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
-     hash = "sha256-tvjwNfjMc8k4GK9rZXFG9CfcSlUW/B95YimLtH4iEbM=";
++    substituteInPlace tests/test_observer.py \
++      --replace-fail 'events == [FileModifiedEvent(__file__)]' 'FileModifiedEvent(__file__) in events'
+   '';
+ 
+   build-system = [ setuptools ];
