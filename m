@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebuff: 1.0.451 -> 1.0.473
-Date: Sat, 13 Sep 2025 22:16:26 +0000
-Message-ID: <433890.merged.1757801786@nixpkgs.nixlore.dev>
-In-Reply-To: <433890@nixpkgs.nixlore.dev>
-References: <433890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gophertube: init at 2.8.0
+Date: Thu, 18 Sep 2025 10:00:12 +0000
+Message-ID: <433755.c3306593104@nixpkgs.nixlore.dev>
+In-Reply-To: <433755@nixpkgs.nixlore.dev>
+References: <433755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433890
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433755#issuecomment-3306593104
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc2ead0a726d07cf044a9f307b8095210dc48015.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/116
