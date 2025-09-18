@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [Backport release-25.05] ci.eval.compare: extend the performance comparison script
-Date: Thu, 18 Sep 2025 16:08:07 +0000
-Message-ID: <444030.c3308332231@nixpkgs.nixlore.dev>
-In-Reply-To: <444030@nixpkgs.nixlore.dev>
-References: <444030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytsurf: init at 3.1.8
+Date: Thu, 18 Sep 2025 16:08:54 +0000
+Message-ID: <443934.rc2360096237@nixpkgs.nixlore.dev>
+In-Reply-To: <443934.rc2359631567@nixpkgs.nixlore.dev>
+References: <443934@nixpkgs.nixlore.dev> <443934.rc2359631567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444030#issuecomment-3308332231
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443934#discussion_r2360096237
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per https://github.com/NixOS/nixpkgs/pull/444044, I dropped that commit from this backport.
+> diff --git a/pkgs/by-name/yt/ytsurf/package.nix b/pkgs/by-name/yt/ytsurf/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    ffmpeg
+> +    mpv
+> +    chafa
+> +    curl
+> +    jq
+> +    xh
+> +    fzf
+> +  ];
+
+These are the dependencies that have to be in `PATH` at runtime tho.
