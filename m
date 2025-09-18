@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-network-connectivity: 2.9.0 -> 2.10.0
-Date: Thu, 18 Sep 2025 10:14:58 +0000
-Message-ID: <443994.patch.9be57b10b533@nixpkgs.nixlore.dev>
-In-Reply-To: <443994@nixpkgs.nixlore.dev>
-References: <443994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kbd: 2.8.0-unstable-2025-08-12 -> 2.9.0
+Date: Thu, 18 Sep 2025 10:20:38 +0000
+Message-ID: <443881.r3238659139@nixpkgs.nixlore.dev>
+In-Reply-To: <443881@nixpkgs.nixlore.dev>
+References: <443881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443994/commits/9be57b10b53365ea2e977cd9dae1bdc1631c02c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443881#pullrequestreview-3238659139
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-network-connectivity/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix b/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-index 99fb2881ff76..ee8d07c264bb 100644
---- a/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-network-connectivity/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-network-connectivity";
--  version = "2.9.0";
-+  version = "2.10.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "google_cloud_network_connectivity";
--    hash = "sha256-oIB9RPDCs90QBuujdkbM6QIi9NEj6ray6Nkp5MyDHrU=";
-+    hash = "sha256-wbznAUjwh57xuvuLWOrk1eXvxuDE+wWh6Cx3oQI8dqE=";
-   };
- 
-   build-system = [ setuptools ];
+Okay, checked kbd. `kbd` itself builds just fine, and the upstream commits after the unstable version picked here are mostly just build system and test changes, nothing that should really affect the actual behavior of the package.
+
+There were clang-related changes, but `pkgsLLVM.kbd` fails on some very early dependency, so testing that is not viable. Similarly, some audio webrtc thingy fails on the way to VM tests, so testing that isn't super viable either. I guess reading code will have to suffice here.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
