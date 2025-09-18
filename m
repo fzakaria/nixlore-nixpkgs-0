@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: 0.19.0 -> 0.19.2
-Date: Thu, 18 Sep 2025 17:40:54 +0000
-Message-ID: <443196.merged.1758217254@nixpkgs.nixlore.dev>
-In-Reply-To: <443196@nixpkgs.nixlore.dev>
-References: <443196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kvazaar: enable doCheck
+Date: Thu, 18 Sep 2025 18:02:04 +0000
+Message-ID: <443186.c3308853542@nixpkgs.nixlore.dev>
+In-Reply-To: <443186@nixpkgs.nixlore.dev>
+References: <443186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443196
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443186#issuecomment-3308853542
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a23a8bdd4e28ec865153f102b357a99c25b8113c.
+Should realy get accesse to an aarch64 linux machine for testing agian now that my on is bricked
