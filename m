@@ -1,19 +1,22 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: avoid builtin libraries where possible
-Date: Thu, 18 Sep 2025 18:47:34 +0000
-Message-ID: <444063.c3309114722@nixpkgs.nixlore.dev>
-In-Reply-To: <444063@nixpkgs.nixlore.dev>
-References: <444063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluffychat: 2.0.0 -> 2.1.1
+Date: Thu, 18 Sep 2025 18:52:54 +0000
+Message-ID: <444085.rc2360742866@nixpkgs.nixlore.dev>
+In-Reply-To: <444085.rc2360677442@nixpkgs.nixlore.dev>
+References: <444085@nixpkgs.nixlore.dev> <444085.rc2360677442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444063#issuecomment-3309114722
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444085#discussion_r2360742866
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit worried about:
+> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
+> @@ -84,6 +89,13 @@ flutter332.buildFlutterApplication (
+>        })
+>      ];
+>  
+> +    preBuild = ''
 
-> System-provided icu4c or harfbuzz cause known issues for GDExtension
-
-I'm not sure if this is going to be a practical problem with how things are linked in nixpkgs.  Maybe I'll try to make a test for it.
+please use customSourceBuilders
