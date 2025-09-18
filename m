@@ -1,85 +1,96 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.logassert: remove package
-Date: Thu, 18 Sep 2025 10:31:09 +0000
-Message-ID: <443998.patch.f50d14d41dbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.pydantic-yaml: remove package
+Date: Thu, 18 Sep 2025 10:31:10 +0000
+Message-ID: <443998.patch.806139d05dae@nixpkgs.nixlore.dev>
 In-Reply-To: <443998@nixpkgs.nixlore.dev>
 References: <443998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443998/commits/f50d14d41dbbfd75988b71eeab8be1658e05626a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443998/commits/806139d05daeeb55c1059642a1afb5eb50dfa23e
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/logassert/default.nix      | 46 -------------------
+ .../python-modules/pydantic-yaml/default.nix  | 57 -------------------
  pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 48 deletions(-)
- delete mode 100644 pkgs/development/python-modules/logassert/default.nix
+ 2 files changed, 59 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pydantic-yaml/default.nix
 
-diff --git a/pkgs/development/python-modules/logassert/default.nix b/pkgs/development/python-modules/logassert/default.nix
+diff --git a/pkgs/development/python-modules/pydantic-yaml/default.nix b/pkgs/development/python-modules/pydantic-yaml/default.nix
 deleted file mode 100644
-index 780b3cdbfc9f..000000000000
---- a/pkgs/development/python-modules/logassert/default.nix
+index 1f92908e4ee3..000000000000
+--- a/pkgs/development/python-modules/pydantic-yaml/default.nix
 +++ /dev/null
-@@ -1,46 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  setuptools,
+-  pydantic,
+-  ruamel-yaml,
+-  typing-extensions,
+-  setuptools-scm,
+-  pytest-mock,
 -  pytestCheckHook,
--  flake8,
--  structlog,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "logassert";
--  version = "8.6";
+-  pname = "pydantic-yaml";
+-  version = "1.6.0";
 -
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "facundobatista";
--    repo = "logassert";
--    tag = version;
--    hash = "sha256-dkBsR4FmiKjHzZc74Mt2cAffO7ZuIRnLOpFx60e9+so=";
+-    owner = "NowanIlfideme";
+-    repo = "pydantic-yaml";
+-    tag = "v${version}";
+-    hash = "sha256-n5QWVHgYAg+Ad7Iv6CBSRQcl8lv4ZtcFMiC2ZHyi414=";
 -  };
 -
--  build-system = [ setuptools ];
+-  postPatch = ''
+-    substituteInPlace src/pydantic_yaml/version.py \
+-      --replace-fail "0.0.0" "${version}"
+-  '';
 -
--  pythonImportsCheck = [ "logassert" ];
+-  build-system = [ setuptools-scm ];
+-
+-  dependencies = [
+-    pydantic
+-    ruamel-yaml
+-    typing-extensions
+-  ];
+-
+-  pythonImportsCheck = [ "pydantic_yaml" ];
 -
 -  nativeCheckInputs = [
--    flake8
+-    pytest-mock
 -    pytestCheckHook
--    structlog
 -  ];
 -
 -  meta = {
--    description = "Simple Log Assertion mechanism for Python unittests";
--    homepage = "https://github.com/facundobatista/logassert";
--    changelog = "https://github.com/facundobatista/logassert/releases/tag/${src.tag}";
--    license = lib.licenses.lgpl3Only;
+-    description = "Small helper library that adds some YAML capabilities to pydantic";
+-    homepage = "https://github.com/NowanIlfideme/pydantic-yaml";
+-    changelog = "https://github.com/NowanIlfideme/pydantic-yaml/releases/tag/${src.tag}";
+-    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [
 -      adhityaravi
 -      bepri
 -      dstathis
 -    ];
--    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f2b42b983a2..091886be25bf 100644
+index 091886be25bf..cc8fac1e4cc6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8738,8 +8738,6 @@ self: super: with self; {
+@@ -12801,8 +12801,6 @@ self: super: with self; {
  
-   log-symbols = callPackage ../development/python-modules/log-symbols { };
+   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
  
--  logassert = callPackage ../development/python-modules/logassert { };
+-  pydantic-yaml = callPackage ../development/python-modules/pydantic-yaml { };
 -
-   logbook = callPackage ../development/python-modules/logbook { };
+   pydantic_1 = callPackage ../development/python-modules/pydantic/1.nix { };
  
-   logfury = callPackage ../development/python-modules/logfury { };
+   pydash = callPackage ../development/python-modules/pydash { };
