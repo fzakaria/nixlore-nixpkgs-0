@@ -1,60 +1,55 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/doc: add documentation for `formats.pythonVars`
-Date: Thu, 18 Sep 2025 16:10:45 +0000
-Message-ID: <444053.patch.b7cdcad8952f@nixpkgs.nixlore.dev>
-In-Reply-To: <444053@nixpkgs.nixlore.dev>
-References: <444053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] metis: 5.1.0 -> 5.2.1 + cmake4 patch; gklib: init at 5.1.1-unstable-2025-07-15
+Date: Thu, 18 Sep 2025 16:15:12 +0000
+Message-ID: <444054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444053/commits/b7cdcad8952fe19ea7da103c5c9384bde380c122
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444054
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/settings-options.section.md   | 31 +++++++++++++++++++
- 1 file changed, 31 insertions(+)
+Rebased @natsukium's stale PR #318147 and applied upstream patch for cmake 4 compat
 
-diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
-index 35973153b249..c46c9fac3606 100644
---- a/nixos/doc/manual/development/settings-options.section.md
-+++ b/nixos/doc/manual/development/settings-options.section.md
-@@ -358,6 +358,37 @@ have a predefined type and string generator already declared under
- 
-     :   Outputs the xml with header.
- 
-+`pkgs.formats.pythonVars` { }
-+
-+:   A function taking an empty attribute set (for future extensibility)
-+    and returning a set with python variable specific attributes `type`, `lib`, and
-+    `generate` as specified [below](#pkgs-formats-result).
-+
-+    The `lib` attribute contains functions to be used in settings, for
-+    generating special Python values:
-+
-+    `mkRaw pythonCode`
-+
-+    :   Outputs the given string as raw Python code
-+
-+    `_imports`
-+
-+    `_imports` is a special value you can set to specify additional modules to be
-+    imported on top of the file.
-+
-+    `Example usage:`
-+
-+    ```nix
-+      let
-+        format = pkgs.formats.pythonVars { };
-+      in {
-+        _imports = [ "re" ];
-+
-+        conditional = format.lib.mkRaw "1 if True else 2";
-+        function_result = format.lib.mkRaw "re.findall(r'\\bf[a-z]*', 'which foot or hand fell fastest')";
-+      }
-+    ```
-+
- `pkgs.formats.cdn` { }
- 
- :   A function taking an empty attribute set (for future extensibility)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444054
+base-commit: ba4780fb9c607533d3bcecb7c5a5717b425b4b07
