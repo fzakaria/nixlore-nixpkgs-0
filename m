@@ -1,96 +1,111 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.pydantic-yaml: remove package
-Date: Thu, 18 Sep 2025 10:31:10 +0000
-Message-ID: <443998.patch.806139d05dae@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.macaroonbakery: remove package
+Date: Thu, 18 Sep 2025 10:31:11 +0000
+Message-ID: <443998.patch.d9f51e1466af@nixpkgs.nixlore.dev>
 In-Reply-To: <443998@nixpkgs.nixlore.dev>
 References: <443998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443998/commits/806139d05daeeb55c1059642a1afb5eb50dfa23e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443998/commits/d9f51e1466afe6007cbf6705197b326e74fcd401
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydantic-yaml/default.nix  | 57 -------------------
+ .../python-modules/macaroonbakery/default.nix | 72 -------------------
  pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 59 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pydantic-yaml/default.nix
+ 2 files changed, 74 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/macaroonbakery/default.nix
 
-diff --git a/pkgs/development/python-modules/pydantic-yaml/default.nix b/pkgs/development/python-modules/pydantic-yaml/default.nix
+diff --git a/pkgs/development/python-modules/macaroonbakery/default.nix b/pkgs/development/python-modules/macaroonbakery/default.nix
 deleted file mode 100644
-index 1f92908e4ee3..000000000000
---- a/pkgs/development/python-modules/pydantic-yaml/default.nix
+index 085711ce1794..000000000000
+--- a/pkgs/development/python-modules/macaroonbakery/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
+@@ -1,72 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  pydantic,
--  ruamel-yaml,
--  typing-extensions,
--  setuptools-scm,
--  pytest-mock,
+-  nix-update-script,
+-  protobuf,
+-  pymacaroons,
+-  pynacl,
+-  pyrfc3339,
+-  requests,
+-  setuptools,
+-  httmock,
+-  fixtures,
 -  pytestCheckHook,
+-  mock,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pydantic-yaml";
--  version = "1.6.0";
+-  pname = "macaroonbakery";
+-  version = "1.3.4";
 -
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "NowanIlfideme";
--    repo = "pydantic-yaml";
--    tag = "v${version}";
--    hash = "sha256-n5QWVHgYAg+Ad7Iv6CBSRQcl8lv4ZtcFMiC2ZHyi414=";
+-    owner = "go-macaroon-bakery";
+-    repo = "py-macaroon-bakery";
+-    tag = version;
+-    hash = "sha256-NEhr8zkrHceeLbAyuUvc7U6dyQxkpkj0m5LlnBMafA0=";
 -  };
 -
+-  # fix version string
 -  postPatch = ''
--    substituteInPlace src/pydantic_yaml/version.py \
--      --replace-fail "0.0.0" "${version}"
+-    substituteInPlace setup.py \
+-      --replace-fail "VERSION = (1, 3, 3)" "VERSION = (1, 3, 4)"
 -  '';
 -
--  build-system = [ setuptools-scm ];
+-  build-system = [ setuptools ];
 -
 -  dependencies = [
--    pydantic
--    ruamel-yaml
--    typing-extensions
+-    protobuf
+-    pymacaroons
+-    pynacl
+-    pyrfc3339
+-    requests
 -  ];
 -
--  pythonImportsCheck = [ "pydantic_yaml" ];
+-  pythonRelaxDeps = true;
+-
+-  pythonImportsCheck = [ "macaroonbakery" ];
 -
 -  nativeCheckInputs = [
--    pytest-mock
+-    fixtures
+-    httmock
+-    mock
 -    pytestCheckHook
 -  ];
 -
+-  passthru.updateScript = nix-update-script { };
+-
 -  meta = {
--    description = "Small helper library that adds some YAML capabilities to pydantic";
--    homepage = "https://github.com/NowanIlfideme/pydantic-yaml";
--    changelog = "https://github.com/NowanIlfideme/pydantic-yaml/releases/tag/${src.tag}";
--    license = lib.licenses.mit;
+-    description = "Python library for working with macaroons";
+-    homepage = "https://github.com/go-macaroon-bakery/py-macaroon-bakery";
+-    changelog = "https://github.com/go-macaroon-bakery/py-macaroon-bakery/releases/tag/${version}";
+-    license = lib.licenses.lgpl3Only;
 -    maintainers = with lib.maintainers; [
 -      adhityaravi
 -      bepri
 -      dstathis
 -    ];
+-    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 091886be25bf..cc8fac1e4cc6 100644
+index cc8fac1e4cc6..adcbf4e197bf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12801,8 +12801,6 @@ self: super: with self; {
+@@ -8860,8 +8860,6 @@ self: super: with self; {
  
-   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
+   macaddress = callPackage ../development/python-modules/macaddress { };
  
--  pydantic-yaml = callPackage ../development/python-modules/pydantic-yaml { };
+-  macaroonbakery = callPackage ../development/python-modules/macaroonbakery { };
 -
-   pydantic_1 = callPackage ../development/python-modules/pydantic/1.nix { };
+   macfsevents = callPackage ../development/python-modules/macfsevents { };
  
-   pydash = callPackage ../development/python-modules/pydash { };
+   macholib = callPackage ../development/python-modules/macholib { };
