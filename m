@@ -1,93 +1,60 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "mfaqiri" <mfaqiri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytsurf: init at 3.1.8
-Date: Thu, 18 Sep 2025 02:36:14 +0000
-Message-ID: <443934.c3305195163@nixpkgs.nixlore.dev>
-In-Reply-To: <443934@nixpkgs.nixlore.dev>
-References: <443934@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_godot_4.4.1-stable_=E2=86=92_4.5?=
+Date: Thu, 18 Sep 2025 02:40:03 +0000
+Message-ID: <443935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443934#issuecomment-3305195163
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443935
+X-GitHub-Login: mfaqiri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 443934`
-Commit: [`5d0978e33e245d69a3eb7ef09882912e93d41036`](https://github.com/NixOS/nixpkgs/commit/5d0978e33e245d69a3eb7ef09882912e93d41036) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d0978e33e245d69a3eb7ef09882912e93d41036..pull/443934/head))
-Merge: [`d74152ea716c5b3122f49b430140bb49e1a06306`](https://github.com/NixOS/nixpkgs/commit/d74152ea716c5b3122f49b430140bb49e1a06306)
+### Package name
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/17816116208
+godot
 
-Download packages from cache:
+### Upstream version
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-443934-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/vfa2fzwi48c8y89hfnc4nysx7hc84bz0-ytsurf-1.9.5
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-443934-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/bas7dl2l4wxkgvfjs5ji8g6jsvp11hp7-ytsurf-1.9.5
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-443934-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/nzazx61kfw6r749slgnzqzd9xnqwdzzs-ytsurf-1.9.5
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-443934-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/ifrz8wqw776ypywpc2y851bsf5ydi7bh-ytsurf-1.9.5
-```
----
-### `x86_64-linux`
+4.5
 
-  :white_check_mark: 1 package built:
+### Nixpkgs version
 
-- ytsurf
+4.4.1-stable
+
+### Changelog
+
+https://godotengine.org/releases/4.5/
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@shiryel @corngood 
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- ytsurf
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ytsurf
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ytsurf
+GitHub: https://github.com/NixOS/nixpkgs/issues/443935
