@@ -1,55 +1,41 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iconpack-obsidian: fix broken symlink
-Date: Thu, 18 Sep 2025 22:46:21 +0000
-Message-ID: <444154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iconpack-obsidian: fix broken symlink
+Date: Thu, 18 Sep 2025 22:46:22 +0000
+Message-ID: <444154.patch.df850eab1643@nixpkgs.nixlore.dev>
+In-Reply-To: <444154@nixpkgs.nixlore.dev>
+References: <444154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444154/commits/df850eab1643cf713f44275015f8a6d6b578941d
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/394218
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ic/iconpack-obsidian/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444154
-base-commit: f849c9734e69c05404f41e814a71fe709fc7b98c
+diff --git a/pkgs/by-name/ic/iconpack-obsidian/package.nix b/pkgs/by-name/ic/iconpack-obsidian/package.nix
+index e349b8f291c5..d0bc17752aff 100644
+--- a/pkgs/by-name/ic/iconpack-obsidian/package.nix
++++ b/pkgs/by-name/ic/iconpack-obsidian/package.nix
+@@ -37,6 +37,18 @@ stdenvNoCC.mkDerivation rec {
+     for theme in $out/share/icons/*; do
+       gtk-update-icon-cache $theme
+     done
++
++    # Fix broken symlink only if needed
++    # https://github.com/NixOS/nixpkgs/issues/394218
++
++    broken_symlink="$out/share/icons/Obsidian/actions/96/lock.svg"
++    target_svg="$out/share/icons/Obsidian/actions/scalable/system-lock-screen.svg"
++
++    if [ -h "$broken_symlink" ] && [ ! -e "$broken_symlink" ]; then
++      echo "=== Fixing broken symlink: $broken_symlink"
++      rm -f "$broken_symlink"
++      ln -s "$target_svg" "$broken_symlink"
++    fi
+   '';
+ 
+   meta = with lib; {
