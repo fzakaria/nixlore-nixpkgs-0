@@ -1,15 +1,27 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: use Markers systemd unit property
-Date: Thu, 18 Sep 2025 01:24:39 +0000
-Message-ID: <439222.c3305056937@nixpkgs.nixlore.dev>
-In-Reply-To: <439222@nixpkgs.nixlore.dev>
-References: <439222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskell.*: Bootstrap & fix on powerpc64
+Date: Thu, 18 Sep 2025 14:29:00 +0000
+Message-ID: <439258.rc2359609198@nixpkgs.nixlore.dev>
+In-Reply-To: <439258.patch.370df1e30d0c@nixpkgs.nixlore.dev>
+References: <439258@nixpkgs.nixlore.dev> <439258.patch.370df1e30d0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439222#issuecomment-3305056937
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439258#discussion_r2359609198
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the perspective of switch-to-configuration, we could do the equivalent of `systemctl show -p ExecStop` (of which it seems like there are a few (I'm seeing `ExecStop`, `ExecStopEx`, `ExecStopPost`, `ExecStopPostEx`, `ExecStopPre` from systemctl tab-completion on 257.8). If none are set, we could make the service restart instead of stop and start.
+> diff --git a/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix b/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
+> @@ -0,0 +1,386 @@
+> [...]
+> +  minimal ? false,
+> +}:
+> +
+> +# Prebuilt only does native
+> +assert stdenv.targetPlatform == stdenv.hostPlatform;
+> +
+> +let
+> +  version = "9.6.6";
+
+Does debian not provide 9.6.7?
