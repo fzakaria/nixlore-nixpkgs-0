@@ -1,18 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-translation-layer: 0-unstable-2025-08-06 -> 0-unstable-2025-09-14
-Date: Thu, 18 Sep 2025 02:42:43 +0000
-Message-ID: <442288.c3305204591@nixpkgs.nixlore.dev>
-In-Reply-To: <442288@nixpkgs.nixlore.dev>
-References: <442288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: gate command execution for `installShellCompletion` behind `buildPlatform.canExecute hostPlatform`
+Date: Thu, 18 Sep 2025 04:03:25 +0000
+Message-ID: <442353.r3237197595@nixpkgs.nixlore.dev>
+In-Reply-To: <442353@nixpkgs.nixlore.dev>
+References: <442353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442288#issuecomment-3305204591
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442353#pullrequestreview-3237197595
+X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-art/compiler/utils/arm/assembler_arm_vixl.h:34:10: fatal error: aarch32/macro-assembler-aarch32.h: No such file or directory
-art/compiler/utils/arm64/assembler_arm64.h:37:10: fatal error: aarch64/disasm-aarch64.h: No such file or directory
-```
+Approved.
+
+Reviewed-by: CaptainJawZ <CaptainJawZ@users.noreply.github.com>
