@@ -1,58 +1,36 @@
-From: "John Rinehart" <johnrichardrinehart@gmail.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wip: point to fork with improved arch detection patch
-Date: Thu, 18 Sep 2025 12:33:41 +0000
-Message-ID: <444018.patch.8dc7dbbed85d@nixpkgs.nixlore.dev>
-In-Reply-To: <444018@nixpkgs.nixlore.dev>
-References: <444018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] authentik: 2025.6.4 -> 2025.8.3
+Date: Thu, 18 Sep 2025 12:35:54 +0000
+Message-ID: <444005.c3307220644@nixpkgs.nixlore.dev>
+In-Reply-To: <444005@nixpkgs.nixlore.dev>
+References: <444005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444018/commits/8dc7dbbed85d369efc869c5287594843f0649e09
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444005#issuecomment-3307220644
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hm/hm/package.nix | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hm/hm/package.nix b/pkgs/by-name/hm/hm/package.nix
-index 4b07d5281eae..17b367c770ce 100644
---- a/pkgs/by-name/hm/hm/package.nix
-+++ b/pkgs/by-name/hm/hm/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitLab,
-+  fetchFromGitHub,
-   fetchpatch,
-   gitUpdater,
-   cmake,
-@@ -12,22 +12,13 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "hm";
-   version = "18.0";
- 
--  src = fetchFromGitLab {
--    domain = "vcgit.hhi.fraunhofer.de";
--    owner = "jvet";
-+  src = fetchFromGitHub {
-+    owner = "johnrichardrinehart";
-     repo = "HM";
--    tag = "HM-${finalAttrs.version}";
--    hash = "sha256-zWBwrnCNKi2sIopdu2XQj/7IoTsJQzlcIFNNKM0glDQ=";
-+    rev = "f3947be0720bfd9ce3312478d64cd35a619c5eae";
-+    hash = "sha256-kY7YE+S1NJs9yjUnVKjZ8jbIJm/nv/s0DNmNZej66b8=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "fix-building-on-arm.patch";
--      url = "https://vcgit.hhi.fraunhofer.de/jvet/HM/-/commit/fd37cd88f557478b591dc0b9157d027354d82e2f.patch";
--      hash = "sha256-xP54lBvDabc9Dy1UklH2BJH7fUGLTA4sf9WLt7WzoU8=";
--    })
--  ];
--
-   cmakeFlags = [
-     (lib.cmakeBool "HIGH_BITDEPTH" true)
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `5e87c84696052849f73149b377079b5a0a4f8853`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- authentik
+- authentik-outposts.ldap
+- authentik-outposts.proxy
+- authentik-outposts.radius
+- python312Packages.cron-converter
+- python312Packages.python-kadmin-rs
+- python312Packages.watchdog-gevent
+- python313Packages.cron-converter
+- python313Packages.python-kadmin-rs
+- python313Packages.watchdog-gevent
