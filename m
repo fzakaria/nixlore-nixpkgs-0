@@ -1,27 +1,19 @@
-From: "jpinz" <jpinz@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.lovelace_gen: init at 0.1.3
-Date: Thu, 18 Sep 2025 15:05:21 +0000
-Message-ID: <443867.c3308003102@nixpkgs.nixlore.dev>
-In-Reply-To: <443867@nixpkgs.nixlore.dev>
-References: <443867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] authentik: 2025.6.4 -> 2025.8.3
+Date: Thu, 18 Sep 2025 15:05:28 +0000
+Message-ID: <444005.r3240345192@nixpkgs.nixlore.dev>
+In-Reply-To: <444005@nixpkgs.nixlore.dev>
+References: <444005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443867#issuecomment-3308003102
-X-GitHub-Login: jpinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444005#pullrequestreview-3240345192
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good, thank you!
 
-Command: `nixpkgs-review pr 443867`
-Commit: `8ebab8b857a25c1c4a53ed97ce862b2158692529`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-components.lovelace_gen
+Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>
