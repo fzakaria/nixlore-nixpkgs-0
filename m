@@ -1,27 +1,18 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] garage_1: 1.2.0 -> 1.3.0, garage_2: 2.0.0 -> 2.1.0, garage_0_9: remove
-Date: Thu, 18 Sep 2025 22:51:17 +0000
-Message-ID: <443428.rc2361338097@nixpkgs.nixlore.dev>
-In-Reply-To: <443428.patch.74bcd02646fd@nixpkgs.nixlore.dev>
-References: <443428@nixpkgs.nixlore.dev> <443428.patch.74bcd02646fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] szurubooru: replace pillow-avif-plugin, pyheif, heif-image-plugin with pillow-heif via patch
+Date: Thu, 18 Sep 2025 22:52:16 +0000
+Message-ID: <443257.c3309939869@nixpkgs.nixlore.dev>
+In-Reply-To: <443257@nixpkgs.nixlore.dev>
+References: <443257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443428#discussion_r2361338097
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443257#issuecomment-3309939869
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2881,13 +2881,7 @@ with pkgs;
-> [...]
->      garage
-> -    garage_0_9
-> -    garage_0_9_4
-> -
-> -    garage_1_2_0
->      garage_1
-> -
-> -    garage_2_0_0
+> Good enough. You just wrote what the patch is, which is clear to anyone reading it. Ideally you would write why the patch is being applied in the first place.
 
-Why were these inherits removed? Upgrading from 2.x to 2.y might require coordination within the cluster, so it probably shouldn't happen implicitly (or at least I would like to choose to do it explicitly).
+Fair, I thought since we are already dropping the related packages it would be pretty clear.
+Let me know if I should add that.
