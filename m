@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cirrus-cli: 0.153.3 -> 0.153.5
-Date: Thu, 18 Sep 2025 00:48:37 +0000
-Message-ID: <443897.c3305001255@nixpkgs.nixlore.dev>
-In-Reply-To: <443897@nixpkgs.nixlore.dev>
-References: <443897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] grpc: 1.74.0 -> 1.75.0
+Date: Thu, 18 Sep 2025 00:49:05 +0000
+Message-ID: <443850.merged.1758156545@nixpkgs.nixlore.dev>
+In-Reply-To: <443850@nixpkgs.nixlore.dev>
+References: <443850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443897#issuecomment-3305001255
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443850
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into staging as c70040a53e83bfe971d79e29d582fdf9f577fbd8.
