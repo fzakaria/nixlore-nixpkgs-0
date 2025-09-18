@@ -1,17 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghostty{,-bin}: 1.1.3 -> 1.2.0
-Date: Thu, 18 Sep 2025 14:00:04 +0000
-Message-ID: <443221.c3307625785@nixpkgs.nixlore.dev>
-In-Reply-To: <443221@nixpkgs.nixlore.dev>
-References: <443221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildKernelModule: init
+Date: Thu, 18 Sep 2025 15:16:17 +0000
+Message-ID: <443122.rc2359839989@nixpkgs.nixlore.dev>
+In-Reply-To: <443122.rc2351283137@nixpkgs.nixlore.dev>
+References: <443122@nixpkgs.nixlore.dev> <443122.rc2351283137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443221#issuecomment-3307625785
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443122#discussion_r2359839989
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some discussions with someone who works on the Zig compiler, it seems that the issue has something to do with the amount of CPU cores. When there's too many cores Zig splits the compilation unit into a ton of shards, and somewhere in that process we're hitting a data race that causes an undertested code path to crash.
+> diff --git a/doc/packages/linux.section.md b/doc/packages/linux.section.md
+> @@ -105,3 +105,58 @@ $ make -C $dev/lib/modules/*/build M=$(pwd)/drivers/net/ethernet/mellanox module
+> [...]
+> +      --replace-fail /lib/modules/ "${kernel.dev}/lib/modules/" \
+> +      --replace-fail /sbin/depmod \# \
+> +      --replace-fail '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+> +  '';
+> +
+> +  preInstall = ''
+> +    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+> +  '';
 
-The root cause though is that we're doing some incorrect handling with the build system, which needs to be fixed for Ghostty to compile on Zig 0.15 anyways. So I think the best course of action would be to make a patch to the build script and backport that to 1.2.0 manually, or to somehow make Hydra build Ghostty with fewer cores (<32 seems to work fine)
+Done.
