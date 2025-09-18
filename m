@@ -1,86 +1,60 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pkgs-lib/pythonVars: add test
-Date: Thu, 18 Sep 2025 16:10:44 +0000
-Message-ID: <444053.patch.5ca4c89bd419@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/doc: add documentation for `formats.pythonVars`
+Date: Thu, 18 Sep 2025 16:10:45 +0000
+Message-ID: <444053.patch.b7cdcad8952f@nixpkgs.nixlore.dev>
 In-Reply-To: <444053@nixpkgs.nixlore.dev>
 References: <444053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444053/commits/5ca4c89bd41919ccc8da66a5ddf51ad9fe4bc905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444053/commits/b7cdcad8952fe19ea7da103c5c9384bde380c122
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/pkgs-lib/tests/formats.nix | 57 +++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+ .../development/settings-options.section.md   | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-index 9b1ab396a3fe..9afd9d783b65 100644
---- a/pkgs/pkgs-lib/tests/formats.nix
-+++ b/pkgs/pkgs-lib/tests/formats.nix
-@@ -904,6 +904,63 @@ runBuildTests {
-     '';
-   };
+diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+index 35973153b249..c46c9fac3606 100644
+--- a/nixos/doc/manual/development/settings-options.section.md
++++ b/nixos/doc/manual/development/settings-options.section.md
+@@ -358,6 +358,37 @@ have a predefined type and string generator already declared under
  
-+  pythonVars = shouldPass (
-+    let
-+      format = formats.pythonVars { };
-+    in
-+    {
-+      inherit format;
-+      input = {
-+        _imports = [
-+          "re"
-+          "a.b.c"
-+        ];
+     :   Outputs the xml with header.
+ 
++`pkgs.formats.pythonVars` { }
 +
-+        int = 10;
-+        float = 3.141;
-+        bool = true;
-+        str = "foo";
-+        str_special = "foo\ntesthello'''";
-+        null = null;
-+        list = [
-+          null
-+          1
-+          "str"
-+          true
-+          (format.lib.mkRaw "1 if True else 2")
-+        ];
-+        attrs = {
-+          foo = null;
-+          conditional = format.lib.mkRaw "1 if True else 2";
-+        };
-+        func = format.lib.mkRaw "re.findall(r'\\bf[a-z]*', 'which foot or hand fell fastest')";
-+      };
-+      expected = ''
-+        import re
-+        import a.b.c
++:   A function taking an empty attribute set (for future extensibility)
++    and returning a set with python variable specific attributes `type`, `lib`, and
++    `generate` as specified [below](#pkgs-formats-result).
 +
-+        attrs = {
-+            "conditional": 1 if True else 2,
-+            "foo": None,
-+        }
-+        bool = True
-+        float = 3.141
-+        func = re.findall(r"\bf[a-z]*", "which foot or hand fell fastest")
-+        int = 10
-+        list = [
-+            None,
-+            1,
-+            "str",
-+            True,
-+            1 if True else 2,
-+        ]
-+        null = None
-+        str = "foo"
-+        str_special = "foo\ntesthello''''"
-+      '';
-+    }
-+  );
++    The `lib` attribute contains functions to be used in settings, for
++    generating special Python values:
 +
-   phpReturn = shouldPass {
-     format = formats.php { };
-     input = {
++    `mkRaw pythonCode`
++
++    :   Outputs the given string as raw Python code
++
++    `_imports`
++
++    `_imports` is a special value you can set to specify additional modules to be
++    imported on top of the file.
++
++    `Example usage:`
++
++    ```nix
++      let
++        format = pkgs.formats.pythonVars { };
++      in {
++        _imports = [ "re" ];
++
++        conditional = format.lib.mkRaw "1 if True else 2";
++        function_result = format.lib.mkRaw "re.findall(r'\\bf[a-z]*', 'which foot or hand fell fastest')";
++      }
++    ```
++
+ `pkgs.formats.cdn` { }
+ 
+ :   A function taking an empty attribute set (for future extensibility)
