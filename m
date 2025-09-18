@@ -1,17 +1,19 @@
-From: "mmkaram" <mmkaram@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma-language-server: init at 6.16.2
-Date: Thu, 18 Sep 2025 19:59:46 +0000
-Message-ID: <444038.rc2360985567@nixpkgs.nixlore.dev>
-In-Reply-To: <444038.rc2360935937@nixpkgs.nixlore.dev>
-References: <444038@nixpkgs.nixlore.dev> <444038.rc2360935937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-embeddings-huggingface: 0.6.0 -> 0.6.1
+Date: Thu, 18 Sep 2025 20:00:02 +0000
+Message-ID: <444008.r3241852324@nixpkgs.nixlore.dev>
+In-Reply-To: <444008@nixpkgs.nixlore.dev>
+References: <444008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444038#discussion_r2360985567
-X-GitHub-Login: mmkaram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444008#pullrequestreview-3241852324
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prisma-language-server/package-lock.json b/pkgs/by-name/pr/prisma-language-server/package-lock.json
+Approved.
 
-Well the issue seemed to have been on my end, so I removed it and am now using their lockfile in the latest amend. It built and ran fine. Standing by atm
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
