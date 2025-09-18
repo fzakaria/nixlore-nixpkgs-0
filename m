@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.jekyll-webmention_io: 3.3.7 -> 4.1.0
-Date: Wed, 17 Sep 2025 23:40:35 +0000
-Message-ID: <442661.c3304862410@nixpkgs.nixlore.dev>
-In-Reply-To: <442661@nixpkgs.nixlore.dev>
-References: <442661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: clean up 'meta = with lib; { ... }'
+Date: Thu, 18 Sep 2025 01:04:33 +0000
+Message-ID: <442787.c3305024893@nixpkgs.nixlore.dev>
+In-Reply-To: <442787@nixpkgs.nixlore.dev>
+References: <442787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442661#issuecomment-3304862410
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442787#issuecomment-3305024893
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no need
+Gonna pursue the same via refactor-tractor: https://github.com/technowledgy/refactor-tractor/pull/15
