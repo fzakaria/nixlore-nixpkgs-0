@@ -1,92 +1,70 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python3Packages.macaroonbakery: remove package
-Date: Thu, 18 Sep 2025 10:31:11 +0000
-Message-ID: <443998.patch.d9f51e1466af@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.snap-helpers: remove package
+Date: Thu, 18 Sep 2025 10:31:12 +0000
+Message-ID: <443998.patch.067ea0b5a3cc@nixpkgs.nixlore.dev>
 In-Reply-To: <443998@nixpkgs.nixlore.dev>
 References: <443998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443998/commits/d9f51e1466afe6007cbf6705197b326e74fcd401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443998/commits/067ea0b5a3cc3136ef63cdcb7515abb4bd92f83e
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/macaroonbakery/default.nix | 72 -------------------
+ .../python-modules/snap-helpers/default.nix   | 50 -------------------
  pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 74 deletions(-)
- delete mode 100644 pkgs/development/python-modules/macaroonbakery/default.nix
+ 2 files changed, 52 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/snap-helpers/default.nix
 
-diff --git a/pkgs/development/python-modules/macaroonbakery/default.nix b/pkgs/development/python-modules/macaroonbakery/default.nix
+diff --git a/pkgs/development/python-modules/snap-helpers/default.nix b/pkgs/development/python-modules/snap-helpers/default.nix
 deleted file mode 100644
-index 085711ce1794..000000000000
---- a/pkgs/development/python-modules/macaroonbakery/default.nix
+index 5a5e0a75bd00..000000000000
+--- a/pkgs/development/python-modules/snap-helpers/default.nix
 +++ /dev/null
-@@ -1,72 +0,0 @@
+@@ -1,50 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
 -  nix-update-script,
--  protobuf,
--  pymacaroons,
--  pynacl,
--  pyrfc3339,
--  requests,
+-  pyyaml,
 -  setuptools,
--  httmock,
--  fixtures,
 -  pytestCheckHook,
--  mock,
+-  pytest-mock,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "macaroonbakery";
--  version = "1.3.4";
+-  pname = "snap-helpers";
+-  version = "0.4.2";
 -
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "go-macaroon-bakery";
--    repo = "py-macaroon-bakery";
+-    owner = "albertodonato";
+-    repo = "snap-helpers";
 -    tag = version;
--    hash = "sha256-NEhr8zkrHceeLbAyuUvc7U6dyQxkpkj0m5LlnBMafA0=";
+-    hash = "sha256-7JBvrD4WNOcFSVx3xauk4JgiVGKWuUEdUMRlH7mudE4=";
 -  };
 -
--  # fix version string
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace-fail "VERSION = (1, 3, 3)" "VERSION = (1, 3, 4)"
--  '';
+-  nativeBuildInputs = [ setuptools ];
 -
--  build-system = [ setuptools ];
+-  propagatedBuildInputs = [ pyyaml ];
 -
--  dependencies = [
--    protobuf
--    pymacaroons
--    pynacl
--    pyrfc3339
--    requests
--  ];
--
--  pythonRelaxDeps = true;
--
--  pythonImportsCheck = [ "macaroonbakery" ];
+-  pythonImportsCheck = [ "snaphelpers" ];
 -
 -  nativeCheckInputs = [
--    fixtures
--    httmock
--    mock
+-    pytest-mock
 -    pytestCheckHook
 -  ];
 -
 -  passthru.updateScript = nix-update-script { };
 -
 -  meta = {
--    description = "Python library for working with macaroons";
--    homepage = "https://github.com/go-macaroon-bakery/py-macaroon-bakery";
--    changelog = "https://github.com/go-macaroon-bakery/py-macaroon-bakery/releases/tag/${version}";
+-    description = "Interact with snap configuration and properties from inside a snap";
+-    homepage = "https://github.com/albertodonato/snap-helpers";
+-    changelog = "https://github.com/albertodonato/snap-helpers/releases/tag/${version}";
 -    license = lib.licenses.lgpl3Only;
 -    maintainers = with lib.maintainers; [
 -      adhityaravi
@@ -97,15 +75,15 @@ index 085711ce1794..000000000000
 -  };
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc8fac1e4cc6..adcbf4e197bf 100644
+index adcbf4e197bf..ee1eb49f4814 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8860,8 +8860,6 @@ self: super: with self; {
+@@ -17001,8 +17001,6 @@ self: super: with self; {
  
-   macaddress = callPackage ../development/python-modules/macaddress { };
+   snakeviz = callPackage ../development/python-modules/snakeviz { };
  
--  macaroonbakery = callPackage ../development/python-modules/macaroonbakery { };
+-  snap-helpers = callPackage ../development/python-modules/snap-helpers { };
 -
-   macfsevents = callPackage ../development/python-modules/macfsevents { };
+   snapcast = callPackage ../development/python-modules/snapcast { };
  
-   macholib = callPackage ../development/python-modules/macholib { };
+   snappy-15-knots = callPackage ../development/python-modules/snappy-15-knots { };
