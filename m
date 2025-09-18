@@ -1,13 +1,13 @@
-From: "benjlevesque" <benjlevesque@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scalingo: add completions for bash and zsh
-Date: Thu, 18 Sep 2025 16:47:23 +0000
-Message-ID: <443997.rc2360266146@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 16:49:09 +0000
+Message-ID: <443997.rc2360273561@nixpkgs.nixlore.dev>
 In-Reply-To: <443997.rc2360189627@nixpkgs.nixlore.dev>
 References: <443997@nixpkgs.nixlore.dev> <443997.rc2360189627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443997#discussion_r2360266146
-X-GitHub-Login: benjlevesque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443997#discussion_r2360273561
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +     --bash cmd/autocomplete/scripts/scalingo_complete.bash \
 > +     --zsh cmd/autocomplete/scripts/scalingo_complete.zsh
 
-@acid-bong I pushed a commit with the safeguard, thanks for the feedback
+What's happening here? Are you all hosting your accounts with LLM?
