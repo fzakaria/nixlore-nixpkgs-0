@@ -1,17 +1,17 @@
-From: "gekoke" <gekoke@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jiratui: init at 1.1.0
-Date: Thu, 18 Sep 2025 11:06:13 +0000
-Message-ID: <442025.c3306848282@nixpkgs.nixlore.dev>
-In-Reply-To: <442025@nixpkgs.nixlore.dev>
-References: <442025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oras: 1.2.3 -> 1.3.0
+Date: Thu, 18 Sep 2025 14:06:41 +0000
+Message-ID: <442041.c3307664102@nixpkgs.nixlore.dev>
+In-Reply-To: <442041@nixpkgs.nixlore.dev>
+References: <442041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442025#issuecomment-3306848282
-X-GitHub-Login: gekoke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442041#issuecomment-3307664102
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`0.2.0` also gets rid of the need for both `pythonRemoveDeps` and for packaging `tonalite`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Is it OK to bump the version in this PR, or does it need a new one - what's the convention?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5871
