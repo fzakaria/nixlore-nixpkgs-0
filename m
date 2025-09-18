@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgbackrest: 2.55.1 -> 2.56.0
-Date: Thu, 18 Sep 2025 08:35:03 +0000
-Message-ID: <427240.closed.1758184503@nixpkgs.nixlore.dev>
-In-Reply-To: <427240@nixpkgs.nixlore.dev>
-References: <427240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libheif: use absolute binary path in thumbnailer file
+Date: Thu, 18 Sep 2025 14:34:59 +0000
+Message-ID: <427112.r3240160180@nixpkgs.nixlore.dev>
+In-Reply-To: <427112@nixpkgs.nixlore.dev>
+References: <427112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427240
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427112#pullrequestreview-3240160180
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Lgtm
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
