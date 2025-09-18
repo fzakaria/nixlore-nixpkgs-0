@@ -1,27 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytsurf: init at 3.1.8
-Date: Thu, 18 Sep 2025 16:08:54 +0000
-Message-ID: <443934.rc2360096237@nixpkgs.nixlore.dev>
-In-Reply-To: <443934.rc2359631567@nixpkgs.nixlore.dev>
-References: <443934@nixpkgs.nixlore.dev> <443934.rc2359631567@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_graalvm-ce_24.0.2_=E2=86=92_25.0.0?=
+Date: Thu, 18 Sep 2025 16:09:09 +0000
+Message-ID: <443810.c3308337020@nixpkgs.nixlore.dev>
+In-Reply-To: <443810@nixpkgs.nixlore.dev>
+References: <443810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443934#discussion_r2360096237
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443810#issuecomment-3308337020
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/ytsurf/package.nix b/pkgs/by-name/yt/ytsurf/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    ffmpeg
-> +    mpv
-> +    chafa
-> +    curl
-> +    jq
-> +    xh
-> +    fzf
-> +  ];
+I made a PR
 
-These are the dependencies that have to be in `PATH` at runtime tho.
+* https://github.com/NixOS/nixpkgs/pull/444049
