@@ -1,89 +1,83 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.snap-helpers: remove package
-Date: Thu, 18 Sep 2025 10:31:12 +0000
-Message-ID: <443998.patch.067ea0b5a3cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python3Packages.spdx-lookup: remove package
+Date: Thu, 18 Sep 2025 10:31:13 +0000
+Message-ID: <443998.patch.486d2d1565f6@nixpkgs.nixlore.dev>
 In-Reply-To: <443998@nixpkgs.nixlore.dev>
 References: <443998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443998/commits/067ea0b5a3cc3136ef63cdcb7515abb4bd92f83e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443998/commits/486d2d1565f6e3831c20031c4d27e35e67466457
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/snap-helpers/default.nix   | 50 -------------------
+ .../python-modules/spdx-lookup/default.nix    | 44 -------------------
  pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 52 deletions(-)
- delete mode 100644 pkgs/development/python-modules/snap-helpers/default.nix
+ 2 files changed, 46 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/spdx-lookup/default.nix
 
-diff --git a/pkgs/development/python-modules/snap-helpers/default.nix b/pkgs/development/python-modules/snap-helpers/default.nix
+diff --git a/pkgs/development/python-modules/spdx-lookup/default.nix b/pkgs/development/python-modules/spdx-lookup/default.nix
 deleted file mode 100644
-index 5a5e0a75bd00..000000000000
---- a/pkgs/development/python-modules/snap-helpers/default.nix
+index ab77c86063b6..000000000000
+--- a/pkgs/development/python-modules/spdx-lookup/default.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,44 +0,0 @@
 -{
 -  lib,
--  buildPythonPackage,
 -  fetchFromGitHub,
+-  buildPythonPackage,
 -  nix-update-script,
--  pyyaml,
 -  setuptools,
--  pytestCheckHook,
--  pytest-mock,
+-  spdx,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "snap-helpers";
--  version = "0.4.2";
--
+-  pname = "spdx-lookup";
+-  version = "0.3.2";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "albertodonato";
--    repo = "snap-helpers";
--    tag = version;
--    hash = "sha256-7JBvrD4WNOcFSVx3xauk4JgiVGKWuUEdUMRlH7mudE4=";
+-    owner = "bbqsrc";
+-    repo = "spdx-lookup-python";
+-    tag = "v${version}";
+-    hash = "sha256-jtzhqRAj1BWdU8AuR7Gr343mL5alLXhi+SyCkCI5AAU=";
 -  };
 -
--  nativeBuildInputs = [ setuptools ];
+-  build-system = [ setuptools ];
 -
--  propagatedBuildInputs = [ pyyaml ];
+-  dependencies = [ spdx ];
 -
--  pythonImportsCheck = [ "snaphelpers" ];
+-  pythonImportsCheck = [ "spdx_lookup" ];
 -
--  nativeCheckInputs = [
--    pytest-mock
--    pytestCheckHook
--  ];
+-  # upstream has no tests
+-  doCheck = false;
 -
 -  passthru.updateScript = nix-update-script { };
 -
 -  meta = {
--    description = "Interact with snap configuration and properties from inside a snap";
--    homepage = "https://github.com/albertodonato/snap-helpers";
--    changelog = "https://github.com/albertodonato/snap-helpers/releases/tag/${version}";
--    license = lib.licenses.lgpl3Only;
+-    description = "SPDX license list query tool";
+-    homepage = "https://github.com/bbqsrc/spdx-lookup-python";
+-    changelog = "https://github.com/bbqsrc/spdx-lookup-python/releases/tag/v${version}";
+-    license = lib.licenses.bsd2;
 -    maintainers = with lib.maintainers; [
 -      adhityaravi
 -      bepri
 -      dstathis
 -    ];
--    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index adcbf4e197bf..ee1eb49f4814 100644
+index ee1eb49f4814..79000460907b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17001,8 +17001,6 @@ self: super: with self; {
+@@ -17155,8 +17155,6 @@ self: super: with self; {
  
-   snakeviz = callPackage ../development/python-modules/snakeviz { };
+   spdx = callPackage ../development/python-modules/spdx { };
  
--  snap-helpers = callPackage ../development/python-modules/snap-helpers { };
+-  spdx-lookup = callPackage ../development/python-modules/spdx-lookup { };
 -
-   snapcast = callPackage ../development/python-modules/snapcast { };
+   spdx-tools = callPackage ../development/python-modules/spdx-tools { };
  
-   snappy-15-knots = callPackage ../development/python-modules/snappy-15-knots { };
+   speak2mary = callPackage ../development/python-modules/speak2mary { };
