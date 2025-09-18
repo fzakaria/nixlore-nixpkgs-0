@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deltachat2: 0.7.0 -> 0.8.0
-Date: Thu, 18 Sep 2025 22:27:29 +0000
-Message-ID: <443799.r3242259155@nixpkgs.nixlore.dev>
-In-Reply-To: <443799@nixpkgs.nixlore.dev>
-References: <443799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-desktop: 9 -> 10
+Date: Thu, 18 Sep 2025 22:28:26 +0000
+Message-ID: <443655.c3309897975@nixpkgs.nixlore.dev>
+In-Reply-To: <443655@nixpkgs.nixlore.dev>
+References: <443655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443799#pullrequestreview-3242259155
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443655#issuecomment-3309897975
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Perhaps i should mark tetrio-plus as broken explicitly, but it should be updated soon anyway
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+It builds on `master`. I guess we should hold this PR while both packages can be built fine.
