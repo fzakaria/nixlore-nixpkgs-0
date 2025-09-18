@@ -1,27 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalingo: add completions for bash and zsh
-Date: Thu, 18 Sep 2025 16:57:56 +0000
-Message-ID: <443997.rc2360310314@nixpkgs.nixlore.dev>
-In-Reply-To: <443997.rc2360189627@nixpkgs.nixlore.dev>
-References: <443997@nixpkgs.nixlore.dev> <443997.rc2360189627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.llvm: use same LLVM version for bootstrap and override
+Date: Thu, 18 Sep 2025 17:03:09 +0000
+Message-ID: <443943.c3308584386@nixpkgs.nixlore.dev>
+In-Reply-To: <443943@nixpkgs.nixlore.dev>
+References: <443943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443997#discussion_r2360310314
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443943#issuecomment-3308584386
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
-> @@ -21,8 +22,12 @@ buildGoModule rec {
-> [...]
->    '';
->  
-> +  nativeBuildInputs = [ installShellFiles ];
->    postInstall = ''
->      rm $out/bin/dists
-> +    installShellCompletion --cmd scalingo \
-> +     --bash cmd/autocomplete/scripts/scalingo_complete.bash \
-> +     --zsh cmd/autocomplete/scripts/scalingo_complete.zsh
+The CK things include `libllvm` code? TIL. I thought they were stuff to run on GPUs or something.
 
-defo not me, must've been my sleep deprivation. apologies for causing confusion :pray: OP, feel free to undo this change, i overthought it
+> I suppose it _might_ be more principled to make this a two stage bootstrap? (entirely boring stdenv, probably gcc) -> rocmLlvmPackages_boot without LTO -> rocmLlvmPackages with LTO, which is guaranteed to understand its own libllvm.
+
+Right, that’s what makes sense to me. (Or if ROCm 7 reduces these builds significantly, maybe you don’t need to worry about LTO? Not that it’s not nice to have.)
+
+However, agreed that it seems like a pain to do right now. I’m okay with this as an immediate fix.
