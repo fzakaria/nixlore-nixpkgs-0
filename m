@@ -1,29 +1,22 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: Move shell completions to package
-Date: Thu, 18 Sep 2025 19:03:12 +0000
-Message-ID: <444067.rc2360778599@nixpkgs.nixlore.dev>
-In-Reply-To: <444067.patch.09c1e6c123d1@nixpkgs.nixlore.dev>
-References: <444067@nixpkgs.nixlore.dev> <444067.patch.09c1e6c123d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluffychat: 2.0.0 -> 2.1.1
+Date: Thu, 18 Sep 2025 19:06:02 +0000
+Message-ID: <444085.rc2360788670@nixpkgs.nixlore.dev>
+In-Reply-To: <444085.rc2360677442@nixpkgs.nixlore.dev>
+References: <444085@nixpkgs.nixlore.dev> <444085.rc2360677442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444067#discussion_r2360778599
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444085#discussion_r2360788670
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/skim.nix b/nixos/modules/programs/skim.nix
-> @@ -8,38 +8,30 @@ let
-> [...]
-> +    mkIf
->      ;
->    cfg = config.programs.skim;
->  in
->  {
->    options = {
->      programs.skim = {
-> -      fuzzyCompletion = mkEnableOption "fuzzy completion with skim";
+> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
+> @@ -84,6 +89,13 @@ flutter332.buildFlutterApplication (
+>        })
+>      ];
+>  
+> +    preBuild = ''
 
-You should probably add a `mkRemovedOptionModule` notice to trigger on eval.
-
-See https://github.com/NixOS/nixpkgs/blob/90807be07a580d339d0d919fb5fb488fe4dddf6f/nixos/modules/services/misc/forgejo.nix#L58 for a usage example
+@qzylinra I hadn't see that before 👀
