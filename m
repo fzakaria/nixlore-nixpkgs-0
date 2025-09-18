@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: fix hash
-Date: Thu, 18 Sep 2025 16:35:49 +0000
-Message-ID: <443986.merged.1758213349@nixpkgs.nixlore.dev>
-In-Reply-To: <443986@nixpkgs.nixlore.dev>
-References: <443986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: add completions for bash and zsh
+Date: Thu, 18 Sep 2025 16:41:41 +0000
+Message-ID: <443997.rc2360242298@nixpkgs.nixlore.dev>
+In-Reply-To: <443997.rc2360189627@nixpkgs.nixlore.dev>
+References: <443997@nixpkgs.nixlore.dev> <443997.rc2360189627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443986
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443997#discussion_r2360242298
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4b140d5b253f5e2a1ff4e5506edbf8267724bde.
+> diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
+> @@ -21,8 +22,12 @@ buildGoModule rec {
+> [...]
+>    '';
+>  
+> +  nativeBuildInputs = [ installShellFiles ];
+>    postInstall = ''
+>      rm $out/bin/dists
+> +    installShellCompletion --cmd scalingo \
+> +     --bash cmd/autocomplete/scripts/scalingo_complete.bash \
+> +     --zsh cmd/autocomplete/scripts/scalingo_complete.zsh
+
+I don't get it, isn't it already generated?
