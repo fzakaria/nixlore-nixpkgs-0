@@ -1,27 +1,21 @@
-From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
+From: "AlexeyRaga" <AlexeyRaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/irqbalance: add nixos test
-Date: Thu, 18 Sep 2025 02:08:42 +0000
-Message-ID: <440903.rc2357307566@nixpkgs.nixlore.dev>
-In-Reply-To: <440903.rc2353154518@nixpkgs.nixlore.dev>
-References: <440903@nixpkgs.nixlore.dev> <440903.rc2353154518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.semver: 0.11.6 -> 0.11.7
+Date: Thu, 18 Sep 2025 02:26:04 +0000
+Message-ID: <440843.c3305172225@nixpkgs.nixlore.dev>
+In-Reply-To: <440843@nixpkgs.nixlore.dev>
+References: <440843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440903#discussion_r2357307566
-X-GitHub-Login: RadxaYuntian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440843#issuecomment-3305172225
+X-GitHub-Login: AlexeyRaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/irqbalance.nix b/nixos/tests/irqbalance.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +        ""
-> +        "${lib.getExe config.services.irqbalance.package} --journal --debug"
-> +      ];
-> +    };
-> +
-> +  testScript = ''
-> +    machine.wait_for_unit("irqbalance.service")
-> +    machine.wait_until_succeeds("journalctl -u irqbalance.service --grep='Package 0'")
-
-Alternatively, can we count the number of unmanaged IRQs? The specific numbers is not stable, but the total count seems is. This way we know no more new IRQs being unmanaged.
+hey @r-ryantm, could you please add
+```
+aarch64-darwin
+x86_64-darwin
+```
+to the PR?
+It's a Rust package, it builds fine, just needs to be listed as supported, and piggy-backing on your PR is faster than waiting for it to be merged and making another one ;)
