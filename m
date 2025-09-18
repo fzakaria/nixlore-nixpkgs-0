@@ -1,15 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amnezia-vpn: cant connect to amneziawg protocol
-Date: Thu, 18 Sep 2025 20:37:36 +0000
-Message-ID: <444094.c3309633921@nixpkgs.nixlore.dev>
-In-Reply-To: <444094@nixpkgs.nixlore.dev>
-References: <444094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.git: 2.31pre20250712_b1245123 -> 2.32pre20250919_07b96c1d
+Date: Thu, 18 Sep 2025 20:39:23 +0000
+Message-ID: <444089.c3309641554@nixpkgs.nixlore.dev>
+In-Reply-To: <444089@nixpkgs.nixlore.dev>
+References: <444089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444094#issuecomment-3309633921
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444089#issuecomment-3309641554
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you downgrade the `amneziawg-go` to 0.2.13 on a fresh nixpkgs and see does it help?
+Maybe we should refactor the version. The right version by Nixpkgs current standards would be `2.32.0-unstable-2025-09-18`. The somewhat awkward test in the functional tests derivation (`lib.versions.majorMinor`) is also due to this "version" not evaluating correctly.
