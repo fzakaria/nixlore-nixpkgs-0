@@ -1,17 +1,15 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "jjacke13" <jjacke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: liblinphone
-Date: Fri, 19 Sep 2025 12:21:03 +0000
-Message-ID: <432401.c3311986498@nixpkgs.nixlore.dev>
-In-Reply-To: <432401@nixpkgs.nixlore.dev>
-References: <432401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
+Date: Fri, 19 Sep 2025 15:23:29 +0000
+Message-ID: <432474.c3312632015@nixpkgs.nixlore.dev>
+In-Reply-To: <432474@nixpkgs.nixlore.dev>
+References: <432474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432401#issuecomment-3311986498
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#issuecomment-3312632015
+X-GitHub-Login: jjacke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I got lucky and managed to get it building already, and even managed to make a test call!
-
-If anyone wants to test it themselves and raise issues on things that aren't working as expected, please feel free: https://github.com/Naxdy/linphone-nix
+Friendly ping :)
