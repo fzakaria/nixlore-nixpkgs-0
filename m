@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.holidays: 0.80 -> 0.81
-Date: Fri, 19 Sep 2025 23:49:53 +0000
-Message-ID: <444469.patch.a69fa19d255d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.opower: 0.15.4 -> 0.15.5
+Date: Fri, 19 Sep 2025 23:49:54 +0000
+Message-ID: <444469.patch.e97f29afd75b@nixpkgs.nixlore.dev>
 In-Reply-To: <444469@nixpkgs.nixlore.dev>
 References: <444469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444469/commits/a69fa19d255d7ec423808188f0243e725c3ec65b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444469/commits/e97f29afd75bf8c8ae7e633190078a2a29d6ce1c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vacanza/python-holidays/releases/tag/v0.81
+https://github.com/tronikos/opower/releases/tag/v0.15.5
 ---
- pkgs/development/python-modules/holidays/default.nix | 4 ++--
+ pkgs/development/python-modules/opower/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index f88a39d4e957..00496fcc251e 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
+index 7253c4116ad2..3d4bb2a2a5e2 100644
+--- a/pkgs/development/python-modules/opower/default.nix
++++ b/pkgs/development/python-modules/opower/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "holidays";
--  version = "0.80";
-+  version = "0.81";
+   pname = "opower";
+-  version = "0.15.4";
++  version = "0.15.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "vacanza";
-     repo = "python-holidays";
+   src = fetchFromGitHub {
+     owner = "tronikos";
+     repo = "opower";
      tag = "v${version}";
--    hash = "sha256-zKsJ85dd+SE2OL0t/5aHtXoHsz2WuTkg11mo2wlmeTM=";
-+    hash = "sha256-p1+/BRi/4QG524nT9lns1AGc6jeO9KTJNJ2rljkrmko=";
+-    hash = "sha256-+y2lQnF48b2PKocQw6eEDPNTqZSB4aOALMfNOIVS+Yg=";
++    hash = "sha256-K0GYXubMKh2B7KYhZOaecBWArTBayl/Wq5Ha3jJyixE=";
    };
  
-   build-system = [
+   build-system = [ setuptools ];
