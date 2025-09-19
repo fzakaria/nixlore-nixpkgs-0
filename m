@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] qtcreator: 16.0.2 -> 17.0.0
-Date: Fri, 19 Sep 2025 09:03:42 +0000
-Message-ID: <444242.c3311353148@nixpkgs.nixlore.dev>
-In-Reply-To: <444242@nixpkgs.nixlore.dev>
-References: <444242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vivaldi: 7.5.3735.74 -> 7.6.3797.52
+Date: Fri, 19 Sep 2025 09:03:59 +0000
+Message-ID: <444267.r3243915351@nixpkgs.nixlore.dev>
+In-Reply-To: <444267@nixpkgs.nixlore.dev>
+References: <444267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444242#issuecomment-3311353148
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444267#pullrequestreview-3243915351
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me test 17.0.1.
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>
