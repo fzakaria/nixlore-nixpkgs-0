@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] databricks-cli: 0.267.0 -> 0.269.0
-Date: Fri, 19 Sep 2025 05:43:06 +0000
-Message-ID: <444231.patch.c04bcb89a62a@nixpkgs.nixlore.dev>
-In-Reply-To: <444231@nixpkgs.nixlore.dev>
-References: <444231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplib: 0.19.0 -> 0.26.0
+Date: Fri, 19 Sep 2025 05:45:18 +0000
+Message-ID: <444229.c3310681891@nixpkgs.nixlore.dev>
+In-Reply-To: <444229@nixpkgs.nixlore.dev>
+References: <444229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444231/commits/c04bcb89a62a70fb64e67823f9fc257bb18aa055
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444229#issuecomment-3310681891
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/databricks-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
-index 5f6ca2df1b69..9b4d127eb4d0 100644
---- a/pkgs/by-name/da/databricks-cli/package.nix
-+++ b/pkgs/by-name/da/databricks-cli/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "databricks-cli";
--  version = "0.267.0";
-+  version = "0.269.0";
- 
-   src = fetchFromGitHub {
-     owner = "databricks";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-VQc7UYyrc5eVl/3ETswUj5vYsRnAGi6QqJwBe950biQ=";
-+    hash = "sha256-E9wxDwWBLJYh1DKREfxxJ2kts6Gd52mxjCxjelI9NaM=";
-   };
- 
-   # Otherwise these tests fail asserting that the version is 0.0.0-dev
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
-       --replace-fail "cli/0.0.0-dev" "cli/${finalAttrs.version}"
-   '';
- 
--  vendorHash = "sha256-B87LXkYLjPgabroRLj8LqGw2x8En9Wvytsac6s0RjiI=";
-+  vendorHash = "sha256-1XQ88nSziZ2+iWrHk4P0wGJo3jR9dGKMsdRZLqG+ouQ=";
- 
-   excludedPackages = [
-     "bundle/internal"
+I tried to run `nixpkgs-review` on my computer but it returns 403 HTTP code.
+```
+$ GITHUB_TOKEN=xxxx , nixpkgs-review pr https://github.com/NixOS/nixpkgs/pull/444229
+-> Fetching eval results from GitHub actions
+Traceback (most recent call last):
+File "/nix/store/y6fnhlzflry74nyi706qfvpbmgp23iiy-nixpkgs-review-3.4.0/bin/.nixpkgs-review-wrapped", line 9, in <module>
+sys.exit(main())
+^^^^^^
+File "/nix/store/y6fnhlzflry74nyi706qfvpbmgp23iiy-nixpkgs-review-3.4.0/lib/python3.12/site-packages/nixpkgs_review/__init__.py", line 11, in main
+cli.main(command, args)
+File "/nix/store/y6fnhlzflry74nyi706qfvpbmgp23iiy-nixpkgs-review-3.4.0/lib/python3.12/site-packages/nixpkgs_review/cli/__init__.py", line 354, in main
+return cast(str, args.func(args))
+^^^^^^^^^^^^^^^
+File "/nix/store/y6fnhlzflry74nyi706qfvpbmgp23iiy-nixpkgs-review-3.4.0/lib/python3.12/site-packages/nixpkgs_review/cli/pr.py", line 120, in pr_command
+(pr, builddir.path, review.build_pr(pr), review.head_commit)
+^^^^^^^^^^^^^^^^^^^
+File "/nix/store/y6fnhlzflry74nyi706qfvpbmgp23iiy-nixpkgs-review-3.4.0/lib/python3.12/site-packages/nixpkgs_review/review.py", line 327, in build_pr
+packages_per_system = self.github_client.get_github_action_eval_result(pr)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/nix/store/y6fnhlzflry74nyi706qfvpbmgp23iiy-nixpkgs-review-3.4.0/lib/python3.12/site-packages/nixpkgs_review/github.py", line 194, in get_github_action_eval_result
+changed_paths: Any = self.get_json_from_artifact(
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/nix/store/y6fnhlzflry74nyi706qfvpbmgp23iiy-nixpkgs-review-3.4.0/lib/python3.12/site-packages/nixpkgs_review/github.py", line 129, in get_json_from_artifact
+with no_redirect_opener.open(req) as resp:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/nix/store/vxl8pzgkkw8vdb4agzwm58imrfclmfrx-python3-3.12.11/lib/python3.12/urllib/request.py", line 521, in open
+response = meth(req, response)
+^^^^^^^^^^^^^^^^^^^
+File "/nix/store/vxl8pzgkkw8vdb4agzwm58imrfclmfrx-python3-3.12.11/lib/python3.12/urllib/request.py", line 630, in http_response
+response = self.parent.error(
+^^^^^^^^^^^^^^^^^^
+File "/nix/store/vxl8pzgkkw8vdb4agzwm58imrfclmfrx-python3-3.12.11/lib/python3.12/urllib/request.py", line 559, in error
+return self._call_chain(*args)
+^^^^^^^^^^^^^^^^^^^^^^^
+File "/nix/store/vxl8pzgkkw8vdb4agzwm58imrfclmfrx-python3-3.12.11/lib/python3.12/urllib/request.py", line 492, in _call_chain
+result = func(*args)
+^^^^^^^^^^^
+File "/nix/store/vxl8pzgkkw8vdb4agzwm58imrfclmfrx-python3-3.12.11/lib/python3.12/urllib/request.py", line 639, in http_error_default
+raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
+```
