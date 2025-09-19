@@ -1,48 +1,86 @@
 From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] outline: 0.87.3 -> 0.87.4
-Date: Fri, 19 Sep 2025 09:57:12 +0000
-Message-ID: <444287.patch.16edd8604c91@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/outline: drop minio to simplify test; increase memorySize do to OOM error
+Date: Fri, 19 Sep 2025 09:57:13 +0000
+Message-ID: <444287.patch.8073392362ad@nixpkgs.nixlore.dev>
 In-Reply-To: <444287@nixpkgs.nixlore.dev>
 References: <444287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444287/commits/16edd8604c9165531b63ef9991bb79ab9b76a91d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444287/commits/8073392362ad5688ce0180e3de24c7a906b453f9
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/outline/outline/releases
 ---
- pkgs/servers/web-apps/outline/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/outline.nix | 49 +++++++++--------------------------------
+ 1 file changed, 10 insertions(+), 39 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-index ecdd6f5a169e..a2f9025ba9d3 100644
---- a/pkgs/servers/web-apps/outline/default.nix
-+++ b/pkgs/servers/web-apps/outline/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/nixos/tests/outline.nix b/nixos/tests/outline.nix
+index 58c751d66f78..9dc6bab39ecc 100644
+--- a/nixos/tests/outline.nix
++++ b/nixos/tests/outline.nix
+@@ -1,15 +1,4 @@
+-{ pkgs, lib, ... }:
+-let
+-  accessKey = "BKIKJAA5BMMU2RHO6IBB";
+-  secretKey = "V7f1CwQqAcwo80UEIJEjc5gVQUSSx5ohQ9GSrr12";
+-  secretKeyFile = pkgs.writeText "outline-secret-key" ''
+-    ${secretKey}
+-  '';
+-  rootCredentialsFile = pkgs.writeText "minio-credentials-full" ''
+-    MINIO_ROOT_USER=${accessKey}
+-    MINIO_ROOT_PASSWORD=${secretKey}
+-  '';
+-in
++{ lib, ... }:
+ {
+   name = "outline";
  
- stdenv.mkDerivation rec {
-   pname = "outline";
--  version = "0.87.3";
-+  version = "0.87.4";
+@@ -17,37 +6,19 @@ in
  
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${version}";
--    hash = "sha256-hayA8zYSl4PFRlsK6n2881eef2J9Oy3FhiMFgdFgONY=";
-+    hash = "sha256-gsQPDbKTzsXV8y8/xMxmhJM6pI+zDkx/r1Zk83ixb7k=";
-   };
+   node.pkgsReadOnly = false;
  
-   nativeBuildInputs = [
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+-  nodes.outline =
+-    { pkgs, config, ... }:
+-    {
+-      nixpkgs.config.allowUnfree = true;
+-      environment.systemPackages = [ pkgs.minio-client ];
+-      services.outline = {
+-        enable = true;
+-        forceHttps = false;
+-        storage = {
+-          inherit accessKey secretKeyFile;
+-          uploadBucketUrl = "http://localhost:9000";
+-          uploadBucketName = "outline";
+-          region = config.services.minio.region;
+-        };
+-      };
+-      services.minio = {
+-        enable = true;
+-        inherit rootCredentialsFile;
++  nodes.outline = {
++    virtualisation.memorySize = 2 * 1024;
++    nixpkgs.config.allowUnfree = true;
++    services.outline = {
++      enable = true;
++      forceHttps = false;
++      storage = {
++        storageType = "local";
+       };
+     };
++  };
  
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-1u9/I1H2BsUS5qPwNAdCrug3ekCTyWHd60kR9FXugV0=";
-+    hash = "sha256-/bWDFIGElBc1lMODKTxmSkal9c4L1iTPd521/DVYyxo=";
-   };
- 
-   configurePhase = ''
+   testScript = ''
+-    machine.wait_for_unit("minio.service")
+-    machine.wait_for_open_port(9000)
+-
+-    # Create a test bucket on the server
+-    machine.succeed(
+-        "mc alias set minio http://localhost:9000 ${accessKey} ${secretKey} --api s3v4"
+-    )
+-    machine.succeed("mc mb minio/outline")
+-
+     outline.wait_for_unit("outline.service")
+     outline.wait_for_open_port(3000)
+     outline.succeed("curl --fail http://localhost:3000/")
