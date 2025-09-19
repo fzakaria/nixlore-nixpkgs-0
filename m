@@ -1,42 +1,55 @@
-From: "cprice11" <krister.price+github@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hping: Update homepage
-Date: Fri, 19 Sep 2025 21:18:34 +0000
-Message-ID: <444443.patch.7d1ffff04c42@nixpkgs.nixlore.dev>
-In-Reply-To: <444443@nixpkgs.nixlore.dev>
-References: <444443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtiff: 4.7.0 -> 4.7.1
+Date: Fri, 19 Sep 2025 21:19:46 +0000
+Message-ID: <444444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444443/commits/7d1ffff04c426b3dea5449bf40b794c9bc1e6618
-X-GitHub-Login: cprice11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444444
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [hping.org](www.hping.org) url lapsed sometime in 2023 ([last
-capture]). It appears to now be a korean gambling site. I'm updating it
-to the [source repository] the package pulls from instead.
+Changes: https://libtiff.gitlab.io/libtiff/releases/v4.7.1.html
 
-Alternately, we could use the [last capture] link from archive.org
-instead, but as far as I can tell that seems to be a less common
-solution accross nixpgs (I found 11 instances for mostly small projects)
+## Things done
 
-[source repository]: https://github.com/antirez/hping
-[last capture]:
-https://web.archive.org/web/20221101000000*/www.hping.org
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/hp/hping/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/hp/hping/package.nix b/pkgs/by-name/hp/hping/package.nix
-index ff8d2a72302b..23edf38d2a76 100644
---- a/pkgs/by-name/hp/hping/package.nix
-+++ b/pkgs/by-name/hp/hping/package.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "Command-line oriented TCP/IP packet assembler/analyzer";
--    homepage = "http://www.hping.org/";
-+    homepage = "https://github.com/antirez/hping";
-     license = licenses.gpl2Only;
-     platforms = platforms.unix;
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444444
+base-commit: d07af9b07a5fb0d212372f4d796f11d6267476ee
