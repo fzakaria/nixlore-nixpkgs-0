@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testssl: 3.2.1 -> 3.2.2
-Date: Fri, 19 Sep 2025 13:33:26 +0000
-Message-ID: <444105.merged.1758288806@nixpkgs.nixlore.dev>
-In-Reply-To: <444105@nixpkgs.nixlore.dev>
-References: <444105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hx-lsp: init at 0.2.11
+Date: Fri, 19 Sep 2025 13:34:01 +0000
+Message-ID: <444199.r3244894828@nixpkgs.nixlore.dev>
+In-Reply-To: <444199@nixpkgs.nixlore.dev>
+References: <444199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444105
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444199#pullrequestreview-3244894828
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 669b36efb663828b9450f1deb7010aff979b82f2.
+Approved.
+
+Looks good.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
