@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl: reuse lib.normalizeHashes
-Date: Fri, 19 Sep 2025 12:46:08 +0000
-Message-ID: <444328.rc2362774630@nixpkgs.nixlore.dev>
-In-Reply-To: <444328.patch.97a62ed9bdc7@nixpkgs.nixlore.dev>
-References: <444328@nixpkgs.nixlore.dev> <444328.patch.97a62ed9bdc7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_update:_inputplumber_0.60.8_=E2=86=92_0.63.1?=
+Date: Fri, 19 Sep 2025 12:46:26 +0000
+Message-ID: <444194.c3312067613@nixpkgs.nixlore.dev>
+In-Reply-To: <444194@nixpkgs.nixlore.dev>
+References: <444194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444328#discussion_r2362774630
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444194#issuecomment-3312067613
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-> @@ -144,54 +144,23 @@ let
-> [...]
-> -      }
-> -    else if cacert != null then
-> -      {
-> -        outputHashAlgo = "sha256";
-> -        outputHash = "";
-> -      }
-> -    else
-> -      throw "fetchurl requires a hash for fixed-output derivation: ${lib.generators.toPretty { } urls_}";
-
-This error message will no longer be as clear.  Maybe that's okay.
+And you haven't even updated the source.
