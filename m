@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slint-lsp: 1.13.0 -> 1.13.1
-Date: Fri, 19 Sep 2025 02:52:50 +0000
-Message-ID: <444200.patch.fd5d5c7b14fa@nixpkgs.nixlore.dev>
-In-Reply-To: <444200@nixpkgs.nixlore.dev>
-References: <444200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udev rules for tuxedo drivers
+Date: Fri, 19 Sep 2025 02:53:22 +0000
+Message-ID: <444087.rc2361609324@nixpkgs.nixlore.dev>
+In-Reply-To: <444087.patch.62aeb4379185@nixpkgs.nixlore.dev>
+References: <444087@nixpkgs.nixlore.dev> <444087.patch.62aeb4379185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444200/commits/fd5d5c7b14faa6e589a1afb90c3c1c3aa0af9782
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444087#discussion_r2361609324
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slint-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/tuxedo-drivers/default.nix b/pkgs/os-specific/linux/tuxedo-drivers/default.nix
+> @@ -26,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    postInstall = ''
+>      echo "Running postInstallhook"
+> +    substituteInPlace usr/lib/udev/rules.d/* \
+> +      --replace-quiet "/bin/bash" "${lib.getExe pkgsHostHost.bash}" \
 
-diff --git a/pkgs/by-name/sl/slint-lsp/package.nix b/pkgs/by-name/sl/slint-lsp/package.nix
-index 4e701856a994..2edeb1b5674e 100644
---- a/pkgs/by-name/sl/slint-lsp/package.nix
-+++ b/pkgs/by-name/sl/slint-lsp/package.nix
-@@ -15,14 +15,14 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "slint-lsp";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-xgGkgL2UyRBef57lA4dpVx3RcC7R+1Y2ejV8h6yzQCA=";
-+    hash = "sha256-XEs7zJWocRZgVPPDM/IxOOwE7ofh+b7A/TJrQw/mMOo=";
-   };
- 
--  cargoHash = "sha256-TgI7MsWtI2mwXuTpaXLRmoNfghLoXqlM1/NIFKNU0Uc=";
-+  cargoHash = "sha256-DAoqfnis95oEPBgYeOdR3zUVdoKbay780iJ6zVkxdDU=";
- 
-   rpathLibs = [
-     fontconfig
+I think `pkgsHostHost` is actually the same as `pkgs` even in a `buildPlatform` != `hostPlatform` scenario?
+So this could just be `bash` and that's probably what everybody else is doing?
