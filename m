@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.linode-api: 5.34.0 -> 5.35.0
-Date: Fri, 19 Sep 2025 13:26:56 +0000
-Message-ID: <444307.merged.1758288416@nixpkgs.nixlore.dev>
-In-Reply-To: <444307@nixpkgs.nixlore.dev>
-References: <444307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchurl: reuse lib.normalizeHashes
+Date: Fri, 19 Sep 2025 13:27:04 +0000
+Message-ID: <444328.rc2362891826@nixpkgs.nixlore.dev>
+In-Reply-To: <444328.rc2362774630@nixpkgs.nixlore.dev>
+References: <444328@nixpkgs.nixlore.dev> <444328.rc2362774630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444307
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444328#discussion_r2362891826
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4187816bcefd496eb1df5f5e3cc8c9c719f2f75c.
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -144,54 +144,23 @@ let
+> [...]
+> -      }
+> -    else if cacert != null then
+> -      {
+> -        outputHashAlgo = "sha256";
+> -        outputHash = "";
+> -      }
+> -    else
+> -      throw "fetchurl requires a hash for fixed-output derivation: ${lib.generators.toPretty { } urls_}";
+
+Sorry, I've realized I should refactor the code a bit to improve the error messaging for other fetchers too. Can you check it out again?
