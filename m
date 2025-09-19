@@ -1,27 +1,29 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
-Date: Fri, 19 Sep 2025 19:03:36 +0000
-Message-ID: <444137.rc2364180585@nixpkgs.nixlore.dev>
-In-Reply-To: <444137.rc2364162628@nixpkgs.nixlore.dev>
-References: <444137@nixpkgs.nixlore.dev> <444137.rc2364162628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lely-core: init at 2.3.5
+Date: Fri, 19 Sep 2025 19:06:02 +0000
+Message-ID: <444393.c3313460884@nixpkgs.nixlore.dev>
+In-Reply-To: <444393@nixpkgs.nixlore.dev>
+References: <444393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2364180585
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444393#issuecomment-3313460884
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    kdePackages.wrapQtAppsHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    qt6.qtbase
-> +    qt6.qtconnectivity
-> +    qt6.qtmultimedia
-> +    pulseaudio
+## `nixpkgs-review` result
 
-ok good to know
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444393`
+Commit: `7a9ebdf83873d43fcfe1fc083754022bee477d37`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- lely-core
+- lely-core.dev
+- lely-core.lib
