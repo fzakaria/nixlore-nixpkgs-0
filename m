@@ -1,75 +1,51 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uradvd: 0-unstable-2025-08-16 -> r26-1e64364d
-Date: Fri, 19 Sep 2025 13:15:04 +0000
-Message-ID: <443901.c3312157531@nixpkgs.nixlore.dev>
-In-Reply-To: <443901@nixpkgs.nixlore.dev>
-References: <443901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli-bin: 0.4.0 -> 0.5.4
+Date: Fri, 19 Sep 2025 13:15:34 +0000
+Message-ID: <443914.c3312159666@nixpkgs.nixlore.dev>
+In-Reply-To: <443914@nixpkgs.nixlore.dev>
+References: <443914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443901#issuecomment-3312157531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443914#issuecomment-3312159666
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+## `nixpkgs-review` result
 
-Is ok but i think you can change that testers to :
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```
-{
-  stdenv,
-  lib,
-  fetchFromGitHub,
-  git,
-  uradvd,
-  versionCheckHook,
-  nix-update-script,
-}:
+Command: `nixpkgs-review pr 443914`
+Commit: [`890e7392b0172d9814a4bade4513d46b78f9e81f`](https://github.com/NixOS/nixpkgs/commit/890e7392b0172d9814a4bade4513d46b78f9e81f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/890e7392b0172d9814a4bade4513d46b78f9e81f..pull/443914/head))
+Merge: [`0e9a82587d3911cf7194074d25119fecf316aee8`](https://github.com/NixOS/nixpkgs/commit/0e9a82587d3911cf7194074d25119fecf316aee8)
 
-stdenv.mkDerivation (finalAttrs: {
-  pname = "uradvd";
-  version = "r19-318ed497";
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/17857624527
 
-  nativeBuildInputs = [
-    git
-  ];
+---
+### `x86_64-linux`
 
-  src = fetchFromGitHub {
-    deepClone = true;
-    owner = "freifunk-gluon";
-    repo = "uradvd";
-    rev = "318ed497cc847dc19c1a648988f91fc91f89b20f";
-    hash = "sha256-Seq07o6dB/Z2RUPD8KPvhYziIFKILS0myAsISkWWPhY=";
-  };
+  :white_check_mark: 1 package built:
 
-  installPhase = ''
-    runHook preInstall
+- gemini-cli-bin
 
-    install -D --mode=0755 uradvd -t "$out/bin"
+---
+### `aarch64-linux`
 
-    runHook postInstall
-  '';
+  :white_check_mark: 1 package built:
 
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = "--version";
-  doInstallCheck = true;
+- gemini-cli-bin
 
-  passthru = {
-    updateScript = nix-update-script { };
-  };
+---
+### `x86_64-darwin` (sandbox = true)
 
-  meta = {
-    description = "Tiny IPv6 Router Advertisement Daemon";
-    homepage = "https://github.com/freifunk-gluon/uradvd";
-    license = lib.licenses.bsd2;
-    platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ aiyion ];
-    mainProgram = "uradvd";
-  };
-})
-```
+  :white_check_mark: 1 package built:
 
-Best Regards
+- gemini-cli-bin
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
