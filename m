@@ -1,32 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "a1994sc" <a1994sc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-09-19
-Date: Fri, 19 Sep 2025 19:11:22 +0000
-Message-ID: <444419.c3313483319@nixpkgs.nixlore.dev>
-In-Reply-To: <444419@nixpkgs.nixlore.dev>
-References: <444419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-dt: 0.4.6 -> 0.4.8
+Date: Fri, 19 Sep 2025 19:11:47 +0000
+Message-ID: <444235.c3313485074@nixpkgs.nixlore.dev>
+In-Reply-To: <444235@nixpkgs.nixlore.dev>
+References: <444235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444419#issuecomment-3313483319
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444235#issuecomment-3313485074
+X-GitHub-Login: a1994sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package linux_xanmod_latest --package linux_xanmod`
-Commit: `a0fdef5e2b05ed59582ce95b9c5a9efb6cfa8763`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- linux_xanmod
-- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
-- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
-- linux_xanmod_latest
-- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
-- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
+@NixOS/nixpkgs-merge-bot merge
