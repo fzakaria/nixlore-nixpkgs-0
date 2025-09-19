@@ -1,15 +1,17 @@
-From: "gekoke" <gekoke@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jiratui: init at 1.1.0
-Date: Fri, 19 Sep 2025 09:58:49 +0000
-Message-ID: <442025.c3311533259@nixpkgs.nixlore.dev>
-In-Reply-To: <442025@nixpkgs.nixlore.dev>
-References: <442025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] curlMinimal: apply patches for CVE-2025-9086 and CVE-2025-10148
+Date: Fri, 19 Sep 2025 10:49:42 +0000
+Message-ID: <441889.c3311724003@nixpkgs.nixlore.dev>
+In-Reply-To: <441889@nixpkgs.nixlore.dev>
+References: <441889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442025#issuecomment-3311533259
-X-GitHub-Login: gekoke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441889#issuecomment-3311724003
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in de22d1a8beb1fe416d1aa0a70bfcf96d3ff1927f
+Whoops, I thought I had built curlFull.
+
+Anyway, fix can be reviewed here: #444299
