@@ -1,15 +1,27 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whdd: init at 3.1
-Date: Fri, 19 Sep 2025 17:34:59 +0000
-Message-ID: <444288.r3246107672@nixpkgs.nixlore.dev>
-In-Reply-To: <444288@nixpkgs.nixlore.dev>
-References: <444288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-rich-presence-plex: init at version 2.16.0
+Date: Fri, 19 Sep 2025 17:35:33 +0000
+Message-ID: <444191.rc2363864864@nixpkgs.nixlore.dev>
+In-Reply-To: <444191.rc2363472336@nixpkgs.nixlore.dev>
+References: <444191@nixpkgs.nixlore.dev> <444191.rc2363472336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444288#pullrequestreview-3246107672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444191#discussion_r2363864864
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found out a thing about WHDD
+> diff --git a/pkgs/by-name/di/discord-rich-presence-plex/package.nix b/pkgs/by-name/di/discord-rich-presence-plex/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +{
+> +  lib,
+> +  python3Packages,
+> +  python3,
+> +  fetchFromGitHub,
+> +  makeWrapper,
+> +}:
+> +# https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-function
+
+yup. may `git commit --amend --no-edit` be with you
