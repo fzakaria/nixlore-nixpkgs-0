@@ -1,35 +1,43 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] coqPackages.coqutil: modernize mkCoqDerivation release hash format
-Date: Fri, 19 Sep 2025 09:02:23 +0000
-Message-ID: <444273.patch.3730ba921c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] coqPackages.corn: modernize mkCoqDerivation release hash format
+Date: Fri, 19 Sep 2025 09:02:24 +0000
+Message-ID: <444273.patch.13b98ceb6d1b@nixpkgs.nixlore.dev>
 In-Reply-To: <444273@nixpkgs.nixlore.dev>
 References: <444273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/3730ba921c8b5859ddfa78196a69fb715e5da597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/13b98ceb6d1bfec87da50c9e1b9ba7a1ffc5c45f
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/coqutil/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/coq-modules/corn/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/coqutil/default.nix b/pkgs/development/coq-modules/coqutil/default.nix
-index 031eb1f8cb86..0c7a1d393f2f 100644
---- a/pkgs/development/coq-modules/coqutil/default.nix
-+++ b/pkgs/development/coq-modules/coqutil/default.nix
-@@ -24,9 +24,9 @@
+diff --git a/pkgs/development/coq-modules/corn/default.nix b/pkgs/development/coq-modules/corn/default.nix
+index 660dbabde284..56141662db9e 100644
+--- a/pkgs/development/coq-modules/corn/default.nix
++++ b/pkgs/development/coq-modules/corn/default.nix
+@@ -40,13 +40,13 @@
+       }
      ] null;
+   release = {
+-    "8.8.1".sha256 = "0gh32j0f18vv5lmf6nb87nr5450w6ai06rhrnvlx2wwi79gv10wp";
+-    "8.12.0".sha256 = "0b92vhyzn1j6cs84z2182fn82hxxj0bqq7hk6cs4awwb3vc7dkhi";
+-    "8.13.0".sha256 = "1wzr7mdsnf1rq7q0dvmv55vxzysy85b00ahwbs868bl7m8fk8x5b";
+-    "8.16.0".sha256 = "sha256-ZE/EEIndxHfo/9Me5NX4ZfcH0ZAQ4sRfZY7LRZfLXBQ=";
+-    "8.18.0".sha256 = "sha256-ow3mfarZ1PvBGf5WLnI8LdF3E+8A6fN7cOcXHrZJLo0=";
+-    "8.19.0".sha256 = "sha256-h5MlfRuv2hTbxGmpLUEGQO1YqQTwUNEHZzCfvdOU1TA=";
+-    "8.20.0".sha256 = "sha256-tl68REU6xTbSOzhPucQPd9A3YnnaMNbSY8gl4Seyp10=";
++    "8.8.1".hash = "sha256:0gh32j0f18vv5lmf6nb87nr5450w6ai06rhrnvlx2wwi79gv10wp";
++    "8.12.0".hash = "sha256:0b92vhyzn1j6cs84z2182fn82hxxj0bqq7hk6cs4awwb3vc7dkhi";
++    "8.13.0".hash = "sha256:1wzr7mdsnf1rq7q0dvmv55vxzysy85b00ahwbs868bl7m8fk8x5b";
++    "8.16.0".hash = "sha256-ZE/EEIndxHfo/9Me5NX4ZfcH0ZAQ4sRfZY7LRZfLXBQ=";
++    "8.18.0".hash = "sha256-ow3mfarZ1PvBGf5WLnI8LdF3E+8A6fN7cOcXHrZJLo0=";
++    "8.19.0".hash = "sha256-h5MlfRuv2hTbxGmpLUEGQO1YqQTwUNEHZzCfvdOU1TA=";
++    "8.20.0".hash = "sha256-tl68REU6xTbSOzhPucQPd9A3YnnaMNbSY8gl4Seyp10=";
+   };
  
-   releaseRev = v: "v${v}";
--  release."0.0.7".sha256 = "sha256-A5QDQscZ9BUxxcGTI2RDYOKTZoCYexJQuGNl9i+Wt/g=";
--  release."0.0.6".sha256 = "sha256-c/ddrj0ahuaj9Zu7YBqK7Q0ur+LK7Fgaa//nxQpQcm4=";
--  release."0.0.5".sha256 = "sha256-vkZIAAr82GNuCGlCVRgSCj/nqIdD8FITBiX1a8fybqw=";
-+  release."0.0.7".hash = "sha256-A5QDQscZ9BUxxcGTI2RDYOKTZoCYexJQuGNl9i+Wt/g=";
-+  release."0.0.6".hash = "sha256-c/ddrj0ahuaj9Zu7YBqK7Q0ur+LK7Fgaa//nxQpQcm4=";
-+  release."0.0.5".hash = "sha256-vkZIAAr82GNuCGlCVRgSCj/nqIdD8FITBiX1a8fybqw=";
- 
-   nativeBuildInputs = [ findutils ];
- 
+   configureScript = "./configure.sh";
