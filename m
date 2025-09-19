@@ -1,29 +1,15 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxai: init at 1.1.1
-Date: Fri, 19 Sep 2025 22:45:05 +0000
-Message-ID: <444178.rc2364730248@nixpkgs.nixlore.dev>
-In-Reply-To: <444178.rc2364676209@nixpkgs.nixlore.dev>
-References: <444178@nixpkgs.nixlore.dev> <444178.rc2364676209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rerun: 0.24.1 -> 0.25.1
+Date: Fri, 19 Sep 2025 22:49:18 +0000
+Message-ID: <444377.c3314065650@nixpkgs.nixlore.dev>
+In-Reply-To: <444377@nixpkgs.nixlore.dev>
+References: <444377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444178#discussion_r2364730248
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444377#issuecomment-3314065650
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tm/tmuxai/package.nix b/pkgs/by-name/tm/tmuxai/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  doInstallCheck = true;
-> +
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "AI-Powered, Non-Intrusive Terminal Assistant";
-
-oops dumb of me, i thought from your prev comment you wanted me to _replace_ homepage with changelog, not just add changelog
-
-wasn't thinking too hard i guess 😬
+I updated `datafusion` to 48 and not 49 as `rerun-sdk` is incompatible with the latter.
