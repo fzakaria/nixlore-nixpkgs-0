@@ -1,27 +1,18 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove bower
-Date: Fri, 19 Sep 2025 19:04:42 +0000
-Message-ID: <443594.rc2364185587@nixpkgs.nixlore.dev>
-In-Reply-To: <443594.patch.a71bf6cd30a7@nixpkgs.nixlore.dev>
-References: <443594@nixpkgs.nixlore.dev> <443594.patch.a71bf6cd30a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uradvd: 0-unstable-2025-08-16 -> r26-1e64364d
+Date: Fri, 19 Sep 2025 19:10:44 +0000
+Message-ID: <443901.c3313480871@nixpkgs.nixlore.dev>
+In-Reply-To: <443901@nixpkgs.nixlore.dev>
+References: <443901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443594#discussion_r2364185587
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443901#issuecomment-3313480871
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/redirects.json b/doc/redirects.json
-> @@ -2786,33 +2786,6 @@
-> [...]
-> -    "index.html#ex-buildBowerComponentsDefaultNix"
-> -  ],
-> -  "ssec-bower2nix-troubleshooting": [
-> -    "index.html#ssec-bower2nix-troubleshooting"
-> -  ],
-> -  "enocache-errors-from-buildbowercomponents": [
-> -    "index.html#enocache-errors-from-buildbowercomponents"
-> -  ],
+I've been there already, that won't happen.
+The lead developer does not like the idea of duplicating the information...
 
-These headings need to redirect some place. e.g. release notes.
+Should I leave it as is, or revert to the previous version?
