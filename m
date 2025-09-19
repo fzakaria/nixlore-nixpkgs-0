@@ -1,56 +1,79 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "sund3RRR" <evenquantity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amnezia-vpn: fix awg connection
-Date: Fri, 19 Sep 2025 07:33:06 +0000
-Message-ID: <444248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amnezia-vpn: fix awg connection
+Date: Fri, 19 Sep 2025 07:33:07 +0000
+Message-ID: <444248.patch.da3a63b26e81@nixpkgs.nixlore.dev>
+In-Reply-To: <444248@nixpkgs.nixlore.dev>
+References: <444248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444248/commits/da3a63b26e81f4dbe57e9ba40378e4bb2827f736
 X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Fix amneziaWG connection issue by downgrading the `amneziawg-go` dependency
-
-Fixes https://github.com/NixOS/nixpkgs/issues/444094
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/am/amnezia-vpn/package.nix | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444248
-base-commit: 984cd9c38b461d4fb4f3a5d95c982c98559e043d
+diff --git a/pkgs/by-name/am/amnezia-vpn/package.nix b/pkgs/by-name/am/amnezia-vpn/package.nix
+index 4ecf597716b7..2073de8fc4b6 100644
+--- a/pkgs/by-name/am/amnezia-vpn/package.nix
++++ b/pkgs/by-name/am/amnezia-vpn/package.nix
+@@ -23,6 +23,22 @@
+   bash,
+ }:
+ let
++  awg-vendored = amneziawg-go.overrideAttrs (
++    finalAttrs: prevAttrs: {
++      name = "amneziawg-go";
++      version = "0.2.13";
++
++      src = fetchFromGitHub {
++        owner = "amnezia-vpn";
++        repo = "amneziawg-go";
++        tag = "v${finalAttrs.version}";
++        hash = "sha256-vXSPUGBMP37kXJ4Zn5TDLAzG8N+yO/IIj9nSKrZ+sFA=";
++      };
++
++      vendorHash = "sha256-9OtIb3UQXpAA0OzPhDIdb9lXZQHHiYCcmjHAU+vCtpk=";
++    }
++  );
++
+   amnezia-tun2socks = tun2socks.overrideAttrs (
+     finalAttrs: prevAttrs: {
+       pname = "amnezia-tun2socks";
+@@ -77,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     substituteInPlace client/platforms/linux/daemon/wireguardutilslinux.cpp \
+-      --replace-fail 'm_tunnel.start(appPath.filePath("../../client/bin/wireguard-go"), wgArgs);' 'm_tunnel.start("${amneziawg-go}/bin/amneziawg-go", wgArgs);'
++      --replace-fail 'm_tunnel.start(appPath.filePath("../../client/bin/wireguard-go"), wgArgs);' 'm_tunnel.start("${awg-vendored}/bin/amneziawg-go", wgArgs);'
+     substituteInPlace client/utilities.cpp \
+       --replace-fail 'return Utils::executable("../../client/bin/openvpn", true);' 'return Utils::executable("${openvpn}/bin/openvpn", false);' \
+       --replace-fail 'return Utils::executable("../../client/bin/tun2socks", true);' 'return Utils::executable("${amnezia-tun2socks}/bin/amnezia-tun2socks", false);' \
+@@ -146,13 +162,15 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    inherit amnezia-tun2socks amnezia-xray;
++    inherit amnezia-tun2socks amnezia-xray awg-vendored;
+     updateScript = nix-update-script {
+       extraArgs = [
+         "--subpackage"
+         "amnezia-tun2socks"
+         "--subpackage"
+         "amnezia-xray"
++        "--subpackage"
++        "awg-vendored"
+       ];
+     };
+   };
+@@ -164,6 +182,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.gpl3;
+     mainProgram = "AmneziaVPN";
+     maintainers = with maintainers; [ sund3RRR ];
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+   };
+ })
