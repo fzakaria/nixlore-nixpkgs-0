@@ -1,29 +1,44 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
-Date: Fri, 19 Sep 2025 16:02:29 +0000
-Message-ID: <444137.rc2363445498@nixpkgs.nixlore.dev>
-In-Reply-To: <444137.patch.5c4a0a541a06@nixpkgs.nixlore.dev>
-References: <444137@nixpkgs.nixlore.dev> <444137.patch.5c4a0a541a06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] miniflux: 2.2.12 -> 2.2.13
+Date: Fri, 19 Sep 2025 16:02:31 +0000
+Message-ID: <444381.c3312764456@nixpkgs.nixlore.dev>
+In-Reply-To: <444381@nixpkgs.nixlore.dev>
+References: <444381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2363445498
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444381#issuecomment-3312764456
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "librepods";
-> +  version = "0.1.0-rc.4-unstable-2025-09-02";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "kavishdevar";
-> +    repo = finalAttrs.pname;
-> +    rev = "f547cc13c0cb1a021f6ea7b88056b1a54d440ebf";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444381 --additional-package miniflux.tests`
+Commit: `a7170c6d0a09d100edf567aee0042ffa41fd3924`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- miniflux
+- miniflux.tests
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- miniflux
+- miniflux.tests
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- miniflux
+- miniflux.tests
