@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libheif: use absolute binary path in thumbnailer file
-Date: Thu, 18 Sep 2025 14:34:59 +0000
-Message-ID: <427112.r3240160180@nixpkgs.nixlore.dev>
-In-Reply-To: <427112@nixpkgs.nixlore.dev>
-References: <427112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pff-tools: init at 0-unstable-2025-07-22
+Date: Fri, 19 Sep 2025 13:23:09 +0000
+Message-ID: <427421.c3312189094@nixpkgs.nixlore.dev>
+In-Reply-To: <427421@nixpkgs.nixlore.dev>
+References: <427421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427112#pullrequestreview-3240160180
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427421#issuecomment-3312189094
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi,
 
-Lgtm
+Im close this PR because is superseded by https://github.com/NixOS/nixpkgs/pull/427431
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Best Regards
