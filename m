@@ -1,15 +1,17 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxManualConfig: Handle only y and m in readConfig, plus one minor fix
-Date: Fri, 19 Sep 2025 16:48:15 +0000
-Message-ID: <444250.c3312931768@nixpkgs.nixlore.dev>
-In-Reply-To: <444250@nixpkgs.nixlore.dev>
-References: <444250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvswitch: update licenses; ovn: update licenses
+Date: Fri, 19 Sep 2025 16:49:18 +0000
+Message-ID: <444386.r3245878359@nixpkgs.nixlore.dev>
+In-Reply-To: <444386@nixpkgs.nixlore.dev>
+References: <444386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444250#issuecomment-3312931768
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444386#pullrequestreview-3245878359
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes here work for me, however I think it would be nicer to have `getValue` do something meaningful for string values, currently they always return `null`.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
