@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opam-publish: 2.5.1 -> 2.6.0
-Date: Fri, 19 Sep 2025 23:16:05 +0000
-Message-ID: <444464.patch.f2c263dcb942@nixpkgs.nixlore.dev>
-In-Reply-To: <444464@nixpkgs.nixlore.dev>
-References: <444464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rerun: 0.24.1 -> 0.25.1
+Date: Fri, 19 Sep 2025 23:20:38 +0000
+Message-ID: <444377.c3314158692@nixpkgs.nixlore.dev>
+In-Reply-To: <444377@nixpkgs.nixlore.dev>
+References: <444377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444464/commits/f2c263dcb942b3203ca608552af71912980dc06a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444377#issuecomment-3314158692
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opam-publish/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opam-publish/package.nix b/pkgs/by-name/op/opam-publish/package.nix
-index b6ccbd11210b..96d4165bba75 100644
---- a/pkgs/by-name/op/opam-publish/package.nix
-+++ b/pkgs/by-name/op/opam-publish/package.nix
-@@ -19,13 +19,13 @@ in
- 
- buildDunePackage rec {
-   pname = "opam-publish";
--  version = "2.5.1";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "ocaml-opam";
-     repo = "opam-publish";
-     rev = version;
--    hash = "sha256-clTEm2DGxcNsv+Y1wwWwnM/lrRJDQBHsncwrdqVWA5U=";
-+    hash = "sha256-HEmeY3k1sHMNhIUD0GmVlUKKRxC+z/tMAqHGQNT48LA=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444377`
+Commit: `192a1b856a7168d74dcf312774ca1a1ced5f3f59`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- python312Packages.datafusion
+- python312Packages.datafusion.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.datafusion
+- python313Packages.datafusion.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
