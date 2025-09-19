@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saga: 9.9.1 -> 9.9.2
-Date: Fri, 19 Sep 2025 13:02:47 +0000
-Message-ID: <444340.patch.ad89e824444e@nixpkgs.nixlore.dev>
-In-Reply-To: <444340@nixpkgs.nixlore.dev>
-References: <444340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.82.166 -> 1.82.170
+Date: Fri, 19 Sep 2025 13:03:30 +0000
+Message-ID: <444190.c3312119343@nixpkgs.nixlore.dev>
+In-Reply-To: <444190@nixpkgs.nixlore.dev>
+References: <444190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444340/commits/ad89e824444e8b467e13bdfc4f23c593b9f6b1da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444190#issuecomment-3312119343
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/saga/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/saga/package.nix b/pkgs/by-name/sa/saga/package.nix
-index 4c253f50285e..4cea74a97fa2 100644
---- a/pkgs/by-name/sa/saga/package.nix
-+++ b/pkgs/by-name/sa/saga/package.nix
-@@ -33,11 +33,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "saga";
--  version = "9.9.1";
-+  version = "9.9.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/saga-gis/saga-${version}.tar.gz";
--    hash = "sha256-InypyVCk08tsByKaIBRFWldwRz1AkNCgFD3DL4OG84w=";
-+    hash = "sha256-fBnHootXNwdnB+TnBMS7U7oPWhs3p7cFvPVbAIwQCBE=";
-   };
- 
-   sourceRoot = "saga-${version}/saga-gis";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444190`
+Commit: [`0e0cfd698f9aab1d313a5b5affb823cbacee1aca`](https://github.com/NixOS/nixpkgs/commit/0e0cfd698f9aab1d313a5b5affb823cbacee1aca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e0cfd698f9aab1d313a5b5affb823cbacee1aca..pull/444190/head))
+Merge: [`1f84126edeb395298291df71485383c6588c6b31`](https://github.com/NixOS/nixpkgs/commit/1f84126edeb395298291df71485383c6588c6b31)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17858870553
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- brave
