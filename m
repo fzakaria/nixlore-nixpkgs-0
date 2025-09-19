@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.py-melissa-climate: 2.1.2 -> 2.1.4
-Date: Fri, 19 Sep 2025 23:49:55 +0000
-Message-ID: <444469.patch.32b363cf8771@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python3Packages.pyemoncms: 0.1.2 -> 0.1.3
+Date: Fri, 19 Sep 2025 23:49:56 +0000
+Message-ID: <444469.patch.d0e0f63b7bcd@nixpkgs.nixlore.dev>
 In-Reply-To: <444469@nixpkgs.nixlore.dev>
 References: <444469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444469/commits/32b363cf877144915d35a02b973a2b1271afafb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444469/commits/d0e0f63b7bcdcbe1b33a5d5fc533d84411d3457c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kennedyshead/py-melissa-climate/compare/2.1.2...2.1.4
+https://github.com/Open-Building-Management/pyemoncms/releases/tag/v0.1.3
 ---
- .../python-modules/py-melissa-climate/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyemoncms/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-melissa-climate/default.nix b/pkgs/development/python-modules/py-melissa-climate/default.nix
-index 019b84bbf9fc..dc66538400e2 100644
---- a/pkgs/development/python-modules/py-melissa-climate/default.nix
-+++ b/pkgs/development/python-modules/py-melissa-climate/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/pyemoncms/default.nix b/pkgs/development/python-modules/pyemoncms/default.nix
+index 8651b61f8863..d1faa4e4863f 100644
+--- a/pkgs/development/python-modules/pyemoncms/default.nix
++++ b/pkgs/development/python-modules/pyemoncms/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "py-melissa-climate";
--  version = "2.1.2";
-+  version = "2.1.4";
+   pname = "pyemoncms";
+-  version = "0.1.2";
++  version = "0.1.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "kennedyshead";
-     repo = "py-melissa-climate";
--    tag = "V${version}";
--    hash = "sha256-Z1A0G3g8dyoG+zUxUTqI/OxczvUVy2kSI04YP0WeXso=";
-+    tag = version;
-+    hash = "sha256-zYr+nKdO+lCLLYGSvY16MUs8TxbWcyaoQk9cwNQ704Y=";
+     owner = "Open-Building-Management";
+     repo = "pyemoncms";
+     tag = "v${version}";
+-    hash = "sha256-61i7VKmPSMUrUSgnDtKROdDdM0QDqOTsqnLjGLkgGII=";
++    hash = "sha256-Bvcnl3av9SF0CNUjg/QDdvENIEgPg26fAJ522jBrL7Q=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
