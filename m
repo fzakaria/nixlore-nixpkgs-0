@@ -1,10 +1,10 @@
 From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: python3Packages.zstandard 0.23.0 -> 0.24.0
-Date: Fri, 19 Sep 2025 01:09:32 +0000
-Message-ID: <444179@nixpkgs.nixlore.dev>
+Subject: Update Request: cacert 3.115 -> 3.116
+Date: Fri, 19 Sep 2025 01:11:40 +0000
+Message-ID: <444180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444180
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-python3Packages.zstandard
+cacert
 
 ### Upstream version
 
-0.23.0
+3.116
 
 ### Nixpkgs version
 
-0.25.0
+3.115
 
 ### Changelog
 
-https://github.com/indygreg/python-zstandard/releases/tag/0.24.0
-https://github.com/indygreg/python-zstandard/releases/tag/0.25.0
+https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/zxWrLirHa9M
 
 ### Additional context
 
@@ -37,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-@arnoldfarkas
+@fpletz @lukegb
 
 ---
 
@@ -58,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/444179
+GitHub: https://github.com/NixOS/nixpkgs/issues/444180
