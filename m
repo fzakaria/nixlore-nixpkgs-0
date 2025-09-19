@@ -1,60 +1,60 @@
-From: "TayouVR" <TayouVR@users.noreply.github.com>
+From: "justradical" <justradical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: fix obj being copied to output
-Date: Fri, 19 Sep 2025 19:25:18 +0000
-Message-ID: <444385.c3313537630@nixpkgs.nixlore.dev>
-In-Reply-To: <444385@nixpkgs.nixlore.dev>
-References: <444385@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_dolphin-emu_2506a_=E2=86=92_2509?=
+Date: Fri, 19 Sep 2025 19:26:31 +0000
+Message-ID: <444424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444385#issuecomment-3313537630
-X-GitHub-Login: TayouVR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444424
+X-GitHub-Login: justradical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 444385`
-Commit: `c9d4b06d5854d26dc52b1849e8d9a4eb0898509b`
+### Package name
+
+dolphin-emu
+
+### Upstream version
+
+2509
+
+### Nixpkgs version
+
+2506a
+
+### Changelog
+
+https://dolphin-emu.org/blog/2025/09/16/dolphin-progress-report-release-2509/
+
+### Additional context
+
+Netplay issues due to older version in nixpkgs
+
+### Notify maintainers
+
+@pbsds
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 34 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- arrow
-- find-billy
-- godot (godotPackages.godot, godotPackages_4.godot, godotPackages_4_5.godot, godot_4, godot_4_5)
-- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_5.godot-mono, godot_4-mono, godot_4_5-mono)
-- godot-mono.debug (godotPackages.godot-mono.debug, godotPackages_4.godot-mono.debug, godotPackages_4_5.godot-mono.debug, godot_4-mono.debug, godot_4_5-mono.debug)
-- godot-mono.man (godotPackages.godot-mono.man, godotPackages_4.godot-mono.man, godotPackages_4_5.godot-mono.man, godot_4-mono.man, godot_4_5-mono.man)
-- godot.debug (godotPackages.godot.debug, godotPackages_4.godot.debug, godotPackages_4_5.godot.debug, godot_4.debug, godot_4_5.debug)
-- godot.man (godotPackages.godot.man, godotPackages_4.godot.man, godotPackages_4_5.godot.man, godot_4.man, godot_4_5.man)
-- godotPackages.export-template (godotPackages_4.export-template, godotPackages_4_5.export-template)
-- godotPackages.export-template-mono (godotPackages_4.export-template-mono, godotPackages_4_5.export-template-mono)
-- godotPackages.export-template-mono.debug (godotPackages_4.export-template-mono.debug, godotPackages_4_5.export-template-mono.debug)
-- godotPackages.export-template.debug (godotPackages_4.export-template.debug, godotPackages_4_5.export-template.debug)
-- godotPackages_4_3.export-template
-- godotPackages_4_3.export-template-mono
-- godotPackages_4_3.export-template-mono.debug
-- godotPackages_4_3.export-template.debug
-- godot_4_3 (godotPackages_4_3.godot)
-- godot_4_3-mono (godotPackages_4_3.godot-mono)
-- godot_4_3-mono.debug (godotPackages_4_3.godot-mono.debug)
-- godot_4_3-mono.man (godotPackages_4_3.godot-mono.man)
-- godot_4_3.debug (godotPackages_4_3.godot.debug)
-- godot_4_3.man (godotPackages_4_3.godot.man)
-- godotPackages_4_4.export-template
-- godotPackages_4_4.export-template-mono
-- godotPackages_4_4.export-template-mono.debug
-- godotPackages_4_4.export-template.debug
-- godot_4_4 (godotPackages_4_4.godot)
-- godot_4_4-mono (godotPackages_4_4.godot-mono)
-- godot_4_4-mono.debug (godotPackages_4_4.godot-mono.debug)
-- godot_4_4-mono.man (godotPackages_4_4.godot-mono.man)
-- godot_4_4.debug (godotPackages_4_4.godot.debug)
-- godot_4_4.man (godotPackages_4_4.godot.man)
-- opengamepadui
-- pixelorama
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/444424
