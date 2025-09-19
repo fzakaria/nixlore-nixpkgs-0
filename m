@@ -1,42 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.uucd:_16.0.0_=E2=86=92_17.0.0?=
-Date: Fri, 19 Sep 2025 06:15:13 +0000
-Message-ID: <444236.patch.e017ed6fb333@nixpkgs.nixlore.dev>
-In-Reply-To: <444236@nixpkgs.nixlore.dev>
-References: <444236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb_{106,1011}: fix build with CMake 4
+Date: Fri, 19 Sep 2025 06:20:58 +0000
+Message-ID: <444160.c3310770035@nixpkgs.nixlore.dev>
+In-Reply-To: <444160@nixpkgs.nixlore.dev>
+References: <444160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444236/commits/e017ed6fb333f1b81384e8b6065f6adba2476ca4
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444160#issuecomment-3310770035
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/uucd/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+default version bump is fine, wanted to do that anyway for 24.11 (will prep a pr). although why is this patch here even necessary it looks like this is already fixed upstream, since 10.6.22, and 10.11.12
 
-diff --git a/pkgs/development/ocaml-modules/uucd/default.nix b/pkgs/development/ocaml-modules/uucd/default.nix
-index 405afe47c6cd..19fef9d6bd44 100644
---- a/pkgs/development/ocaml-modules/uucd/default.nix
-+++ b/pkgs/development/ocaml-modules/uucd/default.nix
-@@ -12,14 +12,15 @@
- let
-   pname = "uucd";
-   webpage = "https://erratique.ch/software/${pname}";
-+  version = "17.0.0";
- in
--stdenv.mkDerivation rec {
--  name = "ocaml-${pname}-${version}";
--  version = "16.0.0";
-+stdenv.mkDerivation {
-+  pname = "ocaml${ocaml.version}-${pname}";
-+  inherit version;
- 
-   src = fetchurl {
-     url = "${webpage}/releases/${pname}-${version}.tbz";
--    hash = "sha256-VVGPG6ZjchUqo8xMCJRahqCCF5WheDBpK1stuts+orM=";
-+    hash = "sha256-ifjEBUN+Lqw4W9FeoGX4XBjnxcJL15ukd+aSSDS8KC0=";
-   };
- 
-   nativeBuildInputs = [
+see https://jira.mariadb.org/browse/MDEV-36422 and https://github.com/MariaDB/server/pull/3956
