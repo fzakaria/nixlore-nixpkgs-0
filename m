@@ -1,15 +1,15 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.4.0 -> 0.7.0-nightly.20250918.2722473a
-Date: Fri, 19 Sep 2025 00:49:18 +0000
-Message-ID: <444028.closed.1758242958@nixpkgs.nixlore.dev>
-In-Reply-To: <444028@nixpkgs.nixlore.dev>
-References: <444028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] tree-wide: windows -> windowsPackages
+Date: Fri, 19 Sep 2025 01:16:44 +0000
+Message-ID: <443874.c3310153581@nixpkgs.nixlore.dev>
+In-Reply-To: <443874@nixpkgs.nixlore.dev>
+References: <443874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444028
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443874#issuecomment-3310153581
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I’d say let’s try and converge on something and then eventually move (or keep) `darwin` to it for consistency across all platforms. cc @NixOS/darwin-core
