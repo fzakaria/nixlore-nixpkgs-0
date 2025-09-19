@@ -1,15 +1,17 @@
-From: "HadziqM" <HadziqM@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hx-lsp: init at 0.2.11
-Date: Fri, 19 Sep 2025 03:43:49 +0000
-Message-ID: <444199.c3310417214@nixpkgs.nixlore.dev>
-In-Reply-To: <444199@nixpkgs.nixlore.dev>
-References: <444199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 9.6.7 -> 10.0.0
+Date: Fri, 19 Sep 2025 03:44:30 +0000
+Message-ID: <444168.r3242763933@nixpkgs.nixlore.dev>
+In-Reply-To: <444168@nixpkgs.nixlore.dev>
+References: <444168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444199#issuecomment-3310417214
-X-GitHub-Login: HadziqM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444168#pullrequestreview-3242763933
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossSmyth thank you, added your suggestion and adding myself as maintainer
+Approved.
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
