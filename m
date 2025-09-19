@@ -1,18 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Fix $dev/.../source/arch for arm64 COMPAT_VDSO=y
-Date: Fri, 19 Sep 2025 19:28:27 +0000
-Message-ID: <444051.c3313549282@nixpkgs.nixlore.dev>
-In-Reply-To: <444051@nixpkgs.nixlore.dev>
-References: <444051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] why3: 1.8.1 -> 1.8.2
+Date: Fri, 19 Sep 2025 19:39:40 +0000
+Message-ID: <443945.merged.1758310780@nixpkgs.nixlore.dev>
+In-Reply-To: <443945@nixpkgs.nixlore.dev>
+References: <443945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444051#issuecomment-3313549282
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443945
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per discussion on Matrix, I'm not going to touch `CONFIG_COMPAT_VDSO` because it means completely different things on x86 and arm64, and
-
-- On x86, it's already off by default
-- On arm64, it defaults to off for GCC, and defaults to on for Clang. If this is problematic for pkgsLLVM.linux whoever's handling that can disable it.
+Merged into release-25.05 as f7cc9bbde374fa249ed6e3a633117e69843b0f3a.
