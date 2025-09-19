@@ -1,25 +1,25 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "samfundev" <samfundev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
-Date: Fri, 19 Sep 2025 20:40:28 +0000
-Message-ID: <444428.rc2364487307@nixpkgs.nixlore.dev>
-In-Reply-To: <444428.patch.89e781582830@nixpkgs.nixlore.dev>
-References: <444428@nixpkgs.nixlore.dev> <444428.patch.89e781582830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition: build in cuda release
+Date: Fri, 19 Sep 2025 20:41:08 +0000
+Message-ID: <444417.rc2364488247@nixpkgs.nixlore.dev>
+In-Reply-To: <444417.rc2364462016@nixpkgs.nixlore.dev>
+References: <444417@nixpkgs.nixlore.dev> <444417.rc2364462016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2364487307
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444417#discussion_r2364488247
+X-GitHub-Login: samfundev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -235,6 +235,10 @@ in
->          system.fsPackages = [ cfg.package ];
->          services.udev.packages = [ cfg.package ];
->  
-> +        boot.extraModulePackages = lib.optionals (!config.boot.kernelPackages.bcachefs.meta.broken) [
-> +          config.boot.kernelPackages.bcachefs
-> +        ];
+> diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+> @@ -90,6 +90,10 @@ let
+>        firefox-unwrapped = linux;
+>        firefox-beta = linux;
+>        firefox-beta-unwrapped = linux;
+> +      firefox-devedition = linux;
+> +      firefox-devedition-unwrapped = linux;
+> +      firefox-esr = linux;
+> +      firefox-esr-140-unwrapped = linux;
 
-Could this lead to accidentally falling back to the in-tree version?
-e.g. when latest kernel is not compatible yet
+Whoops, I thought I removed these.
