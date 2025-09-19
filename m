@@ -1,55 +1,92 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "Artur Sannikov" <40318410+artur-sannikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typr: init at 1.0.1.20
-Date: Fri, 19 Sep 2025 10:39:03 +0000
-Message-ID: <444295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typr: init at 1.0.1.20
+Date: Fri, 19 Sep 2025 10:39:04 +0000
+Message-ID: <444295.patch.1981a619ae76@nixpkgs.nixlore.dev>
+In-Reply-To: <444295@nixpkgs.nixlore.dev>
+References: <444295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444295/commits/1981a619ae761a7b8b689cde90d451c14e3f0d5f
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[typr](https://github.com/DriftingOtter/Typr/tree/main) is a Python-based application that utilizes the 'rich' module to provide you with a simple yet satisfying tui when typing, typr is designed to be simple & easy to use; Whenever you want a simple but satisfying typing test tool.
+Update pkgs/by-name/ty/typr/package.nix
 
-## Things done
+Co-authored-by: Acid Bong <acidbong@tilde.club>
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+fix: remove installPhase
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+tests are absent in tests directory upstream
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Update pkgs/by-name/ty/typr/package.nix
 
+Co-authored-by: Acid Bong <acidbong@tilde.club>
+
+Update pkgs/by-name/ty/typr/package.nix
+
+Co-authored-by: Gaétan Lepage <gaetan@glepage.com>
+
+fix packaging
+
+Update pkgs/by-name/ty/typr/package.nix
+
+Co-authored-by: Acid Bong <acidbong@tilde.club>
+
+Update pkgs/by-name/ty/typr/package.nix
+
+Co-authored-by: Acid Bong <acidbong@tilde.club>
+
+chore: version 1.0.1.20 -> 1.0.1.21
+
+chore: remove pkgs/by-name/ty/typr/pyproject.patch
+
+Update pkgs/by-name/ty/typr/package.nix
+
+Co-authored-by: Gaétan Lepage <gaetan@glepage.com>
+
+fix: remove unused python attribute
 ---
+ pkgs/by-name/ty/typr/package.nix | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ty/typr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444295
-base-commit: 9dad8c47e8c69ed8c02daf6629a5ec15ad79ec80
+diff --git a/pkgs/by-name/ty/typr/package.nix b/pkgs/by-name/ty/typr/package.nix
+new file mode 100644
+index 000000000000..5cefd1e1be40
+--- /dev/null
++++ b/pkgs/by-name/ty/typr/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "typr";
++  version = "1.0.1.21";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "DriftingOtter";
++    repo = "Typr";
++    tag = version;
++    hash = "sha256-49e5tnX/vea3xLJP62Sj2gCdjbfsulIU48X/AR/3IBI=";
++  };
++
++  build-system = with python3Packages; [ setuptools ];
++
++  dependencies = with python3Packages; [ rich ];
++
++  doCheck = false; # absent
++
++  meta = {
++    homepage = "https://github.com/DriftingOtter/Typr";
++    description = "Your Personal Typing Tutor";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ artur-sannikov ];
++    mainProgram = "typr";
++  };
++}
