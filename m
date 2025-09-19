@@ -1,25 +1,29 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.14.5 -> 2.15.0
-Date: Fri, 19 Sep 2025 00:21:31 +0000
-Message-ID: <443290.c3310076205@nixpkgs.nixlore.dev>
-In-Reply-To: <443290@nixpkgs.nixlore.dev>
-References: <443290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] garage_1: 1.2.0 -> 1.3.0, garage_2: 2.0.0 -> 2.1.0, garage_0_9: remove
+Date: Fri, 19 Sep 2025 00:31:34 +0000
+Message-ID: <443428.rc2361432138@nixpkgs.nixlore.dev>
+In-Reply-To: <443428.rc2361338097@nixpkgs.nixlore.dev>
+References: <443428@nixpkgs.nixlore.dev> <443428.rc2361338097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443290#issuecomment-3310076205
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443428#discussion_r2361432138
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like the build hasn’t been updated for changes in the changelog, e.g.
-> 
-> > The Python bindings are disabled by default now. Building the bindings also requires Doxygen.
-> 
-> > The Python bindings and support for Schematron validation are planned to be removed in the 2.16 release.
-> 
-> but the Python bindings are still on by default in this package and `doxygen` is not a dependency, so they’ll presumably fail to compile.
-> 
-> Additionally, the build immediately fails due to outdated patches. I encourage you to read the changelog and try and build the package for major version bumps like these before opening PRs.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2881,13 +2881,7 @@ with pkgs;
+> [...]
+>      garage
+> -    garage_0_9
+> -    garage_0_9_4
+> -
+> -    garage_1_2_0
+>      garage_1
+> -
+> -    garage_2_0_0
 
-Sorry, I only saw the default.nix file, and I thought common.nix won't have much information.
+Minor release should require no coordination nor downtime. Protocols and data structures should remain the same. https://garagehq.deuxfleurs.fr/documentation/operations/upgrading/
+
+Creating a version for every minor release is a lot of churn and extra work for seemingly little to no gain in my opinion.
