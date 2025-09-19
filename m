@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uv-dynamic-versioning: 0.11.0 -> 0.11.1
-Date: Fri, 19 Sep 2025 22:05:05 +0000
-Message-ID: <444286.merged.1758319505@nixpkgs.nixlore.dev>
-In-Reply-To: <444286@nixpkgs.nixlore.dev>
-References: <444286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: fix obj being copied to output
+Date: Fri, 19 Sep 2025 22:08:15 +0000
+Message-ID: <444385.c3313984698@nixpkgs.nixlore.dev>
+In-Reply-To: <444385@nixpkgs.nixlore.dev>
+References: <444385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444286
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444385#issuecomment-3313984698
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3abb867ac7c3afcff5dc5c0b5cdc42608d917150.
+I found https://github.com/godotengine/godot/pull/101641.
+
+Can we try using `redirect_build_objects=False` on 4.5?
+
+In any case, thanks for finding this.
