@@ -1,27 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.38.0 -> 0.39.0
-Date: Fri, 19 Sep 2025 08:52:17 +0000
-Message-ID: <444232.c3311260826@nixpkgs.nixlore.dev>
-In-Reply-To: <444232@nixpkgs.nixlore.dev>
-References: <444232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.2.8 -> 10.2.9
+Date: Fri, 19 Sep 2025 08:52:35 +0000
+Message-ID: <444261.r3243863286@nixpkgs.nixlore.dev>
+In-Reply-To: <444261@nixpkgs.nixlore.dev>
+References: <444261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444232#issuecomment-3311260826
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444261#pullrequestreview-3243863286
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 444232`
-Commit: `a604057a579912ec2b5b4f718b818c1845cfce98`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- codex
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
