@@ -1,19 +1,27 @@
-From: "clebs" <clebs@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wideriver: 1.3.0 -> 1.3.1
-Date: Fri, 19 Sep 2025 10:09:58 +0000
-Message-ID: <444281.r3244158752@nixpkgs.nixlore.dev>
-In-Reply-To: <444281@nixpkgs.nixlore.dev>
-References: <444281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-09-17 -> 2025-09-18
+Date: Fri, 19 Sep 2025 10:10:47 +0000
+Message-ID: <444279.c3311569587@nixpkgs.nixlore.dev>
+In-Reply-To: <444279@nixpkgs.nixlore.dev>
+References: <444279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444281#pullrequestreview-3244158752
-X-GitHub-Login: clebs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444279#issuecomment-3311569587
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: clebs <clebs@users.noreply.github.com>
+Command: `nixpkgs-review pr 444279`
+Commit: `bbc45cd142a18e2130079f723f169341b31327c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb
