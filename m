@@ -1,31 +1,50 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] coqPackages.coinduction: modernize mkCoqDerivation release hash format
-Date: Fri, 19 Sep 2025 09:02:05 +0000
-Message-ID: <444273.patch.80cc0d0eb744@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] coqPackages.CoLoR: modernize mkCoqDerivation release hash format
+Date: Fri, 19 Sep 2025 09:02:06 +0000
+Message-ID: <444273.patch.0a448e2ebbbe@nixpkgs.nixlore.dev>
 In-Reply-To: <444273@nixpkgs.nixlore.dev>
 References: <444273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/80cc0d0eb744902cec080dedbdff2bc6f6b74448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/0a448e2ebbbe6fde6154fa3a60a693fe28862657
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/coinduction/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/coq-modules/CoLoR/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/coinduction/default.nix b/pkgs/development/coq-modules/coinduction/default.nix
-index 2b6f52e7ae91..40f81095f00d 100644
---- a/pkgs/development/coq-modules/coinduction/default.nix
-+++ b/pkgs/development/coq-modules/coinduction/default.nix
-@@ -21,7 +21,7 @@ mkCoqDerivation {
-       }
+diff --git a/pkgs/development/coq-modules/CoLoR/default.nix b/pkgs/development/coq-modules/CoLoR/default.nix
+index 34fc195194db..3a65e26732e7 100644
+--- a/pkgs/development/coq-modules/CoLoR/default.nix
++++ b/pkgs/development/coq-modules/CoLoR/default.nix
+@@ -24,18 +24,18 @@ mkCoqDerivation {
+       (case (range "8.6" "8.7") "1.4.0")
      ] null;
-   release = {
--    "1.9".sha256 = "sha256-bBU+xDklnzJBeN41GarW5KXzD8eKsOYtb//ULYumwWE=";
-+    "1.9".hash = "sha256-bBU+xDklnzJBeN41GarW5KXzD8eKsOYtb//ULYumwWE=";
-   };
-   releaseRev = v: "v${v}";
+ 
+-  release."1.8.6".sha256 = "sha256-EgqJUf82FbPkfL4ZmQIP/73IoFhfQGkeUeaKV3KQ/fA=";
+-  release."1.8.5".sha256 = "sha256-zKAyj6rKAasDF+iKExmpVHMe2WwgAwv2j1mmiVAl7ys=";
+-  release."1.8.4".sha256 = "sha256-WlRiaLgnFFW5AY0z6EzdP1mevNe1GHsik6wULJLN4k0=";
+-  release."1.8.3".sha256 = "sha256-mMUzIorkQ6WWQBJLk1ioUNwAdDdGHJyhenIvkAjALVU=";
+-  release."1.8.2".sha256 = "sha256:1gvx5cxm582793vxzrvsmhxif7px18h9xsb2jljy2gkphdmsnpqj";
+-  release."1.8.1".sha256 = "0knhca9fffmyldn4q16h9265i7ih0h4jhcarq4rkn0wnn7x8w8yw";
++  release."1.8.6".hash = "sha256-EgqJUf82FbPkfL4ZmQIP/73IoFhfQGkeUeaKV3KQ/fA=";
++  release."1.8.5".hash = "sha256-zKAyj6rKAasDF+iKExmpVHMe2WwgAwv2j1mmiVAl7ys=";
++  release."1.8.4".hash = "sha256-WlRiaLgnFFW5AY0z6EzdP1mevNe1GHsik6wULJLN4k0=";
++  release."1.8.3".hash = "sha256-mMUzIorkQ6WWQBJLk1ioUNwAdDdGHJyhenIvkAjALVU=";
++  release."1.8.2".hash = "sha256:1gvx5cxm582793vxzrvsmhxif7px18h9xsb2jljy2gkphdmsnpqj";
++  release."1.8.1".hash = "sha256:0knhca9fffmyldn4q16h9265i7ih0h4jhcarq4rkn0wnn7x8w8yw";
+   release."1.7.0".rev = "08b5481ed6ea1a5d2c4c068b62156f5be6d82b40";
+-  release."1.7.0".sha256 = "1w7fmcpf0691gcwq00lm788k4ijlwz3667zj40j5jjc8j8hj7cq3";
++  release."1.7.0".hash = "sha256:1w7fmcpf0691gcwq00lm788k4ijlwz3667zj40j5jjc8j8hj7cq3";
+   release."1.6.0".rev = "328aa06270584b578edc0d2925e773cced4f14c8";
+-  release."1.6.0".sha256 = "07sy9kw1qlynsqy251adgi8b3hghrc9xxl2rid6c82mxfsp329sd";
++  release."1.6.0".hash = "sha256:07sy9kw1qlynsqy251adgi8b3hghrc9xxl2rid6c82mxfsp329sd";
+   release."1.4.0".rev = "168c6b86c7d3f87ee51791f795a8828b1521589a";
+-  release."1.4.0".sha256 = "1d2whsgs3kcg5wgampd6yaqagcpmzhgb6a0hp6qn4lbimck5dfmm";
++  release."1.4.0".hash = "sha256:1d2whsgs3kcg5wgampd6yaqagcpmzhgb6a0hp6qn4lbimck5dfmm";
+ 
+   mlPlugin = true; # uses coq-bignums.plugin
  
