@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] miniflux: 2.2.12 -> 2.2.13
-Date: Fri, 19 Sep 2025 16:42:56 +0000
-Message-ID: <444381.c3312910876@nixpkgs.nixlore.dev>
-In-Reply-To: <444381@nixpkgs.nixlore.dev>
-References: <444381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lely-core: init at 2.3.5
+Date: Fri, 19 Sep 2025 16:45:24 +0000
+Message-ID: <444393.c3312920148@nixpkgs.nixlore.dev>
+In-Reply-To: <444393@nixpkgs.nixlore.dev>
+References: <444393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444381#issuecomment-3312910876
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444393#issuecomment-3312920148
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, so the apparmor test failure is only in master and not 25.05.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444393`
+Commit: `7ed7f582618be75033c73aa3a5a64e955c8ae714`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lely-core
