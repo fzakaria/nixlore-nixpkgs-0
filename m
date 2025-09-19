@@ -1,65 +1,53 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "Alexander A. Klimov" <alexander.klimov@icinga.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] icingaweb2: wrap icingacli to include dependencies in ICINGAWEB_LIBDIR
-Date: Fri, 19 Sep 2025 16:04:57 +0000
-Message-ID: <444387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] icingaweb2: add share/icinga-php/{ipl,vendor}
+Date: Fri, 19 Sep 2025 16:04:58 +0000
+Message-ID: <444387.patch.7d07eec2c91f@nixpkgs.nixlore.dev>
+In-Reply-To: <444387@nixpkgs.nixlore.dev>
+References: <444387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444387/commits/7d07eec2c91fc8609be0a52c163fe63b86814022
 X-GitHub-Login: Al2Klimov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as a new dir in icingaweb2 with symlinks (to icingaweb2-{ipl,thirdparty}). Now one can just invoke icingacli without explicitly specifying ICINGAWEB_LIBDIR or creating dirs and symlinks, but icingacli doesn't complain like this:
+These are symlinks to icingaweb2-{ipl,thirdparty}. Now one can invoke icingacli like this and it will work at all:
 
-    Class "ipl\I18n\GettextTranslator" not found
+ICINGAWEB_LIBDIR="$(nix-build '<nixpkgs>' -A icingaweb2)/share/icinga-php" icingacli
 
-I work at @Icinga btw.
+Just icingacli without ICINGAWEB_LIBDIR says:
 
-fixes #380864
-
-ok.
-
-@oxzi ok?
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Class "ipl\I18n\GettextTranslator" not found
 ---
+ pkgs/servers/icingaweb2/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444387
-base-commit: eb73cc4e047274b8c851881ac01e8b2e54ff42a1
+diff --git a/pkgs/servers/icingaweb2/default.nix b/pkgs/servers/icingaweb2/default.nix
+index 3bb3c3673381..21426808fa70 100644
+--- a/pkgs/servers/icingaweb2/default.nix
++++ b/pkgs/servers/icingaweb2/default.nix
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   makeWrapper,
+   php83,
++  icingaweb2-ipl,
++  icingaweb2-thirdparty,
+   nixosTests,
+ }:
+ 
+@@ -21,10 +23,13 @@ stdenvNoCC.mkDerivation rec {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+-    mkdir -p $out/share
++    mkdir -p $out/share/icinga-php
+     cp -ra application bin etc library modules public schema $out
+     cp -ra doc $out/share
+ 
++    ln -s ${icingaweb2-ipl} $out/share/icinga-php/ipl
++    ln -s ${icingaweb2-thirdparty} $out/share/icinga-php/vendor
++
+     wrapProgram $out/bin/icingacli --prefix PATH : "${lib.makeBinPath [ php83 ]}"
+   '';
+ 
