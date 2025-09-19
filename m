@@ -1,30 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
-Date: Fri, 19 Sep 2025 15:43:06 +0000
-Message-ID: <444137.rc2363359163@nixpkgs.nixlore.dev>
-In-Reply-To: <444137.patch.5c4a0a541a06@nixpkgs.nixlore.dev>
-References: <444137@nixpkgs.nixlore.dev> <444137.patch.5c4a0a541a06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound-with-systemd: 1.23.1 -> 1.24.0
+Date: Fri, 19 Sep 2025 15:45:00 +0000
+Message-ID: <444061.merged.1758296700@nixpkgs.nixlore.dev>
+In-Reply-To: <444061@nixpkgs.nixlore.dev>
+References: <444061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2363359163
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444061
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    qt6.qtconnectivity
-> +    qt6.qtmultimedia
-> +    pulseaudio
-> +  ];
-> +
-> +  configurePhase = ''
-> +    cmake ./linux
-> +  '';
-
-```suggestion
-  sourceRoot = "${finalAttrs.src.name}/linux";
-```
-a bit more habitual in Nixpkgs
+Merged into staging as a640d4c0b0efcaeaa5d9576571a03ac8f66818ba.
