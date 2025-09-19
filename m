@@ -1,22 +1,28 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] outline: 0.87.3 -> 0.87.4
-Date: Fri, 19 Sep 2025 11:30:41 +0000
-Message-ID: <444287.c3311842184@nixpkgs.nixlore.dev>
-In-Reply-To: <444287@nixpkgs.nixlore.dev>
-References: <444287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netbird: automated login using Setup Keys file
+Date: Fri, 19 Sep 2025 11:31:35 +0000
+Message-ID: <444291.c3311844535@nixpkgs.nixlore.dev>
+In-Reply-To: <444291@nixpkgs.nixlore.dev>
+References: <444291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444287#issuecomment-3311842184
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444291#issuecomment-3311844535
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passthru tests went OOM in the Ofborg CI and when I tried to run locally.
+## `nixpkgs-review` result
 
-> outline # [ 2268.789332] redis-server invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-There is also a deprecation warning for an environment setting, but I don't know where it is coming from:
+Command: `nixpkgs-review pr 444291`
+Commit: `a8e8813ebf9eebfedc5da6f1cd7f3dcfdb113fde`
 
-> outline-start[1120]: The environment variable MAXIMUM_IMPORT_SIZE is deprecated and will be removed in a future release. Use FILE_STORAGE_IMPORT_MAX_SIZE instead
-__
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
