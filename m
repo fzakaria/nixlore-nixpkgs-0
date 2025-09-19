@@ -1,67 +1,69 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxManualConfig: Handle only y and m in readConfig, plus one minor fix
-Date: Fri, 19 Sep 2025 07:42:37 +0000
-Message-ID: <444250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxManualConfig: Handle only y and m in readConfig
+Date: Fri, 19 Sep 2025 07:42:38 +0000
+Message-ID: <444250.patch.9c9848be544f@nixpkgs.nixlore.dev>
+In-Reply-To: <444250@nixpkgs.nixlore.dev>
+References: <444250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444250/commits/9c9848be544fc20f80b2fdcb5aeb0bb12c23fbe5
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Parsing Linux `.config` is hard. See discussion in #302802 and #434608.
+Parsing Linux config files in Nix in full is complicated, primarily due
+to string values. Currently, the regular expression used is fragile and
+breaks with string values containing equal signs or (escaped) quotes.
 
-We can avoid almost all of the work and cover all in-Nixpkgs usages by only ever parsing `y` and `m` values. (`n` shows up as `# CONFIG_FOO is not set`, which then does not show up in the attrset. Nobody has complained about this.)
+The primary use of these options is system.requiredKernelConfig, which
+only really needs to track "yes" and "module". Therefore, only parse
+those.
 
-While this is a breaking change, I think this is obscure enough that nobody is relying on the behavior for types other than `bool` and `tristate`.
-
-This should be 0 rebuilds.
-
-While we're at this, have `allowImportFromDerivation` default to `false` in `linuxPackages_custom`. Originally, I thought the docs need updating to remove mentions of `allowImportFromDerivation`, but apparently it's already gone.
-
-cc @jmbaur current `readConfig` author
-
-cc @tpwrules
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is a breaking change. However, this is a very obscure corner of
+linuxManualConfig and should have few if any affected users.
 ---
+ .../linux/kernel/manual-config.nix            | 30 ++++++++-----------
+ 1 file changed, 12 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444250
-base-commit: 1423943d263a71447fa97f7444ce6f63f36c2257
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 41d23aa13240..cd207f1d610c 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -32,24 +32,18 @@ let
+ 
+   readConfig =
+     configfile:
+-    lib.listToAttrs (
+-      map
+-        (
+-          line:
+-          let
+-            match = lib.match "(.*)=\"?(.*)\"?" line;
+-          in
+-          {
+-            name = lib.elemAt match 0;
+-            value = lib.elemAt match 1;
+-          }
+-        )
+-        (
+-          lib.filter (line: !(lib.hasPrefix "#" line || line == "")) (
+-            lib.splitString "\n" (builtins.readFile configfile)
+-          )
+-        )
+-    );
++    let
++      matchLine =
++        line:
++        let
++          match = lib.match "(CONFIG_[^=]+)=([ym])" line;
++        in
++        lib.optional (match != null) {
++          name = lib.elemAt match 0;
++          value = lib.elemAt match 1;
++        };
++    in
++    lib.listToAttrs (lib.concatMap matchLine (lib.splitString "\n" (builtins.readFile configfile)));
+ in
+ lib.makeOverridable (
+   {
