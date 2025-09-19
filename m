@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feh: 3.11.1 -> 3.11.2
-Date: Fri, 19 Sep 2025 11:13:34 +0000
-Message-ID: <444310.patch.342b38871d79@nixpkgs.nixlore.dev>
-In-Reply-To: <444310@nixpkgs.nixlore.dev>
-References: <444310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] wpa_supplicant: patch ext_password_file bug
+Date: Fri, 19 Sep 2025 11:15:17 +0000
+Message-ID: <444311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444310/commits/342b38871d79fc0bfbcae4ef245c2121c025a7c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444311
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #441467.
 
-diff --git a/pkgs/by-name/fe/feh/package.nix b/pkgs/by-name/fe/feh/package.nix
-index aaf23528de7f..99ef211419ea 100644
---- a/pkgs/by-name/fe/feh/package.nix
-+++ b/pkgs/by-name/fe/feh/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "feh";
--  version = "3.11.1";
-+  version = "3.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "derf";
-     repo = "feh";
-     rev = finalAttrs.version;
--    hash = "sha256-gzMlPyuQft39U1hNs9PojohESqsjVxcPGuUbNRFMQBU=";
-+    hash = "sha256-bwp/hzkuwQTgPakE0zkNtBWrNUkVWt9btTD8MVx+Xq4=";
-   };
- 
-   outputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444311
+base-commit: f1ef7b9718ae1f624467ca1e33a8c71286a42028
