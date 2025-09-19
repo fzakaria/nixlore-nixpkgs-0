@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.38.0 -> 0.39.0
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.2.8 -> 10.2.9
 Date: Fri, 19 Sep 2025 08:55:35 +0000
-Message-ID: <444232.merged.1758272135@nixpkgs.nixlore.dev>
-In-Reply-To: <444232@nixpkgs.nixlore.dev>
-References: <444232@nixpkgs.nixlore.dev>
+Message-ID: <444261.merged.1758272135@nixpkgs.nixlore.dev>
+In-Reply-To: <444261@nixpkgs.nixlore.dev>
+References: <444261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444232
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444261
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11bbf1907e74e3734057b3f9d88c4e3ee42b7f4d.
+Merged into master as 11d1e4e1c6d74d6499bc6604bfe13d5156251172.
