@@ -1,29 +1,30 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
-Date: Fri, 19 Sep 2025 15:41:58 +0000
-Message-ID: <444217.rc2363354946@nixpkgs.nixlore.dev>
-In-Reply-To: <444217.patch.4822857ceea4@nixpkgs.nixlore.dev>
-References: <444217@nixpkgs.nixlore.dev> <444217.patch.4822857ceea4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
+Date: Fri, 19 Sep 2025 15:43:06 +0000
+Message-ID: <444137.rc2363359163@nixpkgs.nixlore.dev>
+In-Reply-To: <444137.patch.5c4a0a541a06@nixpkgs.nixlore.dev>
+References: <444137@nixpkgs.nixlore.dev> <444137.patch.5c4a0a541a06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#discussion_r2363354946
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2363359163
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphest/package.nix b/pkgs/by-name/gr/graphest/package.nix
-> @@ -0,0 +1,169 @@
+> diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
+> @@ -0,0 +1,52 @@
 > [...]
+> +    qt6.qtconnectivity
+> +    qt6.qtmultimedia
+> +    pulseaudio
+> +  ];
 > +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Graphing calculator that can faithfully plot arbitrary mathematical relations";
-> +    homepage = "https://github.com/unageek/graphest";
-> +    downloadPage = "https://github.com/unageek/graphest/releases";
-> +    changelog = "https://github.com/unageek/graphest/releases/tag/${finalAttrs.src.tag}";
+> +  configurePhase = ''
+> +    cmake ./linux
+> +  '';
 
 ```suggestion
-    changelog = "https://github.com/unageek/graphest/releases/tag/v${finalAttrs.version}"
+  sourceRoot = "${finalAttrs.src.name}/linux";
 ```
+a bit more habitual in Nixpkgs
