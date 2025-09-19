@@ -1,21 +1,32 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uradvd: 0-unstable-2025-08-16 -> r26-1e64364d
-Date: Fri, 19 Sep 2025 18:55:33 +0000
-Message-ID: <443901.c3313421331@nixpkgs.nixlore.dev>
-In-Reply-To: <443901@nixpkgs.nixlore.dev>
-References: <443901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prusa-slicer: 2.9.2 -> 2.9.3
+Date: Fri, 19 Sep 2025 18:59:05 +0000
+Message-ID: <443800.c3313433748@nixpkgs.nixlore.dev>
+In-Reply-To: <443800@nixpkgs.nixlore.dev>
+References: <443800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443901#issuecomment-3313421331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443800#issuecomment-3313433748
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (I'm asking because the repo has a quirky scheme, where it does not yield the current version via git tags, but requires the user to run `make version` in the repo or use `--version` to determine the version of the compiled artifact)
+## `nixpkgs-review` result
 
-Hi,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Yes probably need to open issue on project for speak about using tags for example.
+Command: `nixpkgs-review pr 443800`
+Commit: `c4affc80334d4c55125dac76c295aa262ada9ffc`
 
-Best Regards
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- prusa-slicer
+- prusa-slicer.debug
+- super-slicer (super-slicer-latest)
+- super-slicer-beta
+- super-slicer-beta.debug
+- super-slicer.debug (super-slicer-latest.debug)
