@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/80] staging-next-25.05 iteration 4 - 2025-09-11
-Date: Fri, 19 Sep 2025 06:07:09 +0000
-Message-ID: <442130.c3310727472@nixpkgs.nixlore.dev>
-In-Reply-To: <442130@nixpkgs.nixlore.dev>
-References: <442130@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Fderiving:_6.1.0_=E2=86=92_6?= =?utf-8?q?.1.1?=
+Date: Fri, 19 Sep 2025 06:10:20 +0000
+Message-ID: <442552.merged.1758262220@nixpkgs.nixlore.dev>
+In-Reply-To: <442552@nixpkgs.nixlore.dev>
+References: <442552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442130#issuecomment-3310727472
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442552
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `qtcreator` is failing now,
-  presumably because of qt bump d5db150f3a67b
-  https://hydra.nixos.org/build/307608520/nixlog/4/tail
-  maintainer: @wineee
+Merged into master as ae75f3f0248f02f298dc6fca929d0412bce46029.
