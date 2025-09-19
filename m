@@ -1,160 +1,81 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.datafusion: 40.1.0 -> 48.0.0
-Date: Fri, 19 Sep 2025 15:39:23 +0000
-Message-ID: <444377.patch.13e11d05c318@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rerun: 0.24.1 -> 0.25.1
+Date: Fri, 19 Sep 2025 15:39:24 +0000
+Message-ID: <444377.patch.192a1b856a71@nixpkgs.nixlore.dev>
 In-Reply-To: <444377@nixpkgs.nixlore.dev>
 References: <444377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444377/commits/13e11d05c3188f5f7e53767f16eb5c7606e94d43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444377/commits/192a1b856a7168d74dcf312774ca1a1ced5f3f59
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/apache/arrow-datafusion-python/compare/40.1.0...48.0.0
+Diff: https://github.com/rerun-io/rerun/compare/0.24.1...0.25.1
 
-Changelog:
-https://github.com/apache/arrow-datafusion-python/blob/48.0.0/CHANGELOG.md
+Changelog: https://github.com/rerun-io/rerun/blob/0.25.1/CHANGELOG.md
 ---
- .../python-modules/datafusion/default.nix     | 78 ++++++++-----------
- 1 file changed, 31 insertions(+), 47 deletions(-)
+ pkgs/by-name/re/rerun/package.nix                     | 6 +++---
+ pkgs/development/python-modules/rerun-sdk/default.nix | 5 +++++
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
-index 9ea5b128e10d..c9c796b66eb5 100644
---- a/pkgs/development/python-modules/datafusion/default.nix
-+++ b/pkgs/development/python-modules/datafusion/default.nix
-@@ -1,40 +1,28 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   rustPlatform,
--  pytestCheckHook,
--  libiconv,
--  numpy,
--  protobuf,
-+
-+  # nativeBuildInputs
-   protoc,
-+
-+  # buildInputs
-+  protobuf,
-+
-+  # dependencies
-   pyarrow,
-   typing-extensions,
--  pythonOlder,
--}:
--
--let
--  arrow-testing = fetchFromGitHub {
--    name = "arrow-testing";
--    owner = "apache";
--    repo = "arrow-testing";
--    rev = "4d209492d514c2d3cb2d392681b9aa00e6d8da1c";
--    hash = "sha256-IkiCbuy0bWyClPZ4ZEdkEP7jFYLhM7RCuNLd6Lazd4o=";
--  };
- 
--  parquet-testing = fetchFromGitHub {
--    name = "parquet-testing";
--    owner = "apache";
--    repo = "parquet-testing";
--    rev = "50af3d8ce206990d81014b1862e5ce7380dc3e08";
--    hash = "sha256-edyv/r5olkj09aHtm8LHZY0b3jUtLNUcufwI41qKYaY=";
--  };
--in
-+  # tests
-+  numpy,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+}:
- 
- buildPythonPackage rec {
-   pname = "datafusion";
--  version = "40.1.0";
-+  version = "48.0.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
+index acf6d0799335..24d03ffe4464 100644
+--- a/pkgs/by-name/re/rerun/package.nix
++++ b/pkgs/by-name/re/rerun/package.nix
+@@ -34,13 +34,13 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rerun";
+-  version = "0.24.1";
++  version = "0.25.1";
  
    src = fetchFromGitHub {
-@@ -42,13 +30,14 @@ buildPythonPackage rec {
-     owner = "apache";
-     repo = "arrow-datafusion-python";
-     tag = version;
--    hash = "sha256-5WOSlx4XW9zO6oTY16lWQElShLv0ubflVPfSSEGrFgg=";
-+    # Fetch arrow-testing and parquet-testing (tests assets)
-+    fetchSubmodules = true;
-+    hash = "sha256-9IOkb31f4nFo9mWTr+z5ZG8xSXIZSgW3vCBgLaGxpfI=";
+     owner = "rerun-io";
+     repo = "rerun";
+     tag = finalAttrs.version;
+-    hash = "sha256-unPgvQcYhshdx5NGCl/pLh8UdJ9T6B8Fd0s8G1NSBmE=";
++    hash = "sha256-YppVNVfVqOATLCoUvpeYYrhivKBb6f4G1JCG1Bl+cjc=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    name = "datafusion-cargo-deps";
--    inherit src;
--    hash = "sha256-xUpchV4UFEX1HkCpClOwxnEfGLVlOIX4UmzYKiUth9U=";
-+    inherit pname src version;
-+    hash = "sha256-P9NFvhHAGgYIi36CHEPZPr8hmMNp5zrCcmE7NHx51k4=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
-@@ -59,9 +48,6 @@ buildPythonPackage rec {
- 
-   buildInputs = [
-     protobuf
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    libiconv
-   ];
- 
-   dependencies = [
-@@ -70,28 +56,26 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
-     numpy
-+    pytest-asyncio
-+    pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "datafusion" ];
--
--  pytestFlags = [
--    "--pyargs"
--    pname
-+  pythonImportsCheck = [
-+    "datafusion"
-+    "datafusion._internal"
-   ];
- 
-   preCheck = ''
--    pushd $TMPDIR
--    ln -s ${arrow-testing} ./testing
--    ln -s ${parquet-testing} ./parquet
-+    rm -rf python/datafusion
+   # The path in `build.rs` is wrong for some reason, so we patch it to make the passthru tests work
+@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '"rerun_sdk/rerun_cli/rerun"' '"rerun_sdk/rerun"'
    '';
  
--  postCheck = ''
--    popd
--  '';
-+  disabledTests = [
-+    # Exception: DataFusion error (requires internet access)
-+    "test_register_http_csv"
-+  ];
+-  cargoHash = "sha256-zdq8djnmH8srSd9sml7t6wsbxpTaT3x5/7hkDRgelbg=";
++  cargoHash = "sha256-jUn7b6t5hS7KjdymxTTP8mKLT671QgKrv7R9uiOkmJU=";
  
--  meta = with lib; {
-+  meta = {
-     description = "Extensible query execution framework";
-     longDescription = ''
-       DataFusion is an extensible query execution framework, written in Rust,
-@@ -99,7 +83,7 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://arrow.apache.org/datafusion/";
-     changelog = "https://github.com/apache/arrow-datafusion-python/blob/${version}/CHANGELOG.md";
--    license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ cpcloud ];
-+    license = with lib.licenses; [ asl20 ];
-+    maintainers = with lib.maintainers; [ cpcloud ];
-   };
- }
+   cargoBuildFlags = [ "--package rerun-cli" ];
+   cargoTestFlags = [ "--package rerun-cli" ];
+diff --git a/pkgs/development/python-modules/rerun-sdk/default.nix b/pkgs/development/python-modules/rerun-sdk/default.nix
+index c42d58374018..c0b2e143a8fb 100644
+--- a/pkgs/development/python-modules/rerun-sdk/default.nix
++++ b/pkgs/development/python-modules/rerun-sdk/default.nix
+@@ -18,6 +18,7 @@
+   typing-extensions,
+ 
+   # tests
++  datafusion,
+   pytestCheckHook,
+   torch,
+ }:
+@@ -64,6 +65,7 @@ buildPythonPackage {
+   pythonImportsCheck = [ "rerun" ];
+ 
+   nativeCheckInputs = [
++    datafusion
+     pytestCheckHook
+     torch
+   ];
+@@ -74,6 +76,9 @@ buildPythonPackage {
+   disabledTestPaths = [
+     # "fixture 'benchmark' not found"
+     "tests/python/log_benchmark/test_log_benchmark.py"
++
++    # ConnectionError: Connection error: transport error
++    "rerun_py/tests/unit/test_datafusion_tables.py"
+   ];
+ 
+   meta = {
