@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.9.9 -> 0.10.1
-Date: Fri, 19 Sep 2025 17:49:55 +0000
-Message-ID: <444228.merged.1758304195@nixpkgs.nixlore.dev>
-In-Reply-To: <444228@nixpkgs.nixlore.dev>
-References: <444228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-09-06 -> 0-unstable-2025-09-19
+Date: Fri, 19 Sep 2025 17:53:58 +0000
+Message-ID: <444230.rc2363935456@nixpkgs.nixlore.dev>
+In-Reply-To: <444230.rc2363910238@nixpkgs.nixlore.dev>
+References: <444230@nixpkgs.nixlore.dev> <444230.rc2363910238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444228
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444230#discussion_r2363935456
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d63c85a73c73501cc632bf2f59e5d91203fe876.
+> diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+> @@ -9,20 +9,16 @@
+> [...]
+>  let
+>    models-dev-node-modules-hash = {
+> -    "aarch64-darwin" = "sha256-IM88XPfttZouN2DEtnWJmbdRxBs8wN7AZ1T28INJlBY=";
+> -    "aarch64-linux" = "sha256-brjdEEYBJ1R5pIkIHyOOmVieTJ0yUJEgxs7MtbzcKXo=";
+> -    "x86_64-darwin" = "sha256-aGUWZwySmo0ojOBF/PioZ2wp4NRwYyoaJuytzeGYjck=";
+> -    "x86_64-linux" = "sha256-Uajwvce9EO1UwmpkGrViOrxlm2R/VnnMK8WAiOiQOhY=";
+>    };
+>  in
+
+You're right, forgot that.
