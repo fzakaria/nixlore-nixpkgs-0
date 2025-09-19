@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] curlMinimal: apply patches for CVE-2025-9086 and CVE-2025-10148
-Date: Fri, 19 Sep 2025 06:17:27 +0000
-Message-ID: <441889.c3310759979@nixpkgs.nixlore.dev>
-In-Reply-To: <441889@nixpkgs.nixlore.dev>
-References: <441889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbstack: init at 2.0.3-19876
+Date: Fri, 19 Sep 2025 06:48:21 +0000
+Message-ID: <441982.rc2361957179@nixpkgs.nixlore.dev>
+In-Reply-To: <441982.rc2346639950@nixpkgs.nixlore.dev>
+References: <441982@nixpkgs.nixlore.dev> <441982.rc2346639950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441889#issuecomment-3310759979
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441982#discussion_r2361957179
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `curlFull` build:
-https://hydra.nixos.org/build/307337093/nixlog/4/tail
-/cc the staging-next-2505: https://github.com/NixOS/nixpkgs/pull/442130
+> diff --git a/pkgs/by-name/or/orbstack/package.nix b/pkgs/by-name/or/orbstack/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    }
+> +  ) sourceData;
+> +in
+> +stdenvNoCC.mkDerivation {
+> +  pname = "orbstack";
+> +  inherit version;
+> +
+> +  src = sources.${system} or (throw "unsupported system ${system}");
+
+@Prince213 are you able to approve this now?
