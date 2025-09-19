@@ -1,19 +1,30 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: 0.16.4 -> 0.17.2
-Date: Fri, 19 Sep 2025 07:11:15 +0000
-Message-ID: <444233.c3310937205@nixpkgs.nixlore.dev>
-In-Reply-To: <444233@nixpkgs.nixlore.dev>
-References: <444233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenwallet: 3.0.0-beta.8 -> 3.0.1
+Date: Fri, 19 Sep 2025 07:16:02 +0000
+Message-ID: <444241.c3310949968@nixpkgs.nixlore.dev>
+In-Reply-To: <444241@nixpkgs.nixlore.dev>
+References: <444241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444233#issuecomment-3310937205
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444241#issuecomment-3310949968
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like r_ryantm happend to run the update script just as a new tag got pushed, but before a release was actually announced "publicly".
+## `nixpkgs-review` result
 
-Upstream are usually careful to announce their releases once they've done some basic QA; that's often how we end up "skipping" to seemingly arbitrary patch versions.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Let's not _rush_ to merge this until upstream has had a chance to do their usual announcement.
+Command: `nixpkgs-review pr 444241`
+Commit: [`d4c2e74b9d41987d74b25cc31164785fe7fb8cd8`](https://github.com/NixOS/nixpkgs/commit/d4c2e74b9d41987d74b25cc31164785fe7fb8cd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4c2e74b9d41987d74b25cc31164785fe7fb8cd8..pull/444241/head))
+Merge: [`d7007b8b12d818ecb71e5bad3d3d710648e0e4b9`](https://github.com/NixOS/nixpkgs/commit/d7007b8b12d818ecb71e5bad3d3d710648e0e4b9)
+
+Logs: https://github.com/JacoMalan1/nixpkgs-review-gha/actions/runs/17851272504
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eigenwallet
