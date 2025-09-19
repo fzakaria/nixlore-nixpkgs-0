@@ -1,12 +1,12 @@
 From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
-Date: Fri, 19 Sep 2025 14:07:10 +0000
-Message-ID: <444137.rc2363010201@nixpkgs.nixlore.dev>
-In-Reply-To: <444137.rc2362683446@nixpkgs.nixlore.dev>
-References: <444137@nixpkgs.nixlore.dev> <444137.rc2362683446@nixpkgs.nixlore.dev>
+Date: Fri, 19 Sep 2025 14:07:52 +0000
+Message-ID: <444137.rc2363012848@nixpkgs.nixlore.dev>
+In-Reply-To: <444137.rc2362685309@nixpkgs.nixlore.dev>
+References: <444137@nixpkgs.nixlore.dev> <444137.rc2362685309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2363010201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2363012848
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
 > @@ -0,0 +1,57 @@
 > [...]
-> +
-> +  configurePhase = ''
-> +    cmake ./linux
-> +  '';
-> +
 > +  buildPhase = ''
 > +    make
 > +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mv $pname $out/bin
+> +  '';
 
-but I removed the buildPhase
+Plain `make install` is not working
