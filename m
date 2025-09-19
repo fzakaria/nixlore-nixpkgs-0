@@ -1,27 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc963Binary: drop
-Date: Fri, 19 Sep 2025 18:55:27 +0000
-Message-ID: <444249.rc2364145233@nixpkgs.nixlore.dev>
-In-Reply-To: <444249.rc2362460446@nixpkgs.nixlore.dev>
-References: <444249@nixpkgs.nixlore.dev> <444249.rc2362460446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
+Date: Fri, 19 Sep 2025 18:55:43 +0000
+Message-ID: <444137.rc2364146541@nixpkgs.nixlore.dev>
+In-Reply-To: <444137.patch.5c4a0a541a06@nixpkgs.nixlore.dev>
+References: <444137@nixpkgs.nixlore.dev> <444137.patch.5c4a0a541a06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444249#discussion_r2364145233
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2364146541
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -108,11 +105,7 @@ in
+> diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
->        ghc96 = compiler.ghc967;
->        ghc984 = callPackage ../development/compilers/ghc/9.8.4.nix {
-> -        bootPkgs =
-> -          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
-> -            bb.packages.ghc984Binary
-> -          else
-> -            bb.packages.ghc963Binary;
-> +        bootPkgs = if stdenv.buildPlatform.isi686 then bb.packages.ghc948 else bb.packages.ghc984Binary;
+> +    repo = "librepods";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-FnDYQ3EPx2hpeCCZvbf5PJo+KCj+YO+DNg+++UpZ7Xs=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    kdePackages.wrapQtAppsHook
 
-Feels odd to explicitly remove the conditional if we know it would build like that. If we decide we don't need i686, then we should probably just remove the bindist entirely?
+```suggestion
+    qt6.wrapQtAppsHook
+```
+`kdePackages` and `qt6` are practically aliases at the moment, but i'd prefer consistency
