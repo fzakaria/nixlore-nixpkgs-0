@@ -1,29 +1,33 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
-Date: Fri, 19 Sep 2025 15:54:42 +0000
-Message-ID: <444217.rc2363406069@nixpkgs.nixlore.dev>
-In-Reply-To: <444217.patch.4822857ceea4@nixpkgs.nixlore.dev>
-References: <444217@nixpkgs.nixlore.dev> <444217.patch.4822857ceea4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
+Date: Fri, 19 Sep 2025 15:56:10 +0000
+Message-ID: <444137.rc2363414624@nixpkgs.nixlore.dev>
+In-Reply-To: <444137.rc2362685309@nixpkgs.nixlore.dev>
+References: <444137@nixpkgs.nixlore.dev> <444137.rc2362685309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#discussion_r2363406069
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2363414624
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphest/package.nix b/pkgs/by-name/gr/graphest/package.nix
-> @@ -0,0 +1,169 @@
+> diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +  fetchFromGitHub,
-> +  npmHooks,
-> +  copyDesktopItems,
-> +  makeDesktopItem,
-> +  nodejs,
-> +  fetchNpmDeps,
-> +  pkg-config,
-> +  makeWrapper,
+> +  buildPhase = ''
+> +    make
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mv $pname $out/bin
+> +  '';
 
-```suggestion
-  makeBinaryWrapper,
+Also replace it by
+```nix
+  postInstall = ''
+    mv $out/bin/{applinux,librepods}
+  '';
 ```
+because Cmake generates a genericly-named executable
