@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytest-spec: 5.0.0 -> 5.1.0
-Date: Fri, 19 Sep 2025 18:44:26 +0000
-Message-ID: <444402.merged.1758307466@nixpkgs.nixlore.dev>
-In-Reply-To: <444402@nixpkgs.nixlore.dev>
-References: <444402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readest: 0.9.78 -> 0.9.81
+Date: Fri, 19 Sep 2025 18:46:31 +0000
+Message-ID: <444075.r3246487570@nixpkgs.nixlore.dev>
+In-Reply-To: <444075@nixpkgs.nixlore.dev>
+References: <444075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444402
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444075#pullrequestreview-3246487570
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf983cb99626b1b0be73f4288dd446f59510f3dd.
+Approved.
+
+LGTM from my tests.
+
+Thanks for the swift updates as always, @ddogfoodd.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
