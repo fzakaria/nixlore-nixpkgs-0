@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] qtcreator: 16.0.2 -> 17.0.0
-Date: Fri, 19 Sep 2025 08:55:22 +0000
-Message-ID: <444242.c3311284055@nixpkgs.nixlore.dev>
-In-Reply-To: <444242@nixpkgs.nixlore.dev>
-References: <444242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.38.0 -> 0.39.0
+Date: Fri, 19 Sep 2025 08:55:35 +0000
+Message-ID: <444232.merged.1758272135@nixpkgs.nixlore.dev>
+In-Reply-To: <444232@nixpkgs.nixlore.dev>
+References: <444232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444242#issuecomment-3311284055
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444232
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhh, my bad.  This PR builds as-is, but it does not fix the build in `staging-next-25.05` 🤦🏽 
-https://hydra.nixos.org/build/307688354/nixlog/1/tail
+Merged into master as 11bbf1907e74e3734057b3f9d88c4e3ee42b7f4d.
