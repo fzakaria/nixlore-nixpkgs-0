@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen: backport pending patch to fix UB in unit tests
-Date: Fri, 19 Sep 2025 05:21:22 +0000
-Message-ID: <444222.reopened.1758259282@nixpkgs.nixlore.dev>
-In-Reply-To: <444222@nixpkgs.nixlore.dev>
-References: <444222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt6.{qtdoc,qttools}: pin LLVM 20, misc cleanups
+Date: Fri, 19 Sep 2025 05:21:55 +0000
+Message-ID: <444219.merged.1758259315@nixpkgs.nixlore.dev>
+In-Reply-To: <444219@nixpkgs.nixlore.dev>
+References: <444219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444222
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444219
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging as 662dc34d357616638159f680c8806f54501d294b.
