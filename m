@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocl-icd: 2.3.3 -> 2.3.4
-Date: Fri, 19 Sep 2025 14:25:14 +0000
-Message-ID: <444112.merged.1758291914@nixpkgs.nixlore.dev>
-In-Reply-To: <444112@nixpkgs.nixlore.dev>
-References: <444112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] curlFull: fix CVE-2025-10148 patch
+Date: Fri, 19 Sep 2025 14:25:30 +0000
+Message-ID: <444299.c3312416326@nixpkgs.nixlore.dev>
+In-Reply-To: <444299@nixpkgs.nixlore.dev>
+References: <444299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444112
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444299#issuecomment-3312416326
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 21fc973b574299739b09707351a446f8d6ec9ca1.
+Thanks for dealing with the workaround <3 and sorry that I did not catch it earlier
