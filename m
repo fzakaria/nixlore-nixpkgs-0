@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catch2_3: disable test broken by Clang 20 bug
-Date: Fri, 19 Sep 2025 14:31:30 +0000
-Message-ID: <443314.merged.1758292290@nixpkgs.nixlore.dev>
-In-Reply-To: <443314@nixpkgs.nixlore.dev>
-References: <443314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aic8800: init at 4.0+git20250410.b99ca8b6-2
+Date: Fri, 19 Sep 2025 14:35:45 +0000
+Message-ID: <443520.rc2363114433@nixpkgs.nixlore.dev>
+In-Reply-To: <443520.rc2362787620@nixpkgs.nixlore.dev>
+References: <443520@nixpkgs.nixlore.dev> <443520.rc2362787620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443314
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#discussion_r2363114433
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7743bef8baea343a3dd501c737617580f94dee4c.
+> diff --git a/pkgs/os-specific/linux/aic8800/default.nix b/pkgs/os-specific/linux/aic8800/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  makeFlags = kernelModuleMakeFlags ++ [
+> +    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+> +  ];
+> +
+> +  patchPhase = ''
+> +    runHook prePatch
+> +
+> +    dpkg-source --before-build .
+
+AIC provides SDK releases in archives without git history. To work with this, the `src` folder in our repo is exact extract from said archives, and we mandate all additional code changes to `debian/patches`, which are applied to `src` during Debian package build. This way the original folder can be simply nuked when we need to update, while additional changes are not lost.
+
+This call is to apply those patches to the `src` folder.
