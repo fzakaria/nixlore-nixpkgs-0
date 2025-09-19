@@ -1,55 +1,36 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "Casey Link" <unnamedrambler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clj-kondo: 2025.07.28 -> 2025.09.19
-Date: Fri, 19 Sep 2025 14:33:25 +0000
-Message-ID: <444362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clj-kondo: 2025.07.28 -> 2025.09.19
+Date: Fri, 19 Sep 2025 14:33:26 +0000
+Message-ID: <444362.patch.015f09df7e29@nixpkgs.nixlore.dev>
+In-Reply-To: <444362@nixpkgs.nixlore.dev>
+References: <444362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444362/commits/015f09df7e29600b080726ebfc361fb92dd92df4
 X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changes: https://github.com/clj-kondo/clj-kondo/releases/tag/v2025.09.19
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cl/clj-kondo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444362
-base-commit: c4dc9e9c745cba9fd0446326216703fd9ffc9f0b
+diff --git a/pkgs/by-name/cl/clj-kondo/package.nix b/pkgs/by-name/cl/clj-kondo/package.nix
+index ba67056efcf5..ae7f7489cb77 100644
+--- a/pkgs/by-name/cl/clj-kondo/package.nix
++++ b/pkgs/by-name/cl/clj-kondo/package.nix
+@@ -6,11 +6,11 @@
+ 
+ buildGraalvmNativeImage (finalAttrs: {
+   pname = "clj-kondo";
+-  version = "2025.07.28";
++  version = "2025.09.19";
+ 
+   src = fetchurl {
+     url = "https://github.com/clj-kondo/clj-kondo/releases/download/v${finalAttrs.version}/clj-kondo-${finalAttrs.version}-standalone.jar";
+-    sha256 = "sha256-ioKRFkm+zBAAM7oyR4F6rTHEhViuRNuMXcr1xwnjcms=";
++    sha256 = "sha256-Izhw7rNAtTdIXdE6eC9YFp7R9X+p7YwoiSN3vaCQSIM=";
+   };
+ 
+   extraNativeImageBuildArgs = [
