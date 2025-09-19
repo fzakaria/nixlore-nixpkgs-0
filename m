@@ -1,106 +1,67 @@
-From: "lesbiannix" <lesbiannix@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beancount: 3.1.0 -> 3.2.0
-Date: Fri, 19 Sep 2025 00:57:14 +0000
-Message-ID: <444175.c3310127810@nixpkgs.nixlore.dev>
-In-Reply-To: <444175@nixpkgs.nixlore.dev>
-References: <444175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode: 1.104.0 -> 1.104.1, vscodium: 1.104.06114 -> 1.104.16282
+Date: Fri, 19 Sep 2025 01:03:48 +0000
+Message-ID: <444102.c3310135886@nixpkgs.nixlore.dev>
+In-Reply-To: <444102@nixpkgs.nixlore.dev>
+References: <444102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444175#issuecomment-3310127810
-X-GitHub-Login: lesbiannix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444102#issuecomment-3310135886
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#444102](https://github.com/NixOS/nixpkgs/pull/444102)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 444175`
-Commit: `ee63660e0e9a4954ead9f38559cd97c0221053ac`
+Command: `nixpkgs-review pr 444102`
+Commit: [`26bdd1074bf60637fa0f585a9caa5c5c35f3fed7`](https://github.com/NixOS/nixpkgs/commit/26bdd1074bf60637fa0f585a9caa5c5c35f3fed7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26bdd1074bf60637fa0f585a9caa5c5c35f3fed7..pull/444102/head))
+Merge: [`bddcbd2403146aed8ddf46b0894061eb7f9dee8a`](https://github.com/NixOS/nixpkgs/commit/bddcbd2403146aed8ddf46b0894061eb7f9dee8a)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17842749255
 
 ---
 ### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+  :white_check_mark: 6 packages built:
 
-- beanquery (python313Packages.beanquery)
-- beanquery.dist (python313Packages.beanquery.dist)
-- fava
-- fava.dist
-- python312Packages.beanquery
-- python312Packages.beanquery.dist
-
-  :white_check_mark: 23 packages built:
-
-- beancount (python313Packages.beancount)
-- beancount-ing-diba
-- beancount-ing-diba.dist
-- beancount-share
-- beancount-share.dist
-- beancount.dist (python313Packages.beancount.dist)
-- beanprice
-- beanprice.dist
-- ledger2beancount
-- python312Packages.beancount
-- python312Packages.beancount-docverif
-- python312Packages.beancount-docverif.dist
-- python312Packages.beancount-plugin-utils
-- python312Packages.beancount-plugin-utils.dist
-- python312Packages.beancount.dist
-- python312Packages.beangulp
-- python312Packages.beangulp.dist
-- python313Packages.beancount-docverif
-- python313Packages.beancount-docverif.dist
-- python313Packages.beancount-plugin-utils
-- python313Packages.beancount-plugin-utils.dist
-- python313Packages.beangulp
-- python313Packages.beangulp.dist
+- vscode
+- vscode-fhs
+- vscode-langservers-extracted
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
 
 ---
+### `aarch64-linux`
 
-Error logs: `x86_64-linux`
+  :white_check_mark: 6 packages built:
 
-beanquery
-<pre>E       ?  -
-E       + ,42    TESTS,
+- vscode
+- vscode-fhs
+- vscode-langservers-extracted
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
 
-beanquery/query_render_test.py:530: AssertionError
-=========================== short test summary info ============================
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_amount - AssertionError: Lists differ: [&#x27; 100.00 USD&#x27;] != [&#x27;100.00 USD&#x27;]
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_currency_padding - AssertionError: Lists differ: [&#x27; 1.00 XY  &#x27;, &#x27; 1.00 XYZ &#x27;, &#x27; 1.00 XYZK&#x27;] !=...
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_decimal_alignment - AssertionError: Lists differ: [&#x27; 1.0   AA&#x27;, &#x27; 1.00  BB&#x27;, &#x27; 1.000 CC&#x27;] != [&#x27;...
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_many - AssertionError: Lists differ: [&#x27;    0.0001 USD &#x27;, &#x27;   20.002  HOOL&#x27;, &#x27;   33...
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_quantization_many - AssertionError: Lists differ: [&#x27; 1.0000 ETH&#x27;] != [&#x27;1.0000 ETH&#x27;]
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_quantization_one - AssertionError: Lists differ: [&#x27; 1.0000 ETH&#x27;] != [&#x27;1.0000 ETH&#x27;]
-FAILED beanquery/query_render_test.py::TestPositionRenderer::test_positions_with_price - AssertionError: Lists differ: [&#x27;   5.000 HOOL { 500.23  USD }&#x27;, &#x27; 123     C...
-FAILED beanquery/query_render_test.py::TestPositionRenderer::test_simple_poitions - AssertionError: Lists differ: [&#x27; 3.00  USD &#x27;, &#x27; 3.00  CAD &#x27;, &#x27; 3.000 HOOL[4...
-FAILED beanquery/query_render_test.py::TestInventoryRenderer::test_inventory - AssertionError: Lists differ: [&#x27; 100.00 USD&#x27;] != [&#x27;100.00 USD&#x27;]
-FAILED beanquery/query_render_test.py::TestInventoryRenderer::test_inventory_tabular - AssertionError: Lists differ: [&#x27; 100.00 USD&#x27;] != [&#x27;100.00 USD&#x27;]
-FAILED beanquery/query_render_test.py::TestInventoryRenderer::test_inventory_too_many - AssertionError: Lists differ: [&#x27; 10 AA &amp;  2 BB &amp;  3 CC &amp;  4 DD           [5...
-FAILED beanquery/query_render_test.py::TestCostRenderer::test_cost - AssertionError: Lists differ: [&#x27; 1.0000 ETH                     &#x27;, &#x27; 1.00[6...
-FAILED beanquery/query_render_test.py::TestQueryRenderText::test_render_expand - AssertionError: &#x27;+----+--------------+---+\n| x  |     inv      | q |\n+---...
-FAILED beanquery/query_render_test.py::TestQueryRenderCSV::test_render_expand - AssertionError: &#x27;x,inv,q\n11,  1.00 EUR  ,2\n,  1    TESTS,\n,  1.00 US[37 ...
-================== 14 failed, 279 passed in 77.00s (0:01:17) ===================</pre>
+---
+### `x86_64-darwin` (sandbox = true)
 
-python312Packages.beanquery
-<pre>E       ?  -
-E       + ,42    TESTS,
+  :white_check_mark: 4 packages built:
 
-beanquery/query_render_test.py:530: AssertionError
-=========================== short test summary info ============================
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_amount - AssertionError: Lists differ: [&#x27; 100.00 USD&#x27;] != [&#x27;100.00 USD&#x27;]
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_currency_padding - AssertionError: Lists differ: [&#x27; 1.00 XY  &#x27;, &#x27; 1.00 XYZ &#x27;, &#x27; 1.00 XYZK&#x27;] !=...
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_decimal_alignment - AssertionError: Lists differ: [&#x27; 1.0   AA&#x27;, &#x27; 1.00  BB&#x27;, &#x27; 1.000 CC&#x27;] != [&#x27;...
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_many - AssertionError: Lists differ: [&#x27;    0.0001 USD &#x27;, &#x27;   20.002  HOOL&#x27;, &#x27;   33...
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_quantization_many - AssertionError: Lists differ: [&#x27; 1.0000 ETH&#x27;] != [&#x27;1.0000 ETH&#x27;]
-FAILED beanquery/query_render_test.py::TestAmountRenderer::test_quantization_one - AssertionError: Lists differ: [&#x27; 1.0000 ETH&#x27;] != [&#x27;1.0000 ETH&#x27;]
-FAILED beanquery/query_render_test.py::TestPositionRenderer::test_positions_with_price - AssertionError: Lists differ: [&#x27;   5.000 HOOL { 500.23  USD }&#x27;, &#x27; 123     C...
-FAILED beanquery/query_render_test.py::TestPositionRenderer::test_simple_poitions - AssertionError: Lists differ: [&#x27; 3.00  USD &#x27;, &#x27; 3.00  CAD &#x27;, &#x27; 3.000 HOOL[4...
-FAILED beanquery/query_render_test.py::TestInventoryRenderer::test_inventory - AssertionError: Lists differ: [&#x27; 100.00 USD&#x27;] != [&#x27;100.00 USD&#x27;]
-FAILED beanquery/query_render_test.py::TestInventoryRenderer::test_inventory_tabular - AssertionError: Lists differ: [&#x27; 100.00 USD&#x27;] != [&#x27;100.00 USD&#x27;]
-FAILED beanquery/query_render_test.py::TestInventoryRenderer::test_inventory_too_many - AssertionError: Lists differ: [&#x27; 10 AA &amp;  2 BB &amp;  3 CC &amp;  4 DD           [5...
-FAILED beanquery/query_render_test.py::TestCostRenderer::test_cost - AssertionError: Lists differ: [&#x27; 1.0000 ETH                     &#x27;, &#x27; 1.00[6...
-FAILED beanquery/query_render_test.py::TestQueryRenderText::test_render_expand - AssertionError: &#x27;+----+--------------+---+\n| x  |     inv      | q |\n+---...
-FAILED beanquery/query_render_test.py::TestQueryRenderCSV::test_render_expand - AssertionError: &#x27;x,inv,q\n11,  1.00 EUR  ,2\n,  1    TESTS,\n,  1.00 US[37 ...
-================== 14 failed, 279 passed in 80.15s (0:01:20) ===================</pre>
+- vscode
+- vscode-langservers-extracted
+- vscode-with-extensions
+- vscodium
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- vscode
+- vscode-langservers-extracted
+- vscode-with-extensions
+- vscodium
