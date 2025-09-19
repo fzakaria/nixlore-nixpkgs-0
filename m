@@ -1,19 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
-Date: Fri, 19 Sep 2025 18:59:53 +0000
-Message-ID: <444137.r3246542218@nixpkgs.nixlore.dev>
-In-Reply-To: <444137@nixpkgs.nixlore.dev>
-References: <444137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lely-core: init at 2.3.5
+Date: Fri, 19 Sep 2025 19:01:26 +0000
+Message-ID: <444393.rc2364170145@nixpkgs.nixlore.dev>
+In-Reply-To: <444393.rc2364112258@nixpkgs.nixlore.dev>
+References: <444393@nixpkgs.nixlore.dev> <444393.rc2364112258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#pullrequestreview-3246542218
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444393#discussion_r2364170145
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/le/lely-core/package.nix b/pkgs/by-name/le/lely-core/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "lely_industries";
+> +    repo = "lely-core";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-PuNE/lKsNNd4KDEcSsaz+IfP2hgT5M5VgLY1kVy1KCc=";
+> +  };
+> +
 
-Just one little nitpick, and i'm done :sweat_smile:
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+resolved in 7a9ebdf83873d43fcfe1fc083754022bee477d37
