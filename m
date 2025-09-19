@@ -1,43 +1,47 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] coqPackages.graph-theory: modernize mkCoqDerivation release hash format
-Date: Fri, 19 Sep 2025 09:02:38 +0000
-Message-ID: <444273.patch.b1dbcbb9e357@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] coqPackages.heq: modernize mkCoqDerivation release hash format
+Date: Fri, 19 Sep 2025 09:02:39 +0000
+Message-ID: <444273.patch.bf839fea4887@nixpkgs.nixlore.dev>
 In-Reply-To: <444273@nixpkgs.nixlore.dev>
 References: <444273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/b1dbcbb9e3576d7d1bb4136005440fd9102ee14a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/bf839fea4887bebe9cf2455ee953b2adae1139ac
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../coq-modules/graph-theory/default.nix           | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/coq-modules/heq/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/graph-theory/default.nix b/pkgs/development/coq-modules/graph-theory/default.nix
-index 31bfcba6394d..6bf11119580d 100644
---- a/pkgs/development/coq-modules/graph-theory/default.nix
-+++ b/pkgs/development/coq-modules/graph-theory/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/coq-modules/heq/default.nix b/pkgs/development/coq-modules/heq/default.nix
+index 0d6ef1207e99..a40f2c718674 100644
+--- a/pkgs/development/coq-modules/heq/default.nix
++++ b/pkgs/development/coq-modules/heq/default.nix
+@@ -12,13 +12,13 @@ let
+       rev,
+       repo,
+       owner,
+-      sha256,
++      hash,
+       domain,
+       ...
+     }:
+     fetchzip {
+       url = "https://${domain}/${owner}/${repo}/download/${repo}-${rev}.zip";
+-      inherit sha256;
++      inherit hash;
+     };
+ in
  mkCoqDerivation {
-   pname = "graph-theory";
+@@ -28,7 +28,7 @@ mkCoqDerivation {
+   domain = "sf.snu.ac.kr";
+   inherit version fetcher;
+   defaultVersion = if lib.versions.isLt "8.8" coq.coq-version then "0.92" else null;
+-  release."0.92".sha256 = "0cf8y6728n81wwlbpq3vi7l2dbzi7759klypld4gpsjjp1y1fj74";
++  release."0.92".hash = "sha256:0cf8y6728n81wwlbpq3vi7l2dbzi7759klypld4gpsjjp1y1fj74";
  
--  release."0.9".sha256 = "sha256-Hl3JS9YERD8QQziXqZ9DqLHKp63RKI9HxoFYWSkJQZI=";
--  release."0.9.1".sha256 = "sha256-lRRY+501x+DqNeItBnbwYIqWLDksinWIY4x/iojRNYU=";
--  release."0.9.2".sha256 = "sha256-DPYCZS8CzkfgpR+lmYhV2v20ezMtyWp8hdWpuh0OOQU=";
--  release."0.9.3".sha256 = "sha256-9WX3gsw+4btJLqcGg2W+7Qy+jaZtkfw7vCp8sXYmaWw=";
--  release."0.9.4".sha256 = "sha256-fXTAsRdPisNhg8Umaa7S7gZ1M8zuPGg426KP9fAkmXQ=";
--  release."0.9.6".sha256 = "sha256-fvGb970tRE4xj1pBIhNBDaqssDd6kNQ/+s0c+aOO5IE=";
--  release."0.9.7".sha256 = "sha256-rAZn326EdmS8fjGjk785BSJBFSpol6suwD3zO/tCBgk=";
-+  release."0.9".hash = "sha256-Hl3JS9YERD8QQziXqZ9DqLHKp63RKI9HxoFYWSkJQZI=";
-+  release."0.9.1".hash = "sha256-lRRY+501x+DqNeItBnbwYIqWLDksinWIY4x/iojRNYU=";
-+  release."0.9.2".hash = "sha256-DPYCZS8CzkfgpR+lmYhV2v20ezMtyWp8hdWpuh0OOQU=";
-+  release."0.9.3".hash = "sha256-9WX3gsw+4btJLqcGg2W+7Qy+jaZtkfw7vCp8sXYmaWw=";
-+  release."0.9.4".hash = "sha256-fXTAsRdPisNhg8Umaa7S7gZ1M8zuPGg426KP9fAkmXQ=";
-+  release."0.9.6".hash = "sha256-fvGb970tRE4xj1pBIhNBDaqssDd6kNQ/+s0c+aOO5IE=";
-+  release."0.9.7".hash = "sha256-rAZn326EdmS8fjGjk785BSJBFSpol6suwD3zO/tCBgk=";
- 
-   releaseRev = v: "v${v}";
- 
+   mlPlugin = true;
+   preBuild = "cd src";
