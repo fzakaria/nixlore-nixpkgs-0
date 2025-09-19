@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyright-update: 2016.1018 -> 2025.0404
-Date: Fri, 19 Sep 2025 18:13:46 +0000
-Message-ID: <444335.merged.1758305626@nixpkgs.nixlore.dev>
-In-Reply-To: <444335@nixpkgs.nixlore.dev>
-References: <444335@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: libxml2: 2.14.5 -> 2.15.0
+Date: Fri, 19 Sep 2025 18:14:54 +0000
+Message-ID: <444172.closed.1758305694@nixpkgs.nixlore.dev>
+In-Reply-To: <444172@nixpkgs.nixlore.dev>
+References: <444172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444335
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444172
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8b82ad86e161a6923b417eaa37eeeaf998c8efb.
+Closed.
