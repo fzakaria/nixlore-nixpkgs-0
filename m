@@ -1,30 +1,32 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] coq-lsp: init at 0.2.3+8.17
-Date: Fri, 19 Sep 2025 09:20:53 +0000
-Message-ID: <444262.rc2362289486@nixpkgs.nixlore.dev>
-In-Reply-To: <444262.patch.de7810f3cc62@nixpkgs.nixlore.dev>
-References: <444262@nixpkgs.nixlore.dev> <444262.patch.de7810f3cc62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1462 -> 3.0.1463
+Date: Fri, 19 Sep 2025 09:21:47 +0000
+Message-ID: <444276.c3311418293@nixpkgs.nixlore.dev>
+In-Reply-To: <444276@nixpkgs.nixlore.dev>
+References: <444276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444262#discussion_r2362289486
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444276#issuecomment-3311418293
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coq-lsp/package.nix b/pkgs/by-name/co/coq-lsp/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "coq-lsp";
-> +  version = "0.2.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ejgallego";
-> +    repo = "coq-lsp";
-> +    rev = "0.2.3+8.20";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "${finalAttrs.version}+8.20";
-```
-also, why not package the +9.0 version, since that Coq is also available?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444276`
+Commit: `744df131164fda9c903c55c72900ca752345cd1b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
