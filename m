@@ -1,27 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
-Date: Fri, 19 Sep 2025 19:43:07 +0000
-Message-ID: <444217.rc2364348259@nixpkgs.nixlore.dev>
-In-Reply-To: <444217.rc2363354946@nixpkgs.nixlore.dev>
-References: <444217@nixpkgs.nixlore.dev> <444217.rc2363354946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
+Date: Fri, 19 Sep 2025 19:44:51 +0000
+Message-ID: <444137.rc2364353416@nixpkgs.nixlore.dev>
+In-Reply-To: <444137.rc2364162628@nixpkgs.nixlore.dev>
+References: <444137@nixpkgs.nixlore.dev> <444137.rc2364162628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#discussion_r2364348259
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2364353416
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphest/package.nix b/pkgs/by-name/gr/graphest/package.nix
-> @@ -0,0 +1,169 @@
+> diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
+> +    kdePackages.wrapQtAppsHook
+> +  ];
 > +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Graphing calculator that can faithfully plot arbitrary mathematical relations";
-> +    homepage = "https://github.com/unageek/graphest";
-> +    downloadPage = "https://github.com/unageek/graphest/releases";
-> +    changelog = "https://github.com/unageek/graphest/releases/tag/${finalAttrs.src.tag}";
+> +  buildInputs = [
+> +    qt6.qtbase
+> +    qt6.qtconnectivity
+> +    qt6.qtmultimedia
+> +    pulseaudio
 
-Actually there are plenty of packages using `src.tag` here.
+yeah, that's a different thing. `*Inputs` are mostly for libraries to link to
