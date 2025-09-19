@@ -1,62 +1,17 @@
-From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lely-core: init at 2.3.5
-Date: Fri, 19 Sep 2025 16:34:56 +0000
-Message-ID: <444393.patch.d2d20b91c809@nixpkgs.nixlore.dev>
-In-Reply-To: <444393@nixpkgs.nixlore.dev>
-References: <444393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.14.5 -> 2.14.6
+Date: Fri, 19 Sep 2025 16:35:23 +0000
+Message-ID: <444384.c3312885494@nixpkgs.nixlore.dev>
+In-Reply-To: <444384@nixpkgs.nixlore.dev>
+References: <444384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444393/commits/d2d20b91c809d71ba6bae2abb604bdd80517d677
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444384#issuecomment-3312885494
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lely-core/package.nix | 37 +++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/le/lely-core/package.nix
-
-diff --git a/pkgs/by-name/le/lely-core/package.nix b/pkgs/by-name/le/lely-core/package.nix
-new file mode 100644
-index 000000000000..5f2aa132a9dd
---- /dev/null
-+++ b/pkgs/by-name/le/lely-core/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  autoreconfHook,
-+  fetchFromGitLab,
-+  lib,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lely-core";
-+  version = "2.3.5";
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-+  src = fetchFromGitLab {
-+    owner = "lely_industries";
-+    repo = "lely-core";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PuNE/lKsNNd4KDEcSsaz+IfP2hgT5M5VgLY1kVy1KCc=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "lib"
-+  ];
-+
-+  meta = {
-+    description = "High Performance I/O and sensor/actuator control for robotics and IoT applications";
-+    homepage = "https://opensource.lely.com/canopen/";
-+    changelog = "https://opensource.lely.com/canopen/release/v${finalAttrs.version}/";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ aiyion ];
-+  };
-+})
+- `libxml2.tests` passed on `x86_64-linux`
+- `python3Packages.lxml` passed on `aarch64-linux`
+- looking at release notes, this should be low-impact.
