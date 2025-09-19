@@ -1,17 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dns-collector: 1.10.0 -> 1.11.0
-Date: Fri, 19 Sep 2025 16:53:20 +0000
-Message-ID: <444283.r3245898707@nixpkgs.nixlore.dev>
-In-Reply-To: <444283@nixpkgs.nixlore.dev>
-References: <444283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvswitch: update licenses; ovn: update licenses
+Date: Fri, 19 Sep 2025 16:53:30 +0000
+Message-ID: <444386.merged.1758300810@nixpkgs.nixlore.dev>
+In-Reply-To: <444386@nixpkgs.nixlore.dev>
+References: <444386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444283#pullrequestreview-3245898707
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444386
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
+Merged into master as 2c678c93d937bf0fe8263fbb293dd869a0186ab3.
