@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oras: 1.2.3 -> 1.3.0
-Date: Thu, 18 Sep 2025 23:17:46 +0000
-Message-ID: <442041.merged.1758237466@nixpkgs.nixlore.dev>
-In-Reply-To: <442041@nixpkgs.nixlore.dev>
-References: <442041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: 3.12.1 -> 3.13.1
+Date: Fri, 19 Sep 2025 00:26:29 +0000
+Message-ID: <441626.r3242400913@nixpkgs.nixlore.dev>
+In-Reply-To: <441626@nixpkgs.nixlore.dev>
+References: <441626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442041
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441626#pullrequestreview-3242400913
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c54879d09c6e8b48126231dd27041778535fef1.
+Changes requested.
+
+As with https://github.com/NixOS/nixpkgs/pull/407484, https://github.com/NixOS/nixpkgs/pull/431789, and https://github.com/NixOS/nixpkgs/pull/443290, the build fails due to outdated patches in less than a second.
+
+Opening untested PRs like this discourages other people from handling the update, as it makes it appear that someone is already working on it. I believe it would also prevent @r-ryantm from attempting an update, which would otherwise [help surface the build failure](https://nixpkgs-update-logs.nix-community.org/libaom/2025-09-08.log).
+
+Please do take a few minutes to test the build of an update before opening a PR for it. Otherwise, it’s more appropriate to open an update request issue.
