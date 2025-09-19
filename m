@@ -1,45 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gancio: 1.26.1 -> 1.28.0
-Date: Fri, 19 Sep 2025 11:47:38 +0000
-Message-ID: <444318.patch.5dcf13b343cf@nixpkgs.nixlore.dev>
-In-Reply-To: <444318@nixpkgs.nixlore.dev>
-References: <444318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softmaker-{office,nx}: 1224 -> 1228
+Date: Fri, 19 Sep 2025 11:48:44 +0000
+Message-ID: <444317.c3311894210@nixpkgs.nixlore.dev>
+In-Reply-To: <444317@nixpkgs.nixlore.dev>
+References: <444317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444318/commits/5dcf13b343cfd76045fb49f9bedda597c901d38a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444317#issuecomment-3311894210
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gancio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ga/gancio/package.nix b/pkgs/by-name/ga/gancio/package.nix
-index ba03edd9aad3..f99f7f5f03c3 100644
---- a/pkgs/by-name/ga/gancio/package.nix
-+++ b/pkgs/by-name/ga/gancio/package.nix
-@@ -19,19 +19,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gancio";
--  version = "1.26.1";
-+  version = "1.28.0";
- 
-   src = fetchFromGitLab {
-     domain = "framagit.org";
-     owner = "les";
-     repo = "gancio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-i69sne2kkimAuwYZb0r7LfoVOdl8v4hN0s4PzgELOrk=";
-+    hash = "sha256-0pwZdS/EQNxcHQhvNrTEm70VGkbDdILDgdqCV0qwd3k=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-Jvp45pKeqyQN8lb8rzTryOGDTVwnETOw8OEUUnOPjEE=";
-+    hash = "sha256-skUlzmjKfeVdvKAHj5L+xO2LEn1j8af8DOjHTATLedo=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444317`
+Commit: [`cf597cc2a8f30671a62c7c8e30acbcf2190810c0`](https://github.com/NixOS/nixpkgs/commit/cf597cc2a8f30671a62c7c8e30acbcf2190810c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf597cc2a8f30671a62c7c8e30acbcf2190810c0..pull/444317/head))
+Merge: [`01aa8276cfa4154e4e794d3944a6f3cde82e2654`](https://github.com/NixOS/nixpkgs/commit/01aa8276cfa4154e4e794d3944a6f3cde82e2654)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/17857288056
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- softmaker-office
+- softmaker-office-nx
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
