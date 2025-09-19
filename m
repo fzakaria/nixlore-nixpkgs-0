@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.117 -> 1.0.119
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.126.2 -> 2.128.1
 Date: Fri, 19 Sep 2025 14:37:10 +0000
-Message-ID: <444272.merged.1758292630@nixpkgs.nixlore.dev>
-In-Reply-To: <444272@nixpkgs.nixlore.dev>
-References: <444272@nixpkgs.nixlore.dev>
+Message-ID: <444315.merged.1758292630@nixpkgs.nixlore.dev>
+In-Reply-To: <444315@nixpkgs.nixlore.dev>
+References: <444315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444272
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444315
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e1aa0c73077ba38e26074b4ddea6095c3d53cab.
+Merged into master as 305826dc6d9a511ca237ebf0085d10d528cef990.
