@@ -1,119 +1,83 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bcachefs-kernel-module: init at 1.31.3
-Date: Fri, 19 Sep 2025 20:02:27 +0000
-Message-ID: <444428.patch.7582c9166d53@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/bcachefs: Don't duplicate assertions.
+Date: Fri, 19 Sep 2025 20:02:28 +0000
+Message-ID: <444428.patch.25d56c5a3448@nixpkgs.nixlore.dev>
 In-Reply-To: <444428@nixpkgs.nixlore.dev>
 References: <444428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428/commits/7582c9166d53e749f859604c56445781e27a749f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428/commits/25d56c5a3448624716453590a3eca5b7ef298469
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The first instance is unconditional. No need to have it twice.
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix    | 10 ++++
- .../linux/bcachefs-kernel-module/default.nix  | 48 +++++++++++++++++++
- pkgs/top-level/linux-kernels.nix              |  2 +
- 3 files changed, 60 insertions(+)
- create mode 100644 pkgs/os-specific/linux/bcachefs-kernel-module/default.nix
+ nixos/modules/tasks/filesystems/bcachefs.nix | 39 +++++++++-----------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index c6162bffa49d..4314f299e0b2 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -69,16 +69,26 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-04YrgYfhZ5NfA2BcF2H6Np1SXRiH6CJpkgc9hzlbMAo=";
-   };
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index 20324a144362..9fb78deb9e32 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -175,25 +175,6 @@ let
+             '';
+       };
+     };
+-
+-  assertions = [
+-    {
+-      assertion =
+-        let
+-          kernel = config.boot.kernelPackages.kernel;
+-        in
+-        (
+-          kernel.kernelAtLeast "6.7"
+-          || (lib.elem (kernel.structuredExtraConfig.BCACHEFS_FS or null) [
+-            lib.kernel.module
+-            lib.kernel.yes
+-            (lib.kernel.option lib.kernel.yes)
+-          ])
+-        );
+-
+-      message = "Linux 6.7-rc1 at minimum or a custom linux kernel with bcachefs support is required";
+-    }
+-  ];
+ in
  
-+  outputs = [
-+    "out"
-+    "dkms"
-+  ];
+ {
+@@ -230,7 +211,24 @@ in
+   config = lib.mkIf (config.boot.supportedFilesystems.bcachefs or false) (
+     lib.mkMerge [
+       {
+-        inherit assertions;
++        assertions = [
++          {
++            assertion =
++              let
++                kernel = config.boot.kernelPackages.kernel;
++              in
++              (
++                kernel.kernelAtLeast "6.7"
++                || (lib.elem (kernel.structuredExtraConfig.BCACHEFS_FS or null) [
++                  lib.kernel.module
++                  lib.kernel.yes
++                  (lib.kernel.option lib.kernel.yes)
++                ])
++              );
 +
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
-     "VERSION=${finalAttrs.version}"
-     "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
-+    "DKMSDIR=${placeholder "dkms"}"
++            message = "Linux 6.7-rc1 at minimum or a custom linux kernel with bcachefs support is required";
++          }
++        ];
  
-     # Tries to install to the 'systemd-minimal' and 'udev' nix installation paths
-     "PKGCONFIG_SERVICEDIR=$(out)/lib/systemd/system"
-     "PKGCONFIG_UDEVDIR=$(out)/lib/udev"
-   ]
-   ++ lib.optional fuseSupport "BCACHEFS_FUSE=1";
-+  installFlags = [
-+    "install"
-+    "install_dkms"
-+  ];
+         # Bcachefs upstream recommends using the latest kernel
+         boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+@@ -248,7 +246,6 @@ in
+       }
  
-   env = {
-     CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-diff --git a/pkgs/os-specific/linux/bcachefs-kernel-module/default.nix b/pkgs/os-specific/linux/bcachefs-kernel-module/default.nix
-new file mode 100644
-index 000000000000..a43e55225681
---- /dev/null
-+++ b/pkgs/os-specific/linux/bcachefs-kernel-module/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  stdenv,
-+  bcachefs-tools,
-+  kernelModuleMakeFlags,
-+  kernel,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "bcachefs";
-+  version = "${kernel.version}-${bcachefs-tools.version}";
-+
-+  __structuredAttrs = true;
-+
-+  src = bcachefs-tools.dkms;
-+
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-+  enableParallelBuilding = true;
-+
-+  makeFlags = kernelModuleMakeFlags ++ [
-+    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install "''${makeFlags[@]}" "''${installFlags[@]}"
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    inherit (bcachefs-tools.passthru) tests;
-+  };
-+
-+  meta = {
-+    description = "out-of-tree bcachefs kernel module";
-+
-+    inherit (bcachefs-tools.meta)
-+      homepage
-+      license
-+      maintainers
-+      platforms
-+      ;
-+
-+    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "6.18");
-+  };
-+}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index b84c20d1a1b4..0369355da714 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -375,6 +375,8 @@ in
- 
-         bbswitch = callPackage ../os-specific/linux/bbswitch { };
- 
-+        bcachefs = callPackage ../os-specific/linux/bcachefs-kernel-module { };
-+
-         ch9344 = callPackage ../os-specific/linux/ch9344 { };
- 
-         chipsec = callPackage ../tools/security/chipsec {
+       (lib.mkIf ((config.boot.initrd.supportedFilesystems.bcachefs or false) || (bootFs != { })) {
+-        inherit assertions;
+         boot.initrd.availableKernelModules = [
+           "bcachefs"
+           "sha256"
