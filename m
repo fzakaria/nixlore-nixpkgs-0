@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.open-meteo: 0.3.2 -> 0.4.0
-Date: Fri, 19 Sep 2025 10:58:59 +0000
-Message-ID: <444301.c3311750429@nixpkgs.nixlore.dev>
-In-Reply-To: <444301@nixpkgs.nixlore.dev>
-References: <444301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mitogen: 0.3.27 -> 0.3.29
+Date: Fri, 19 Sep 2025 10:59:18 +0000
+Message-ID: <444302.c3311751307@nixpkgs.nixlore.dev>
+In-Reply-To: <444302@nixpkgs.nixlore.dev>
+References: <444302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444301#issuecomment-3311750429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444302#issuecomment-3311751307
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 444301`
-Commit: `4c20cff10bb8cc2172e7dff0f0373aa682256c7d`
+Command: `nixpkgs-review pr 444302`
+Commit: `4f38ee7a4a16d7b410a25f5f7fe6bde6783ce322`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 4 packages built:
 
-- home-assistant-component-tests.open_meteo
-- python312Packages.open-meteo
-- python312Packages.open-meteo.dist
-- python313Packages.open-meteo
-- python313Packages.open-meteo.dist
+- python312Packages.mitogen
+- python312Packages.mitogen.dist
+- python313Packages.mitogen
+- python313Packages.mitogen.dist
