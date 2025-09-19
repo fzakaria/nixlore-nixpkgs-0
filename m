@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kernels: 0.10.0 -> 0.10.1
-Date: Fri, 19 Sep 2025 18:15:13 +0000
-Message-ID: <444408.patch.f11078c32530@nixpkgs.nixlore.dev>
-In-Reply-To: <444408@nixpkgs.nixlore.dev>
-References: <444408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat10: 10.1.44 -> 10.1.46
+Date: Fri, 19 Sep 2025 18:15:20 +0000
+Message-ID: <444391.c3313279711@nixpkgs.nixlore.dev>
+In-Reply-To: <444391@nixpkgs.nixlore.dev>
+References: <444391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444408/commits/f11078c3253053d954aa88bf1d5a6286386ab0bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444391#issuecomment-3313279711
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kernels/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/kernels/default.nix b/pkgs/development/python-modules/kernels/default.nix
-index 5d69e12affcb..fdafecb59173 100644
---- a/pkgs/development/python-modules/kernels/default.nix
-+++ b/pkgs/development/python-modules/kernels/default.nix
-@@ -7,14 +7,14 @@
- }:
- buildPythonPackage rec {
-   pname = "kernels";
--  version = "0.10.0";
-+  version = "0.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "kernels";
-     tag = "v${version}";
--    hash = "sha256-3V7dE22wfT/cbw0n2sAGlzrajXO9t0Qd2ffWhfuSZS0=";
-+    hash = "sha256-+nZAWm+TLudjnQcKoOCDfH2BsLRThipHikbUO3Z3xyI=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444391`
+Commit: [`a55dc077c19465d122c1522266ee14e803f08074`](https://github.com/NixOS/nixpkgs/commit/a55dc077c19465d122c1522266ee14e803f08074) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a55dc077c19465d122c1522266ee14e803f08074..pull/444391/head))
+Merge: [`af88a75f5ea7e724cb9a675dbbc50899e0b74d5c`](https://github.com/NixOS/nixpkgs/commit/af88a75f5ea7e724cb9a675dbbc50899e0b74d5c)
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/17866219261
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
