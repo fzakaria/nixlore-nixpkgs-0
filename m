@@ -1,32 +1,33 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [Backport release-25.05] zapzap: update meta.homepage
-Date: Fri, 19 Sep 2025 11:00:16 +0000
-Message-ID: <444306.patch.46746eb242bc@nixpkgs.nixlore.dev>
-In-Reply-To: <444306@nixpkgs.nixlore.dev>
-References: <444306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyswitchbot: 0.70.0 -> 0.71.0
+Date: Fri, 19 Sep 2025 11:00:23 +0000
+Message-ID: <444303.c3311754336@nixpkgs.nixlore.dev>
+In-Reply-To: <444303@nixpkgs.nixlore.dev>
+References: <444303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444306/commits/46746eb242bc2067663cfb4fd8ef024d81fd0ddf
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444303#issuecomment-3311754336
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ac516b99e504276d72b6ba61bd24a847048de364)
----
- pkgs/by-name/za/zapzap/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
-index aaaf740314a7..70b1a01b523f 100644
---- a/pkgs/by-name/za/zapzap/package.nix
-+++ b/pkgs/by-name/za/zapzap/package.nix
-@@ -53,7 +53,7 @@ python3Packages.buildPythonApplication rec {
- 
-   meta = with lib; {
-     description = "WhatsApp desktop application written in Pyqt6 + PyQt6-WebEngine.";
--    homepage = "https://rtosta.com/zapzap-web/";
-+    homepage = "https://rtosta.com/zapzap/";
-     mainProgram = "zapzap";
-     license = licenses.gpl3Only;
-     changelog = "https://github.com/rafatosta/zapzap/releases/tag/${src.tag}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444303`
+Commit: `5eab118efedc841ac24b64756674751fb0a41bba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.switchbot
+- python312Packages.pyswitchbot
+- python312Packages.pyswitchbot.dist
+- python313Packages.pyswitchbot
+- python313Packages.pyswitchbot.dist
