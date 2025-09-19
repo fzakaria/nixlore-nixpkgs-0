@@ -1,10 +1,10 @@
 From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: libxml2: 2.14.5 -> 2.15.0
-Date: Fri, 19 Sep 2025 00:33:21 +0000
-Message-ID: <444172@nixpkgs.nixlore.dev>
+Subject: Update Request: libaom 3.12.1 -> 3.13.1
+Date: Fri, 19 Sep 2025 00:35:46 +0000
+Message-ID: <444173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444173
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-libxml2
+libaom
 
 ### Upstream version
 
-2.15.0
+3.13.1
 
 ### Nixpkgs version
 
-2.14.5
+3.12.1
 
 ### Changelog
 
-https://gitlab.gnome.org/GNOME/libxml2/-/releases/v2.14.6
-https://gitlab.gnome.org/GNOME/libxml2/-/releases/v2.15.0
+https://aomedia.googlesource.com/aom/+/refs/tags/v3.13.0
+https://aomedia.googlesource.com/aom/+/refs/tags/v3.13.1
 
 ### Additional context
 
@@ -37,7 +37,7 @@ _No response_
 
 ### Notify maintainers
 
-@jtojnar 
+@kiloreux @D4ndellion
 
 ---
 
@@ -58,4 +58,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/444172
+GitHub: https://github.com/NixOS/nixpkgs/issues/444173
