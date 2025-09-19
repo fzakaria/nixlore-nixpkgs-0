@@ -1,55 +1,48 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yap: 7.6.0-unstable-2025-05-23 -> 8.0.1-unstable-2025-10-27
-Date: Fri, 19 Sep 2025 13:30:48 +0000
-Message-ID: <444349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yap: fix updateScript
+Date: Fri, 19 Sep 2025 13:30:49 +0000
+Message-ID: <444349.patch.81e21c870554@nixpkgs.nixlore.dev>
+In-Reply-To: <444349@nixpkgs.nixlore.dev>
+References: <444349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444349/commits/81e21c8705544d0a3c7c93eebbfebb6b547a8dfe
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-close #444237
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ya/yap/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444349
-base-commit: 712d4f21219bcbfcf1efe763fc533efe5ba8296d
+diff --git a/pkgs/by-name/ya/yap/package.nix b/pkgs/by-name/ya/yap/package.nix
+index eed356f397ab..5a26f327bcb4 100644
+--- a/pkgs/by-name/ya/yap/package.nix
++++ b/pkgs/by-name/ya/yap/package.nix
+@@ -9,7 +9,9 @@
+   gmp,
+   zlib,
+   librdf_raptor2,
+-  nix-update-script,
++  writeShellScript,
++  nix-update,
++  common-updater-scripts,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -50,7 +52,13 @@ stdenv.mkDerivation {
+   #     libYap.a(pl-buffer.o):/build/yap-6.3.3/H/pl-yap.h:230: first defined here
+   env.NIX_CFLAGS_COMPILE = "-fpermissive -fcommon";
+ 
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++  passthru.updateScript = writeShellScript "update-yap" ''
++    ${lib.getExe nix-update} yap --version=branch
++    version=$(nix eval --raw --file . yap.version)
++    src=$(nix eval --raw --file . yap.src)
++    latestVersion=$(grep -E '^[[:space:]]*set\(YAP_(MAJOR|MINOR|PATCH)_VERSION' "$src"/CMakeLists.txt | sed -E 's/.* ([0-9]+).*/\1/' | paste -sd.)
++    ${lib.getExe' common-updater-scripts "update-source-version"} yap ''${latestVersion}-''${version#*-} --ignore-same-hash
++  '';
+ 
+   meta = {
+     # linux 32 bit build fails.
