@@ -1,19 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages: Add command to audit packages
-Date: Fri, 19 Sep 2025 20:46:31 +0000
-Message-ID: <443737.r3247059227@nixpkgs.nixlore.dev>
-In-Reply-To: <443737@nixpkgs.nixlore.dev>
-References: <443737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pypy3Packages.pybind11: fix include directory
+Date: Fri, 19 Sep 2025 20:48:22 +0000
+Message-ID: <443802.c3313763314@nixpkgs.nixlore.dev>
+In-Reply-To: <443802@nixpkgs.nixlore.dev>
+References: <443802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443737#pullrequestreview-3247059227
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443802#issuecomment-3313763314
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks good, lets give some time for others to review
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Don't worry, pretty much all my PRs depend on other pypy3 PRs I opened in the last days and I have low rebuild counterparts in my fork.
