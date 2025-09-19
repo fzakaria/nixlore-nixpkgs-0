@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate: patch hardcoded path /media/frigate/clips/faces
-Date: Fri, 19 Sep 2025 11:26:01 +0000
-Message-ID: <443670.merged.1758281161@nixpkgs.nixlore.dev>
-In-Reply-To: <443670@nixpkgs.nixlore.dev>
-References: <443670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/netbird: add SYSTEMD_UNIT to pick up logs in debug bundles
+Date: Fri, 19 Sep 2025 11:32:28 +0000
+Message-ID: <444043.c3311847073@nixpkgs.nixlore.dev>
+In-Reply-To: <444043@nixpkgs.nixlore.dev>
+References: <444043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443670
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444043#issuecomment-3311847073
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9b9a553304de8aa308b7b7c1a1bc939ca91b794.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444043`
+Commit: `dd7b3992506debed272b96b21c31891264004a87`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
