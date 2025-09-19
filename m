@@ -1,53 +1,44 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qt6.{qtdoc,qttools}: pin LLVM 20, misc cleanups
-Date: Fri, 19 Sep 2025 04:57:51 +0000
-Message-ID: <444219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qt6.qttools: pin LLVM 20
+Date: Fri, 19 Sep 2025 04:57:52 +0000
+Message-ID: <444219.patch.dc2e4ebdec4d@nixpkgs.nixlore.dev>
+In-Reply-To: <444219@nixpkgs.nixlore.dev>
+References: <444219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444219/commits/dc2e4ebdec4da496cff480eac05edf63ef00a853
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Qt 6.9 doesn't support LLVM 21.
 ---
+ .../development/libraries/qt-6/modules/qttools/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444219
-base-commit: 70625468e976e4968e515bf4bb5cfb4a88b78fc7
+diff --git a/pkgs/development/libraries/qt-6/modules/qttools/default.nix b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
+index fd68b6fd087e..48d36780fea6 100644
+--- a/pkgs/development/libraries/qt-6/modules/qttools/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
+@@ -6,16 +6,17 @@
+   qtbase,
+   qtdeclarative,
+   cups,
+-  llvmPackages,
++  llvmPackages_20,
+   # clang-based c++ parser for qdoc and lupdate
+   withClang ? false,
+ }:
+ 
+ qtModule {
+   pname = "qttools";
++  # FIXME: update to LLVM 21 with Qt 6.10
+   buildInputs = lib.optionals withClang [
+-    llvmPackages.libclang
+-    llvmPackages.llvm
++    llvmPackages_20.libclang
++    llvmPackages_20.llvm
+   ];
+   propagatedBuildInputs = [
+     qtbase
