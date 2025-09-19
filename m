@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "berberman" <berberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2025-09-03 -> 0-unstable-2025-09-13
-Date: Fri, 19 Sep 2025 23:00:42 +0000
-Message-ID: <444406.c3314112686@nixpkgs.nixlore.dev>
-In-Reply-To: <444406@nixpkgs.nixlore.dev>
-References: <444406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: mark packages broken
+Date: Fri, 19 Sep 2025 23:01:24 +0000
+Message-ID: <444422.c3314114426@nixpkgs.nixlore.dev>
+In-Reply-To: <444422@nixpkgs.nixlore.dev>
+References: <444422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444406#issuecomment-3314112686
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444422#issuecomment-3314114426
+X-GitHub-Login: berberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I just made a hackage [revision](https://hackage.haskell.org/package/nvfetcher-0.7.0.0/revisions/) that fixes nvfetcher.
