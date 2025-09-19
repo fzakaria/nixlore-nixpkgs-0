@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.05] Kernel updates for 2025-09-19
-Date: Fri, 19 Sep 2025 16:18:34 +0000
-Message-ID: <444389.merged.1758298714@nixpkgs.nixlore.dev>
-In-Reply-To: <444389@nixpkgs.nixlore.dev>
-References: <444389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
+Date: Fri, 19 Sep 2025 16:19:12 +0000
+Message-ID: <444257.rc2363506959@nixpkgs.nixlore.dev>
+In-Reply-To: <444257.patch.a776193f6bc7@nixpkgs.nixlore.dev>
+References: <444257@nixpkgs.nixlore.dev> <444257.patch.a776193f6bc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444389
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#discussion_r2363506959
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d42c8585c4e43bd6f027d1ea33a03c5e2cd7cc4e.
+> diff --git a/pkgs/applications/science/logic/coq/with-packages.nix b/pkgs/applications/science/logic/coq/with-packages.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    in
+> +    packages ++ stdlibToAdd;
+> +
+> +  coqPath = lib.concatStringsSep ":" (
+> +    map (x: "${x}/lib/coq/${coq.coq-version}/user-contrib/") allPackages
+> +  );
+> +
+> +  ocamlPath = lib.concatStringsSep ":" (
+
+Check out `lib.makeSearchPath`.
