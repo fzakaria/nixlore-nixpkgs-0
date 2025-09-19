@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ec2-data: sshd.service -> sshd-keygen.service
-Date: Fri, 19 Sep 2025 14:10:49 +0000
-Message-ID: <444040.c3312357342@nixpkgs.nixlore.dev>
-In-Reply-To: <444040@nixpkgs.nixlore.dev>
-References: <444040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uradvd: 0-unstable-2025-08-16 -> r26-1e64364d
+Date: Fri, 19 Sep 2025 14:14:05 +0000
+Message-ID: <443901.c3312369274@nixpkgs.nixlore.dev>
+In-Reply-To: <443901@nixpkgs.nixlore.dev>
+References: <443901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444040#issuecomment-3312357342
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443901#issuecomment-3312369274
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to deploy to a fleet of NixOS servers on EC2 I recommend using  https://github.com/MercuryTechnologies/terraform-aws-ssm-nixos-deploy-document instead
+@liberodark Also: is `finalAttrs` used in your latest suggestion?
