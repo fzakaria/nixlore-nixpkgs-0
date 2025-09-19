@@ -1,59 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mujoco: 3.3.5 -> 3.3.6
-Date: Fri, 19 Sep 2025 15:51:03 +0000
-Message-ID: <444373.c3312722152@nixpkgs.nixlore.dev>
-In-Reply-To: <444373@nixpkgs.nixlore.dev>
-References: <444373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] miniflux: 2.2.12 -> 2.2.13
+Date: Fri, 19 Sep 2025 15:51:29 +0000
+Message-ID: <444352.merged.1758297089@nixpkgs.nixlore.dev>
+In-Reply-To: <444352@nixpkgs.nixlore.dev>
+References: <444352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444373#issuecomment-3312722152
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444352
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 444373`
-Commit: `a96681e3b2376a40ec2bf0d5348a00ab2857d419`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 33 packages built:
-
-- mujoco
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.dm-control
-- python312Packages.dm-control.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.mujoco
-- python312Packages.mujoco-mjx
-- python312Packages.mujoco-mjx.dist
-- python312Packages.mujoco.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python313Packages.dm-control
-- python313Packages.dm-control.dist
-- python313Packages.mujoco
-- python313Packages.mujoco-mjx
-- python313Packages.mujoco-mjx.dist
-- python313Packages.mujoco.dist
+Merged into master as eb73cc4e047274b8c851881ac01e8b2e54ff42a1.
