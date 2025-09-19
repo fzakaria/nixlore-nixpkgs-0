@@ -1,15 +1,19 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {linyaps-box, linyaps}: init
-Date: Fri, 19 Sep 2025 10:09:43 +0000
-Message-ID: <442883.c3311565904@nixpkgs.nixlore.dev>
-In-Reply-To: <442883@nixpkgs.nixlore.dev>
-References: <442883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix powerpc-linux build
+Date: Fri, 19 Sep 2025 11:17:13 +0000
+Message-ID: <442745.r3244409862@nixpkgs.nixlore.dev>
+In-Reply-To: <442745@nixpkgs.nixlore.dev>
+References: <442745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442883#issuecomment-3311565904
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442745#pullrequestreview-3244409862
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HHR2020 Are you interested in doing a review?
+Approved.
+
+LGTM
+
+Reviewed-by: thillux <thillux@users.noreply.github.com>
