@@ -1,41 +1,53 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: 0.9.9 -> 0.10.1
-Date: Fri, 19 Sep 2025 05:34:28 +0000
-Message-ID: <444228.patch.349374a10a40@nixpkgs.nixlore.dev>
-In-Reply-To: <444228@nixpkgs.nixlore.dev>
-References: <444228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httplib: 0.19.0 -> 0.26.0
+Date: Fri, 19 Sep 2025 05:38:08 +0000
+Message-ID: <444229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444228/commits/349374a10a401903f7801b79d9ee19e6a97f541c
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444229
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sst/opencode/releases/tag/v0.9.10
-https://github.com/sst/opencode/releases/tag/v0.9.11
-https://github.com/sst/opencode/releases/tag/v0.10.0
-https://github.com/sst/opencode/releases/tag/v0.10.1
----
- pkgs/by-name/op/opencode/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 7944e9bcab43..ac8de536f3ba 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -22,12 +22,12 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "0.9.9";
-+  version = "0.10.1";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VHg5yZeU380ggCUwgq2yUD4jV0IiacsIDlcoUjZzuFA=";
-+    hash = "sha256-ii8hGDz9POkj0ZIDiF+mkaExpTvlj6ea4ggO7i7grXI=";
-   };
- 
-   tui = buildGoModule {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444229
+base-commit: a0959a7457327eb5a98c222d5962ff95c6a3fe3e
