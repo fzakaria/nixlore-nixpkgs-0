@@ -1,32 +1,55 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
-Date: Fri, 19 Sep 2025 15:46:33 +0000
-Message-ID: <444217.rc2363373076@nixpkgs.nixlore.dev>
-In-Reply-To: <444217.patch.4822857ceea4@nixpkgs.nixlore.dev>
-References: <444217@nixpkgs.nixlore.dev> <444217.patch.4822857ceea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-25.05] signal-desktop-bin{-, aarch64-linux, darwin}: 7.64.0 -> 7.71.0
+Date: Fri, 19 Sep 2025 15:48:21 +0000
+Message-ID: <444379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#discussion_r2363373076
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444379
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphest/package.nix b/pkgs/by-name/gr/graphest/package.nix
-> @@ -0,0 +1,169 @@
-> [...]
-> +    RUSTC_BOOTSTRAP = 1;
-> +    # inari: error: RUSTFLAGS='-Ctarget-cpu=haswell' or later is required.
-> +    # add -lblas to fix linking error regarding the function cblas_dgemm (bug of flint maybe???)
-> +    RUSTFLAGS = "-C target-cpu=haswell -lblas";
-> +    # see dependencies.patch; not sure whether this breaks cross-compilation
-> +    GRAPHEST_FFTW_LIB = fftwFloatStatic.out;
-> +    GRAPHEST_FFTW_DEV = fftwFloatStatic.dev;
-> +    GRAPHEST_FLINT = flintStatic.out;
+Manual backport of https://github.com/NixOS/nixpkgs/pull/439013 and https://github.com/NixOS/nixpkgs/pull/444313.
 
-I would do one of two things:
+## Things done
 
-1. Patch it so that it doesn't look for the static archives at all, then just provided the libraries via RUSTFLAGS
-2. Rather than use envvars, just use `replaceVars`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-tis up to you
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444379
+base-commit: 7b9f852e49e30c47c5312b5e124d40b6896e0c17
