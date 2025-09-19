@@ -1,15 +1,29 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.callHackageDirect: add optional candidate attribute
-Date: Fri, 19 Sep 2025 11:07:41 +0000
-Message-ID: <444084.c3311775238@nixpkgs.nixlore.dev>
-In-Reply-To: <444084@nixpkgs.nixlore.dev>
-References: <444084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whdd: init at 3.1
+Date: Fri, 19 Sep 2025 11:08:57 +0000
+Message-ID: <444288.rc2362554114@nixpkgs.nixlore.dev>
+In-Reply-To: <444288.patch.46f3f602a58e@nixpkgs.nixlore.dev>
+References: <444288@nixpkgs.nixlore.dev> <444288.patch.46f3f602a58e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444084#issuecomment-3311775238
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444288#discussion_r2362554114
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can get treefmt simply by running nix-shell in the nixpkgs repo. Then just run `treefmt` and you are good to go.
+> diff --git a/pkgs/by-name/wh/whdd/package.nix b/pkgs/by-name/wh/whdd/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "whdd";
+> +  version = "3.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "whdd";
+> +    repo = "whdd";
+> +    rev = "${finalAttrs.version}";
+
+```suggestion
+    tag = "${finalAttrs.version}";
+```
