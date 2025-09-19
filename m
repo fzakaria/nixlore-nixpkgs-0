@@ -1,39 +1,53 @@
-From: "qzylinra" <qzylinra@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yap: 7.6.0-unstable-2025-05-23 -> 8.0.1-unstable-2025-10-27
-Date: Fri, 19 Sep 2025 13:30:50 +0000
-Message-ID: <444349.patch.8ec68fd78a40@nixpkgs.nixlore.dev>
-In-Reply-To: <444349@nixpkgs.nixlore.dev>
-References: <444349@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk=5F6=5F0:_2.48.6_=E2=86=92_2.50.0?=
+Date: Fri, 19 Sep 2025 13:30:54 +0000
+Message-ID: <444350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444349/commits/8ec68fd78a40d98a57bd20957169e6f9108d624f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444350
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/WebKit/WebKit/commits/webkitgtk-2.50.0/Source/cmake
+https://github.com/WebKit/WebKit/blob/webkitgtk-2.50.0/Source/WebKit/gtk/NEWS
 
-diff --git a/pkgs/by-name/ya/yap/package.nix b/pkgs/by-name/ya/yap/package.nix
-index 5a26f327bcb4..e8f14777bd45 100644
---- a/pkgs/by-name/ya/yap/package.nix
-+++ b/pkgs/by-name/ya/yap/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation {
-   pname = "yap";
--  version = "7.6.0-unstable-2025-05-23";
-+  version = "8.0.1-unstable-2025-10-27";
- 
-   src = fetchFromGitHub {
-     owner = "vscosta";
-     repo = "yap";
--    rev = "010bb5e48d2f4fbdc0c47ae9faa830a179b3c31b";
--    hash = "sha256-ojhporq7vCEtdwCIRHwzjpc6dbFFXAgF+p6M7eL3JIE=";
-+    rev = "d5ef32dec671e8d1bc7465e3d2ecdf468c568f16";
-+    hash = "sha256-aNA7OV+UjdcCL5Ia2tzPgDLcn6/bzvKfdk2aWk300zk=";
-   };
- 
-   nativeBuildInputs = [
+`Source/cmake` diff: https://github.com/bobby285271/webkit-diff-248-250/commit/b3d08c650a23a7213bfab2723656de77686c9214
+
+I started a build on build-box.nix-community.org
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444350
+base-commit: 4187816bcefd496eb1df5f5e3cc8c9c719f2f75c
