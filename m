@@ -1,49 +1,31 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.1-alpha.20 -> 0.0.1-alpha.21
-Date: Fri, 19 Sep 2025 09:03:25 +0000
-Message-ID: <444274.patch.1827f2625a0a@nixpkgs.nixlore.dev>
-In-Reply-To: <444274@nixpkgs.nixlore.dev>
-References: <444274@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] coqPackages.rewriter: modernize mkCoqDerivation release hash format
+Date: Fri, 19 Sep 2025 09:03:26 +0000
+Message-ID: <444273.patch.591803e2532e@nixpkgs.nixlore.dev>
+In-Reply-To: <444273@nixpkgs.nixlore.dev>
+References: <444273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444274/commits/1827f2625a0af593d89a5caddf573e92fe4414b8
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/591803e2532ee96e063b08436ee8f9d06938c75d
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.1-alpha.21
 ---
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/coq-modules/rewriter/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index d4d19e59d36e..66397b638332 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -14,14 +14,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.1-alpha.20";
-+  version = "0.0.1-alpha.21";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-PxOi4eLWIZeWbh97b6KlZv2u5Y6M022uksN+arAJnF0=";
-+    hash = "sha256-C7u2fBOtKGIYnBkYIIsbbcDsfZezXoZjQN1/TTXU2bg=";
+diff --git a/pkgs/development/coq-modules/rewriter/default.nix b/pkgs/development/coq-modules/rewriter/default.nix
+index 3e3e05cd516e..d1822e1cd4bf 100644
+--- a/pkgs/development/coq-modules/rewriter/default.nix
++++ b/pkgs/development/coq-modules/rewriter/default.nix
+@@ -21,7 +21,7 @@ mkCoqDerivation {
+       }
+     ] null;
+   release = {
+-    "0.0.15".sha256 = "sha256-zxNIMppFXUKShOXLbdZphy0Je5ii6cjcWUUcQMTcaHk=";
++    "0.0.15".hash = "sha256-zxNIMppFXUKShOXLbdZphy0Je5ii6cjcWUUcQMTcaHk=";
    };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-R416MUg5kuib7Yq6EADsgdkeFr0XYZ+bOfvEcs75E+E=";
-+  cargoHash = "sha256-sjnLsOQSSCB5Yz3GsUzgPpTCUj0sJ4T3ZV60Vl7+ng0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
+   releaseRev = v: "v${v}";
  
