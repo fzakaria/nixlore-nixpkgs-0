@@ -1,60 +1,49 @@
 From: "Hugo ARNAL" <hugo@hugoarnal.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode: 1.104.0 -> 1.104.1
-Date: Fri, 19 Sep 2025 03:12:13 +0000
-Message-ID: <444204.patch.24ba5c35126a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscodium: 1.104.06114 -> 1.104.16282
+Date: Fri, 19 Sep 2025 03:12:14 +0000
+Message-ID: <444204.patch.991bc06ac4ad@nixpkgs.nixlore.dev>
 In-Reply-To: <444204@nixpkgs.nixlore.dev>
 References: <444204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444204/commits/24ba5c35126a196c7f1a324285e7a1aa36f327b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444204/commits/991bc06ac4ad6f2ac6484676222bae316af12253
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c0fed23683efa20bbccacaed1e86ce42890c17ee)
+(cherry picked from commit 26bdd1074bf60637fa0f585a9caa5c5c35f3fed7)
 ---
- pkgs/applications/editors/vscode/vscode.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/applications/editors/vscode/vscodium.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 5a726bb88ece..cb741ef730fd 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -36,20 +36,20 @@ let
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index e47b2645959f..5de6c3820dd0 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -26,11 +26,11 @@ let
  
    hash =
      {
--      x86_64-linux = "sha256-ABnbLiF8AKClsGjhHb/yK4jD3Tt8y/NdbxicSkp+Hbs=";
--      x86_64-darwin = "sha256-eVMePttMG9z/gpvH7PraIV7uNL7mvBEPzb+2ileSaXQ=";
--      aarch64-linux = "sha256-ktKbIgbF1el5xHB+AS3uP3o35H2dIhUJ4NHNCoQhI3s=";
--      aarch64-darwin = "sha256-xa+CR4g/CaDLLtsooY+fVcTsPtO/fcFo4DYAYFCVrvY=";
--      armv7l-linux = "sha256-MyLZj+hiHW1yP3mhNJlb2hh40KaqkG1CYz00Me7wzeo=";
-+      x86_64-linux = "sha256-y0Bjrxmp7DYV4iUDnQGC0aIYrQNM3oPicajbeVuEtqc=";
-+      x86_64-darwin = "sha256-6/BiMvVp955PW0hz22+NzdvC+IC+pNYjz25n3Op6V/k=";
-+      aarch64-linux = "sha256-DF8QnqvVFqNyxjrphR6NaUXOKr8Koe34NitRa5mTBYs=";
-+      aarch64-darwin = "sha256-v+m8AMpPph6CztUCjneBKC9txEOAKvcHsAXr/8KjIeA=";
-+      armv7l-linux = "sha256-py1FZYd77YVNloQbXm36ou4HGowmteY8HzOiUioGD8Y=";
+-      x86_64-linux = "sha256-4ynELB05qymWH5p8zx1yJ4ZFdkr/LHFV2ntBNE9vWbc=";
+-      x86_64-darwin = "sha256-4otc7yM06HLU7i60qrbZcA9aX8tZkDZo89xdeF5ztTM=";
+-      aarch64-linux = "sha256-fUgj9gGgjvsrLeSMIgWGgHdnUQydj8Jo9Aq9uOi19oA=";
+-      aarch64-darwin = "sha256-ZlWZIHAmAirwWML2rV8CrVWOGCn64yyE+aCobCK5kR0=";
+-      armv7l-linux = "sha256-JqESQgxVAG+NTFUUEqxZCP+utxYzwFBv65xuQUTRZfU=";
++      x86_64-linux = "sha256-nGGaEEPP1LIm0NqqMu5DoYqVkwVYMn0fI5h3QySMT4Y=";
++      x86_64-darwin = "sha256-Fuv0iQGVFnO2CTWkdBd1fTKWJKhId18vfbWC23F8i/s=";
++      aarch64-linux = "sha256-5p9njg1YHaNuRSItG9QD9UTgm47+Qm3mJWevTh0HFKM=";
++      aarch64-darwin = "sha256-LMrvGlPkl2QHdVQnLSwWtCT08SBtm4C3kXxzHvsLpXg=";
++      armv7l-linux = "sha256-EAgd0s/4Wl58hgBM+oUeFmXPyXQdmDwTC+EXqaJf7ME=";
      }
      .${system} or throwSystem;
  
+@@ -41,7 +41,7 @@ callPackage ./generic.nix rec {
+ 
    # Please backport all compatible updates to the stable release.
    # This is important for the extension ecosystem.
--  version = "1.104.0";
-+  version = "1.104.1";
+-  version = "1.104.06114";
++  version = "1.104.16282";
+   pname = "vscodium";
  
-   # This is used for VS Code - Remote SSH test
--  rev = "f220831ea2d946c0dcb0f3eaa480eb435a2c1260";
-+  rev = "0f0d87fa9e96c856c5212fc86db137ac0d783365";
- in
- callPackage ./generic.nix {
-   pname = "vscode" + lib.optionalString isInsiders "-insiders";
-@@ -82,7 +82,7 @@ callPackage ./generic.nix {
-     src = fetchurl {
-       name = "vscode-server-${rev}.tar.gz";
-       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      hash = "sha256-arCYSIxRJSKQxjhnYfFexY3CAjsw4mNoP197C/LzaV4=";
-+      hash = "sha256-o0O/WDH+hr3R9np+WPLJo+/nIVBRjP8H2JVwa8volfg=";
-     };
-     stdenv = stdenvNoCC;
-   };
+   executableName = "codium";
