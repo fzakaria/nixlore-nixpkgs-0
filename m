@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.opower: 0.15.4 -> 0.15.5
-Date: Fri, 19 Sep 2025 23:49:54 +0000
-Message-ID: <444469.patch.e97f29afd75b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.py-melissa-climate: 2.1.2 -> 2.1.4
+Date: Fri, 19 Sep 2025 23:49:55 +0000
+Message-ID: <444469.patch.32b363cf8771@nixpkgs.nixlore.dev>
 In-Reply-To: <444469@nixpkgs.nixlore.dev>
 References: <444469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444469/commits/e97f29afd75bf8c8ae7e633190078a2a29d6ce1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444469/commits/32b363cf877144915d35a02b973a2b1271afafb9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tronikos/opower/releases/tag/v0.15.5
+https://github.com/kennedyshead/py-melissa-climate/compare/2.1.2...2.1.4
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/py-melissa-climate/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index 7253c4116ad2..3d4bb2a2a5e2 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/py-melissa-climate/default.nix b/pkgs/development/python-modules/py-melissa-climate/default.nix
+index 019b84bbf9fc..dc66538400e2 100644
+--- a/pkgs/development/python-modules/py-melissa-climate/default.nix
++++ b/pkgs/development/python-modules/py-melissa-climate/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "opower";
--  version = "0.15.4";
-+  version = "0.15.5";
+   pname = "py-melissa-climate";
+-  version = "2.1.2";
++  version = "2.1.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tronikos";
-     repo = "opower";
-     tag = "v${version}";
--    hash = "sha256-+y2lQnF48b2PKocQw6eEDPNTqZSB4aOALMfNOIVS+Yg=";
-+    hash = "sha256-K0GYXubMKh2B7KYhZOaecBWArTBayl/Wq5Ha3jJyixE=";
+     owner = "kennedyshead";
+     repo = "py-melissa-climate";
+-    tag = "V${version}";
+-    hash = "sha256-Z1A0G3g8dyoG+zUxUTqI/OxczvUVy2kSI04YP0WeXso=";
++    tag = version;
++    hash = "sha256-zYr+nKdO+lCLLYGSvY16MUs8TxbWcyaoQk9cwNQ704Y=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
