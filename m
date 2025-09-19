@@ -1,17 +1,30 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
-Date: Fri, 19 Sep 2025 15:58:15 +0000
-Message-ID: <444217.r3245523929@nixpkgs.nixlore.dev>
-In-Reply-To: <444217@nixpkgs.nixlore.dev>
-References: <444217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
+Date: Fri, 19 Sep 2025 15:59:37 +0000
+Message-ID: <444137.rc2363433267@nixpkgs.nixlore.dev>
+In-Reply-To: <444137.patch.5c4a0a541a06@nixpkgs.nixlore.dev>
+References: <444137@nixpkgs.nixlore.dev> <444137.patch.5c4a0a541a06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#pullrequestreview-3245523929
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2363433267
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  cmake,
+> +  kdePackages,
+> +  qt6,
+> +  pulseaudio,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "librepods";
+> +  version = "0.1.0-rc.4-unstable-2025-09-02";
 
-Really good start.
+```suggestion
+  version = "0.1.0-rc.4";
+```
+just use the tag itself, it still works
