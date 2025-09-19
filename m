@@ -1,27 +1,18 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "dav-wolff" <dav-wolff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytsurf: init at 3.1.8
-Date: Fri, 19 Sep 2025 22:03:57 +0000
-Message-ID: <443934.rc2364639372@nixpkgs.nixlore.dev>
-In-Reply-To: <443934.rc2359635891@nixpkgs.nixlore.dev>
-References: <443934@nixpkgs.nixlore.dev> <443934.rc2359635891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldap: remove runtime reliance on third party CDNs
+Date: Fri, 19 Sep 2025 23:11:52 +0000
+Message-ID: <443964.c3314140827@nixpkgs.nixlore.dev>
+In-Reply-To: <443964@nixpkgs.nixlore.dev>
+References: <443964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443934#discussion_r2364639372
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443964#issuecomment-3314140827
+X-GitHub-Login: dav-wolff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/ytsurf/package.nix b/pkgs/by-name/yt/ytsurf/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -D ytsurf.sh $out/bin/${finalAttrs.meta.mainProgram}
-> +    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
-> +      --suffix PATH : ${lib.makeBinPath finalAttrs.propagatedUserEnvPkgs}
+I thought it best to take the staticAssetsHash as an argument so that if you override the src you can just change the hash instead of having to reimplement the entire fetching logic.
 
-Thanks for the suggestions.  I'm wondering why hardcoding the name is better here.
+Also I'm fetching the staticAssets based on the src of the frontend using finalAttrs. This way overriding frontend.src will have the expected results.
+The same could be done to use the src of the main derivation as the src for the frontend but if this was something we wanted to do it would belong in a separate PR.
