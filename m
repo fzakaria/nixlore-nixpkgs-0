@@ -1,35 +1,31 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] coqPackages.autosubst: modernize mkCoqDerivation release hash format
-Date: Fri, 19 Sep 2025 09:01:56 +0000
-Message-ID: <444273.patch.c94a50148924@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] coqPackages.bbv: modernize mkCoqDerivation release hash format
+Date: Fri, 19 Sep 2025 09:01:57 +0000
+Message-ID: <444273.patch.24bd08564f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <444273@nixpkgs.nixlore.dev>
 References: <444273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/c94a50148924872553e9ba7d62da1ecf13f7334a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/24bd08564f1d06d0d3ea75f78e8a48826c32eb8c
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/autosubst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/coq-modules/bbv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/coq-modules/autosubst/default.nix b/pkgs/development/coq-modules/autosubst/default.nix
-index 11c1de76f36f..6671c0645315 100644
---- a/pkgs/development/coq-modules/autosubst/default.nix
-+++ b/pkgs/development/coq-modules/autosubst/default.nix
-@@ -12,9 +12,9 @@ mkCoqDerivation {
- 
+diff --git a/pkgs/development/coq-modules/bbv/default.nix b/pkgs/development/coq-modules/bbv/default.nix
+index d0b19271f28f..a2988761d213 100644
+--- a/pkgs/development/coq-modules/bbv/default.nix
++++ b/pkgs/development/coq-modules/bbv/default.nix
+@@ -21,7 +21,7 @@ mkCoqDerivation {
+       }
+     ] null;
+   release = {
+-    "1.5".sha256 = "sha256-8/VPsfhNpuYpLmLC/hWszDhgvS6n8m7BRxUlea8PSUw=";
++    "1.5".hash = "sha256-8/VPsfhNpuYpLmLC/hWszDhgvS6n8m7BRxUlea8PSUw=";
+   };
    releaseRev = v: "v${v}";
  
--  release."1.7".sha256 = "sha256-qoyteQ5W2Noxf12uACOVeHhPLvgmTzrvEo6Ts+FKTGI=";
--  release."1.8".sha256 = "sha256-n0lD8D+tjqkDDjFiE4CggxczOPS5TkEnxpB3zEwWZ2I=";
--  release."1.9".sha256 = "sha256-XiLZjMc+1iwRGOstfLm/WQRF6FTdX6oJr5urn3wmLlA=";
-+  release."1.7".hash = "sha256-qoyteQ5W2Noxf12uACOVeHhPLvgmTzrvEo6Ts+FKTGI=";
-+  release."1.8".hash = "sha256-n0lD8D+tjqkDDjFiE4CggxczOPS5TkEnxpB3zEwWZ2I=";
-+  release."1.9".hash = "sha256-XiLZjMc+1iwRGOstfLm/WQRF6FTdX6oJr5urn3wmLlA=";
- 
-   inherit version;
-   defaultVersion =
