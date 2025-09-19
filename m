@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lintspec: 0.9.0 -> 0.9.1
-Date: Fri, 19 Sep 2025 21:03:36 +0000
-Message-ID: <444132.r3247099717@nixpkgs.nixlore.dev>
-In-Reply-To: <444132@nixpkgs.nixlore.dev>
-References: <444132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.git: 2.31pre20250712_b1245123 -> 2.32pre20250919_07b96c1d
+Date: Fri, 19 Sep 2025 21:03:52 +0000
+Message-ID: <444089.r3247100161@nixpkgs.nixlore.dev>
+In-Reply-To: <444089@nixpkgs.nixlore.dev>
+References: <444089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444132#pullrequestreview-3247099717
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444089#pullrequestreview-3247100161
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,4 @@ Approved.
 
 Thanks!
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: xokdvium <xokdvium@users.noreply.github.com>
