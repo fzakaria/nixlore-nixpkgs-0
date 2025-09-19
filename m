@@ -1,95 +1,96 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lib.normalizeHash: improve error reporting
-Date: Fri, 19 Sep 2025 12:27:46 +0000
-Message-ID: <444328.patch.1044c4d9024e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fetchurl: re-use lib.normalizeHashes
+Date: Fri, 19 Sep 2025 12:27:47 +0000
+Message-ID: <444328.patch.97a62ed9bdc7@nixpkgs.nixlore.dev>
 In-Reply-To: <444328@nixpkgs.nixlore.dev>
 References: <444328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444328/commits/1044c4d9024e316f4ed00a1227a2f1882c5fcf4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444328/commits/97a62ed9bdc734d5a3e4ce12832ca9264dbd8c70
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an optional `fetcher` argument that gets tacked on to error messages
-and warnings for better error reporting and easier debugging.
+Re-uses normalizeHashes instead of reimplementing it in a verbose way.
 ---
- lib/fetchers.nix | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ pkgs/build-support/fetchurl/default.nix | 66 +++++++------------------
+ 1 file changed, 18 insertions(+), 48 deletions(-)
 
-diff --git a/lib/fetchers.nix b/lib/fetchers.nix
-index 5bda392127f0..f48cfe7e51fe 100644
---- a/lib/fetchers.nix
-+++ b/lib/fetchers.nix
-@@ -2,7 +2,7 @@
- { lib }:
- let
-   commonH = hashTypes: rec {
--    hashNames = [ "hash" ] ++ hashTypes;
-+    hashNames = lib.unique ([ "hash" ] ++ hashTypes);
-     hashSet = lib.genAttrs hashNames (lib.const { });
-   };
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 2bdacb2f341f..84ad1cfa28cd 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -144,54 +144,24 @@ let
+     in
+     if u == [ ] then throw "urls is empty after rewriteURL (was ${toString preRewriteUrls})" else u;
  
-@@ -75,7 +75,7 @@ rec {
+-  hash_ =
+-    if
+-      with lib.lists;
+-      length (
+-        filter (s: s != "") [
+-          hash
+-          outputHash
+-          sha1
+-          sha256
+-          sha512
+-        ]
+-      ) > 1
+-    then
+-      throw "multiple hashes passed to fetchurl: ${lib.generators.toPretty { } urls_}"
+-    else
+-
+-    if hash != "" then
+-      {
+-        outputHashAlgo = null;
+-        outputHash = hash;
+-      }
+-    else if outputHash != "" then
+-      if outputHashAlgo != "" then
+-        { inherit outputHashAlgo outputHash; }
+-      else
+-        throw "fetchurl was passed outputHash without outputHashAlgo: ${lib.generators.toPretty { } urls_}"
+-    else if sha512 != "" then
+-      {
+-        outputHashAlgo = "sha512";
+-        outputHash = sha512;
+-      }
+-    else if sha256 != "" then
+-      {
+-        outputHashAlgo = "sha256";
+-        outputHash = sha256;
+-      }
+-    else if sha1 != "" then
+-      {
+-        outputHashAlgo = "sha1";
+-        outputHash = sha1;
+-      }
+-    else if cacert != null then
+-      {
+-        outputHashAlgo = "sha256";
+-        outputHash = "";
+-      }
+-    else
+-      throw "fetchurl requires a hash for fixed-output derivation: ${lib.generators.toPretty { } urls_}";
++  hashAttrsUnfiltered = {
++    inherit
++      hash
++      sha256
++      sha512
++      sha1
++      outputHash
++      outputHashAlgo
++      ;
++  };
++  hashAttrsFiltered = lib.filterAttrs (_: hash: hash != "") hashAttrsUnfiltered;
++  # Only allow fake hash (by setting `hash = ""`) if we have cacert (and thus can avoid MITM attacks)
++  hashAttrs =
++    if hashAttrsFiltered == { } && cacert != null then { hash = ""; } else hashAttrsFiltered;
++  hash_ = lib.fetchers.normalizeHash {
++    hashTypes = builtins.attrNames hashAttrsUnfiltered;
++    fetcher = "fetchurl (${lib.concatMapStringsSep ", " lib.escapeShellArg preRewriteUrls})";
++  } hashAttrs;
  
-     # Type
-     ```
--    normalizeHash :: { hashTypes :: List String, required :: Bool } -> AttrSet -> AttrSet
-+    normalizeHash :: { hashTypes :: List String, required :: Bool, fetcher :: String } -> AttrSet -> AttrSet
-     ```
- 
-     # Arguments
-@@ -85,10 +85,14 @@ rec {
- 
-     required
-     : whether to throw if no hash was present in the input; otherwise returns the original input, unmodified
-+
-+    fetcher
-+    : the name of the fetcher, possibly with other details such as the URL, for use in error messages and warnings
-   */
-   normalizeHash =
-     {
-       hashTypes ? [ "sha256" ],
-+      fetcher ? "fetcher",
-       required ? true,
-     }:
+   resolvedUrl =
      let
-@@ -104,6 +108,7 @@ rec {
-         intersectAttrs
-         removeAttrs
-         optionalAttrs
-+        attrNames
-         ;
- 
-       inherit (commonH hashTypes) hashNames hashSet;
-@@ -120,9 +125,11 @@ rec {
-             hashesAsNVPairs = attrsToList (intersectAttrs hashSet args);
-           in
-           if hashesAsNVPairs == [ ] then
--            throwIf required "fetcher called without `hash`" null
-+            throwIf required "${fetcher} called without a required hash argument (pass one of ${
-+              concatMapStringsSep ", " (a: "`${a}`") hashNames
-+            })" null
-           else if tail hashesAsNVPairs != [ ] then
--            throw "fetcher called with mutually-incompatible arguments: ${
-+            throw "${fetcher} called with mutually-incompatible arguments: ${
-               concatMapStringsSep ", " (a: a.name) hashesAsNVPairs
-             }"
-           else
-@@ -134,9 +141,13 @@ rec {
-         outputHash =
-           if h.value == "" then
-             let
--              fakeHash = fakeH.${h.name} or (throw "no “fake hash” defined for ${h.name}");
-+              fakeHash =
-+                fakeH.${h.name}
-+                  or (throw "${fetcher}: no “fake hash” defined for hash algorithm ${h.name}; pass in a real hash or try one of ${
-+                    concatMapStringsSep ", " (a: "`${a}`") (attrNames fakeH)
-+                  }");
-             in
--            warn "found empty ${h.name}, assuming '${fakeHash}'" fakeHash
-+            warn "${fetcher}: found empty ${h.name}, assuming '${fakeHash}'" fakeHash
-           else
-             h.value;
-       });
