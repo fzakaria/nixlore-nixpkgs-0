@@ -1,33 +1,30 @@
-From: "K900" <me@0upti.me>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux_6_1: 6.1.152 -> 6.1.153
-Date: Fri, 19 Sep 2025 15:48:46 +0000
-Message-ID: <444380.patch.bb11928f26ff@nixpkgs.nixlore.dev>
-In-Reply-To: <444380@nixpkgs.nixlore.dev>
-References: <444380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
+Date: Fri, 19 Sep 2025 15:50:08 +0000
+Message-ID: <444217.rc2363386410@nixpkgs.nixlore.dev>
+In-Reply-To: <444217.patch.4822857ceea4@nixpkgs.nixlore.dev>
+References: <444217@nixpkgs.nixlore.dev> <444217.patch.4822857ceea4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444380/commits/bb11928f26ff80eaf203077de85b9eb65fdc2278
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#discussion_r2363386410
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gr/graphest/package.nix b/pkgs/by-name/gr/graphest/package.nix
+> @@ -0,0 +1,169 @@
+> [...]
+> +  postHook = ''
+> +    withoutHooks() {
+> +      originalRunHook="$(declare -f runHook)"
+> +      runHook() { :; }
+> +      "$1"
+> +      eval "$originalRunHook"
+> +    }
+> +  '';
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 15d3dcdbe542..07d2736202dc 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.152",
--        "hash": "sha256:1ndpnlmpsp2137aqis8bpa2cvdl28jg66pi0p2c6d26cm7i3n5qs",
-+        "version": "6.1.153",
-+        "hash": "sha256:0j4yzkhkbcsa9pgwcyqyfxi73avi7m0hd6xfaql73zwrb3hbvsvn",
-         "lts": true
-     },
-     "5.15": {
+What I would do is:
+
+1. set `dontCargoInstall` or `dontNpmInstall` and other `dont*` flags
+2. Then just manually run `runHook cargoBuildHook` and such in each phase.
