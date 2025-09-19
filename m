@@ -1,17 +1,17 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name/README: explicitly suggest version specific override interfaces
-Date: Fri, 19 Sep 2025 20:46:14 +0000
-Message-ID: <444420.c3313758746@nixpkgs.nixlore.dev>
-In-Reply-To: <444420@nixpkgs.nixlore.dev>
-References: <444420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
+Date: Fri, 19 Sep 2025 20:46:46 +0000
+Message-ID: <444428.r3247060272@nixpkgs.nixlore.dev>
+In-Reply-To: <444428@nixpkgs.nixlore.dev>
+References: <444428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420#issuecomment-3313758746
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#pullrequestreview-3247060272
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed with both this PR and @philiptaron mention of needing more clarity surrounding other circumstances that can "break" the interface.
+Approved.
 
-I'd like to see a more universal policy that's applicable for all sorts of derivation changes, so that we can settle the problems regarding interface changes easier. That can come in a different PR discussion of course.
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
