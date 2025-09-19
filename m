@@ -1,30 +1,59 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
-Date: Fri, 19 Sep 2025 15:50:08 +0000
-Message-ID: <444217.rc2363386410@nixpkgs.nixlore.dev>
-In-Reply-To: <444217.patch.4822857ceea4@nixpkgs.nixlore.dev>
-References: <444217@nixpkgs.nixlore.dev> <444217.patch.4822857ceea4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: 3.3.5 -> 3.3.6
+Date: Fri, 19 Sep 2025 15:51:03 +0000
+Message-ID: <444373.c3312722152@nixpkgs.nixlore.dev>
+In-Reply-To: <444373@nixpkgs.nixlore.dev>
+References: <444373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#discussion_r2363386410
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444373#issuecomment-3312722152
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphest/package.nix b/pkgs/by-name/gr/graphest/package.nix
-> @@ -0,0 +1,169 @@
-> [...]
-> +  postHook = ''
-> +    withoutHooks() {
-> +      originalRunHook="$(declare -f runHook)"
-> +      runHook() { :; }
-> +      "$1"
-> +      eval "$originalRunHook"
-> +    }
-> +  '';
+## `nixpkgs-review` result
 
-What I would do is:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-1. set `dontCargoInstall` or `dontNpmInstall` and other `dont*` flags
-2. Then just manually run `runHook cargoBuildHook` and such in each phase.
+Command: `nixpkgs-review pr 444373`
+Commit: `a96681e3b2376a40ec2bf0d5348a00ab2857d419`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 33 packages built:
+
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mujoco
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.mujoco.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist
