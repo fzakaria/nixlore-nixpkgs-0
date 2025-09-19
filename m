@@ -1,15 +1,15 @@
-From: "tasiaiso" <tasiaiso@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Firefox: 142.1.0 -> 143.0; 140.2.0esr -> 140.3.0esr
-Date: Fri, 19 Sep 2025 09:26:16 +0000
-Message-ID: <443288.c3311433183@nixpkgs.nixlore.dev>
-In-Reply-To: <443288@nixpkgs.nixlore.dev>
-References: <443288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/podman: Introduce new option `extraRuntimes`.
+Date: Fri, 19 Sep 2025 09:40:14 +0000
+Message-ID: <443399.merged.1758274814@nixpkgs.nixlore.dev>
+In-Reply-To: <443399@nixpkgs.nixlore.dev>
+References: <443399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443288#issuecomment-3311433183
-X-GitHub-Login: tasiaiso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443399
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-are librewolf and other firefox forks also subject to those vulnerabilities?
+Merged into master as 69e93f65b61171268cfc422188571bb9b3802062.
