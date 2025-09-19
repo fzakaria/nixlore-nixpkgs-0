@@ -1,28 +1,51 @@
-From: "benjlevesque" <benjlevesque@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalingo: add completions for bash and zsh
-Date: Fri, 19 Sep 2025 08:28:44 +0000
-Message-ID: <443997.rc2362167416@nixpkgs.nixlore.dev>
-In-Reply-To: <443997.rc2360189627@nixpkgs.nixlore.dev>
-References: <443997@nixpkgs.nixlore.dev> <443997.rc2360189627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go 0.17.12 -> 0.18.3
+Date: Fri, 19 Sep 2025 08:43:11 +0000
+Message-ID: <443752.c3311217807@nixpkgs.nixlore.dev>
+In-Reply-To: <443752@nixpkgs.nixlore.dev>
+References: <443752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443997#discussion_r2362167416
-X-GitHub-Login: benjlevesque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443752#issuecomment-3311217807
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
-> @@ -21,8 +22,12 @@ buildGoModule rec {
-> [...]
->    '';
->  
-> +  nativeBuildInputs = [ installShellFiles ];
->    postInstall = ''
->      rm $out/bin/dists
-> +    installShellCompletion --cmd scalingo \
-> +     --bash cmd/autocomplete/scripts/scalingo_complete.bash \
-> +     --zsh cmd/autocomplete/scripts/scalingo_complete.zsh
+## `nixpkgs-review` result
 
-I removed the safeguard. 
-@Aleksanaa what do you mean with "isn't it already generated"? is the safeguard automatically added?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443752`
+Commit: [`80e1ac94502c47cf006d6fb52229768b35acf687`](https://github.com/NixOS/nixpkgs/commit/80e1ac94502c47cf006d6fb52229768b35acf687) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80e1ac94502c47cf006d6fb52229768b35acf687..pull/443752/head))
+Merge: [`7d1064b8ac0b3d00677dd1a0dcc34256166696e6`](https://github.com/NixOS/nixpkgs/commit/7d1064b8ac0b3d00677dd1a0dcc34256166696e6)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/17853111421
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vacuum-go
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vacuum-go
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- vacuum-go
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- vacuum-go
