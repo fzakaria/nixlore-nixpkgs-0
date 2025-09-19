@@ -1,40 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.pyemoncms: 0.1.2 -> 0.1.3
-Date: Fri, 19 Sep 2025 23:49:56 +0000
-Message-ID: <444469.patch.d0e0f63b7bcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.pylamarzocco: 2.0.11 -> 2.1.0
+Date: Fri, 19 Sep 2025 23:49:57 +0000
+Message-ID: <444469.patch.afd43edecd64@nixpkgs.nixlore.dev>
 In-Reply-To: <444469@nixpkgs.nixlore.dev>
 References: <444469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444469/commits/d0e0f63b7bcdcbe1b33a5d5fc533d84411d3457c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444469/commits/afd43edecd6418cc6befa3f94d4d8677f93be437
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Open-Building-Management/pyemoncms/releases/tag/v0.1.3
+https://github.com/zweckj/pylamarzocco/releases/tag/v2.1.0
 ---
- pkgs/development/python-modules/pyemoncms/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pylamarzocco/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyemoncms/default.nix b/pkgs/development/python-modules/pyemoncms/default.nix
-index 8651b61f8863..d1faa4e4863f 100644
---- a/pkgs/development/python-modules/pyemoncms/default.nix
-+++ b/pkgs/development/python-modules/pyemoncms/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
+index e895eb3180ac..2a05a85a4e14 100644
+--- a/pkgs/development/python-modules/pylamarzocco/default.nix
++++ b/pkgs/development/python-modules/pylamarzocco/default.nix
+@@ -4,6 +4,7 @@
+   aioresponses,
+   bleak,
+   buildPythonPackage,
++  cryptography,
+   fetchFromGitHub,
+   mashumaro,
+   pytest-asyncio,
+@@ -15,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "pyemoncms";
--  version = "0.1.2";
-+  version = "0.1.3";
+   pname = "pylamarzocco";
+-  version = "2.0.11";
++  version = "2.1.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Open-Building-Management";
-     repo = "pyemoncms";
+   disabled = pythonOlder "3.12";
+@@ -24,7 +25,7 @@ buildPythonPackage rec {
+     owner = "zweckj";
+     repo = "pylamarzocco";
      tag = "v${version}";
--    hash = "sha256-61i7VKmPSMUrUSgnDtKROdDdM0QDqOTsqnLjGLkgGII=";
-+    hash = "sha256-Bvcnl3av9SF0CNUjg/QDdvENIEgPg26fAJ522jBrL7Q=";
+-    hash = "sha256-g0qhNBhcU7Dogcw9WiEk+APk2McU7woXBqgeUS9D8iQ=";
++    hash = "sha256-dUFjbht0QGrWtSl3JIx1dx4UQs5gFNqKw+UObgH25pk=";
    };
  
    build-system = [ setuptools ];
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+   dependencies = [
+     aiohttp
+     bleak
++    cryptography
+     mashumaro
+   ];
+ 
