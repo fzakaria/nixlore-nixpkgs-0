@@ -1,55 +1,52 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-kadmin-rs: 0.6.1 -> 0.6.2
-Date: Fri, 19 Sep 2025 14:39:17 +0000
-Message-ID: <444364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-kadmin-rs: 0.6.1 -> 0.6.2
+Date: Fri, 19 Sep 2025 14:39:18 +0000
+Message-ID: <444364.patch.213cca7628cc@nixpkgs.nixlore.dev>
+In-Reply-To: <444364@nixpkgs.nixlore.dev>
+References: <444364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444364/commits/213cca7628cc386d5b0ec8c2f12c7ddc9572dd42
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up for #443983 with the fix included in a released version of the package.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
 ---
+ .../python-modules/python-kadmin-rs/default.nix      | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444364
-base-commit: 5200ef074656b12bdc555b6e007d9d4e5af80cfb
+diff --git a/pkgs/development/python-modules/python-kadmin-rs/default.nix b/pkgs/development/python-modules/python-kadmin-rs/default.nix
+index c4f18d0f4e09..2faaef303eb4 100644
+--- a/pkgs/development/python-modules/python-kadmin-rs/default.nix
++++ b/pkgs/development/python-modules/python-kadmin-rs/default.nix
+@@ -17,25 +17,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-kadmin-rs";
+-  version = "0.6.1";
++  version = "0.6.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "authentik-community";
+     repo = "kadmin-rs";
+     rev = "kadmin/version/${version}";
+-    hash = "sha256-FEOWsUQhLXU1xqaTLe6GKO1OYi5fVDyT1dowiAyzbGI=";
++    hash = "sha256-0YE9LGrc0qUhbNBEXqiaPZM5kwW1JkL+RHkDi16msog=";
+   };
+ 
+-  postPatch = ''
+-    # https://github.com/authentik-community/kadmin-rs/issues/213
+-    substituteInPlace kadmin-sys/build.rs \
+-      --replace-fail 'bindgen::builder()' 'bindgen::builder().allowlist_type("krb5_boolean")'
+-  '';
+-
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+-    hash = "sha256-tvjwNfjMc8k4GK9rZXFG9CfcSlUW/B95YimLtH4iEbM=";
++    hash = "sha256-Cnn8C3Wdwl4ZS7mDKRxuK30lr2ympOcmqKPIL59RKxk=";
+   };
+ 
+   buildInputs = [
