@@ -1,27 +1,29 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-09-06 -> 0-unstable-2025-09-19
-Date: Fri, 19 Sep 2025 17:53:58 +0000
-Message-ID: <444230.rc2363935456@nixpkgs.nixlore.dev>
-In-Reply-To: <444230.rc2363910238@nixpkgs.nixlore.dev>
-References: <444230@nixpkgs.nixlore.dev> <444230.rc2363910238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: fixes (WIP)
+Date: Fri, 19 Sep 2025 18:00:31 +0000
+Message-ID: <444403.rc2363956185@nixpkgs.nixlore.dev>
+In-Reply-To: <444403.patch.e24192a98c9c@nixpkgs.nixlore.dev>
+References: <444403@nixpkgs.nixlore.dev> <444403.patch.e24192a98c9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444230#discussion_r2363935456
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444403#discussion_r2363956185
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-> @@ -9,20 +9,16 @@
+> diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+> @@ -67,20 +67,20 @@
 > [...]
->  let
->    models-dev-node-modules-hash = {
-> -    "aarch64-darwin" = "sha256-IM88XPfttZouN2DEtnWJmbdRxBs8wN7AZ1T28INJlBY=";
-> -    "aarch64-linux" = "sha256-brjdEEYBJ1R5pIkIHyOOmVieTJ0yUJEgxs7MtbzcKXo=";
-> -    "x86_64-darwin" = "sha256-aGUWZwySmo0ojOBF/PioZ2wp4NRwYyoaJuytzeGYjck=";
-> -    "x86_64-linux" = "sha256-Uajwvce9EO1UwmpkGrViOrxlm2R/VnnMK8WAiOiQOhY=";
+>      tag = version;
+> -    hash = "sha256-jwgm1IXAyctLzUi9GZfgRMiqAuq1BwpcZp/UMlV2t7g=";
+> +    hash = "sha256-RVXMjniqZ0zUVhdgcYHFgYV1WrNZzBLW9jdrvV8AnRU=";
 >    };
->  in
+>  
+>    cargoDeps = rustPlatform.fetchCargoVendor {
+>      inherit src;
+>      name = "${pname}-${version}-vendor";
 
-You're right, forgot that.
+```suggestion
+    inherit pname version src;
+```
