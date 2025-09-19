@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eduke32: 0-unstable-2025-08-13 -> 0-unstable-2025-09-13
-Date: Fri, 19 Sep 2025 07:32:23 +0000
-Message-ID: <444247.patch.18391e403588@nixpkgs.nixlore.dev>
-In-Reply-To: <444247@nixpkgs.nixlore.dev>
-References: <444247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amnezia-vpn: fix awg connection
+Date: Fri, 19 Sep 2025 07:33:06 +0000
+Message-ID: <444248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444247/commits/18391e403588ef31b32786557e72c8f68116e14d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444248
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/eduke32/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
+Fix amneziaWG connection issue by downgrading the `amneziawg-go` dependency
 
-diff --git a/pkgs/by-name/ed/eduke32/package.nix b/pkgs/by-name/ed/eduke32/package.nix
-index b9d06b2bc209..84fa68acfff0 100644
---- a/pkgs/by-name/ed/eduke32/package.nix
-+++ b/pkgs/by-name/ed/eduke32/package.nix
-@@ -27,14 +27,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eduke32";
--  version = "0-unstable-2025-08-13";
-+  version = "0-unstable-2025-09-13";
- 
-   src = fetchFromGitLab {
-     domain = "voidpoint.io";
-     owner = "terminx";
-     repo = "eduke32";
--    rev = "126f35ca8c24368f101996523935d08b269f45be";
--    hash = "sha256-TuCb2LLeg/MZ3fG1fqGNNeJb8qLjom0nXger8cMgk1c=";
-+    rev = "e5aad188685d005f8ad65478384693fc0dc0c83f";
-+    hash = "sha256-0iICExzsw/l/QjGJDJ6X+08+dzwsA+6tjaOWKNrXsjs=";
-     deepClone = true;
-     leaveDotGit = true;
-     postFetch = ''
+Fixes https://github.com/NixOS/nixpkgs/issues/444094
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444248
+base-commit: 984cd9c38b461d4fb4f3a5d95c982c98559e043d
