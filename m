@@ -1,21 +1,29 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
-Date: Fri, 19 Sep 2025 22:44:19 +0000
-Message-ID: <444257.c3314055291@nixpkgs.nixlore.dev>
-In-Reply-To: <444257@nixpkgs.nixlore.dev>
-References: <444257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxai: init at 1.1.1
+Date: Fri, 19 Sep 2025 22:45:05 +0000
+Message-ID: <444178.rc2364730248@nixpkgs.nixlore.dev>
+In-Reply-To: <444178.rc2364676209@nixpkgs.nixlore.dev>
+References: <444178@nixpkgs.nixlore.dev> <444178.rc2364676209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#issuecomment-3314055291
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444178#discussion_r2364730248
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I found a reasonable way to do it + updated the docs. Now it's `coq.withPackages`.
+> diff --git a/pkgs/by-name/tm/tmuxai/package.nix b/pkgs/by-name/tm/tmuxai/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "AI-Powered, Non-Intrusive Terminal Assistant";
 
-I also added another small change to set `mainProgram` to `coqtop` instead of `coqide` when the latter is not built -- this makes it possible to use `nix run` in a post Coq 8.14 world:
+oops dumb of me, i thought from your prev comment you wanted me to _replace_ homepage with changelog, not just add changelog
 
-```shell
-nix run --impure --expr 'with import ./. {}; coq.withPackages (ps: with ps; [bignums])'
-```
+wasn't thinking too hard i guess 😬
