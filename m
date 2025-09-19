@@ -1,15 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.57.0 -> 1.57.2
-Date: Fri, 19 Sep 2025 09:13:11 +0000
-Message-ID: <444182.r3243952064@nixpkgs.nixlore.dev>
-In-Reply-To: <444182@nixpkgs.nixlore.dev>
-References: <444182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] coq-lsp: init at 0.2.3+8.17
+Date: Fri, 19 Sep 2025 09:15:25 +0000
+Message-ID: <444262.rc2362276528@nixpkgs.nixlore.dev>
+In-Reply-To: <444262.patch.de7810f3cc62@nixpkgs.nixlore.dev>
+References: <444262@nixpkgs.nixlore.dev> <444262.patch.de7810f3cc62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444182#pullrequestreview-3243952064
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444262#discussion_r2362276528
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, running a nixpkgs-review now
+> diff --git a/pkgs/by-name/co/coq-lsp/package.nix b/pkgs/by-name/co/coq-lsp/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  coq_8_20,
+> +  makeWrapper,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
