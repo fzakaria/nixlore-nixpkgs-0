@@ -1,60 +1,30 @@
-From: "Andrei Lapshin" <alapshin@fastmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beanprice: 2.0.0 -> 2.1.0
-Date: Fri, 19 Sep 2025 09:16:50 +0000
-Message-ID: <444282.patch.18d33c67a32e@nixpkgs.nixlore.dev>
-In-Reply-To: <444282@nixpkgs.nixlore.dev>
-References: <444282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] coq-lsp: init at 0.2.3+8.17
+Date: Fri, 19 Sep 2025 09:20:53 +0000
+Message-ID: <444262.rc2362289486@nixpkgs.nixlore.dev>
+In-Reply-To: <444262.patch.de7810f3cc62@nixpkgs.nixlore.dev>
+References: <444262@nixpkgs.nixlore.dev> <444262.patch.de7810f3cc62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444282/commits/18d33c67a32eb7df53afac061786945b8365e612
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444262#discussion_r2362289486
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beanprice/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/co/coq-lsp/package.nix b/pkgs/by-name/co/coq-lsp/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "coq-lsp";
+> +  version = "0.2.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ejgallego";
+> +    repo = "coq-lsp";
+> +    rev = "0.2.3+8.20";
 
-diff --git a/pkgs/by-name/be/beanprice/package.nix b/pkgs/by-name/be/beanprice/package.nix
-index 58e2fa5a0ec7..e5bd5fba72aa 100644
---- a/pkgs/by-name/be/beanprice/package.nix
-+++ b/pkgs/by-name/be/beanprice/package.nix
-@@ -6,20 +6,22 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "beanprice";
--  version = "2.0.0";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "beancount";
-     repo = "beanprice";
-     tag = "v${version}";
--    hash = "sha256-+bqYnTzZByJlCPUhThM2B9UjgdWzjF21Yiw3fQAZ6k4=";
-+    hash = "sha256-Lhr8CRysZbI6dpPwRSN6DgvnKrxsIzH5YyZXRLU1l3Q=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
- 
-   dependencies = with python3Packages; [
-     beancount
-+    curl-cffi
-+    diskcache
-     python-dateutil
-     regex
-     requests
-@@ -31,6 +33,12 @@ python3Packages.buildPythonApplication rec {
-     regex
-   ];
- 
-+  # Disable tests that require internet access
-+  disabledTestPaths = [
-+    "beanprice/price_test.py"
-+    "beanprice/sources/yahoo_test.py"
-+  ];
-+
-   pythonImportsCheck = [ "beanprice" ];
- 
-   meta = {
+```suggestion
+    tag = "${finalAttrs.version}+8.20";
+```
+also, why not package the +9.0 version, since that Coq is also available?
