@@ -1,51 +1,32 @@
 From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vacuum-go 0.17.12 -> 0.18.3
-Date: Fri, 19 Sep 2025 08:43:11 +0000
-Message-ID: <443752.c3311217807@nixpkgs.nixlore.dev>
-In-Reply-To: <443752@nixpkgs.nixlore.dev>
-References: <443752@nixpkgs.nixlore.dev>
+Date: Fri, 19 Sep 2025 08:47:55 +0000
+Message-ID: <443752.rc2362210590@nixpkgs.nixlore.dev>
+In-Reply-To: <443752.patch.525962dd5a8c@nixpkgs.nixlore.dev>
+References: <443752@nixpkgs.nixlore.dev> <443752.patch.525962dd5a8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443752#issuecomment-3311217807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443752#discussion_r2362210590
 X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/va/vacuum-go/package.nix b/pkgs/by-name/va/vacuum-go/package.nix
+> @@ -7,14 +7,14 @@
+> [...]
+>      repo = "vacuum";
+>      # using refs/tags because simple version gives: 'the given path has multiple possibilities' error
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-1129ovv85oh2eFgGm2U2pQ8mglWzjyueScshwNlXe8s=";
+> +    hash = "sha256-kz5QCxItcrDMnAbwwI/8xhnn74DWzkkJkFX1QRMGwSc=";
+>    };
+>  
+>    vendorHash = "sha256-sdm3RKtHB9uWZy9N+bEz0gRKBU0EuYvX9J15Wj7GmAU=";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 443752`
-Commit: [`80e1ac94502c47cf006d6fb52229768b35acf687`](https://github.com/NixOS/nixpkgs/commit/80e1ac94502c47cf006d6fb52229768b35acf687) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80e1ac94502c47cf006d6fb52229768b35acf687..pull/443752/head))
-Merge: [`7d1064b8ac0b3d00677dd1a0dcc34256166696e6`](https://github.com/NixOS/nixpkgs/commit/7d1064b8ac0b3d00677dd1a0dcc34256166696e6)
-
-Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/17853111421
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- vacuum-go
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- vacuum-go
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- vacuum-go
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- vacuum-go
+Looks like you forgot to update this hash (`vendorHash`)
+```
+error: hash mismatch in fixed-output derivation '/nix/store/5v2c1hr2vsdkrasxp8krhxqrphky6b0v-vacuum-go-0.18.3-go-modules.drv':
+         specified: sha256-sdm3RKtHB9uWZy9N+bEz0gRKBU0EuYvX9J15Wj7GmAU=
+            got:    sha256-2GN8YTMO2Vrr0uJMBUNqdj79elJot2OH8xTAc2TfLeE=
+```
