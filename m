@@ -1,51 +1,49 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] coqPackages.relation-algebra: modernize mkCoqDerivation release hash format
+Subject: [PATCH 1/1] ty: 0.0.1-alpha.20 -> 0.0.1-alpha.21
 Date: Fri, 19 Sep 2025 09:03:25 +0000
-Message-ID: <444273.patch.7aec8dc57bae@nixpkgs.nixlore.dev>
-In-Reply-To: <444273@nixpkgs.nixlore.dev>
-References: <444273@nixpkgs.nixlore.dev>
+Message-ID: <444274.patch.1827f2625a0a@nixpkgs.nixlore.dev>
+In-Reply-To: <444274@nixpkgs.nixlore.dev>
+References: <444274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/7aec8dc57bae23777348cfeabcd0afc23b4645ea
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444274/commits/1827f2625a0af593d89a5caddf573e92fe4414b8
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.1-alpha.21
 ---
- .../coq-modules/relation-algebra/default.nix  | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/relation-algebra/default.nix b/pkgs/development/coq-modules/relation-algebra/default.nix
-index c3285a19c119..3b3635d3ad36 100644
---- a/pkgs/development/coq-modules/relation-algebra/default.nix
-+++ b/pkgs/development/coq-modules/relation-algebra/default.nix
-@@ -13,17 +13,17 @@ mkCoqDerivation {
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index d4d19e59d36e..66397b638332 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -14,14 +14,14 @@
  
-   releaseRev = v: if lib.versions.range "1.7.6" "1.7.9" v then "v.${v}" else "v${v}";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.1-alpha.20";
++  version = "0.0.1-alpha.21";
  
--  release."1.7.11".sha256 = "sha256-ZOV0lUdduSabW9Qsz70clkO7QK/NK2STaHqBWcXb7nI=";
--  release."1.7.10".sha256 = "sha256-h738L+dybhmWZwTSLJrhv+sB+cIbj0+62Zcy9BH5sVo=";
--  release."1.7.9".sha256 = "sha256-1WzAZyj6q7s0u/9r7lahzxTl8612EA540l9wpm7TYEg=";
--  release."1.7.8".sha256 = "sha256-RITFd3G5TjY+rFzW073Ao1AGU+u6OGQyQeGHVodAXnA=";
--  release."1.7.7".sha256 = "sha256:1dff3id6nypl2alhk9rcifj3dab0j78dym05blc525lawsmc26l2";
--  release."1.7.6".sha256 = "sha256:02gsj06zcy9zgd0h1ibqspwfiwm36pkkgg9cz37k4bxzcapxcr6w";
--  release."1.7.5".sha256 = "sha256-XdO8agoJmNXPv8Ho+KTlLCB4oRlQsb0w06aM9M16ZBU=";
--  release."1.7.4".sha256 = "sha256-o+v2CIAa2+9tJ/V8DneDTf4k31KMHycgMBLaQ+A4ufM=";
--  release."1.7.3".sha256 = "sha256-4feSNfi7h4Yhwn5L+9KP9K1S7HCPvsvaVWwoQSTFvos=";
--  release."1.7.2".sha256 = "sha256-f4oNjXspNMEz3AvhIeYO3avbUa1AThoC9DbcHMb5A2o=";
--  release."1.7.1".sha256 = "sha256-WWVMcR6z8rT4wzZPb8SlaVWGe7NC8gScPqawd7bltQA=";
-+  release."1.7.11".hash = "sha256-ZOV0lUdduSabW9Qsz70clkO7QK/NK2STaHqBWcXb7nI=";
-+  release."1.7.10".hash = "sha256-h738L+dybhmWZwTSLJrhv+sB+cIbj0+62Zcy9BH5sVo=";
-+  release."1.7.9".hash = "sha256-1WzAZyj6q7s0u/9r7lahzxTl8612EA540l9wpm7TYEg=";
-+  release."1.7.8".hash = "sha256-RITFd3G5TjY+rFzW073Ao1AGU+u6OGQyQeGHVodAXnA=";
-+  release."1.7.7".hash = "sha256:1dff3id6nypl2alhk9rcifj3dab0j78dym05blc525lawsmc26l2";
-+  release."1.7.6".hash = "sha256:02gsj06zcy9zgd0h1ibqspwfiwm36pkkgg9cz37k4bxzcapxcr6w";
-+  release."1.7.5".hash = "sha256-XdO8agoJmNXPv8Ho+KTlLCB4oRlQsb0w06aM9M16ZBU=";
-+  release."1.7.4".hash = "sha256-o+v2CIAa2+9tJ/V8DneDTf4k31KMHycgMBLaQ+A4ufM=";
-+  release."1.7.3".hash = "sha256-4feSNfi7h4Yhwn5L+9KP9K1S7HCPvsvaVWwoQSTFvos=";
-+  release."1.7.2".hash = "sha256-f4oNjXspNMEz3AvhIeYO3avbUa1AThoC9DbcHMb5A2o=";
-+  release."1.7.1".hash = "sha256-WWVMcR6z8rT4wzZPb8SlaVWGe7NC8gScPqawd7bltQA=";
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-PxOi4eLWIZeWbh97b6KlZv2u5Y6M022uksN+arAJnF0=";
++    hash = "sha256-C7u2fBOtKGIYnBkYIIsbbcDsfZezXoZjQN1/TTXU2bg=";
+   };
  
-   inherit version;
-   defaultVersion =
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-R416MUg5kuib7Yq6EADsgdkeFr0XYZ+bOfvEcs75E+E=";
++  cargoHash = "sha256-sjnLsOQSSCB5Yz3GsUzgPpTCUj0sJ4T3ZV60Vl7+ng0=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
