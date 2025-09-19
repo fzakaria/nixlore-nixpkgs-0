@@ -1,46 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vuls: 0.33.4 -> 0.34.0
-Date: Fri, 19 Sep 2025 12:15:03 +0000
-Message-ID: <444321.patch.869591df528e@nixpkgs.nixlore.dev>
-In-Reply-To: <444321@nixpkgs.nixlore.dev>
-References: <444321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
+Date: Fri, 19 Sep 2025 12:15:04 +0000
+Message-ID: <444225.c3311968001@nixpkgs.nixlore.dev>
+In-Reply-To: <444225@nixpkgs.nixlore.dev>
+References: <444225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444321/commits/869591df528e2844d4c36310ce536f202dc1bfd2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#issuecomment-3311968001
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/future-architect/vuls/compare/v0.33.4...v0.34.0
+Hi,
 
-Changelog: https://github.com/future-architect/vuls/blob/refs/tags/v0.34.0/CHANGELOG.md
----
- pkgs/by-name/vu/vuls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Have see mismatch hash :
 
-diff --git a/pkgs/by-name/vu/vuls/package.nix b/pkgs/by-name/vu/vuls/package.nix
-index 963b6eb1c17e..95fe7e0ab7a6 100644
---- a/pkgs/by-name/vu/vuls/package.nix
-+++ b/pkgs/by-name/vu/vuls/package.nix
-@@ -6,17 +6,17 @@
- 
- buildGo124Module rec {
-   pname = "vuls";
--  version = "0.33.4";
-+  version = "0.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "future-architect";
-     repo = "vuls";
-     tag = "v${version}";
--    hash = "sha256-FPI62wuDcriNMCPkzEZXSlfpCwpQhw0QiZUAJ4OFgic=";
-+    hash = "sha256-pmih1Nh5KESIrxmYuEku3lkG5oZvMNilzW77U2syExc=";
-     fetchSubmodules = true;
-   };
- 
--  vendorHash = "sha256-OjE+j91QgS74FknfYLnkA7RKDSnC8yUZDIRXw3taORA=";
-+  vendorHash = "sha256-4PbQvWS9IFkb9r+b92MJoSGxP4qDMQul4lGlaAEPP2k=";
- 
-   ldflags = [
-     "-s"
+```
+┃        For full logs, run:
+┃          nix log /nix/store/hyqkmmdvy3h2cf10f715vvrc0i80hl4b-python3.12-duckdb-1.4.0.drv
+┃ error: hash mismatch in fixed-output derivation '/nix/store/plv0464mjm3v1fnqcvzbb7f89b7cg7r9-source.drv':
+┃          specified: sha256-s3whsNYqS7hsqvWX73E8KbDMUZTGWLgeqmN08tXPkwE=
+┃             got:    sha256-nLccJlFnnVTpamph2oIaMxRD5ljrw6GlCnnTx7LfrO0=
+```
+
+Best Regards
