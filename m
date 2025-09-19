@@ -1,29 +1,56 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc963Binary: drop
-Date: Fri, 19 Sep 2025 10:23:40 +0000
-Message-ID: <444249.rc2362460446@nixpkgs.nixlore.dev>
-In-Reply-To: <444249.patch.5df6c9a28f1d@nixpkgs.nixlore.dev>
-References: <444249@nixpkgs.nixlore.dev> <444249.patch.5df6c9a28f1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fava: 1.30.5 -> 1.30.6
+Date: Fri, 19 Sep 2025 10:25:14 +0000
+Message-ID: <444292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444249#discussion_r2362460446
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444292
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -108,11 +105,7 @@ in
-> [...]
->        ghc96 = compiler.ghc967;
->        ghc984 = callPackage ../development/compilers/ghc/9.8.4.nix {
-> -        bootPkgs =
-> -          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
-> -            bb.packages.ghc984Binary
-> -          else
-> -            bb.packages.ghc963Binary;
-> +        bootPkgs = if stdenv.buildPlatform.isi686 then bb.packages.ghc948 else bb.packages.ghc984Binary;
+Update fava to a new upstream version
+Broken tests are caused by beanquery and fixed in https://github.com/NixOS/nixpkgs/pull/444290
 
-We could also switch to bootstrapping from `ghc948` here for all platforms. I didn't test it, yet, but with the "we'll want to create our own cross bindists for 9.4.8" plan, this is probably needed anyway.
+## Things done
 
-This would currently make the bootstrap path longer, so this should only happen together with the stackage bump, bumping the default compiler to GHC 9.10. But it would be another step into the direction of simple, consistent, straight-forward bootstrap paths for all builds.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444292
+base-commit: 8eaee110344796db060382e15d3af0a9fc396e0e
