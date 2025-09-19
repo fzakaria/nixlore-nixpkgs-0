@@ -1,26 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] emanote: remove at 1.4.0.0
-Date: Fri, 19 Sep 2025 13:04:29 +0000
-Message-ID: <444083.rc2362821689@nixpkgs.nixlore.dev>
-In-Reply-To: <444083.patch.ec5a9db64aae@nixpkgs.nixlore.dev>
-References: <444083@nixpkgs.nixlore.dev> <444083.patch.ec5a9db64aae@nixpkgs.nixlore.dev>
+Subject: ruby/ruby gems: ongoing governance dispute
+Date: Fri, 19 Sep 2025 13:04:44 +0000
+Message-ID: <444341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444083#discussion_r2362821689
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444341
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -824,6 +824,7 @@ mapAliases {
->    emacsNativeComp = emacs; # Added 2022-06-08
->    emacsWithPackages = throw "'emacsWithPackages' has been renamed to/replaced by 'emacs.pkgs.withPackages'"; # Converted to throw 2024-10-17
->    emacsPackages = emacs.pkgs; # Added 2025-03-02
-> +  emanote = throw "'emanote' has been removed due to lack of a maintainer"; # Added 2025-09-18
+So apparently, the ruby/ruby-gems community is stuck in an ongoing power struggle between Ruby Central and previous Ruby Gems maintainers. Finding credible sources about this is complex. Initially, [this blog post](https://pup-e.com/goodbye-rubygems.pdf) shared on mastodon came to my attention.
 
-```suggestion
-  emanote = throw "'emanote' has been removed due to lack of a Nixpkgs maintainer"; # Added 2025-09-18
-```
+The ruby gems org owners (https://github.com/orgs/rubygems/people) list Marty Haught, corroborating the story portrayed here. However, the internet archive did not catch any of those org owner changes, and neither did it catch the alleged org rename.
 
-I know it's somewhat implied, but let's be unambiguous, as upstream is maintained.
+In the worst case, a compromised package repository from which we fetch things could mean compromised packages. For now, most packages are pinned by hash - this only becomes an issue on packages we actually update. However, we should sound the alarm if any ruby fetcher gets hash-mismatches in the next few days, and we should maybe pay some extra attention to upstream changes. It seems likely this is "just" a governance dispute and *might not* affect package security, but i am not super excited about taking that bet.
+
+Extra insight would be appreciated, i am not exactly familiar with the whole ruby ecosystem. Should this indeed turn out to have been a hostile takeover, we should consider carefully how we proceed in regards to all our ruby ecosystem. Ruby is used by core components, making its way into the closure of e.g. git and ffmpeg, but also popular end user applications such as mastodon and gitlab.
+
+
+Apparently homebrew people are already on it (see https://bsky.app/profile/mikemcquaid.com/post/3lz6pkabzwk2o, thank you @alyssais for digging this up). Short of finding our own solution, we can maybe just watch and do whatever homebrew does.
+
+cc @kirillrdy @robbevp @manveru
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/444341
