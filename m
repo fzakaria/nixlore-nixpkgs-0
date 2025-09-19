@@ -1,17 +1,27 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxManualConfig: keep whole scripts dir following symlink
-Date: Fri, 19 Sep 2025 19:02:24 +0000
-Message-ID: <444161.c3313446004@nixpkgs.nixlore.dev>
-In-Reply-To: <444161@nixpkgs.nixlore.dev>
-References: <444161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
+Date: Fri, 19 Sep 2025 19:03:36 +0000
+Message-ID: <444137.rc2364180585@nixpkgs.nixlore.dev>
+In-Reply-To: <444137.rc2364162628@nixpkgs.nixlore.dev>
+References: <444137@nixpkgs.nixlore.dev> <444137.rc2364162628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444161#issuecomment-3313446004
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2364180585
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Literally every issue raised on the previous iterations of this change stands.
+> diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    kdePackages.wrapQtAppsHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    qt6.qtbase
+> +    qt6.qtconnectivity
+> +    qt6.qtmultimedia
+> +    pulseaudio
 
-You mean not using pkgs.srcOnly and?
+ok good to know
