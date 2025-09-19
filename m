@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grav: 1.7.49.4 -> 1.7.49.5
-Date: Fri, 19 Sep 2025 18:13:09 +0000
-Message-ID: <443631.c3313271337@nixpkgs.nixlore.dev>
-In-Reply-To: <443631@nixpkgs.nixlore.dev>
-References: <443631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prusa-slicer: 2.9.2 -> 2.9.3
+Date: Fri, 19 Sep 2025 18:50:14 +0000
+Message-ID: <443800.r3246506808@nixpkgs.nixlore.dev>
+In-Reply-To: <443800@nixpkgs.nixlore.dev>
+References: <443800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443631#issuecomment-3313271337
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443800#pullrequestreview-3246506808
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #444407
+Approved.
+
+LGTM
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
