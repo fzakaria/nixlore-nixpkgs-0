@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli-bin: 0.4.0 -> 0.5.4
-Date: Fri, 19 Sep 2025 17:43:45 +0000
-Message-ID: <443914.merged.1758303825@nixpkgs.nixlore.dev>
-In-Reply-To: <443914@nixpkgs.nixlore.dev>
-References: <443914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-authenticator: 1.1.2 -> 1.1.4
+Date: Fri, 19 Sep 2025 17:44:27 +0000
+Message-ID: <443922.merged.1758303867@nixpkgs.nixlore.dev>
+In-Reply-To: <443922@nixpkgs.nixlore.dev>
+References: <443922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443922
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 285e7b111d7a616267a5b241c08ca05cf75d3a7f.
+Merged into master as bfdb0de096b7effcd6099f0264a57ed32ecc4e9c.
