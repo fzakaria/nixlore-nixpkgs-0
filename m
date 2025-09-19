@@ -1,86 +1,38 @@
 From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests/outline: drop minio to simplify test; increase memorySize do to OOM error
-Date: Fri, 19 Sep 2025 09:57:13 +0000
-Message-ID: <444287.patch.8073392362ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/outline: ajust for deprecation of MAXIMUM_IMPORT_SIZE
+Date: Fri, 19 Sep 2025 09:57:14 +0000
+Message-ID: <444287.patch.5daa3ed06842@nixpkgs.nixlore.dev>
 In-Reply-To: <444287@nixpkgs.nixlore.dev>
 References: <444287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444287/commits/8073392362ad5688ce0180e3de24c7a906b453f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444287/commits/5daa3ed06842d1e7dbd9465ea5d857f3c950e425
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/outline.nix | 49 +++++++++--------------------------------
- 1 file changed, 10 insertions(+), 39 deletions(-)
+ nixos/modules/services/web-apps/outline.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/outline.nix b/nixos/tests/outline.nix
-index 58c751d66f78..9dc6bab39ecc 100644
---- a/nixos/tests/outline.nix
-+++ b/nixos/tests/outline.nix
-@@ -1,15 +1,4 @@
--{ pkgs, lib, ... }:
--let
--  accessKey = "BKIKJAA5BMMU2RHO6IBB";
--  secretKey = "V7f1CwQqAcwo80UEIJEjc5gVQUSSx5ohQ9GSrr12";
--  secretKeyFile = pkgs.writeText "outline-secret-key" ''
--    ${secretKey}
--  '';
--  rootCredentialsFile = pkgs.writeText "minio-credentials-full" ''
--    MINIO_ROOT_USER=${accessKey}
--    MINIO_ROOT_PASSWORD=${secretKey}
--  '';
--in
-+{ lib, ... }:
- {
-   name = "outline";
+diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
+index 9aa1fb09a43a..e61ef35df28e 100644
+--- a/nixos/modules/services/web-apps/outline.nix
++++ b/nixos/modules/services/web-apps/outline.nix
+@@ -702,7 +702,6 @@ in
+             FORCE_HTTPS = builtins.toString cfg.forceHttps;
+             ENABLE_UPDATES = builtins.toString cfg.enableUpdateCheck;
+             WEB_CONCURRENCY = builtins.toString cfg.concurrency;
+-            MAXIMUM_IMPORT_SIZE = builtins.toString cfg.maximumImportSize;
+             DEBUG = cfg.debugOutput;
+             GOOGLE_ANALYTICS_ID = lib.optionalString (cfg.googleAnalyticsId != null) cfg.googleAnalyticsId;
+             SENTRY_DSN = lib.optionalString (cfg.sentryDsn != null) cfg.sentryDsn;
+@@ -715,6 +714,7 @@ in
+             RATE_LIMITER_DURATION_WINDOW = builtins.toString cfg.rateLimiter.durationWindow;
  
-@@ -17,37 +6,19 @@ in
- 
-   node.pkgsReadOnly = false;
- 
--  nodes.outline =
--    { pkgs, config, ... }:
--    {
--      nixpkgs.config.allowUnfree = true;
--      environment.systemPackages = [ pkgs.minio-client ];
--      services.outline = {
--        enable = true;
--        forceHttps = false;
--        storage = {
--          inherit accessKey secretKeyFile;
--          uploadBucketUrl = "http://localhost:9000";
--          uploadBucketName = "outline";
--          region = config.services.minio.region;
--        };
--      };
--      services.minio = {
--        enable = true;
--        inherit rootCredentialsFile;
-+  nodes.outline = {
-+    virtualisation.memorySize = 2 * 1024;
-+    nixpkgs.config.allowUnfree = true;
-+    services.outline = {
-+      enable = true;
-+      forceHttps = false;
-+      storage = {
-+        storageType = "local";
-       };
-     };
-+  };
- 
-   testScript = ''
--    machine.wait_for_unit("minio.service")
--    machine.wait_for_open_port(9000)
--
--    # Create a test bucket on the server
--    machine.succeed(
--        "mc alias set minio http://localhost:9000 ${accessKey} ${secretKey} --api s3v4"
--    )
--    machine.succeed("mc mb minio/outline")
--
-     outline.wait_for_unit("outline.service")
-     outline.wait_for_open_port(3000)
-     outline.succeed("curl --fail http://localhost:3000/")
+             FILE_STORAGE = cfg.storage.storageType;
++            FILE_STORAGE_IMPORT_MAX_SIZE = builtins.toString cfg.maximumImportSize;
+             FILE_STORAGE_UPLOAD_MAX_SIZE = builtins.toString cfg.storage.uploadMaxSize;
+             FILE_STORAGE_LOCAL_ROOT_DIR = cfg.storage.localRootDir;
+           }
