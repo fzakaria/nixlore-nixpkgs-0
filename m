@@ -1,23 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgsUnfree: init
-Date: Fri, 19 Sep 2025 15:47:52 +0000
-Message-ID: <435082.c3312710850@nixpkgs.nixlore.dev>
+Date: Fri, 19 Sep 2025 15:57:17 +0000
+Message-ID: <435082.c3312743811@nixpkgs.nixlore.dev>
 In-Reply-To: <435082@nixpkgs.nixlore.dev>
 References: <435082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435082#issuecomment-3312710850
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435082#issuecomment-3312743811
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fully agree, but that's also how I see pkgsUnfree. We had made an exception for pkgs{Cuda,Rocm}, which for me was justified because we currently have in-tree users like torchWithCuda, which need to refer to pkgsCuda from pkgs. Even those hopefully only temporarily. Even pkgsCross is somewhat questionable, and not strictly necessary. Should we start removing things instead?..
+I can see something like moving them so that they are grouped somewhere. aliases.pkgsCuda, or withConfig.allowUnfree.terraform. Right now the top-level has several categories of things, packages, package sets, libs, "config modifiers", functions, and so on. I can see there being an effort to group this stuff by type or function. Flakes might have a part to play here. 
 
-On 19 September 2025 15:39:07 UTC, tomberek ***@***.***> wrote:
->tomberek left a comment (NixOS/nixpkgs#435082)
->
->> @tomberek wdyt about framing this in the "Builder" terms? https://github.com/NixOS/nixpkgs/pull/437723/files#r2361011957
->
->That would be technically better, but pretty bad user interface and likely cause more confusion in most cases. I've played with that variation of that pattern for some things (eg: withPython3Packages.requests.click.numpy which was nice for small scale things). The fully generic approach needs just as much expertise/knowledge and typing and complexity as the explicit configuration options we have. I see the builder approach as a concession to UX for the 98% of cases to be easy.
->
+These would all be interesting to address across all of Nixpkgs as an architectural project. But in the meantime, I think it would greatly help UX to include pkgsUnfree. In most cases people will have to type it and it will be made explicit somewhere that they are opting in. Eg: `environment.systemPackages = [ curl pkgsUnfree.terraform ];`
