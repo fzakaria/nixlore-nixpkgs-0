@@ -1,28 +1,63 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxai: init at 1.1.1
-Date: Fri, 19 Sep 2025 16:12:55 +0000
-Message-ID: <444178.rc2363488325@nixpkgs.nixlore.dev>
-In-Reply-To: <444178.patch.ef4adebc71f6@nixpkgs.nixlore.dev>
-References: <444178@nixpkgs.nixlore.dev> <444178.patch.ef4adebc71f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tokenizers: 0.22.0 -> 0.22.1
+Date: Fri, 19 Sep 2025 16:13:15 +0000
+Message-ID: <444345.c3312806832@nixpkgs.nixlore.dev>
+In-Reply-To: <444345@nixpkgs.nixlore.dev>
+References: <444345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444178#discussion_r2363488325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444345#issuecomment-3312806832
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tm/tmuxai/package.nix b/pkgs/by-name/tm/tmuxai/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    "-w"
-> +    "-X=github.com/alvinunreal/tmuxai/internal.Version=v${version}"
-> +    "-s"
-> +    "-w"
-> +    "-X=github.com/alvinunreal/tmuxai/internal.Commit=${src.rev}"
-> +    "-s"
-> +    "-w"
-> +    "-X=github.com/alvinunreal/tmuxai/internal.Date=1970-01-01T00:00:00Z"
+## `nixpkgs-review` result
 
-Why repeating `-s` and `-w` this many times?
-Also, `-s` now implies `-w`, so you can get rid of it: https://tip.golang.org/doc/go1.22#linker.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444345 -p python3Packages.transformers -p python312Packages.transformers`
+Commit: [`3d27a025b8c7ad1d39b13049edceb34307739eff`](https://github.com/NixOS/nixpkgs/commit/3d27a025b8c7ad1d39b13049edceb34307739eff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d27a025b8c7ad1d39b13049edceb34307739eff..pull/444345/head))
+Merge: [`2d41955cc332035a8673d1bd8cb67cabd0d208c6`](https://github.com/NixOS/nixpkgs/commit/2d41955cc332035a8673d1bd8cb67cabd0d208c6)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17862881795
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.transformers
+- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.transformers
+- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.transformers
+- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.transformers
+- python312Packages.transformers.dist (python312Packages.transformers.dist.dist)
+- python3Packages.transformers
+- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
