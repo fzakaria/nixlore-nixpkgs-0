@@ -1,45 +1,58 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.38.0 -> 0.39.0
-Date: Fri, 19 Sep 2025 05:48:57 +0000
-Message-ID: <444232.patch.a604057a5799@nixpkgs.nixlore.dev>
-In-Reply-To: <444232@nixpkgs.nixlore.dev>
-References: <444232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymiele: 0.5.4 -> 0.5.5
+Date: Fri, 19 Sep 2025 05:51:35 +0000
+Message-ID: <444224.c3310693015@nixpkgs.nixlore.dev>
+In-Reply-To: <444224@nixpkgs.nixlore.dev>
+References: <444224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444232/commits/a604057a579912ec2b5b4f718b818c1845cfce98
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444224#issuecomment-3310693015
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openai/codex/releases/tag/rust-v0.39.0
----
- pkgs/by-name/co/codex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 993cf1d7820d..f933de230bdd 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -12,18 +12,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.38.0";
-+  version = "0.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-bgr5AKPae+m2oXVRO1+KtPFT7J3CKKS0hQ8SeNHFhUU=";
-+    hash = "sha256-VxfUhPyJRYu6xvrDJRa3BqS/G7gf+J9d+2FbW1Ps4kw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-3M8A1xHTa/e5cKIsIHbmZSCOFyVEwixYiOC/wEv0ljU=";
-+  cargoHash = "sha256-62JkVo2Dlrtgr66qn6a3vuIUsJpVZDQ8uqIJnXeeU90=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444224`
+Commit: `b4d637d99cc93cb74c5db19fddc58d4dff97df5a`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.miele
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pymiele
+- python313Packages.pymiele.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+home-assistant-component-tests.miele
+<pre>           ~~~~~~~~~~~^^^^^^^^^^^^
+  File &quot;/nix/store/829wb290i87wngxlh404klwxql5v18p4-python3-3.13.7/lib/python3.13/enum.py&quot;, line 1203, in __new__
+    raise ve_exc
+ValueError: None is not a valid StateDryingStep
+--------------------------- snapshot report summary ----------------------------
+6 snapshots failed. 274 snapshots passed. 118 snapshots unused.
+
+Re-run pytest with --snapshot-update to delete unused snapshots.
+=========================== short test summary info ============================
+FAILED tests/components/miele/test_sensor.py::test_sensor_states[platforms0] - AssertionError: assert [+ received] == [- snapshot]
+FAILED tests/components/miele/test_sensor.py::test_sensor_states_api_push[platforms0] - AssertionError: assert [+ received] == [- snapshot]
+FAILED tests/components/miele/test_sensor.py::test_hob_sensor_states[platforms0-hob.json] - AssertionError: assert [+ received] == [- snapshot]
+FAILED tests/components/miele/test_sensor.py::test_vacuum_sensor_states[platforms0-vacuum_device.json] - AssertionError: assert [+ received] == [- snapshot]
+FAILED tests/components/miele/test_sensor.py::test_fan_hob_sensor_states[platforms0-fan_devices.json] - AssertionError: assert [+ received] == [- snapshot]
+FAILED tests/components/miele/test_sensor.py::test_coffee_system_sensor_states[platforms0-coffee_system.json] - AssertionError: assert [+ received] == [- snapshot]
+FAILED tests/components/miele/test_sensor.py::test_laundry_dry_scenario[platforms0-laundry.json] - AssertionError: Missing entity: sensor.tumble_dryer_drying_step
+ERROR tests/components/miele/test_sensor.py::test_laundry_wash_scenario[platforms0-laundry.json] - ValueError: None is not a valid StateDryingStep
+ERROR tests/components/miele/test_sensor.py::test_laundry_dry_scenario[platforms0-laundry.json] - ValueError: None is not a valid StateDryingStep
+ERROR tests/components/miele/test_sensor.py::test_elapsed_time_sensor_restored[platforms0-laundry.json] - ValueError: None is not a valid StateDryingStep
+==================== 7 failed, 82 passed, 3 errors in 6.45s ====================</pre>
