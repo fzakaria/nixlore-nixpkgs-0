@@ -1,17 +1,19 @@
-From: "a1994sc" <a1994sc@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-dt: 0.4.6 -> 0.4.8
-Date: Fri, 19 Sep 2025 19:12:27 +0000
-Message-ID: <444235.r3246657177@nixpkgs.nixlore.dev>
-In-Reply-To: <444235@nixpkgs.nixlore.dev>
-References: <444235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.callHackageDirect: add optional candidate attribute
+Date: Fri, 19 Sep 2025 19:15:10 +0000
+Message-ID: <444084.r3246677032@nixpkgs.nixlore.dev>
+In-Reply-To: <444084@nixpkgs.nixlore.dev>
+References: <444084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444235#pullrequestreview-3246657177
-X-GitHub-Login: a1994sc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444084#pullrequestreview-3246677032
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: a1994sc <a1994sc@users.noreply.github.com>
+Thank you!
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
