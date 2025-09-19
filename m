@@ -1,15 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.autosubst-ocaml: 1.1+8.20 -> 1.1+9.0
-Date: Fri, 19 Sep 2025 06:08:33 +0000
-Message-ID: <443607.merged.1758262113@nixpkgs.nixlore.dev>
-In-Reply-To: <443607@nixpkgs.nixlore.dev>
-References: <443607@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.topkg:_1.0.7_=E2=86=92_1.1.0?=
+Date: Fri, 19 Sep 2025 06:10:56 +0000
+Message-ID: <443627.merged.1758262256@nixpkgs.nixlore.dev>
+In-Reply-To: <443627@nixpkgs.nixlore.dev>
+References: <443627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443627
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd10096566f6ad2ff6746a49655d7b4c3498f863.
+Merged into master as 12bd230118a1901a4a5d393f9f56b6ad7e571d01.
