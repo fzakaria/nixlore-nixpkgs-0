@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomcat10: 10.1.44 -> 10.1.46
-Date: Fri, 19 Sep 2025 16:21:01 +0000
-Message-ID: <444391.patch.a55dc077c194@nixpkgs.nixlore.dev>
-In-Reply-To: <444391@nixpkgs.nixlore.dev>
-References: <444391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
+Date: Fri, 19 Sep 2025 16:21:08 +0000
+Message-ID: <444257.rc2363513882@nixpkgs.nixlore.dev>
+In-Reply-To: <444257.patch.a776193f6bc7@nixpkgs.nixlore.dev>
+References: <444257@nixpkgs.nixlore.dev> <444257.patch.a776193f6bc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444391/commits/a55dc077c19465d122c1522266ee14e803f08074
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#discussion_r2363513882
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/logic/coq/with-packages.nix b/pkgs/applications/science/logic/coq/with-packages.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  postBuild = ''
+> +    mkdir -p $out/bin
+> +
+> +    for binary in ${coq}/bin/*; do
+> +      if [ -f "$binary" ] && [ -x "$binary" ]; then
+> +        makeWrapper "$binary" "$out/bin/$(basename "$binary")" \
+> +          --set ${pathEnvVar} "${coqPath}" \
+> +          --set OCAMLPATH "${ocamlPath}"
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 033db524760c..06ff39d815be 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -65,8 +65,8 @@ in
-   };
- 
-   tomcat10 = common {
--    version = "10.1.44";
--    hash = "sha256-4CDC+oZJ8d6au8LdznDdYemX0O0WHuAqMN5LIhJjvpw=";
-+    version = "10.1.46";
-+    hash = "sha256-RenV71YatGt0x19AwzuD9J4T556Z9zbf+OiUhVfpaNo=";
-   };
- 
-   tomcat11 = common {
+For both you probably want to prefix rather than set, so that it can also lookup paths that may be in a user's dev shell and such.
