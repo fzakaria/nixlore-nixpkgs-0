@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] audit: remove bash
-Date: Fri, 19 Sep 2025 14:24:11 +0000
-Message-ID: <444275.merged.1758291851@nixpkgs.nixlore.dev>
-In-Reply-To: <444275@nixpkgs.nixlore.dev>
-References: <444275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iconpack-obsidian: fix broken symlink
+Date: Fri, 19 Sep 2025 14:24:44 +0000
+Message-ID: <444154.r3245146083@nixpkgs.nixlore.dev>
+In-Reply-To: <444154@nixpkgs.nixlore.dev>
+References: <444154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444275
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444154#pullrequestreview-3245146083
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 84f6097a6ac0d2c39b43f67ce4412616bed7f867.
+Please consider running `preInstall` and `postInstall` hooks. Other than that, build succeeds and diff LGTM!
