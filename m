@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] miniflux: 2.2.12 -> 2.2.13
-Date: Fri, 19 Sep 2025 17:14:04 +0000
-Message-ID: <444381.merged.1758302044@nixpkgs.nixlore.dev>
-In-Reply-To: <444381@nixpkgs.nixlore.dev>
-References: <444381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waytrogen: 0.7.3 -> 0.7.4
+Date: Fri, 19 Sep 2025 17:14:06 +0000
+Message-ID: <444215.c3313029322@nixpkgs.nixlore.dev>
+In-Reply-To: <444215@nixpkgs.nixlore.dev>
+References: <444215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444381
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444215#issuecomment-3313029322
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d3d7744936d05dcdce1e6f5c20733a400614afbf.
+Merge completed (#306934)
