@@ -1,43 +1,37 @@
 From: "Ihar Hrachyshka" <ihrachyshka@nvidia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] licenses: add sissl11
-Date: Fri, 19 Sep 2025 16:04:18 +0000
-Message-ID: <444386.patch.97226ef7dbdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openvswitch: add LGPL2.1+ and SISSL
+Date: Fri, 19 Sep 2025 16:04:19 +0000
+Message-ID: <444386.patch.076836804882@nixpkgs.nixlore.dev>
 In-Reply-To: <444386@nixpkgs.nixlore.dev>
 References: <444386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444386/commits/97226ef7dbdd24ebe05538d352f810ca8fe1129b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444386/commits/076836804882f425864224ae6c8c3f368734210d
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is Sun Industry Standard Source License 1.1:
-https://opensource.org/license/sissl
-
-It was voluntarily retired. Still, it's used in some projects.
-Specifically, openvswitch ships some files under lib/sflow*[ch] under
-this license.
-
-This license will be added to both openvswitch and ovn packages (the
-latter embeds openvswitch libraries, including sflow).
+LGPL2.1 is for ovs-bugtool (recently moved to `tools` output). SSISL for
+a small part of ovs library.
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/op/openvswitch/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 40135914b8cd..df72299db658 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -1213,6 +1213,11 @@ lib.mapAttrs mkLicense (
-       fullName = "SGML UG SGML Parser Materials license";
-     };
- 
-+    sissl11 = {
-+      spdxId = "SISSL";
-+      fullName = "Sun Industry Standards Source License 1.1";
-+    };
-+
-     sleepycat = {
-       spdxId = "Sleepycat";
-       fullName = "Sleepycat License";
+diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
+index 112f08c29488..3479014f9bcb 100644
+--- a/pkgs/by-name/op/openvswitch/package.nix
++++ b/pkgs/by-name/op/openvswitch/package.nix
+@@ -160,7 +160,11 @@ stdenv.mkDerivation rec {
+       to VMware's vNetwork distributed vswitch or Cisco's Nexus 1000V.
+     '';
+     homepage = "https://www.openvswitch.org/";
+-    license = lib.licenses.asl20;
++    license = with lib.licenses; [
++      asl20
++      lgpl21Plus # ovs-bugtool
++      sissl11 # lib/sflow
++    ];
+     maintainers = with lib.maintainers; [
+       adamcstephens
+       booxter
