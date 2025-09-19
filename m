@@ -1,61 +1,40 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: libaom 3.12.1 -> 3.13.1
-Date: Fri, 19 Sep 2025 00:35:46 +0000
-Message-ID: <444173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: invalidate Nix store paths used in version_string.inc
+Date: Fri, 19 Sep 2025 00:39:18 +0000
+Message-ID: <444123.c3310104825@nixpkgs.nixlore.dev>
+In-Reply-To: <444123@nixpkgs.nixlore.dev>
+References: <444123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444173
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444123#issuecomment-3310104825
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+On my checkout of `master`, I cherry-picked the commit by doing:
+```console
+git fetch origin staging
+git cherry-pick a1180e40d32e45924680af7043cd429c5676bb60
+```
+Then I got the last two commits for master through `git log`:
+```console
+commit c64a37c8783480c85440de40ea72acde8f9a6fb1 (HEAD -> master)
+Author: Connor Baker <ConnorBaker01@gmail.com>
+Date:   Thu Sep 18 13:22:14 2025 -0700
 
-- Unstable (25.11)
+    opencv: invalidate Nix store paths used in version_string.inc
+    
+    Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 
-### Package name
+commit b5f632dc9ec4e78f07a25bc6ad6713bb9fcb59ea (upstream/master, origin/master, origin/HEAD)
+Merge: fb12fee9f16f f557a5760d69
+Author: Fabian Affolter <mail@fabian-affolter.ch>
+Date:   Thu Sep 18 20:06:06 2025 +0000
 
-libaom
-
-### Upstream version
-
-3.13.1
-
-### Nixpkgs version
-
-3.12.1
-
-### Changelog
-
-https://aomedia.googlesource.com/aom/+/refs/tags/v3.13.0
-https://aomedia.googlesource.com/aom/+/refs/tags/v3.13.1
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@kiloreux @D4ndellion
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/444173
+    python3Packages.llama-index-graph-stores-neptune: 0.4.0 -> 0.4.1 (#443907)
+```
+Then I used those two commits to run `nixpkgs-review`:
+```console
+nixpkgs-review rev c64a37c8783480c85440de40ea72acde8f9a6fb1 --no-shell --branch b5f632dc9ec4e78f07a25bc6ad6713bb9fcb59ea
+```
