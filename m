@@ -1,43 +1,54 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/by-name/README: explicitly suggest version specific override interfaces
-Date: Fri, 19 Sep 2025 19:09:23 +0000
-Message-ID: <444420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/by-name/README: explicitly suggest version specific override interfaces
+Date: Fri, 19 Sep 2025 19:09:24 +0000
+Message-ID: <444420.patch.4664ae447009@nixpkgs.nixlore.dev>
+In-Reply-To: <444420@nixpkgs.nixlore.dev>
+References: <444420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420/commits/4664ae4470091fe7b74040ad730f8039fd737216
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current advice of "keeping the override interface" is actively bad, because it hides certain expectations of a package function in an undiscoverable place. Ideally, all information about a package is in one, single place instead.
+The current advice of "keeping the override interface" is actively bad,
+because it hides certain expectations of a package function in an
+undiscoverable place. Ideally, all information about a package is in
+one, single place instead.
 
-Version-specific argument names, if required, also have the *benefit* of creating errors with downstream overrides, much like merge conflicts do. Instead of possibly silently breaking certain behavior, they make a change in expectations clear - which might feel annoying when upgrading, but is ultimately much less problematic down the road.
-
-Resolves #404946, as proposed in https://github.com/NixOS/nixpkgs/issues/404946#issuecomment-3224060807
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Version-specific argument names, if required, also have the *benefit* of
+creating errors with downstream overrides, much like merge conflicts do.
+Instead of possibly silently breaking certain behavior, they make a
+change in expectations clear - which might feel annoying when upgrading,
+but is ultimately much less problematic down the road.
 ---
+ pkgs/by-name/README.md | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444420
-base-commit: fffba4911c7d70c258dd7008741a97074b841f4f
+diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
+index 5f962ccffa01..fd0bd031b12d 100644
+--- a/pkgs/by-name/README.md
++++ b/pkgs/by-name/README.md
+@@ -62,16 +62,12 @@ The above expression is called using these arguments by default:
+ ```
+ 
+ But the package might need `pkgs.libbar_2` instead.
+-While the function could be changed to take `libbar_2` directly as an argument,
+-this would change the `.override` interface, breaking code like `.override { libbar = ...; }`.
+-So instead it is preferable to use the same generic parameter name `libbar`
+-and override its value in [`pkgs/top-level/all-packages.nix`](../top-level/all-packages.nix):
++While the `libbar` argument could explicitly be overridden in `all-packages.nix` with `libbar_2`, this would hide important information about this package from its interface.
++The fact that the package requires a certain version of `libbar` to work should not be hidden in a separate place.
++It is preferable to use `libbar_2` as a argument name instead.
+ 
+-```nix
+-{
+-  libfoo = callPackage ../by-name/so/some-package/package.nix { libbar = libbar_2; };
+-}
+-```
++This approach also has the benefit that, if the expectation of the package changes to require a different version of `libbar`, a downstream user with an override of this argument will receive an error.
++This is comparable to a merge conflict in git: It's much better to be forced to explicitly address the conflict instead of silently keeping the override - which might lead to a different problem that is likely much harder to debug.
+ 
+ ## Manual migration guidelines
+ 
