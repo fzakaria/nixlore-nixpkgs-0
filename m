@@ -1,39 +1,41 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] coqPackages.ltac2: modernize mkCoqDerivation release hash format
-Date: Fri, 19 Sep 2025 09:02:56 +0000
-Message-ID: <444273.patch.727a946e3cac@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] coqPackages.math-classes: modernize mkCoqDerivation release hash format
+Date: Fri, 19 Sep 2025 09:02:57 +0000
+Message-ID: <444273.patch.66b275646ef6@nixpkgs.nixlore.dev>
 In-Reply-To: <444273@nixpkgs.nixlore.dev>
 References: <444273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/727a946e3cac563634891ff2b5c3f6209882db5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444273/commits/66b275646ef6f921d1297c3eb6c6f51bcccfae59
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/ltac2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../development/coq-modules/math-classes/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/ltac2/default.nix b/pkgs/development/coq-modules/ltac2/default.nix
-index 0fddc1ef56eb..2b222fb21171 100644
---- a/pkgs/development/coq-modules/ltac2/default.nix
-+++ b/pkgs/development/coq-modules/ltac2/default.nix
-@@ -29,12 +29,12 @@ mkCoqDerivation {
-         out = "0.1-8.7";
+diff --git a/pkgs/development/coq-modules/math-classes/default.nix b/pkgs/development/coq-modules/math-classes/default.nix
+index d1501aed929b..1d5b42eb7ef2 100644
+--- a/pkgs/development/coq-modules/math-classes/default.nix
++++ b/pkgs/development/coq-modules/math-classes/default.nix
+@@ -30,12 +30,12 @@ mkCoqDerivation {
+         out = "8.15.0";
        }
      ] null;
--  release."0.3".sha256 = "0pzs5nsakh4l8ffwgn4ryxbnxdv2x0r1i7bc598ij621haxdirrr";
--  release."0.2".sha256 = "0xby1kb26r9gcvk5511wqj05fqm9paynwfxlfqkmwkgnfmzk0x73";
--  release."0.1".sha256 = "1zz26cyv99whj7rrpgnhhm9dfqnpmrx5pqizn8ihf8jkq8d4drz7";
-+  release."0.3".hash = "sha256:0pzs5nsakh4l8ffwgn4ryxbnxdv2x0r1i7bc598ij621haxdirrr";
-+  release."0.2".hash = "sha256:0xby1kb26r9gcvk5511wqj05fqm9paynwfxlfqkmwkgnfmzk0x73";
-+  release."0.1".hash = "sha256:1zz26cyv99whj7rrpgnhhm9dfqnpmrx5pqizn8ihf8jkq8d4drz7";
-   release."0.1-8.7".version = "0.1";
-   release."0.1-8.7".rev = "v0.1-8.7";
--  release."0.1-8.7".sha256 = "0l6wiwi4cvd0i324fb29i9mdh0ijlxzggw4mrjjy695l2qdnlgg0";
-+  release."0.1-8.7".hash = "sha256:0l6wiwi4cvd0i324fb29i9mdh0ijlxzggw4mrjjy695l2qdnlgg0";
+-  release."8.12.0".sha256 = "14nd6a08zncrl5yg2gzk0xf4iinwq4hxnsgm4fyv07ydbkxfb425";
+-  release."8.13.0".sha256 = "1ln7ziivfbxzbdvlhbvyg3v30jgblncmwcsam6gg3d1zz6r7cbby";
+-  release."8.15.0".sha256 = "10w1hm537k6jx8a8vghq1yx12rsa0sjk2ipv3scgir71ln30hllw";
+-  release."8.17.0".sha256 = "sha256-WklL8pgYTd0l4TGt7h7tWj1qcFcXvoPn25+XKF1pIKA=";
+-  release."8.18.0".sha256 = "sha256-0WwPss8+Vr37zX616xeuS4TvtImtSbToFQkQostIjO8=";
+-  release."8.19.0".sha256 = "sha256-rsV96W9MPFi/DKsepNPm1QnC2DMemio+uALIgzVYw0w=";
++  release."8.12.0".hash = "sha256:14nd6a08zncrl5yg2gzk0xf4iinwq4hxnsgm4fyv07ydbkxfb425";
++  release."8.13.0".hash = "sha256:1ln7ziivfbxzbdvlhbvyg3v30jgblncmwcsam6gg3d1zz6r7cbby";
++  release."8.15.0".hash = "sha256:10w1hm537k6jx8a8vghq1yx12rsa0sjk2ipv3scgir71ln30hllw";
++  release."8.17.0".hash = "sha256-WklL8pgYTd0l4TGt7h7tWj1qcFcXvoPn25+XKF1pIKA=";
++  release."8.18.0".hash = "sha256-0WwPss8+Vr37zX616xeuS4TvtImtSbToFQkQostIjO8=";
++  release."8.19.0".hash = "sha256-rsV96W9MPFi/DKsepNPm1QnC2DMemio+uALIgzVYw0w=";
  
-   mlPlugin = true;
+   mlPlugin = true; # uses coq-bignums.plugin
  
