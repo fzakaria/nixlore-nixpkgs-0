@@ -1,13 +1,13 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxai: init at 1.1.1
-Date: Fri, 19 Sep 2025 01:49:38 +0000
-Message-ID: <444178.c3310212506@nixpkgs.nixlore.dev>
-In-Reply-To: <444178@nixpkgs.nixlore.dev>
-References: <444178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2025-09-04 -> 0-unstable-2025-09-18
+Date: Fri, 19 Sep 2025 02:08:14 +0000
+Message-ID: <444181.c3310253941@nixpkgs.nixlore.dev>
+In-Reply-To: <444181@nixpkgs.nixlore.dev>
+References: <444181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444178#issuecomment-3310212506
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444181#issuecomment-3310253941
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 444178`
-Commit: `2d485c20ee3b1d0f8f09566140eedddb03c75c6b`
+Command: `nixpkgs-review pr 444181`
+Commit: `0a72eb7000ca3107a27ad6f71235d783fbfa96d3`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- tmuxai
+- cursor-cli
