@@ -1,17 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ec2-data: sshd.service -> sshd-keygen.service
-Date: Fri, 19 Sep 2025 13:55:55 +0000
-Message-ID: <444040.r3244995182@nixpkgs.nixlore.dev>
-In-Reply-To: <444040@nixpkgs.nixlore.dev>
-References: <444040@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: alot
+Date: Fri, 19 Sep 2025 14:01:40 +0000
+Message-ID: <443727.c3312325707@nixpkgs.nixlore.dev>
+In-Reply-To: <443727@nixpkgs.nixlore.dev>
+References: <443727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444040#pullrequestreview-3244995182
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443727#issuecomment-3312325707
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+Gave it a shot in #444355. Mind checking if the package works as intended?
