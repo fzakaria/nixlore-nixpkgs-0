@@ -1,27 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
-Date: Fri, 19 Sep 2025 19:47:58 +0000
-Message-ID: <444217.rc2364362507@nixpkgs.nixlore.dev>
-In-Reply-To: <444217.rc2363354946@nixpkgs.nixlore.dev>
-References: <444217@nixpkgs.nixlore.dev> <444217.rc2363354946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xan: 0.52.0 -> 0.53.0
+Date: Fri, 19 Sep 2025 19:50:08 +0000
+Message-ID: <444418.r3246882132@nixpkgs.nixlore.dev>
+In-Reply-To: <444418@nixpkgs.nixlore.dev>
+References: <444418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#discussion_r2364362507
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444418#pullrequestreview-3246882132
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphest/package.nix b/pkgs/by-name/gr/graphest/package.nix
-> @@ -0,0 +1,169 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Graphing calculator that can faithfully plot arbitrary mathematical relations";
-> +    homepage = "https://github.com/unageek/graphest";
-> +    downloadPage = "https://github.com/unageek/graphest/releases";
-> +    changelog = "https://github.com/unageek/graphest/releases/tag/${finalAttrs.src.tag}";
+Approved.
 
-It is not preferred to add any more.
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
