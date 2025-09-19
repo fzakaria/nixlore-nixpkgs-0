@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound-with-systemd: 1.23.1 -> 1.24.0
-Date: Fri, 19 Sep 2025 15:45:00 +0000
-Message-ID: <444061.merged.1758296700@nixpkgs.nixlore.dev>
-In-Reply-To: <444061@nixpkgs.nixlore.dev>
-References: <444061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
+Date: Fri, 19 Sep 2025 15:45:52 +0000
+Message-ID: <444137.rc2363370168@nixpkgs.nixlore.dev>
+In-Reply-To: <444137.rc2362685309@nixpkgs.nixlore.dev>
+References: <444137@nixpkgs.nixlore.dev> <444137.rc2362685309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444061
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2363370168
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a640d4c0b0efcaeaa5d9576571a03ac8f66818ba.
+> diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  buildPhase = ''
+> +    make
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mv $pname $out/bin
+> +  '';
+
+and `mkDerivation` (or `cmake.setupHook`) doesn't run plain `make install` by default. just delete this attr too
