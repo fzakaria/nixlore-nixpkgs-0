@@ -1,57 +1,36 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_110{,-bin}: 1.10.9 -> 1.10.10
-Date: Fri, 19 Sep 2025 17:46:01 +0000
-Message-ID: <443877.c3313178277@nixpkgs.nixlore.dev>
-In-Reply-To: <443877@nixpkgs.nixlore.dev>
-References: <443877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/miniflux: use freeformType
+Date: Fri, 19 Sep 2025 17:54:21 +0000
+Message-ID: <443744.rc2363936261@nixpkgs.nixlore.dev>
+In-Reply-To: <443744.rc2355850638@nixpkgs.nixlore.dev>
+References: <443744@nixpkgs.nixlore.dev> <443744.rc2355850638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443877#issuecomment-3313178277
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443744#discussion_r2363936261
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+> @@ -44,25 +44,53 @@ in
+> [...]
+> +                Address to listen on. Use absolute path for a Unix socket.
+> +                Multiple addresses can be specified, separated by commas.
+> +              '';
+> +              example = "127.0.0.1:8080, 127.0.0.1:8081";
+> +            };
+> +            DATABASE_URL = mkOption {
+> +              type = types.str;
+> +              default = "user=miniflux host=/run/postgresql dbname=miniflux";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443877`
-Commit: `1e99817c08d832e7c246d3efa12aef2a9ba3af34`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- julia_110
-
-  :white_check_mark: 1 package built:
-
-- julia-lts (julia-lts-bin, julia_110-bin)
-
----
-
-Error logs: `x86_64-linux`
-
-julia_110
-<pre>-- Installing: /build/julia-1.10.10/usr/lib/pkgconfig/SPQR.pc
-config.status: linking /build/julia-1.10.10/deps/srccache/gmp-6.2.1/mpn/x86_64/aorrlsh2_n.asm to mpn/addlsh2_n.asm
-config.status: linking /build/julia-1.10.10/deps/srccache/gmp-6.2.1/mpn/x86_64/aorrlsh2_n.asm to mpn/rsblsh2_n.asm
-config.status: linking /build/julia-1.10.10/deps/srccache/gmp-6.2.1/mpn/x86_64/k8/aorrlsh_n.asm to mpn/addlsh_n.asm
-config.status: linking /build/julia-1.10.10/deps/srccache/gmp-6.2.1/mpn/x86_64/k8/aorrlsh_n.asm to mpn/rsblsh_n.asm
-config.status: linking /build/julia-1.10.10/deps/srccache/gmp-6.2.1/mpn/generic/add_n_sub_n.c to mpn/add_n_sub_n.c
-config.status: linking /build/julia-1.10.10/deps/srccache/gmp-6.2.1/mpn/x86_64/addaddmul_1msb0.asm to mpn/addaddmul_1msb0.asm
-config.status: linking /build/julia-1.10.10/deps/srccache/gmp-6.2.1/mpn/x86_64/k8/gmp-mparam.h to gmp-mparam.h
-config.status: executing libtool commands
-configure: summary of build options:
-
-  Version:           GNU MP 6.2.1
-  Host type:         x86_64-unknown-linux-gnu
-  ABI:               64
-  Install prefix:    /build/julia-1.10.10/usr
-  Compiler:          gcc -m64
-  Static libraries:  no
-  Shared libraries:  yes
-
-make: *** [Makefile:79: julia-deps] Error 2</pre>
+If I use
+```suggestion
+              default = if cfg.createDatabaseLocally then "user=miniflux host=/run/postgresql dbname=miniflux" else null;
+```
+then the error message would be
+```
+error: A definition for option `nodes.default.services.miniflux.config.DATABASE_URL' is not of type `string'. Definition values:
+- In `/home/rschuetz/devel/nixpkgs/nixos/modules/services/web-apps/miniflux.nix': null
+```
+Is that okay? `mkIf` cannot be used here.
