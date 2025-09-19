@@ -1,19 +1,15 @@
-From: "DrakeTDL" <DrakeTDL@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stash: Refactor to use finalAttrs, straighten out src references
-Date: Thu, 18 Sep 2025 22:19:16 +0000
-Message-ID: <442514.r3242248096@nixpkgs.nixlore.dev>
-In-Reply-To: <442514@nixpkgs.nixlore.dev>
-References: <442514@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.utop:_2.15.0_=E2=86=92_2.16.0?=
+Date: Fri, 19 Sep 2025 03:53:38 +0000
+Message-ID: <442419.merged.1758254018@nixpkgs.nixlore.dev>
+In-Reply-To: <442419@nixpkgs.nixlore.dev>
+References: <442419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442514#pullrequestreview-3242248096
-X-GitHub-Login: DrakeTDL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442419
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: DrakeTDL <DrakeTDL@users.noreply.github.com>
+Merged into master as 1333a68ece2752ed15e35cfe1b5d3e9d633a89a4.
