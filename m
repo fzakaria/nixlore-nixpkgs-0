@@ -1,27 +1,27 @@
-From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aic8800: init at 4.0+git20250410.b99ca8b6-2
-Date: Fri, 19 Sep 2025 15:39:05 +0000
-Message-ID: <443520.rc2363343085@nixpkgs.nixlore.dev>
-In-Reply-To: <443520.rc2362783192@nixpkgs.nixlore.dev>
-References: <443520@nixpkgs.nixlore.dev> <443520.rc2362783192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grooveauthor: init at 1.1.3
+Date: Fri, 19 Sep 2025 16:55:49 +0000
+Message-ID: <443511.rc2363645394@nixpkgs.nixlore.dev>
+In-Reply-To: <443511.rc2353199118@nixpkgs.nixlore.dev>
+References: <443511@nixpkgs.nixlore.dev> <443511.rc2353199118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#discussion_r2363343085
-X-GitHub-Login: RadxaYuntian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443511#discussion_r2363645394
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ai/aic8800-firmware/package.nix b/pkgs/by-name/ai/aic8800-firmware/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/by-name/gr/grooveauthor-bin/package.nix b/pkgs/by-name/gr/grooveauthor-bin/package.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +  '';
 > +
-> +  meta = {
-> +    homepage = "https://github.com/radxa-pkg/aic8800";
-> +    description = "Aicsemi aic8800 Wi-Fi driver firmware";
-> +    # https://github.com/radxa-pkg/aic8800/issues/54
-> +    license = with lib.licenses; [
-> +      gpl2Only
+> +  sourceRoot = ".";
+> +
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    copyDesktopItems
+> +    makeWrapper
+> +    stdenv.cc.cc
 
-I need to check with them next week.
+Seems like makeWrapper{Binary} isn't needed when using wrapGAppsHook3
