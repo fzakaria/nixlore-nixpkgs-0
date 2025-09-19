@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caddy: `go_build_info` version
-Date: Fri, 19 Sep 2025 15:19:32 +0000
-Message-ID: <444367.c3312616249@nixpkgs.nixlore.dev>
-In-Reply-To: <444367@nixpkgs.nixlore.dev>
-References: <444367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nncp: 8.11.0 -> 8.12.1
+Date: Fri, 19 Sep 2025 15:21:18 +0000
+Message-ID: <444371.c3312624426@nixpkgs.nixlore.dev>
+In-Reply-To: <444371@nixpkgs.nixlore.dev>
+References: <444371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444367#issuecomment-3312616249
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444371#issuecomment-3312624426
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this an upstream issue? i saw you opened https://github.com/caddyserver/caddy/issues/5653 a good while back but there don't seem to be a solution
+You beat me to it: https://github.com/NixOS/nixpkgs/compare/master...tenginkai:nixpkgs:nncp
