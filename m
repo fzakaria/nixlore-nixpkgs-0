@@ -1,15 +1,15 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "tasiaiso" <tasiaiso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/podman: Introduce new option `extraRuntimes`.
-Date: Fri, 19 Sep 2025 07:11:50 +0000
-Message-ID: <443399.c3310938813@nixpkgs.nixlore.dev>
-In-Reply-To: <443399@nixpkgs.nixlore.dev>
-References: <443399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Firefox: 142.1.0 -> 143.0; 140.2.0esr -> 140.3.0esr
+Date: Fri, 19 Sep 2025 09:26:16 +0000
+Message-ID: <443288.c3311433183@nixpkgs.nixlore.dev>
+In-Reply-To: <443288@nixpkgs.nixlore.dev>
+References: <443288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443399#issuecomment-3310938813
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443288#issuecomment-3311433183
+X-GitHub-Login: tasiaiso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj Might I ask for your merging rights again? This then concludes my Podman-related PRs (for this time).
+are librewolf and other firefox forks also subject to those vulnerabilities?
