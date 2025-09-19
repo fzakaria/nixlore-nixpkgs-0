@@ -1,27 +1,109 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] euporie: init at 2.8.12
-Date: Fri, 19 Sep 2025 02:39:55 +0000
-Message-ID: <440551.rc2361579528@nixpkgs.nixlore.dev>
-In-Reply-To: <440551.rc2348204148@nixpkgs.nixlore.dev>
-References: <440551@nixpkgs.nixlore.dev> <440551.rc2348204148@nixpkgs.nixlore.dev>
+Date: Fri, 19 Sep 2025 03:05:21 +0000
+Message-ID: <440551.c3310352824@nixpkgs.nixlore.dev>
+In-Reply-To: <440551@nixpkgs.nixlore.dev>
+References: <440551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440551#discussion_r2361579528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440551#issuecomment-3310352824
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/euporie/default.nix b/pkgs/development/python-modules/euporie/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  sixelcrop,
-> +  universal-pathlib,
-> +  fsspec,
-> +  jupytext,
-> +  ipykernel,
-> +}:
-> +
-> +buildPythonPackage rec {
+## `nixpkgs-review` result
 
-Doesn't seem to work, same as jupyter lab/notebook, complaining `ipykernel_launcher` could not be found. Maybe an instance of https://github.com/NixOS/nixpkgs/issues/312487
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440551`
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/17847164546
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.euporie
+- python312Packages.euporie.dist
+- python312Packages.flatlatex
+- python312Packages.flatlatex.dist
+- python312Packages.sixelcrop
+- python312Packages.sixelcrop.dist
+- python312Packages.timg
+- python312Packages.timg.dist
+- python313Packages.euporie
+- python313Packages.euporie.dist
+- python313Packages.flatlatex
+- python313Packages.flatlatex.dist
+- python313Packages.sixelcrop
+- python313Packages.sixelcrop.dist
+- python313Packages.timg
+- python313Packages.timg.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.euporie
+- python312Packages.euporie.dist
+- python312Packages.flatlatex
+- python312Packages.flatlatex.dist
+- python312Packages.sixelcrop
+- python312Packages.sixelcrop.dist
+- python312Packages.timg
+- python312Packages.timg.dist
+- python313Packages.euporie
+- python313Packages.euporie.dist
+- python313Packages.flatlatex
+- python313Packages.flatlatex.dist
+- python313Packages.sixelcrop
+- python313Packages.sixelcrop.dist
+- python313Packages.timg
+- python313Packages.timg.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.euporie
+- python312Packages.euporie.dist
+- python312Packages.flatlatex
+- python312Packages.flatlatex.dist
+- python312Packages.sixelcrop
+- python312Packages.sixelcrop.dist
+- python312Packages.timg
+- python312Packages.timg.dist
+- python313Packages.euporie
+- python313Packages.euporie.dist
+- python313Packages.flatlatex
+- python313Packages.flatlatex.dist
+- python313Packages.sixelcrop
+- python313Packages.sixelcrop.dist
+- python313Packages.timg
+- python313Packages.timg.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.euporie
+- python312Packages.euporie.dist
+- python312Packages.flatlatex
+- python312Packages.flatlatex.dist
+- python312Packages.sixelcrop
+- python312Packages.sixelcrop.dist
+- python312Packages.timg
+- python312Packages.timg.dist
+- python313Packages.euporie
+- python313Packages.euporie.dist
+- python313Packages.flatlatex
+- python313Packages.flatlatex.dist
+- python313Packages.sixelcrop
+- python313Packages.sixelcrop.dist
+- python313Packages.timg
+- python313Packages.timg.dist
