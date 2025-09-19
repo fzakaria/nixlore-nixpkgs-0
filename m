@@ -1,27 +1,17 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbstack: init at 2.0.3-19876
-Date: Fri, 19 Sep 2025 06:48:21 +0000
-Message-ID: <441982.rc2361957179@nixpkgs.nixlore.dev>
-In-Reply-To: <441982.rc2346639950@nixpkgs.nixlore.dev>
-References: <441982@nixpkgs.nixlore.dev> <441982.rc2346639950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: switch to hash = "sha256-*" format
+Date: Fri, 19 Sep 2025 08:10:21 +0000
+Message-ID: <441586.r3243705741@nixpkgs.nixlore.dev>
+In-Reply-To: <441586@nixpkgs.nixlore.dev>
+References: <441586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441982#discussion_r2361957179
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441586#pullrequestreview-3243705741
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/orbstack/package.nix b/pkgs/by-name/or/orbstack/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    }
-> +  ) sourceData;
-> +in
-> +stdenvNoCC.mkDerivation {
-> +  pname = "orbstack";
-> +  inherit version;
-> +
-> +  src = sources.${system} or (throw "unsupported system ${system}");
+Approved.
 
-@Prince213 are you able to approve this now?
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
