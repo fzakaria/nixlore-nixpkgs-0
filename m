@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forecast: 0-unstable-2025-09-04 -> 0-unstable-2025-09-17
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.20 -> 0.0.1-alpha.21
 Date: Fri, 19 Sep 2025 20:23:35 +0000
-Message-ID: <444216.merged.1758313415@nixpkgs.nixlore.dev>
-In-Reply-To: <444216@nixpkgs.nixlore.dev>
-References: <444216@nixpkgs.nixlore.dev>
+Message-ID: <444274.merged.1758313415@nixpkgs.nixlore.dev>
+In-Reply-To: <444274@nixpkgs.nixlore.dev>
+References: <444274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444274
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6363797bce7a9659f461373e89faaab79177af22.
+Merged into master as b7ed5ab6f35c6df3827618984ea5bc76290171c3.
