@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stash-clipboard: init at 0.4.0; init module
-Date: Fri, 19 Sep 2025 13:51:03 +0000
-Message-ID: <438722.c3312286856@nixpkgs.nixlore.dev>
-In-Reply-To: <438722@nixpkgs.nixlore.dev>
-References: <438722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chroma-hnswlib: 0.7.6 -> 0.8.2
+Date: Fri, 19 Sep 2025 17:19:19 +0000
+Message-ID: <438668.r3246055822@nixpkgs.nixlore.dev>
+In-Reply-To: <438668@nixpkgs.nixlore.dev>
+References: <438668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438722#issuecomment-3312286856
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438668#pullrequestreview-3246055822
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5877
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
