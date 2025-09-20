@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] szurubooru: replace pillow-avif-plugin, pyheif, heif-image-plugin with pillow-heif via patch
-Date: Fri, 19 Sep 2025 20:50:40 +0000
-Message-ID: <443257.rc2364503556@nixpkgs.nixlore.dev>
-In-Reply-To: <443257.patch.84fc521b04a2@nixpkgs.nixlore.dev>
-References: <443257@nixpkgs.nixlore.dev> <443257.patch.84fc521b04a2@nixpkgs.nixlore.dev>
+Date: Sat, 20 Sep 2025 00:26:01 +0000
+Message-ID: <443257.rc2364900127@nixpkgs.nixlore.dev>
+In-Reply-To: <443257.rc2364503556@nixpkgs.nixlore.dev>
+References: <443257@nixpkgs.nixlore.dev> <443257.rc2364503556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443257#discussion_r2364503556
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443257#discussion_r2364900127
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./001-server-pillow-heif.patch
 
-Can't we use `fetchpatch` with https://github.com/rr-/szurubooru/pull/751 (and specify `includes`)?
+Yes, it is possible. But no, it isn't a good idea to do that. PR's are notorious for being rebased and github is also known to garbage collect these commits since they don't have any references anymore.
+
+See here in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#patches
+> When adding patches in this manner you should be reasonably sure that the used URL is stable. Patches referencing open pull requests will change when the PR is updated and code forges (such as GitHub) usually garbage collect commits that are no longer reachable due to rebases/amends.
