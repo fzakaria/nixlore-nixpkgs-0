@@ -1,34 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cyclonedx-python-lib: 11.0.0 -> 11.1.0
-Date: Sat, 20 Sep 2025 08:16:23 +0000
-Message-ID: <443931.c3314761390@nixpkgs.nixlore.dev>
-In-Reply-To: <443931@nixpkgs.nixlore.dev>
-References: <443931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ec2-data: sshd.service -> sshd-keygen.service
+Date: Sat, 20 Sep 2025 08:39:53 +0000
+Message-ID: <444040.c3314809807@nixpkgs.nixlore.dev>
+In-Reply-To: <444040@nixpkgs.nixlore.dev>
+References: <444040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443931#issuecomment-3314761390
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444040#issuecomment-3314809807
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+You don't have to care for it personally, only accept that others do. We still use it at my company to manage a fleet of EC2, GCE and bare metal machines, and I'm trying to fix any showstopping issues I come across.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443931`
-Commit: `fd45b6078f249370ad1f8113d5f8037d1cb69c1d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- cyclonedx-python
-- cyclonedx-python.dist
-- pip-audit
-- pip-audit.dist
-- python312Packages.cyclonedx-python-lib
-- python312Packages.cyclonedx-python-lib.dist
-- python313Packages.cyclonedx-python-lib
-- python313Packages.cyclonedx-python-lib.dist
+While NixOps clearly is in limbo, and has been for years, it isn't officially abandoned. It's marked as "in low-maintenance mode" and still resides under the NixOS GitHub org. Version 4 is in active development, and probably what we'll move to when it's mature enough.
