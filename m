@@ -1,53 +1,42 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "Jack Rosenberg" <github@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fosrl-pangolin: 1.9.4 -> 1.10.1
-Date: Sat, 20 Sep 2025 12:16:22 +0000
-Message-ID: <444619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fosrl-pangolin: 1.9.4 -> 1.10.1
+Date: Sat, 20 Sep 2025 12:16:23 +0000
+Message-ID: <444619.patch.7746a38af239@nixpkgs.nixlore.dev>
+In-Reply-To: <444619@nixpkgs.nixlore.dev>
+References: <444619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444619/commits/7746a38af2399262271c0561942bd44f3f09167e
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fo/fosrl-pangolin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444619
-base-commit: 02edef5b3d4f622d770ef70ddb333d648bb540fa
+diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+index 515986bf7a18..bdc67f2c436b 100644
+--- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
++++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+@@ -28,16 +28,16 @@ in
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "pangolin";
+-  version = "1.9.4";
++  version = "1.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "fosrl";
+     repo = "pangolin";
+     tag = finalAttrs.version;
+-    hash = "sha256-2tTe8HlkTMHK6W+rLaiOKA/m4yLq63BQP5Pu+Jcxu88=";
++    hash = "sha256-q5HnXJCx8wvHT+D/Pa+752xh57m/odesRjoqSdCHfrI=";
+   };
+ 
+-  npmDepsHash = "sha256-K3G8t+RwG87Sc7zp/zQZNJmBgezk95bpUpHzqnVaThQ=";
++  npmDepsHash = "sha256-ivG/7KTmWPjnXzO+ISc+2bsNqW/0VPhFbg1229A64cw=";
+ 
+   nativeBuildInputs = [
+     esbuild
