@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ossia-score: 3.6.1 -> 3.7.0
-Date: Sat, 20 Sep 2025 20:00:35 +0000
-Message-ID: <444757.patch.a1d7cd7e7882@nixpkgs.nixlore.dev>
-In-Reply-To: <444757@nixpkgs.nixlore.dev>
-References: <444757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rmrl: add updateScript
+Date: Sat, 20 Sep 2025 20:02:34 +0000
+Message-ID: <444758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444757/commits/a1d7cd7e7882f9f356681ad2db6ce1bb1598b079
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444758
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/ossia-score/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Closes: #438009
 
-diff --git a/pkgs/by-name/os/ossia-score/package.nix b/pkgs/by-name/os/ossia-score/package.nix
-index 32133f8ac92d..5900c5d8766d 100644
---- a/pkgs/by-name/os/ossia-score/package.nix
-+++ b/pkgs/by-name/os/ossia-score/package.nix
-@@ -44,13 +44,13 @@
- 
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "ossia-score";
--  version = "3.6.1";
-+  version = "3.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "ossia";
-     repo = "score";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0wFRsu04jjhSYeJ1XVF35MoyAE+PYZqXK96GDug7urg=";
-+    hash = "sha256-r5JoOzUa70nn5pj9pcuAC4okpnRWTafyukz+ij0VQno=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444758
+base-commit: 1926d297e5fe9043d4a2ee660fc4da0d121a5b37
