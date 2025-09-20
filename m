@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "potjesoep" <potjesoep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.solis-sensor: 3.13.1 -> 3.13.2
-Date: Sat, 20 Sep 2025 10:22:43 +0000
-Message-ID: <444592.patch.1cac88e07575@nixpkgs.nixlore.dev>
-In-Reply-To: <444592@nixpkgs.nixlore.dev>
-References: <444592@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_electron-mail_v5.3.0_=E2=86=92_v5.3.3?=
+Date: Sat, 20 Sep 2025 10:28:57 +0000
+Message-ID: <444593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444592/commits/1cac88e0757531b9b929f553b8d63a02e594eb67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444593
+X-GitHub-Login: potjesoep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/solis-sensor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix b/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
-index f5a83ee9965b..b5b9d84e6e4f 100644
---- a/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
-@@ -9,13 +9,13 @@
- buildHomeAssistantComponent rec {
-   owner = "hultenvp";
-   domain = "solis";
--  version = "3.13.1";
-+  version = "3.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "hultenvp";
-     repo = "solis-sensor";
-     rev = "v${version}";
--    hash = "sha256-BhZqJVzNTCZ6XmqR7i6a7bMqk/6V+HXvtqOX4HiYqok=";
-+    hash = "sha256-ny7nnBFDZyStoXMzmegKNzN9Gj1XNYETFXpNzUOs9Qc=";
-   };
- 
-   dependencies = [ aiofiles ];
+- Unstable (25.11)
+
+### Package name
+
+electron-mail
+
+### Upstream version
+
+v5.3.3
+
+### Nixpkgs version
+
+v5.3.0
+
+### Changelog
+
+https://github.com/vladimiry/ElectronMail/releases/tag/v5.3.3
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/444593
