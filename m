@@ -1,17 +1,15 @@
-From: "notohh" <notohh@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gale: 1.9.6 -> 1.9.7
-Date: Sat, 20 Sep 2025 13:52:56 +0000
-Message-ID: <444573.r3249049629@nixpkgs.nixlore.dev>
-In-Reply-To: <444573@nixpkgs.nixlore.dev>
-References: <444573@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: frigate
+Date: Sat, 20 Sep 2025 13:53:22 +0000
+Message-ID: <444636.c3314984774@nixpkgs.nixlore.dev>
+In-Reply-To: <444636@nixpkgs.nixlore.dev>
+References: <444636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444573#pullrequestreview-3249049629
-X-GitHub-Login: notohh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444636#issuecomment-3314984774
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: notohh <notohh@users.noreply.github.com>
+I guess it's waiting on https://github.com/NixOS/nixpkgs/pull/436579?
