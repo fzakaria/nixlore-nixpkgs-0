@@ -1,43 +1,43 @@
 From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] libosmoabis: use `linphonePackages`
-Date: Sat, 20 Sep 2025 11:26:09 +0000
-Message-ID: <444603.patch.358a40177d8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] trx: use `linphonePackages`
+Date: Sat, 20 Sep 2025 11:26:10 +0000
+Message-ID: <444603.patch.e1f7d29ce36a@nixpkgs.nixlore.dev>
 In-Reply-To: <444603@nixpkgs.nixlore.dev>
 References: <444603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444603/commits/358a40177d8d6614dfe026f95fd4a3ebd6c073ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444603/commits/e1f7d29ce36a190826ec6281235b8a84ecac0a52
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libosmoabis/package.nix | 7 +++----
+ pkgs/by-name/tr/trx/package.nix | 7 +++----
  1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libosmoabis/package.nix b/pkgs/by-name/li/libosmoabis/package.nix
-index 0fb61587d710..ad13ba6ad468 100644
---- a/pkgs/by-name/li/libosmoabis/package.nix
-+++ b/pkgs/by-name/li/libosmoabis/package.nix
-@@ -6,8 +6,7 @@
-   pkg-config,
-   libosmocore,
-   libosmo-netif,
+diff --git a/pkgs/by-name/tr/trx/package.nix b/pkgs/by-name/tr/trx/package.nix
+index 726b8e7615e7..2dcde72a0f6b 100644
+--- a/pkgs/by-name/tr/trx/package.nix
++++ b/pkgs/by-name/tr/trx/package.nix
+@@ -4,8 +4,7 @@
+   fetchurl,
+   alsa-lib,
+   libopus,
 -  ortp,
 -  bctoolbox,
 +  linphonePackages,
  }:
  
  stdenv.mkDerivation rec {
-@@ -35,8 +34,8 @@ stdenv.mkDerivation rec {
+@@ -26,8 +25,8 @@ stdenv.mkDerivation rec {
    buildInputs = [
-     libosmocore
-     libosmo-netif
+     alsa-lib
+     libopus
 -    ortp
 -    bctoolbox
 +    linphonePackages.ortp
 +    linphonePackages.bctoolbox
    ];
+   makeFlags = [ "PREFIX=$(out)" ];
  
-   enableParallelBuilding = true;
