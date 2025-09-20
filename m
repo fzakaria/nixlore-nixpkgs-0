@@ -1,19 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Plasma 6.5
-Date: Sat, 20 Sep 2025 21:46:37 +0000
-Message-ID: <444055.c3315280647@nixpkgs.nixlore.dev>
-In-Reply-To: <444055@nixpkgs.nixlore.dev>
-References: <444055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium,chromedriver: 140.0.7339.127 -> 140.0.7339.185
+Date: Sat, 20 Sep 2025 22:01:42 +0000
+Message-ID: <443869.c3315287196@nixpkgs.nixlore.dev>
+In-Reply-To: <443869@nixpkgs.nixlore.dev>
+References: <443869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444055#issuecomment-3315280647
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443869#issuecomment-3315287196
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... in HDR mode all surfaces with transparency are way too bright, as if they had a paper white layer between them and whatever is behind. This was not the case before the beta, and it makes e.g. the desktop context menu pretty much unreadable in dark mode (with menu transparency turned on in Colors & Themes > Application Style > Breeze > Configure Style). Plasma panels and widgets are also affected.
-
-But if I try to take a screenshot they show up as expected (then again IIRC kwin force everything into SDR for the screen capture APIs).
-
-EDIT: This seems to match what is described in https://bugs.kde.org/show_bug.cgi?id=502651
+I suspect it's the upstream https://github.com/chromium/chromium/commit/ae6950f6fb2ee87e3a04b47f7da2dc0e8f078dcb change. Not the first program that breaks on dmabuf tranche formats on my card. I'll do a bit of experimenting with local reverts and file upstream bug.
