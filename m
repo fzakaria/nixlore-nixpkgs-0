@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "moinakb001" <moinakb001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emhash: init at 1.0.1
-Date: Sat, 20 Sep 2025 21:14:48 +0000
-Message-ID: <442356.merged.1758402888@nixpkgs.nixlore.dev>
-In-Reply-To: <442356@nixpkgs.nixlore.dev>
-References: <442356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpp: patch CMakeLists.txt so that the AF_XDP plugin builds
+Date: Sat, 20 Sep 2025 21:57:16 +0000
+Message-ID: <442342.c3315285175@nixpkgs.nixlore.dev>
+In-Reply-To: <442342@nixpkgs.nixlore.dev>
+References: <442342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442356
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442342#issuecomment-3315285175
+X-GitHub-Login: moinakb001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cb5b82f735213e981e765315b78b11ac4e2e744.
+Done, anything else?
