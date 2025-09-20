@@ -1,15 +1,17 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: limo
-Date: Sat, 20 Sep 2025 11:00:48 +0000
-Message-ID: <444554.closed.1758366048@nixpkgs.nixlore.dev>
-In-Reply-To: <444554@nixpkgs.nixlore.dev>
-References: <444554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.691 -> 0.692
+Date: Sat, 20 Sep 2025 11:00:52 +0000
+Message-ID: <444504.r3248989862@nixpkgs.nixlore.dev>
+In-Reply-To: <444504@nixpkgs.nixlore.dev>
+References: <444504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444554
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444504#pullrequestreview-3248989862
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
