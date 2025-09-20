@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove optional builtins prefixes from prelude functions
-Date: Sat, 20 Sep 2025 00:31:20 +0000
-Message-ID: <444432.r3247653356@nixpkgs.nixlore.dev>
-In-Reply-To: <444432@nixpkgs.nixlore.dev>
-References: <444432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wofi-power-menu: 0.3.1 -> 0.3.2
+Date: Sat, 20 Sep 2025 00:31:32 +0000
+Message-ID: <444471.merged.1758328292@nixpkgs.nixlore.dev>
+In-Reply-To: <444471@nixpkgs.nixlore.dev>
+References: <444471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444432#pullrequestreview-3247653356
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444471
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looked through all but the `nixos` changes.
+Merged into master as 1a6503fc1a72ecc85b224134cf8c3f3e3cf161ce.
