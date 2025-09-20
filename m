@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.setproctitle: 1.3.6 -> 1.3.7
-Date: Sat, 20 Sep 2025 19:05:09 +0000
-Message-ID: <444736.closed.1758395109@nixpkgs.nixlore.dev>
+Date: Sat, 20 Sep 2025 19:05:13 +0000
+Message-ID: <444736.reopened.1758395113@nixpkgs.nixlore.dev>
 In-Reply-To: <444736@nixpkgs.nixlore.dev>
 References: <444736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
