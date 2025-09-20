@@ -1,17 +1,27 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name/README: explicitly suggest version specific override interfaces
-Date: Sat, 20 Sep 2025 18:11:31 +0000
-Message-ID: <444420.c3315149056@nixpkgs.nixlore.dev>
-In-Reply-To: <444420@nixpkgs.nixlore.dev>
-References: <444420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: fixes (WIP)
+Date: Sat, 20 Sep 2025 18:13:37 +0000
+Message-ID: <444403.rc2365747466@nixpkgs.nixlore.dev>
+In-Reply-To: <444403.rc2363971765@nixpkgs.nixlore.dev>
+References: <444403@nixpkgs.nixlore.dev> <444403.rc2363971765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420#issuecomment-3315149056
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444403#discussion_r2365747466
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the specific case discussed in this issue, which is pinned versions as arguments, I don't think these should be considered breaking for stable either.
+> diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+> @@ -67,20 +67,20 @@
+> [...]
+>    cargoDeps = rustPlatform.fetchCargoVendor {
+>      inherit src;
+>      name = "${pname}-${version}-vendor";
+> -    hash = "sha256-A4I0xAGmwF9Th+g8bWEmhCRTAp4Q6GYkejHKDqoczY4=";
+> +    hash = "sha256-owy+6RttjVDCfsnn7MLuMn9/esHPwb7Z7jXqJ4IHfaE=";
+>    };
+>  
+>    # Can't use fetchFromGitHub as the build expects a zipfile
 
-Okay yeah you're right, because this circles back to the argument of what we should honour as "official interfaces" for overrides, and that's bogging down this specific issue from moving forward. Deciding the line can't be done in this PR, it's gotta be discussed elsewhere.
+I'm working on it, but the COVID vaccine has knocked me flat
