@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "various: fix Scudo allocator due to LLVM update"
-Date: Sat, 20 Sep 2025 14:54:00 +0000
-Message-ID: <444663.c3315032412@nixpkgs.nixlore.dev>
-In-Reply-To: <444663@nixpkgs.nixlore.dev>
-References: <444663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: fix Scudo allocator due to LLVM update
+Date: Sat, 20 Sep 2025 14:54:11 +0000
+Message-ID: <444605.c3315032522@nixpkgs.nixlore.dev>
+In-Reply-To: <444605@nixpkgs.nixlore.dev>
+References: <444605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444663#issuecomment-3315032412
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444605#issuecomment-3315032522
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Augh sorry. Should not merge PRs on phone.
+This turned out to be a mass rebuild and should land in staging instead.
