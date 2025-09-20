@@ -1,45 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyoxigraph: 0.4.11 -> 0.5.0
-Date: Sat, 20 Sep 2025 10:54:34 +0000
-Message-ID: <444596.patch.5d652291d9b4@nixpkgs.nixlore.dev>
-In-Reply-To: <444596@nixpkgs.nixlore.dev>
-References: <444596@nixpkgs.nixlore.dev>
+Subject: `services.wyoming.piper.<name>.useCuda` uses unknown option `config.cudaSupport`
+Date: Sat, 20 Sep 2025 10:55:06 +0000
+Message-ID: <444597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444596/commits/5d652291d9b4aca17d3b9c3f6453dd589879a6f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444597
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyoxigraph/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Enabling a `wyoming.piper` service fails with:
+```
+error: attribute 'cudaSupport' missing
+       at /nix/store/wn3wblni1cm7plb1dvakqcmr31szqdgn-source/nixos/modules/services/home-automation/wyoming/piper.nix:106:27:
+          105|                 type = bool;
+          106|                 default = config.cudaSupport;
+             |                           ^
+          107|                 defaultText = literalExpression "config.cudaSupport";
+```
 
-diff --git a/pkgs/development/python-modules/pyoxigraph/default.nix b/pkgs/development/python-modules/pyoxigraph/default.nix
-index 3c9246ac1e0b..f312cc84afad 100644
---- a/pkgs/development/python-modules/pyoxigraph/default.nix
-+++ b/pkgs/development/python-modules/pyoxigraph/default.nix
-@@ -12,19 +12,19 @@
- buildPythonPackage rec {
-   pname = "pyoxigraph";
-   pyproject = true;
--  version = "0.4.11";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "oxigraph";
-     repo = "oxigraph";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-M5C+SNZYXKfcosnRe9a+Zicyjuo6wli2uWv/SJxufJc=";
-+    hash = "sha256-Q/wMRDTlz7xH59Mc+G+DOH0GYzE3KYPFvBZtVYVOeQI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-TgeHmCMwXK+OlTGIyzus/N+MY29lgK+JuzUBwVFbpsI=";
-+    hash = "sha256-qk4NloQU0am8yqoViXZy9TmGvQ6RJt3otzaVugoF4mc=";
-   };
- 
-   buildAndTestSubdir = "python";
+`pkgs.config.cudaSupport` exists, but I am not sure if this is the correct solution.
+
+@mweinelt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/444597
