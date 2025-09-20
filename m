@@ -1,31 +1,60 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "Kommynct" <Kommynct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/roundcube: aspellWithDicts -> aspell.withDicts
-Date: Sat, 20 Sep 2025 19:53:55 +0000
-Message-ID: <444755.patch.5b5a746a04e4@nixpkgs.nixlore.dev>
-In-Reply-To: <444755@nixpkgs.nixlore.dev>
-References: <444755@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ironbar_0.16.1_=E2=86=92_0.17?=
+Date: Sat, 20 Sep 2025 19:57:51 +0000
+Message-ID: <444756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444755/commits/5b5a746a04e42396ccca2f24228b2ad2931ade3a
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444756
+X-GitHub-Login: Kommynct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/roundcube.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-index 324cdb1aadc5..f4771f3fbb35 100644
---- a/nixos/modules/services/mail/roundcube.nix
-+++ b/nixos/modules/services/mail/roundcube.nix
-@@ -262,7 +262,7 @@ in
-         "catch_workers_output" = true;
-       };
-       phpPackage = phpWithPspell;
--      phpEnv.ASPELL_CONF = "dict-dir ${pkgs.aspellWithDicts (_: cfg.dicts)}/lib/aspell";
-+      phpEnv.ASPELL_CONF = "dict-dir ${pkgs.aspell.withDicts (_: cfg.dicts)}/lib/aspell";
-     };
-     systemd.services.phpfpm-roundcube.after = [ "roundcube-setup.service" ];
- 
+- Unstable (25.11)
+
+### Package name
+
+ironbar
+
+### Upstream version
+
+0.17
+
+### Nixpkgs version
+
+0.16.1
+
+### Changelog
+
+https://github.com/JakeStanger/ironbar/releases
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@yavko @donovanglover @JakeStanger 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/444756
