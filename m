@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sm64coopdx 1.3 -> 1.3.2
-Date: Sat, 20 Sep 2025 23:33:38 +0000
-Message-ID: <444800.closed.1758411218@nixpkgs.nixlore.dev>
+Date: Sat, 20 Sep 2025 23:33:39 +0000
+Message-ID: <444800.reopened.1758411219@nixpkgs.nixlore.dev>
 In-Reply-To: <444800@nixpkgs.nixlore.dev>
 References: <444800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
