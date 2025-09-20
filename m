@@ -1,27 +1,27 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/63] COSMIC Beta
-Date: Sat, 20 Sep 2025 16:25:46 +0000
-Message-ID: <440950.rc2365703567@nixpkgs.nixlore.dev>
-In-Reply-To: <440950.patch.40c739d90b78@nixpkgs.nixlore.dev>
-References: <440950@nixpkgs.nixlore.dev> <440950.patch.40c739d90b78@nixpkgs.nixlore.dev>
+Date: Sat, 20 Sep 2025 16:59:30 +0000
+Message-ID: <440950.rc2365714664@nixpkgs.nixlore.dev>
+In-Reply-To: <440950.patch.40b459326595@nixpkgs.nixlore.dev>
+References: <440950@nixpkgs.nixlore.dev> <440950.patch.40b459326595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950#discussion_r2365703567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950#discussion_r2365714664
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
-> @@ -5,37 +5,44 @@
+> diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
+> @@ -20,38 +21,32 @@
 > [...]
-> +    pipewire
-> +    sound-theme-freedesktop
->    ];
->  
-> +  preFixup = ''
-> +    libcosmicAppWrapperArgs+=(--suffix XDG_DATA_DIRS : "${sound-theme-freedesktop}/share")
-> +  '';
-> +
+> -
+> -  patches = [
+> -    (fetchpatch2 {
+> -      name = "fix-bluetooth-dbus-spam.patch";
+> -      url = "https://github.com/pop-os/cosmic-applets/commit/b6bb982f2dace0a3d19c78b4b4247760a8010d5b.patch?full_index=1";
+> -      hash = "sha256-S5F9rqYrB38T9R6i/n/j3s79Xeh6BMmNkC+E2kTsus4=";
+> -    })
+> -  ];
 
-Given that upstream has now removed the hardcore path dependency for the sound file and looks it up in `$XDG_DATA_DIRS`, I'm a bit torn between this current approach of wrapping it with `libcosmicAppHook` and between removing the `preFixup` phase entirely from the package definition and setting the `xdg.sounds.enable` NixOS option to `true` in the COSMIC DE's module.
+This removal should also include the removal of `fetchpatch2` from the package's inputs.
