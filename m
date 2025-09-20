@@ -1,152 +1,46 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] aspell: Add withDicts wrapper helper
-Date: Sat, 20 Sep 2025 19:53:52 +0000
-Message-ID: <444755.patch.e7ac53f0c282@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] aspellWithDicts: Deprecate
+Date: Sat, 20 Sep 2025 19:53:53 +0000
+Message-ID: <444755.patch.fd936f7419c0@nixpkgs.nixlore.dev>
 In-Reply-To: <444755@nixpkgs.nixlore.dev>
 References: <444755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444755/commits/e7ac53f0c28214ad964cadcfed60c05419d9ec6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444755/commits/fd936f7419c0ec3302a701180f71449c77bef16a
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/aspell/aspell-with-dicts.nix | 48 ++++++++++++++------
- pkgs/by-name/as/aspell/package.nix           | 44 +++++++++++++-----
- 2 files changed, 65 insertions(+), 27 deletions(-)
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 4 ----
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/as/aspell/aspell-with-dicts.nix b/pkgs/by-name/as/aspell/aspell-with-dicts.nix
-index a66e86bf77f9..7416fcc40312 100644
---- a/pkgs/by-name/as/aspell/aspell-with-dicts.nix
-+++ b/pkgs/by-name/as/aspell/aspell-with-dicts.nix
-@@ -6,33 +6,51 @@
- # missing. However, invoking aspell directly should be fine.
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 702c31d128a5..a97eaece3d28 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -474,6 +474,7 @@ mapAliases {
+   armcord = throw "ArmCord was renamed to legcord by the upstream developers. Action is required to migrate configurations between the two applications. Please see this PR for more details: https://github.com/NixOS/nixpkgs/pull/347971"; # Added 2024-10-11
+   aseprite-unfree = aseprite; # Added 2023-08-26
+   asitop = macpm; # 'macpm' is a better-maintained downstream; keep 'asitop' for backwards-compatibility
++  aspellWithDicts = throw "'aspellWithDicts' has been removed. Please use 'aspell.withDicts' instead" aspell.withDicts; # Added 2025-09-18
+   async = throw "'async' has been removed due to lack of upstream maintenance"; # Added 2025-01-26
+   atlassian-bamboo = throw "Atlassian software has been removed, as support for the Atlassian Server products ended in February 2024 and there was insufficient interest in maintaining the Atlassian Data Center replacements"; # Added 2024-11-02
+   atlassian-confluence = throw "Atlassian software has been removed, as support for the Atlassian Server products ended in February 2024 and there was insufficient interest in maintaining the Atlassian Data Center replacements"; # Added 2024-11-02
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 809d4e200338..7fb98ce1530d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7111,10 +7111,6 @@ with pkgs;
  
- {
--  aspell,
--  aspellDicts,
--  makeWrapper,
-+  lib,
-   buildEnv,
-+  makeBinaryWrapper,
-+  aspell,
-+  extraDicts ? [ ],
- }:
+   aspellDicts = recurseIntoAttrs (callPackages ../by-name/as/aspell/dictionaries.nix { });
  
--f:
-+buildEnv {
-+  inherit (lib.appendToName "with-dicts" aspell) name version;
+-  aspellWithDicts = callPackage ../by-name/as/aspell/aspell-with-dicts.nix {
+-    aspell = aspell.override { searchNixProfiles = false; };
+-  };
+-
+   astal = recurseIntoAttrs (lib.makeScope newScope (callPackage ../development/libraries/astal { }));
  
--let
--  # Dictionaries we want
--  dicts = f aspellDicts;
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  paths = [ aspell ] ++ extraDicts;
-+
-+  # Lib for the dicts and share for the man pages
-+  pathsToLink = [
-+    "/lib"
-+    "/share"
-+  ];
- 
--in
--buildEnv {
--  name = "aspell-env";
--  nativeBuildInputs = [ makeWrapper ];
--  paths = [ aspell ] ++ dicts;
-   postBuild = ''
--    # Construct wrappers in /bin
--    unlink "$out/bin"
-     mkdir -p "$out/bin"
-+
-     pushd "${aspell}/bin"
-     for prg in *; do
-       if [ -f "$prg" ]; then
--        makeWrapper "${aspell}/bin/$prg" "$out/bin/$prg" --set ASPELL_CONF "dict-dir $out/lib/aspell"
-+        makeWrapper "${aspell}/bin/$prg" "$out/bin/$prg" \
-+          --set-default ASPELL_CONF "dict-dir $out/lib/aspell"
-       fi
-     done
-     popd
-+
-   '';
-+  meta = {
-+    # So meta.pos still works normally
-+    # Unless if just `inherit (aspell) meta;`
-+    # was done
-+    inherit (aspell.meta)
-+      description
-+      longDescription
-+      homepage
-+      changelog
-+      license
-+      mainProgram
-+      maintainers
-+      ;
-+  };
- }
-diff --git a/pkgs/by-name/as/aspell/package.nix b/pkgs/by-name/as/aspell/package.nix
-index 579a10f4984a..b88f6417c98f 100644
---- a/pkgs/by-name/as/aspell/package.nix
-+++ b/pkgs/by-name/as/aspell/package.nix
-@@ -12,6 +12,9 @@
-   # for tests
-   glibc,
-   testers,
-+
-+  callPackage,
-+  aspellDicts,
- }:
- let
-   # Source for u-deva.cmap and u-deva.cset: use the Marathi
-@@ -72,18 +75,35 @@ stdenv.mkDerivation (finalAttrs: {
-     cp ${devaMapsSource}/u-deva.{cmap,cset} $out/lib/aspell/
-   '';
- 
--  passthru.tests = {
--    uses-curses = testers.runCommand {
--      name = "aspell-curses";
--      buildInputs = [ glibc ];
--      script = ''
--        if ! ldd ${lib.getExe finalAttrs.finalPackage} | grep -q ${ncurses}
--        then
--          echo "Test failure: It does not look like aspell picked up the curses dependency."
--          exit 1
--        fi
--        touch $out
--      '';
-+  passthru = {
-+    withDicts =
-+      f:
-+      callPackage ./aspell-with-dicts.nix {
-+        aspell = finalAttrs.finalPackage;
-+        extraDicts = f aspellDicts;
-+      };
-+
-+    tests = {
-+
-+      withDicts = testers.testVersion {
-+        package = finalAttrs.finalPackage.withDicts (d: [
-+          d.zu
-+          d.uk
-+        ]);
-+      };
-+
-+      uses-curses = testers.runCommand {
-+        name = "aspell-curses";
-+        buildInputs = [ glibc ];
-+        script = ''
-+          if ! ldd ${lib.getExe finalAttrs.finalPackage} | grep -q ${ncurses}
-+          then
-+            echo "Test failure: It does not look like aspell picked up the curses dependency."
-+            exit 1
-+          fi
-+          touch $out
-+        '';
-+      };
-     };
-   };
- 
+   attr = callPackage ../development/libraries/attr { };
