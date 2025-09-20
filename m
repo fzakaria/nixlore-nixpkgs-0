@@ -1,47 +1,55 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-storage-azcopy: 10.29.2 -> 10.30.1
-Date: Sat, 20 Sep 2025 14:14:12 +0000
-Message-ID: <444648.patch.32cafb840ec8@nixpkgs.nixlore.dev>
-In-Reply-To: <444648@nixpkgs.nixlore.dev>
-References: <444648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miriway: 25.02.1 -> 25.10
+Date: Sat, 20 Sep 2025 14:14:30 +0000
+Message-ID: <444649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444648/commits/32cafb840ec83e12ffedd1f9ef2197b878a4a15e
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444649
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Azure/azure-storage-azcopy/compare/refs/tags/v10.29.2...refs/tags/v10.30.1
+https://github.com/Miriway/Miriway/releases/tag/v25.10
 
-Changelog: https://github.com/Azure/azure-storage-azcopy/releases/tag/v10.30.1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/az/azure-storage-azcopy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/az/azure-storage-azcopy/package.nix b/pkgs/by-name/az/azure-storage-azcopy/package.nix
-index fd6b6246a65a..2e46e4172aee 100644
---- a/pkgs/by-name/az/azure-storage-azcopy/package.nix
-+++ b/pkgs/by-name/az/azure-storage-azcopy/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "azure-storage-azcopy";
--  version = "10.29.2";
-+  version = "10.30.1";
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "azure-storage-azcopy";
-     tag = "v${version}";
--    hash = "sha256-wLErYkiN5V6aZx6Vztr3Gk5XB+aOo9de5QjEbwDLBXg=";
-+    hash = "sha256-lHgOQ9Ff3RSi49peDETx98QMnLrANfBvkAx8c+ubiG0=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorHash = "sha256-Aq38kpgQ1NQQVkF0hjMLzvK8HvxfzYARbeWmsc54Ldg=";
-+  vendorHash = "sha256-WTsngwFA4J1CuAePKwPew/FZNrHJ9IoDCQFv63WAlzo=";
- 
-   doCheck = false;
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444649
+base-commit: a1a14fc214eca55473305f741d0f8cf9b1ba905c
