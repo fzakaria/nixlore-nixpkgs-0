@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-cli: 0.5.0 -> 0.5.1
-Date: Sat, 20 Sep 2025 09:28:29 +0000
-Message-ID: <443128.merged.1758360509@nixpkgs.nixlore.dev>
-In-Reply-To: <443128@nixpkgs.nixlore.dev>
-References: <443128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] froide-govplan: 0-unstable-2025-06-25 -> 0-unstable-2025-07-14
+Date: Sat, 20 Sep 2025 09:53:06 +0000
+Message-ID: <443111.c3314864816@nixpkgs.nixlore.dev>
+In-Reply-To: <443111@nixpkgs.nixlore.dev>
+References: <443111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443128
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443111#issuecomment-3314864816
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6995a0c12ac754784e71f679d94cad88ba1572ba.
+Thank you :)
