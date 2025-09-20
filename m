@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name/README: explicitly suggest version specific override interfaces
-Date: Sat, 20 Sep 2025 14:32:04 +0000
-Message-ID: <444420.c3315005328@nixpkgs.nixlore.dev>
-In-Reply-To: <444420@nixpkgs.nixlore.dev>
-References: <444420@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tinycc, cdimgtools, docutils and other packages using fetchFromRepoOrCz cannot download sources from the UK
+Date: Sat, 20 Sep 2025 14:37:14 +0000
+Message-ID: <444342.c3315008180@nixpkgs.nixlore.dev>
+In-Reply-To: <444342@nixpkgs.nixlore.dev>
+References: <444342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420#issuecomment-3315005328
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444342#issuecomment-3315008180
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After discussing a bit with @emilazy about that `jdk_maptool` example, what resonates more with me for this specific case, if exposing `temurin-bin-21` feels wrong, is adding `withJDK ? temurin-bin-21`. Aka, Emily intends this to be part of the explicitly defined public API, while I understood `jdk_maptool` as still some part of the dependency injection mechanism. Calling it `withJDK` helps me see it as something else, maybe it helps you, too, @rhendric.
+> are there reliable mirrors of repo.or.cz that don't have that issue?
+> 
+> if not, i don't think this is an issue we can really address. they're deliberately not serving to UK IPs to avoid being fined. for now just use a proxy/VPN i guess.
 
-Personally, I think both of `temurin-bin-21` directly or `withJDK ? temurin-bin-21` as arguments are fine - and both match the suggestion made in this PR.
+The best option may be using `fetchurl` with an archive.org url, but not sure how good of an idea it is. It's the best one I've got, though.
