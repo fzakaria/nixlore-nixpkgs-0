@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] television: 0.11.9 -> 0.13.2
-Date: Sat, 20 Sep 2025 14:42:01 +0000
-Message-ID: <432294.c3315010797@nixpkgs.nixlore.dev>
-In-Reply-To: <432294@nixpkgs.nixlore.dev>
-References: <432294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fladder: init at 0.9.0
+Date: Sat, 20 Sep 2025 15:22:04 +0000
+Message-ID: <432313.c3315048541@nixpkgs.nixlore.dev>
+In-Reply-To: <432313@nixpkgs.nixlore.dev>
+References: <432313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432294#issuecomment-3315010797
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432313#issuecomment-3315048541
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We seem to have Rust 1.88 on release-25.05.
+Thanks! I made the build work for linux with a revert
