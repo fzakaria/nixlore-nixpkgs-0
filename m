@@ -1,24 +1,22 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
-Date: Sat, 20 Sep 2025 11:02:38 +0000
-Message-ID: <444428.rc2365585278@nixpkgs.nixlore.dev>
-In-Reply-To: <444428.rc2364487307@nixpkgs.nixlore.dev>
-References: <444428@nixpkgs.nixlore.dev> <444428.rc2364487307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvchecker: 2.18 -> 2.19; modernize
+Date: Sat, 20 Sep 2025 11:07:06 +0000
+Message-ID: <444446.c3314900093@nixpkgs.nixlore.dev>
+In-Reply-To: <444446@nixpkgs.nixlore.dev>
+References: <444446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2365585278
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444446#issuecomment-3314900093
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -235,6 +235,10 @@ in
->          system.fsPackages = [ cfg.package ];
->          services.udev.packages = [ cfg.package ];
->  
-> +        boot.extraModulePackages = lib.optionals (!config.boot.kernelPackages.bcachefs.meta.broken) [
-> +          config.boot.kernelPackages.bcachefs
-> +        ];
+Am i doing something wrong? I used the example from the doc:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-444446]$ nvfetcher -c nvfetcher.toml 
+nvfetcher: Failed to parse config file: Decode error at '.src': Field does not exist
 
-I think it still might sense to simply guard this to `lib.versionAtLeast kernel.version "6.16"` instead, so if there were to come other reasons for marking the package as broken in the future, end users already notice it at system build time.
+CallStack (from HasCallStack):
+  error, called at app/Main.hs:33:15 in main:Main
+```
