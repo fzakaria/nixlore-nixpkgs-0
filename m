@@ -1,53 +1,283 @@
-From: "xNefas" <xNefas@users.noreply.github.com>
+From: "xNefas" <199727225+xNefas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quantframe: 1.4.3 -> 1.5.3
-Date: Sat, 20 Sep 2025 21:40:01 +0000
-Message-ID: <444780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quantframe: 1.4.3 -> 1.5.3
+Date: Sat, 20 Sep 2025 21:40:02 +0000
+Message-ID: <444780.patch.e606c932d2e9@nixpkgs.nixlore.dev>
+In-Reply-To: <444780@nixpkgs.nixlore.dev>
+References: <444780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444780/commits/e606c932d2e9c46c9d21321a146f4e26bf1c91db
 X-GitHub-Login: xNefas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../quantframe/0001-disable-telemetry.patch   | 147 ++++++++++--------
+ pkgs/by-name/qu/quantframe/package.nix        |  42 ++---
+ 2 files changed, 94 insertions(+), 95 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444780
-base-commit: db3006114f384c5816e8e554ce2f6cd532dcad2a
+diff --git a/pkgs/by-name/qu/quantframe/0001-disable-telemetry.patch b/pkgs/by-name/qu/quantframe/0001-disable-telemetry.patch
+index 4ff0cb5b1085..e83e4e5c84c1 100644
+--- a/pkgs/by-name/qu/quantframe/0001-disable-telemetry.patch
++++ b/pkgs/by-name/qu/quantframe/0001-disable-telemetry.patch
+@@ -1,5 +1,5 @@
+ diff --git a/src-tauri/src/qf_client/modules/analytics.rs b/src-tauri/src/qf_client/modules/analytics.rs
+-index 3b31cfa..562e0b4 100644
++index f68e185..355723e 100644
+ --- a/src-tauri/src/qf_client/modules/analytics.rs
+ +++ b/src-tauri/src/qf_client/modules/analytics.rs
+ @@ -37,7 +37,7 @@ impl AnalyticsModule {
+@@ -11,26 +11,32 @@ index 3b31cfa..562e0b4 100644
+              last_user_activity: Arc::new(Mutex::new(Instant::now())),
+              metricAndLabelPairsScheduledToSend: vec![],
+          }
+-@@ -96,69 +96,6 @@ impl AnalyticsModule {
+-                 // Create Timer for sending metrics
+-                 let mut last_metric_time = Instant::now();
+- 
++@@ -77,90 +77,7 @@ impl AnalyticsModule {
++     }
++     pub fn init(&mut self) -> Result<(), AppError> {
++         let app = states::app_state()?;
++-        if self.is_init {
++-            return Ok(());
++-        }
++-        self.is_init = true;
++-        self.update_state();
++-
++-        let is_first_install = app.is_first_install.clone();
++-        tauri::async_runtime::spawn({
++-            async move {
++-                // Create a new instance of the QFClient and store it in the app state
++-                let qf = states::qf_client().expect("Failed to get qf client");
++-
++-                // Create Timer for sending metrics
++-                let mut last_metric_time = Instant::now();
++-
+ -                if is_first_install {
+--                    logger::info(
+--                        &&qf.analytics().get_component("init"),
+--                        "Detected first install",
+--                        LoggerOptions::default(),
+--                    );
+--                    match qf
+--                        .analytics()
+--                        .try_send_analytics("install", 3, json!({}))
+--                        .await
+--                    {
+--                        Ok(_) => {}
+--                        Err(e) => {
+--                            error::create_log_file("analytics.log", &e);
+--                        }
+--                    };
++-                    qf.analytics()
++-                        .metricAndLabelPairsScheduledToSend
++-                        .push(HashMap::from([(
++-                            "First_Install".to_string(),
++-                            "true".to_string(),
++-                        )]));
+ -                }
+ -                loop {
+ -                    let send_metrics = qf.analytics().send_metrics;
+@@ -38,50 +44,66 @@ index 3b31cfa..562e0b4 100644
+ -                        tokio::time::sleep(std::time::Duration::from_secs(60)).await;
+ -                        continue;
+ -                    }
+--                    if last_metric_time.elapsed() > Duration::from_secs(15)
+--                        || qf.analytics().is_user_active()
++-
++-                    if last_metric_time.elapsed() < Duration::from_secs(15)
++-                        || !qf.analytics().is_user_active()
+ -                    {
+--                        if last_metric_time.elapsed() > Duration::from_secs(60)
+--                            && qf.analytics().is_user_active()
+--                        {
+--                            continue;
+--                        }
++-                        tokio::time::sleep(std::time::Duration::from_secs(5)).await;
++-                        continue;
++-                    }
+ -
+--                        last_metric_time = Instant::now();
+--                        // logger::info_con(
+--                        //     &qf.analytics().get_component("TrySendAnalytics"),
+--                        //     "Sending user activity",
+--                        // );
+--                        match qf
+--                            .analytics()
+--                            .try_send_analytics(
+--                                "metrics/periodic",
+--                                3,
+--                                json!(qf.analytics().metricAndLabelPairsScheduledToSend),
+--                            )
+--                            .await
+--                        {
+--                            Ok(_) => {
+--                                qf.analytics().clear_metrics();
+--                            }
+--                            Err(e) => {
+--                                if e.cause().contains("Unauthorized")
+--                                    || e.cause().contains("Banned")
+--                                    || e.cause().contains("WFMBanned")
+--                                {
+--                                    error::create_log_file("analytics.log", &e);
+--                                    break;
+--                                }
++-                    if last_metric_time.elapsed() < Duration::from_secs(60)
++-                        && !qf.analytics().is_user_active()
++-                    {
++-                        tokio::time::sleep(std::time::Duration::from_secs(5)).await;
++-                        continue;
++-                    }
++-
++-                    last_metric_time = Instant::now();
++-                    // logger::info_con(
++-                    //     &qf.analytics().get_component("TrySendAnalytics"),
++-                    //     "Sending user activity",
++-                    // );
++-                    match qf
++-                        .analytics()
++-                        .try_send_analytics(
++-                            "users/metrics/periodic",
++-                            3,
++-                            json!(qf.analytics().metricAndLabelPairsScheduledToSend),
++-                        )
++-                        .await
++-                    {
++-                        Ok(_) => {
++-                            qf.analytics().clear_metrics();
++-                        }
++-                        Err(e) => {
++-                            if e.cause().contains("Unauthorized")
++-                                || e.cause().contains("Banned")
++-                                || e.cause().contains("WFMBanned")
++-                            {
+ -                                error::create_log_file("analytics.log", &e);
++-                                break;
++-                            } else if e.cause().contains("429") {
++-                                logger::info(
++-                                    &qf.analytics().get_component("TrySendAnalytics"),
++-                                    "Rate limit reached, waiting for 60 seconds",
++-                                    LoggerOptions::default(),
++-                                );
++-                                tokio::time::sleep(std::time::Duration::from_secs(60)).await;
++-                                continue;
+ -                            }
+--                        };
+--                    }
+--                    tokio::time::sleep(std::time::Duration::from_secs(5)).await;
++-                            error::create_log_file("analytics.log", &e);
++-                        }
++-                    };
+ -                }
+-                 qf.analytics().is_init = false;
+-             }
+-         });
+-@@ -174,45 +111,6 @@ impl AnalyticsModule {
++-                qf.analytics().is_init = false;
++-            }
++-        });
+++        self.is_init = false;
++         Ok(())
++     }
++     pub fn set_send_metrics(&mut self, send_metrics: bool) {
++@@ -173,45 +90,6 @@ impl AnalyticsModule {
+          mut retry_count: i64,
+          data: Value,
+      ) -> Result<(), AppError> {
+@@ -94,7 +116,7 @@ index 3b31cfa..562e0b4 100644
+ -            let err = match self
+ -                .client
+ -                .post::<Value>(
+--                    format!("analytics/{}?{}", url, parameters.join("&")).as_str(),
++-                    format!("{}?{}", url, parameters.join("&")).as_str(),
+ -                    data.clone(),
+ -                )
+ -                .await
+@@ -124,12 +146,11 @@ index 3b31cfa..562e0b4 100644
+ -            );
+ -            tokio::time::sleep(std::time::Duration::from_secs(5)).await;
+ -        }
+--        Ok(())
+-+        return Ok(())
++         Ok(())
+      }
+  }
+ diff --git a/src/contexts/app.context.tsx b/src/contexts/app.context.tsx
+-index 8b3ced9..5da811f 100644
++index 7897db9..1945ab9 100644
+ --- a/src/contexts/app.context.tsx
+ +++ b/src/contexts/app.context.tsx
+ @@ -160,7 +160,7 @@ export function AppContextProvider({ children }: AppContextProviderProps) {
+diff --git a/pkgs/by-name/qu/quantframe/package.nix b/pkgs/by-name/qu/quantframe/package.nix
+index 440851cff716..8edb3f4a1509 100644
+--- a/pkgs/by-name/qu/quantframe/package.nix
++++ b/pkgs/by-name/qu/quantframe/package.nix
+@@ -1,30 +1,15 @@
+-{
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  cargo-tauri,
+-  nodejs,
+-  pnpm_9,
+-  pkg-config,
+-  glib-networking,
+-  openssl,
+-  webkitgtk_4_1,
+-  wrapGAppsHook3,
+-  libsoup_3,
+-  libayatana-appindicator,
+-  gtk3,
+-  nix-update-script,
+-}:
+-
++{ lib, rustPlatform, fetchFromGitHub, cargo-tauri, nodejs, pnpm_9, pkg-config
++, glib-networking, openssl, webkitgtk_4_1, wrapGAppsHook3, libsoup_3
++, libayatana-appindicator, gtk3, nix-update-script, }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "quantframe";
+-  version = "1.4.3";
++  version = "1.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Kenya-DK";
+     repo = "quantframe-react";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ls6c9xLmjjx0kSh1s+HkdClrcTOvsAemjzqNwMeOd9c=";
++    hash = "sha256-afTiQzHat6k+BF8EhYhd0o0FzYjq7GpnOnjRhjXASG8=";
+   };
+ 
+   postPatch = ''
+@@ -35,25 +20,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '"createUpdaterArtifacts": "v1Compatible"' '"createUpdaterArtifacts": false'
+   '';
+ 
+-  patches = [
+-    ./0001-disable-telemetry.patch
+-  ];
++  patches = [ ./0001-disable-telemetry.patch ];
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 1;
+-    hash = "sha256-3IHwwbl1aH3Pzh9xq2Jfev9hj6/LXZaVaIJOPbgsquE=";
++    hash = "sha256-ncoxliXnLxWEXL1Z7ixOULI/uYkxmfLiDWu1tDSRsrM=";
+   };
+ 
+-  cargoHash = "sha256-UyfSmlr+5mWmlisNtjF6jZKx92kdQziG26mgeZtkySY=";
++  cargoHash = "sha256-0IgQK0jMVN6u5i4lBKK8njbMyRQCLguTdDcSBnFnyso=";
+ 
+-  nativeBuildInputs = [
+-    cargo-tauri.hook
+-    pkg-config
+-    wrapGAppsHook3
+-    nodejs
+-    pnpm_9.configHook
+-  ];
++  nativeBuildInputs =
++    [ cargo-tauri.hook pkg-config wrapGAppsHook3 nodejs pnpm_9.configHook ];
+ 
+   buildInputs = [
+     openssl
