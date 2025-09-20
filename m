@@ -1,27 +1,21 @@
-From: "pascalj" <pascalj@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ios: fix build on darwin
-Date: Sat, 20 Sep 2025 10:33:04 +0000
-Message-ID: <444589.c3314885465@nixpkgs.nixlore.dev>
-In-Reply-To: <444589@nixpkgs.nixlore.dev>
-References: <444589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] helium: init at 0.4.6.1
+Date: Sat, 20 Sep 2025 10:33:43 +0000
+Message-ID: <444577.r3248973203@nixpkgs.nixlore.dev>
+In-Reply-To: <444577@nixpkgs.nixlore.dev>
+References: <444577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444589#issuecomment-3314885465
-X-GitHub-Login: pascalj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444577#pullrequestreview-3248973203
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+ight, i think i'm done
 
-Command: `nixpkgs-review pr 444589`
-Commit: `23cea282babbe60caf9bfd08464932b5e8b2207d`
+oi there, mate, and welcome to Nixpkgs. make sure to keep your edits within 2 commits: new maintainer, then new package. may `git commit --amend`, `git rebase -i` and `git push --force-with-lease` be with you
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- go-ios
+i'll call `@nixos/security` to take a look, cuz web browsers need extra care
