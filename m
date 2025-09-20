@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] paretosecurity: 0.3.4 -> 0.3.6
-Date: Sat, 20 Sep 2025 15:21:44 +0000
-Message-ID: <444378.merged.1758381704@nixpkgs.nixlore.dev>
-In-Reply-To: <444378@nixpkgs.nixlore.dev>
-References: <444378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
+Date: Sat, 20 Sep 2025 15:28:46 +0000
+Message-ID: <444428.rc2365684127@nixpkgs.nixlore.dev>
+In-Reply-To: <444428.rc2364487307@nixpkgs.nixlore.dev>
+References: <444428@nixpkgs.nixlore.dev> <444428.rc2364487307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444378
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2365684127
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 27855d808f7b92ca5d22a9a5e9c50d9aeabb8720.
+> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+> @@ -235,6 +235,10 @@ in
+>          system.fsPackages = [ cfg.package ];
+>          services.udev.packages = [ cfg.package ];
+>  
+> +        boot.extraModulePackages = lib.optionals (!config.boot.kernelPackages.bcachefs.meta.broken) [
+> +          config.boot.kernelPackages.bcachefs
+> +        ];
+
+Agreed.
