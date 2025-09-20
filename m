@@ -1,58 +1,72 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.debugpy: disable tests that hang in Darwin
-Date: Sat, 20 Sep 2025 19:27:57 +0000
-Message-ID: <444746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.debugpy: modernize
+Date: Sat, 20 Sep 2025 19:27:58 +0000
+Message-ID: <444746.patch.b257877d8c77@nixpkgs.nixlore.dev>
+In-Reply-To: <444746@nixpkgs.nixlore.dev>
+References: <444746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444746/commits/b257877d8c77d62e3f49cfd9b32b3fb0e1aa736a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/307671159
-
-1. Disabled two tests that time out after `Connection reset by peer` on Darwin
-2. Cleanup: `format="setuptools"`, `disabled = pythonOlder 3.8`, and `with lib;`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../development/python-modules/debugpy/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444746
-base-commit: 8f23292ad129fc89ab9ebcf915ab3a6d36eceec2
+diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
+index b337381be485..9b8f9db6314f 100644
+--- a/pkgs/development/python-modules/debugpy/default.nix
++++ b/pkgs/development/python-modules/debugpy/default.nix
+@@ -2,12 +2,12 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
+-  pythonOlder,
+   pythonAtLeast,
+   fetchFromGitHub,
+   replaceVars,
+   gdb,
+   lldb,
++  setuptools,
+   pytestCheckHook,
+   pytest-xdist,
+   pytest-timeout,
+@@ -26,9 +26,7 @@
+ buildPythonPackage rec {
+   pname = "debugpy";
+   version = "1.8.17";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.8";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+@@ -91,6 +89,8 @@ buildPythonPackage rec {
+         }
+       )'';
+ 
++  build-system = [ setuptools ];
++
+   # Disable tests for unmaintained versions of python
+   doCheck = pythonAtLeast "3.11";
+ 
+@@ -141,12 +141,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "debugpy" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Implementation of the Debug Adapter Protocol for Python";
+     homepage = "https://github.com/microsoft/debugpy";
+     changelog = "https://github.com/microsoft/debugpy/releases/tag/${src.tag}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ kira-bruneau ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kira-bruneau ];
+     platforms = [
+       "x86_64-linux"
+       "i686-linux"
