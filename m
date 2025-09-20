@@ -1,43 +1,57 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocmPackages.rocprofiler-register: patch old glog cmake policy version
-Date: Sat, 20 Sep 2025 00:21:18 +0000
-Message-ID: <444473.patch.d1d2b2160ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <444473@nixpkgs.nixlore.dev>
-References: <444473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinyssh: 20250201 -> 20250501
+Date: Sat, 20 Sep 2025 00:22:44 +0000
+Message-ID: <444474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444473/commits/d1d2b2160ce36ac390026f3f76e0b3cb4709c6da
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444474
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rocprofiler-register vendors CMake 4 incompatible glog. Using system versions of vendored deps is currently non-trivial.
----
- .../rocm-modules/6/rocprofiler-register/default.nix        | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changelog: https://github.com/janmojzis/tinyssh/releases/tag/20250501
 
-diff --git a/pkgs/development/rocm-modules/6/rocprofiler-register/default.nix b/pkgs/development/rocm-modules/6/rocprofiler-register/default.nix
-index 4b580f47674c..7a3a0b004c97 100644
---- a/pkgs/development/rocm-modules/6/rocprofiler-register/default.nix
-+++ b/pkgs/development/rocm-modules/6/rocprofiler-register/default.nix
-@@ -28,12 +28,19 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = true;
-   };
- 
-+  # vendored glog is too old and breaks on CMake 4, gets bumped in ROCm 7.0
-+  postPatch = ''
-+    substituteInPlace external/glog/cmake/GetCacheVariables.cmake \
-+      --replace-fail "(VERSION 3.3)" "(VERSION 3.5)"
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     clang
-     clr
-   ];
- 
-+  # TODO(@LunNova): use system fmt&glog once upstream fixes flag to not vendor
-   buildInputs = [
-     numactl
-     libpciaccess
+Closes: #400258
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444474
+base-commit: 319145a716f6547ff9cce8ddb32568726b24427b
