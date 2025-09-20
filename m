@@ -1,24 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
-Date: Sat, 20 Sep 2025 15:28:46 +0000
-Message-ID: <444428.rc2365684127@nixpkgs.nixlore.dev>
-In-Reply-To: <444428.rc2364487307@nixpkgs.nixlore.dev>
-References: <444428@nixpkgs.nixlore.dev> <444428.rc2364487307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-metricsdrilldown-app: 1.0.12 -> 1.0.15
+Date: Sat, 20 Sep 2025 15:33:18 +0000
+Message-ID: <444270.r3249102655@nixpkgs.nixlore.dev>
+In-Reply-To: <444270@nixpkgs.nixlore.dev>
+References: <444270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2365684127
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444270#pullrequestreview-3249102655
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -235,6 +235,10 @@ in
->          system.fsPackages = [ cfg.package ];
->          services.udev.packages = [ cfg.package ];
->  
-> +        boot.extraModulePackages = lib.optionals (!config.boot.kernelPackages.bcachefs.meta.broken) [
-> +          config.boot.kernelPackages.bcachefs
-> +        ];
+Approved.
 
-Agreed.
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
