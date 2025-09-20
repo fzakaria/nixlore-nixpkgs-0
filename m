@@ -1,74 +1,27 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.tt-burnin: init at 0.2.4
-Date: Sat, 20 Sep 2025 19:37:35 +0000
-Message-ID: <444750.patch.c71ea32e11c3@nixpkgs.nixlore.dev>
-In-Reply-To: <444750@nixpkgs.nixlore.dev>
-References: <444750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-metal: 0.59.1 -> 0.62.2
+Date: Sat, 20 Sep 2025 19:38:37 +0000
+Message-ID: <444735.rc2365778281@nixpkgs.nixlore.dev>
+In-Reply-To: <444735.rc2365777170@nixpkgs.nixlore.dev>
+References: <444735@nixpkgs.nixlore.dev> <444735.rc2365777170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444750/commits/c71ea32e11c325a64af0c9c59046c4c94184d44c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444735#discussion_r2365778281
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/tt-burnin/package.nix | 49 +++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/tt/tt-burnin/package.nix
+> diff --git a/pkgs/by-name/tt/tt-metal/sfpi.nix b/pkgs/by-name/tt/tt-metal/sfpi.nix
+> @@ -31,12 +32,12 @@ runCommand "sfpi-${version}"
+> [...]
+> +          url = "https://github.com/tenstorrent/sfpi/releases/download/v${version}/sfpi_${version}_aarch64.txz";
+> +          hash = "sha256-3DQrQewrKnbWNCBw3r7lkwylpKZnouLRG/QXcB6OhDU=";
+>          };
+>          x86_64-linux = fetchurl {
+> -          url = "https://github.com/tenstorrent/sfpi/releases/download/v${version}/sfpi-x86_64_Linux.txz";
+> -          hash = "sha256-hZvet4ErN1nNScjuU6YW7XEjvV9sR6xvb1IJjgMcXlg=";
+> +          url = "https://github.com/tenstorrent/sfpi/releases/download/v${version}/sfpi_${version}_x86_64.txz";
+> +          hash = lib.fakeHash;
 
-diff --git a/pkgs/by-name/tt/tt-burnin/package.nix b/pkgs/by-name/tt/tt-burnin/package.nix
-new file mode 100644
-index 000000000000..fff3cb24c36e
---- /dev/null
-+++ b/pkgs/by-name/tt/tt-burnin/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  versionCheckHook,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "tt-burnin";
-+  version = "0.2.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tenstorrent";
-+    repo = "tt-burnin";
-+    tag = "v${version}";
-+    hash = "sha256-/tnCLhA6zeUkVYhDtdohrZODwHxNTZbnsWgY2Gt16DQ=";
-+  };
-+
-+  # Remove when https://github.com/NixOS/nixpkgs/pull/444714 is merged
-+  pythonRelaxDeps = [
-+    "pyluwen"
-+  ];
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    pyluwen
-+    tt-tools-common
-+    jsons
-+  ];
-+
-+  nativeCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  versionCheckProgramArg = "--version";
-+
-+  meta = {
-+    mainProgram = "tt-burnin";
-+    description = "Command line utility to run a high power consumption workload on TT devices";
-+    homepage = "https://github.com/tenstorrent/tt-burnin";
-+    changelog = "https://github.com/tenstorrent/tt-burnin/blob/${src.tag}/CHANGELOG.md";
-+    maintainers = with lib.maintainers; [ RossComputerGuy ];
-+    license = with lib.licenses; [ asl20 ];
-+  };
-+}
+Fixed
