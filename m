@@ -1,27 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] np2kai: 0.86rev22-unstable-2024-12-22 -> 0.86rev22-unstable-2025-09-13
-Date: Sat, 20 Sep 2025 17:54:22 +0000
-Message-ID: <444666.c3315139731@nixpkgs.nixlore.dev>
-In-Reply-To: <444666@nixpkgs.nixlore.dev>
-References: <444666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beauty-line-icon-theme: 0.0.4 -> 2.4
+Date: Sat, 20 Sep 2025 17:55:52 +0000
+Message-ID: <444643.r3249170953@nixpkgs.nixlore.dev>
+In-Reply-To: <444643@nixpkgs.nixlore.dev>
+References: <444643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444666#issuecomment-3315139731
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444643#pullrequestreview-3249170953
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 444666`
-Commit: `b35e3d0a87c14fc4f591976483e625cd7ed65f13`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- np2kai
+Great to see the theme landed on a public repo. Since this is no longer pointing to my repo, can you please remove me as maintainer as well? Thanks.
