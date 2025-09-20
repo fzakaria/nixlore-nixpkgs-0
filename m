@@ -1,39 +1,46 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] libxslt: remove broken patch (was fixed in libxml)
-Date: Sat, 20 Sep 2025 11:07:38 +0000
-Message-ID: <444599.patch.d462677dc758@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.lxml: 6.0.1 -> 6.0.2
+Date: Sat, 20 Sep 2025 11:07:39 +0000
+Message-ID: <444599.patch.f6d8ba3220b0@nixpkgs.nixlore.dev>
 In-Reply-To: <444599@nixpkgs.nixlore.dev>
 References: <444599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444599/commits/d462677dc758ec8a23d6c8e70b6d756f598fe13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444599/commits/f6d8ba3220b0952ed8000f59eae809e25a9d37b2
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libxslt/default.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/development/python-modules/lxml/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
-index 8427fe49597d..d31337777f26 100644
---- a/pkgs/development/libraries/libxslt/default.nix
-+++ b/pkgs/development/libraries/libxslt/default.nix
-@@ -39,16 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # https://gitlab.gnome.org/GNOME/libxslt/-/issues/144
-     # Source: https://gitlab.gnome.org/GNOME/libxslt/-/merge_requests/77
-     ./77-Use-a-dedicated-node-type-to-maintain-the-list-of-cached-rv-ts.patch
--
--    # Fix type confusion in xmlNode.psvi between stylesheet and source nodes
--    # https://gitlab.gnome.org/GNOME/libxslt/-/issues/139
--    # Fix heap-use-after-free in xmlFreeID caused by `atype` corruption
--    # https://gitlab.gnome.org/GNOME/libxslt/-/issues/140
--    #
--    # Depends on unmerged libxml2 patch that breaks ABI.
--    #
--    # Source: https://github.com/chromium/chromium/blob/4fb4ae8ce3daa399c3d8ca67f2dfb9deffcc7007/third_party/libxslt/chromium/new-unified-atype-extra.patch
--    ./new-unified-atype-extra.patch
-   ];
+diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
+index fee77d75aa2e..8780137b1c04 100644
+--- a/pkgs/development/python-modules/lxml/default.nix
++++ b/pkgs/development/python-modules/lxml/default.nix
+@@ -17,16 +17,21 @@
  
-   strictDeps = true;
+ buildPythonPackage rec {
+   pname = "lxml";
+-  version = "6.0.1";
++  version = "6.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "lxml";
+     repo = "lxml";
+     tag = "lxml-${version}";
+-    hash = "sha256-iY47nhAbA8ScnjmK2/7lVCBP8f65v1zOs3TcgQULlQ0=";
++    hash = "sha256-Ri5SzfQJFghRcMAKHS5QKD365OZlio895fSlumq83vs=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'Cython>=3.1.4' 'Cython'
++  '';
++
+   build-system = [
+     cython
+     setuptools
