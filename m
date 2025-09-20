@@ -1,56 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parca: 0.24.0 -> 0.24.2
-Date: Sat, 20 Sep 2025 16:38:33 +0000
-Message-ID: <444690.patch.991f20830768@nixpkgs.nixlore.dev>
-In-Reply-To: <444690@nixpkgs.nixlore.dev>
-References: <444690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] rcu: 4.0.26 -> 4.0.29
+Date: Sat, 20 Sep 2025 16:40:57 +0000
+Message-ID: <444667.r3249128083@nixpkgs.nixlore.dev>
+In-Reply-To: <444667@nixpkgs.nixlore.dev>
+References: <444667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444690/commits/991f20830768b163e17e36f0a8571ec8f301b228
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444667#pullrequestreview-3249128083
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parca/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pa/parca/package.nix b/pkgs/by-name/pa/parca/package.nix
-index b26c7082132e..87aad91d42ba 100644
---- a/pkgs/by-name/pa/parca/package.nix
-+++ b/pkgs/by-name/pa/parca/package.nix
-@@ -8,13 +8,13 @@
-   stdenv,
- }:
- let
--  version = "0.24.0";
-+  version = "0.24.2";
- 
-   parca-src = fetchFromGitHub {
-     owner = "parca-dev";
-     repo = "parca";
-     tag = "v${version}";
--    hash = "sha256-MyI3pyfsdw17K03FOSckVzLSRNbwSm3FwYIHMr/SbWo=";
-+    hash = "sha256-gzQIgpouCsoMkQtjWubH7IGLiTUS6oX7oAboU8IuEOs=";
-   };
- 
-   ui = stdenv.mkDerivation (finalAttrs: {
-@@ -25,7 +25,7 @@ let
-     pnpmDeps = pnpm_9.fetchDeps {
-       inherit (finalAttrs) pname src version;
-       fetcherVersion = 1;
--      hash = "sha256-gczEkCU9xESn9T1eVOmGAufh+24mOsYCMO6f5tcbdmQ=";
-+      hash = "sha256-5cn3fAvOXCQyiqlA0trIi/hCIfgB6xNO1pc5ZMBfouc=";
-     };
- 
-     nativeBuildInputs = [
-@@ -57,7 +57,7 @@ buildGoModule rec {
-   pname = "parca";
-   src = parca-src;
- 
--  vendorHash = "sha256-2CVXXCWKa21cToe5flxIMtSBPc3HkxWDNkJAWCI4ORw=";
-+  vendorHash = "sha256-uQuurwrrhs+JM72/Nd4xOLampIKwwpOehQ7dqMZi3v0=";
- 
-   ldflags = [
-     "-X=main.version=${version}"
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444667 --package rcu`
+Commit: `aebb7b58ac04240f4cbaaf5f046427445da396a1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rcu
+
+---
+
+https://github.com/user-attachments/assets/f336aeac-f52f-4cda-8e2f-f1f30eca257a
+
+LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
