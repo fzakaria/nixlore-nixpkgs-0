@@ -1,27 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mesa: fix building without OpenCL and hardware rendering support
-Date: Sat, 20 Sep 2025 22:39:26 +0000
-Message-ID: <444749.rc2365857841@nixpkgs.nixlore.dev>
-In-Reply-To: <444749.rc2365840552@nixpkgs.nixlore.dev>
-References: <444749@nixpkgs.nixlore.dev> <444749.rc2365840552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Some CMake v4 fixes
+Date: Sat, 20 Sep 2025 22:41:06 +0000
+Message-ID: <444660.rc2365858210@nixpkgs.nixlore.dev>
+In-Reply-To: <444660.rc2365688517@nixpkgs.nixlore.dev>
+References: <444660@nixpkgs.nixlore.dev> <444660.rc2365688517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444749#discussion_r2365857841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444660#discussion_r2365858210
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -176,7 +186,11 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/development/python-modules/qdldl/default.nix b/pkgs/development/python-modules/qdldl/default.nix
+> @@ -1,25 +1,56 @@
 > [...]
->      #   binaries, so it skips building & installing any new CLC files.
->      "cross_tools"
-> -  ];
-> +  ]
-> +  # the Dozen drivers depend on libspirv2dxil, but link it statically, and
-> +  # libspirv2dxil itself is pretty chonky, so relocate it to its own output in
-> +  # case anything wants to use it at some point
-> +  ++ lib.optional withDozen "spirv2dxil";
+> +    owner = "osqp";
+> +    repo = "qdldl-python";
+> +    tag = "v${version}";
+> +    hash = "sha256-XHdvYWORHDYy/EIqmlmFQZwv+vK3I+rPIrvcEW1JyIw=";
+>    };
+>  
+> +  # use up-to-date qdldl for CMake v4
+> +  postPatch = ''
 
-Ah, I see. I’ll defer to K900 on whether to do this or not, then.
+You can use `replaceVars`.
