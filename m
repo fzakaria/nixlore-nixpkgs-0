@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rcu: 4.0.26 -> 4.0.29
-Date: Sat, 20 Sep 2025 15:01:00 +0000
-Message-ID: <439768.c3315036368@nixpkgs.nixlore.dev>
-In-Reply-To: <439768@nixpkgs.nixlore.dev>
-References: <439768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 25.2 -> 25.3
+Date: Sat, 20 Sep 2025 16:21:01 +0000
+Message-ID: <439769.merged.1758385261@nixpkgs.nixlore.dev>
+In-Reply-To: <439769@nixpkgs.nixlore.dev>
+References: <439769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439768#issuecomment-3315036368
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439769
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #444667
+Merged into master as 5cd02e9e7ac2b004dc60ed70fa3a9392ee71dc20.
