@@ -1,55 +1,36 @@
-From: "BhasherBEL" <BhasherBEL@users.noreply.github.com>
+From: "Brieuc Dubois" <git@bhasher.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/redis: Add valkey as an alternative example
-Date: Sat, 20 Sep 2025 08:33:49 +0000
-Message-ID: <444567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/redis: Add valkey as an alternative example
+Date: Sat, 20 Sep 2025 08:33:50 +0000
+Message-ID: <444567.patch.4a40357552c8@nixpkgs.nixlore.dev>
+In-Reply-To: <444567@nixpkgs.nixlore.dev>
+References: <444567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444567/commits/4a40357552c83c1ba0e2cbb5b0ed7d6156fd5651
 X-GitHub-Login: BhasherBEL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-While there is an in-going debate about the use of valkey as a default for the redis service (see https://github.com/NixOS/nixpkgs/issues/310061 and https://github.com/NixOS/nixpkgs/pull/315557), it would be nice to already see it as an alternative candidate in the documentation.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/databases/redis.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444567
-base-commit: 841dc59ecf2ac49ff9c718e200f68175a9995d4c
+diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+index 25b9a34a1d5e..244cf67c8678 100644
+--- a/nixos/modules/services/databases/redis.nix
++++ b/nixos/modules/services/databases/redis.nix
+@@ -139,7 +139,12 @@ in
+   options = {
+ 
+     services.redis = {
+-      package = lib.mkPackageOption pkgs "redis" { };
++      package = lib.mkOption {
++        types = lib.types.packages;
++        default = pkgs.redis;
++        example = lib.literralExpression "pkgs.valkey";
++        description = "The redis package to use.";
++      };
+ 
+       vmOverCommit =
+         lib.mkEnableOption ''
