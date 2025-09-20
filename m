@@ -1,40 +1,39 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] xh: add versionCheckHook
-Date: Sat, 20 Sep 2025 16:19:38 +0000
-Message-ID: <444685.patch.3b88d4505c5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] xh: add updateScript
+Date: Sat, 20 Sep 2025 16:19:39 +0000
+Message-ID: <444685.patch.500f6ccffea5@nixpkgs.nixlore.dev>
 In-Reply-To: <444685@nixpkgs.nixlore.dev>
 References: <444685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444685/commits/3b88d4505c5c6cf43438bb8f1a95273e598f7dc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444685/commits/500f6ccffea5bd35b4b5f3260edef75f632b8707
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e13c1026dc25b8c9fdc11faf342196272f322b3a)
+(cherry picked from commit 66516a0bf58891769286e0b07fd91e6ec9ea9647)
 ---
- pkgs/by-name/xh/xh/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/xh/xh/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/xh/xh/package.nix b/pkgs/by-name/xh/xh/package.nix
-index a190346b7e43..9a856e589121 100644
+index 9a856e589121..f9f5a21e4005 100644
 --- a/pkgs/by-name/xh/xh/package.nix
 +++ b/pkgs/by-name/xh/xh/package.nix
-@@ -7,6 +7,7 @@
-   withNativeTls ? true,
+@@ -8,6 +8,7 @@
    stdenv,
    openssl,
-+  versionCheckHook,
+   versionCheckHook,
++  nix-update-script,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -58,6 +59,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     $out/bin/xhs --help > /dev/null
-   '';
+@@ -62,6 +63,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
  
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
++  passthru.updateScript = nix-update-script { };
 +
    meta = {
      description = "Friendly and fast tool for sending HTTP requests";
