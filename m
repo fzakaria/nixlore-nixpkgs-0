@@ -1,47 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renovate: 41.132.4 -> 41.143.2
-Date: Sat, 20 Sep 2025 02:48:20 +0000
-Message-ID: <444505.patch.773429eca24e@nixpkgs.nixlore.dev>
-In-Reply-To: <444505@nixpkgs.nixlore.dev>
-References: <444505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.8.18 -> 0.8.19
+Date: Sat, 20 Sep 2025 02:54:57 +0000
+Message-ID: <444506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444505/commits/773429eca24ec1635f7aa6e5ae18e5134656de41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444506
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renovate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/astral-sh/uv/blob/0.8.19/CHANGELOG.md#0819
 
-diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index 1f4bec2c18f6..15a2e4dd452b 100644
---- a/pkgs/by-name/re/renovate/package.nix
-+++ b/pkgs/by-name/re/renovate/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renovate";
--  version = "41.132.4";
-+  version = "41.143.2";
- 
-   src = fetchFromGitHub {
-     owner = "renovatebot";
-     repo = "renovate";
-     tag = finalAttrs.version;
--    hash = "sha256-Sgs2WL/rZ4zLYWqw7wXTpHQz2j5NhDMUpzFNte+3h/E=";
-+    hash = "sha256-+oAK4hcYMicAjBazYnMIMpg0EnRdHlx9FNv/r9QlAYc=";
-   };
- 
-   postPatch = ''
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 2;
--    hash = "sha256-r2/BTBsBvks1M0oPn4mYjdUYkYRvZDmlZgSxUd7WbEM=";
-+    hash = "sha256-0Rvt36BX+O48+38/zmwKJryLAtpDLabfEiwRpJgG+fs=";
-   };
- 
-   env.COREPACK_ENABLE_STRICT = 0;
+Cherry picked the commit to master and built on x86_64-linux:
+```
+$ nom build --print-out-paths -f . uv python3Packages.uv python3Packages.uv-build
+/nix/store/7vmdxmqp8prairns01cnchix176cqsnw-uv-0.8.19
+/nix/store/blr1k2mwgg9z84h5sshkizzg4pds6l88-python3.13-uv-0.8.19
+/nix/store/dzkblsclgh431v7zrk0p89lbh49370si-python3.13-uv-build-0.8.19
+```
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444506
+base-commit: 592201f77c7a687f8851dcc9f1bbc3f7262f8808
