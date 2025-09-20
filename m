@@ -1,64 +1,93 @@
-From: "peterablehmann" <peterablehmann@users.noreply.github.com>
+From: "Peter Lehmann" <xgwq@xnee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.peeringdb: init at 2.3.0
-Date: Sat, 20 Sep 2025 14:44:20 +0000
-Message-ID: <444659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.munge: init at 1.4.0
+Date: Sat, 20 Sep 2025 14:44:21 +0000
+Message-ID: <444659.patch.37b747d4d69e@nixpkgs.nixlore.dev>
+In-Reply-To: <444659@nixpkgs.nixlore.dev>
+References: <444659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444659/commits/37b747d4d69e3b33bfc6479bf4342fa8e23f1158
 X-GitHub-Login: peterablehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the PeeringDB Python client. It is available as a CLI Tool and a python module.
-https://pypi.org/project/peeringdb/
-
-Some dependencies were not already in nixpkgs and were also packaged:
-- [munge](https://pypi.org/project/munge/)
-- [confu](https://pypi.org/project/confu/)
-- [twentyc-rpc](https://pypi.org/project/twentyc.rpc/)
-- [django-handleref](https://pypi.org/project/django-handleref/)
-- [django-inet](https://pypi.org/project/django-inet/)
-- [django-peeringdb](https://pypi.org/project/django-peeringdb/)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/munge/default.nix          | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/munge/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444659
-base-commit: 623f26ac4346b8e69755a3db0f0fa0ac38737d99
+diff --git a/pkgs/development/python-modules/munge/default.nix b/pkgs/development/python-modules/munge/default.nix
+new file mode 100644
+index 000000000000..05320e2f4526
+--- /dev/null
++++ b/pkgs/development/python-modules/munge/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  python,
++  fetchPypi,
++}:
++
++python.pkgs.buildPythonPackage rec {
++  pname = "munge";
++  version = "1.4.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-L4wVbmJPzJk/zhv+5blznxG1Bcf1gVYr1rtGYVwfNWo=";
++  };
++
++  build-system = [
++    python.pkgs.hatchling
++  ];
++
++  dependencies = with python.pkgs; [
++    charset-normalizer
++    click
++    pyyaml
++    requests
++    toml
++    tomlkit
++    urllib3
++  ];
++
++  optional-dependencies = with python.pkgs; {
++    toml = [
++      toml
++    ];
++    tomlkit = [
++      tomlkit
++    ];
++    yaml = [
++      pyyaml
++    ];
++  };
++
++  pythonImportsCheck = [
++    "munge"
++  ];
++
++  meta = {
++    description = "Data manipulation library and client";
++    homepage = "https://pypi.org/project/munge/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ xgwq ];
++    mainProgram = "munge";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b5e865fd7bf7..be96b0c51686 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9809,6 +9809,8 @@ self: super: with self; {
+ 
+   mung = callPackage ../development/python-modules/mung { };
+ 
++  munge = callPackage ../development/python-modules/munge { };
++
+   munkres = callPackage ../development/python-modules/munkres { };
+ 
+   murmurhash = callPackage ../development/python-modules/murmurhash { };
