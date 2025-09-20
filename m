@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cyclonedx-python-lib: 11.0.0 -> 11.1.0
-Date: Sat, 20 Sep 2025 09:03:43 +0000
-Message-ID: <443931.merged.1758359023@nixpkgs.nixlore.dev>
-In-Reply-To: <443931@nixpkgs.nixlore.dev>
-References: <443931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ec2-data: sshd.service -> sshd-keygen.service
+Date: Sat, 20 Sep 2025 09:03:49 +0000
+Message-ID: <444040.c3314828721@nixpkgs.nixlore.dev>
+In-Reply-To: <444040@nixpkgs.nixlore.dev>
+References: <444040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443931
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444040#issuecomment-3314828721
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 813d01a53dfa021890333a8cf2555cc43a7b6e22.
+> Okay so I'm fine merging this for now. Little risk. But I'm just giving you a heads up that I have no interest in maintaining this in the official AMI going forward and at some point i might remove it.
+
+I would be fine with taking over maintenance until it's truly not needed anymore. It would feel unfortunate to break it before there's a good migration path for NixOps users, especially when one is in the works.
+
+> My suggestion would be we keep the module around if you want to maintain it and it's not hard to build a custom AMI that includes the module. 
+
+We already do, so we'll manage either way.
