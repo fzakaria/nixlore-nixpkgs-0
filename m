@@ -1,19 +1,26 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tinycc, cdimgtools, docutils and other packages using fetchFromRepoOrCz cannot download sources from the UK
-Date: Sat, 20 Sep 2025 14:37:14 +0000
-Message-ID: <444342.c3315008180@nixpkgs.nixlore.dev>
-In-Reply-To: <444342@nixpkgs.nixlore.dev>
-References: <444342@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ckb-next 0.6.2 [missing dbusmenu-qt5, breaking change in last 24h]
+Date: Sat, 20 Sep 2025 14:52:10 +0000
+Message-ID: <444209.c3315031496@nixpkgs.nixlore.dev>
+In-Reply-To: <444209@nixpkgs.nixlore.dev>
+References: <444209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444342#issuecomment-3315008180
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444209#issuecomment-3315031496
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> are there reliable mirrors of repo.or.cz that don't have that issue?
-> 
-> if not, i don't think this is an issue we can really address. they're deliberately not serving to UK IPs to avoid being fined. for now just use a proxy/VPN i guess.
+If you don't need dbus-menu functionality (tbh I don't really know what it's useful for) you can use the following:
 
-The best option may be using `fetchurl` with an archive.org url, but not sure how good of an idea it is. It's the best one I've got, though.
+```
+hardware.ckb-next = {
+  enable = true;
+  package = pkgs.ckb-next.overrideAttrs (old: {
+    cmakeFlags = (old.cmakeFlags or [ ]) ++ [ "-DUSE_DBUS_MENU=0" ];
+  });
+};
+```
+
+This way, you don't need another nixpkgs input. I rebuilt with this and it seems to work fine under Plasma.
