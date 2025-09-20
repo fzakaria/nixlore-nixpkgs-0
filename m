@@ -1,27 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java 25 Support Tracking Issue
-Date: Fri, 19 Sep 2025 18:37:48 +0000
-Message-ID: <430389.c3313364076@nixpkgs.nixlore.dev>
-In-Reply-To: <430389@nixpkgs.nixlore.dev>
-References: <430389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.dns: 10.2.1 -> 10.2.2
+Date: Sat, 20 Sep 2025 15:22:03 +0000
+Message-ID: <430125.c3315048537@nixpkgs.nixlore.dev>
+In-Reply-To: <430125@nixpkgs.nixlore.dev>
+References: <430125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430389#issuecomment-3313364076
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430125#issuecomment-3315048537
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What about … ?
-
-This Issue is a tracking issue for Java 25-related issues and PRs, so nothing else should be tracked here.
-
-> Currently we are completely missing graalvm-oracle_21
-
-Someone should open ~~an issue or~~ PR to add it.
-
-Update: Package request issue are no longer accepted, so my advice above is updated.
-
-> becomes more important with 25 being new LTS
-
-We should make sure that (when we add 26) 25 is not removed for both `graalvm-oracle` and `graalvm-ce`.
+@vbgl What's wrong with it exactly? Builds fine for me, and the new version seems like a normal release.
