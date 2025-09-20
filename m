@@ -1,57 +1,50 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.lomiri-polkit-agent: 0.3 -> 0.3.1
-Date: Sat, 20 Sep 2025 15:40:01 +0000
-Message-ID: <444674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.lomiri-polkit-agent: 0.3 -> 0.3.1
+Date: Sat, 20 Sep 2025 15:40:02 +0000
+Message-ID: <444674.patch.7dd8bb545395@nixpkgs.nixlore.dev>
+In-Reply-To: <444674@nixpkgs.nixlore.dev>
+References: <444674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444674/commits/7dd8bb545395c30dba78fae19f59f5c7cba08df9
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/blob/0.3.1/ChangeLog
-
-https://github.com/user-attachments/assets/cf69f74e-1419-4d27-a897-5b109bf36085
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../lomiri/services/lomiri-polkit-agent/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444674
-base-commit: 30a76b363a75b071b96761609f3894d934aa3783
+diff --git a/pkgs/desktops/lomiri/services/lomiri-polkit-agent/default.nix b/pkgs/desktops/lomiri/services/lomiri-polkit-agent/default.nix
+index 143ac620192a..fce7f3ec2836 100644
+--- a/pkgs/desktops/lomiri/services/lomiri-polkit-agent/default.nix
++++ b/pkgs/desktops/lomiri/services/lomiri-polkit-agent/default.nix
+@@ -18,22 +18,22 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-polkit-agent";
+-  version = "0.3";
++  version = "0.3.1";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/lomiri-polkit-agent";
+     tag = finalAttrs.version;
+-    hash = "sha256-3x2gwKhRDXE6tuwM7pXIwsWg/8pQrKLJ1zds8Ljtk+I=";
++    hash = "sha256-6n/NIUstXODq1fGPF6ioXOWR39kTlzKWdAdW1LbnFy0=";
+   };
+ 
+   strictDeps = true;
+ 
+   postPatch = ''
+-    # GTest needs C++17
+-    # Remove when https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/merge_requests/15 merged & in release
++    # CMake 4 compat
++    # Remove when https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/commit/cb81d853ce6dd3bb11030f5a23b6a13f926779a1 in release
+     substituteInPlace CMakeLists.txt \
+-      --replace-fail 'std=c++14' 'std=c++17'
++      --replace-fail 'VERSION 3.5' 'VERSION 3.10'
+   '';
+ 
+   nativeBuildInputs = [
