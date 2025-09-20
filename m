@@ -1,43 +1,74 @@
 From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karabiner: add old versions to support old darwin systems
-Date: Sat, 20 Sep 2025 04:45:23 +0000
-Message-ID: <444519.c3314554678@nixpkgs.nixlore.dev>
-In-Reply-To: <444519@nixpkgs.nixlore.dev>
-References: <444519@nixpkgs.nixlore.dev>
+Subject: Build failure: kitty
+Date: Sat, 20 Sep 2025 04:47:28 +0000
+Message-ID: <444528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444519#issuecomment-3314554678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444528
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 444519`
-Commit: [`37cc26b1dab556e3046eebd1f14f2ba66f52816a`](https://github.com/NixOS/nixpkgs/commit/37cc26b1dab556e3046eebd1f14f2ba66f52816a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37cc26b1dab556e3046eebd1f14f2ba66f52816a..pull/444519/head))
-Merge: [`5f20a08dc3a5df70dab4c16a193a10c7b122e6bd`](https://github.com/NixOS/nixpkgs/commit/5f20a08dc3a5df70dab4c16a193a10c7b122e6bd)
+### Steps to reproduce
 
-Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/17875257231
+See https://hydra.nixos.org/build/307682581
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/307682581
+
+### Relevant log output
+
+```console
+It's too long to paste here.  
+See https://cache.nixos.org/log/gq8hy1wqi6dlyyr0rwwircjidcj4rczk-fish-4.0.8.drv
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 12.7.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/rb72rhb232gd4m5qqhgj8vpa4pdfwrds-xyylylpxjnms8qb7w3i3zbl98b091j1m-source`
+
+
+
+### Notify maintainers
+
+@tex @rvolosatovs @Luflosi @kashw2 @leiserfg
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- karabiner-elements_13
-- karabiner-elements_13.driver
-- karabiner-elements_14
-- karabiner-elements_14.driver
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- karabiner-elements_13
-- karabiner-elements_13.driver
-- karabiner-elements_14
-- karabiner-elements_14.driver
+GitHub: https://github.com/NixOS/nixpkgs/issues/444528
