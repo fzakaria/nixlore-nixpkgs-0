@@ -1,48 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legends-of-equestria: 2025.02.001 -> 2025.04.001
-Date: Sat, 20 Sep 2025 05:40:46 +0000
-Message-ID: <442768.c3314606766@nixpkgs.nixlore.dev>
-In-Reply-To: <442768@nixpkgs.nixlore.dev>
-References: <442768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: unmute ldconfig
+Date: Sat, 20 Sep 2025 06:34:52 +0000
+Message-ID: <442783.c3314634709@nixpkgs.nixlore.dev>
+In-Reply-To: <442783@nixpkgs.nixlore.dev>
+References: <442783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442768#issuecomment-3314606766
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442783#issuecomment-3314634709
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 442768`
-Commit: [`5864b5683aa29a3f39cf7aa3cbb0c4c6807304b2`](https://github.com/NixOS/nixpkgs/commit/5864b5683aa29a3f39cf7aa3cbb0c4c6807304b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5864b5683aa29a3f39cf7aa3cbb0c4c6807304b2..pull/442768/head))
-Merge: [`7c8974109aa162756d77fed6a8cf0a61f9532344`](https://github.com/NixOS/nixpkgs/commit/7c8974109aa162756d77fed6a8cf0a61f9532344)
-
-Logs: https://github.com/UlyssesZh/nixpkgs-review-gha/actions/runs/17875907284
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- legends-of-equestria
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- legends-of-equestria
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- legends-of-equestria
+If the actual problem was missing IA32 emulation support i would say its more of a problem of system architecture detection as steam (what `steam-run*` is primarily used for) is a 32bit application. If the bug that introduced the warning spew was fixed dropping the workaround is fine imo, if not we should probably parse `/proc/cmdline` if its a multi-arch fhsenv and emit an error if IA32 is disabled (which would still fails if its disabled in kernel build options, but the only other place to check is the kernel log which might require root permissions to check) or filter the warnings out as superfluous warnings are also really bad for debugging.
