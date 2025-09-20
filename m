@@ -1,19 +1,15 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.0.11 -> 0.0.12
-Date: Sat, 20 Sep 2025 12:52:30 +0000
-Message-ID: <444618.r3249034081@nixpkgs.nixlore.dev>
-In-Reply-To: <444618@nixpkgs.nixlore.dev>
-References: <444618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-panel-colorizer: 5.0.0 -> 5.0.1
+Date: Sat, 20 Sep 2025 12:53:40 +0000
+Message-ID: <444621.merged.1758372820@nixpkgs.nixlore.dev>
+In-Reply-To: <444621@nixpkgs.nixlore.dev>
+References: <444621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444618#pullrequestreview-3249034081
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444621
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM！
-
-Reviewed-by: lonerOrz <lonerOrz@users.noreply.github.com>
+Merged into master as 47a1390db3f9fbe3fb2a9f3df1b98c79e7db0a42.
