@@ -1,60 +1,59 @@
-From: "Defelo" <mail@defelo.de>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wofi-power-menu: 0.3.1 -> 0.3.2
-Date: Sat, 20 Sep 2025 00:32:19 +0000
-Message-ID: <444475.patch.359fad89d552@nixpkgs.nixlore.dev>
-In-Reply-To: <444475@nixpkgs.nixlore.dev>
-References: <444475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frugally-deep: 0.15.24-p0 -> 0.18.2-unstable-2025-06-16
+Date: Sat, 20 Sep 2025 00:32:53 +0000
+Message-ID: <444476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444475/commits/359fad89d552cf079a40e293d415e4df7b9ea4d9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444476
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/szaffarano/wofi-power-menu/releases/tag/v0.3.2
-Diff: https://github.com/szaffarano/wofi-power-menu/compare/v0.3.1...v0.3.2
-(cherry picked from commit a3b1f1c196168ac8ad334ba8d46bd282f50f8fea)
----
- pkgs/by-name/wo/wofi-power-menu/package.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+Required to unbreak frugally-deep after the recent CMake 4 bump.
 
-diff --git a/pkgs/by-name/wo/wofi-power-menu/package.nix b/pkgs/by-name/wo/wofi-power-menu/package.nix
-index a30b9e7bad72..e1188885c8ea 100644
---- a/pkgs/by-name/wo/wofi-power-menu/package.nix
-+++ b/pkgs/by-name/wo/wofi-power-menu/package.nix
-@@ -6,30 +6,22 @@
-   wofi,
-   versionCheckHook,
-   nix-update-script,
--  yq,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wofi-power-menu";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "szaffarano";
-     repo = "wofi-power-menu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3m4zTmjYn1WGdW5dY4tzYxOxdw0spwYxZFRhdBwWf2I=";
-+    hash = "sha256-EQHmi530ePlYRdjj/b+iF5edQFolZF0oVjSpyOE1Uk8=";
-   };
- 
--  postPatch = ''
--    tomlq -ti '.package.version = "0.3.1"' Cargo.toml
--  '';
--
--  cargoHash = "sha256-5txhSjCXlGqTmeG9EO1AUbt4syrTD62g4LtfO6nhAes=";
-+  cargoHash = "sha256-anArTkPkgYj7B2uKFRTN+aotLpdNSBdlkYERGJc0Xbo=";
- 
--  nativeBuildInputs = [
--    makeBinaryWrapper
--    yq # for `tomlq`
--  ];
-+  nativeBuildInputs = [ makeBinaryWrapper ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/wofi-power-menu \
+Bump required for CMake 4 compat. Upstream haven't tagged since supporting CMake 4.
+
+Diff: https://github.com/Dobiasd/frugally-deep/compare/v0.15.24-p0...30a4ce4c932ca810a5a77c4ab943a520bb1048fe
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444476
+base-commit: 1a6503fc1a72ecc85b224134cf8c3f3e3cf161ce
