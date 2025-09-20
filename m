@@ -1,17 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "xNefas" <xNefas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iw4x-launcher: update homepage
-Date: Sat, 20 Sep 2025 22:17:18 +0000
-Message-ID: <444617.r3249299852@nixpkgs.nixlore.dev>
-In-Reply-To: <444617@nixpkgs.nixlore.dev>
-References: <444617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantframe: 1.4.3 - 1.5.3
+Date: Sat, 20 Sep 2025 22:17:53 +0000
+Message-ID: <444782.c3315294587@nixpkgs.nixlore.dev>
+In-Reply-To: <444782@nixpkgs.nixlore.dev>
+References: <444782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444617#pullrequestreview-3249299852
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444782#issuecomment-3315294587
+X-GitHub-Login: xNefas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Looks like you accidentally formatted the maintainers list 😅
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Ah, my bad, how do I, well.. undo that, and just add myself as a maintainer?
