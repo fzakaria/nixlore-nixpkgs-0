@@ -1,29 +1,29 @@
 From: "Peter Lehmann" <xgwq@xnee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.django-handleref: init at 2.0.1
-Date: Sat, 20 Sep 2025 14:44:24 +0000
-Message-ID: <444659.patch.0b15b5d56e1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.django-inet: init at 1.1.1
+Date: Sat, 20 Sep 2025 14:44:25 +0000
+Message-ID: <444659.patch.41ed11d43db5@nixpkgs.nixlore.dev>
 In-Reply-To: <444659@nixpkgs.nixlore.dev>
 References: <444659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444659/commits/0b15b5d56e1f5a025b4615dcbb937c87256d5ff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444659/commits/41ed11d43db566e4ed4ee58c192d69b2817eac25
 X-GitHub-Login: peterablehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-handleref/default.nix              | 47 +++++++++++++++++++
+ .../python-modules/django-inet/default.nix    | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-handleref/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-inet/default.nix
 
-diff --git a/pkgs/development/python-modules/django-handleref/default.nix b/pkgs/development/python-modules/django-handleref/default.nix
+diff --git a/pkgs/development/python-modules/django-inet/default.nix b/pkgs/development/python-modules/django-inet/default.nix
 new file mode 100644
-index 000000000000..66724202059f
+index 000000000000..c750e012eacb
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-handleref/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/django-inet/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  python,
@@ -31,14 +31,13 @@ index 000000000000..66724202059f
 +}:
 +
 +python.pkgs.buildPythonPackage rec {
-+  pname = "django-handleref";
-+  version = "2.0.1";
++  pname = "django-inet";
++  version = "1.1.1";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    pname = "django_handleref";
-+    inherit version;
-+    hash = "sha256-iO72vkgqTet0jKCHZcjicX/PsvOaevNhuz5S5ZfvSh0=";
++    inherit pname version;
++    hash = "sha256-PflusfnOk2EiOREjQ01pUg13NmG/yteDWiuidv1L7D8=";
 +  };
 +
 +  build-system = [
@@ -51,36 +50,28 @@ index 000000000000..66724202059f
 +    --replace "poetry>=" "poetry-core>="
 +  '';
 +
-+  optional-dependencies = with python.pkgs; {
-+    docs = [
-+      markdown-include
-+      mkdocs
-+      pymdgen
-+    ];
-+  };
-+
 +  pythonImportsCheck = [
-+    "django_handleref"
++    "django_inet"
 +  ];
 +
 +  meta = {
-+    description = "Django object tracking";
-+    homepage = "https://pypi.org/project/django-handleref/";
++    description = "Django internet utilities";
++    homepage = "https://pypi.org/project/django-inet/";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ xgwq ];
-+    mainProgram = "django-handleref";
++    mainProgram = "django-inet";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d36330194611..19b078216211 100644
+index 19b078216211..e3597e280e8e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3943,6 +3943,8 @@ self: super: with self; {
+@@ -3961,6 +3961,8 @@ self: super: with self; {
  
-   django-guardian = callPackage ../development/python-modules/django-guardian { };
+   django-import-export = callPackage ../development/python-modules/django-import-export { };
  
-+  django-handleref = callPackage ../development/python-modules/django-handleref { };
++  django-inet = callPackage ../development/python-modules/django-inet { };
 +
-   django-haystack = callPackage ../development/python-modules/django-haystack { };
+   django-ipware = callPackage ../development/python-modules/django-ipware { };
  
-   django-hcaptcha = callPackage ../development/python-modules/django-hcaptcha { };
+   django-jinja = callPackage ../development/python-modules/django-jinja2 { };
