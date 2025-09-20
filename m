@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] mise: 2025.8.20 -> 2025.8.21
-Date: Sat, 20 Sep 2025 11:09:43 +0000
-Message-ID: <437516.c3314901234@nixpkgs.nixlore.dev>
-In-Reply-To: <437516@nixpkgs.nixlore.dev>
-References: <437516@nixpkgs.nixlore.dev>
+Subject: Re: nixos/environment.memoryAllocator.provider: Building with scudo is broken
+Date: Sat, 20 Sep 2025 14:32:11 +0000
+Message-ID: <437368.closed.1758378731@nixpkgs.nixlore.dev>
+In-Reply-To: <437368@nixpkgs.nixlore.dev>
+References: <437368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437516#issuecomment-3314901234
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437368
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-9da2aa59373beda8aadfbd81b12507acf482f292
+Closed.
