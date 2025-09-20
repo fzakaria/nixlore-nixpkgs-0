@@ -1,15 +1,15 @@
-From: "ludat" <ludat@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprsplit: 0.50.1 -> 0.51.0
-Date: Sat, 20 Sep 2025 02:53:21 +0000
-Message-ID: <442454.c3314443324@nixpkgs.nixlore.dev>
-In-Reply-To: <442454@nixpkgs.nixlore.dev>
-References: <442454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dart.objectbox_flutter_libs: mark as unfree, move to bluebubbles
+Date: Sat, 20 Sep 2025 04:21:57 +0000
+Message-ID: <442299.c3314534840@nixpkgs.nixlore.dev>
+In-Reply-To: <442299@nixpkgs.nixlore.dev>
+References: <442299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442454#issuecomment-3314443324
-X-GitHub-Login: ludat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442299#issuecomment-3314534840
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm I couldn't find it online but is there a way to ask the bot to rebase? I can't check since I don't have commit access but the conflicts are probably pretty simple
+@zacharyweiss requesting your review.
