@@ -1,15 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose: 2.39.1 -> 2.39.4
-Date: Sat, 20 Sep 2025 14:15:13 +0000
-Message-ID: <442734.c3314996643@nixpkgs.nixlore.dev>
-In-Reply-To: <442734@nixpkgs.nixlore.dev>
-References: <442734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/meilisearch: allow access to proc for memory limit
+Date: Sat, 20 Sep 2025 14:43:21 +0000
+Message-ID: <442565.r3249061601@nixpkgs.nixlore.dev>
+In-Reply-To: <442565@nixpkgs.nixlore.dev>
+References: <442565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442734#issuecomment-3314996643
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442565#pullrequestreview-3249061601
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/docker/compose/releases/tag/v2.39.4
+Approved.
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>
