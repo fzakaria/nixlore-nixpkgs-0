@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec: 1.6.11 -> 1.7.0
-Date: Sat, 20 Sep 2025 07:08:13 +0000
-Message-ID: <444412.c3314687149@nixpkgs.nixlore.dev>
-In-Reply-To: <444412@nixpkgs.nixlore.dev>
-References: <444412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava: 1.30.5 -> 1.30.6
+Date: Sat, 20 Sep 2025 07:10:36 +0000
+Message-ID: <444292.r3248766039@nixpkgs.nixlore.dev>
+In-Reply-To: <444292@nixpkgs.nixlore.dev>
+References: <444292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444412#issuecomment-3314687149
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444292#pullrequestreview-3248766039
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested on x86_64-linux and aarch64-darwin on top of #444175 and #444175.
 
-Command: `nixpkgs-review pr 444412`
-Commit: `2436bc8128f6f4d0a094572647230597daf45bf7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- crowdsec
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
