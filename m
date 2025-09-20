@@ -1,12 +1,12 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] forgejo: 12.0.3 -> 12.0.4
-Date: Sat, 20 Sep 2025 12:54:59 +0000
-Message-ID: <444624.patch.52d706c4b4dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] forgejo-lts: 11.0.5 -> 11.0.6
+Date: Sat, 20 Sep 2025 12:55:00 +0000
+Message-ID: <444624.patch.62310174dc80@nixpkgs.nixlore.dev>
 In-Reply-To: <444624@nixpkgs.nixlore.dev>
 References: <444624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444624/commits/52d706c4b4dd31ed9e4bae04fe3d078158c7881c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444624/commits/62310174dc8054399a2b6ba626e51173a5886f3d
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Contains 1 security fix.
 
-https://codeberg.org/forgejo/forgejo/releases/tag/v12.0.4
+https://codeberg.org/forgejo/forgejo/releases/tag/v11.0.6
 
-https://codeberg.org/forgejo/forgejo/src/commit/177c711b80576b19b14bbefae563763c66804738/release-notes-published/12.0.4.md
+https://codeberg.org/forgejo/forgejo/src/commit/177c711b80576b19b14bbefae563763c66804738/release-notes-published/11.0.6.md
 ---
- pkgs/by-name/fo/forgejo/package.nix | 4 ++--
+ pkgs/by-name/fo/forgejo/lts.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index 764186bdc75c..87ddff6892ee 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
+diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
+index 8572f2b421d5..86d29a924da5 100644
+--- a/pkgs/by-name/fo/forgejo/lts.nix
++++ b/pkgs/by-name/fo/forgejo/lts.nix
 @@ -1,6 +1,6 @@
  import ./generic.nix {
--  version = "12.0.3";
--  hash = "sha256-3uXGDX1uKxXehiMBG1cMIttJFRACIm3UE8U2OtUWjOQ=";
-+  version = "12.0.4";
-+  hash = "sha256-g6PNJYiGR7tUpurVL1gvGzJzDoMCLmkGiLLsSZfkbYQ=";
-   npmDepsHash = "sha256-V8FUoL9y36bagkg8Scttv/IzKg+MIIqp7witvT8bSWA=";
-   vendorHash = "sha256-GE3trnaWuAVSEfi11tZo5JXedWOYOMzcHQ3GFyISVTQ=";
-   lts = false;
+-  version = "11.0.5";
+-  hash = "sha256-r1PR2WfJUvt+5K9RQi+9+xJmhtpqP6cGzEk77DiZUlE=";
++  version = "11.0.6";
++  hash = "sha256-7rX0B1db0HbZa/em3hX+yzAi4rqsDysJPx3dIInGxpY=";
+   npmDepsHash = "sha256-1lY08jBTx3DRhoaup02076EL9n85y57WCsS/cNcM4aw=";
+   vendorHash = "sha256-Jh8u+iCBhYdKcLj4IzcKtJBnzvclvUeYbR/hjMN+cPs=";
+   lts = true;
