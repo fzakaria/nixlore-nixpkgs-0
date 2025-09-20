@@ -1,20 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `overrideAttrs` on result of `fetchFromGitHub` does not re-add fields
-Date: Sat, 20 Sep 2025 02:29:12 +0000
-Message-ID: <444503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mako: move homepage to github
+Date: Sat, 20 Sep 2025 02:29:16 +0000
+Message-ID: <444498.merged.1758335356@nixpkgs.nixlore.dev>
+In-Reply-To: <444498@nixpkgs.nixlore.dev>
+References: <444498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444503
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444498
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discovered with @djacu, using `overrideAttrs` on the derivation returned by `fetchFromGitHub` results in a derivation without the fields added after application of `fetcher` to `fetcherArgs`:
-
-https://github.com/NixOS/nixpkgs/blob/2a84f9e7f718561da131a517af035fd5cd6c10f3/pkgs/build-support/fetchgithub/default.nix#L159-L164
-
-One solution is to have both fetcher implementation accept variable arguments and pass through those which are not explicitly used; this would allow additional customization of the implementation, such as setting `meta` or `env`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/444503
+Merged into master as b2f882363905fa767236a551bec80be5390a1575.
