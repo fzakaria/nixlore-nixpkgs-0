@@ -1,15 +1,23 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightway: 0-unstable-2025-09-04 -> 0-unstable-2025-09-19
-Date: Sat, 20 Sep 2025 09:36:59 +0000
-Message-ID: <443524.c3314858028@nixpkgs.nixlore.dev>
-In-Reply-To: <443524@nixpkgs.nixlore.dev>
-References: <443524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] szurubooru: replace pillow-avif-plugin, pyheif, heif-image-plugin with pillow-heif via patch
+Date: Sat, 20 Sep 2025 11:29:54 +0000
+Message-ID: <443257.rc2365593723@nixpkgs.nixlore.dev>
+In-Reply-To: <443257.rc2364503556@nixpkgs.nixlore.dev>
+References: <443257@nixpkgs.nixlore.dev> <443257.rc2364503556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443524#issuecomment-3314858028
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443257#discussion_r2365593723
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @flokli, mind taking a look at this? 😄
+> diff --git a/pkgs/servers/web-apps/szurubooru/server.nix b/pkgs/servers/web-apps/szurubooru/server.nix
+> @@ -50,18 +46,20 @@ python.pkgs.buildPythonApplication {
+>  
+>    src = "${src}/server";
+>  
+> +  patches = [
+> +    ./001-server-pillow-heif.patch
+
+That's a fair point though it would be easy to retain the commit by pushing it to another branch in your repo.
