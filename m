@@ -1,27 +1,55 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tt-metal: 0.59.1 -> 0.62.2
-Date: Sat, 20 Sep 2025 19:38:37 +0000
-Message-ID: <444735.rc2365778281@nixpkgs.nixlore.dev>
-In-Reply-To: <444735.rc2365777170@nixpkgs.nixlore.dev>
-References: <444735@nixpkgs.nixlore.dev> <444735.rc2365777170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tomcat10: 10.1.44 -> 10.1.46
+Date: Sat, 20 Sep 2025 19:43:10 +0000
+Message-ID: <444733.c3315197276@nixpkgs.nixlore.dev>
+In-Reply-To: <444733@nixpkgs.nixlore.dev>
+References: <444733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444735#discussion_r2365778281
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444733#issuecomment-3315197276
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tt/tt-metal/sfpi.nix b/pkgs/by-name/tt/tt-metal/sfpi.nix
-> @@ -31,12 +32,12 @@ runCommand "sfpi-${version}"
-> [...]
-> +          url = "https://github.com/tenstorrent/sfpi/releases/download/v${version}/sfpi_${version}_aarch64.txz";
-> +          hash = "sha256-3DQrQewrKnbWNCBw3r7lkwylpKZnouLRG/QXcB6OhDU=";
->          };
->          x86_64-linux = fetchurl {
-> -          url = "https://github.com/tenstorrent/sfpi/releases/download/v${version}/sfpi-x86_64_Linux.txz";
-> -          hash = "sha256-hZvet4ErN1nNScjuU6YW7XEjvV9sR6xvb1IJjgMcXlg=";
-> +          url = "https://github.com/tenstorrent/sfpi/releases/download/v${version}/sfpi_${version}_x86_64.txz";
-> +          hash = lib.fakeHash;
+## `nixpkgs-review` result
 
-Fixed
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444733`
+Commit: [`fa908acf235a98d899b9434d357c0011258b79da`](https://github.com/NixOS/nixpkgs/commit/fa908acf235a98d899b9434d357c0011258b79da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa908acf235a98d899b9434d357c0011258b79da..pull/444733/head))
+Merge: [`b86b9f2d28db27090e6dab55f527de6413b81b7e`](https://github.com/NixOS/nixpkgs/commit/b86b9f2d28db27090e6dab55f527de6413b81b7e)
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/17884003977
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
