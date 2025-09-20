@@ -1,17 +1,21 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocprofiler-register: patch old glog cmake policy version
-Date: Sat, 20 Sep 2025 01:14:43 +0000
-Message-ID: <444473.r3247867305@nixpkgs.nixlore.dev>
-In-Reply-To: <444473@nixpkgs.nixlore.dev>
-References: <444473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplib: 0.19.0 -> 0.26.0
+Date: Sat, 20 Sep 2025 01:19:23 +0000
+Message-ID: <444229.c3314355820@nixpkgs.nixlore.dev>
+In-Reply-To: <444229@nixpkgs.nixlore.dev>
+References: <444229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444473#pullrequestreview-3247867305
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444229#issuecomment-3314355820
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Hi,
+> 
+> Can you change : `rev = "v${finalAttrs.version}";` -> `tag = "v${finalAttrs.version}";` ?
+> 
+> Best Regards
 
-Reviewed-by: GZGavinZhao <GZGavinZhao@users.noreply.github.com>
+No problem.
