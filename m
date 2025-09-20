@@ -1,40 +1,17 @@
-From: "Vuks69" <51289041+Vuks69@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kiro: add handling of vscode version to update script
-Date: Sat, 20 Sep 2025 21:16:32 +0000
-Message-ID: <444777.patch.9797411a824f@nixpkgs.nixlore.dev>
-In-Reply-To: <444777@nixpkgs.nixlore.dev>
-References: <444777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.oil-git-nvim: init at 2025-09-03
+Date: Sat, 20 Sep 2025 21:17:39 +0000
+Message-ID: <444712.r3249277082@nixpkgs.nixlore.dev>
+In-Reply-To: <444712@nixpkgs.nixlore.dev>
+References: <444712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444777/commits/9797411a824fd08a12f53dc0074acd5019bc5e5a
-X-GitHub-Login: Vuks69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444712#pullrequestreview-3249277082
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kiro/update.sh | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/ki/kiro/update.sh b/pkgs/by-name/ki/kiro/update.sh
-index 4da06c84be34..1f74336dd597 100755
---- a/pkgs/by-name/ki/kiro/update.sh
-+++ b/pkgs/by-name/ki/kiro/update.sh
-@@ -89,9 +89,17 @@ for platform in "${!platform_urls[@]}"; do
-     platform_hashes["$platform"]=$(nix hash convert --hash-algo sha256 "$(nix-prefetch-url "${platform_urls[$platform]}")")
- done
- 
-+# Extract vscode version from the Linux tar.gz archive using nix-prefetch-url
-+archive_path=$(nix-prefetch-url --print-path "${platform_urls["x86_64-linux"]}" | tail -1)
-+vscodeVersion=$(tar -Oxzf "$archive_path" "Kiro/resources/app/product.json" | jq -r '.vsCodeVersion')
-+if [[ -z "$vscodeVersion" || "$vscodeVersion" == "null" ]]; then
-+    error_exit "Could not extract vsCodeVersion from product.json"
-+fi
-+
- # Update package.nix and generate sources.json
- echo "Updating package.nix..."
- sed -i "s/version = \".*\"/version = \"$max_version\"/" "$PACKAGE_NIX"
-+sed -i "s/vscodeVersion = \".*\"/vscodeVersion = \"$vscodeVersion\"/" "$PACKAGE_NIX"
- 
- echo "Generating sources.json..."
- json_content="{}"
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
