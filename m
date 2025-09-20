@@ -1,54 +1,39 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: 0.11.10 -> 0.12.0
-Date: Sat, 20 Sep 2025 17:26:54 +0000
-Message-ID: <444711.patch.b06796902ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <444711@nixpkgs.nixlore.dev>
-References: <444711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cef-binary: 139.0.17 -> 140.1.14
+Date: Sat, 20 Sep 2025 17:27:13 +0000
+Message-ID: <444701.c3315125594@nixpkgs.nixlore.dev>
+In-Reply-To: <444701@nixpkgs.nixlore.dev>
+References: <444701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444711/commits/b06796902ebfcd7e8b068b75a8fcf7ef01dbd477
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444701#issuecomment-3315125594
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 929e8ba2353f..296b0599a497 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -117,13 +117,13 @@ in
- goBuild (finalAttrs: {
-   pname = "ollama";
-   # don't forget to invalidate all hashes each update
--  version = "0.11.10";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F5Us1w+QCnWK32noi8vfRwgMofHP9vGiRFfN2UAf1vw=";
-+    hash = "sha256-CRlrq2vFdk+YlxCSg6FNVg6YpAZ4PSMHeAaGwkx9QFw=";
-   };
- 
-   vendorHash = "sha256-SlaDsu001TUW+t9WRp7LqxUSQSGDF1Lqu9M1bgILoX4=";
-@@ -228,6 +228,15 @@ goBuild (finalAttrs: {
-     (allow iokit-open (iokit-user-client-class "AGXDeviceUserClient"))
-   '';
- 
-+  checkFlags =
-+    let
-+      # Skip tests that require network access
-+      skippedTests = [
-+        "TestPushHandler/unauthorized_push" # Writes to $HOME, se https://github.com/ollama/ollama/pull/12307#pullrequestreview-3249128660
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-+
-   passthru = {
-     tests = {
-       inherit ollama;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444701`
+Commit: [`32d3aba150fb3ff9a55b8c291fc1e01518b30ba7`](https://github.com/NixOS/nixpkgs/commit/32d3aba150fb3ff9a55b8c291fc1e01518b30ba7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32d3aba150fb3ff9a55b8c291fc1e01518b30ba7..pull/444701/head))
+Merge: [`dec52dea0b76b43d9a07edc677f78528679840f2`](https://github.com/NixOS/nixpkgs/commit/dec52dea0b76b43d9a07edc677f78528679840f2)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17882692967
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cef-binary
+- libcef
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cef-binary
+- libcef
