@@ -1,61 +1,51 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miriway: 25.02.1 -> 25.10
-Date: Sat, 20 Sep 2025 14:14:31 +0000
-Message-ID: <444649.patch.e575a9dcf1ea@nixpkgs.nixlore.dev>
-In-Reply-To: <444649@nixpkgs.nixlore.dev>
-References: <444649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: 2.17.1 -> 2.18.2
+Date: Sat, 20 Sep 2025 14:17:37 +0000
+Message-ID: <444647.c3314998020@nixpkgs.nixlore.dev>
+In-Reply-To: <444647@nixpkgs.nixlore.dev>
+References: <444647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444649/commits/e575a9dcf1eaf150245a545050e5071dba732dfd
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444647#issuecomment-3314998020
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miriway/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/miriway/package.nix b/pkgs/by-name/mi/miriway/package.nix
-index d99f1ca2ccaf..ac540d194537 100644
---- a/pkgs/by-name/mi/miriway/package.nix
-+++ b/pkgs/by-name/mi/miriway/package.nix
-@@ -5,23 +5,25 @@
-   gitUpdater,
-   nixosTests,
-   bash,
-+  boost,
-   cmake,
-   inotify-tools,
-   pkg-config,
-   mir,
-   libxkbcommon,
-   swaybg,
-+  wayland,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "miriway";
--  version = "25.02.1";
-+  version = "25.10";
- 
-   src = fetchFromGitHub {
-     owner = "Miriway";
-     repo = "Miriway";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+HHHF9dhVYMxugJZckAnQduuSBLAw5StbwRJF5Fz+rU=";
-+    hash = "sha256-VAYnIMspGKSeqg+9YG6WrmoeaNNg0uLE3Ht4jJZSLLk=";
-   };
- 
-   postPatch = ''
-@@ -41,8 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     bash
-+    boost
-     mir
-     libxkbcommon
-+    wayland # wayland-server.pc, for mirwayland.pc
-   ];
- 
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444647`
+Commit: [`4d0fe82cbb34bf5346a82073f39dfe2f07ba0e07`](https://github.com/NixOS/nixpkgs/commit/4d0fe82cbb34bf5346a82073f39dfe2f07ba0e07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d0fe82cbb34bf5346a82073f39dfe2f07ba0e07..pull/444647/head))
+Merge: [`2d4078bd367c3e6a3bef2ae271e9cb13a64927f8`](https://github.com/NixOS/nixpkgs/commit/2d4078bd367c3e6a3bef2ae271e9cb13a64927f8)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17880849579
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-cloud-sql-proxy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-cloud-sql-proxy
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- google-cloud-sql-proxy
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- google-cloud-sql-proxy
