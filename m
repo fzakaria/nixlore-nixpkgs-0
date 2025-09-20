@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Sat, 20 Sep 2025 18:35:31 +0000
-Message-ID: <444721.c3315162172@nixpkgs.nixlore.dev>
-In-Reply-To: <444721@nixpkgs.nixlore.dev>
-References: <444721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 3.1.1 -> 3.1.6
+Date: Sat, 20 Sep 2025 18:35:40 +0000
+Message-ID: <444726.c3315162233@nixpkgs.nixlore.dev>
+In-Reply-To: <444726@nixpkgs.nixlore.dev>
+References: <444726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3315162172
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444726#issuecomment-3315162233
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Qt will be a tight squeeze as usual, 6.10 is now scheduled for 2025-10-07, with further delays possible, and Plasma 6.5 will be end of October, though I don't expect that one to be a problem.
+https://github.com/user-attachments/assets/309c5a23-3a55-47ea-a166-0db749923349
+https://github.com/user-attachments/assets/8ced7dc4-f65d-4fb2-9b0a-26ee63467f8c
+tested locally
