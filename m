@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixf-diagnose: 0.1.3 -> 0.1.4
-Date: Sat, 20 Sep 2025 16:23:23 +0000
-Message-ID: <444683.merged.1758385403@nixpkgs.nixlore.dev>
-In-Reply-To: <444683@nixpkgs.nixlore.dev>
-References: <444683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frugally-deep: revert bump&backport CMake 4 compat, rocmPackages.miopen: add regression test
+Date: Sat, 20 Sep 2025 16:23:40 +0000
+Message-ID: <444645.rc2365702818@nixpkgs.nixlore.dev>
+In-Reply-To: <444645.rc2365646491@nixpkgs.nixlore.dev>
+References: <444645@nixpkgs.nixlore.dev> <444645.rc2365646491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444683
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444645#discussion_r2365702818
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9558f59f5ec6361bcf0417590adab901474141d5.
+> diff --git a/pkgs/development/rocm-modules/6/miopen/test-frugally-deep-model-loading.nix b/pkgs/development/rocm-modules/6/miopen/test-frugally-deep-model-loading.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +    $CXX -std=c++20 \
+> +        -I${lib.getDev eigen}/include/eigen3 \
+> +        -I${lib.getDev functionalplus}/include \
+> +        -I${lib.getDev frugally-deep}/include \
+> +        -I${lib.getDev nlohmann_json}/include \
+> +        ${./test-frugally-deep-model-loading.cpp} \
+> +        -o test_models
+
+Ah.
