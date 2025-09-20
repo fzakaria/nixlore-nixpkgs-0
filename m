@@ -1,74 +1,2792 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] aspell: Move to by-name, refactor, add withDicts helper
-Date: Sat, 20 Sep 2025 19:53:48 +0000
-Message-ID: <444755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] aspell: Move to by-name
+Date: Sat, 20 Sep 2025 19:53:49 +0000
+Message-ID: <444755.patch.bea6c6768d7a@nixpkgs.nixlore.dev>
+In-Reply-To: <444755@nixpkgs.nixlore.dev>
+References: <444755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444755/commits/bea6c6768d7a616e072efacb8d67754a3f1f471b
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-While aspell mostly isn't used much anymore, I do think it's good to just do a bit of janitorial work. And it is in the closure of a decent amount of packages.
-
-1. Move to by-name
-2. fetchurl -> fetchzip (so I could debug the patch)
-3. Make the clang patch actually apply to the repo so it can live in `patches [ ]`
-4. rec -> finalAttrs
-5. Remove "mirror" URI cause it is not recommended to be used anymore
-6. Add `strictDeps`
-7. `configureFlagsArray=(` -> `configureFlags`
-8. `runCommand` -> `testers.runCommand`
-9. Add `mainProgram`
-10. Fill out the licenses more completely
-11. Add myself to maintainers
-12. Add `bash` to `buildInputs` so that the other executables shebangs get patched (required with `strictDeps`)
-13. Add `aspell.withDicts` helper to bring more in-line with `hunspell` and `nuspell`
-14. Add passthru test for testing the helper
-15. Deprecate `pkgs.aspellwithDicts`
-16. Deprecate `searchNixProfiles`
-    - Unsure how to do this properly. Luckily since other packages use `aspell.withDicts` aspell won't have to be rebuilt. This removes global state essentially. Could also just remove this commit.
-18. Remove uses of `aspellWithDicts` in Nixpkgs
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/as/aspell/aspell-with-dicts.nix  |   38 +
+ pkgs/by-name/as/aspell/clang.patch            |   18 +
+ .../aspell/data-dirs-from-nix-profiles.patch  |   38 +
+ pkgs/by-name/as/aspell/dictionaries.nix       | 1146 +++++++++++++++++
+ pkgs/by-name/as/aspell/package.nix            |   98 ++
+ .../libraries/aspell/aspell-with-dicts.nix    |   38 -
+ pkgs/development/libraries/aspell/clang.patch |   18 -
+ .../aspell/data-dirs-from-nix-profiles.patch  |   38 -
+ pkgs/development/libraries/aspell/default.nix |   98 --
+ .../libraries/aspell/dictionaries.nix         | 1146 -----------------
+ pkgs/top-level/all-packages.nix               |    6 +-
+ 11 files changed, 1340 insertions(+), 1342 deletions(-)
+ create mode 100644 pkgs/by-name/as/aspell/aspell-with-dicts.nix
+ create mode 100644 pkgs/by-name/as/aspell/clang.patch
+ create mode 100644 pkgs/by-name/as/aspell/data-dirs-from-nix-profiles.patch
+ create mode 100644 pkgs/by-name/as/aspell/dictionaries.nix
+ create mode 100644 pkgs/by-name/as/aspell/package.nix
+ delete mode 100644 pkgs/development/libraries/aspell/aspell-with-dicts.nix
+ delete mode 100644 pkgs/development/libraries/aspell/clang.patch
+ delete mode 100644 pkgs/development/libraries/aspell/data-dirs-from-nix-profiles.patch
+ delete mode 100644 pkgs/development/libraries/aspell/default.nix
+ delete mode 100644 pkgs/development/libraries/aspell/dictionaries.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444755
-base-commit: 30585bb380929394fa6407bfbde08fccc46cfe9b
+diff --git a/pkgs/by-name/as/aspell/aspell-with-dicts.nix b/pkgs/by-name/as/aspell/aspell-with-dicts.nix
+new file mode 100644
+index 000000000000..a66e86bf77f9
+--- /dev/null
++++ b/pkgs/by-name/as/aspell/aspell-with-dicts.nix
+@@ -0,0 +1,38 @@
++# Create a derivation that contains aspell and selected dictionaries.
++# Composition is done using `pkgs.buildEnv`.
++# Beware of that `ASPELL_CONF` used by this derivation is not always
++# respected by libaspell (#28815) and in some cases, when used as
++# dependency by another derivation, the passed dictionaries will be
++# missing. However, invoking aspell directly should be fine.
++
++{
++  aspell,
++  aspellDicts,
++  makeWrapper,
++  buildEnv,
++}:
++
++f:
++
++let
++  # Dictionaries we want
++  dicts = f aspellDicts;
++
++in
++buildEnv {
++  name = "aspell-env";
++  nativeBuildInputs = [ makeWrapper ];
++  paths = [ aspell ] ++ dicts;
++  postBuild = ''
++    # Construct wrappers in /bin
++    unlink "$out/bin"
++    mkdir -p "$out/bin"
++    pushd "${aspell}/bin"
++    for prg in *; do
++      if [ -f "$prg" ]; then
++        makeWrapper "${aspell}/bin/$prg" "$out/bin/$prg" --set ASPELL_CONF "dict-dir $out/lib/aspell"
++      fi
++    done
++    popd
++  '';
++}
+diff --git a/pkgs/by-name/as/aspell/clang.patch b/pkgs/by-name/as/aspell/clang.patch
+new file mode 100644
+index 000000000000..c4cfa426588c
+--- /dev/null
++++ b/pkgs/by-name/as/aspell/clang.patch
+@@ -0,0 +1,18 @@
++--- interfaces/cc/aspell.h	2013-10-13 20:29:33.000000000 +0200
+++++ interfaces/cc/aspell.h	2013-10-13 20:30:01.000000000 +0200
++@@ -237,6 +237,7 @@
++ /******************************** errors ********************************/
++ 
++ 
+++#ifndef __cplusplus
++ extern const struct AspellErrorInfo * const aerror_other;
++ extern const struct AspellErrorInfo * const aerror_operation_not_supported;
++ extern const struct AspellErrorInfo * const   aerror_cant_copy;
++@@ -322,6 +323,7 @@
++ extern const struct AspellErrorInfo * const   aerror_bad_magic;
++ extern const struct AspellErrorInfo * const aerror_expression;
++ extern const struct AspellErrorInfo * const   aerror_invalid_expression;
+++#endif
++ 
++ 
++ /******************************* speller *******************************/
+diff --git a/pkgs/by-name/as/aspell/data-dirs-from-nix-profiles.patch b/pkgs/by-name/as/aspell/data-dirs-from-nix-profiles.patch
+new file mode 100644
+index 000000000000..c19827ba93e4
+--- /dev/null
++++ b/pkgs/by-name/as/aspell/data-dirs-from-nix-profiles.patch
+@@ -0,0 +1,38 @@
++diff --git a/common/info.cpp b/common/info.cpp
++index 8291cc7..6216326 100644
++--- a/common/info.cpp
+++++ b/common/info.cpp
++@@ -36,6 +36,7 @@
++ #include "strtonum.hpp"
++ #include "lock.hpp"
++ #include "string_map.hpp"
+++#include "file_util.hpp"
++ 
++ #include "gettext.h"
++ 
++@@ -495,6 +496,25 @@ namespace acommon {
++     lst.clear();
++     lst.add(config->retrieve("data-dir"));
++     lst.add(config->retrieve("dict-dir"));
+++    if (config->lookup("data-dir") == NULL && config->lookup("dict-dir") == NULL) {
+++        const char* cprofiles = getenv("NIX_PROFILES");
+++        if (cprofiles != NULL) {
+++            char* profiles = strdup(cprofiles);
+++            char* profile = profiles;
+++            char* end = profile;
+++            while (*end != '\0') {
+++                if (*end == ' ') {
+++                    *end = '\0';
+++                    lst.add(add_possible_dir(profile, "lib/aspell"));
+++                    profile = ++end;
+++                } else {
+++                    ++end;
+++                }
+++            }
+++            lst.add(add_possible_dir(profile, "lib/aspell"));
+++            free(profiles);
+++        }
+++    }
++   }
++ 
++   DictExt::DictExt(ModuleInfo * m, const char * e)
+diff --git a/pkgs/by-name/as/aspell/dictionaries.nix b/pkgs/by-name/as/aspell/dictionaries.nix
+new file mode 100644
+index 000000000000..a6dcfb87acc5
+--- /dev/null
++++ b/pkgs/by-name/as/aspell/dictionaries.nix
+@@ -0,0 +1,1146 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  aspell,
++  which,
++  writeScript,
++}:
++
++/*
++  HOWTO:
++
++  * Add some of these to your profile or systemPackages.
++
++    ~~~~
++    environment.systemPackages = [
++      aspell
++      aspellDicts.en
++      aspellDicts.en-computers
++      aspellDicts.en-science
++    ];
++    ~~~~
++
++  * Rebuild and switch to the new profile.
++  * Add something like
++
++    ~~~~
++    master en_US
++    extra-dicts en-computers.rws
++    add-extra-dicts en_US-science.rws
++    ~~~~
++
++    to `/etc/aspell.conf` or `~/.aspell.conf`.
++  * Check that `aspell -a` starts without errors.
++  * (optional) Check your config with `aspell dump config | grep -vE '^(#|$)'`.
++  * Enjoy.
++*/
++
++let
++
++  /*
++    Function to compile an Aspell dictionary.  Fortunately, they all
++    build in the exact same way.
++  */
++  buildDict =
++    { shortName, fullName, ... }@args:
++
++    stdenv.mkDerivation (
++      {
++        pname = "aspell-dict-${shortName}";
++
++        strictDeps = true;
++
++        nativeBuildInputs = [
++          aspell
++          which
++        ];
++
++        dontAddPrefix = true;
++
++        configurePlatforms = [ ];
++
++        preBuild = "makeFlagsArray=(dictdir=$out/lib/aspell datadir=$out/lib/aspell)";
++
++        meta = {
++          description = "Aspell dictionary for ${fullName}";
++          platforms = lib.platforms.all;
++        }
++        // (args.meta or { });
++      }
++      // removeAttrs args [ "meta" ]
++    );
++
++  buildOfficialDict =
++    {
++      language,
++      version,
++      filename,
++      fullName,
++      sha256,
++      ...
++    }@args:
++    let
++      buildArgs = {
++        shortName = "${language}";
++
++        src = fetchurl {
++          url = "mirror://gnu/aspell/dict/${language}/${filename}-${language}-${version}.tar.bz2";
++          inherit sha256;
++        };
++
++        /*
++          Remove any instances of u-deva.cmap and u-deva.cset since
++          they are included in the main aspell package and can
++          cause conflicts otherwise.
++        */
++        postInstall = ''
++          rm -f $out/lib/aspell/u-deva.{cmap,cset}
++        '';
++
++        passthru.updateScript = writeScript "update-aspellDict-${language}" ''
++          #!/usr/bin/env nix-shell
++          #!nix-shell -i bash -p nix curl gnused common-updater-scripts
++          set -eu -o pipefail
++
++          # List tarballs in the dictionary's subdirectory via HTTPS and
++          # the simple list method of Apache's mod_autoindex.
++          #
++          # Catalan dictionary has an exception where an earlier version
++          # compares as newer because the versioning scheme has changed.
++          versions=$(
++              echo '[';
++              curl -s 'https://ftp.gnu.org/gnu/aspell/dict/${language}/?F=0' | \
++                  sed -r 's/.* href="${filename}-${language}-([A-Za-z0-9_+.-]+)\.tar\.bz2".*/"\1"/;t;d' | \
++                  if [ '${language}' = "ca" ]; then grep -v 20040130-1; else cat; fi; \
++              echo ']')
++
++          # Sort versions in descending order using Nix's and take the first as the latest.
++          sortVersions="(with builtins; head (sort (a: b: compareVersions a b > 0) $versions))"
++          # nix-instantiate outputs Nix strings (with quotes), so remove them to get
++          # a result similar to `nix eval --raw`.
++          latestVersion=$(nix-instantiate --eval --expr "$sortVersions" | tr -d '"')
++
++          update-source-version aspellDicts.${language} "$latestVersion"
++        '';
++
++        meta = {
++          homepage = "http://ftp.gnu.org/gnu/aspell/dict/0index.html";
++        }
++        // (args.meta or { });
++
++      }
++      //
++        lib.optionalAttrs
++          (lib.elem language [
++            "is"
++            "nb"
++          ])
++          {
++            # These have Windows-1251 encoded non-ASCII characters,
++            # so need some special handling.
++            unpackPhase = ''
++              runHook preUnpack
++
++              tar -xf $src --strip-components=1 || true
++
++              runHook postUnpack
++            '';
++
++            postPatch = lib.getAttr language {
++              is = ''
++                cp icelandic.alias íslenska.alias
++                sed -i 's/ .slenska\.alias/ íslenska.alias/g' Makefile.pre
++              '';
++              nb = ''
++                cp bokmal.alias bokmål.alias
++                sed -i 's/ bokm.l\.alias/ bokmål.alias/g' Makefile.pre
++              '';
++            };
++          }
++      // removeAttrs args [
++        "language"
++        "filename"
++        "sha256"
++        "meta"
++      ];
++    in
++    buildDict buildArgs;
++
++  # Function to compile txt dict files into Aspell dictionaries.
++  buildTxtDict =
++    {
++      langInputs ? [ ],
++      ...
++    }@args:
++    buildDict (
++      {
++        propagatedUserEnvPackages = langInputs;
++
++        preBuild = ''
++          # Aspell can't handle multiple data-dirs
++          # Copy everything we might possibly need
++          ${lib.concatMapStringsSep "\n" (p: ''
++            cp -a ${p}/lib/aspell/* .
++          '') ([ aspell ] ++ langInputs)}
++          export ASPELL_CONF="data-dir $(pwd)"
++
++          aspell-create() {
++            target=$1
++            shift
++            echo building $target
++            aspell create "$@" master ./$target.rws
++          }
++
++          words-only() {
++            awk -F'\t' '{print $1}' | sort | uniq
++          }
++
++          # drop comments
++          aspell-affix() {
++            words-only \
++              | grep -a -v '#' \
++              | aspell-create "$@"
++          }
++
++          # Hack: drop comments and words with affixes
++          aspell-plain() {
++            words-only \
++              | grep -a -v '#' \
++              | grep -a -v '/' \
++              | aspell-create "$@"
++          }
++
++          aspell-install() {
++            install -d $out/lib/aspell
++            for a in "$@"; do
++              echo installing $a
++              install -t $out/lib/aspell $a.rws
++            done
++          }
++        '';
++
++        dontUnpack = true;
++      }
++      // args
++    );
++
++in
++rec {
++
++  ### Languages
++
++  af = buildOfficialDict {
++    language = "af";
++    version = "0.50-0";
++    fullName = "Afrikaans";
++    filename = "aspell";
++    sha256 = "00p6k2ndi0gzfr5fkbvx4hkcpj223pidjvmxg0r384arrap00q4x";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  am = buildOfficialDict {
++    language = "am";
++    version = "0.03-1";
++    fullName = "Amharic";
++    filename = "aspell6";
++    sha256 = "11ylp7gjq94wfacyawvp391lsq26rl1b84f268rjn7l7z0hxs9xz";
++    meta.license = lib.licenses.publicDomain;
++  };
++
++  ar = buildOfficialDict {
++    language = "ar";
++    version = "1.2-0";
++    fullName = "Arabic";
++    filename = "aspell6";
++    sha256 = "1avw40bp8yi5bnkq64ihm2rldgw34lk89yz281q9bmndh95a47h4";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  ast = buildOfficialDict {
++    language = "ast";
++    version = "0.01";
++    fullName = "Asturian";
++    filename = "aspell6";
++    sha256 = "14hg85mxcyvdigf96yvslk7f3v9ngdsxn85qpgwkg31k3k83xwj3";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  az = buildOfficialDict {
++    language = "az";
++    version = "0.02-0";
++    fullName = "Azerbaijani";
++    filename = "aspell6";
++    sha256 = "1hs4h1jscpxf9f9iyk6mvjqsnhkf0yslkbjhjkasqqcx8pn7cc86";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  be = buildOfficialDict {
++    language = "be";
++    version = "0.01";
++    fullName = "Belarusian";
++    filename = "aspell5";
++    sha256 = "1svls9p7rsfi3hs0afh0cssj006qb4v1ik2yzqgj8hm10c6as2sm";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  bg = buildOfficialDict {
++    language = "bg";
++    version = "4.1-0";
++    fullName = "Bulgarian";
++    filename = "aspell6";
++    sha256 = "1alacmgpfk0yrgq83y23d16fhav1bxmb98kg8d2a5r9bvh2h0mvl";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  bn = buildOfficialDict {
++    language = "bn";
++    version = "0.01.1-1";
++    fullName = "Bengali";
++    filename = "aspell6";
++    sha256 = "1nc02jd67iggirwxnhdvlvaqm0xfyks35c4psszzj3dhzv29qgxh";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  br = buildOfficialDict {
++    language = "br";
++    version = "0.50-2";
++    fullName = "Breton";
++    filename = "aspell";
++    sha256 = "0fradnm8424bkq9a9zhpl2132dk7y95xmw45sy1c0lx6rinjl4n2";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  ca = buildOfficialDict {
++    language = "ca";
++    version = "2.1.5-1";
++    fullName = "Catalan";
++    filename = "aspell6";
++    sha256 = "1fb5y5kgvk25nlsfvc8cai978hg66x3pbp9py56pldc7vxzf9npb";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  cs = buildOfficialDict {
++    language = "cs";
++    version = "20040614-1";
++    fullName = "Czech";
++    filename = "aspell6";
++    sha256 = "0rihj4hsw96pd9casvmpvw3r8040pfa28p1h73x4vyn20zwr3h01";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  csb = buildOfficialDict {
++    language = "csb";
++    version = "0.02-0";
++    fullName = "Kashubian";
++    filename = "aspell6";
++    sha256 = "1612ypkm684wjvc7n081i87mlrrzif9simc7kyn177hfsl3ssrn1";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  cy = buildOfficialDict {
++    language = "cy";
++    version = "0.50-3";
++    fullName = "Welsh";
++    filename = "aspell";
++    sha256 = "15vq601lzz1gi311xym4bv9lv1k21xcfn50jmzamw7h6f36rsffm";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  da = buildOfficialDict {
++    language = "da";
++    version = "1.4.42-1";
++    fullName = "Danish";
++    filename = "aspell5";
++    sha256 = "1hfkmiyhgrx5lgrb2mffjbdn1hivrm73wcg7x0iid74p2yb0fjpp";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  de = buildOfficialDict {
++    language = "de";
++    version = "20161207-7-0";
++    fullName = "German";
++    filename = "aspell6";
++    sha256 = "0wamclvp66xfmv5wff96v6gdlnfv4y8lx3f8wvxyzm5imwgms4n2";
++    meta.license = lib.licenses.gpl2Plus;
++  };
++
++  de-alt = buildOfficialDict {
++    language = "de-alt";
++    version = "2.1-1";
++    fullName = "German - Old Spelling";
++    filename = "aspell6";
++    sha256 = "0wwc2l29svv3fv041fh6vfa5m3hi9q9pkbxibzq1ysrsfin3rl9n";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  el = buildOfficialDict {
++    language = "el";
++    version = "0.08-0";
++    fullName = "Greek";
++    filename = "aspell6";
++    sha256 = "1ljcc30zg2v2h3w5h5jr5im41mw8jbsgvvhdd2cii2yzi8d0zxja";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  en = buildOfficialDict {
++    language = "en";
++    version = "2020.12.07-0";
++    fullName = "English";
++    filename = "aspell6";
++    sha256 = "1cwzqkm8gr1w51rpckwlvb43sb0b5nbwy7s8ns5vi250515773sc";
++    # some parts are under a custom free license others are just stated to be"public domain"
++    # see the Copyright file in the source for further information
++    meta.license = with lib.licenses; [
++      free
++      publicDomain
++      bsdOriginalUC
++    ];
++  };
++
++  eo = buildOfficialDict {
++    language = "eo";
++    version = "2.1.20000225a-2";
++    fullName = "Esperanto";
++    filename = "aspell6";
++    sha256 = "09vf0mbiicbmyb4bwb7v7lgpabnylg0wy7m3hlhl5rjdda6x3lj1";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  es = buildOfficialDict {
++    language = "es";
++    version = "1.11-2";
++    fullName = "Spanish";
++    filename = "aspell6";
++    sha256 = "1k5g328ac1hdpp6fsg57d8md6i0aqcwlszp3gbmp5706wyhpydmd";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  et = buildOfficialDict {
++    language = "et";
++    version = "0.1.21-1";
++    fullName = "Estonian";
++    filename = "aspell6";
++    sha256 = "0jdjfa2fskirhnb70fy86xryp9r6gkl729ib8qcjmsma7nm5gs5i";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  fa = buildOfficialDict {
++    language = "fa";
++    version = "0.11-0";
++    fullName = "Persian";
++    filename = "aspell6";
++    sha256 = "0nz1ybwv56q7nl9ip12hfmdch1vyyq2j55bkjcns13lshzm2cba8";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  fi = buildOfficialDict {
++    language = "fi";
++    version = "0.7-0";
++    fullName = "Finnish";
++    filename = "aspell6";
++    sha256 = "07d5s08ba4dd89cmwy9icc01i6fjdykxlb9ravmhdrhi8mxz1mzq";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  fo = buildOfficialDict {
++    language = "fo";
++    version = "0.2.16-1";
++    fullName = "Faroese";
++    filename = "aspell5";
++    sha256 = "022yz5lll20xrzizcyb7wksm3fgwklnvgnir5la5qkxv770dvq7p";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  fr = buildOfficialDict {
++    language = "fr";
++    version = "0.50-3";
++    fullName = "French";
++    filename = "aspell";
++    sha256 = "14ffy9mn5jqqpp437kannc3559bfdrpk7r36ljkzjalxa53i0hpr";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  fy = buildOfficialDict {
++    language = "fy";
++    version = "0.12-0";
++    fullName = "Frisian";
++    filename = "aspell6";
++    sha256 = "1almi6n4ni91d0rzrk8ig0473m9ypbwqmg56hchz76j51slwyirl";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  ga = buildOfficialDict {
++    language = "ga";
++    version = "4.5-0";
++    fullName = "Irish";
++    filename = "aspell5";
++    sha256 = "0y869mmvfb3bzadfgajwa2rfb0xfhi6m9ydwgxkb9v2claydnps5";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  gd = buildOfficialDict {
++    language = "gd";
++    version = "0.1.1-1";
++    fullName = "Scottish Gaelic";
++    filename = "aspell5";
++    sha256 = "0a89irv5d65j5m9sb0k36851x5rs0wij12gb2m6hv2nsfn5a05p3";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  gl = buildOfficialDict {
++    language = "gl";
++    version = "0.5a-2";
++    fullName = "Galician";
++    filename = "aspell6";
++    sha256 = "12pwghmy18fcdvf9hvhb4q6shi339hb1kwxpkz0bhw0yjxjwzkdk";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  grc = buildOfficialDict {
++    language = "grc";
++    version = "0.02-0";
++    fullName = "Ancient Greek";
++    filename = "aspell6";
++    sha256 = "1zxr8958v37v260fkqd4pg37ns5h5kyqm54hn1hg70wq5cz8h512";
++    meta.license = lib.licenses.gpl3Only;
++  };
++
++  gu = buildOfficialDict {
++    language = "gu";
++    version = "0.03-0";
++    fullName = "Gujarati";
++    filename = "aspell6";
++    sha256 = "04c38jnl74lpj2jhjz4zpqbs2623vwc71m6wc5h4b1karid14b23";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  gv = buildOfficialDict {
++    language = "gv";
++    version = "0.50-0";
++    fullName = "Manx Gaelic";
++    filename = "aspell";
++    sha256 = "1rknf4yaw9s29c77sdzg98nhnmjwpicdb69igmz1n768npz2drmv";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  he = buildOfficialDict {
++    language = "he";
++    version = "1.0-0";
++    fullName = "Hebrew";
++    filename = "aspell6";
++    sha256 = "13bhbghx5b8g0119g3wxd4n8mlf707y41vlf59irxjj0kynankfn";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  hi = buildOfficialDict {
++    language = "hi";
++    version = "0.02-0";
++    fullName = "Hindi";
++    filename = "aspell6";
++    sha256 = "0drs374qz4419zx1lf2k281ydxf2750jk5ailafj1x0ncz27h1ys";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  hil = buildOfficialDict {
++    language = "hil";
++    version = "0.11-0";
++    fullName = "Hiligaynon";
++    filename = "aspell5";
++    sha256 = "1s482fsfhzic9qa80al4418q3ni3gfn2bkwkd2y46ydrs17kf2jp";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  hr = buildOfficialDict {
++    language = "hr";
++    version = "0.51-0";
++    fullName = "Croatian";
++    filename = "aspell";
++    sha256 = "09aafyf1vqhaxvcf3jfzf365k394b5pf0iivsr2ix5npah1h7i1a";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  hsb = buildOfficialDict {
++    language = "hsb";
++    version = "0.02-0";
++    fullName = "Upper Sorbian";
++    filename = "aspell6";
++    sha256 = "0bi2vhz7n1vmg43wbbh935pmzihv80iyz9z65j94lxf753j2m7wd";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  hu = buildOfficialDict {
++    language = "hu";
++    version = "0.99.4.2-0";
++    fullName = "Hungarian";
++    filename = "aspell6";
++    sha256 = "1d9nybip2k1dz69zly3iv0npbi3yxgfznh1py364nxzrbjsafd9k";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  hus = buildOfficialDict {
++    language = "hus";
++    version = "0.03-1";
++    fullName = "Huastec";
++    filename = "aspell6";
++    sha256 = "09glipfpkz9xch17z11zw1yn2z7jx1f2svfmjn9l6wm1s5qz6a3d";
++    meta.license = lib.licenses.gpl3Only;
++  };
++
++  hy = buildOfficialDict {
++    language = "hy";
++    version = "0.10.0-0";
++    fullName = "Armenian";
++    filename = "aspell6";
++    sha256 = "1w5wq8lfl2xp1nid30b1j5qmya4vjyidq0vpr4y3gf53jc08vsid";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  ia = buildOfficialDict {
++    language = "ia";
++    version = "0.50-1";
++    fullName = "Interlingua";
++    filename = "aspell";
++    sha256 = "0bqcpgsa72pga24fv4fkw38b4qqdvqsw97jvzvw7q03dc1cwp5sp";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  id = buildOfficialDict {
++    language = "id";
++    version = "1.2-0";
++    fullName = "Indonesian";
++    filename = "aspell5";
++    sha256 = "023knfg0q03f7y5w6xnwa1kspnrcvcnky8xvdms93n2850414faj";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  is = buildOfficialDict {
++    language = "is";
++    version = "0.51.1-0";
++    fullName = "Icelandic";
++    filename = "aspell";
++    sha256 = "1mp3248lhbr13cj7iq9zs7h5ix0dcwlprp5cwrkcwafrv8lvsd9h";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  it = buildOfficialDict {
++    language = "it";
++    version = "2.2_20050523-0";
++    fullName = "Italian";
++    filename = "aspell6";
++    sha256 = "1gdf7bc1a0kmxsmphdqq8pl01h667mjsj6hihy6kqy14k5qdq69v";
++    meta.license = lib.licenses.gpl2Plus;
++  };
++
++  kn = buildOfficialDict {
++    language = "kn";
++    version = "0.01-1";
++    fullName = "Kannada";
++    filename = "aspell6";
++    sha256 = "10sk0wx4x4ds1403kf9dqxv9yjvh06w8qqf4agx57y0jlws0n0fb";
++    meta.license = lib.licenses.gpl3Only;
++  };
++
++  ku = buildOfficialDict {
++    language = "ku";
++    version = "0.20-1";
++    fullName = "Kurdi";
++    filename = "aspell5";
++    sha256 = "09va98krfbgdaxl101nmd85j3ysqgg88qgfcl42c07crii0pd3wn";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  ky = buildOfficialDict {
++    language = "ky";
++    version = "0.01-0";
++    fullName = "Kirghiz";
++    filename = "aspell6";
++    sha256 = "0kzv2syjnnn6pnwx0d578n46hg2l0j62977al47y6wabnhjjy3z1";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  la = buildOfficialDict {
++    language = "la";
++    version = "20020503-0";
++    fullName = "Latin";
++    filename = "aspell6";
++    sha256 = "1199inwi16dznzl087v4skn66fl7h555hi2palx6s1f3s54b11nl";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  lt = buildOfficialDict {
++    language = "lt";
++    version = "1.2.1-0";
++    fullName = "Lithuanian";
++    filename = "aspell6";
++    sha256 = "1asjck911l96q26zj36lmz0jp4b6pivvrf3h38zgc8lc85p3pxgn";
++    meta.license = lib.licenses.bsd3;
++  };
++
++  lv = buildOfficialDict {
++    language = "lv";
++    version = "0.5.5-1";
++    fullName = "Latvian";
++    filename = "aspell6";
++    sha256 = "12pvs584a6437ijndggdqpp5s7d0w607cimpkxsjwasnx83f4c1w";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  mg = buildOfficialDict {
++    language = "mg";
++    version = "0.03-0";
++    fullName = "Malagasy";
++    filename = "aspell5";
++    sha256 = "0hdhbk9b5immjp8l5h4cy82gwgsqzcqbb0qsf7syw333w4rgi0ji";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  mi = buildOfficialDict {
++    language = "mi";
++    version = "0.50-0";
++    fullName = "Maori";
++    filename = "aspell";
++    sha256 = "12bxplpd348yx8d2q8qvahi9dlp7qf28qmanzhziwc7np8rixvmy";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  mk = buildOfficialDict {
++    language = "mk";
++    version = "0.50-0";
++    fullName = "Macedonian";
++    filename = "aspell";
++    sha256 = "0wcr9n882xi5b7a7ln1hnhq4vfqd5gpqqp87v01j0gb7zf027z0m";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  ml = buildOfficialDict {
++    language = "ml";
++    version = "0.03-1";
++    fullName = "Malayalam";
++    filename = "aspell6";
++    sha256 = "1zcn4114gwia085fkz77qk13z29xrbp53q2qvgj2cvcbalg5bkg4";
++    meta.license = lib.licenses.gpl3Only;
++  };
++
++  mn = buildOfficialDict {
++    language = "mn";
++    version = "0.06-2";
++    fullName = "Mongolian";
++    filename = "aspell6";
++    sha256 = "150j9y5c9pw80fwp5rzl5q31q9vjbxixaqljkfwxjb5q93fnw6rg";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  mr = buildOfficialDict {
++    language = "mr";
++    version = "0.10-0";
++    fullName = "Marathi";
++    filename = "aspell6";
++    sha256 = "0cvgb2l40sppqbi842ivpznsh2xzp1d4hxc371dll8z0pr05m8yk";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  ms = buildOfficialDict {
++    language = "ms";
++    version = "0.50-0";
++    fullName = "Malay";
++    filename = "aspell";
++    sha256 = "0vr4vhipcfhsxqfs8dim2ph7iiixn22gmlmlb375bx5hgd9y7i1w";
++    meta.license = lib.licenses.fdl12Only;
++  };
++
++  mt = buildOfficialDict {
++    language = "mt";
++    version = "0.50-0";
++    fullName = "Maltese";
++    filename = "aspell";
++    sha256 = "1d2rl1nlfjq6rfywblvx8m88cyy2x0mzc0mshzbgw359c2nwl3z0";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  nb = buildOfficialDict {
++    language = "nb";
++    version = "0.50.1-0";
++    fullName = "Norwegian Bokmal";
++    filename = "aspell";
++    sha256 = "12i2bmgdnlkzfinb20j2a0j4a20q91a9j8qpq5vgabbvc65nwx77";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  nds = buildOfficialDict {
++    language = "nds";
++    version = "0.01-0";
++    fullName = "Low Saxon";
++    filename = "aspell6";
++    sha256 = "1nkjhwzn45dizi89d19q4bqyd87cim8xyrgr655fampgkn31wf6f";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  nl = buildOfficialDict {
++    language = "nl";
++    version = "0.50-2";
++    fullName = "Dutch";
++    filename = "aspell";
++    sha256 = "0ffb87yjsh211hllpc4b9khqqrblial4pzi1h9r3v465z1yhn3j4";
++    # Emacs expects a language called "nederlands".
++    postInstall = ''
++      echo "add nl.rws" > $out/lib/aspell/nederlands.multi
++    '';
++    # from the Copyright file:
++    # > The nl-aspell package includes the GPL COPYRIGHT file but no explicit copyright
++    # > notice. Since he was using autoconf this could have been added automatically.
++    # wtf whatever
++    meta.license = lib.licenses.free;
++  };
++
++  nn = buildOfficialDict {
++    language = "nn";
++    version = "0.50.1-1";
++    fullName = "Norwegian Nynorsk";
++    filename = "aspell";
++    sha256 = "0w2k5l5rbqpliripgqwiqixz5ghnjf7i9ggbrc4ly4vy1ia10rmc";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  ny = buildOfficialDict {
++    language = "ny";
++    version = "0.01-0";
++    fullName = "Chichewa";
++    filename = "aspell5";
++    sha256 = "0gjb92vcg60sfgvrm2f6i89sfkgb179ahvwlgs649fx3dc7rfvqp";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  or = buildOfficialDict {
++    language = "or";
++    version = "0.03-1";
++    fullName = "Oriya";
++    filename = "aspell6";
++    sha256 = "0kzj9q225z0ccrlbkijsrafy005pbjy14qcnxb6p93ciz1ls7zyn";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  pa = buildOfficialDict {
++    language = "pa";
++    version = "0.01-1";
++    fullName = "Punjabi";
++    filename = "aspell6";
++    sha256 = "0if93zk10pyrs38wwj3vpcdm01h51m5z9gm85h3jxrpgqnqspwy7";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  pl = buildOfficialDict {
++    language = "pl";
++    version = "6.0_20061121-0";
++    fullName = "Polish";
++    filename = "aspell6";
++    sha256 = "0kap4kh6bqbb22ypja1m5z3krc06vv4n0hakiiqmv20anzy42xq1";
++    meta.license = with lib.licenses; [
++      gpl2Only
++      lgpl21Only
++      mpl11
++      cc-sa-10
++    ];
++  };
++
++  pt_BR = buildOfficialDict {
++    language = "pt_BR";
++    version = "20131030-12-0";
++    fullName = "Brazilian Portuguese";
++    filename = "aspell6";
++    sha256 = "1xqlpk21s93c6blkdnpk7l62q9fxjvzdv2x86chl8p2x1gdrj3gb";
++    meta.license = with lib.licenses; [
++      lgpl21Only
++      lgpl21Plus
++      gpl3Plus
++    ];
++  };
++
++  pt_PT = buildOfficialDict {
++    language = "pt_PT";
++    version = "20190329-1-0";
++    fullName = "Portuguese";
++    filename = "aspell6";
++    sha256 = "0ld0d0ily4jqifjfsxfv4shbicz6ymm2gk56fq9gbzra1j4qnw75";
++    meta.license = with lib.licenses; [
++      lgpl21Plus
++      gpl3Plus
++      mpl11
++    ];
++  };
++
++  qu = buildOfficialDict {
++    language = "qu";
++    version = "0.02-0";
++    fullName = "Quechua";
++    filename = "aspell6";
++    sha256 = "009z0zsvzq7r3z3m30clyibs94v77b92h5lmzmzxlns2p0lpd5w0";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  ro = buildOfficialDict {
++    language = "ro";
++    version = "3.3-2";
++    fullName = "Romanian";
++    filename = "aspell5";
++    sha256 = "0gb8j9iy1acdl11jq76idgc2lbc1rq3w04favn8cyh55d1v8phsk";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  ru = buildOfficialDict {
++    language = "ru";
++    version = "0.99f7-1";
++    fullName = "Russian";
++    filename = "aspell6";
++    sha256 = "0ip6nq43hcr7vvzbv4lwwmlwgfa60hrhsldh9xy3zg2prv6bcaaw";
++    meta.license = lib.licenses.free;
++  };
++
++  rw = buildOfficialDict {
++    language = "rw";
++    version = "0.50-0";
++    fullName = "Kinyarwanda";
++    filename = "aspell";
++    sha256 = "10gh8g747jbrvfk2fn3pjxy1nhcfdpwgmnvkmrp4nd1k1qp101il";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  sc = buildOfficialDict {
++    language = "sc";
++    version = "1.0";
++    fullName = "Sardinian";
++    filename = "aspell5";
++    sha256 = "0hl7prh5rccsyljwrv3m1hjcsphyrrywk2qvnj122irbf4py46jr";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  sk = buildOfficialDict {
++    language = "sk";
++    version = "2.01-2";
++    fullName = "Slovak";
++    filename = "aspell6";
++    sha256 = "19k0m1v5pcf7xr4lxgjkzqkdlks8nyb13bvi1n7521f3i4lhma66";
++    meta.license = with lib.licenses; [
++      lgpl21Only
++      gpl2Only
++      mpl11
++    ];
++  };
++
++  sl = buildOfficialDict {
++    language = "sl";
++    version = "0.50-0";
++    fullName = "Slovenian";
++    filename = "aspell";
++    sha256 = "1l9kc5g35flq8kw9jhn2n0bjb4sipjs4qkqzgggs438kywkx2rp5";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  sr = buildOfficialDict {
++    language = "sr";
++    version = "0.02";
++    fullName = "Serbian";
++    filename = "aspell6";
++    sha256 = "12cj01p4nj80cpf7m3s4jsaf0rsfng7s295j9jfchcq677xmhpkh";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  sv = buildOfficialDict {
++    language = "sv";
++    version = "0.51-0";
++    fullName = "Swedish";
++    filename = "aspell";
++    sha256 = "02jwkjhr32kvyibnyzgx3smbnm576jwdzg3avdf6zxwckhy5fw4v";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  sw = buildOfficialDict {
++    language = "sw";
++    version = "0.50-0";
++    fullName = "Swahili";
++    filename = "aspell";
++    sha256 = "15zjh7hdj2b4dgm5bc12w1ims9q357p1q3gjalspnyn5gl81zmby";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  ta = buildOfficialDict {
++    language = "ta";
++    version = "20040424-1";
++    fullName = "Tamil";
++    filename = "aspell6";
++    sha256 = "0sj8ygjsyvnr93cs6324y7az7k2vyw7rjxdc9vnm7z60lbqm5xaj";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  te = buildOfficialDict {
++    language = "te";
++    version = "0.01-2";
++    fullName = "Telugu";
++    filename = "aspell6";
++    sha256 = "0pgcgxz7dz34zxp9sb85jjzbg3ky6il5wmhffz6ayrbsfn5670in";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  tet = buildOfficialDict {
++    language = "tet";
++    version = "0.1.1";
++    fullName = "Tetum";
++    filename = "aspell5";
++    sha256 = "17n0y4fhjak47j9qnqf4m4z6zra6dn72rwhp7ig0hhlgqk4ldmcx";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  tk = buildOfficialDict {
++    language = "tk";
++    version = "0.01-0";
++    fullName = "Turkmen";
++    filename = "aspell5";
++    sha256 = "02vad4jqhr0xpzqi5q5z7z0xxqccbn8j0c5dhpnm86mnr84l5wl6";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  tl = buildOfficialDict {
++    language = "tl";
++    version = "0.02-1";
++    fullName = "Tagalog";
++    filename = "aspell5";
++    sha256 = "1kca6k7qnpfvvwjnq5r1n242payqsjy96skmw78m7ww6d0n5vdj8";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  tn = buildOfficialDict {
++    language = "tn";
++    version = "1.0.1-0";
++    fullName = "Setswana";
++    filename = "aspell5";
++    sha256 = "0q5x7c6z88cn0kkpk7q1craq34g4g03v8x3xcj5a5jia3l7c5821";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  tr = buildOfficialDict {
++    language = "tr";
++    version = "0.50-0";
++    fullName = "Turkish";
++    filename = "aspell";
++    sha256 = "0jpvpm96ga7s7rmsm6rbyrrr22b2dicxv2hy7ysv5y7bbq757ihb";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  uk = buildOfficialDict {
++    language = "uk";
++    version = "1.4.0-0";
++    fullName = "Ukrainian";
++    filename = "aspell6";
++    sha256 = "137i4njvnslab6l4s291s11xijr5jsy75lbdph32f9y183lagy9m";
++    meta.license = with lib.licenses; [
++      lgpl2Plus
++      gpl2Plus
++    ];
++  };
++
++  uz = buildOfficialDict {
++    language = "uz";
++    version = "0.6-0";
++    fullName = "Uzbek";
++    filename = "aspell6";
++    sha256 = "0sg3wlyply1idpq5ypyj7kgnaadaiskci1sqs811yhg2gzyc3092";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  vi = buildOfficialDict {
++    language = "vi";
++    version = "0.01.1-1";
++    fullName = "Vietnamese";
++    filename = "aspell6";
++    sha256 = "05vwgvf1cj45azhflywx69javqdvqd1f20swrc2d3c32pd9mvn1w";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  wa = buildOfficialDict {
++    language = "wa";
++    version = "0.50-0";
++    fullName = "Walloon";
++    filename = "aspell";
++    sha256 = "1r1zwz7xkx40dga9vf5wc9ja3jwk1dkpcr1kaa7wryvslf5al5ss";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  yi = buildOfficialDict {
++    language = "yi";
++    version = "0.01.1-1";
++    fullName = "Yiddish";
++    filename = "aspell6";
++    sha256 = "0mi842l4038bx3ll2wx9nz44nqrg1x46h5b02zigi1hbbddd6ycq";
++    meta.license = lib.licenses.gpl2Only;
++  };
++
++  zu = buildOfficialDict {
++    language = "zu";
++    version = "0.50-0";
++    fullName = "Zulu";
++    filename = "aspell";
++    sha256 = "15k7gaxrnqnssdyk9l6g27dq317dqp9jz5yzafd25ri01g6mb8iz";
++    meta.license = lib.licenses.lgpl21Only;
++  };
++
++  ### Jargons
++
++  en-computers = buildTxtDict {
++    shortName = "en-computers";
++    fullName = "English Computer Jargon";
++    version = "0";
++
++    src = fetchurl {
++      url = "https://mrsatterly.com/computer.dic";
++      sha256 = "1vzk7cdvcm9r1c6mgxpabrdcpvghdv9mjmnf6iq5wllcif5nsw2b";
++    };
++
++    langInputs = [ en ];
++
++    buildPhase = ''
++      runHook preBuild
++      cat $src | aspell-affix en-computers --dont-validate-words --lang=en
++      runHook postBuild
++    '';
++    installPhase = "aspell-install en-computers";
++
++    meta = {
++      homepage = "https://mrsatterly.com/spelling.html";
++      license = lib.licenses.wtfpl; # as a comment the source file
++    };
++  };
++
++  en-science = buildTxtDict {
++    shortName = "en-science";
++    fullName = "English Scientific Jargon";
++    version = "0-unstable-2015-07-27";
++
++    src1 = fetchurl {
++      url = "https://web.archive.org/web/20180806094650if_/http://jpetrie.net/wp-content/uploads/custom_scientific_US.txt";
++      hash = "sha256-I5d/jf/5v9Nptu2H9qfvMBzSwJYoQOTEzJfQTxKoWN8=";
++    };
++
++    src2 = fetchurl {
++      url = "https://web.archive.org/web/20180131231829if_/http://jpetrie.net/wp-content/uploads/custom_scientific_UK.txt";
++      hash = "sha256-oT4nUiev5q4QjHeuF8jNVBcyyHE9fdH9+uDMkZsOWp8=";
++    };
++
++    langInputs = [ en ];
++
++    buildPhase = ''
++      runHook preBuild
++      cat $src1 | aspell-plain en_US-science --dont-validate-words --lang=en
++      cat $src2 | aspell-plain en_GB-science --dont-validate-words --lang=en
++      runHook postBuild
++    '';
++    installPhase = "aspell-install en_US-science en_GB-science";
++
++    meta = {
++      homepage = "https://web.archive.org/web/20210425104207/http://www.jpetrie.net/scientific-word-list-for-spell-checkersspelling-dictionaries/";
++      # no license is given so we have to assume it is unfree
++      license = lib.licenses.unfree;
++    };
++
++  };
++
++}
+diff --git a/pkgs/by-name/as/aspell/package.nix b/pkgs/by-name/as/aspell/package.nix
+new file mode 100644
+index 000000000000..87f1fe703d31
+--- /dev/null
++++ b/pkgs/by-name/as/aspell/package.nix
+@@ -0,0 +1,98 @@
++{
++  lib,
++  stdenv,
++  fetchpatch,
++  fetchurl,
++  fetchzip,
++  perl,
++  ncurses,
++
++  # for tests
++  aspell,
++  glibc,
++  runCommand,
++
++  searchNixProfiles ? true,
++}:
++
++let
++
++  # Source for u-deva.cmap and u-deva.cset: use the Marathi
++  # dictionary like Debian does.
++  devaMapsSource = fetchzip {
++    name = "aspell-u-deva";
++    url = "https://ftp.gnu.org/gnu/aspell/dict/mr/aspell6-mr-0.10-0.tar.bz2";
++    sha256 = "1v8cdl8x2j1d4vbvsq1xrqys69bbccd6mi03fywrhkrrljviyri1";
++  };
++
++in
++
++stdenv.mkDerivation rec {
++  pname = "aspell";
++  version = "0.60.8.1";
++
++  src = fetchurl {
++    url = "mirror://gnu/aspell/aspell-${version}.tar.gz";
++    hash = "sha256-1toSs01C1Ff6YE5DWtSEp0su/80SD/QKzWuz+yiH0hs=";
++  };
++
++  patches = [
++    # fix gcc-15 / clang-19 build. can remove on next update
++    (fetchpatch {
++      name = "fix-gcc-15-build.patch";
++      url = "https://github.com/GNUAspell/aspell/commit/ee6cbb12ff36a1e6618d7388a78dd4e0a2b44041.patch";
++      hash = "sha256-rW1FcfARdtT4wX+zGd2x/1K8zRp9JZhdR/zRd8RwPZA=";
++    })
++  ]
++  ++ lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
++
++  postPatch = ''
++    patch interfaces/cc/aspell.h < ${./clang.patch}
++  '';
++
++  nativeBuildInputs = [ perl ];
++  buildInputs = [
++    ncurses
++    perl
++  ];
++
++  doCheck = true;
++
++  preConfigure = ''
++    configureFlagsArray=(
++      --enable-pkglibdir=$out/lib/aspell
++      --enable-pkgdatadir=$out/lib/aspell
++    );
++  '';
++
++  # Include u-deva.cmap and u-deva.cset in the aspell package
++  # to avoid conflict between 'mr' and 'hi' dictionaries as they
++  # both include those files.
++  postInstall = ''
++    cp ${devaMapsSource}/u-deva.{cmap,cset} $out/lib/aspell/
++  '';
++
++  passthru.tests = {
++    uses-curses =
++      runCommand "aspell-curses"
++        {
++          buildInputs = [ glibc ];
++        }
++        ''
++          if ! ldd ${aspell}/bin/aspell | grep -q ${ncurses}
++          then
++            echo "Test failure: It does not look like aspell picked up the curses dependency."
++            exit 1
++          fi
++          touch $out
++        '';
++  };
++
++  meta = {
++    description = "Spell checker for many languages";
++    homepage = "http://aspell.net/";
++    license = lib.licenses.lgpl2Plus;
++    maintainers = [ ];
++    platforms = with lib.platforms; all;
++  };
++}
+diff --git a/pkgs/development/libraries/aspell/aspell-with-dicts.nix b/pkgs/development/libraries/aspell/aspell-with-dicts.nix
+deleted file mode 100644
+index a66e86bf77f9..000000000000
+--- a/pkgs/development/libraries/aspell/aspell-with-dicts.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-# Create a derivation that contains aspell and selected dictionaries.
+-# Composition is done using `pkgs.buildEnv`.
+-# Beware of that `ASPELL_CONF` used by this derivation is not always
+-# respected by libaspell (#28815) and in some cases, when used as
+-# dependency by another derivation, the passed dictionaries will be
+-# missing. However, invoking aspell directly should be fine.
+-
+-{
+-  aspell,
+-  aspellDicts,
+-  makeWrapper,
+-  buildEnv,
+-}:
+-
+-f:
+-
+-let
+-  # Dictionaries we want
+-  dicts = f aspellDicts;
+-
+-in
+-buildEnv {
+-  name = "aspell-env";
+-  nativeBuildInputs = [ makeWrapper ];
+-  paths = [ aspell ] ++ dicts;
+-  postBuild = ''
+-    # Construct wrappers in /bin
+-    unlink "$out/bin"
+-    mkdir -p "$out/bin"
+-    pushd "${aspell}/bin"
+-    for prg in *; do
+-      if [ -f "$prg" ]; then
+-        makeWrapper "${aspell}/bin/$prg" "$out/bin/$prg" --set ASPELL_CONF "dict-dir $out/lib/aspell"
+-      fi
+-    done
+-    popd
+-  '';
+-}
+diff --git a/pkgs/development/libraries/aspell/clang.patch b/pkgs/development/libraries/aspell/clang.patch
+deleted file mode 100644
+index c4cfa426588c..000000000000
+--- a/pkgs/development/libraries/aspell/clang.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+---- interfaces/cc/aspell.h	2013-10-13 20:29:33.000000000 +0200
+-+++ interfaces/cc/aspell.h	2013-10-13 20:30:01.000000000 +0200
+-@@ -237,6 +237,7 @@
+- /******************************** errors ********************************/
+- 
+- 
+-+#ifndef __cplusplus
+- extern const struct AspellErrorInfo * const aerror_other;
+- extern const struct AspellErrorInfo * const aerror_operation_not_supported;
+- extern const struct AspellErrorInfo * const   aerror_cant_copy;
+-@@ -322,6 +323,7 @@
+- extern const struct AspellErrorInfo * const   aerror_bad_magic;
+- extern const struct AspellErrorInfo * const aerror_expression;
+- extern const struct AspellErrorInfo * const   aerror_invalid_expression;
+-+#endif
+- 
+- 
+- /******************************* speller *******************************/
+diff --git a/pkgs/development/libraries/aspell/data-dirs-from-nix-profiles.patch b/pkgs/development/libraries/aspell/data-dirs-from-nix-profiles.patch
+deleted file mode 100644
+index c19827ba93e4..000000000000
+--- a/pkgs/development/libraries/aspell/data-dirs-from-nix-profiles.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-diff --git a/common/info.cpp b/common/info.cpp
+-index 8291cc7..6216326 100644
+---- a/common/info.cpp
+-+++ b/common/info.cpp
+-@@ -36,6 +36,7 @@
+- #include "strtonum.hpp"
+- #include "lock.hpp"
+- #include "string_map.hpp"
+-+#include "file_util.hpp"
+- 
+- #include "gettext.h"
+- 
+-@@ -495,6 +496,25 @@ namespace acommon {
+-     lst.clear();
+-     lst.add(config->retrieve("data-dir"));
+-     lst.add(config->retrieve("dict-dir"));
+-+    if (config->lookup("data-dir") == NULL && config->lookup("dict-dir") == NULL) {
+-+        const char* cprofiles = getenv("NIX_PROFILES");
+-+        if (cprofiles != NULL) {
+-+            char* profiles = strdup(cprofiles);
+-+            char* profile = profiles;
+-+            char* end = profile;
+-+            while (*end != '\0') {
+-+                if (*end == ' ') {
+-+                    *end = '\0';
+-+                    lst.add(add_possible_dir(profile, "lib/aspell"));
+-+                    profile = ++end;
+-+                } else {
+-+                    ++end;
+-+                }
+-+            }
+-+            lst.add(add_possible_dir(profile, "lib/aspell"));
+-+            free(profiles);
+-+        }
+-+    }
+-   }
+- 
+-   DictExt::DictExt(ModuleInfo * m, const char * e)
+diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
+deleted file mode 100644
+index 87f1fe703d31..000000000000
+--- a/pkgs/development/libraries/aspell/default.nix
++++ /dev/null
+@@ -1,98 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchpatch,
+-  fetchurl,
+-  fetchzip,
+-  perl,
+-  ncurses,
+-
+-  # for tests
+-  aspell,
+-  glibc,
+-  runCommand,
+-
+-  searchNixProfiles ? true,
+-}:
+-
+-let
+-
+-  # Source for u-deva.cmap and u-deva.cset: use the Marathi
+-  # dictionary like Debian does.
+-  devaMapsSource = fetchzip {
+-    name = "aspell-u-deva";
+-    url = "https://ftp.gnu.org/gnu/aspell/dict/mr/aspell6-mr-0.10-0.tar.bz2";
+-    sha256 = "1v8cdl8x2j1d4vbvsq1xrqys69bbccd6mi03fywrhkrrljviyri1";
+-  };
+-
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = "aspell";
+-  version = "0.60.8.1";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/aspell/aspell-${version}.tar.gz";
+-    hash = "sha256-1toSs01C1Ff6YE5DWtSEp0su/80SD/QKzWuz+yiH0hs=";
+-  };
+-
+-  patches = [
+-    # fix gcc-15 / clang-19 build. can remove on next update
+-    (fetchpatch {
+-      name = "fix-gcc-15-build.patch";
+-      url = "https://github.com/GNUAspell/aspell/commit/ee6cbb12ff36a1e6618d7388a78dd4e0a2b44041.patch";
+-      hash = "sha256-rW1FcfARdtT4wX+zGd2x/1K8zRp9JZhdR/zRd8RwPZA=";
+-    })
+-  ]
+-  ++ lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
+-
+-  postPatch = ''
+-    patch interfaces/cc/aspell.h < ${./clang.patch}
+-  '';
+-
+-  nativeBuildInputs = [ perl ];
+-  buildInputs = [
+-    ncurses
+-    perl
+-  ];
+-
+-  doCheck = true;
+-
+-  preConfigure = ''
+-    configureFlagsArray=(
+-      --enable-pkglibdir=$out/lib/aspell
+-      --enable-pkgdatadir=$out/lib/aspell
+-    );
+-  '';
+-
+-  # Include u-deva.cmap and u-deva.cset in the aspell package
+-  # to avoid conflict between 'mr' and 'hi' dictionaries as they
+-  # both include those files.
+-  postInstall = ''
+-    cp ${devaMapsSource}/u-deva.{cmap,cset} $out/lib/aspell/
+-  '';
+-
+-  passthru.tests = {
+-    uses-curses =
+-      runCommand "aspell-curses"
+-        {
+-          buildInputs = [ glibc ];
+-        }
+-        ''
+-          if ! ldd ${aspell}/bin/aspell | grep -q ${ncurses}
+-          then
+-            echo "Test failure: It does not look like aspell picked up the curses dependency."
+-            exit 1
+-          fi
+-          touch $out
+-        '';
+-  };
+-
+-  meta = {
+-    description = "Spell checker for many languages";
+-    homepage = "http://aspell.net/";
+-    license = lib.licenses.lgpl2Plus;
+-    maintainers = [ ];
+-    platforms = with lib.platforms; all;
+-  };
+-}
+diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
+deleted file mode 100644
+index a6dcfb87acc5..000000000000
+--- a/pkgs/development/libraries/aspell/dictionaries.nix
++++ /dev/null
+@@ -1,1146 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  aspell,
+-  which,
+-  writeScript,
+-}:
+-
+-/*
+-  HOWTO:
+-
+-  * Add some of these to your profile or systemPackages.
+-
+-    ~~~~
+-    environment.systemPackages = [
+-      aspell
+-      aspellDicts.en
+-      aspellDicts.en-computers
+-      aspellDicts.en-science
+-    ];
+-    ~~~~
+-
+-  * Rebuild and switch to the new profile.
+-  * Add something like
+-
+-    ~~~~
+-    master en_US
+-    extra-dicts en-computers.rws
+-    add-extra-dicts en_US-science.rws
+-    ~~~~
+-
+-    to `/etc/aspell.conf` or `~/.aspell.conf`.
+-  * Check that `aspell -a` starts without errors.
+-  * (optional) Check your config with `aspell dump config | grep -vE '^(#|$)'`.
+-  * Enjoy.
+-*/
+-
+-let
+-
+-  /*
+-    Function to compile an Aspell dictionary.  Fortunately, they all
+-    build in the exact same way.
+-  */
+-  buildDict =
+-    { shortName, fullName, ... }@args:
+-
+-    stdenv.mkDerivation (
+-      {
+-        pname = "aspell-dict-${shortName}";
+-
+-        strictDeps = true;
+-
+-        nativeBuildInputs = [
+-          aspell
+-          which
+-        ];
+-
+-        dontAddPrefix = true;
+-
+-        configurePlatforms = [ ];
+-
+-        preBuild = "makeFlagsArray=(dictdir=$out/lib/aspell datadir=$out/lib/aspell)";
+-
+-        meta = {
+-          description = "Aspell dictionary for ${fullName}";
+-          platforms = lib.platforms.all;
+-        }
+-        // (args.meta or { });
+-      }
+-      // removeAttrs args [ "meta" ]
+-    );
+-
+-  buildOfficialDict =
+-    {
+-      language,
+-      version,
+-      filename,
+-      fullName,
+-      sha256,
+-      ...
+-    }@args:
+-    let
+-      buildArgs = {
+-        shortName = "${language}";
+-
+-        src = fetchurl {
+-          url = "mirror://gnu/aspell/dict/${language}/${filename}-${language}-${version}.tar.bz2";
+-          inherit sha256;
+-        };
+-
+-        /*
+-          Remove any instances of u-deva.cmap and u-deva.cset since
+-          they are included in the main aspell package and can
+-          cause conflicts otherwise.
+-        */
+-        postInstall = ''
+-          rm -f $out/lib/aspell/u-deva.{cmap,cset}
+-        '';
+-
+-        passthru.updateScript = writeScript "update-aspellDict-${language}" ''
+-          #!/usr/bin/env nix-shell
+-          #!nix-shell -i bash -p nix curl gnused common-updater-scripts
+-          set -eu -o pipefail
+-
+-          # List tarballs in the dictionary's subdirectory via HTTPS and
+-          # the simple list method of Apache's mod_autoindex.
+-          #
+-          # Catalan dictionary has an exception where an earlier version
+-          # compares as newer because the versioning scheme has changed.
+-          versions=$(
+-              echo '[';
+-              curl -s 'https://ftp.gnu.org/gnu/aspell/dict/${language}/?F=0' | \
+-                  sed -r 's/.* href="${filename}-${language}-([A-Za-z0-9_+.-]+)\.tar\.bz2".*/"\1"/;t;d' | \
+-                  if [ '${language}' = "ca" ]; then grep -v 20040130-1; else cat; fi; \
+-              echo ']')
+-
+-          # Sort versions in descending order using Nix's and take the first as the latest.
+-          sortVersions="(with builtins; head (sort (a: b: compareVersions a b > 0) $versions))"
+-          # nix-instantiate outputs Nix strings (with quotes), so remove them to get
+-          # a result similar to `nix eval --raw`.
+-          latestVersion=$(nix-instantiate --eval --expr "$sortVersions" | tr -d '"')
+-
+-          update-source-version aspellDicts.${language} "$latestVersion"
+-        '';
+-
+-        meta = {
+-          homepage = "http://ftp.gnu.org/gnu/aspell/dict/0index.html";
+-        }
+-        // (args.meta or { });
+-
+-      }
+-      //
+-        lib.optionalAttrs
+-          (lib.elem language [
+-            "is"
+-            "nb"
+-          ])
+-          {
+-            # These have Windows-1251 encoded non-ASCII characters,
+-            # so need some special handling.
+-            unpackPhase = ''
+-              runHook preUnpack
+-
+-              tar -xf $src --strip-components=1 || true
+-
+-              runHook postUnpack
+-            '';
+-
+-            postPatch = lib.getAttr language {
+-              is = ''
+-                cp icelandic.alias íslenska.alias
+-                sed -i 's/ .slenska\.alias/ íslenska.alias/g' Makefile.pre
+-              '';
+-              nb = ''
+-                cp bokmal.alias bokmål.alias
+-                sed -i 's/ bokm.l\.alias/ bokmål.alias/g' Makefile.pre
+-              '';
+-            };
+-          }
+-      // removeAttrs args [
+-        "language"
+-        "filename"
+-        "sha256"
+-        "meta"
+-      ];
+-    in
+-    buildDict buildArgs;
+-
+-  # Function to compile txt dict files into Aspell dictionaries.
+-  buildTxtDict =
+-    {
+-      langInputs ? [ ],
+-      ...
+-    }@args:
+-    buildDict (
+-      {
+-        propagatedUserEnvPackages = langInputs;
+-
+-        preBuild = ''
+-          # Aspell can't handle multiple data-dirs
+-          # Copy everything we might possibly need
+-          ${lib.concatMapStringsSep "\n" (p: ''
+-            cp -a ${p}/lib/aspell/* .
+-          '') ([ aspell ] ++ langInputs)}
+-          export ASPELL_CONF="data-dir $(pwd)"
+-
+-          aspell-create() {
+-            target=$1
+-            shift
+-            echo building $target
+-            aspell create "$@" master ./$target.rws
+-          }
+-
+-          words-only() {
+-            awk -F'\t' '{print $1}' | sort | uniq
+-          }
+-
+-          # drop comments
+-          aspell-affix() {
+-            words-only \
+-              | grep -a -v '#' \
+-              | aspell-create "$@"
+-          }
+-
+-          # Hack: drop comments and words with affixes
+-          aspell-plain() {
+-            words-only \
+-              | grep -a -v '#' \
+-              | grep -a -v '/' \
+-              | aspell-create "$@"
+-          }
+-
+-          aspell-install() {
+-            install -d $out/lib/aspell
+-            for a in "$@"; do
+-              echo installing $a
+-              install -t $out/lib/aspell $a.rws
+-            done
+-          }
+-        '';
+-
+-        dontUnpack = true;
+-      }
+-      // args
+-    );
+-
+-in
+-rec {
+-
+-  ### Languages
+-
+-  af = buildOfficialDict {
+-    language = "af";
+-    version = "0.50-0";
+-    fullName = "Afrikaans";
+-    filename = "aspell";
+-    sha256 = "00p6k2ndi0gzfr5fkbvx4hkcpj223pidjvmxg0r384arrap00q4x";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  am = buildOfficialDict {
+-    language = "am";
+-    version = "0.03-1";
+-    fullName = "Amharic";
+-    filename = "aspell6";
+-    sha256 = "11ylp7gjq94wfacyawvp391lsq26rl1b84f268rjn7l7z0hxs9xz";
+-    meta.license = lib.licenses.publicDomain;
+-  };
+-
+-  ar = buildOfficialDict {
+-    language = "ar";
+-    version = "1.2-0";
+-    fullName = "Arabic";
+-    filename = "aspell6";
+-    sha256 = "1avw40bp8yi5bnkq64ihm2rldgw34lk89yz281q9bmndh95a47h4";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  ast = buildOfficialDict {
+-    language = "ast";
+-    version = "0.01";
+-    fullName = "Asturian";
+-    filename = "aspell6";
+-    sha256 = "14hg85mxcyvdigf96yvslk7f3v9ngdsxn85qpgwkg31k3k83xwj3";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  az = buildOfficialDict {
+-    language = "az";
+-    version = "0.02-0";
+-    fullName = "Azerbaijani";
+-    filename = "aspell6";
+-    sha256 = "1hs4h1jscpxf9f9iyk6mvjqsnhkf0yslkbjhjkasqqcx8pn7cc86";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  be = buildOfficialDict {
+-    language = "be";
+-    version = "0.01";
+-    fullName = "Belarusian";
+-    filename = "aspell5";
+-    sha256 = "1svls9p7rsfi3hs0afh0cssj006qb4v1ik2yzqgj8hm10c6as2sm";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  bg = buildOfficialDict {
+-    language = "bg";
+-    version = "4.1-0";
+-    fullName = "Bulgarian";
+-    filename = "aspell6";
+-    sha256 = "1alacmgpfk0yrgq83y23d16fhav1bxmb98kg8d2a5r9bvh2h0mvl";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  bn = buildOfficialDict {
+-    language = "bn";
+-    version = "0.01.1-1";
+-    fullName = "Bengali";
+-    filename = "aspell6";
+-    sha256 = "1nc02jd67iggirwxnhdvlvaqm0xfyks35c4psszzj3dhzv29qgxh";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  br = buildOfficialDict {
+-    language = "br";
+-    version = "0.50-2";
+-    fullName = "Breton";
+-    filename = "aspell";
+-    sha256 = "0fradnm8424bkq9a9zhpl2132dk7y95xmw45sy1c0lx6rinjl4n2";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  ca = buildOfficialDict {
+-    language = "ca";
+-    version = "2.1.5-1";
+-    fullName = "Catalan";
+-    filename = "aspell6";
+-    sha256 = "1fb5y5kgvk25nlsfvc8cai978hg66x3pbp9py56pldc7vxzf9npb";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  cs = buildOfficialDict {
+-    language = "cs";
+-    version = "20040614-1";
+-    fullName = "Czech";
+-    filename = "aspell6";
+-    sha256 = "0rihj4hsw96pd9casvmpvw3r8040pfa28p1h73x4vyn20zwr3h01";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  csb = buildOfficialDict {
+-    language = "csb";
+-    version = "0.02-0";
+-    fullName = "Kashubian";
+-    filename = "aspell6";
+-    sha256 = "1612ypkm684wjvc7n081i87mlrrzif9simc7kyn177hfsl3ssrn1";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  cy = buildOfficialDict {
+-    language = "cy";
+-    version = "0.50-3";
+-    fullName = "Welsh";
+-    filename = "aspell";
+-    sha256 = "15vq601lzz1gi311xym4bv9lv1k21xcfn50jmzamw7h6f36rsffm";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  da = buildOfficialDict {
+-    language = "da";
+-    version = "1.4.42-1";
+-    fullName = "Danish";
+-    filename = "aspell5";
+-    sha256 = "1hfkmiyhgrx5lgrb2mffjbdn1hivrm73wcg7x0iid74p2yb0fjpp";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  de = buildOfficialDict {
+-    language = "de";
+-    version = "20161207-7-0";
+-    fullName = "German";
+-    filename = "aspell6";
+-    sha256 = "0wamclvp66xfmv5wff96v6gdlnfv4y8lx3f8wvxyzm5imwgms4n2";
+-    meta.license = lib.licenses.gpl2Plus;
+-  };
+-
+-  de-alt = buildOfficialDict {
+-    language = "de-alt";
+-    version = "2.1-1";
+-    fullName = "German - Old Spelling";
+-    filename = "aspell6";
+-    sha256 = "0wwc2l29svv3fv041fh6vfa5m3hi9q9pkbxibzq1ysrsfin3rl9n";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  el = buildOfficialDict {
+-    language = "el";
+-    version = "0.08-0";
+-    fullName = "Greek";
+-    filename = "aspell6";
+-    sha256 = "1ljcc30zg2v2h3w5h5jr5im41mw8jbsgvvhdd2cii2yzi8d0zxja";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  en = buildOfficialDict {
+-    language = "en";
+-    version = "2020.12.07-0";
+-    fullName = "English";
+-    filename = "aspell6";
+-    sha256 = "1cwzqkm8gr1w51rpckwlvb43sb0b5nbwy7s8ns5vi250515773sc";
+-    # some parts are under a custom free license others are just stated to be"public domain"
+-    # see the Copyright file in the source for further information
+-    meta.license = with lib.licenses; [
+-      free
+-      publicDomain
+-      bsdOriginalUC
+-    ];
+-  };
+-
+-  eo = buildOfficialDict {
+-    language = "eo";
+-    version = "2.1.20000225a-2";
+-    fullName = "Esperanto";
+-    filename = "aspell6";
+-    sha256 = "09vf0mbiicbmyb4bwb7v7lgpabnylg0wy7m3hlhl5rjdda6x3lj1";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  es = buildOfficialDict {
+-    language = "es";
+-    version = "1.11-2";
+-    fullName = "Spanish";
+-    filename = "aspell6";
+-    sha256 = "1k5g328ac1hdpp6fsg57d8md6i0aqcwlszp3gbmp5706wyhpydmd";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  et = buildOfficialDict {
+-    language = "et";
+-    version = "0.1.21-1";
+-    fullName = "Estonian";
+-    filename = "aspell6";
+-    sha256 = "0jdjfa2fskirhnb70fy86xryp9r6gkl729ib8qcjmsma7nm5gs5i";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  fa = buildOfficialDict {
+-    language = "fa";
+-    version = "0.11-0";
+-    fullName = "Persian";
+-    filename = "aspell6";
+-    sha256 = "0nz1ybwv56q7nl9ip12hfmdch1vyyq2j55bkjcns13lshzm2cba8";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  fi = buildOfficialDict {
+-    language = "fi";
+-    version = "0.7-0";
+-    fullName = "Finnish";
+-    filename = "aspell6";
+-    sha256 = "07d5s08ba4dd89cmwy9icc01i6fjdykxlb9ravmhdrhi8mxz1mzq";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  fo = buildOfficialDict {
+-    language = "fo";
+-    version = "0.2.16-1";
+-    fullName = "Faroese";
+-    filename = "aspell5";
+-    sha256 = "022yz5lll20xrzizcyb7wksm3fgwklnvgnir5la5qkxv770dvq7p";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  fr = buildOfficialDict {
+-    language = "fr";
+-    version = "0.50-3";
+-    fullName = "French";
+-    filename = "aspell";
+-    sha256 = "14ffy9mn5jqqpp437kannc3559bfdrpk7r36ljkzjalxa53i0hpr";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  fy = buildOfficialDict {
+-    language = "fy";
+-    version = "0.12-0";
+-    fullName = "Frisian";
+-    filename = "aspell6";
+-    sha256 = "1almi6n4ni91d0rzrk8ig0473m9ypbwqmg56hchz76j51slwyirl";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  ga = buildOfficialDict {
+-    language = "ga";
+-    version = "4.5-0";
+-    fullName = "Irish";
+-    filename = "aspell5";
+-    sha256 = "0y869mmvfb3bzadfgajwa2rfb0xfhi6m9ydwgxkb9v2claydnps5";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  gd = buildOfficialDict {
+-    language = "gd";
+-    version = "0.1.1-1";
+-    fullName = "Scottish Gaelic";
+-    filename = "aspell5";
+-    sha256 = "0a89irv5d65j5m9sb0k36851x5rs0wij12gb2m6hv2nsfn5a05p3";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  gl = buildOfficialDict {
+-    language = "gl";
+-    version = "0.5a-2";
+-    fullName = "Galician";
+-    filename = "aspell6";
+-    sha256 = "12pwghmy18fcdvf9hvhb4q6shi339hb1kwxpkz0bhw0yjxjwzkdk";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  grc = buildOfficialDict {
+-    language = "grc";
+-    version = "0.02-0";
+-    fullName = "Ancient Greek";
+-    filename = "aspell6";
+-    sha256 = "1zxr8958v37v260fkqd4pg37ns5h5kyqm54hn1hg70wq5cz8h512";
+-    meta.license = lib.licenses.gpl3Only;
+-  };
+-
+-  gu = buildOfficialDict {
+-    language = "gu";
+-    version = "0.03-0";
+-    fullName = "Gujarati";
+-    filename = "aspell6";
+-    sha256 = "04c38jnl74lpj2jhjz4zpqbs2623vwc71m6wc5h4b1karid14b23";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  gv = buildOfficialDict {
+-    language = "gv";
+-    version = "0.50-0";
+-    fullName = "Manx Gaelic";
+-    filename = "aspell";
+-    sha256 = "1rknf4yaw9s29c77sdzg98nhnmjwpicdb69igmz1n768npz2drmv";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  he = buildOfficialDict {
+-    language = "he";
+-    version = "1.0-0";
+-    fullName = "Hebrew";
+-    filename = "aspell6";
+-    sha256 = "13bhbghx5b8g0119g3wxd4n8mlf707y41vlf59irxjj0kynankfn";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  hi = buildOfficialDict {
+-    language = "hi";
+-    version = "0.02-0";
+-    fullName = "Hindi";
+-    filename = "aspell6";
+-    sha256 = "0drs374qz4419zx1lf2k281ydxf2750jk5ailafj1x0ncz27h1ys";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  hil = buildOfficialDict {
+-    language = "hil";
+-    version = "0.11-0";
+-    fullName = "Hiligaynon";
+-    filename = "aspell5";
+-    sha256 = "1s482fsfhzic9qa80al4418q3ni3gfn2bkwkd2y46ydrs17kf2jp";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  hr = buildOfficialDict {
+-    language = "hr";
+-    version = "0.51-0";
+-    fullName = "Croatian";
+-    filename = "aspell";
+-    sha256 = "09aafyf1vqhaxvcf3jfzf365k394b5pf0iivsr2ix5npah1h7i1a";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  hsb = buildOfficialDict {
+-    language = "hsb";
+-    version = "0.02-0";
+-    fullName = "Upper Sorbian";
+-    filename = "aspell6";
+-    sha256 = "0bi2vhz7n1vmg43wbbh935pmzihv80iyz9z65j94lxf753j2m7wd";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  hu = buildOfficialDict {
+-    language = "hu";
+-    version = "0.99.4.2-0";
+-    fullName = "Hungarian";
+-    filename = "aspell6";
+-    sha256 = "1d9nybip2k1dz69zly3iv0npbi3yxgfznh1py364nxzrbjsafd9k";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  hus = buildOfficialDict {
+-    language = "hus";
+-    version = "0.03-1";
+-    fullName = "Huastec";
+-    filename = "aspell6";
+-    sha256 = "09glipfpkz9xch17z11zw1yn2z7jx1f2svfmjn9l6wm1s5qz6a3d";
+-    meta.license = lib.licenses.gpl3Only;
+-  };
+-
+-  hy = buildOfficialDict {
+-    language = "hy";
+-    version = "0.10.0-0";
+-    fullName = "Armenian";
+-    filename = "aspell6";
+-    sha256 = "1w5wq8lfl2xp1nid30b1j5qmya4vjyidq0vpr4y3gf53jc08vsid";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  ia = buildOfficialDict {
+-    language = "ia";
+-    version = "0.50-1";
+-    fullName = "Interlingua";
+-    filename = "aspell";
+-    sha256 = "0bqcpgsa72pga24fv4fkw38b4qqdvqsw97jvzvw7q03dc1cwp5sp";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  id = buildOfficialDict {
+-    language = "id";
+-    version = "1.2-0";
+-    fullName = "Indonesian";
+-    filename = "aspell5";
+-    sha256 = "023knfg0q03f7y5w6xnwa1kspnrcvcnky8xvdms93n2850414faj";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  is = buildOfficialDict {
+-    language = "is";
+-    version = "0.51.1-0";
+-    fullName = "Icelandic";
+-    filename = "aspell";
+-    sha256 = "1mp3248lhbr13cj7iq9zs7h5ix0dcwlprp5cwrkcwafrv8lvsd9h";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  it = buildOfficialDict {
+-    language = "it";
+-    version = "2.2_20050523-0";
+-    fullName = "Italian";
+-    filename = "aspell6";
+-    sha256 = "1gdf7bc1a0kmxsmphdqq8pl01h667mjsj6hihy6kqy14k5qdq69v";
+-    meta.license = lib.licenses.gpl2Plus;
+-  };
+-
+-  kn = buildOfficialDict {
+-    language = "kn";
+-    version = "0.01-1";
+-    fullName = "Kannada";
+-    filename = "aspell6";
+-    sha256 = "10sk0wx4x4ds1403kf9dqxv9yjvh06w8qqf4agx57y0jlws0n0fb";
+-    meta.license = lib.licenses.gpl3Only;
+-  };
+-
+-  ku = buildOfficialDict {
+-    language = "ku";
+-    version = "0.20-1";
+-    fullName = "Kurdi";
+-    filename = "aspell5";
+-    sha256 = "09va98krfbgdaxl101nmd85j3ysqgg88qgfcl42c07crii0pd3wn";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  ky = buildOfficialDict {
+-    language = "ky";
+-    version = "0.01-0";
+-    fullName = "Kirghiz";
+-    filename = "aspell6";
+-    sha256 = "0kzv2syjnnn6pnwx0d578n46hg2l0j62977al47y6wabnhjjy3z1";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  la = buildOfficialDict {
+-    language = "la";
+-    version = "20020503-0";
+-    fullName = "Latin";
+-    filename = "aspell6";
+-    sha256 = "1199inwi16dznzl087v4skn66fl7h555hi2palx6s1f3s54b11nl";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  lt = buildOfficialDict {
+-    language = "lt";
+-    version = "1.2.1-0";
+-    fullName = "Lithuanian";
+-    filename = "aspell6";
+-    sha256 = "1asjck911l96q26zj36lmz0jp4b6pivvrf3h38zgc8lc85p3pxgn";
+-    meta.license = lib.licenses.bsd3;
+-  };
+-
+-  lv = buildOfficialDict {
+-    language = "lv";
+-    version = "0.5.5-1";
+-    fullName = "Latvian";
+-    filename = "aspell6";
+-    sha256 = "12pvs584a6437ijndggdqpp5s7d0w607cimpkxsjwasnx83f4c1w";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  mg = buildOfficialDict {
+-    language = "mg";
+-    version = "0.03-0";
+-    fullName = "Malagasy";
+-    filename = "aspell5";
+-    sha256 = "0hdhbk9b5immjp8l5h4cy82gwgsqzcqbb0qsf7syw333w4rgi0ji";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  mi = buildOfficialDict {
+-    language = "mi";
+-    version = "0.50-0";
+-    fullName = "Maori";
+-    filename = "aspell";
+-    sha256 = "12bxplpd348yx8d2q8qvahi9dlp7qf28qmanzhziwc7np8rixvmy";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  mk = buildOfficialDict {
+-    language = "mk";
+-    version = "0.50-0";
+-    fullName = "Macedonian";
+-    filename = "aspell";
+-    sha256 = "0wcr9n882xi5b7a7ln1hnhq4vfqd5gpqqp87v01j0gb7zf027z0m";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  ml = buildOfficialDict {
+-    language = "ml";
+-    version = "0.03-1";
+-    fullName = "Malayalam";
+-    filename = "aspell6";
+-    sha256 = "1zcn4114gwia085fkz77qk13z29xrbp53q2qvgj2cvcbalg5bkg4";
+-    meta.license = lib.licenses.gpl3Only;
+-  };
+-
+-  mn = buildOfficialDict {
+-    language = "mn";
+-    version = "0.06-2";
+-    fullName = "Mongolian";
+-    filename = "aspell6";
+-    sha256 = "150j9y5c9pw80fwp5rzl5q31q9vjbxixaqljkfwxjb5q93fnw6rg";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  mr = buildOfficialDict {
+-    language = "mr";
+-    version = "0.10-0";
+-    fullName = "Marathi";
+-    filename = "aspell6";
+-    sha256 = "0cvgb2l40sppqbi842ivpznsh2xzp1d4hxc371dll8z0pr05m8yk";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  ms = buildOfficialDict {
+-    language = "ms";
+-    version = "0.50-0";
+-    fullName = "Malay";
+-    filename = "aspell";
+-    sha256 = "0vr4vhipcfhsxqfs8dim2ph7iiixn22gmlmlb375bx5hgd9y7i1w";
+-    meta.license = lib.licenses.fdl12Only;
+-  };
+-
+-  mt = buildOfficialDict {
+-    language = "mt";
+-    version = "0.50-0";
+-    fullName = "Maltese";
+-    filename = "aspell";
+-    sha256 = "1d2rl1nlfjq6rfywblvx8m88cyy2x0mzc0mshzbgw359c2nwl3z0";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  nb = buildOfficialDict {
+-    language = "nb";
+-    version = "0.50.1-0";
+-    fullName = "Norwegian Bokmal";
+-    filename = "aspell";
+-    sha256 = "12i2bmgdnlkzfinb20j2a0j4a20q91a9j8qpq5vgabbvc65nwx77";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  nds = buildOfficialDict {
+-    language = "nds";
+-    version = "0.01-0";
+-    fullName = "Low Saxon";
+-    filename = "aspell6";
+-    sha256 = "1nkjhwzn45dizi89d19q4bqyd87cim8xyrgr655fampgkn31wf6f";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  nl = buildOfficialDict {
+-    language = "nl";
+-    version = "0.50-2";
+-    fullName = "Dutch";
+-    filename = "aspell";
+-    sha256 = "0ffb87yjsh211hllpc4b9khqqrblial4pzi1h9r3v465z1yhn3j4";
+-    # Emacs expects a language called "nederlands".
+-    postInstall = ''
+-      echo "add nl.rws" > $out/lib/aspell/nederlands.multi
+-    '';
+-    # from the Copyright file:
+-    # > The nl-aspell package includes the GPL COPYRIGHT file but no explicit copyright
+-    # > notice. Since he was using autoconf this could have been added automatically.
+-    # wtf whatever
+-    meta.license = lib.licenses.free;
+-  };
+-
+-  nn = buildOfficialDict {
+-    language = "nn";
+-    version = "0.50.1-1";
+-    fullName = "Norwegian Nynorsk";
+-    filename = "aspell";
+-    sha256 = "0w2k5l5rbqpliripgqwiqixz5ghnjf7i9ggbrc4ly4vy1ia10rmc";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  ny = buildOfficialDict {
+-    language = "ny";
+-    version = "0.01-0";
+-    fullName = "Chichewa";
+-    filename = "aspell5";
+-    sha256 = "0gjb92vcg60sfgvrm2f6i89sfkgb179ahvwlgs649fx3dc7rfvqp";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  or = buildOfficialDict {
+-    language = "or";
+-    version = "0.03-1";
+-    fullName = "Oriya";
+-    filename = "aspell6";
+-    sha256 = "0kzj9q225z0ccrlbkijsrafy005pbjy14qcnxb6p93ciz1ls7zyn";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  pa = buildOfficialDict {
+-    language = "pa";
+-    version = "0.01-1";
+-    fullName = "Punjabi";
+-    filename = "aspell6";
+-    sha256 = "0if93zk10pyrs38wwj3vpcdm01h51m5z9gm85h3jxrpgqnqspwy7";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  pl = buildOfficialDict {
+-    language = "pl";
+-    version = "6.0_20061121-0";
+-    fullName = "Polish";
+-    filename = "aspell6";
+-    sha256 = "0kap4kh6bqbb22ypja1m5z3krc06vv4n0hakiiqmv20anzy42xq1";
+-    meta.license = with lib.licenses; [
+-      gpl2Only
+-      lgpl21Only
+-      mpl11
+-      cc-sa-10
+-    ];
+-  };
+-
+-  pt_BR = buildOfficialDict {
+-    language = "pt_BR";
+-    version = "20131030-12-0";
+-    fullName = "Brazilian Portuguese";
+-    filename = "aspell6";
+-    sha256 = "1xqlpk21s93c6blkdnpk7l62q9fxjvzdv2x86chl8p2x1gdrj3gb";
+-    meta.license = with lib.licenses; [
+-      lgpl21Only
+-      lgpl21Plus
+-      gpl3Plus
+-    ];
+-  };
+-
+-  pt_PT = buildOfficialDict {
+-    language = "pt_PT";
+-    version = "20190329-1-0";
+-    fullName = "Portuguese";
+-    filename = "aspell6";
+-    sha256 = "0ld0d0ily4jqifjfsxfv4shbicz6ymm2gk56fq9gbzra1j4qnw75";
+-    meta.license = with lib.licenses; [
+-      lgpl21Plus
+-      gpl3Plus
+-      mpl11
+-    ];
+-  };
+-
+-  qu = buildOfficialDict {
+-    language = "qu";
+-    version = "0.02-0";
+-    fullName = "Quechua";
+-    filename = "aspell6";
+-    sha256 = "009z0zsvzq7r3z3m30clyibs94v77b92h5lmzmzxlns2p0lpd5w0";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  ro = buildOfficialDict {
+-    language = "ro";
+-    version = "3.3-2";
+-    fullName = "Romanian";
+-    filename = "aspell5";
+-    sha256 = "0gb8j9iy1acdl11jq76idgc2lbc1rq3w04favn8cyh55d1v8phsk";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  ru = buildOfficialDict {
+-    language = "ru";
+-    version = "0.99f7-1";
+-    fullName = "Russian";
+-    filename = "aspell6";
+-    sha256 = "0ip6nq43hcr7vvzbv4lwwmlwgfa60hrhsldh9xy3zg2prv6bcaaw";
+-    meta.license = lib.licenses.free;
+-  };
+-
+-  rw = buildOfficialDict {
+-    language = "rw";
+-    version = "0.50-0";
+-    fullName = "Kinyarwanda";
+-    filename = "aspell";
+-    sha256 = "10gh8g747jbrvfk2fn3pjxy1nhcfdpwgmnvkmrp4nd1k1qp101il";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  sc = buildOfficialDict {
+-    language = "sc";
+-    version = "1.0";
+-    fullName = "Sardinian";
+-    filename = "aspell5";
+-    sha256 = "0hl7prh5rccsyljwrv3m1hjcsphyrrywk2qvnj122irbf4py46jr";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  sk = buildOfficialDict {
+-    language = "sk";
+-    version = "2.01-2";
+-    fullName = "Slovak";
+-    filename = "aspell6";
+-    sha256 = "19k0m1v5pcf7xr4lxgjkzqkdlks8nyb13bvi1n7521f3i4lhma66";
+-    meta.license = with lib.licenses; [
+-      lgpl21Only
+-      gpl2Only
+-      mpl11
+-    ];
+-  };
+-
+-  sl = buildOfficialDict {
+-    language = "sl";
+-    version = "0.50-0";
+-    fullName = "Slovenian";
+-    filename = "aspell";
+-    sha256 = "1l9kc5g35flq8kw9jhn2n0bjb4sipjs4qkqzgggs438kywkx2rp5";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  sr = buildOfficialDict {
+-    language = "sr";
+-    version = "0.02";
+-    fullName = "Serbian";
+-    filename = "aspell6";
+-    sha256 = "12cj01p4nj80cpf7m3s4jsaf0rsfng7s295j9jfchcq677xmhpkh";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  sv = buildOfficialDict {
+-    language = "sv";
+-    version = "0.51-0";
+-    fullName = "Swedish";
+-    filename = "aspell";
+-    sha256 = "02jwkjhr32kvyibnyzgx3smbnm576jwdzg3avdf6zxwckhy5fw4v";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  sw = buildOfficialDict {
+-    language = "sw";
+-    version = "0.50-0";
+-    fullName = "Swahili";
+-    filename = "aspell";
+-    sha256 = "15zjh7hdj2b4dgm5bc12w1ims9q357p1q3gjalspnyn5gl81zmby";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  ta = buildOfficialDict {
+-    language = "ta";
+-    version = "20040424-1";
+-    fullName = "Tamil";
+-    filename = "aspell6";
+-    sha256 = "0sj8ygjsyvnr93cs6324y7az7k2vyw7rjxdc9vnm7z60lbqm5xaj";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  te = buildOfficialDict {
+-    language = "te";
+-    version = "0.01-2";
+-    fullName = "Telugu";
+-    filename = "aspell6";
+-    sha256 = "0pgcgxz7dz34zxp9sb85jjzbg3ky6il5wmhffz6ayrbsfn5670in";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  tet = buildOfficialDict {
+-    language = "tet";
+-    version = "0.1.1";
+-    fullName = "Tetum";
+-    filename = "aspell5";
+-    sha256 = "17n0y4fhjak47j9qnqf4m4z6zra6dn72rwhp7ig0hhlgqk4ldmcx";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  tk = buildOfficialDict {
+-    language = "tk";
+-    version = "0.01-0";
+-    fullName = "Turkmen";
+-    filename = "aspell5";
+-    sha256 = "02vad4jqhr0xpzqi5q5z7z0xxqccbn8j0c5dhpnm86mnr84l5wl6";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  tl = buildOfficialDict {
+-    language = "tl";
+-    version = "0.02-1";
+-    fullName = "Tagalog";
+-    filename = "aspell5";
+-    sha256 = "1kca6k7qnpfvvwjnq5r1n242payqsjy96skmw78m7ww6d0n5vdj8";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  tn = buildOfficialDict {
+-    language = "tn";
+-    version = "1.0.1-0";
+-    fullName = "Setswana";
+-    filename = "aspell5";
+-    sha256 = "0q5x7c6z88cn0kkpk7q1craq34g4g03v8x3xcj5a5jia3l7c5821";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  tr = buildOfficialDict {
+-    language = "tr";
+-    version = "0.50-0";
+-    fullName = "Turkish";
+-    filename = "aspell";
+-    sha256 = "0jpvpm96ga7s7rmsm6rbyrrr22b2dicxv2hy7ysv5y7bbq757ihb";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  uk = buildOfficialDict {
+-    language = "uk";
+-    version = "1.4.0-0";
+-    fullName = "Ukrainian";
+-    filename = "aspell6";
+-    sha256 = "137i4njvnslab6l4s291s11xijr5jsy75lbdph32f9y183lagy9m";
+-    meta.license = with lib.licenses; [
+-      lgpl2Plus
+-      gpl2Plus
+-    ];
+-  };
+-
+-  uz = buildOfficialDict {
+-    language = "uz";
+-    version = "0.6-0";
+-    fullName = "Uzbek";
+-    filename = "aspell6";
+-    sha256 = "0sg3wlyply1idpq5ypyj7kgnaadaiskci1sqs811yhg2gzyc3092";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  vi = buildOfficialDict {
+-    language = "vi";
+-    version = "0.01.1-1";
+-    fullName = "Vietnamese";
+-    filename = "aspell6";
+-    sha256 = "05vwgvf1cj45azhflywx69javqdvqd1f20swrc2d3c32pd9mvn1w";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  wa = buildOfficialDict {
+-    language = "wa";
+-    version = "0.50-0";
+-    fullName = "Walloon";
+-    filename = "aspell";
+-    sha256 = "1r1zwz7xkx40dga9vf5wc9ja3jwk1dkpcr1kaa7wryvslf5al5ss";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  yi = buildOfficialDict {
+-    language = "yi";
+-    version = "0.01.1-1";
+-    fullName = "Yiddish";
+-    filename = "aspell6";
+-    sha256 = "0mi842l4038bx3ll2wx9nz44nqrg1x46h5b02zigi1hbbddd6ycq";
+-    meta.license = lib.licenses.gpl2Only;
+-  };
+-
+-  zu = buildOfficialDict {
+-    language = "zu";
+-    version = "0.50-0";
+-    fullName = "Zulu";
+-    filename = "aspell";
+-    sha256 = "15k7gaxrnqnssdyk9l6g27dq317dqp9jz5yzafd25ri01g6mb8iz";
+-    meta.license = lib.licenses.lgpl21Only;
+-  };
+-
+-  ### Jargons
+-
+-  en-computers = buildTxtDict {
+-    shortName = "en-computers";
+-    fullName = "English Computer Jargon";
+-    version = "0";
+-
+-    src = fetchurl {
+-      url = "https://mrsatterly.com/computer.dic";
+-      sha256 = "1vzk7cdvcm9r1c6mgxpabrdcpvghdv9mjmnf6iq5wllcif5nsw2b";
+-    };
+-
+-    langInputs = [ en ];
+-
+-    buildPhase = ''
+-      runHook preBuild
+-      cat $src | aspell-affix en-computers --dont-validate-words --lang=en
+-      runHook postBuild
+-    '';
+-    installPhase = "aspell-install en-computers";
+-
+-    meta = {
+-      homepage = "https://mrsatterly.com/spelling.html";
+-      license = lib.licenses.wtfpl; # as a comment the source file
+-    };
+-  };
+-
+-  en-science = buildTxtDict {
+-    shortName = "en-science";
+-    fullName = "English Scientific Jargon";
+-    version = "0-unstable-2015-07-27";
+-
+-    src1 = fetchurl {
+-      url = "https://web.archive.org/web/20180806094650if_/http://jpetrie.net/wp-content/uploads/custom_scientific_US.txt";
+-      hash = "sha256-I5d/jf/5v9Nptu2H9qfvMBzSwJYoQOTEzJfQTxKoWN8=";
+-    };
+-
+-    src2 = fetchurl {
+-      url = "https://web.archive.org/web/20180131231829if_/http://jpetrie.net/wp-content/uploads/custom_scientific_UK.txt";
+-      hash = "sha256-oT4nUiev5q4QjHeuF8jNVBcyyHE9fdH9+uDMkZsOWp8=";
+-    };
+-
+-    langInputs = [ en ];
+-
+-    buildPhase = ''
+-      runHook preBuild
+-      cat $src1 | aspell-plain en_US-science --dont-validate-words --lang=en
+-      cat $src2 | aspell-plain en_GB-science --dont-validate-words --lang=en
+-      runHook postBuild
+-    '';
+-    installPhase = "aspell-install en_US-science en_GB-science";
+-
+-    meta = {
+-      homepage = "https://web.archive.org/web/20210425104207/http://www.jpetrie.net/scientific-word-list-for-spell-checkersspelling-dictionaries/";
+-      # no license is given so we have to assume it is unfree
+-      license = lib.licenses.unfree;
+-    };
+-
+-  };
+-
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8fec6c5e846d..809d4e200338 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7109,11 +7109,9 @@ with pkgs;
+   asio_1_10 = callPackage ../development/libraries/asio/1.10.nix { };
+   asio = callPackage ../development/libraries/asio { };
+ 
+-  aspell = callPackage ../development/libraries/aspell { };
++  aspellDicts = recurseIntoAttrs (callPackages ../by-name/as/aspell/dictionaries.nix { });
+ 
+-  aspellDicts = recurseIntoAttrs (callPackages ../development/libraries/aspell/dictionaries.nix { });
+-
+-  aspellWithDicts = callPackage ../development/libraries/aspell/aspell-with-dicts.nix {
++  aspellWithDicts = callPackage ../by-name/as/aspell/aspell-with-dicts.nix {
+     aspell = aspell.override { searchNixProfiles = false; };
+   };
+ 
