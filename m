@@ -1,36 +1,45 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] openscenegraph: fix for CMake v4
-Date: Sat, 20 Sep 2025 14:48:05 +0000
-Message-ID: <444660.patch.0292f13177a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] bullet: fix for CMake v4
+Date: Sat, 20 Sep 2025 14:48:06 +0000
+Message-ID: <444660.patch.c1f44d4e9151@nixpkgs.nixlore.dev>
 In-Reply-To: <444660@nixpkgs.nixlore.dev>
 References: <444660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444660/commits/0292f13177a791a723d594fccd1e9dea085dfcee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444660/commits/c1f44d4e91519f3aa49f3a628942748a92dd4142
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openscenegraph/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/bu/bullet/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/op/openscenegraph/package.nix b/pkgs/by-name/op/openscenegraph/package.nix
-index b1f9dcb63d9a..5c893c5d5e20 100644
---- a/pkgs/by-name/op/openscenegraph/package.nix
-+++ b/pkgs/by-name/op/openscenegraph/package.nix
-@@ -135,6 +135,13 @@ stdenv.mkDerivation rec {
-     })
+diff --git a/pkgs/by-name/bu/bullet/package.nix b/pkgs/by-name/bu/bullet/package.nix
+index 287716871294..ed90d083b421 100644
+--- a/pkgs/by-name/bu/bullet/package.nix
++++ b/pkgs/by-name/bu/bullet/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   libGLU,
+   libGL,
+@@ -26,6 +27,14 @@ stdenv.mkDerivation rec {
+     libglut
    ];
  
-+  # ref. https://github.com/openscenegraph/OpenSceneGraph/pull/1373
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "CMAKE_MINIMUM_REQUIRED(VERSION 2.8.0 FATAL_ERROR)" \
-+      "CMAKE_MINIMUM_REQUIRED(VERSION 3.10)"
-+  '';
++  patches = [
++    # fix for CMake v4, merged upstream
++    (fetchpatch {
++      url = "https://github.com/bulletphysics/bullet3/commit/d1a4256b3a019117f2bb6cb8c63d6367aaf512e2.patch";
++      hash = "sha256-FklMKYw5dKUcR5kZOkqv+KVLcWL/7r/0SAdYolmrn5A=";
++    })
++  ];
 +
-   cmakeFlags =
-     lib.optional (!withApps) "-DBUILD_OSG_APPLICATIONS=OFF"
-     ++ lib.optional withExamples "-DBUILD_OSG_EXAMPLES=ON";
+   postPatch = ''
+     substituteInPlace examples/ThirdPartyLibs/Gwen/CMakeLists.txt \
+       --replace "-DGLEW_STATIC" "-DGLEW_STATIC -Wno-narrowing"
