@@ -1,53 +1,61 @@
-From: "ldare373" <ldare373@users.noreply.github.com>
+From: "ldare373" <me@ldare373.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] immich.geodata: fix hash mismatch issues
-Date: Sat, 20 Sep 2025 20:18:52 +0000
-Message-ID: <444763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] immich.geodata: fix hash mismatch issues
+Date: Sat, 20 Sep 2025 20:18:53 +0000
+Message-ID: <444763.patch.904fa8f8c815@nixpkgs.nixlore.dev>
+In-Reply-To: <444763@nixpkgs.nixlore.dev>
+References: <444763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444763/commits/904fa8f8c815cf954bfb98dbd9dcd356da2f6747
 X-GitHub-Login: ldare373
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/im/immich/package.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444763
-base-commit: aec2312d626dabe9cb76922bbbdc8c81dafd3600
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index 6c53bddbd54d..354c9a17eba1 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -74,14 +74,19 @@ let
+   # The geodata website is not versioned, so we use the internet archive
+   geodata =
+     let
+-      timestamp = "20250818205425";
+-      date =
+-        "${lib.substring 0 4 timestamp}-${lib.substring 4 2 timestamp}-${lib.substring 6 2 timestamp}T"
+-        + "${lib.substring 8 2 timestamp}:${lib.substring 10 2 timestamp}:${lib.substring 12 2 timestamp}Z";
++      timestamps= {
++        "cities500.zip"= "20250830185200";
++        "admin1CodesASCII.txt"= "20250828115302";
++        "admin2Codes.txt"= "20250828115302";
++      };
++      urls = builtins.mapAttrs (f: t: "https://web.archive.org/web/${t}/"
++        + "http://download.geonames.org/export/dump/${f}") timestamps; # Convert timestamps to URLs
++      date = (f: "${f 0 + f 2}-${f 4}-${f 6}T${f 8}:${f 10}:${f 12}Z")
++        (x: lib.substring x 2 timestamps."cities500.zip"); # ISO-8601 date format
+     in
+     runCommand "immich-geodata"
+       {
+-        outputHash = "sha256-zZHAomW1C4qReFbhme5dkVnTiLw+jmhZhzuYvoBVBCY=";
++        outputHash = "sha256-zcRHKkrb56WsjVoep7Bxm21UkWzqgo9Mx8f5FQD/W2s=";
+         outputHashMode = "recursive";
+         nativeBuildInputs = [
+           cacert
+@@ -93,10 +98,9 @@ let
+       }
+       ''
+         mkdir $out
+-        url="https://web.archive.org/web/${timestamp}/http://download.geonames.org/export/dump"
+-        curl -Lo ./cities500.zip "$url/cities500.zip"
+-        curl -Lo $out/admin1CodesASCII.txt "$url/admin1CodesASCII.txt"
+-        curl -Lo $out/admin2Codes.txt "$url/admin2Codes.txt"
++        curl -Lo ./cities500.zip "${urls."cities500.zip"}"
++        curl -Lo $out/admin1CodesASCII.txt "${urls."admin1CodesASCII.txt"}"
++        curl -Lo $out/admin2Codes.txt "${urls."admin2Codes.txt"}"
+         curl -Lo $out/ne_10m_admin_0_countries.geojson \
+           https://github.com/nvkelso/natural-earth-vector/raw/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries.geojson
+ 
