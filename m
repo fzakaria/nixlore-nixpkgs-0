@@ -1,15 +1,47 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.triton: relax build-system CMake 4 dep
-Date: Sat, 20 Sep 2025 01:55:13 +0000
-Message-ID: <444483.merged.1758333313@nixpkgs.nixlore.dev>
-In-Reply-To: <444483@nixpkgs.nixlore.dev>
-References: <444483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: 1.4.4 -> 1.4.5
+Date: Sat, 20 Sep 2025 01:55:26 +0000
+Message-ID: <444441.c3314392357@nixpkgs.nixlore.dev>
+In-Reply-To: <444441@nixpkgs.nixlore.dev>
+References: <444441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444483
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444441#issuecomment-3314392357
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0a2b53418a20ee8867c6012a322c9a99748992e3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444441`
+Commit: `a9e48feca6fa4b80f206f3c65ba1fb52741564fa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- btop
+- btop-cuda
+- btop-rocm
+- hyprpanel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- btop
+- btop-cuda
+- hyprpanel
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- btop
+- btop-cuda
