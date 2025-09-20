@@ -1,21 +1,27 @@
 From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] linphonePackages: update & refactor
-Date: Sat, 20 Sep 2025 14:27:45 +0000
-Message-ID: <444603.c3315003025@nixpkgs.nixlore.dev>
-In-Reply-To: <444603@nixpkgs.nixlore.dev>
-References: <444603@nixpkgs.nixlore.dev>
+Date: Sat, 20 Sep 2025 14:28:26 +0000
+Message-ID: <444603.rc2365648066@nixpkgs.nixlore.dev>
+In-Reply-To: <444603.rc2365635969@nixpkgs.nixlore.dev>
+References: <444603@nixpkgs.nixlore.dev> <444603.rc2365635969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444603#issuecomment-3315003025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444603#discussion_r2365648066
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @philiptaron for the quick and detailed review!
+> diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
+> @@ -1,144 +1,24 @@
+> [...]
+> +    linphone-sdk-hash = "sha256-lv2phU2qF51OIejzjgaBUo9NIdDv4bbK+bpY37Gnr8U=";
+>    };
+> +  f =
+> +    self:
+> +    let
+> +      packages = lib.filterAttrs (name: value: value == "directory") (builtins.readDir ./.);
+> +    in
+> +    libsForQt5 // (lib.mapAttrs (name: value: self.callPackage ./${name} { }) packages);
 
-I'll have a look at your suggestions in detail successively, as for your main point:
-
-> My only really substantial piece of feedback is that I don't know if linphonePackages really needs to exist. Pulling all the various vendored libraries into a scope is a really good idea. It can happen inside of pkgs/by-name/li/linphone, keeping the rules of by-name. After all, it'd be pretty unexpected to have other applications make use of linphone versions outside of the derivation, right? Other than plugins.
-
-There are _some_ packages that depend on linphone libraries, which, to my limited understanding, aren't just plugins for other linphone apps, and also aren't developed by BC. Examples in nixpkgs (that I had to modify) are `trx` and `libosmoabis`. `trx` appears to be a standalone application, and `libosmoabis` seems to be used as part of a different application suite.
+Can you clarify what you mean by minimal set? Is there a preferred way to do this, or do you mean manually adding in the required packages?
