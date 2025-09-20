@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mattermostLatest: 10.11.2 -> 10.12.0
-Date: Sat, 20 Sep 2025 18:44:22 +0000
-Message-ID: <441656.c3315167154@nixpkgs.nixlore.dev>
-In-Reply-To: <441656@nixpkgs.nixlore.dev>
-References: <441656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 2.1.2 -> 2.2.3
+Date: Sat, 20 Sep 2025 22:03:42 +0000
+Message-ID: <441865.merged.1758405822@nixpkgs.nixlore.dev>
+In-Reply-To: <441865@nixpkgs.nixlore.dev>
+References: <441865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441656#issuecomment-3315167154
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441865
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that this version of Mattermost cannot run from a Nix shell due to non-writable in-store configuration file. Is this a regression?
+Merged into master as a105c17ce6b0741778f8c38646a18926d7d00735.
