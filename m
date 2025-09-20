@@ -1,57 +1,47 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildkite-agent-metrics: 5.9.13 -> 5.10.0
-Date: Sat, 20 Sep 2025 03:39:47 +0000
-Message-ID: <444513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildkite-agent-metrics: 5.9.13 -> 5.10.0
+Date: Sat, 20 Sep 2025 03:39:48 +0000
+Message-ID: <444513.patch.dbb20db60058@nixpkgs.nixlore.dev>
+In-Reply-To: <444513@nixpkgs.nixlore.dev>
+References: <444513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444513/commits/dbb20db60058c26ac5e2a617d61dc41dc6a9e5d5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/buildkite/buildkite-agent-metrics/compare/v5.9.13...v5.10.0
-
-Closes: #424256
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bu/buildkite-agent-metrics/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444513
-base-commit: a1f8d9849584b6a377aeffa2060df296ede77d43
+diff --git a/pkgs/by-name/bu/buildkite-agent-metrics/package.nix b/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
+index 1c416a848597..14cef84eab9c 100644
+--- a/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
++++ b/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
+@@ -5,7 +5,9 @@
+ }:
+ buildGoModule rec {
+   pname = "buildkite-agent-metrics";
+-  version = "5.9.13";
++  version = "5.10.0";
++
++  __darwinAllowLocalNetworking = true;
+ 
+   outputs = [
+     "out"
+@@ -16,10 +18,10 @@ buildGoModule rec {
+     owner = "buildkite";
+     repo = "buildkite-agent-metrics";
+     rev = "v${version}";
+-    hash = "sha256-AVFQ3GP4YDQ6d9NSeol3Eobxzmoa9bRyCAKTsDbyZyQ=";
++    hash = "sha256-QE4IY1yU8X1zG+jf7eBWiSjN3HvDqr2Avhs3Bub+xB0=";
+   };
+ 
+-  vendorHash = "sha256-RQmxYxTcQn5VEy8Z96EtArYBnODmde1RlV4CA6fhbZA=";
++  vendorHash = "sha256-r088XQKYx0D0OVfz/nqhWL0LLCf4X13WqYikJKlLr3c=";
+ 
+   postInstall = ''
+     mkdir -p $lambda/bin
