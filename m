@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.trivial: add boolToBit
-Date: Sat, 20 Sep 2025 20:16:20 +0000
-Message-ID: <443913.c3315233443@nixpkgs.nixlore.dev>
-In-Reply-To: <443913@nixpkgs.nixlore.dev>
-References: <443913@nixpkgs.nixlore.dev>
+Subject: Re: calibre: No module named 'msgpack'
+Date: Sat, 20 Sep 2025 20:58:33 +0000
+Message-ID: <443794.c3315253655@nixpkgs.nixlore.dev>
+In-Reply-To: <443794@nixpkgs.nixlore.dev>
+References: <443794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443913#issuecomment-3315233443
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443794#issuecomment-3315253655
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Very much against in this current form, because in bash 0 means success while 1 means failure. If we want this, the name of the function has to be unambiguous.
-
-What do you think about renaming it to `boolToBinary`?
+#442196 is merged.
