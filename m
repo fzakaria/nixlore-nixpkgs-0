@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-colorizer: 5.0.0 -> 5.0.1
-Date: Sat, 20 Sep 2025 12:53:40 +0000
-Message-ID: <444621.merged.1758372820@nixpkgs.nixlore.dev>
-In-Reply-To: <444621@nixpkgs.nixlore.dev>
-References: <444621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karabiner-elements: fix notarisation
+Date: Sat, 20 Sep 2025 12:54:30 +0000
+Message-ID: <444622.c3314953741@nixpkgs.nixlore.dev>
+In-Reply-To: <444622@nixpkgs.nixlore.dev>
+References: <444622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444621
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444622#issuecomment-3314953741
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47a1390db3f9fbe3fb2a9f3df1b98c79e7db0a42.
+this fixes the signing, and makes it work on darwin finally, i have a pr in nix-darwin https://github.com/nix-darwin/nix-darwin/pull/1595 to make this work properly
