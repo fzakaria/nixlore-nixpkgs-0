@@ -1,17 +1,57 @@
-From: "lxp" <lxp@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: fix Scudo allocator due to LLVM update
-Date: Sat, 20 Sep 2025 17:46:49 +0000
-Message-ID: <444605.c3315135865@nixpkgs.nixlore.dev>
-In-Reply-To: <444605@nixpkgs.nixlore.dev>
-References: <444605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.inflate64: 1.0.1 -> 1.0.2
+Date: Sat, 20 Sep 2025 17:48:16 +0000
+Message-ID: <444718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444605#issuecomment-3315135865
-X-GitHub-Login: lxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444718
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Reapplied in #444670 to batch up the mass rebuild from the LLVM change. It should reach `master` in a couple of weeks. The NixOS parts could be cherry‐picked to `master` to get the fix out sooner; I’ll happily merge a PR to do that, or if you want me to handle it let me know and I’ll try to get to it.
+Changelog: https://codeberg.org/miurahr/inflate64/src/tag/v1.0.2/docs/Changelog.rst#v1.0.2
 
-Thank you! I am not sure that the NixOS parts make a lot of sense on its own since it would still lead to runtime warnings all over the place. Best would be to merge everything together.
+Closes: #436811
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444718
+base-commit: 03845ec2f3aa41bfbb98273f34c6f18211deb276
