@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: `nix store optimise` breaks wine
-Date: Sat, 20 Sep 2025 07:45:38 +0000
-Message-ID: <444543.c3314744375@nixpkgs.nixlore.dev>
-In-Reply-To: <444543@nixpkgs.nixlore.dev>
-References: <444543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypck: 0.8.10 -> 0.8.12
+Date: Sat, 20 Sep 2025 07:45:43 +0000
+Message-ID: <444148.merged.1758354343@nixpkgs.nixlore.dev>
+In-Reply-To: <444148@nixpkgs.nixlore.dev>
+References: <444148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444543#issuecomment-3314744375
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444148
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit puzzled about this report: I have been using wine with `nix.optimise.automatic` on NixOS for almost a decade and never noticed any problem. Either wine changed its behaviour very recently (like after NixOS 25.05) or there's something else required to trigger the issue.
+Merged into master as 162e27b07f46727ddedb3e581fc97b9462e98fa3.
