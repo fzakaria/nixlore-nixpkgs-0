@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquidsoap: 2.3.3 -> 2.4.0
-Date: Sat, 20 Sep 2025 09:33:55 +0000
-Message-ID: <444575.patch.a781ef33b1af@nixpkgs.nixlore.dev>
-In-Reply-To: <444575@nixpkgs.nixlore.dev>
-References: <444575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: tests: Ensure end-user DHCPv6-PD log message is recorded
+Date: Sat, 20 Sep 2025 09:38:35 +0000
+Message-ID: <444576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444575/commits/a781ef33b1afbf9955aa6ea85a6134fda86928f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444576
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/liquidsoap/full.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
-index 9e1d921b3541..b68373f5e2a7 100644
---- a/pkgs/tools/audio/liquidsoap/full.nix
-+++ b/pkgs/tools/audio/liquidsoap/full.nix
-@@ -23,7 +23,7 @@
- 
- let
-   pname = "liquidsoap";
--  version = "2.3.3";
-+  version = "2.4.0";
- in
- stdenv.mkDerivation {
-   inherit pname version;
-@@ -32,7 +32,7 @@ stdenv.mkDerivation {
-     owner = "savonet";
-     repo = "liquidsoap";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EQFWFtgWvwsV+ZhO36Sd7mpxYOnd4Vv6Z+6xsgi335k=";
-+    hash = "sha256-PVaprBzjdVc4qhzHrBdjU/z03aUdacj4TjT0Gywv7js=";
-   };
- 
-   postPatch = ''
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444576
+base-commit: a74ebf3f358a0353023d0a2b6b12bebad8fd2d86
