@@ -1,29 +1,61 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linphonePackages: update & refactor
-Date: Sat, 20 Sep 2025 15:06:09 +0000
-Message-ID: <444603.rc2365673359@nixpkgs.nixlore.dev>
-In-Reply-To: <444603.rc2365632157@nixpkgs.nixlore.dev>
-References: <444603@nixpkgs.nixlore.dev> <444603.rc2365632157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nebula: enable reloadable configuration
+Date: Sat, 20 Sep 2025 15:06:59 +0000
+Message-ID: <444668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444603#discussion_r2365673359
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444668
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/linphone/belcard/default.nix b/pkgs/applications/networking/instant-messengers/linphone/belcard/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  # tests
-> +  belcard,
-> +  testers,
-> +}:
-> +mkLinphoneDerivation {
-> +  pname = "belcard";
-> +
+Optional support for reloading instead of restarting. This works by moving the config into `/etc/${netName}-nebula.yml` via `reloadTriggers`.
 
-This would necessitate ignoring the passed `version` in favor of `linphoneVersion` within `mkLinphoneDerivation`, which I think forms kind of an anti-pattern. Otherwise maintainers run the risk of accidentally specifying a version in a new package manually, which would result in a failed build.
+This succeeds https://github.com/NixOS/nixpkgs/pull/396898 and (due to accidentally closing it)  #428961.
 
-Other similar scopes like KDE also don't have this, for examples search the repo for invocations of `mkKdeDerivation`.
+---
+
+I've tested this with firewall rule changes on a live machine and it works, I don't know how I would build a NixOS test around it though.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444668
+base-commit: e50e6df6f20f57415dc5ae4bb5bcf14d3b45e7eb
