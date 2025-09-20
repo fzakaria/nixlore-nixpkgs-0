@@ -1,36 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.elasticsearch8: add missing inputs
-Date: Sat, 20 Sep 2025 11:10:56 +0000
-Message-ID: <444587.c3314901691@nixpkgs.nixlore.dev>
-In-Reply-To: <444587@nixpkgs.nixlore.dev>
-References: <444587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 25.07.5 -> 25.09.2
+Date: Sat, 20 Sep 2025 11:12:35 +0000
+Message-ID: <444594.c3314902253@nixpkgs.nixlore.dev>
+In-Reply-To: <444594@nixpkgs.nixlore.dev>
+References: <444594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444587#issuecomment-3314901691
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444594#issuecomment-3314902253
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 444587`
-Commit: `8eef4a2436910519fd9e9da33d70d4ee9cd0dbd2`
+Command: `nixpkgs-review pr 444594`
+Commit: [`c4399432e37459dcf552880505a8faa88b804fc6`](https://github.com/NixOS/nixpkgs/commit/c4399432e37459dcf552880505a8faa88b804fc6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4399432e37459dcf552880505a8faa88b804fc6..pull/444594/head))
+Merge: [`6a54b91c108800b11c0ea9259ac4622dd784bd58`](https://github.com/NixOS/nixpkgs/commit/6a54b91c108800b11c0ea9259ac4622dd784bd58)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/17878877032
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 9 packages built:
 
-- elasticsearch-curator
-- elasticsearch-curator.dist
-- python312Packages.elasticsearch8
-- python312Packages.elasticsearch8.dist
-- python312Packages.es-client
-- python312Packages.es-client.dist
-- python313Packages.elasticsearch8
-- python313Packages.elasticsearch8.dist
-- python313Packages.es-client
-- python313Packages.es-client.dist
+- anki
+- anki-sync-server
+- anki.doc
+- anki.lib
+- anki.man
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- anki
+- anki-sync-server
+- anki.doc
+- anki.lib
+- anki.man
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- anki-sync-server
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- anki-sync-server
