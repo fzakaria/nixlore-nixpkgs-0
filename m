@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_h2o:_2.3.0-rolling-2025-09-05_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2025-09-20?=
-Date: Sat, 20 Sep 2025 13:57:47 +0000
-Message-ID: <442363.c3314987148@nixpkgs.nixlore.dev>
-In-Reply-To: <442363@nixpkgs.nixlore.dev>
-References: <442363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: set CC env variable in wrapper
+Date: Sat, 20 Sep 2025 14:13:05 +0000
+Message-ID: <442368.c3314995632@nixpkgs.nixlore.dev>
+In-Reply-To: <442368@nixpkgs.nixlore.dev>
+References: <442368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442363#issuecomment-3314987148
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442368#issuecomment-3314995632
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test movim.ejabberd-h2o
+(hopefully) fixed the cross
