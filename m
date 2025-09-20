@@ -1,15 +1,274 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextpnr: 0.8 -> 0.9
-Date: Sat, 20 Sep 2025 20:00:49 +0000
-Message-ID: <442852.merged.1758398449@nixpkgs.nixlore.dev>
-In-Reply-To: <442852@nixpkgs.nixlore.dev>
-References: <442852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.7.0 -> 24.8.0
+Date: Sat, 20 Sep 2025 22:05:45 +0000
+Message-ID: <442887.c3315289475@nixpkgs.nixlore.dev>
+In-Reply-To: <442887@nixpkgs.nixlore.dev>
+References: <442887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442852
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442887#issuecomment-3315289475
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1926d297e5fe9043d4a2ee660fc4da0d121a5b37.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442887`
+Commit: `9d90893b944e4754de5f36d467738387af47a163`
+
+---
+### `aarch64-darwin`
+
+  :x: 5 packages failed to build:
+
+- nodePackages_latest.cdktf-cli
+- nodePackages_latest.esy
+- nodePackages_latest.keyoxide
+- nodePackages_latest.vega-cli
+- nodePackages_latest.vega-lite
+
+  :white_check_mark: 148 packages built:
+
+- corepack_24 (corepack_latest)
+- devmode
+- github-runner
+- nodePackages_latest.alex
+- nodePackages_latest.audiosprite
+- nodePackages_latest.awesome-lint
+- nodePackages_latest.aws-cdk
+- nodePackages_latest.bower
+- nodePackages_latest.browser-sync
+- nodePackages_latest.browserify
+- nodePackages_latest.cdk8s-cli
+- nodePackages_latest.clipboard-cli
+- nodePackages_latest.coc-cmake
+- nodePackages_latest.coc-docker
+- nodePackages_latest.coc-emmet
+- nodePackages_latest.coc-eslint
+- nodePackages_latest.coc-explorer
+- nodePackages_latest.coc-flutter
+- nodePackages_latest.coc-git
+- nodePackages_latest.coc-go
+- nodePackages_latest.coc-haxe
+- nodePackages_latest.coc-highlight
+- nodePackages_latest.coc-html
+- nodePackages_latest.coc-java
+- nodePackages_latest.coc-jest
+- nodePackages_latest.coc-json
+- nodePackages_latest.coc-lists
+- nodePackages_latest.coc-ltex
+- nodePackages_latest.coc-markdownlint
+- nodePackages_latest.coc-pairs
+- nodePackages_latest.coc-prettier
+- nodePackages_latest.coc-r-lsp
+- nodePackages_latest.coc-rls
+- nodePackages_latest.coc-rust-analyzer
+- nodePackages_latest.coc-sh
+- nodePackages_latest.coc-smartf
+- nodePackages_latest.coc-snippets
+- nodePackages_latest.coc-solargraph
+- nodePackages_latest.coc-spell-checker
+- nodePackages_latest.coc-sqlfluff
+- nodePackages_latest.coc-stylelint
+- nodePackages_latest.coc-sumneko-lua
+- nodePackages_latest.coc-tabnine
+- nodePackages_latest.coc-texlab
+- nodePackages_latest.coc-tsserver
+- nodePackages_latest.coc-ultisnips
+- nodePackages_latest.coc-vetur
+- nodePackages_latest.coc-vimlsp
+- nodePackages_latest.coc-vimtex
+- nodePackages_latest.coc-wxml
+- nodePackages_latest.coc-yaml
+- nodePackages_latest.coc-yank
+- nodePackages_latest.code-theme-converter
+- nodePackages_latest.conventional-changelog-cli
+- nodePackages_latest.cpy-cli
+- nodePackages_latest.create-cycle-app
+- nodePackages_latest.cspell
+- nodePackages_latest.csslint
+- nodePackages_latest.dhcp
+- nodePackages_latest.diff2html-cli
+- nodePackages_latest.dotenv-vault
+- nodePackages_latest.elasticdump
+- nodePackages_latest.elm-oracle
+- nodePackages_latest.emoj
+- nodePackages_latest.emojione
+- nodePackages_latest.fauna-shell
+- nodePackages_latest.fkill-cli
+- nodePackages_latest.fleek-cli
+- nodePackages_latest.forever
+- nodePackages_latest.fx
+- nodePackages_latest.gatsby-cli
+- nodePackages_latest.grunt-cli
+- nodePackages_latest.gulp
+- nodePackages_latest.gulp-cli
+- nodePackages_latest.he
+- nodePackages_latest.hs-airdrop
+- nodePackages_latest.imapnotify
+- nodePackages_latest.js-beautify
+- nodePackages_latest.js-yaml
+- nodePackages_latest.jsdoc
+- nodePackages_latest.jshint
+- nodePackages_latest.json
+- nodePackages_latest.json-diff
+- nodePackages_latest.json-refs
+- nodePackages_latest.json-server
+- nodePackages_latest.jsonlint
+- nodePackages_latest.jsonplaceholder
+- nodePackages_latest.katex
+- nodePackages_latest.lcov-result-merger
+- nodePackages_latest.live-server
+- nodePackages_latest.livedown
+- nodePackages_latest.localtunnel
+- nodePackages_latest.lua-fmt
+- nodePackages_latest.madoko
+- nodePackages_latest.makam
+- nodePackages_latest.mastodon-bot
+- nodePackages_latest.mathjax
+- nodePackages_latest.meat
+- nodePackages_latest.mocha
+- nodePackages_latest.multi-file-swagger
+- nodePackages_latest.nijs
+- nodePackages_latest.node-gyp-build
+- nodePackages_latest.node2nix
+- nodejs_24 (nodePackages_latest.nodejs, nodejs_latest)
+- nodejs_24.dev (nodePackages_latest.nodejs.dev, nodejs_latest.dev)
+- nodejs_24.libv8 (nodePackages_latest.nodejs.libv8, nodejs_latest.libv8)
+- nodePackages_latest.np
+- nodePackages_latest.npm-merge-driver
+- nodePackages_latest.nrm
+- nodePackages_latest.parsoid
+- nodePackages_latest.peerflix
+- nodePackages_latest.peerflix-server
+- nodePackages_latest.poor-mans-t-sql-formatter-cli
+- nodePackages_latest.postcss
+- nodePackages_latest.prebuild-install
+- nodePackages_latest.prettier
+- nodePackages_latest.pscid
+- nodePackages_latest.pulp
+- nodePackages_latest.purescript-language-server
+- nodePackages_latest.purescript-psa
+- nodePackages_latest.purs-tidy
+- nodePackages_latest.purty
+- nodePackages_latest.rimraf
+- nodePackages_latest.rush
+- nodePackages_latest.sass
+- nodePackages_latest.semver
+- nodePackages_latest.serve
+- nodePackages_latest.sloc
+- nodePackages_latest.smartdc
+- nodePackages_latest.speed-test
+- nodePackages_latest.svelte-check
+- nodePackages_latest.svgo
+- nodePackages_latest.tern
+- nodePackages_latest.tiddlywiki
+- nodePackages_latest.ts-node
+- nodePackages_latest.tsun
+- nodePackages_latest.ttf2eot
+- nodePackages_latest.unified-language-server
+- nodePackages_latest.uppy-companion
+- nodePackages_latest.vercel
+- nodePackages_latest.vscode-json-languageserver
+- nodePackages_latest.wavedrom-cli
+- nodePackages_latest.webpack
+- nodePackages_latest.wring
+- nodejs-slim_24 (nodejs-slim_latest)
+- nodejs-slim_24.dev (nodejs-slim_latest.dev)
+- nodejs-slim_24.libv8 (nodejs-slim_latest.libv8)
+- tailwindcss-language-server
+
+---
+
+Error logs: `aarch64-darwin`
+
+nodePackages_latest.cdktf-cli
+<pre>npm error       | ^~~~~~~~~~~~~~~~~~~~~~
+npm error /nix/store/f5a78qrkdx3c8q6laxqihvjjkl1z2jly-node-sources/src/node.h:1313:3: note: expanded from macro &#x27;NODE_MODULE&#x27;
+npm error  1313 |   NODE_MODULE_X(modname, regfunc, NULL, 0)  // NOLINT (readability/null_usage)
+npm error       |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+npm error /nix/store/f5a78qrkdx3c8q6laxqihvjjkl1z2jly-node-sources/src/node.h:1279:7: note: expanded from macro &#x27;NODE_MODULE_X&#x27;
+npm error  1279 |       (node::addon_register_func) (regfunc),                          \
+npm error       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+npm error 4 warnings and 2 errors generated.
+npm error make: *** [pty.target.mk:124: Release/obj.target/pty/src/unix/pty.o] Error 1
+npm error gyp ERR! build error
+npm error gyp ERR! stack Error: `make` failed with exit code: 2
+npm error gyp ERR! stack at ChildProcess.&lt;anonymous&gt; (/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/lib/node_modules/npm/node_modules/node-gyp/lib/build.js:219:23)
+npm error gyp ERR! System Darwin 24.6.0
+npm error gyp ERR! command &quot;/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/bin/node&quot; &quot;/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js&quot; &quot;rebuild&quot;
+npm error gyp ERR! cwd /nix/store/wwwy94fll448y61jnxb8psa57g7avpm4-cdktf-cli-0.20.11/lib/node_modules/cdktf-cli/node_modules/@cdktf/node-pty-prebuilt-multiarch
+npm error gyp ERR! node -v v24.8.0
+npm error gyp ERR! node-gyp -v v11.2.0
+npm error gyp ERR! not ok
+|npm error A complete log of this run can be found in: /private/tmp/nix-build-cdktf-cli-0.20.11.drv-0/.npm/_logs/2025-09-20T22_03_55_426Z-debug-0.log
+|</pre>
+
+nodePackages_latest.esy
+<pre>\|/npm error code 1
+/npm error path /nix/store/jjg4h9snkdbgbkx7x0ms1f29vr2gw33a-esy-0.8.0/lib/node_modules/esy
+/npm error command failed
+/npm error command sh -c node -e &quot;process.env[&#x27;OCAML_VERSION&#x27;] = process.platform == &#x27;linux&#x27; ? &#x27;4.12.0-musl.static.flambda&#x27;: &#x27;4.12.0&#x27;; process.env[&#x27;OCAML_PKG_NAME&#x27;] = &#x27;ocaml&#x27;; require(&#x27;./postinstall.js&#x27;)&quot;
+/npm error importing: esy_zlib-69728f06
+npm error importing: esy-bca994a1
+npm error Done!
+npm error Detected macOS arm64. Signing binaries...
+/npm error error: Error: Command failed: codesign --sign - --force --preserve-metadata=entitlements,requirements,flags,runtime /nix/store/jjg4h9snkdbgbkx7x0ms1f29vr2gw33a-esy-0.8.0/lib/node_modules/esy/3/i/esy-bca994a1/bin/esy
+npm error     at genericNodeError (node:internal/errors:985:15)
+npm error     at wrappedFn (node:internal/errors:539:14)
+npm error     at checkExecSyncError (node:child_process:925:11)
+npm error     at Object.execSync (node:child_process:997:15)
+npm error     at codesign (/nix/store/jjg4h9snkdbgbkx7x0ms1f29vr2gw33a-esy-0.8.0/lib/node_modules/esy/esyInstallRelease.js:186:6)
+npm error     at sign (/nix/store/jjg4h9snkdbgbkx7x0ms1f29vr2gw33a-esy-0.8.0/lib/node_modules/esy/esyInstallRelease.js:192:3)
+npm error     at /nix/store/jjg4h9snkdbgbkx7x0ms1f29vr2gw33a-esy-0.8.0/lib/node_modules/esy/esyInstallRelease.js:527:7
+npm error     at Array.forEach (&lt;anonymous&gt;)
+npm error     at /nix/store/jjg4h9snkdbgbkx7x0ms1f29vr2gw33a-esy-0.8.0/lib/node_modules/esy/esyInstallRelease.js:526:19
+/npm error A complete log of this run can be found in: /private/tmp/nix-build-esy-0.8.0.drv-0/.npm/_logs/2025-09-20T22_04_00_495Z-debug-0.log
+/</pre>
+
+nodePackages_latest.keyoxide
+<pre>npm error gyp ERR! System Darwin 24.6.0
+npm error gyp ERR! command &quot;/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/bin/node&quot; &quot;/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js&quot; &quot;build&quot; &quot;--fallback-to-build&quot; &quot;--update-binary&quot; &quot;--module=/nix/store/k5sy799n4jl2gkk3byp0a4idwvixklwa-keyoxide-0.4.4/lib/node_modules/keyoxide/node_modules/canvas/build/Release/canvas.node&quot; &quot;--module_name=canvas&quot; &quot;--module_path=/nix/store/k5sy799n4jl2gkk3byp0a4idwvixklwa-keyoxide-0.4.4/lib/node_modules/keyoxide/node_modules/canvas/build/Release&quot; &quot;--napi_version=10&quot; &quot;--node_abi_napi=napi&quot; &quot;--napi_build_version=0&quot; &quot;--node_napi_label=node-v137&quot;
+npm error gyp ERR! cwd /nix/store/k5sy799n4jl2gkk3byp0a4idwvixklwa-keyoxide-0.4.4/lib/node_modules/keyoxide/node_modules/canvas
+npm error gyp ERR! node -v v24.8.0
+npm error gyp ERR! node-gyp -v v11.2.0
+npm error gyp ERR! not ok
+npm error node-pre-gyp ERR! build error
+npm error node-pre-gyp ERR! stack Error: Failed to execute &#x27;/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/bin/node /nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js build --fallback-to-build --update-binary --module=/nix/store/k5sy799n4jl2gkk3byp0a4idwvixklwa-keyoxide-0.4.4/lib/node_modules/keyoxide/node_modules/canvas/build/Release/canvas.node --module_name=canvas --module_path=/nix/store/k5sy799n4jl2gkk3byp0a4idwvixklwa-keyoxide-0.4.4/lib/node_modules/keyoxide/node_modules/canvas/build/Release --napi_version=10 --node_abi_napi=napi --napi_build_version=0 --node_napi_label=node-v137&#x27; (1)
+npm error node-pre-gyp ERR! stack     at ChildProcess.&lt;anonymous&gt; (/nix/store/k5sy799n4jl2gkk3byp0a4idwvixklwa-keyoxide-0.4.4/lib/node_modules/keyoxide/node_modules/@mapbox/node-pre-gyp/lib/util/compile.js:89:23)
+npm error node-pre-gyp ERR! stack     at ChildProcess.emit (node:events:508:28)
+npm error node-pre-gyp ERR! stack     at maybeClose (node:internal/child_process:1101:16)
+npm error node-pre-gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:305:5)
+npm error node-pre-gyp ERR! System Darwin 24.6.0
+npm error node-pre-gyp ERR! command &quot;/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/bin/node&quot; &quot;/nix/store/k5sy799n4jl2gkk3byp0a4idwvixklwa-keyoxide-0.4.4/lib/node_modules/keyoxide/node_modules/.bin/node-pre-gyp&quot; &quot;install&quot; &quot;--fallback-to-build&quot; &quot;--update-binary&quot;
+npm error node-pre-gyp ERR! cwd /nix/store/k5sy799n4jl2gkk3byp0a4idwvixklwa-keyoxide-0.4.4/lib/node_modules/keyoxide/node_modules/canvas
+npm error node-pre-gyp ERR! node -v v24.8.0
+npm error node-pre-gyp ERR! node-pre-gyp -v v1.0.11
+npm error node-pre-gyp ERR! not ok
+\npm error A complete log of this run can be found in: /private/tmp/nix-build-keyoxide-0.4.4.drv-0/.npm/_logs/2025-09-20T22_04_43_166Z-debug-0.log
+\</pre>
+
+nodePackages_latest.vega-cli
+<pre>npm error gyp ERR! System Darwin 24.6.0
+npm error gyp ERR! command &quot;/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/bin/node&quot; &quot;/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js&quot; &quot;build&quot; &quot;--fallback-to-build&quot; &quot;--update-binary&quot; &quot;--module=/nix/store/g8994gzgbki0yi3wlrrdwymsf0kr890w-vega-cli-5.32.0/lib/node_modules/vega-cli/node_modules/canvas/build/Release/canvas.node&quot; &quot;--module_name=canvas&quot; &quot;--module_path=/nix/store/g8994gzgbki0yi3wlrrdwymsf0kr890w-vega-cli-5.32.0/lib/node_modules/vega-cli/node_modules/canvas/build/Release&quot; &quot;--napi_version=10&quot; &quot;--node_abi_napi=napi&quot; &quot;--napi_build_version=0&quot; &quot;--node_napi_label=node-v137&quot;
+npm error gyp ERR! cwd /nix/store/g8994gzgbki0yi3wlrrdwymsf0kr890w-vega-cli-5.32.0/lib/node_modules/vega-cli/node_modules/canvas
+npm error gyp ERR! node -v v24.8.0
+npm error gyp ERR! node-gyp -v v11.2.0
+npm error gyp ERR! not ok
+npm error node-pre-gyp ERR! build error
+npm error node-pre-gyp ERR! stack Error: Failed to execute &#x27;/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/bin/node /nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js build --fallback-to-build --update-binary --module=/nix/store/g8994gzgbki0yi3wlrrdwymsf0kr890w-vega-cli-5.32.0/lib/node_modules/vega-cli/node_modules/canvas/build/Release/canvas.node --module_name=canvas --module_path=/nix/store/g8994gzgbki0yi3wlrrdwymsf0kr890w-vega-cli-5.32.0/lib/node_modules/vega-cli/node_modules/canvas/build/Release --napi_version=10 --node_abi_napi=napi --napi_build_version=0 --node_napi_label=node-v137&#x27; (1)
+npm error node-pre-gyp ERR! stack     at ChildProcess.&lt;anonymous&gt; (/nix/store/g8994gzgbki0yi3wlrrdwymsf0kr890w-vega-cli-5.32.0/lib/node_modules/vega-cli/node_modules/@mapbox/node-pre-gyp/lib/util/compile.js:89:23)
+npm error node-pre-gyp ERR! stack     at ChildProcess.emit (node:events:508:28)
+npm error node-pre-gyp ERR! stack     at maybeClose (node:internal/child_process:1101:16)
+npm error node-pre-gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:305:5)
+npm error node-pre-gyp ERR! System Darwin 24.6.0
+npm error node-pre-gyp ERR! command &quot;/nix/store/ms4ad4y42lxaf1jjk19y4dnrd4d93ifn-nodejs-24.8.0/bin/node&quot; &quot;/nix/store/g8994gzgbki0yi3wlrrdwymsf0kr890w-vega-cli-5.32.0/lib/node_modules/vega-cli/node_modules/.bin/node-pre-gyp&quot; &quot;install&quot; &quot;--fallback-to-build&quot; &quot;--update-binary&quot;
+npm error node-pre-gyp ERR! cwd /nix/store/g8994gzgbki0yi3wlrrdwymsf0kr890w-vega-cli-5.32.0/lib/node_modules/vega-cli/node_modules/canvas
+npm error node-pre-gyp ERR! node -v v24.8.0
+npm error node-pre-gyp ERR! node-pre-gyp -v v1.0.11
+npm error node-pre-gyp ERR! not ok
+/npm error A complete log of this run can be found in: /private/tmp/nix-build-vega-cli-5.32.0.drv-0/.npm/_logs/2025-09-20T22_05_01_831Z-debug-0.log
+/</pre>
