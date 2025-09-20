@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xeus-zmq: 4.1.1 -> 4.1.2
-Date: Sat, 20 Sep 2025 20:36:09 +0000
-Message-ID: <444767.patch.6b107b862ec5@nixpkgs.nixlore.dev>
-In-Reply-To: <444767@nixpkgs.nixlore.dev>
-References: <444767@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ironbar:_0.16.1_=E2=86=92_0.17.0?=
+Date: Sat, 20 Sep 2025 20:39:14 +0000
+Message-ID: <444768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444767/commits/6b107b862ec56b197cf6918681f9ee3d19b0bcea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444768
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xeus-zmq/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Resolves ##444756
 
-diff --git a/pkgs/by-name/xe/xeus-zmq/package.nix b/pkgs/by-name/xe/xeus-zmq/package.nix
-index 64a96fd4514f..eda2a777bada 100644
---- a/pkgs/by-name/xe/xeus-zmq/package.nix
-+++ b/pkgs/by-name/xe/xeus-zmq/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xeus-zmq";
--  version = "4.1.1";
-+  version = "4.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "jupyter-xeus";
-     repo = "xeus-zmq";
-     tag = finalAttrs.version;
--    hash = "sha256-D/1rKU2CrDv9Y7CVluo9RnDvVGQfAbJX/iynLRdCPQA=";
-+    hash = "sha256-58eJMZK3pDxW3BJHuBznXa008OBd3cvBrhLKAP5Nrrs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444768
+base-commit: aec2312d626dabe9cb76922bbbdc8c81dafd3600
