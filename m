@@ -1,17 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ec2-data: sshd.service -> sshd-keygen.service
-Date: Sat, 20 Sep 2025 08:39:53 +0000
-Message-ID: <444040.c3314809807@nixpkgs.nixlore.dev>
-In-Reply-To: <444040@nixpkgs.nixlore.dev>
-References: <444040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uradvd: 0-unstable-2025-08-16 -> r26-1e64364d
+Date: Sat, 20 Sep 2025 08:55:34 +0000
+Message-ID: <443901.rc2365546103@nixpkgs.nixlore.dev>
+In-Reply-To: <443901.patch.1a5ffd7a5521@nixpkgs.nixlore.dev>
+References: <443901@nixpkgs.nixlore.dev> <443901.patch.1a5ffd7a5521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444040#issuecomment-3314809807
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443901#discussion_r2365546103
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't have to care for it personally, only accept that others do. We still use it at my company to manage a fleet of EC2, GCE and bare metal machines, and I'm trying to fix any showstopping issues I come across.
+> diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
+> @@ -2,17 +2,25 @@
+> [...]
+>  
+> -stdenv.mkDerivation {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "uradvd";
+> -  version = "0-unstable-2025-08-16";
+> +  version = "r26-1e64364d";
+> +
+> +  nativeBuildInputs = [
 
-While NixOps clearly is in limbo, and has been for years, it isn't officially abandoned. It's marked as "in low-maintenance mode" and still resides under the NixOS GitHub org. Version 4 is in active development, and probably what we'll move to when it's mature enough.
+Nit: `nativeBuildInputs` should go below `src`.
