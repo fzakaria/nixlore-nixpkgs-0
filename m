@@ -1,12 +1,12 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.grpcio: add missing typing-extensions dep
-Date: Sat, 20 Sep 2025 01:11:34 +0000
-Message-ID: <444486.c3314344815@nixpkgs.nixlore.dev>
-In-Reply-To: <444486@nixpkgs.nixlore.dev>
-References: <444486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocprofiler-register: patch old glog cmake policy version
+Date: Sat, 20 Sep 2025 01:13:42 +0000
+Message-ID: <444473.c3314348692@nixpkgs.nixlore.dev>
+In-Reply-To: <444473@nixpkgs.nixlore.dev>
+References: <444473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444486#issuecomment-3314344815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444473#issuecomment-3314348692
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 444486 --package python3Packages.grpcio`
-Commit: `d1f746e66d5655a1d92005342f517889934be69f`
+Command: `nixpkgs-review pr 444473 --package rocmPackages.rocprofiler-register`
+Commit: `ce16dd057ad90d14b20cba65630782aa4acd47d3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python3Packages.grpcio
-- python3Packages.grpcio.dev (python3Packages.grpcio.dev.dev, python3Packages.grpcio.dev.dist)
-- python3Packages.grpcio.dist (python3Packages.grpcio.dist.dev, python3Packages.grpcio.dist.dist)
+- rocmPackages.rocprofiler-register
