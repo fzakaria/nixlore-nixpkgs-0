@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Sat, 20 Sep 2025 18:06:53 +0000
-Message-ID: <444721.c3315146656@nixpkgs.nixlore.dev>
-In-Reply-To: <444721@nixpkgs.nixlore.dev>
-References: <444721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scipp: fix 25.08.0 hash from #438905
+Date: Sat, 20 Sep 2025 18:12:20 +0000
+Message-ID: <444684.c3315149525@nixpkgs.nixlore.dev>
+In-Reply-To: <444684@nixpkgs.nixlore.dev>
+References: <444684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3315146656
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444684#issuecomment-3315149525
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Please follow the nixpkgs contribution guidelines wrt to the commit message, so something like `scip: fix hash` or whatever, but no conventional commits.
 
-https://discourse.nixos.org/t/let-s-have-a-great-25-11-release-cycle/69475/3
+done @wolfgangwalther
