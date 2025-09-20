@@ -1,35 +1,30 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/by-name/README: explicitly suggest version specific override interfaces
-Date: Sat, 20 Sep 2025 16:34:20 +0000
-Message-ID: <444420.c3315091817@nixpkgs.nixlore.dev>
+Date: Sat, 20 Sep 2025 16:43:32 +0000
+Message-ID: <444420.c3315096631@nixpkgs.nixlore.dev>
 In-Reply-To: <444420@nixpkgs.nixlore.dev>
 References: <444420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420#issuecomment-3315091817
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420#issuecomment-3315096631
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we were ever to go about "formalizing" the override interface, I think we should make it so that only `with*` style flags are considered stable, everything else is fair game at being changed at any time, based on the derivations needs.
+> I think we should make it so that only `with*` style flags are considered stable, everything else is fair game at being changed at any time, based on the derivations needs.
 
-In that sense, for a package needing any JDK, we do:
+If this (or something like it; there are a lot of `enable*` and `*Support` parameters that express the same thing and should perhaps get the same treatment) becomes the documented standard, I would accept it as a compromise.
+
+I would suggest the following, though:
 
 ```
 {
-  lib,
-  stdenv,
-  fetchFromGitHub,
-
-  openjdk21,
-
-  # Stable API
-  withJDK ? openjdk21
+   concrete-foo-123 ? null,  # the `? null` here is the new thing
+   withFoo ? concrete-foo-123,
 }:
-stdenv.mkDerivation { ... }
+# optionally assert that withFoo is not null, unless the derivation can build without a foo
+...
 ```
 
-This is also nice at formalizing an expected way to override certain things, so that consumers dont have to change their attributes name based on whatever the derivation is doing.
-
-Then further along with this, any changes that change the `openjdk21` part should no longer be blocking issues, since they aren't the intended area to override things anyways. A `with*` flag explicitly indicates to the consumer that changing things around is acceptable, from this entrypoint. If it's not there, then an override is using internal details, and we don't honour stability for them.
+The package shouldn't communicate that it has a dependency on `concrete-foo-123` when `withFoo` can be specified instead, for any infrastructure using function argument metadata to discover such things.
