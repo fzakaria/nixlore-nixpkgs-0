@@ -1,27 +1,93 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove optional builtins prefixes from prelude functions
-Date: Sat, 20 Sep 2025 00:29:17 +0000
-Message-ID: <444432.rc2364902933@nixpkgs.nixlore.dev>
-In-Reply-To: <444432.r3247653356@nixpkgs.nixlore.dev>
-References: <444432@nixpkgs.nixlore.dev> <444432.r3247653356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: 0.24.1 -> 0.25.0
+Date: Sat, 20 Sep 2025 00:31:03 +0000
+Message-ID: <444472.c3314293377@nixpkgs.nixlore.dev>
+In-Reply-To: <444472@nixpkgs.nixlore.dev>
+References: <444472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444432#discussion_r2364902933
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444472#issuecomment-3314293377
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/src-only/default.nix b/pkgs/build-support/src-only/default.nix
-> @@ -60,9 +60,9 @@ in
-> [...]
->  # what arguments were effectively passed *to* mkDerivation as opposed to
-> -# builtins.derivation (by mkDerivation). For example, stdenv.mkDerivation
-> +# derivation (by mkDerivation). For example, stdenv.mkDerivation
->  # accepts an `env` attribute set which is postprocessed before being passed to
-> -# builtins.derivation. This can lead to evaluation failures, if we assume
-> +# derivation. This can lead to evaluation failures, if we assume
->  # that drvAttrs is equivalent to the arguments passed to mkDerivation.
->  # See https://github.com/NixOS/nixpkgs/issues/269539.
+## `nixpkgs-review` result
 
-These changes make the documentation worse and I would like them reverted
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444472`
+Commit: [`8d9fb1bcc76e5d0986ce009b3cf05922a7c6da90`](https://github.com/NixOS/nixpkgs/commit/8d9fb1bcc76e5d0986ce009b3cf05922a7c6da90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d9fb1bcc76e5d0986ce009b3cf05922a7c6da90..pull/444472/head))
+Merge: [`a4a3ea8b227ca09a4241ebfc3cc670bda5dfa8cf`](https://github.com/NixOS/nixpkgs/commit/a4a3ea8b227ca09a4241ebfc3cc670bda5dfa8cf)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17872606265
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-444472-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/1yxhq116fxwd1cbwvs46p7i50cjzyykj-xh-0.25.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-444472-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/d7135hdwpvrs0vgry4gsiajh7rvczaaq-xh-0.25.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-444472-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/sfvisqhasqzq1f0w45hkk0w9y3krqvv8-xh-0.25.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-444472-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/5m9bsilv9a99chv9jqr0h4sm5l2y11gq-xh-0.25.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xh
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- xh
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- xh
