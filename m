@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbget: 25.2 -> 25.3
-Date: Sat, 20 Sep 2025 00:34:36 +0000
-Message-ID: <439769.c3314297855@nixpkgs.nixlore.dev>
-In-Reply-To: <439769@nixpkgs.nixlore.dev>
-References: <439769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-contract: 2.4.1 -> 2.4.2
+Date: Sat, 20 Sep 2025 07:41:39 +0000
+Message-ID: <439682.c3314742157@nixpkgs.nixlore.dev>
+In-Reply-To: <439682@nixpkgs.nixlore.dev>
+References: <439682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439769#issuecomment-3314297855
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439682#issuecomment-3314742157
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5878
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439682`
+Commit: `7247e0ceae16892a8eb5d3891dc8f8754c72f379`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.netbox-contract
+- python313Packages.netbox-contract.dist
