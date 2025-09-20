@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "lxp" <lxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] caddy: 2.10.0 -> 2.10.2
-Date: Sat, 20 Sep 2025 16:23:52 +0000
-Message-ID: <437451.closed.1758385432@nixpkgs.nixlore.dev>
-In-Reply-To: <437451@nixpkgs.nixlore.dev>
-References: <437451@nixpkgs.nixlore.dev>
+Subject: Re: nixos/environment.memoryAllocator.provider: Building with scudo is broken
+Date: Sat, 20 Sep 2025 17:52:07 +0000
+Message-ID: <437368.c3315138603@nixpkgs.nixlore.dev>
+In-Reply-To: <437368@nixpkgs.nixlore.dev>
+References: <437368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437451
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437368#issuecomment-3315138603
+X-GitHub-Login: lxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For reference: The MR to master was reverted due to causing a mass-rebuild (https://github.com/NixOS/nixpkgs/pull/444663).  The fix now goes via staging (https://github.com/NixOS/nixpkgs/pull/444670).
