@@ -1,15 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theforceengine: 1.22.410 -> 1.22.420
-Date: Sat, 20 Sep 2025 13:56:01 +0000
-Message-ID: <444637.c3314986219@nixpkgs.nixlore.dev>
-In-Reply-To: <444637@nixpkgs.nixlore.dev>
-References: <444637@nixpkgs.nixlore.dev>
+Subject: Re: `services.wyoming.piper.<name>.useCuda` uses unknown option `config.cudaSupport`
+Date: Sat, 20 Sep 2025 13:56:07 +0000
+Message-ID: <444597.reopened.1758376567@nixpkgs.nixlore.dev>
+In-Reply-To: <444597@nixpkgs.nixlore.dev>
+References: <444597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444637#issuecomment-3314986219
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444597
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Reopened.
