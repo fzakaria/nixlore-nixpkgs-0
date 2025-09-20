@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monolith: fix build on darwin
+Subject: Re: [PATCH 0/1] maintainers: remove dpflug
 Date: Sat, 20 Sep 2025 16:21:18 +0000
-Message-ID: <444382.merged.1758385278@nixpkgs.nixlore.dev>
-In-Reply-To: <444382@nixpkgs.nixlore.dev>
-References: <444382@nixpkgs.nixlore.dev>
+Message-ID: <444526.merged.1758385278@nixpkgs.nixlore.dev>
+In-Reply-To: <444526@nixpkgs.nixlore.dev>
+References: <444526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444526
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70bba57bd615432508602750dded2c433f1bc982.
+Merged into master as 6914c193afcdeb4873b7af251aa2f98b2bc2e899.
