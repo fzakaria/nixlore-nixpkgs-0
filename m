@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat10: 10.1.44 -> 10.1.46
-Date: Sat, 20 Sep 2025 18:44:59 +0000
-Message-ID: <444391.c3315167488@nixpkgs.nixlore.dev>
-In-Reply-To: <444391@nixpkgs.nixlore.dev>
-References: <444391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.sectools: 1.4.4 -> 1.5.0
+Date: Sat, 20 Sep 2025 18:47:15 +0000
+Message-ID: <444346.merged.1758394035@nixpkgs.nixlore.dev>
+In-Reply-To: <444346@nixpkgs.nixlore.dev>
+References: <444346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444391#issuecomment-3315167488
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444346
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #444733
+Merged into master as 93efdf2d29b2c04546eb57ee125870d072cd81a9.
