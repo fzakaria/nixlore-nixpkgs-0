@@ -1,39 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazyhetzner: 0.0.4 -> 0.0.5
-Date: Sat, 20 Sep 2025 04:12:23 +0000
-Message-ID: <444522.patch.2a69a1baff26@nixpkgs.nixlore.dev>
-In-Reply-To: <444522@nixpkgs.nixlore.dev>
-References: <444522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.7.2 -> 4.8.0
+Date: Sat, 20 Sep 2025 04:16:11 +0000
+Message-ID: <444492.merged.1758341771@nixpkgs.nixlore.dev>
+In-Reply-To: <444492@nixpkgs.nixlore.dev>
+References: <444492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444522/commits/2a69a1baff262b7c47dcbc5dbdf98646dd479459
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444492
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grammeaway/lazyhetzner/releases/tag/v0.0.5
----
- pkgs/by-name/la/lazyhetzner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/la/lazyhetzner/package.nix b/pkgs/by-name/la/lazyhetzner/package.nix
-index e6cb5b746d7e..c3494c5c3b1b 100644
---- a/pkgs/by-name/la/lazyhetzner/package.nix
-+++ b/pkgs/by-name/la/lazyhetzner/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lazyhetzner";
--  version = "0.0.4";
-+  version = "0.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "grammeaway";
-     repo = "lazyhetzner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MPPe4Epr77aqAFOeDGj4lTAauR489hVqGz8uiIqdyW8=";
-+    hash = "sha256-1FXltNM+M8Txp1xoTqKcNI14dvbRQHl7izXtBQLYZTc=";
- 
-     leaveDotGit = true;
-     postFetch = ''
+Merged into master as b96c6f0150c5c0f58d44043fab29e2958ac358b3.
