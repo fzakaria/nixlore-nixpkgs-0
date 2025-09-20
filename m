@@ -1,22 +1,48 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: unmute ldconfig
-Date: Fri, 19 Sep 2025 22:23:02 +0000
-Message-ID: <442783.c3314015664@nixpkgs.nixlore.dev>
-In-Reply-To: <442783@nixpkgs.nixlore.dev>
-References: <442783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legends-of-equestria: 2025.02.001 -> 2025.04.001
+Date: Sat, 20 Sep 2025 05:40:46 +0000
+Message-ID: <442768.c3314606766@nixpkgs.nixlore.dev>
+In-Reply-To: <442768@nixpkgs.nixlore.dev>
+References: <442768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442783#issuecomment-3314015664
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442768#issuecomment-3314606766
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having trouble tracking what _actually_ was wrong with your configuration, @ju1m. 
+## `nixpkgs-review` result
 
-1. What is your machine?
-2. What did you do to resolve your actual issue?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-The snippet you mention about a glibc bug dates to https://github.com/NixOS/nixpkgs/pull/184842, which then references the discussion in https://github.com/NixOS/nixpkgs/issues/148483. The glibc bug isn't referenced directly anywhere that I can find, making this archeology pretty hard.
+Command: `nixpkgs-review pr 442768`
+Commit: [`5864b5683aa29a3f39cf7aa3cbb0c4c6807304b2`](https://github.com/NixOS/nixpkgs/commit/5864b5683aa29a3f39cf7aa3cbb0c4c6807304b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5864b5683aa29a3f39cf7aa3cbb0c4c6807304b2..pull/442768/head))
+Merge: [`7c8974109aa162756d77fed6a8cf0a61f9532344`](https://github.com/NixOS/nixpkgs/commit/7c8974109aa162756d77fed6a8cf0a61f9532344)
 
-Is this a workaround that needs to just be removed?
+Logs: https://github.com/UlyssesZh/nixpkgs-review-gha/actions/runs/17875907284
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- legends-of-equestria
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- legends-of-equestria
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- legends-of-equestria
