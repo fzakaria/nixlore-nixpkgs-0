@@ -1,59 +1,63 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hsd: 7.0.1 -> 8.0.0
-Date: Sat, 20 Sep 2025 01:41:38 +0000
-Message-ID: <444493.patch.131dee7df4dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hsd: 7.0.1 -> 8.0.0
+Date: Sat, 20 Sep 2025 01:50:10 +0000
+Message-ID: <444493.c3314387584@nixpkgs.nixlore.dev>
 In-Reply-To: <444493@nixpkgs.nixlore.dev>
 References: <444493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444493/commits/131dee7df4ddb36ff84328a27503d745857e6b7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444493#issuecomment-3314387584
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/handshake-org/hsd/compare/v7.0.1...v8.0.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/handshake-org/hsd/blob/v8.0.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444493`
+Commit: [`131dee7df4ddb36ff84328a27503d745857e6b7d`](https://github.com/NixOS/nixpkgs/commit/131dee7df4ddb36ff84328a27503d745857e6b7d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/131dee7df4ddb36ff84328a27503d745857e6b7d..pull/444493/head))
+Merge: [`8bd5438e5fb510af1c935aae70a841584455da25`](https://github.com/NixOS/nixpkgs/commit/8bd5438e5fb510af1c935aae70a841584455da25)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17873620022
+
 ---
- doc/release-notes/rl-2511.section.md | 2 ++
- pkgs/by-name/hs/hsd/package.nix      | 6 +++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 2ae1b246f392..f56f741d58b3 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -143,6 +143,8 @@
- 
- - `telegram-desktop` packages now uses `Telegram` for its binary. The previous name was `telegram-desktop`. This is due to [an upstream decision](https://github.com/telegramdesktop/tdesktop/commit/56ff5808a3d766f892bc3c3305afb106b629ef6f) to make the name consistent with other platforms.
- 
-+- `hsd` has been upgraded to version 8. See [their changelog](https://github.com/handshake-org/hsd/blob/v8.0.0/docs/release-notes/release-notes-8.x.md) for important instructions before upgrading.
-+
- - `podofo` has been updated from `0.9.8` to `1.0.0`. These releases are by nature very incompatible due to major API changes. The legacy versions can be found under `podofo_0_10` and `podofo_0_9`.
-   Changelog: https://github.com/podofo/podofo/blob/1.0.0/CHANGELOG.md, API-Migration-Guide: https://github.com/podofo/podofo/blob/1.0.0/API-MIGRATION.md.
- 
-diff --git a/pkgs/by-name/hs/hsd/package.nix b/pkgs/by-name/hs/hsd/package.nix
-index 96d516ee90ca..eb17054c5e70 100644
---- a/pkgs/by-name/hs/hsd/package.nix
-+++ b/pkgs/by-name/hs/hsd/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "hsd";
--  version = "7.0.1";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "handshake-org";
-     repo = "hsd";
-     rev = "v${version}";
--    hash = "sha256-bmvoykpaYQDWLYKOwgKZ1V6ivzDJFM1Yo+ATkzKTP2s=";
-+    hash = "sha256-7hF8cJf9Oewfg5WvNpqQSrBZjpnERcdDAaxixOdArpo=";
-   };
- 
--  npmDepsHash = "sha256-qM1oPTKffJHlHWhF5huCBPmBSajiYstjhC2GB/iMQ7E=";
-+  npmDepsHash = "sha256-fO8ia0FwNvMMVBUO22gUNImkXY3kjdUjQIP7s5MOJDs=";
- 
-   nativeBuildInputs = [
-     python3
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- hsd
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- hsd
+- nixpkgs-manual
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- hsd
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- hsd
+- nixpkgs-manual
