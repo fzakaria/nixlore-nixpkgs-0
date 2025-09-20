@@ -1,15 +1,19 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphest: init at 1.8.2-unstable-2026-01-21
-Date: Sat, 20 Sep 2025 05:58:44 +0000
-Message-ID: <444217.c3314615609@nixpkgs.nixlore.dev>
-In-Reply-To: <444217@nixpkgs.nixlore.dev>
-References: <444217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.3.1 -> 3.3.2
+Date: Sat, 20 Sep 2025 06:08:00 +0000
+Message-ID: <444293.r3248540908@nixpkgs.nixlore.dev>
+In-Reply-To: <444293@nixpkgs.nixlore.dev>
+References: <444293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444217#issuecomment-3314615609
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444293#pullrequestreview-3248540908
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why there is a failure in nixpkgs-review-gha. It works on my VM running macOS.
+Approved.
+
+Tested on linux-x86_64
+
+Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
