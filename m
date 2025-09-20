@@ -1,49 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rkm-codes: 0.6 -> 1.0
-Date: Sat, 20 Sep 2025 21:04:50 +0000
-Message-ID: <444774.patch.771bb91304ed@nixpkgs.nixlore.dev>
-In-Reply-To: <444774@nixpkgs.nixlore.dev>
-References: <444774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.3.18 -> 1.3.19
+Date: Sat, 20 Sep 2025 21:05:52 +0000
+Message-ID: <444772.c3315257410@nixpkgs.nixlore.dev>
+In-Reply-To: <444772@nixpkgs.nixlore.dev>
+References: <444772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444774/commits/771bb91304eda1f5b86369cb0e6970130f5541a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444772#issuecomment-3315257410
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rkm-codes/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/rkm-codes/default.nix b/pkgs/development/python-modules/rkm-codes/default.nix
-index 7e06e06bc3b7..c4e96a449cb0 100644
---- a/pkgs/development/python-modules/rkm-codes/default.nix
-+++ b/pkgs/development/python-modules/rkm-codes/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "rkm-codes";
--  version = "0.6";
--  format = "pyproject";
-+  version = "1.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "KenKundert";
-     repo = "rkm_codes";
-     tag = "v${version}";
--    hash = "sha256-CkLLZuWcNL8sqAupc7lHXu0DXUXrX3qwd1g/ekyHdw4=";
-+    hash = "sha256-S1ng2eTR+dNg7TkkpLTtJvX105FOqCi2eiMdRaqQrVg=";
-   };
- 
-   nativeBuildInputs = [ flit-core ];
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "QuantiPhy support for RKM codes";
-     homepage = "https://github.com/kenkundert/rkm_codes/";
--    license = licenses.gpl3Plus;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ jpetrucciani ];
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444772`
+Commit: [`36b7b0f66456e95eb61acdf74520a54297c0929b`](https://github.com/NixOS/nixpkgs/commit/36b7b0f66456e95eb61acdf74520a54297c0929b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36b7b0f66456e95eb61acdf74520a54297c0929b..pull/444772/head))
+Merge: [`5af9a06c5933d297b053283ff6dd66129e5a67ad`](https://github.com/NixOS/nixpkgs/commit/5af9a06c5933d297b053283ff6dd66129e5a67ad)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17884735998
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.sniprun
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.sniprun
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- vimPlugins.sniprun
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- vimPlugins.sniprun
