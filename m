@@ -1,29 +1,29 @@
 From: "Peter Lehmann" <xgwq@xnee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.twentyc-rpc: init at 1.0.0
-Date: Sat, 20 Sep 2025 14:44:23 +0000
-Message-ID: <444659.patch.5ba62d852ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.django-handleref: init at 2.0.1
+Date: Sat, 20 Sep 2025 14:44:24 +0000
+Message-ID: <444659.patch.0b15b5d56e1f@nixpkgs.nixlore.dev>
 In-Reply-To: <444659@nixpkgs.nixlore.dev>
 References: <444659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444659/commits/5ba62d852cedf2611433646bc16c43cf261a34ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444659/commits/0b15b5d56e1f5a025b4615dcbb937c87256d5ff9
 X-GitHub-Login: peterablehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/twentyc-rpc/default.nix    | 44 +++++++++++++++++++
+ .../django-handleref/default.nix              | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/twentyc-rpc/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-handleref/default.nix
 
-diff --git a/pkgs/development/python-modules/twentyc-rpc/default.nix b/pkgs/development/python-modules/twentyc-rpc/default.nix
+diff --git a/pkgs/development/python-modules/django-handleref/default.nix b/pkgs/development/python-modules/django-handleref/default.nix
 new file mode 100644
-index 000000000000..0f0e6475746f
+index 000000000000..66724202059f
 --- /dev/null
-+++ b/pkgs/development/python-modules/twentyc-rpc/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/django-handleref/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  python,
@@ -31,14 +31,14 @@ index 000000000000..0f0e6475746f
 +}:
 +
 +python.pkgs.buildPythonPackage rec {
-+  pname = "twentyc-rpc";
-+  version = "1.0.0";
++  pname = "django-handleref";
++  version = "2.0.1";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    pname = "twentyc.rpc";
++    pname = "django_handleref";
 +    inherit version;
-+    hash = "sha256-sR0C662lfdquyr1he6aGrPS9/MsB77LwL6nXrnNhTrE=";
++    hash = "sha256-iO72vkgqTet0jKCHZcjicX/PsvOaevNhuz5S5ZfvSh0=";
 +  };
 +
 +  build-system = [
@@ -51,33 +51,36 @@ index 000000000000..0f0e6475746f
 +    --replace "poetry>=" "poetry-core>="
 +  '';
 +
-+  dependencies = with python.pkgs; [
-+    requests
-+    setuptools
-+  ];
++  optional-dependencies = with python.pkgs; {
++    docs = [
++      markdown-include
++      mkdocs
++      pymdgen
++    ];
++  };
 +
 +  pythonImportsCheck = [
-+    "twentyc.rpc"
++    "django_handleref"
 +  ];
 +
 +  meta = {
-+    description = "Client for 20c's RESTful API";
-+    homepage = "https://pypi.org/project/twentyc.rpc/";
++    description = "Django object tracking";
++    homepage = "https://pypi.org/project/django-handleref/";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ xgwq ];
-+    mainProgram = "twentyc-rpc";
++    mainProgram = "django-handleref";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 262377f45b1a..d36330194611 100644
+index d36330194611..19b078216211 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18826,6 +18826,8 @@ self: super: with self; {
+@@ -3943,6 +3943,8 @@ self: super: with self; {
  
-   twentemilieu = callPackage ../development/python-modules/twentemilieu { };
+   django-guardian = callPackage ../development/python-modules/django-guardian { };
  
-+  twentyc-rpc = callPackage ../development/python-modules/twentyc-rpc { };
++  django-handleref = callPackage ../development/python-modules/django-handleref { };
 +
-   twiggy = callPackage ../development/python-modules/twiggy { };
+   django-haystack = callPackage ../development/python-modules/django-haystack { };
  
-   twilio = callPackage ../development/python-modules/twilio { };
+   django-hcaptcha = callPackage ../development/python-modules/django-hcaptcha { };
