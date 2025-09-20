@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.dns: 10.2.1 -> 10.2.2
-Date: Sat, 20 Sep 2025 15:22:03 +0000
-Message-ID: <430125.c3315048537@nixpkgs.nixlore.dev>
-In-Reply-To: <430125@nixpkgs.nixlore.dev>
-References: <430125@nixpkgs.nixlore.dev>
+Subject: Re: Java 25 Support Tracking Issue
+Date: Sat, 20 Sep 2025 15:38:02 +0000
+Message-ID: <430389.c3315059380@nixpkgs.nixlore.dev>
+In-Reply-To: <430389@nixpkgs.nixlore.dev>
+References: <430389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430125#issuecomment-3315048537
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430389#issuecomment-3315059380
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl What's wrong with it exactly? Builds fine for me, and the new version seems like a normal release.
+If you're waiting for the "white smoke" indicating the Temurin 25 release is ready you can watch here:
+
+https://github.com/adoptium/temurin/issues/96
