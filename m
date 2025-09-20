@@ -1,21 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Some CMake v4 fixes
-Date: Sat, 20 Sep 2025 23:48:45 +0000
-Message-ID: <444660.c3315369896@nixpkgs.nixlore.dev>
-In-Reply-To: <444660@nixpkgs.nixlore.dev>
-References: <444660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] privoxy: Allow multiple listen-address options
+Date: Sat, 20 Sep 2025 23:49:58 +0000
+Message-ID: <444802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444660#issuecomment-3315369896
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume this is why the Thrift tests are not having issues:
+Bot-based backport to `release-25.05`, triggered by a label in #444719.
 
-```
-thrift> Running phase: checkPhase
-thrift> Test project /nix/var/nix/b/2l1yglc532h6rcphm2bcwzj0q3/source/build
-thrift> No tests were found!!!
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444802
+base-commit: c3d456aad3a84fcd76b4bebf8b48be169fc45c31
