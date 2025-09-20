@@ -1,27 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Some CMake v4 fixes
-Date: Sat, 20 Sep 2025 22:41:06 +0000
-Message-ID: <444660.rc2365858210@nixpkgs.nixlore.dev>
-In-Reply-To: <444660.rc2365688517@nixpkgs.nixlore.dev>
-References: <444660@nixpkgs.nixlore.dev> <444660.rc2365688517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] privoxy: Allow multiple listen-address options
+Date: Sat, 20 Sep 2025 22:46:04 +0000
+Message-ID: <444719.r3249304676@nixpkgs.nixlore.dev>
+In-Reply-To: <444719@nixpkgs.nixlore.dev>
+References: <444719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444660#discussion_r2365858210
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444719#pullrequestreview-3249304676
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qdldl/default.nix b/pkgs/development/python-modules/qdldl/default.nix
-> @@ -1,25 +1,56 @@
-> [...]
-> +    owner = "osqp";
-> +    repo = "qdldl-python";
-> +    tag = "v${version}";
-> +    hash = "sha256-XHdvYWORHDYy/EIqmlmFQZwv+vK3I+rPIrvcEW1JyIw=";
->    };
->  
-> +  # use up-to-date qdldl for CMake v4
-> +  postPatch = ''
+Approved.
 
-You can use `replaceVars`.
+Look good, thank you!
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
