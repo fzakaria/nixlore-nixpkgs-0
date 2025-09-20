@@ -1,202 +1,319 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] arelle: Add tests.cli
-Date: Sat, 20 Sep 2025 11:46:10 +0000
-Message-ID: <444607.patch.37ce17f67e25@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] squashme!
+Date: Sat, 20 Sep 2025 11:46:11 +0000
+Message-ID: <444607.patch.b3a2805da041@nixpkgs.nixlore.dev>
 In-Reply-To: <444607@nixpkgs.nixlore.dev>
 References: <444607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444607/commits/37ce17f67e2516332f329fc8a5fc29a6a165c92a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444607/commits/b3a2805da0411136692cc91d7df5809d956bd8b6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/arelle/default.nix         |  17 +++
- .../python-modules/arelle/test-cli.nix        | 119 ++++++++++++++++++
+ .../python-modules/arelle/default.nix         | 251 +++++++++---------
+ .../python-modules/arelle/test-cli.nix        |   6 +-
  pkgs/top-level/python-packages.nix            |   5 +-
- 3 files changed, 140 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/arelle/test-cli.nix
+ 3 files changed, 126 insertions(+), 136 deletions(-)
 
 diff --git a/pkgs/development/python-modules/arelle/default.nix b/pkgs/development/python-modules/arelle/default.nix
-index f985f9b925b8..89e8449a973e 100644
+index 89e8449a973e..b7d147c411a8 100644
 --- a/pkgs/development/python-modules/arelle/default.nix
 +++ b/pkgs/development/python-modules/arelle/default.nix
-@@ -1,4 +1,5 @@
- {
-+  callPackage,
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -45,6 +46,12 @@
+@@ -46,138 +46,133 @@
  
    pytestCheckHook,
    boto3,
-+
-+  # self-reference; TODO: use finalAttrs when available for buildPythonPackage
-+  arelle,
-+
-+  # make default package refer to headless tests, so that ofborg builds them
-+  arelle-headless,
+-
+-  # self-reference; TODO: use finalAttrs when available for buildPythonPackage
+-  arelle,
+-
+-  # make default package refer to headless tests, so that ofborg builds them
+-  arelle-headless,
  }:
  
- buildPythonPackage rec {
-@@ -147,6 +154,16 @@ buildPythonPackage rec {
-     "tests/unit_tests/arelle/test_import.py"
-   ];
- 
-+  passthru.hasGUI = gui;
+-buildPythonPackage rec {
+-  pname = "arelle${lib.optionalString (!gui) "-headless"}";
+-  version = "2.37.59";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "Arelle";
+-    repo = "Arelle";
+-    tag = version;
+-    hash = "sha256-ao4OKe3e1V3Df7396gVn4nqmpKNAbs5ny2y/GsxQwcE=";
+-  };
+-
+-  outputs = [
+-    "out"
+-    "doc"
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml --replace-fail \
+-        'requires = ["setuptools>=80.9,<81", "wheel>=0.45,<1", "setuptools_scm[toml]>=9.2,<10"]' \
+-        'requires = ["setuptools", "wheel", "setuptools_scm[toml]"]'
+-  '';
+-
+-  build-system = [
+-    setuptools
+-    setuptools-scm
+-  ];
+-
+-  dependencies = [
+-    bottle
+-    certifi
+-    filelock
+-    isodate
+-    jsonschema
+-    lxml
+-    numpy
+-    openpyxl
+-    pillow
+-    pyparsing
+-    python-dateutil
+-    regex
+-    truststore
+-    typing-extensions
+-  ]
+-  ++ lib.optionals gui [ tkinter ];
+-
+-  optional-dependencies = {
+-    crypto = [ pycryptodome ];
+-    db = [
+-      pg8000
+-      pymysql
+-      pyodbc
+-      rdflib
++# ideally we'd use finalAttrs.finalPackage instead of lib.fix for self-reference,
++# but buildPythonPackage doesn't support it yet
++lib.fix (
++  self:
++  buildPythonPackage rec {
++    pname = "arelle${lib.optionalString (!gui) "-headless"}";
++    version = "2.37.59";
++    pyproject = true;
 +
-+  passthru.tests = {
-+    cli = callPackage ./test-cli.nix { inherit arelle; };
++    src = fetchFromGitHub {
++      owner = "Arelle";
++      repo = "Arelle";
++      tag = version;
++      hash = "sha256-ao4OKe3e1V3Df7396gVn4nqmpKNAbs5ny2y/GsxQwcE=";
++    };
++
++    outputs = [
++      "out"
++      "doc"
+     ];
+-    efm = [
+-      holidays
+-      pytz
++
++    postPatch = ''
++      substituteInPlace pyproject.toml --replace-fail \
++          'requires = ["setuptools>=80.9,<81", "wheel>=0.45,<1", "setuptools_scm[toml]>=9.2,<10"]' \
++          'requires = ["setuptools", "wheel", "setuptools_scm[toml]"]'
++    '';
++
++    build-system = [
++      setuptools
++      setuptools-scm
+     ];
+-    esef = [ tinycss2 ];
+-    objectmaker = [ graphviz ];
+-    webserver = [
+-      cheroot
+-      cherrypy
+-      tornado
++
++    dependencies = [
++      bottle
++      certifi
++      filelock
++      isodate
++      jsonschema
++      lxml
++      numpy
++      openpyxl
++      pillow
++      pyparsing
++      python-dateutil
++      regex
++      truststore
++      typing-extensions
++    ]
++    ++ lib.optionals gui [ tkinter ];
++
++    optional-dependencies = {
++      crypto = [ pycryptodome ];
++      db = [
++        pg8000
++        pymysql
++        pyodbc
++        rdflib
++      ];
++      efm = [
++        holidays
++        pytz
++      ];
++      esef = [ tinycss2 ];
++      objectmaker = [ graphviz ];
++      webserver = [
++        cheroot
++        cherrypy
++        tornado
++      ];
++    };
++
++    nativeBuildInputs = [
++      # deps for docs
++      sphinxHook
++      sphinx-autodoc2
++      myst-parser
++      sphinx-copybutton
++      furo
+     ];
+-  };
+-
+-  nativeBuildInputs = [
+-    # deps for docs
+-    sphinxHook
+-    sphinx-autodoc2
+-    myst-parser
+-    sphinx-copybutton
+-    furo
+-  ];
+-
+-  # the arelleGUI executable doesn't work when the gui option is false
+-  postInstall = lib.optionalString (!gui) ''
+-    find $out/bin -name "*arelleGUI*" -delete
+-  '';
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    boto3
+-  ]
+-  ++ lib.flatten (lib.attrValues optional-dependencies);
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+-  disabledTestPaths = [
+-    "tests/integration_tests"
+-  ]
+-  ++ lib.optionals (!gui) [
+-    # these tests import tkinter
+-    "tests/unit_tests/arelle/test_updater.py"
+-    "tests/unit_tests/arelle/test_import.py"
+-  ];
+-
+-  passthru.hasGUI = gui;
+-
+-  passthru.tests = {
+-    cli = callPackage ./test-cli.nix { inherit arelle; };
+-  }
+-  # ofborg will find the arelle tests, but not necessarily the headless ones; include those too.
+-  // lib.optionalAttrs gui {
+-    headless = lib.recurseIntoAttrs arelle-headless.tests;
+-  };
+-
+-  meta = {
+-    changelog = "https://github.com/Arelle/Arelle/releases/tag/${src.tag}";
+-    description = "Open source XBRL platform";
+-    longDescription = ''
+-      An open source facility for XBRL, the eXtensible Business Reporting
+-      Language supporting various standards, exposed through a Python or
+-      REST API ${lib.optionalString gui " and a graphical user interface"}.
++
++    # the arelleGUI executable doesn't work when the gui option is false
++    postInstall = lib.optionalString (!gui) ''
++      find $out/bin -name "*arelleGUI*" -delete
++    '';
++
++    nativeCheckInputs = [
++      pytestCheckHook
++      boto3
++    ]
++    ++ lib.flatten (lib.attrValues optional-dependencies);
++
++    preCheck = ''
++      export HOME=$(mktemp -d)
+     '';
+-    mainProgram = "arelle";
+-    homepage = "http://arelle.org/";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [
+-      tomasajt
+-      roberth
++
++    disabledTestPaths = [
++      "tests/integration_tests"
++    ]
++    ++ lib.optionals (!gui) [
++      # these tests import tkinter
++      "tests/unit_tests/arelle/test_updater.py"
++      "tests/unit_tests/arelle/test_import.py"
+     ];
+-  };
+-}
++
++    passthru.hasGUI = gui;
++
++    passthru.tests = {
++      cli = callPackage ./test-cli.nix { arelle = self; };
++    };
++
++    meta = {
++      changelog = "https://github.com/Arelle/Arelle/releases/tag/${src.tag}";
++      description = "Open source XBRL platform";
++      longDescription = ''
++        An open source facility for XBRL, the eXtensible Business Reporting
++        Language supporting various standards, exposed through a Python or
++        REST API ${lib.optionalString gui " and a graphical user interface"}.
++      '';
++      mainProgram = "arelle";
++      homepage = "http://arelle.org/";
++      license = lib.licenses.asl20;
++      maintainers = with lib.maintainers; [
++        tomasajt
++        roberth
++      ];
++    };
 +  }
-+  # ofborg will find the arelle tests, but not necessarily the headless ones; include those too.
-+  // lib.optionalAttrs gui {
-+    headless = lib.recurseIntoAttrs arelle-headless.tests;
-+  };
-+
-   meta = {
-     changelog = "https://github.com/Arelle/Arelle/releases/tag/${src.tag}";
-     description = "Open source XBRL platform";
++)
 diff --git a/pkgs/development/python-modules/arelle/test-cli.nix b/pkgs/development/python-modules/arelle/test-cli.nix
-new file mode 100644
-index 000000000000..e15e4cc54c67
---- /dev/null
+index e15e4cc54c67..17a0ebc0b6ce 100644
+--- a/pkgs/development/python-modules/arelle/test-cli.nix
 +++ b/pkgs/development/python-modules/arelle/test-cli.nix
-@@ -0,0 +1,119 @@
-+# Run with:
-+#   cd nixpkgs
-+#   nix-build -A python3Packages.arelle.passthru.tests.cli
-+#
-+# Note: These are uninteresting generated smoke tests to verify basic functionality
-+{
-+  lib,
-+  runCommand,
-+  arelle,
-+}:
-+
-+runCommand "arelle-test-cli${lib.optionalString (!arelle.hasGUI) "-headless"}"
-+  {
-+    nativeBuildInputs = [ arelle ];
-+  }
-+  ''
-+    # Set up temporary home directory
-+    export HOME=$(mktemp -d)
-+
-+    # Test basic CLI commands work with proper assertions
-+    arelleCmdLine --version --disablePersistentConfig 2>&1 | grep "Arelle(r) 2.37.59" > /dev/null
-+    arelleCmdLine --help --disablePersistentConfig 2>&1 | grep "Usage: arelleCmdLine \[options\]" > /dev/null
-+    arelleCmdLine --about --disablePersistentConfig 2>&1 | grep "An open source XBRL platform" > /dev/null
-+
-+    ${lib.optionalString arelle.hasGUI ''
-+      # Test executables exist and are accessible
-+      if [ -f "${lib.getBin arelle}/bin/arelleGUI" ]; then
-+        test -x "${lib.getBin arelle}/bin/arelleGUI"
-+      fi
-+    ''}
-+
-+    # Create a simple but valid XBRL instance for testing validation functionality
-+    cat > test-instance.xbrl << 'EOF'
-+    <?xml version="1.0" encoding="UTF-8"?>
-+    <xbrl xmlns="http://www.xbrl.org/2003/instance"
-+          xmlns:link="http://www.xbrl.org/2003/linkbase"
-+          xmlns:xlink="http://www.w3.org/1999/xlink">
-+
-+      <link:schemaRef xlink:href="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd" xlink:type="simple"/>
-+
-+      <context id="test_context">
-+        <entity>
-+          <identifier scheme="http://example.com/entities">TEST_ENTITY</identifier>
-+        </entity>
-+        <period>
-+          <instant>2023-12-31</instant>
-+        </period>
-+      </context>
-+
-+    </xbrl>
-+    EOF
-+
-+    # Also create a minimal test schema for more comprehensive testing
-+    cat > test-schema.xsd << 'EOF'
-+    <?xml version="1.0" encoding="UTF-8"?>
-+    <schema xmlns="http://www.w3.org/2001/XMLSchema"
-+            xmlns:xbrli="http://www.xbrl.org/2003/instance"
-+            xmlns:link="http://www.xbrl.org/2003/linkbase"
-+            xmlns:xlink="http://www.w3.org/1999/xlink"
-+            xmlns:test="http://example.com/test"
-+            targetNamespace="http://example.com/test"
-+            elementFormDefault="qualified">
-+
-+      <import namespace="http://www.xbrl.org/2003/instance"
-+              schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
-+
-+      <element name="TestElement" type="xbrli:stringItemType"
-+                substitutionGroup="xbrli:item" xbrli:periodType="instant"/>
-+
-+    </schema>
-+    EOF
-+
-+    # Test XBRL validation functionality
-+    arelleCmdLine \
-+      --file test-instance.xbrl \
-+      --validate \
-+      --disablePersistentConfig \
-+      --internetConnectivity=offline \
-+      --logLevel=info 2>&1 | grep "\[info\] validated in .* secs - .*test-instance.xbrl" > /dev/null
-+
-+    # Test with the built-in empty instance from arelle config
-+    arelleCmdLine \
-+      --file "${arelle}/lib/python3.13/site-packages/arelle/config/empty-instance.xml" \
-+      --validate \
-+      --disablePersistentConfig \
-+      --internetConnectivity=offline \
-+      --logLevel=info 2>&1 | grep "\[info\] validated in .* secs - .*empty-instance.xml" > /dev/null
-+
-+    # Test formula functionality (without running - just checking it loads)
-+    arelleCmdLine \
-+      --file test-instance.xbrl \
-+      --formula=none \
-+      --disablePersistentConfig \
-+      --internetConnectivity=offline 2>&1 | grep "\[info\] loaded in .* secs.*test-instance.xbrl" > /dev/null
-+
-+    # Test facts output functionality
-+    TEMP_DIR=$(mktemp -d)
-+    arelleCmdLine \
-+      --file test-instance.xbrl \
-+      --facts="$TEMP_DIR/test-facts.csv" \
-+      --disablePersistentConfig \
-+      --internetConnectivity=offline 2>&1 | grep "\[info\] loaded in .* secs.*test-instance.xbrl" > /dev/null
-+
-+    # Test schema validation
-+    arelleCmdLine \
-+      --file test-schema.xsd \
-+      --validate \
-+      --disablePersistentConfig \
-+      --internetConnectivity=offline \
-+      --logLevel=info 2>&1 | grep "\[info\] validated in .* secs - .*test-schema.xsd" > /dev/null
-+
-+    # Test disclosure system validation option
-+    arelleCmdLine \
-+      --disclosureSystem=help \
-+      --disablePersistentConfig 2>&1 | grep "Disclosure system choices:" > /dev/null
-+
-+    # Create success marker
-+    touch $out
-+  ''
+@@ -23,10 +23,8 @@ runCommand "arelle-test-cli${lib.optionalString (!arelle.hasGUI) "-headless"}"
+     arelleCmdLine --about --disablePersistentConfig 2>&1 | grep "An open source XBRL platform" > /dev/null
+ 
+     ${lib.optionalString arelle.hasGUI ''
+-      # Test executables exist and are accessible
+-      if [ -f "${lib.getBin arelle}/bin/arelleGUI" ]; then
+-        test -x "${lib.getBin arelle}/bin/arelleGUI"
+-      fi
++      # check if the arelleGUI command is available
++      command -v arelleGUI
+     ''}
+ 
+     # Create a simple but valid XBRL instance for testing validation functionality
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 67ea46a1ca01..98d00bd923a7 100644
+index 98d00bd923a7..67ea46a1ca01 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -859,7 +859,10 @@ self: super: with self; {
+@@ -859,10 +859,7 @@ self: super: with self; {
  
    arelle = callPackage ../development/python-modules/arelle { gui = true; };
  
--  arelle-headless = callPackage ../development/python-modules/arelle { gui = false; };
-+  arelle-headless = callPackage ../development/python-modules/arelle {
-+    gui = false;
-+    arelle = arelle-headless;
-+  };
+-  arelle-headless = callPackage ../development/python-modules/arelle {
+-    gui = false;
+-    arelle = arelle-headless;
+-  };
++  arelle-headless = callPackage ../development/python-modules/arelle { gui = false; };
  
    aresponses = callPackage ../development/python-modules/aresponses { };
  
