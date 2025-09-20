@@ -1,48 +1,53 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-relevant-history: standardize version format; add updateScript
-Date: Sat, 20 Sep 2025 19:47:20 +0000
-Message-ID: <444752.patch.9a98cc696b7b@nixpkgs.nixlore.dev>
-In-Reply-To: <444752@nixpkgs.nixlore.dev>
-References: <444752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kexec-tools: mark powerpc-linux as bad platform
+Date: Sat, 20 Sep 2025 19:47:41 +0000
+Message-ID: <444753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444752/commits/9a98cc696b7b840fe6022bb15352a72f64319b1c
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444753
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-relevant-history/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/gi/git-relevant-history/package.nix b/pkgs/by-name/gi/git-relevant-history/package.nix
-index 19e2fd92b140..cdce229299f2 100644
---- a/pkgs/by-name/gi/git-relevant-history/package.nix
-+++ b/pkgs/by-name/gi/git-relevant-history/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  unstableGitUpdater,
-   python3,
-   git,
-   git-filter-repo,
-@@ -8,7 +9,7 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "git-relevant-history";
--  version = "2022-09-15";
-+  version = "1.0.0-unstable-2022-09-15";
-   format = "setuptools";
-   src = fetchFromGitHub {
-     owner = "rainlabs-eu";
-@@ -22,6 +23,8 @@ python3.pkgs.buildPythonApplication {
-     python3.pkgs.docopt
-   ];
- 
-+  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
-+
-   meta = with lib; {
-     description = "Extract only relevant history from git repo";
-     homepage = "https://github.com/rainlabs-eu/git-relevant-history";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444753
+base-commit: e3e7ad4d93e15fe1fb08f69ebc910f65f85e226c
