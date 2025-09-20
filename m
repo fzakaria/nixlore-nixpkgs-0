@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pot: 0.9.5 -> 0.9.6.post1
-Date: Sat, 20 Sep 2025 19:46:03 +0000
-Message-ID: <444751.patch.a7731d51f8d5@nixpkgs.nixlore.dev>
-In-Reply-To: <444751@nixpkgs.nixlore.dev>
-References: <444751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-relevant-history: standardize version format; add updateScript
+Date: Sat, 20 Sep 2025 19:47:19 +0000
+Message-ID: <444752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444751/commits/a7731d51f8d56e7843ec8d14938d2fd7cd6909aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444752
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Closes: #437324
 
-diff --git a/pkgs/development/python-modules/pot/default.nix b/pkgs/development/python-modules/pot/default.nix
-index 8767a7f56239..e20241535fc0 100644
---- a/pkgs/development/python-modules/pot/default.nix
-+++ b/pkgs/development/python-modules/pot/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "pot";
--  version = "0.9.5";
-+  version = "0.9.6.post1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "PythonOT";
-     repo = "POT";
-     tag = version;
--    hash = "sha256-sEK3uhZtjVJGEN1Gs8N0AMtiEOo9Kpn/zOSWUfGc/qE=";
-+    hash = "sha256-db4fKXqvg9DEmbI/RTQWcOdw+3ccPk74ME0VDsXZlsQ=";
-   };
- 
-   build-system = [
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444752
+base-commit: e3e7ad4d93e15fe1fb08f69ebc910f65f85e226c
