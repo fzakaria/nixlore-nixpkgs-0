@@ -1,27 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linphonePackages: update & refactor
-Date: Sat, 20 Sep 2025 13:15:21 +0000
-Message-ID: <444603.rc2365626625@nixpkgs.nixlore.dev>
-In-Reply-To: <444603.patch.df7054275532@nixpkgs.nixlore.dev>
-References: <444603@nixpkgs.nixlore.dev> <444603.patch.df7054275532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.0.11 -> 0.0.12
+Date: Sat, 20 Sep 2025 13:15:44 +0000
+Message-ID: <444618.c3314964012@nixpkgs.nixlore.dev>
+In-Reply-To: <444618@nixpkgs.nixlore.dev>
+References: <444618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444603#discussion_r2365626625
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444618#issuecomment-3314964012
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/linphone/bc-ispell/default.nix b/pkgs/applications/networking/instant-messengers/linphone/bc-ispell/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  # tests
-> +  bc-ispell,
-> +  testers,
-> +}:
-> +stdenv.mkDerivation {
-> +  pname = "bc-ispell";
-> +  version = "unstable-2025-05-05";
+> I forgot to add nixpkgs' ripgrep dependency
 
-Version needs to start with a number.
+A force push won't affect my approval.
