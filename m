@@ -1,19 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 8.7.0 -> 8.10.0
-Date: Sat, 20 Sep 2025 16:23:40 +0000
-Message-ID: <442196.r3249123322@nixpkgs.nixlore.dev>
-In-Reply-To: <442196@nixpkgs.nixlore.dev>
-References: <442196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_10: 10.15.1 -> 10.17.0
+Date: Sat, 20 Sep 2025 16:39:04 +0000
+Message-ID: <442505.merged.1758386344@nixpkgs.nixlore.dev>
+In-Reply-To: <442505@nixpkgs.nixlore.dev>
+References: <442505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442196#pullrequestreview-3249123322
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442505
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs on x86_64, fixed #443794 for me, thank you!
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Merged into master as 2b289458b844d9b75f4facc65a8f4d3ea1cff578.
