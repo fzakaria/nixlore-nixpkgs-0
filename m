@@ -1,17 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove dpflug
-Date: Sat, 20 Sep 2025 07:15:03 +0000
-Message-ID: <444526.r3248787606@nixpkgs.nixlore.dev>
-In-Reply-To: <444526@nixpkgs.nixlore.dev>
-References: <444526@nixpkgs.nixlore.dev>
+Subject: Re: wine: `nix store optimise` breaks wine
+Date: Sat, 20 Sep 2025 07:16:17 +0000
+Message-ID: <444543.c3314708284@nixpkgs.nixlore.dev>
+In-Reply-To: <444543@nixpkgs.nixlore.dev>
+References: <444543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444526#pullrequestreview-3248787606
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444543#issuecomment-3314708284
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Oh, that's interesting. 
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+@avnik @bendlas @jmc-figueira @kira-bruneau @reckenrode @7c6f434c 
+
+Edit: though I'm not sure this is a wine packaging thing. It might need fixing on another level, e.g. nix itself
