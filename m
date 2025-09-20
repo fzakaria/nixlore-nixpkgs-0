@@ -1,53 +1,56 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.composer: 2.8.11 -> 2.8.12
-Date: Sat, 20 Sep 2025 11:22:33 +0000
-Message-ID: <444601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.composer: 2.8.11 -> 2.8.12
+Date: Sat, 20 Sep 2025 11:22:34 +0000
+Message-ID: <444601.patch.3efe58015798@nixpkgs.nixlore.dev>
+In-Reply-To: <444601@nixpkgs.nixlore.dev>
+References: <444601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444601/commits/3efe58015798d502b35a9c713c1d14a879ea5347
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/php-packages/composer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444601
-base-commit: d809f0a20a3f732d2966be7ab8ed0f0b0ce5f1bf
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index 986347de7f4c..e44f8f9777a6 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "composer";
+-  version = "2.8.11";
++  version = "2.8.12";
+ 
+   # Hash used by ../../../build-support/php/pkgs/composer-phar.nix to
+   # use together with the version from this package to keep the
+   # bootstrap phar file up-to-date together with the end user composer
+   # package.
+-  passthru.pharHash = "sha256-JXqWnpqdJ+DkXP6VSDXBenYDO6hKOI4PRy24Pt7WWos=";
++  passthru.pharHash = "sha256-9EbqcZcIu4X8v07xje9dBRXx+bTXA/bYIMnBZW4QovI=";
+ 
+   composer = callPackage ../../../build-support/php/pkgs/composer-phar.nix {
+     inherit (finalAttrs) version;
+@@ -33,7 +33,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "composer";
+     repo = "composer";
+     tag = finalAttrs.version;
+-    hash = "sha256-ufkrrCnIwJHtAsjKdaFzlJkCH0i7Tm17+eIqgSqDwlE=";
++    hash = "sha256-UHCsdJmoE7X2ZiiBAWfC004FUMqHyd0URt+v8R3hn70=";
+   };
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+@@ -87,7 +87,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-elh3zgN4DJK0lY6TDRGWfBjmnWZzy7s1sMWe34RsLEE=";
++    outputHash = "sha256-gnCPcp+c2dFL+9MJf0JRCQ5E95/dET1F0ZZAYj/rWq4=";
+   };
+ 
+   installPhase = ''
