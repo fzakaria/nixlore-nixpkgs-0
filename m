@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: 202505 -> 202508
-Date: Sat, 20 Sep 2025 19:13:12 +0000
-Message-ID: <435889.c3315182551@nixpkgs.nixlore.dev>
-In-Reply-To: <435889@nixpkgs.nixlore.dev>
-References: <435889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] curl: enable HTTP/3 support by default
+Date: Sat, 20 Sep 2025 19:54:14 +0000
+Message-ID: <435914.c3315205000@nixpkgs.nixlore.dev>
+In-Reply-To: <435914@nixpkgs.nixlore.dev>
+References: <435914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435889#issuecomment-3315182551
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435914#issuecomment-3315205000
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah mgmt appears to be not well maintained.
+Maybe then should create a separate package `ngtcp2-openssl` and use it?
