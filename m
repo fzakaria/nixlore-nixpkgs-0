@@ -1,55 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-25.05] python3Packages.torch-geometric: skip failing tests
-Date: Sat, 20 Sep 2025 12:02:44 +0000
-Message-ID: <444614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torch-geometric: skip failing tests
+Date: Sat, 20 Sep 2025 12:02:45 +0000
+Message-ID: <444614.patch.80d809a98227@nixpkgs.nixlore.dev>
+In-Reply-To: <444614@nixpkgs.nixlore.dev>
+References: <444614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444614/commits/80d809a98227091848a22276c3c150c669d7644b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes #439992
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: Those failures only occurs on nixos-25.05
 ---
+ .../python-modules/torch-geometric/default.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444614
-base-commit: e0da31be53e6518a115b9f3664ca5c7318007e2f
+diff --git a/pkgs/development/python-modules/torch-geometric/default.nix b/pkgs/development/python-modules/torch-geometric/default.nix
+index 19fb848ce317..914091d1f876 100644
+--- a/pkgs/development/python-modules/torch-geometric/default.nix
++++ b/pkgs/development/python-modules/torch-geometric/default.nix
+@@ -161,6 +161,24 @@ buildPythonPackage rec {
+ 
+     # AttributeError: type object 'Any' has no attribute '_name'
+     "test_type_repr"
++
++    # AttributeError: module 'torch.fx._symbolic_trace' has no attribute 'List'
++    "test_graph_level_to_hetero"
++    "test_hetero_transformer_self_loop_error"
++    "test_sequential_to_hetero"
++    "test_set_clear_mask"
++    "test_to_fixed_size"
++    "test_to_hetero_and_rgcn_equal_output"
++    "test_to_hetero_basic"
++    "test_to_hetero_on_static_graphs"
++    "test_to_hetero_validate"
++    "test_to_hetero_with_bases"
++    "test_to_hetero_with_bases_and_rgcn_equal_output"
++    "test_to_hetero_with_bases_on_static_graphs"
++    "test_to_hetero_with_bases_save"
++    "test_to_hetero_with_bases_validate"
++    "test_to_hetero_with_basic_model"
++    "test_to_hetero_with_gcn"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # This test uses `torch.jit` which might not be working on darwin:
