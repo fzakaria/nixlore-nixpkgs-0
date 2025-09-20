@@ -1,17 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.0.20 -> 1.1.0
-Date: Sat, 20 Sep 2025 19:31:10 +0000
-Message-ID: <444445.r3249210361@nixpkgs.nixlore.dev>
-In-Reply-To: <444445@nixpkgs.nixlore.dev>
-References: <444445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
+Date: Sat, 20 Sep 2025 19:37:19 +0000
+Message-ID: <444428.rc2365778025@nixpkgs.nixlore.dev>
+In-Reply-To: <444428.rc2364487307@nixpkgs.nixlore.dev>
+References: <444428@nixpkgs.nixlore.dev> <444428.rc2364487307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444445#pullrequestreview-3249210361
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2365778025
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+> @@ -235,6 +235,10 @@ in
+>          system.fsPackages = [ cfg.package ];
+>          services.udev.packages = [ cfg.package ];
+>  
+> +        boot.extraModulePackages = lib.optionals (!config.boot.kernelPackages.bcachefs.meta.broken) [
+> +          config.boot.kernelPackages.bcachefs
+> +        ];
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Maybe it would be better to just add an eval warning if it's not using the out-of-tree module? After all, that use case is effectively unmaintained now.
