@@ -1,104 +1,29 @@
-From: "thattemperature" <2719023332@qq.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.eaf-file-manager: init at 0-unstable-2025-03-23
-Date: Sat, 20 Sep 2025 13:11:37 +0000
-Message-ID: <444628.patch.b43e5eab77b6@nixpkgs.nixlore.dev>
-In-Reply-To: <444628@nixpkgs.nixlore.dev>
-References: <444628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linphonePackages: update & refactor
+Date: Sat, 20 Sep 2025 13:12:54 +0000
+Message-ID: <444603.rc2365625998@nixpkgs.nixlore.dev>
+In-Reply-To: <444603.patch.4259a9ca28d2@nixpkgs.nixlore.dev>
+References: <444603@nixpkgs.nixlore.dev> <444603.patch.4259a9ca28d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444628/commits/b43e5eab77b6b0fc2ebe7462216637a3e53cc7c9
-X-GitHub-Login: thattemperature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444603#discussion_r2365625998
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../eaf-file-manager/package.nix              | 79 +++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-file-manager/package.nix
+> diff --git a/pkgs/applications/networking/instant-messengers/linphone/bc-decaf/default.nix b/pkgs/applications/networking/instant-messengers/linphone/bc-decaf/default.nix
+> @@ -20,21 +20,26 @@ stdenv.mkDerivation {
+> [...]
+> +    sha256 = "sha256-4oZtpdelyKbd2k4LAhtsLkL5Y84C1Qb02fpVywYorr8=";
+>    };
+>  
+>    # Do not build static libraries and do not enable -Werror
+>    cmakeFlags = [
+>      "-DENABLE_STATIC=NO"
+> +    "-DBUILD_SHARED_LIBS=ON"
+> +    "-DBUILD_SHARED_LIBS=ON"
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-file-manager/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-file-manager/package.nix
-new file mode 100644
-index 000000000000..a338e66c610e
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-file-manager/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  # Basic
-+  lib,
-+  melpaBuild,
-+  fetchFromGitHub,
-+  # Dependencies
-+  fd,
-+  # JavaScript dependency
-+  nodejs,
-+  fetchNpmDeps,
-+  npmHooks,
-+  # Updater
-+  nix-update-script,
-+}:
-+
-+melpaBuild (finalAttrs: {
-+
-+  pname = "eaf-file-manager";
-+  version = "0-unstable-2025-03-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "emacs-eaf";
-+    repo = "eaf-file-manager";
-+    rev = "57f2e8a7f6282fbb4689b3fc8b99458ed3667dc6";
-+    hash = "sha256-IET9b3nS/Z4dxqFVyNITVoMDo6E/+sm3E7cfO7pozRo=";
-+  };
-+
-+  env.npmDeps = fetchNpmDeps {
-+    name = "${finalAttrs.pname}-npm-deps";
-+    inherit (finalAttrs) src;
-+    hash = "sha256-dzfw+CgoM1CulPoa0KEzUX9dlBiquX4BkYNwU3vMb+Q=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    npmHooks.npmConfigHook
-+  ];
-+
-+  postBuild = ''
-+    npm run build
-+  '';
-+
-+  files = ''
-+    ("*.el"
-+     "*.py"
-+     "*.js"
-+     "src")
-+  '';
-+
-+  postInstall = ''
-+    LISPDIR=$out/share/emacs/site-lisp/elpa/${finalAttrs.ename}-${finalAttrs.melpaVersion}
-+    touch node_modules/.nosearch
-+    cp -r node_modules $LISPDIR/
-+    cp -r dist $LISPDIR/
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+    eafPythonDeps =
-+      ps: with ps; [
-+        pypinyin
-+        pygments
-+        exif
-+      ];
-+    eafOtherDeps = [
-+      fd
-+    ];
-+  };
-+
-+  meta = {
-+    description = "File manager application for the EAF";
-+    homepage = "https://github.com/emacs-eaf/eaf-file-manager";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      thattemperature
-+    ];
-+  };
-+
-+})
+```suggestion
+    "-DBUILD_SHARED_LIBS=ON"
+```
