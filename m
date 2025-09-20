@@ -1,53 +1,104 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vlc: 3.0.21 -> 3.0.22
-Date: Sat, 20 Sep 2025 15:29:49 +0000
-Message-ID: <444671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vlc: build from source code
+Date: Sat, 20 Sep 2025 15:29:50 +0000
+Message-ID: <444671.patch.82b11a05eeb6@nixpkgs.nixlore.dev>
+In-Reply-To: <444671@nixpkgs.nixlore.dev>
+References: <444671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444671/commits/82b11a05eeb67a95a51b7452773f82bde5136631
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The release tarball contains a bunch of binaries, such as generated lexers and
+parsers (along with less relevant stuff like unused images), that are not found
+in the version-controlled source code. Switch the build to the latter, which
+also makes building intermediate versions easier.
 ---
+ pkgs/by-name/vl/vlc/package.nix | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444671
-base-commit: c11405903581f88daa7f78b6de067a842d6520b5
+diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
+index 750b99136e61..923215f8394d 100644
+--- a/pkgs/by-name/vl/vlc/package.nix
++++ b/pkgs/by-name/vl/vlc/package.nix
+@@ -4,21 +4,22 @@
+   alsa-lib,
+   autoreconfHook,
+   avahi,
++  bison,
+   cairo,
+   curl,
+   dbus,
+   faad2,
++  fetchFromGitLab,
+   fetchpatch,
+-  fetchurl,
+   # Please unpin FFmpeg on the next upstream release.
+   ffmpeg_6,
+   flac,
++  flex,
+   fluidsynth,
+   fontconfig,
+   freefont_ttf,
+   freetype,
+   fribidi,
+-  genericUpdater,
+   gnutls,
+   harfbuzz,
+   libGL,
+@@ -66,6 +67,7 @@
+   live555,
+   lua5,
+   ncurses,
++  nix-update-script,
+   perl,
+   pkg-config,
+   pkgsBuildBuild,
+@@ -106,15 +108,20 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "${optionalString onlyLibVLC "lib"}vlc";
+   version = "3.0.21";
+ 
+-  src = fetchurl {
+-    url = "https://get.videolan.org/vlc/${finalAttrs.version}/vlc-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-JNu+HX367qCZTV3vC73iABdzRxNtv+Vz9bakzuJa+7A=";
++  src = fetchFromGitLab {
++    domain = "code.videolan.org";
++    owner = "videolan";
++    repo = "vlc";
++    rev = finalAttrs.version;
++    hash = "sha256-whid+CqDxn9+lkqsL41iU8LTkqLJYVmzl/hh0BUkQJk=";
+   };
+ 
+   depsBuildBuild = optionals waylandSupport [ pkg-config ];
+ 
+   nativeBuildInputs = [
+     autoreconfHook
++    bison
++    flex
+     lua5
+     perl
+     pkg-config
+@@ -248,6 +255,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   postPatch = ''
++    echo "$version" > src/revision.txt
+     substituteInPlace modules/text_renderer/freetype/platform_fonts.h \
+       --replace \
+         /usr/share/fonts/truetype/freefont \
+@@ -312,11 +320,7 @@ stdenv.mkDerivation (finalAttrs: {
+     remove-references-to -t "${libsForQt5.qtbase.dev}" $out/lib/vlc/plugins/gui/libqt_plugin.so
+   '';
+ 
+-  passthru.updateScript = genericUpdater {
+-    versionLister = writeShellScript "vlc-versionLister" ''
+-      ${curl}/bin/curl -s https://get.videolan.org/vlc/ | sed -En 's/^.*href="([0-9]+(\.[0-9]+)+)\/".*$/\1/p'
+-    '';
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Cross-platform media player and streaming server";
