@@ -1,17 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alephone:_1.10.1_=E2=86=92_1.11?=
-Date: Sat, 20 Sep 2025 20:29:14 +0000
-Message-ID: <444720.r3249247329@nixpkgs.nixlore.dev>
-In-Reply-To: <444720@nixpkgs.nixlore.dev>
-References: <444720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] aspell: Move to by-name, refactor, add withDicts helper
+Date: Sat, 20 Sep 2025 20:30:39 +0000
+Message-ID: <444755.c3315242066@nixpkgs.nixlore.dev>
+In-Reply-To: <444755@nixpkgs.nixlore.dev>
+References: <444755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444720#pullrequestreview-3249247329
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444755#issuecomment-3315242066
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+How am I supposed to do this deprecation? It is supposed to eval to a function @NixOS/nixpkgs-vet
