@@ -1,29 +1,35 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] switch-to-configuration-ng: wait for `NameOwnerChanged` after systemd `Reexecute`
-Date: Sat, 20 Sep 2025 09:34:13 +0000
-Message-ID: <442756.rc2365557165@nixpkgs.nixlore.dev>
-In-Reply-To: <442756.rc2347494162@nixpkgs.nixlore.dev>
-References: <442756@nixpkgs.nixlore.dev> <442756.rc2347494162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: 0.8.2 -> 0.8.3
+Date: Sat, 20 Sep 2025 09:51:27 +0000
+Message-ID: <442822.r3248968544@nixpkgs.nixlore.dev>
+In-Reply-To: <442822@nixpkgs.nixlore.dev>
+References: <442822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442756#discussion_r2365557165
-X-GitHub-Login: beviu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442822#pullrequestreview-3248968544
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-> @@ -931,6 +951,53 @@ fn remove_file_if_exists(p: impl AsRef<Path>) -> std::io::Result<()> {
-> [...]
-> +            },
-> +        )
-> +        .context("Failed to add signal match for DBus name owner changes")?;
-> +
-> +    let bus_name = BusName::from("org.freedesktop.systemd1");
-> +    let object_path = dbus::Path::from("/org/freedesktop/systemd1");
-> +    let interface = Interface::new("org.freedesktop.systemd1.Manager").unwrap();
-> +    let method_name = Member::new("Reexecute").unwrap();
+Approved.
 
-Those functions return an error if the interface/member name does not follow the [rules](https://dbus.freedesktop.org/doc/dbus-specification.html#message-protocol-names) in the specification. But because they are constants here, we know that the names are valid and that no error will be returned.
+## `nixpkgs-review` result
 
-I've changed to use an `expect()`. Tell me if you want me to change it back.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442822 --package libopenmpt`
+Commit: `5dc2df86fd04a940493f1c79fbabc8da0c7d2d9e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libopenmpt
+- libopenmpt.bin (libopenmpt.bin.bin, libopenmpt.bin.dev)
+- libopenmpt.dev (libopenmpt.dev.bin, libopenmpt.dev.dev)
+
+Works fine, LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
