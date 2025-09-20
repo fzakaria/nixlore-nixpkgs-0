@@ -1,25 +1,27 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove optional builtins prefixes from prelude functions
-Date: Sat, 20 Sep 2025 17:32:22 +0000
-Message-ID: <444432.rc2365734291@nixpkgs.nixlore.dev>
-In-Reply-To: <444432.rc2364868607@nixpkgs.nixlore.dev>
-References: <444432@nixpkgs.nixlore.dev> <444432.rc2364868607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-cloud: 0.163.0 -> 0.166.0
+Date: Sat, 20 Sep 2025 17:32:56 +0000
+Message-ID: <444440.c3315129547@nixpkgs.nixlore.dev>
+In-Reply-To: <444440@nixpkgs.nixlore.dev>
+References: <444440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444432#discussion_r2365734291
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444440#issuecomment-3315129547
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ruby/ruby-version.nix b/pkgs/development/interpreters/ruby/ruby-version.nix
-> @@ -76,7 +76,7 @@ let
->        else
->          base;
->  
-> -    # Implements the builtins.toString interface.
-> +    # Implements the toString interface.
+## `nixpkgs-review` result
 
-> this one is questionable
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Seems good to me, although the comment itself could be removed since it is somewhat self-explanatory.
+Command: `nixpkgs-review pr 444440`
+Commit: `6d95e32196fa88bc5a5edfabe602cd24d5b4f554`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yandex-cloud
