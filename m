@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove dpflug
-Date: Sat, 20 Sep 2025 16:10:28 +0000
-Message-ID: <444526.c3315077283@nixpkgs.nixlore.dev>
-In-Reply-To: <444526@nixpkgs.nixlore.dev>
-References: <444526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fast-float: 8.0.2 -> 8.1.0
+Date: Sat, 20 Sep 2025 16:12:48 +0000
+Message-ID: <444121.merged.1758384768@nixpkgs.nixlore.dev>
+In-Reply-To: <444121@nixpkgs.nixlore.dev>
+References: <444121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444526#issuecomment-3315077283
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444121
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, there doesn't seem to be a workflow run in https://github.com/NixOS/nixpkgs/actions/workflows/merge-group.yml for this one...
+Merged into staging as 99a6106572edd6a1c241e02e77974a053e17e051.
