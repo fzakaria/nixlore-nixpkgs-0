@@ -1,61 +1,70 @@
-From: "alinnow" <alinnow@users.noreply.github.com>
+From: "Alin" <alin@alin.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] projectdo: init at 1.0.0
-Date: Sat, 20 Sep 2025 17:18:13 +0000
-Message-ID: <444705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] projectdo: init at 1.0.0
+Date: Sat, 20 Sep 2025 17:18:14 +0000
+Message-ID: <444705.patch.beb52b7f7969@nixpkgs.nixlore.dev>
+In-Reply-To: <444705@nixpkgs.nixlore.dev>
+References: <444705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444705/commits/beb52b7f7969937081603e3e021a00964270e5cf
 X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Context-aware single-letter project commands to speed up your command-line workflow.
->
->   🏗   `b` to build/compile any project.
->   🚀   `r` to run/start any project.
->   🧪   `t` to test any project.
-
-https://github.com/paldepind/projectdo
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pr/projectdo/package.nix | 45 +++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/pr/projectdo/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444705
-base-commit: c068c41e59c474a1f2b5f0533af4e621f0b5fa91
+diff --git a/pkgs/by-name/pr/projectdo/package.nix b/pkgs/by-name/pr/projectdo/package.nix
+new file mode 100644
+index 000000000000..e2f1e500dfa2
+--- /dev/null
++++ b/pkgs/by-name/pr/projectdo/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  ncurses,
++  nix-update-script,
++}:
++stdenv.mkDerivation rec {
++  pname = "projectdo";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "paldepind";
++    repo = "projectdo";
++    tag = "v${version}";
++    hash = "sha256-bdSwpfHipL1fuXjvVifaKNV477JENYu7SxKMpk3ZP6o=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  doCheck = true;
++
++  nativeCheckInputs = [
++    ncurses # for `tput`
++  ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  postInstall = ''
++    install -D functions/* -t $out/share/fish/vendor_functions.d
++    install -D completions/* -t $out/share/fish/vendor_completions.d
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Context-aware single-letter project commands to speed up your terminal workflow";
++    homepage = "https://github.com/paldepind/projectdo";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ alinnow ];
++    mainProgram = "projectdo";
++    platforms = lib.platforms.all;
++  };
++}
