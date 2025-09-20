@@ -1,28 +1,17 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "DannyDannyDanny" <DannyDannyDanny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `services.wyoming.piper.<name>.useCuda` uses unknown option `config.cudaSupport`
-Date: Sat, 20 Sep 2025 10:55:06 +0000
-Message-ID: <444597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] love2d: Fix Darwin/macOS support - resolves linking issues
+Date: Sat, 20 Sep 2025 10:56:27 +0000
+Message-ID: <444598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444597
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444598
+X-GitHub-Login: DannyDannyDanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabling a `wyoming.piper` service fails with:
-```
-error: attribute 'cudaSupport' missing
-       at /nix/store/wn3wblni1cm7plb1dvakqcmr31szqdgn-source/nixos/modules/services/home-automation/wyoming/piper.nix:106:27:
-          105|                 type = bool;
-          106|                 default = config.cudaSupport;
-             |                           ^
-          107|                 defaultText = literalExpression "config.cudaSupport";
-```
-
-`pkgs.config.cudaSupport` exists, but I am not sure if this is the correct solution.
-
-@mweinelt
+Fixes Love2D Darwin/macOS support by resolving critical linking issues. Changes libtool to use -dynamiclib instead of -bundle for Darwin, fixes macOS function calls, and uses lua5_1 instead of luajit on Darwin. Closes #369476. All tests pass.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/444597
+GitHub: https://github.com/NixOS/nixpkgs/pull/444598
+base-commit: 484ef2a07191c958e5b56a4ee89bcaeef2705db1
