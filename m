@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] theforceengine: 1.22.410 -> 1.22.420
-Date: Sat, 20 Sep 2025 13:28:56 +0000
-Message-ID: <444637.patch.ba891586c585@nixpkgs.nixlore.dev>
-In-Reply-To: <444637@nixpkgs.nixlore.dev>
-References: <444637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karabiner-elements: fix notarisation
+Date: Sat, 20 Sep 2025 13:30:09 +0000
+Message-ID: <444622.c3314972485@nixpkgs.nixlore.dev>
+In-Reply-To: <444622@nixpkgs.nixlore.dev>
+References: <444622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444637/commits/ba891586c5859bfaed3088b4389426126ed2b68f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444622#issuecomment-3314972485
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/theforceengine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/th/theforceengine/package.nix b/pkgs/by-name/th/theforceengine/package.nix
-index f80ad5c53823..1a9f13363f42 100644
---- a/pkgs/by-name/th/theforceengine/package.nix
-+++ b/pkgs/by-name/th/theforceengine/package.nix
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "theforceengine";
--  version = "1.22.410";
-+  version = "1.22.420";
- 
-   src = fetchFromGitHub {
-     owner = "luciusDXL";
-     repo = "TheForceEngine";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ydZ/S6u3UQNeVRTfzjshlNzLRc1y3FXsTY2NXbUoJBA=";
-+    hash = "sha256-8JhaCIJgyaikoDLesshKiIhOO6OFis0xBYDq4vio4F4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444622`
+Commit: `6fdf17adce9e71d61582d714b573f28e7722d2af`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- karabiner-elements
+- karabiner-elements.driver
