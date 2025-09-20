@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] rustdesk-flutter: fix cuda problem
-Date: Sat, 20 Sep 2025 14:48:40 +0000
-Message-ID: <438268.merged.1758379720@nixpkgs.nixlore.dev>
-In-Reply-To: <438268@nixpkgs.nixlore.dev>
-References: <438268@nixpkgs.nixlore.dev>
+Subject: Re: incus: package update restarts all instances
+Date: Sat, 20 Sep 2025 20:13:34 +0000
+Message-ID: <438214.closed.1758399214@nixpkgs.nixlore.dev>
+In-Reply-To: <438214@nixpkgs.nixlore.dev>
+References: <438214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438268
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438214
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2e0d4d1daa6646fbd0deeb6c6e992e618d0c9d28.
+Closed.
