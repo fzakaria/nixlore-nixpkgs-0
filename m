@@ -1,30 +1,23 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "arcuru" <arcuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name/README: explicitly suggest version specific override interfaces
-Date: Sat, 20 Sep 2025 16:43:32 +0000
-Message-ID: <444420.c3315096631@nixpkgs.nixlore.dev>
-In-Reply-To: <444420@nixpkgs.nixlore.dev>
-References: <444420@nixpkgs.nixlore.dev>
+Subject: Re: wine: `nix store optimise` breaks wine
+Date: Sat, 20 Sep 2025 16:51:06 +0000
+Message-ID: <444543.c3315101390@nixpkgs.nixlore.dev>
+In-Reply-To: <444543@nixpkgs.nixlore.dev>
+References: <444543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420#issuecomment-3315096631
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444543#issuecomment-3315101390
+X-GitHub-Login: arcuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should make it so that only `with*` style flags are considered stable, everything else is fair game at being changed at any time, based on the derivations needs.
+Wow, that's an interesting find!
 
-If this (or something like it; there are a lot of `enable*` and `*Support` parameters that express the same thing and should perhaps get the same treatment) becomes the documented standard, I would accept it as a compromise.
+Link to the mailing list message on wine-devel: https://list.winehq.org/mailman3/hyperkitty/list/wine-devel@winehq.org/thread/YOWLPQOIO5FMLGO53YI7FCCQHKIB2LPR/
 
-I would suggest the following, though:
+Has anyone else repro'd this to confirm? You need to confirm a path does work before optimizing and then breaks after.
 
-```
-{
-   concrete-foo-123 ? null,  # the `? null` here is the new thing
-   withFoo ? concrete-foo-123,
-}:
-# optionally assert that withFoo is not null, unless the derivation can build without a foo
-...
-```
+IMO this is a Wine bug, though Nix devs should be made aware of it. If Wine is going to use identical placeholder files as markers to hold info in the path names, then they can't complain if the identical files are deduped by the file system with the path names intact.
 
-The package shouldn't communicate that it has a dependency on `concrete-foo-123` when `withFoo` can be specified instead, for any infrastructure using function argument metadata to discover such things.
+From the description it might be the cause of Wine 'flakiness' on NixOS so I can see how the bug may have existed for a while.
