@@ -1,34 +1,30 @@
-From: "Tom McLaughlin" <tom@codedown.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xeus-cling: mark as working on darwin
-Date: Sat, 20 Sep 2025 07:16:36 +0000
-Message-ID: <444550.patch.236b7dda5983@nixpkgs.nixlore.dev>
-In-Reply-To: <444550@nixpkgs.nixlore.dev>
-References: <444550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.waterfurnace: 1.1.0 -> 1.2.0
+Date: Sat, 20 Sep 2025 07:18:11 +0000
+Message-ID: <444548.c3314713767@nixpkgs.nixlore.dev>
+In-Reply-To: <444548@nixpkgs.nixlore.dev>
+References: <444548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444550/commits/236b7dda5983e4dd832715bc332b2651bed4dd55
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444548#issuecomment-3314713767
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jupyter-kernels/xeus-cling/default.nix           | 5 -----
- 1 file changed, 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/jupyter-kernels/xeus-cling/default.nix b/pkgs/applications/editors/jupyter-kernels/xeus-cling/default.nix
-index 74c666803f24..9588900f6dc5 100644
---- a/pkgs/applications/editors/jupyter-kernels/xeus-cling/default.nix
-+++ b/pkgs/applications/editors/jupyter-kernels/xeus-cling/default.nix
-@@ -67,11 +67,6 @@ let
-     passthru = (oldAttrs.passthru or { }) // {
-       unwrapped = xeus-cling-unwrapped;
-     };
--
--    meta.badPlatforms = [
--      # fatal error: 'stdlib.h' file not found
--      lib.systems.inspect.patterns.isDarwin
--    ];
-   });
- 
-   mkKernelSpec = std: {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444548`
+Commit: `668e3eb25cdc0b1562e8c4c62fa8f123f185971d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.waterfurnace
+- python312Packages.waterfurnace.dist
+- python313Packages.waterfurnace
+- python313Packages.waterfurnace.dist
