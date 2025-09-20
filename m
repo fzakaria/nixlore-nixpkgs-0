@@ -1,29 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] helium: init at 0.4.6.1
-Date: Sat, 20 Sep 2025 14:05:14 +0000
-Message-ID: <444577.rc2365641396@nixpkgs.nixlore.dev>
-In-Reply-To: <444577.patch.2f837020e92a@nixpkgs.nixlore.dev>
-References: <444577@nixpkgs.nixlore.dev> <444577.patch.2f837020e92a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] forgejo: 12.0.3 -> 12.0.4, forgejo-lts: 11.0.5 -> 11.0.6
+Date: Sat, 20 Sep 2025 14:05:22 +0000
+Message-ID: <444646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444577#discussion_r2365641396
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444646
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helium/package.nix b/pkgs/by-name/he/helium/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  meta = {
-> +    description = "Private, fast, and honest web browser based on Chromium";
-> +    homepage = "https://helium.computer/";
-> +    mainProgram = "Helium.app";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [
-> +      lalit64
-> +    ];
+Bot-based backport to `release-25.05`, triggered by a label in #444624.
 
-> Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one active committer among the maintainers. This ensures no critical fixes are delayed unnecessarily, endangering unsuspecting users.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444646
+base-commit: e0da31be53e6518a115b9f3664ca5c7318007e2f
