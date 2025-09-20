@@ -1,15 +1,15 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] curl: enable HTTP/3 support by default
-Date: Sat, 20 Sep 2025 08:16:27 +0000
-Message-ID: <435914.c3314761426@nixpkgs.nixlore.dev>
-In-Reply-To: <435914@nixpkgs.nixlore.dev>
-References: <435914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest: don't wrap binaries
+Date: Sat, 20 Sep 2025 09:45:22 +0000
+Message-ID: <435749.merged.1758361522@nixpkgs.nixlore.dev>
+In-Reply-To: <435749@nixpkgs.nixlore.dev>
+References: <435749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435914#issuecomment-3314761426
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435749
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Samba already builds against GnuTLS, so it would probably use `ngtcp2-gnutls`, in which case it doesn't matter at all what TLS library the main `ngtcp2` package uses. I do not know about the kernel module, but would be very surprised if it depended at all on the ngtcp2 userspace library. Indeed I should have been clearer in the previous comment about the experimental status, however it is not so clear to me what to make of that given that curl (the only user of the `ngtcp2` package) documents building ngtcp2 against OpenSSL without this disclaimer.
+Merged into staging as c5dda1cf7ecce971d6f84740c5224940e3e40d67.
