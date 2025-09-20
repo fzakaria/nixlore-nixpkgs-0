@@ -1,55 +1,71 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "azey" <me@azey.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: rename romner-set to azey7f
-Date: Sat, 20 Sep 2025 03:02:26 +0000
-Message-ID: <444507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: rename romner-set to azey7f
+Date: Sat, 20 Sep 2025 03:02:27 +0000
+Message-ID: <444507.patch.0ae083b33909@nixpkgs.nixlore.dev>
+In-Reply-To: <444507@nixpkgs.nixlore.dev>
+References: <444507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444507/commits/0ae083b339093c4e5b0e773b76bc6d5458fc2417
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Transed my gender & finally changed my github account/email/etc to match. Commit is made under the new name but signed using the old key for verification, check with `git verify-commit` (or check [the PR I added myself](https://github.com/NixOS/nixpkgs/pull/346281), the github account is the same but renamed so the comments still show up as mine)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+transed my gender
 ---
+ maintainers/maintainer-list.nix | 20 ++++++++------------
+ pkgs/by-name/vp/vpp/package.nix |  2 +-
+ 2 files changed, 9 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444507
-base-commit: b2f882363905fa767236a551bec80be5390a1575
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 465a7f392869..22d939271ac0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2703,6 +2703,14 @@
+     githubId = 426541;
+     name = "Tim Kleinschmidt";
+   };
++  azey7f = {
++    email = "me@azey.net";
++    github = "azey7f";
++    githubId = 41077433;
++    name = "azey";
++    # assuming my nameservers are up: gpg --auto-key-locate clear,nodefault,cert,dane --locate-keys me@azey.net
++    keys = [ { fingerprint = "2CCB 3403 43FE 8A2B 91CE  7F75 F94F 4A71 C5C2 1E8F"; } ];
++  };
+   azuwis = {
+     email = "azuwis@gmail.com";
+     github = "azuwis";
+@@ -22254,18 +22262,6 @@
+     githubId = 1217934;
+     name = "José Romildo Malaquias";
+   };
+-  romner-set = {
+-    email = "admin@cynosure.red";
+-    github = "romner-set";
+-    githubId = 41077433;
+-    name = "romner-set";
+-    keys = [
+-      {
+-        # uploaded to https://keys.openpgp.org
+-        fingerprint = "4B75 244B 0279 9598 FF3B  C21F 95FC 58F1 8CFD FAB0";
+-      }
+-    ];
+-  };
+   ronanmacf = {
+     email = "macfhlar@tcd.ie";
+     github = "RonanMacF";
+diff --git a/pkgs/by-name/vp/vpp/package.nix b/pkgs/by-name/vp/vpp/package.nix
+index 08756a76a320..89216bc71e7f 100644
+--- a/pkgs/by-name/vp/vpp/package.nix
++++ b/pkgs/by-name/vp/vpp/package.nix
+@@ -125,7 +125,7 @@ stdenv.mkDerivation rec {
+     description = "Fast, scalable layer 2-4 multi-platform network stack running in user space";
+     homepage = "https://s3-docs.fd.io/vpp/${version}/";
+     license = [ lib.licenses.asl20 ];
+-    maintainers = with lib.maintainers; [ romner-set ];
++    maintainers = with lib.maintainers; [ azey7f ];
+     mainProgram = "vpp";
+     platforms = lib.platforms.linux;
+   };
