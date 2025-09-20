@@ -1,60 +1,81 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teleport: Re-add possibility for overrides
-Date: Sat, 20 Sep 2025 09:57:03 +0000
-Message-ID: <444580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teleport: Re-add possibility for overrides
+Date: Sat, 20 Sep 2025 09:57:04 +0000
+Message-ID: <444580.patch.ec923b65ee39@nixpkgs.nixlore.dev>
+In-Reply-To: <444580@nixpkgs.nixlore.dev>
+References: <444580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444580/commits/ec923b65ee39a1a7d599a903edab305784a5925b
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The interface for the overrides `withRdpClient` and `extPatches` was removed with #411095.
-
-Resolves https://github.com/NixOS/nixpkgs/pull/411095#issuecomment-3306125311.
-Also has to be backported to restore the interface there as stated in https://github.com/NixOS/nixpkgs/pull/441311#issuecomment-3306186720.
-
-This is an intermediate fix to restore old functionality until #404946 or similar provides some other means.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (using the override)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The interface for the overrides `withRdpClient` and `extPatches` was
+removed with #411095.
 ---
+ pkgs/by-name/te/teleport_16/package.nix | 4 +++-
+ pkgs/by-name/te/teleport_17/package.nix | 4 +++-
+ pkgs/by-name/te/teleport_18/package.nix | 3 +++
+ 3 files changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444580
-base-commit: 81251f5702104b33d1b8ee2a5f13573c888add0a
+diff --git a/pkgs/by-name/te/teleport_16/package.nix b/pkgs/by-name/te/teleport_16/package.nix
+index a72616e3ffc7..0d8fdc114401 100644
+--- a/pkgs/by-name/te/teleport_16/package.nix
++++ b/pkgs/by-name/te/teleport_16/package.nix
+@@ -2,6 +2,8 @@
+   buildTeleport,
+   buildGoModule,
+   wasm-bindgen-cli_0_2_95,
++  withRdpClient ? true,
++  extPatches ? [ ],
+ }:
+ buildTeleport rec {
+   version = "16.5.15";
+@@ -11,5 +13,5 @@ buildTeleport rec {
+   cargoHash = "sha256-04zykCcVTptEPGy35MIWG+tROKFzEepLBmn04mSbt7I=";
+ 
+   wasm-bindgen-cli = wasm-bindgen-cli_0_2_95;
+-  inherit buildGoModule;
++  inherit buildGoModule withRdpClient extPatches;
+ }
+diff --git a/pkgs/by-name/te/teleport_17/package.nix b/pkgs/by-name/te/teleport_17/package.nix
+index 0da2cbc8e850..3213a864918b 100644
+--- a/pkgs/by-name/te/teleport_17/package.nix
++++ b/pkgs/by-name/te/teleport_17/package.nix
+@@ -2,6 +2,8 @@
+   buildTeleport,
+   buildGoModule,
+   wasm-bindgen-cli_0_2_95,
++  withRdpClient ? true,
++  extPatches ? [ ],
+ }:
+ 
+ buildTeleport rec {
+@@ -12,5 +14,5 @@ buildTeleport rec {
+   pnpmHash = "sha256-ZONs8z8mgBBQBmqaDGJKqhmtUKBrxE8BGYppbAqpQmg=";
+ 
+   wasm-bindgen-cli = wasm-bindgen-cli_0_2_95;
+-  inherit buildGoModule;
++  inherit buildGoModule withRdpClient extPatches;
+ }
+diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
+index f0c459886425..96081e9578d7 100644
+--- a/pkgs/by-name/te/teleport_18/package.nix
++++ b/pkgs/by-name/te/teleport_18/package.nix
+@@ -2,6 +2,8 @@
+   buildTeleport,
+   buildGo124Module,
+   wasm-bindgen-cli_0_2_99,
++  withRdpClient ? true,
++  extPatches ? [ ],
+ }:
+ 
+ buildTeleport rec {
+@@ -13,4 +15,5 @@ buildTeleport rec {
+ 
+   wasm-bindgen-cli = wasm-bindgen-cli_0_2_99;
+   buildGoModule = buildGo124Module;
++  inherit withRdpClient extPatches;
+ }
