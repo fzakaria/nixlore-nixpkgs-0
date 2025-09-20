@@ -1,120 +1,34 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] treewide: set CI=true for pnpm prune
-Date: Sat, 20 Sep 2025 17:02:39 +0000
-Message-ID: <444699.patch.b9054b96bea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pnpm_10: 10.15.1 -> 10.17.0
+Date: Sat, 20 Sep 2025 17:02:40 +0000
+Message-ID: <444699.patch.17929d060753@nixpkgs.nixlore.dev>
 In-Reply-To: <444699@nixpkgs.nixlore.dev>
 References: <444699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444699/commits/b9054b96bea2ccbcd94dc2626968b2b2dda3ae6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444699/commits/17929d060753b4094aa539ab252d9c97c409a20c
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a recent PNPM version `pnpm prune` started creating a confirmation
-prompt which was automatically denied, as there was no TTY.
-Adding CI environment variable will make sure there are no prompts.
-
-(cherry picked from commit b32bb54834d2cafe1d25f871fb37831f8788ee70)
+(cherry picked from commit 1f1a47e23ee7055a32b8499d085e50ffe055527a)
 ---
- pkgs/by-name/em/emmet-language-server/package.nix | 2 +-
- pkgs/by-name/et/etherpad-lite/package.nix         | 2 +-
- pkgs/by-name/fo/follow/package.nix                | 2 +-
- pkgs/by-name/je/jellyseerr/package.nix            | 2 +-
- pkgs/by-name/n8/n8n/package.nix                   | 2 +-
- pkgs/by-name/st/stylelint-lsp/package.nix         | 2 +-
- pkgs/by-name/zi/zipline/package.nix               | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/pnpm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/em/emmet-language-server/package.nix b/pkgs/by-name/em/emmet-language-server/package.nix
-index 0a1c7bd9d69e..25dd41b2d8e8 100644
---- a/pkgs/by-name/em/emmet-language-server/package.nix
-+++ b/pkgs/by-name/em/emmet-language-server/package.nix
-@@ -40,7 +40,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 8000474af74f..b249f8c25144 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -16,8 +16,8 @@ let
+       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
+     };
+     "10" = {
+-      version = "10.15.1";
+-      hash = "sha256-jFOvAq4+wfsK51N3+NTWIXwtfL5vA8FjUMq/dJPebv8=";
++      version = "10.17.0";
++      hash = "sha256-vZ7FQXZBOR4KyzkSspEr1bA4VAeoLalHRKdAe1Z/208=";
+     };
+   };
  
-   # remove unnecessary and non-deterministic files
-   preInstall = ''
--    pnpm --ignore-scripts --prod prune
-+    CI=true pnpm --ignore-scripts --prod prune
-     find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
-     # https://github.com/pnpm/pnpm/issues/3645
-     find node_modules -xtype l -delete
-diff --git a/pkgs/by-name/et/etherpad-lite/package.nix b/pkgs/by-name/et/etherpad-lite/package.nix
-index 4aa0c92de917..a9dea2ab02f6 100644
---- a/pkgs/by-name/et/etherpad-lite/package.nix
-+++ b/pkgs/by-name/et/etherpad-lite/package.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-   preInstall = ''
-     # remove unnecessary files
-     rm node_modules/.modules.yaml
--    pnpm prune --prod --ignore-scripts
-+    CI=true pnpm prune --prod --ignore-scripts
-     find -type f \( -name "*.d.ts" -o -name "*.map" \) -exec rm -rf {} +
- 
-     # remove non-deterministic files
-diff --git a/pkgs/by-name/fo/follow/package.nix b/pkgs/by-name/fo/follow/package.nix
-index 4d8459936084..fed6bdcf6e5d 100644
---- a/pkgs/by-name/fo/follow/package.nix
-+++ b/pkgs/by-name/fo/follow/package.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
- 
-     pnpm --offline electron-vite build
-     # Remove dev dependencies.
--    pnpm --ignore-scripts prune --prod
-+    CI=true pnpm --ignore-scripts prune --prod
-     # Clean up broken symlinks left behind by `pnpm prune`
-     find node_modules/.bin -xtype l -delete
- 
-diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
-index 62277f30be3b..7ece7d86b8de 100644
---- a/pkgs/by-name/je/jellyseerr/package.nix
-+++ b/pkgs/by-name/je/jellyseerr/package.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preBuild
- 
-     pnpm build
--    pnpm prune --prod --ignore-scripts
-+    CI=true pnpm prune --prod --ignore-scripts
-     rm -rf .next/cache
- 
-     # Clean up broken symlinks left behind by `pnpm prune`
-diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-index 2b5741d729bf..25dd51b322f4 100644
---- a/pkgs/by-name/n8/n8n/package.nix
-+++ b/pkgs/by-name/n8/n8n/package.nix
-@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     rm node_modules/.modules.yaml
-     rm packages/nodes-base/dist/types/nodes.json
- 
--    pnpm --ignore-scripts prune --prod
-+    CI=true pnpm --ignore-scripts prune --prod
-     find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
-     rm -rf node_modules/.pnpm/{typescript*,prettier*}
-     shopt -s globstar
-diff --git a/pkgs/by-name/st/stylelint-lsp/package.nix b/pkgs/by-name/st/stylelint-lsp/package.nix
-index 26df327d2dd5..9c1825a4c2e6 100644
---- a/pkgs/by-name/st/stylelint-lsp/package.nix
-+++ b/pkgs/by-name/st/stylelint-lsp/package.nix
-@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   preInstall = ''
-     # remove unnecessary files
--    pnpm --ignore-scripts prune --prod
-+    CI=true pnpm --ignore-scripts prune --prod
-     rm -rf node_modules/.pnpm/typescript*
-     find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
-     # https://github.com/pnpm/pnpm/issues/3645
-diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
-index 371922fa4017..48b817a215fe 100644
---- a/pkgs/by-name/zi/zipline/package.nix
-+++ b/pkgs/by-name/zi/zipline/package.nix
-@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    pnpm prune --prod
-+    CI=true pnpm prune --prod
-     find node_modules -xtype l -delete
- 
-     mkdir -p $out/{bin,share/zipline}
