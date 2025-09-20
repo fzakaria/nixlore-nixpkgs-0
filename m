@@ -1,51 +1,27 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scipp: fix 25.08.0 hash from #438905
-Date: Sat, 20 Sep 2025 16:54:24 +0000
-Message-ID: <444684.c3315103034@nixpkgs.nixlore.dev>
-In-Reply-To: <444684@nixpkgs.nixlore.dev>
-References: <444684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk,nixos/amdvlk: drop
+Date: Sat, 20 Sep 2025 16:54:59 +0000
+Message-ID: <444693.rc2365713111@nixpkgs.nixlore.dev>
+In-Reply-To: <444693.patch.a0201020e257@nixpkgs.nixlore.dev>
+References: <444693@nixpkgs.nixlore.dev> <444693.patch.a0201020e257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444684#issuecomment-3315103034
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444693#discussion_r2365713111
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/doc/manual/configuration/gpu-accel.chapter.md b/nixos/doc/manual/configuration/gpu-accel.chapter.md
+> @@ -205,19 +187,6 @@ other::---
+> [...]
+> -Vulkan loads runtimes into its address space using `dlopen`. Mixing an
+> -ICD loader mechanism and runtimes from different version of nixpkgs may
+> -not work. For example, if the ICD loader uses an older version of glibc
+> -than the runtime, the runtime may not be loadable due to missing
+> -symbols. Unfortunately, the loader will generally be quiet about such
+> -issues.
+> -
+> -If you suspect that you are running into library version mismatches
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 444684`
-Commit: [`64dd81b18837d77b5561def4f6fc748e4d9f9b42`](https://github.com/NixOS/nixpkgs/commit/64dd81b18837d77b5561def4f6fc748e4d9f9b42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64dd81b18837d77b5561def4f6fc748e4d9f9b42..pull/444684/head))
-Merge: [`3aa8bb8f9ad5bd4539ee985267b2627f93465cf1`](https://github.com/NixOS/nixpkgs/commit/3aa8bb8f9ad5bd4539ee985267b2627f93465cf1)
-
-Logs: https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/17881986201
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.plopp
-- python312Packages.plopp.dist
-- python312Packages.scipp
-- python312Packages.scipp.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
-- python313Packages.scipp
-- python313Packages.scipp.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.plopp
-- python312Packages.plopp.dist
-- python312Packages.scipp
-- python312Packages.scipp.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
-- python313Packages.scipp
-- python313Packages.scipp.dist
+This was accidentially removed, re-adding and pushing.
