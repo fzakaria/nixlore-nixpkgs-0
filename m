@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1757347273-geb1b63 -> 0.0.1758297686-ge5ccb5
-Date: Sat, 20 Sep 2025 05:05:27 +0000
-Message-ID: <444429.merged.1758344727@nixpkgs.nixlore.dev>
-In-Reply-To: <444429@nixpkgs.nixlore.dev>
-References: <444429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karabiner: add old versions to support old darwin systems
+Date: Sat, 20 Sep 2025 05:13:20 +0000
+Message-ID: <444519.c3314585319@nixpkgs.nixlore.dev>
+In-Reply-To: <444519@nixpkgs.nixlore.dev>
+References: <444519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444429
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444519#issuecomment-3314585319
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c316ea57f15c49f300abef2ad2f211d154a26799.
+> https://nixos.org/manual/nixpkgs/stable/release-notes#sec-nixpkgs-release-25.05-highlights
+
+I thought it’s ok to support MacOS 12
