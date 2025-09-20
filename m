@@ -1,53 +1,60 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "italiatroller-1990" <italiatroller-1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restish: 0.20.0 -> 0.21.0
-Date: Sat, 20 Sep 2025 01:20:48 +0000
-Message-ID: <444488.patch.9eb76e6d8777@nixpkgs.nixlore.dev>
-In-Reply-To: <444488@nixpkgs.nixlore.dev>
-References: <444488@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_alephone_1.10.1_=E2=86=92_1.11?=
+Date: Sat, 20 Sep 2025 01:22:47 +0000
+Message-ID: <444489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444488/commits/9eb76e6d8777b9ff228ae734e60624f8e7cc3786
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444489
+X-GitHub-Login: italiatroller-1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielgtaylor/restish/compare/refs/tags/v0.20.0...refs/tags/v0.21.0
+### Nixpkgs version
 
-Changelog: https://github.com/danielgtaylor/restish/releases/tag/v0.21.0
+- Unstable (25.11)
+
+### Package name
+
+alephone
+
+### Upstream version
+
+1.11
+
+### Nixpkgs version
+
+1.10.1
+
+### Changelog
+
+https://github.com/Aleph-One-Marathon/alephone/releases/tag/release-20250829
+
+### Additional context
+
+the current Aleph One package is not updated in both Stable and Unstable nixpkgs channels
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/re/restish/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/restish/package.nix b/pkgs/by-name/re/restish/package.nix
-index 09c9a0eeac7a..d46bc3718038 100644
---- a/pkgs/by-name/re/restish/package.nix
-+++ b/pkgs/by-name/re/restish/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "restish";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "danielgtaylor";
-     repo = "restish";
-     tag = "v${version}";
--    hash = "sha256-a0ObgFgWEsLYjGmCCi/py2PADAWJ0By+AZ4wh+Yeam4=";
-+    hash = "sha256-eLbeH6i+QbW59DMOHf83olrO8R7Ji975KkJKs621Xi0=";
-   };
- 
--  vendorHash = "sha256-qeArar0WnMACUnKBlC+PcFeJPzofwbK440A4M/rQ04U=";
-+  vendorHash = "sha256-bO0z+LCiF/Dp0hKNulBmCgk16NzCCoY32P2/Ieq8y+c=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     xorg.libX11
-@@ -41,6 +41,7 @@ buildGoModule rec {
- 
-   passthru.tests.version = testers.testVersion {
-     package = restish;
-+    command = "HOME=$(mktemp -d) restish --version";
-   };
- 
-   meta = {
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/444489
