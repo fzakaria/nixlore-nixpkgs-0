@@ -1,86 +1,43 @@
-From: "HariAmoor-professional" <HariAmoor-professional@users.noreply.github.com>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opencode: Hash mismatch in node_modules derivation
-Date: Sat, 20 Sep 2025 04:40:21 +0000
-Message-ID: <444527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karabiner: add old versions to support old darwin systems
+Date: Sat, 20 Sep 2025 04:45:23 +0000
+Message-ID: <444519.c3314554678@nixpkgs.nixlore.dev>
+In-Reply-To: <444519@nixpkgs.nixlore.dev>
+References: <444519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444527
-X-GitHub-Login: HariAmoor-professional
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444519#issuecomment-3314554678
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 444519`
+Commit: [`37cc26b1dab556e3046eebd1f14f2ba66f52816a`](https://github.com/NixOS/nixpkgs/commit/37cc26b1dab556e3046eebd1f14f2ba66f52816a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37cc26b1dab556e3046eebd1f14f2ba66f52816a..pull/444519/head))
+Merge: [`5f20a08dc3a5df70dab4c16a193a10c7b122e6bd`](https://github.com/NixOS/nixpkgs/commit/5f20a08dc3a5df70dab4c16a193a10c7b122e6bd)
 
-The `opencode` package (version 0.9.9) fails to build due to a hash mismatch in its `node_modules` fixed-output derivation. The specified hash in the package definition does not match the actual output hash, preventing the package from building.
-
-### Steps to reproduce
-
-1. Run `nix build github:NixOS/nixpkgs/0147c2f1d54b30b5dd6d4a8c8542e8d7edf93b5d#opencode`  
-2. Observe the build failure with the following error:  
-   ```
-   error: hash mismatch in fixed-output derivation '/nix/store/...-opencode-node_modules-0.9.9.drv':
-          specified: sha256-sibjZaPzA4r/CjHg0ual5ueEELDUU1jeZjDnZEMrozI=
-             got:    sha256-fGf2VldMlxbr9pb3B6zVL+fW1S8bRjefJW+jliTO73A=
-   ```
-
-### Expected behaviour
-
-The package should build successfully without hash mismatches.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-- The issue is in the `node_modules` derivation within the `opencode` package, which uses `bun install` to generate the node modules.  
-- This suggests that the `bun.lock` file or dependencies in the opencode repository may have changed since the package was last updated, causing the output hash to differ.  
-- The package is located at `pkgs/by-name/op/opencode/package.nix` in nixpkgs.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.47, NixOS, 25.11 (Xantusia), 25.11.20250918.0147c2f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - nixpkgs: `/nix/store/wn3wblni1cm7plb1dvakqcmr31szqdgn-source`
-
-### Notify maintainers
-
-@zestsystem @delafthi
+Logs: https://github.com/jasonxue1/nixpkgs-review-gha/actions/runs/17875257231
 
 ---
+### `x86_64-darwin` (sandbox = true)
 
-**Note for maintainers:**  My suggested fix is as follows:
+  :white_check_mark: 4 packages built:
 
-Update the `outputHash` in the `node_modules` derivation from `sha256-sibjZaPzA4r/CjHg0ual5ueEELDUU1jeZjDnZEMrozI=` to `sha256-fGf2VldMlxbr9pb3B6zVL+fW1S8bRjefJW+jliTO73A=`.  
-
-Alternatively, regenerate the hash by running `nix-prefetch` on the updated source or rebuilding the derivation to capture the correct hash.
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- karabiner-elements_13
+- karabiner-elements_13.driver
+- karabiner-elements_14
+- karabiner-elements_14.driver
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/444527
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- karabiner-elements_13
+- karabiner-elements_13.driver
+- karabiner-elements_14
+- karabiner-elements_14.driver
