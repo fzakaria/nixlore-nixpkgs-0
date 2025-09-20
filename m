@@ -1,12 +1,12 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.qdldl: portable separator
-Date: Sat, 20 Sep 2025 14:48:11 +0000
-Message-ID: <444660.patch.895b62aa0e3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python3Packages.qdldl: update meta
+Date: Sat, 20 Sep 2025 14:48:12 +0000
+Message-ID: <444660.patch.25414e6a317c@nixpkgs.nixlore.dev>
 In-Reply-To: <444660@nixpkgs.nixlore.dev>
 References: <444660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444660/commits/895b62aa0e3e9ff55c17e9dd9349ec06e4760f85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444660/commits/25414e6a317c9a18576115318f85ca99d4dc0bff
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Grimmauld <soeren@benjos.de>
 ---
- pkgs/development/python-modules/qdldl/use-qdldl.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/qdldl/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qdldl/use-qdldl.patch b/pkgs/development/python-modules/qdldl/use-qdldl.patch
-index 7a8dd7b46f0e..a653ffea5639 100644
---- a/pkgs/development/python-modules/qdldl/use-qdldl.patch
-+++ b/pkgs/development/python-modules/qdldl/use-qdldl.patch
-@@ -80,7 +80,7 @@ index edb50ed..c0e4c23 100644
-                    sources=glob(os.path.join('cpp', '*.cpp')),
-                    include_dirs=[os.path.join('c'),
- -                                os.path.join('c', 'qdldl', 'include'),
--+                                "@qdldl@/include",
-++                                os.path.join("@qdldl@", "include"),
-                                  get_pybind_include(),
-                                  get_pybind_include(user=False)],
-                    language='c++',
+diff --git a/pkgs/development/python-modules/qdldl/default.nix b/pkgs/development/python-modules/qdldl/default.nix
+index e64e54f03eba..49e97e832b5c 100644
+--- a/pkgs/development/python-modules/qdldl/default.nix
++++ b/pkgs/development/python-modules/qdldl/default.nix
+@@ -52,11 +52,11 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "qdldl" ];
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  meta = with lib; {
+-    description = "Free LDL factorization routine";
+-    homepage = "https://github.com/oxfordcontrol/qdldl";
+-    downloadPage = "https://github.com/oxfordcontrol/qdldl-python";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ drewrisinger ];
++  meta = {
++    description = "Python interface to the QDLDL";
++    homepage = "https://github.com/osqp/qdldl-python";
++    changelog = "https://github.com/osqp/qdldl-python/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ drewrisinger ];
+   };
+ }
