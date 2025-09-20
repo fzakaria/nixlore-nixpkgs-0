@@ -1,53 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] np2kai: 0.86rev22-unstable-2024-12-22 -> 0.86rev22-unstable-2025-09-13
-Date: Sat, 20 Sep 2025 14:59:53 +0000
-Message-ID: <444666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] np2kai: 0.86rev22-unstable-2024-12-22 -> 0.86rev22-unstable-2025-09-13
+Date: Sat, 20 Sep 2025 14:59:54 +0000
+Message-ID: <444666.patch.b35e3d0a87c1@nixpkgs.nixlore.dev>
+In-Reply-To: <444666@nixpkgs.nixlore.dev>
+References: <444666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444666/commits/b35e3d0a87c14fc4f591976483e625cd7ed65f13
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/np/np2kai/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444666
-base-commit: 623f26ac4346b8e69755a3db0f0fa0ac38737d99
+diff --git a/pkgs/by-name/np/np2kai/package.nix b/pkgs/by-name/np/np2kai/package.nix
+index ad771287fc13..b067bfb29ad9 100644
+--- a/pkgs/by-name/np/np2kai/package.nix
++++ b/pkgs/by-name/np/np2kai/package.nix
+@@ -28,13 +28,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "np2kai";
+-  version = "0.86rev22-unstable-2024-12-22";
++  version = "0.86rev22-unstable-2025-09-13";
+ 
+   src = fetchFromGitHub {
+     owner = "AZO234";
+     repo = "NP2kai";
+-    rev = "da219658c24c610ba82d5a07ea9897e8e0eef670";
+-    hash = "sha256-b0KOfqUgVtFuZxw8js6JCnzMh6Wh+f7o/IHcD6TiG1s=";
++    rev = "02b08deb3833305251fb3ee6c5d59b0efb5b52ff";
++    hash = "sha256-5aGlqYS05rUh+mD9TdCC9H+5JkOQCTn45UlEu7xcxLw=";
+   };
+ 
+   # Don't require Git
