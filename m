@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ci/treefmt: add nixf-diagnose
-Date: Sat, 20 Sep 2025 16:30:36 +0000
-Message-ID: <438559.rc2365705059@nixpkgs.nixlore.dev>
-In-Reply-To: <438559.patch.91a8fee3aaf7@nixpkgs.nixlore.dev>
-References: <438559@nixpkgs.nixlore.dev> <438559.patch.91a8fee3aaf7@nixpkgs.nixlore.dev>
+Date: Sat, 20 Sep 2025 16:50:09 +0000
+Message-ID: <438559.rc2365711438@nixpkgs.nixlore.dev>
+In-Reply-To: <438559.rc2365705059@nixpkgs.nixlore.dev>
+References: <438559@nixpkgs.nixlore.dev> <438559.rc2365705059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559#discussion_r2365705059
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559#discussion_r2365711438
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            # Auto-generated; violates sema-extra-with
 > +            "pkgs/servers/home-assistant/component-packages.nix"
 
-I'm fine with this in an initial implementation, but I'd like it dropped eventually.
-
-It's essentially the same debate we had about whether generated files must be formatted with nixfmt, only now we're talking more generally about all of our treefmt rules.
+Right, the correct approach would be to run treefmt after the update script generating this file, I guess.
