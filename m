@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] curl: enable HTTP/3 support by default
-Date: Sat, 20 Sep 2025 16:25:19 +0000
-Message-ID: <435914.c3315086919@nixpkgs.nixlore.dev>
-In-Reply-To: <435914@nixpkgs.nixlore.dev>
-References: <435914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbsd.compat: Fix cross-compilation from darwin
+Date: Sat, 20 Sep 2025 16:30:54 +0000
+Message-ID: <435590.merged.1758385854@nixpkgs.nixlore.dev>
+In-Reply-To: <435590@nixpkgs.nixlore.dev>
+References: <435590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435914#issuecomment-3315086919
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435590
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd suggest switching ngtcp2 to openssl for now and possibly adding a variant with another tls implementation in the future for use by samba.
+Merged into master as 048ead43577691ac576fc4ab9ce3bc992db5a2ae.
