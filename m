@@ -1,59 +1,68 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zarf: 0.57.0 -> 0.62.0
-Date: Sat, 20 Sep 2025 04:01:37 +0000
-Message-ID: <444520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zarf: 0.57.0 -> 0.62.0
+Date: Sat, 20 Sep 2025 04:01:38 +0000
+Message-ID: <444520.patch.e8076041b7ab@nixpkgs.nixlore.dev>
+In-Reply-To: <444520@nixpkgs.nixlore.dev>
+References: <444520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444520/commits/e8076041b7ab3964b3481a8fee6394c205076872
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/zarf-dev/zarf/compare/refs/tags/v0.57.0...refs/tags/v0.62.0
-
-Closes: #388272
-
-Closes: #424564
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/za/zarf/package.nix | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444520
-base-commit: a1f8d9849584b6a377aeffa2060df296ede77d43
+diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
+index c88cec9f3e7e..ce5773a6edc3 100644
+--- a/pkgs/by-name/za/zarf/package.nix
++++ b/pkgs/by-name/za/zarf/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule rec {
+   pname = "zarf";
+-  version = "0.57.0";
++  version = "0.62.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zarf-dev";
+     repo = "zarf";
+     tag = "v${version}";
+-    hash = "sha256-KcBF3Iw3hiQ25UHaCCvsU5HOYWVE2b5RpeyprZ8omAA=";
++    hash = "sha256-mabp4G7LbtOmIVEmOK/YhjTX/RRM8ObAS6YXTJe2P/U=";
+   };
+ 
+-  vendorHash = "sha256-SgXOBLw2vtVsgLIcoYQTz1npQwzj99X/GnnqqSsmb10=";
++  vendorHash = "sha256-As7xDEo+bMslv9Xd6CbHTqvf2XaXmO6Gp3f9+xD3kNU=";
+   proxyVendor = true;
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -43,13 +43,17 @@ buildGoModule rec {
+     "k8s.io/component-base/version.buildDate=1970-01-01T00:00:00Z"
+   ];
+ 
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    export K9S_LOGS_DIR=$(mktemp -d)
+-    installShellCompletion --cmd zarf \
+-      --bash <($out/bin/zarf completion bash) \
+-      --fish <($out/bin/zarf completion fish) \
+-      --zsh  <($out/bin/zarf completion zsh)
+-  '';
++  # Breaks with sandbox on Darwin because it wants to read /etc/protocols
++  postInstall =
++    lib.optionalString
++      ((stdenv.buildPlatform.canExecute stdenv.hostPlatform) && !stdenv.buildPlatform.isDarwin)
++      ''
++        export K9S_LOGS_DIR=$(mktemp -d)
++        installShellCompletion --cmd zarf \
++          --bash <($out/bin/zarf completion bash) \
++          --fish <($out/bin/zarf completion fish) \
++          --zsh  <($out/bin/zarf completion zsh)
++      '';
+ 
+   meta = with lib; {
+     description = "DevSecOps for Air Gap & Limited-Connection Systems. https://zarf.dev";
