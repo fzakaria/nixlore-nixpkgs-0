@@ -1,56 +1,49 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mesa: fix building without OpenCL and hardware rendering support
-Date: Sat, 20 Sep 2025 19:33:36 +0000
-Message-ID: <444749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mesa: drop vdpau support
+Date: Sat, 20 Sep 2025 19:33:37 +0000
+Message-ID: <444749.patch.4731426380eb@nixpkgs.nixlore.dev>
+In-Reply-To: <444749@nixpkgs.nixlore.dev>
+References: <444749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444749/commits/4731426380ebcc72fd70be273b296a2e79eb768b
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows building mesa on `powerpc-linux` where clang is broken,
-as well as making `mesa.override { galliumDrivers = [ "llvmpipe" ]; vulkanDrivers = [ "swrast"]; }` work, which is useful for platforms like the Wii U, which don't have any working hardware acceleration.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This gets in the way of building with software only, it would be
+possible to conditionalize it, but it goes away in 25.3 so can also just
+drop it early.
 ---
+ pkgs/development/libraries/mesa/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444749
-base-commit: 8f23292ad129fc89ab9ebcf915ab3a6d36eceec2
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 31e15d8242a3..fedcdbc09a1d 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -19,7 +19,6 @@
+   libpng,
+   libunwind,
+   libva-minimal,
+-  libvdpau,
+   llvmPackages,
+   lm_sensors,
+   meson,
+@@ -231,6 +230,7 @@ stdenv.mkDerivation {
+     (lib.mesonEnable "gallium-mediafoundation" false) # Windows only
+     (lib.mesonEnable "android-libbacktrace" false) # Android only
+     (lib.mesonEnable "microsoft-clc" false) # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
++    (lib.mesonEnable "gallium-vdpau" false) # Gone in 25.3
+   ]
+   ++ lib.optionals enablePatentEncumberedCodecs [
+     (lib.mesonOption "video-codecs" "all")
+@@ -261,7 +261,6 @@ stdenv.mkDerivation {
+       libpng
+       libunwind
+       libva-minimal
+-      libvdpau
+       libX11
+       libxcb
+       libXext
