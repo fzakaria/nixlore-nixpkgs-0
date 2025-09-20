@@ -1,29 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `mathematica`: rename newer versions to wolfram
-Date: Sat, 20 Sep 2025 16:22:58 +0000
-Message-ID: <444686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixf-diagnose: 0.1.3 -> 0.1.4
+Date: Sat, 20 Sep 2025 16:23:23 +0000
+Message-ID: <444683.merged.1758385403@nixpkgs.nixlore.dev>
+In-Reply-To: <444683@nixpkgs.nixlore.dev>
+References: <444683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444686
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444683
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a repost of #347090, because it keeps getting automatically closed for "being a package request".
-
-See the discussion there. Original issue description:
-
-> There is a package for "Mathematica", but as of version 14.1 should be packaged on NixOS as "Wolfram" (a unified app)
-> 
-> The motivation for this can be found here:
-> 
-> https://writings.stephenwolfram.com/2024/07/yet-more-new-ideas-and-new-functions-launching-version-14-1-of-wolfram-language-mathematica/#theres-now-a-unified-wolfram-app
-> 
-> Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
-
-
-Will be closed by #347648 when and if it is finished.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/444686
+Merged into master as 9558f59f5ec6361bcf0417590adab901474141d5.
