@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: enable withBootloader on musl via patch
-Date: Sun, 21 Sep 2025 20:40:16 +0000
-Message-ID: <444946.closed.1758487216@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 20:40:17 +0000
+Message-ID: <444946.reopened.1758487217@nixpkgs.nixlore.dev>
 In-Reply-To: <444946@nixpkgs.nixlore.dev>
 References: <444946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
