@@ -1,45 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "simonzkl" <simonzkl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyberduck: 9.1.2.42722 -> 9.2.4.43667, add myself to maintainers
-Date: Sun, 21 Sep 2025 17:46:12 +0000
-Message-ID: <445016.c3316149658@nixpkgs.nixlore.dev>
-In-Reply-To: <445016@nixpkgs.nixlore.dev>
-References: <445016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport 25.05] teleport: Re-add possibility for overrides
+Date: Sun, 21 Sep 2025 17:49:02 +0000
+Message-ID: <444989.c3316151234@nixpkgs.nixlore.dev>
+In-Reply-To: <444989@nixpkgs.nixlore.dev>
+References: <444989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445016#issuecomment-3316149658
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444989#issuecomment-3316151234
+X-GitHub-Login: simonzkl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 445016`
-Commit: [`f4537eb3207fd6e019c26da5815a93eda1e6fd02`](https://github.com/NixOS/nixpkgs/commit/f4537eb3207fd6e019c26da5815a93eda1e6fd02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4537eb3207fd6e019c26da5815a93eda1e6fd02..pull/445016/head))
-Merge: [`9c3f87d9951e03249d12eb7046a151185e0f23e2`](https://github.com/NixOS/nixpkgs/commit/9c3f87d9951e03249d12eb7046a151185e0f23e2)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17896877372
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cyberduck
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cyberduck
+I was able to work around it when the API was changed, so no big deal. But this is much nicer! Really appreciate you looking into it. Thank you!
