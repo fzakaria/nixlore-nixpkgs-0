@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.elementpath: 5.0.3 -> 5.0.4
-Date: Sun, 21 Sep 2025 07:24:50 +0000
-Message-ID: <444883.patch.351312ca3a89@nixpkgs.nixlore.dev>
-In-Reply-To: <444883@nixpkgs.nixlore.dev>
-References: <444883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nebula: enable reloadable configuration
+Date: Sun, 21 Sep 2025 07:26:15 +0000
+Message-ID: <444668.rc2366028992@nixpkgs.nixlore.dev>
+In-Reply-To: <444668.patch.e87f4c21117c@nixpkgs.nixlore.dev>
+References: <444668@nixpkgs.nixlore.dev> <444668.patch.e87f4c21117c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444883/commits/351312ca3a89a5afc7fb2da178cc841f2989e0d7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444668#discussion_r2366028992
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sissaschool/elementpath/compare/v5.0.3...v5.0.4
+> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
+> @@ -212,47 +268,10 @@ in
+> [...]
+> -                You will likely experience connectivity issues: https://nebula.defined.net/docs/config/listen/#listenport
+> -              ''
+> -              settings
+> -          );
+> +          settings = genSettings netName netCfg;
+> +          generatedConfigFile = genConfigFile netName settings;
+> +          configFile =
+> +            if netCfg.enableReload then "/etc/nebula/${netName}-nebula.yml" else generatedConfigFile;
 
-Changelog: https://github.com/sissaschool/elementpath/blob/v5.0.4/CHANGELOG.rst
----
- pkgs/development/python-modules/elementpath/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
-index de31d75927d9..12a672b332b5 100644
---- a/pkgs/development/python-modules/elementpath/default.nix
-+++ b/pkgs/development/python-modules/elementpath/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "elementpath";
--  version = "5.0.3";
-+  version = "5.0.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "elementpath";
-     tag = "v${version}";
--    hash = "sha256-gjJsgc3JrFHgdhDDzLHQspoj99jHmIbkCULEq20yAss=";
-+    hash = "sha256-puScPtX46KQ5tSpsZMtuyiCz1cRY43STeJD4P3rkoFY=";
-   };
- 
-   build-system = [ setuptools ];
+I think it's fine to just use this file every time regardless of the reload setting. And maybe just put it at /etc/nebula/${netName}.yml?
