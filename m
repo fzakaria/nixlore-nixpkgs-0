@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.2.29 -> 0.2.30
-Date: Sun, 21 Sep 2025 19:40:44 +0000
-Message-ID: <444979.merged.1758483644@nixpkgs.nixlore.dev>
-In-Reply-To: <444979@nixpkgs.nixlore.dev>
-References: <444979@nixpkgs.nixlore.dev>
+Subject: Re: Java LTS branches
+Date: Sun, 21 Sep 2025 19:44:00 +0000
+Message-ID: <445019.c3316221128@nixpkgs.nixlore.dev>
+In-Reply-To: <445019@nixpkgs.nixlore.dev>
+References: <445019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444979
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445019#issuecomment-3316221128
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab30a6c314df8224c64c69e19d46a933ce87ef3c.
+> Temurin and jdk are not branched (there are no explicit temurin-21 and jdk-21 packages) and graalvm-oracle-21 is completely absent.
+
+What leads you to think this? This is not true.
