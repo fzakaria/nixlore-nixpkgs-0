@@ -1,16 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: documentation: General advice on handling package name conflicts
-Date: Sun, 21 Sep 2025 23:00:35 +0000
-Message-ID: <443984.c3316321217@nixpkgs.nixlore.dev>
-In-Reply-To: <443984@nixpkgs.nixlore.dev>
-References: <443984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-plugins: init at 0.2.3
+Date: Sun, 21 Sep 2025 23:03:45 +0000
+Message-ID: <443828.rc2366431990@nixpkgs.nixlore.dev>
+In-Reply-To: <443828.rc2366424089@nixpkgs.nixlore.dev>
+References: <443828@nixpkgs.nixlore.dev> <443828.rc2366424089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443984#issuecomment-3316321217
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828#discussion_r2366431990
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One more:
-* [chatgpt-cli and kardolus-chatgpt-cli](https://search.nixos.org/packages?channel=unstable&query=chatgpt-cli)
+> diff --git a/pkgs/by-name/md/mdbook-tabs/package.nix b/pkgs/by-name/md/mdbook-tabs/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  ];
+> +
+> +  cargoBuildFlags = [
+> +    "--bin"
+> +    "mdbook-tabs"
+> +  ];
+> +
+> +  meta = with lib; {
+
+Fixed by using it a second time. :)
