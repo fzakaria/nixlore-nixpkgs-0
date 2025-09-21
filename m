@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coincurve: fix build
-Date: Sat, 20 Sep 2025 22:39:51 +0000
-Message-ID: <437180.closed.1758407991@nixpkgs.nixlore.dev>
-In-Reply-To: <437180@nixpkgs.nixlore.dev>
-References: <437180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourceHanPackages: move packages to toplevel only
+Date: Sun, 21 Sep 2025 02:13:46 +0000
+Message-ID: <437190.r3249339177@nixpkgs.nixlore.dev>
+In-Reply-To: <437190@nixpkgs.nixlore.dev>
+References: <437190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437180
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437190#pullrequestreview-3249339177
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
