@@ -1,27 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctagdrc: init at 0.1.1
-Date: Sun, 21 Sep 2025 10:25:07 +0000
-Message-ID: <443017.rc2366164435@nixpkgs.nixlore.dev>
-In-Reply-To: <443017.patch.d20cfa8f5f4b@nixpkgs.nixlore.dev>
-References: <443017@nixpkgs.nixlore.dev> <443017.patch.d20cfa8f5f4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 9.6.6 -> 9.6.7
+Date: Sun, 21 Sep 2025 10:41:10 +0000
+Message-ID: <442788.c3315910278@nixpkgs.nixlore.dev>
+In-Reply-To: <442788@nixpkgs.nixlore.dev>
+References: <442788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443017#discussion_r2366164435
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442788#issuecomment-3315910278
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ct/ctagdrc/package.nix b/pkgs/by-name/ct/ctagdrc/package.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +    cp -r "CTAGDRC_artefacts/Release/VST3/CTAGDRC.vst3" $out/lib/vst3
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  # JUCE dlopens these, make sure they are in rpath
-> +  # Otherwise, segfault will happen
-> +  NIX_LDFLAGS = (
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-This does not require brackets. This can be put into env
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-442788-to-release-25.05 origin/release-25.05
+cd .worktree/backport-442788-to-release-25.05
+git switch --create backport-442788-to-release-25.05
+git cherry-pick -x f523fe184ea08522e0a185547f5d5365a95f8cf6
+```
