@@ -1,34 +1,60 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python313Packages.ocrmypdf: skip tests broken by some PDF changes
-Date: Sun, 21 Sep 2025 05:32:04 +0000
-Message-ID: <444862.patch.3619a26fd407@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] dotnet_*: pin LLVM 20
+Date: Sun, 21 Sep 2025 05:32:05 +0000
+Message-ID: <444862.patch.ddc5133b0c86@nixpkgs.nixlore.dev>
 In-Reply-To: <444862@nixpkgs.nixlore.dev>
 References: <444862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862/commits/3619a26fd4079859f2741d7c0882562dab0b1ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862/commits/ddc5133b0c86061fd71f62230e058af48c0f4354
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really sure what's up with this, and I don't have the spoons
-to investigate PDF wizardry.
+Fails to build with Clang 21, segfaults almost immediately if patched.
+We should probably let upstream figure this one out.
 ---
- pkgs/development/python-modules/ocrmypdf/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/compilers/dotnet/vmr.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index 890201e0db44..e8ada9f849c4 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -88,6 +88,9 @@ buildPythonPackage rec {
-     # https://github.com/python/cpython/commit/8e923f36596370aedfdfb12251447bface41317a
-     # https://github.com/ocrmypdf/OCRmyPDF/blob/9f6e5a48ada5df7006a8c68b84e2aeae61943d8b/src/ocrmypdf/_exec/ghostscript.py#L66
-     "TestDuplicateFilter"
-+
-+    "test_masks"
-+    "test_content_preservation"
-   ];
+diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
+index d9fea00ac495..784ede8d2954 100644
+--- a/pkgs/development/compilers/dotnet/vmr.nix
++++ b/pkgs/development/compilers/dotnet/vmr.nix
+@@ -1,5 +1,5 @@
+ {
+-  clangStdenv,
++  llvmPackages_20,
+   lib,
+   fetchurl,
+   dotnetCorePackages,
+@@ -8,7 +8,6 @@
+   git,
+   cmake,
+   pkg-config,
+-  llvm,
+   zlib,
+   icu,
+   lttng-ust_2_12,
+@@ -37,7 +36,10 @@
+ }:
  
-   postInstall = ''
+ let
+-  stdenv = if clangStdenv.hostPlatform.isDarwin then swiftPackages.stdenv else clangStdenv;
++  llvmPackages = llvmPackages_20;
++
++  stdenv =
++    if llvmPackages.stdenv.hostPlatform.isDarwin then swiftPackages.stdenv else llvmPackages.stdenv;
+ 
+   inherit (stdenv)
+     isLinux
+@@ -101,7 +103,7 @@ stdenv.mkDerivation rec {
+     # this gets copied into the tree, but we still need the sandbox profile
+     bootstrapSdk
+     # the propagated build inputs in llvm.dev break swift compilation
+-    llvm.out
++    llvmPackages.llvm.out
+     zlib
+     _icu
+     openssl
