@@ -1,15 +1,19 @@
-From: "MartenBE" <MartenBE@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.4.8 -> 2.4.9
-Date: Sun, 21 Sep 2025 06:33:33 +0000
-Message-ID: <444115.c3315540562@nixpkgs.nixlore.dev>
-In-Reply-To: <444115@nixpkgs.nixlore.dev>
-References: <444115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc: 2.53.0 -> 2.54.0
+Date: Sun, 21 Sep 2025 06:47:30 +0000
+Message-ID: <444375.r3249419396@nixpkgs.nixlore.dev>
+In-Reply-To: <444375@nixpkgs.nixlore.dev>
+References: <444375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444115#issuecomment-3315540562
-X-GitHub-Login: MartenBE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444375#pullrequestreview-3249419396
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a specific reason this PR has been closed? Can I help in any way?
+Approved.
+
+Builds and runs on my x86_64-linux.
+
+Reviewed-by: tricktron <tricktron@users.noreply.github.com>
