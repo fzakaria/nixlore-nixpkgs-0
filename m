@@ -1,55 +1,45 @@
-From: "techyporcupine" <techyporcupine@users.noreply.github.com>
+From: "Caleb" <git@cb-tech.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups-kyodialog: 9.3 -> 9.4
-Date: Sun, 21 Sep 2025 21:35:16 +0000
-Message-ID: <445074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups-kyodialog: 9.3 -> 9.4
+Date: Sun, 21 Sep 2025 21:35:17 +0000
+Message-ID: <445074.patch.a28c3b633799@nixpkgs.nixlore.dev>
+In-Reply-To: <445074@nixpkgs.nixlore.dev>
+References: <445074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445074/commits/a28c3b63379949eb1c6d1332d653c73b80628176
 X-GitHub-Login: techyporcupine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update cups-kyodialog from 9.3 to 9.4 to remove errors about original download file going missing.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cu/cups-kyodialog/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445074
-base-commit: 919dcd0f6e57c3143f44ad8318ce9e712c9b7af6
+diff --git a/pkgs/by-name/cu/cups-kyodialog/package.nix b/pkgs/by-name/cu/cups-kyodialog/package.nix
+index ca655ee05eb6..402f9e9042c2 100644
+--- a/pkgs/by-name/cu/cups-kyodialog/package.nix
++++ b/pkgs/by-name/cu/cups-kyodialog/package.nix
+@@ -24,8 +24,8 @@
+ assert region == "Global" || region == "EU";
+ 
+ let
+-  kyodialog_version = "9.3";
+-  date = "20230720";
++  kyodialog_version = "9.4";
++  date = "20240521";
+ in
+ stdenv.mkDerivation rec {
+   pname = "cups-kyodialog";
+@@ -40,9 +40,9 @@ stdenv.mkDerivation rec {
+     # 3. Locate e.g. "Linux Print Driver (9.3)" in the list
+     urls = [
+       "https://www.kyoceradocumentsolutions.us/content/download-center-americas/us/drivers/drivers/KyoceraLinuxPackages_${date}_tar_gz.download.gz"
+-      "https://web.archive.org/web/20231021143259/https://www.kyoceradocumentsolutions.us/content/download-center-americas/us/drivers/drivers/KyoceraLinuxPackages_${date}_tar_gz.download.gz"
++      "https://web.archive.org/web/20260107200228/https://www.kyoceradocumentsolutions.us/content/download-center-americas/us/drivers/drivers/KyoceraLinuxPackages_${date}_tar_gz.download.gz"
+     ];
+-    hash = "sha256-3h2acOmaQIiqe2Fd9QiqEfre5TrxzRrll6UlUruwj1o=";
++    hash = "sha256-H9n4KpaLGNk5du4+BAmMjRyLmXaHap8HdNZlX/Kia4E=";
+     extension = "tar.gz";
+     stripRoot = false;
+     postFetch = ''
