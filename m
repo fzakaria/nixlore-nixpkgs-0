@@ -1,15 +1,29 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mattermostLatest: 10.11.2 -> 10.12.0
-Date: Sun, 21 Sep 2025 09:02:02 +0000
-Message-ID: <441656.c3315829264@nixpkgs.nixlore.dev>
-In-Reply-To: <441656@nixpkgs.nixlore.dev>
-References: <441656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mieru: 3.19.1 -> 3.19.2
+Date: Sun, 21 Sep 2025 09:06:13 +0000
+Message-ID: <441759.rc2366133779@nixpkgs.nixlore.dev>
+In-Reply-To: <441759.patch.95a11e5a08d7@nixpkgs.nixlore.dev>
+References: <441759@nixpkgs.nixlore.dev> <441759.patch.95a11e5a08d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441656#issuecomment-3315829264
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441759#discussion_r2366133779
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that in a previous version too; it's what happens if you try to run the webapp. The service overrides the config location so it doesn't complain, and mmctl works fine.
+> diff --git a/pkgs/by-name/mi/mieru/package.nix b/pkgs/by-name/mi/mieru/package.nix
+> @@ -1,18 +1,19 @@
+> [...]
+>    buildGoModule,
+>    fetchFromGitHub,
+>  }:
+>  
+>  buildGoModule rec {
+>    pname = "mieru";
+> -  version = "3.19.1";
+> +  version = "3.19.2";
+
+```suggestion
+  version = "3.20.0";
+```
