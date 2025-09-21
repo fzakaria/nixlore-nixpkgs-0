@@ -1,16 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivify: init at 0.8.2
-Date: Sun, 21 Sep 2025 15:37:27 +0000
-Message-ID: <437546.c3316072646@nixpkgs.nixlore.dev>
-In-Reply-To: <437546@nixpkgs.nixlore.dev>
-References: <437546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gumbo: 0.13.1 -> 0.13.2
+Date: Sun, 21 Sep 2025 17:07:04 +0000
+Message-ID: <437104.merged.1758474424@nixpkgs.nixlore.dev>
+In-Reply-To: <437104@nixpkgs.nixlore.dev>
+References: <437104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437546#issuecomment-3316072646
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437104
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this ?
-The `x86_64-darwin` ofborg build has been running for a month, just waiting to be skipped (since we only build on `platforms = platforms.linux`)
+Merged into staging as 77bc3fabde0665993a8314917622f76005a3a6be.
