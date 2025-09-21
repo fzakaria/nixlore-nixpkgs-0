@@ -1,112 +1,36 @@
-From: "thattemperature" <2719023332@qq.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Package.dashscope: init at 1.24.4
-Date: Sun, 21 Sep 2025 13:55:52 +0000
-Message-ID: <444975.patch.18963cf58dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <444975@nixpkgs.nixlore.dev>
-References: <444975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: new workflow for kernel changes
+Date: Sun, 21 Sep 2025 13:56:33 +0000
+Message-ID: <444973.rc2366242513@nixpkgs.nixlore.dev>
+In-Reply-To: <444973.patch.9f95c2ace2ba@nixpkgs.nixlore.dev>
+References: <444973@nixpkgs.nixlore.dev> <444973.patch.9f95c2ace2ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444975/commits/18963cf58dd29ca58a61e95bdd7555dd594ba9ee
-X-GitHub-Login: thattemperature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444973#discussion_r2366242513
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dashscope/default.nix      | 73 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/dashscope/default.nix
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -495,6 +495,34 @@ In order to help the decision, CI automatically assigns [`rebuild` labels](https
+> [...]
+> +Changes causing a rebuild of all tests get a special [`10.rebuild-all-nixos-tests`](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A10.rebuild-nixos-tests) label.
+> +
+> +This means that all VM tests get rebuild which poses a significant impact on the build infrastructure.
+> +Hence, these PRs should either target a `staging`-branch or `batch-with-kernel-updates`, provided the following
+> +conditions apply:
+> +
+> +* The label `10.rebuild-all-nixos-tests` is set.
+> +* The PR either rebuilds <500 derivations OR is a change affecting the Linux kernel.
 
-diff --git a/pkgs/development/python-modules/dashscope/default.nix b/pkgs/development/python-modules/dashscope/default.nix
-new file mode 100644
-index 000000000000..e5b7c8cf5661
---- /dev/null
-+++ b/pkgs/development/python-modules/dashscope/default.nix
-@@ -0,0 +1,73 @@
-+{
-+  # Basic
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  # Build system
-+  setuptools,
-+  # Dependencies
-+  aiohttp,
-+  requests,
-+  websocket-client,
-+  cryptography,
-+  certifi,
-+  # Test
-+  pytestCheckHook,
-+  tiktoken,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dashscope";
-+  version = "1.24.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dashscope";
-+    repo = "dashscope-sdk-python";
-+    tag = "v${version}";
-+    hash = "sha256-PX7RoL4EGMU62G64+T6tjgDgO+SAOZNysl199kvAWME=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiohttp
-+    requests
-+    websocket-client
-+    cryptography
-+    certifi
-+  ];
-+
-+  # Specify the version explicitly
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "version=get_version()," "version='${version}',"
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    tiktoken
-+  ];
-+
-+  pythonImportsCheck = [ "dashscope" ];
-+
-+  disabledTests = [
-+    # Needs network access and/or API key
-+    "TestAsyncImageSynthesisRequest"
-+    "TestAsyncRequest"
-+    "TestAsyncVideoSynthesisRequest"
-+    "TestEncryption"
-+    "TestSpeechRecognition"
-+    "TestSpeechTranscribe"
-+    "TestSynthesis"
-+    "TestWebSocketAsyncRequest"
-+    "TestWebSocketSyncRequest"
-+  ];
-+
-+  meta = {
-+    description = "Python SDK for dashscope";
-+    homepage = "https://github.com/dashscope/dashscope-sdk-python";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ thattemperature ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 59d1335b3327..40b35a423918 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3323,6 +3323,8 @@ self: super: with self; {
- 
-   dashing = callPackage ../development/python-modules/dashing { };
- 
-+  dashscope = callPackage ../development/python-modules/dashscope { };
-+
-   dask = callPackage ../development/python-modules/dask { };
- 
-   dask-awkward = callPackage ../development/python-modules/dask-awkward { };
+Note that I set up CI in a way that will *only set the nixos-tests label, when there are fewer than 500 package rebuilds*, so the first part of the second condition always applies when the first condition applies.
+
+Also it means that changes that affect the Linux kernel will likely *not* have the label, so the conditions should be:
+
+```suggestion
+* The label `10.rebuild-all-nixos-tests` is set, or
+* The PR is a change affecting the Linux kernel.
+```
+
+(The sentence above needs adjustment along the line of "provided *one* of the following conditions applies".
