@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-tui: 0.9.1 -> 0.9.2
-Date: Sun, 21 Sep 2025 16:59:45 +0000
-Message-ID: <444415.r3250090574@nixpkgs.nixlore.dev>
-In-Reply-To: <444415@nixpkgs.nixlore.dev>
-References: <444415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchurl: reuse lib.normalizeHashes
+Date: Sun, 21 Sep 2025 16:59:56 +0000
+Message-ID: <444328.r3250090624@nixpkgs.nixlore.dev>
+In-Reply-To: <444328@nixpkgs.nixlore.dev>
+References: <444328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444415#pullrequestreview-3250090574
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444328#pullrequestreview-3250090624
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
