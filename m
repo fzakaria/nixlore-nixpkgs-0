@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.7.0 -> 24.8.0
-Date: Sun, 21 Sep 2025 08:03:02 +0000
-Message-ID: <442887.merged.1758441782@nixpkgs.nixlore.dev>
-In-Reply-To: <442887@nixpkgs.nixlore.dev>
-References: <442887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctagdrc: init at 0.1.1
+Date: Sun, 21 Sep 2025 10:25:07 +0000
+Message-ID: <443017.rc2366164435@nixpkgs.nixlore.dev>
+In-Reply-To: <443017.patch.d20cfa8f5f4b@nixpkgs.nixlore.dev>
+References: <443017@nixpkgs.nixlore.dev> <443017.patch.d20cfa8f5f4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442887
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443017#discussion_r2366164435
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4c5924c35ad05baebc59369168b348e6b9bb794d.
+> diff --git a/pkgs/by-name/ct/ctagdrc/package.nix b/pkgs/by-name/ct/ctagdrc/package.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +    cp -r "CTAGDRC_artefacts/Release/VST3/CTAGDRC.vst3" $out/lib/vst3
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  # JUCE dlopens these, make sure they are in rpath
+> +  # Otherwise, segfault will happen
+> +  NIX_LDFLAGS = (
+
+This does not require brackets. This can be put into env
