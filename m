@@ -1,13 +1,13 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparrow: upgrade to zulu24
-Date: Sun, 21 Sep 2025 21:19:25 +0000
-Message-ID: <445018.c3316270221@nixpkgs.nixlore.dev>
-In-Reply-To: <445018@nixpkgs.nixlore.dev>
-References: <445018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 10.2.4 -> 10.2.5
+Date: Sun, 21 Sep 2025 21:19:37 +0000
+Message-ID: <444994.c3316270345@nixpkgs.nixlore.dev>
+In-Reply-To: <444994@nixpkgs.nixlore.dev>
+References: <444994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445018#issuecomment-3316270221
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444994#issuecomment-3316270345
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 445018`
-Commit: `a7ca96b1b028bca5cfa030ee39ae4364dc66848a`
+Command: `nixpkgs-review pr 444994`
+Commit: `d30409b79280263318c4ecf0e071368cae4f9179`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- sparrow
+- croc
