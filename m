@@ -1,29 +1,28 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavelib: init at 0-unstable-2025-12-12
-Date: Sun, 21 Sep 2025 09:38:50 +0000
-Message-ID: <444811.rc2366149320@nixpkgs.nixlore.dev>
-In-Reply-To: <444811.patch.7ac2830456a3@nixpkgs.nixlore.dev>
-References: <444811@nixpkgs.nixlore.dev> <444811.patch.7ac2830456a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 36.0.2 -> 37.0.1
+Date: Sun, 21 Sep 2025 09:40:02 +0000
+Message-ID: <444723.c3315879513@nixpkgs.nixlore.dev>
+In-Reply-To: <444723@nixpkgs.nixlore.dev>
+References: <444723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444811#discussion_r2366149320
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444723#issuecomment-3315879513
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wavelib/package.nix b/pkgs/by-name/wa/wavelib/package.nix
-> @@ -0,0 +1,38 @@
-> +{
-> +  stdenv,
-> +  lib,
-> +  fetchFromGitHub,
-> +  cmake,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+## `nixpkgs-review` result
 
-```suggestion
-stdenv.mkDerivation {
-```
-unused
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444723`
+Commit: `35283be0153bf3c07de50e3d53f8d86e6fd55249`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- wasmtime
+- wasmtime.dev
