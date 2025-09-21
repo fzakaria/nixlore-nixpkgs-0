@@ -1,17 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java LTS branches
-Date: Sun, 21 Sep 2025 20:00:25 +0000
-Message-ID: <445019.c3316230065@nixpkgs.nixlore.dev>
-In-Reply-To: <445019@nixpkgs.nixlore.dev>
-References: <445019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] touchosc: 1.4.4.236 -> 1.4.5.238
+Date: Sun, 21 Sep 2025 20:00:54 +0000
+Message-ID: <445034.r3250143111@nixpkgs.nixlore.dev>
+In-Reply-To: <445034@nixpkgs.nixlore.dev>
+References: <445034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445019#issuecomment-3316230065
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445034#pullrequestreview-3250143111
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also we don't really accept packaging request issues
+Approved.
 
-@eclairevoyant  I mistakenly suggested @PukPukov create an issue in [this comment](https://github.com/NixOS/nixpkgs/issues/430389#issuecomment-3313364076) on Issue #430389. My apologies!
+Reviewed-by: qweered <qweered@users.noreply.github.com>
