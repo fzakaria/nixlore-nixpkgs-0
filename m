@@ -1,46 +1,19 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] toml11: apply patch for Clang 21
-Date: Sun, 21 Sep 2025 08:28:18 +0000
-Message-ID: <444901.patch.4753827f00c1@nixpkgs.nixlore.dev>
-In-Reply-To: <444901@nixpkgs.nixlore.dev>
-References: <444901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhall-lsp-server: fix build
+Date: Sun, 21 Sep 2025 08:29:25 +0000
+Message-ID: <444786.r3249786937@nixpkgs.nixlore.dev>
+In-Reply-To: <444786@nixpkgs.nixlore.dev>
+References: <444786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444901/commits/4753827f00c1a5b9c1605eb0a21aa3d041fbe279
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444786#pullrequestreview-3249786937
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply upstream patch that did not make into a release yet: https://github.com/ToruNiina/toml11/pull/285
----
- pkgs/by-name/to/toml11/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
-index df5b4253b90f..8bf21b712a05 100644
---- a/pkgs/by-name/to/toml11/package.nix
-+++ b/pkgs/by-name/to/toml11/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  fetchpatch,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -17,6 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "literal-operator-whitespace.patch";
-+      url = "https://patch-diff.githubusercontent.com/raw/ToruNiina/toml11/pull/285.patch";
-+      hash = "sha256-LZPr/cY6BZXC6/rBIAMCcqEdnhJs1AvbrPjpHF76uKg=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-   ];
+Nice
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>
