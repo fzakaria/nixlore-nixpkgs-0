@@ -1,39 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hanzidentifier: 1.2.0 -> 1.3.0
-Date: Sun, 21 Sep 2025 22:02:30 +0000
-Message-ID: <445079.patch.b9d5ec786f46@nixpkgs.nixlore.dev>
-In-Reply-To: <445079@nixpkgs.nixlore.dev>
-References: <445079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.webdataset: 0.3.2 -> 1.0.2, python3Packages.open-clip-torch: 3.1.0 -> 3.2.0
+Date: Sun, 21 Sep 2025 22:03:02 +0000
+Message-ID: <445067.c3316291183@nixpkgs.nixlore.dev>
+In-Reply-To: <445067@nixpkgs.nixlore.dev>
+References: <445067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445079/commits/b9d5ec786f4634a15c9e90a77d87eedc923c5a47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445067#issuecomment-3316291183
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hanzidentifier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/hanzidentifier/default.nix b/pkgs/development/python-modules/hanzidentifier/default.nix
-index 2b425f81a485..be32acc7562e 100644
---- a/pkgs/development/python-modules/hanzidentifier/default.nix
-+++ b/pkgs/development/python-modules/hanzidentifier/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "hanzidentifier";
--  version = "1.2.0";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tsroten";
-     repo = "hanzidentifier";
-     tag = "v${version}";
--    hash = "sha256-TVS21zy5UR+tGgVRB6eUguy2PGgruxbc+QR0DYUWl4w=";
-+    hash = "sha256-SXIMk5Pr2jqoWOjKfVVhe6fHdbh3j+5Lnlru7St8bgA=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445067`
+Commit: `fe8292433a65dc7fffd7ad745ba10eda4eeea0f5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.webdataset
+- python312Packages.webdataset.dist
+- python313Packages.open-clip-torch
+- python313Packages.open-clip-torch.dist
+- python313Packages.webdataset
+- python313Packages.webdataset.dist
+- rclip
+- rclip.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.webdataset
+- python312Packages.webdataset.dist
+- python313Packages.open-clip-torch
+- python313Packages.open-clip-torch.dist
+- python313Packages.webdataset
+- python313Packages.webdataset.dist
+- rclip
+- rclip.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.webdataset
+- python312Packages.webdataset.dist
+- python313Packages.open-clip-torch
+- python313Packages.open-clip-torch.dist
+- python313Packages.webdataset
+- python313Packages.webdataset.dist
+- rclip
+- rclip.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.webdataset
+- python312Packages.webdataset.dist
+- python313Packages.open-clip-torch
+- python313Packages.open-clip-torch.dist
+- python313Packages.webdataset
+- python313Packages.webdataset.dist
+- rclip
+- rclip.dist
