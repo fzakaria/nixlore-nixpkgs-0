@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "smaeul" <smaeul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycdio: 2.1.1-unstable-2024-02-26 -> 2.1.1
-Date: Sun, 21 Sep 2025 09:13:28 +0000
-Message-ID: <439378.closed.1758446008@nixpkgs.nixlore.dev>
-In-Reply-To: <439378@nixpkgs.nixlore.dev>
-References: <439378@nixpkgs.nixlore.dev>
+Subject: Re: dbus-broker: crashes with SIGABRT during test on kernel 6.16+
+Date: Sun, 21 Sep 2025 15:03:45 +0000
+Message-ID: <439331.c3316052114@nixpkgs.nixlore.dev>
+In-Reply-To: <439331@nixpkgs.nixlore.dev>
+References: <439331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439378
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439331#issuecomment-3316052114
+X-GitHub-Login: smaeul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm also seeing this same issue on the nixos-25.05 branch. Can the fix be backported?
