@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.whitenoise: 6.9.0 -> 6.11.0
-Date: Sun, 21 Sep 2025 13:31:03 +0000
-Message-ID: <444966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.whitenoise: 6.9.0 -> 6.11.0
+Date: Sun, 21 Sep 2025 13:31:04 +0000
+Message-ID: <444966.patch.af5552813347@nixpkgs.nixlore.dev>
+In-Reply-To: <444966@nixpkgs.nixlore.dev>
+References: <444966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444966/commits/af55528133479d5873d5263f112758e1b6296ef9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,48 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/evansd/whitenoise/compare/6.9.0...6.11.0
 
 Changelog: https://github.com/evansd/whitenoise/blob/6.11.0/docs/changelog.rst
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/whitenoise/default.nix         | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444966
-base-commit: 545b70fb2f373872e31d27aaa523c7a4c13a6569
+diff --git a/pkgs/development/python-modules/whitenoise/default.nix b/pkgs/development/python-modules/whitenoise/default.nix
+index 7f82b11c3600..f0b08a5d928b 100644
+--- a/pkgs/development/python-modules/whitenoise/default.nix
++++ b/pkgs/development/python-modules/whitenoise/default.nix
+@@ -11,16 +11,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "whitenoise";
+-  version = "6.9.0";
++  version = "6.11.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "evansd";
+     repo = "whitenoise";
+     tag = version;
+-    hash = "sha256-UmM8Az22ql3uUpyY6jj7ky3LelmttFBqGMYlzlNRAHg=";
++    hash = "sha256-pcU4qa2dlyPfMgyi1O8zME4GukIvKN4MQhFtJJjdn9w=";
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [ brotli ];
+@@ -31,15 +33,6 @@ buildPythonPackage rec {
+     requests
+   ];
+ 
+-  __darwinAllowLocalNetworking = true;
+-
+-  disabledTestPaths = [
+-    # Don't run Django tests
+-    "tests/test_django_whitenoise.py"
+-    "tests/test_runserver_nostatic.py"
+-    "tests/test_storage.py"
+-  ];
+-
+   disabledTests = [
+     # Test fails with AssertionError
+     "test_modified"
