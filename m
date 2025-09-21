@@ -1,65 +1,38 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btop: modernize
-Date: Sun, 21 Sep 2025 09:49:23 +0000
-Message-ID: <444921.patch.a0b1da4f67cb@nixpkgs.nixlore.dev>
-In-Reply-To: <444921@nixpkgs.nixlore.dev>
-References: <444921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelib: init at 0-unstable-2025-12-12
+Date: Sun, 21 Sep 2025 09:50:32 +0000
+Message-ID: <444811.rc2366153100@nixpkgs.nixlore.dev>
+In-Reply-To: <444811.patch.7ac2830456a3@nixpkgs.nixlore.dev>
+References: <444811@nixpkgs.nixlore.dev> <444811.patch.7ac2830456a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444921/commits/a0b1da4f67cb9a2cd9910f58e33b5123d207340e
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444811#discussion_r2366153100
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bt/btop/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/wa/wavelib/package.nix b/pkgs/by-name/wa/wavelib/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  doCheck = true;
+> +  checkPhase = ''
+> +    Bin/Release/wavelibLibTests
+> +  '';
 
-diff --git a/pkgs/by-name/bt/btop/package.nix b/pkgs/by-name/bt/btop/package.nix
-index 066c7b2535fb..89a6d5ef271d 100644
---- a/pkgs/by-name/bt/btop/package.nix
-+++ b/pkgs/by-name/bt/btop/package.nix
-@@ -8,19 +8,20 @@
-   autoAddDriverRunpath,
-   apple-sdk_15,
-   versionCheckHook,
-+  nix-update-script,
-   rocmPackages,
-   cudaSupport ? config.cudaSupport,
-   rocmSupport ? config.rocmSupport,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "btop";
-   version = "1.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "aristocratos";
-     repo = "btop";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-ZLT+Hc1rvBFyhey+imbgGzSH/QaVxIh/jvDKVSmDrA0=";
-   };
- 
-@@ -55,10 +56,12 @@ stdenv.mkDerivation rec {
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Monitor of resources";
-     homepage = "https://github.com/aristocratos/btop";
--    changelog = "https://github.com/aristocratos/btop/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/aristocratos/btop/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     maintainers = with lib.maintainers; [
-@@ -68,4 +71,4 @@ stdenv.mkDerivation rec {
-     ];
-     mainProgram = "btop";
-   };
--}
-+})
+is this a compiled executable? if so, make sure that the build platform can execute binaries for host platform (so that it won't break cross-building and will just be skipped):
+```suggestion
+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+  checkPhase = ''
+    runHook preCheck
+    Bin/Release/wavelibLibTests
+    runHook postCheck
+  '';
+```
+example: https://github.com/NixOS/nixpkgs/blob/a1f79a1770d05af18111fbbe2a3ab2c42c0f6cd0/pkgs/by-name/re/recordbox/package.nix#L85
+
+also pre- and post- hooks are necessary to keep in phases
