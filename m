@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.deezer-python: 7.1.2 -> 7.2.0
-Date: Sun, 21 Sep 2025 08:12:39 +0000
-Message-ID: <444891.c3315698228@nixpkgs.nixlore.dev>
-In-Reply-To: <444891@nixpkgs.nixlore.dev>
-References: <444891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiontfy: 0.5.5 -> 0.6.0
+Date: Sun, 21 Sep 2025 08:13:25 +0000
+Message-ID: <444880.c3315700417@nixpkgs.nixlore.dev>
+In-Reply-To: <444880@nixpkgs.nixlore.dev>
+References: <444880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444891#issuecomment-3315698228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444880#issuecomment-3315700417
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 444891`
-Commit: `fb47ba37356aedf059983120861f831ccaca5cc6`
+Command: `nixpkgs-review pr 444880`
+Commit: `6329164a09b54311fae9071b8c43ced23b4aa4cd`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 5 packages built:
 
-- python312Packages.deezer-python
-- python312Packages.deezer-python.dist
-- python313Packages.deezer-python
-- python313Packages.deezer-python.dist
+- home-assistant-component-tests.ntfy
+- python312Packages.aiontfy
+- python312Packages.aiontfy.dist
+- python313Packages.aiontfy
+- python313Packages.aiontfy.dist
