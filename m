@@ -1,34 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/24] libsoundio: fix build with cmake 4
-Date: Sun, 21 Sep 2025 16:22:15 +0000
-Message-ID: <445006.patch.c8972403d3d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/24] libnoise: fix build with cmake 4
+Date: Sun, 21 Sep 2025 16:22:16 +0000
+Message-ID: <445006.patch.4aa66d911bf5@nixpkgs.nixlore.dev>
 In-Reply-To: <445006@nixpkgs.nixlore.dev>
 References: <445006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/c8972403d3d72a86c7b0f2cf1cde35c1860ad9ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/4aa66d911bf5e662b810d0aaeab86cf397b21d61
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libsoundio/package.nix | 5 +++++
+ pkgs/by-name/li/libnoise/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/li/libsoundio/package.nix b/pkgs/by-name/li/libsoundio/package.nix
-index b7c1167cd72c..cfc5a6292000 100644
---- a/pkgs/by-name/li/libsoundio/package.nix
-+++ b/pkgs/by-name/li/libsoundio/package.nix
-@@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
-     sha256 = "12l4rvaypv87vigdrmjz48d4d6sq4gfxf5asvnc4adyabxb73i4x";
+diff --git a/pkgs/by-name/li/libnoise/package.nix b/pkgs/by-name/li/libnoise/package.nix
+index c71de90dabb1..14f847fd5900 100644
+--- a/pkgs/by-name/li/libnoise/package.nix
++++ b/pkgs/by-name/li/libnoise/package.nix
+@@ -16,6 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-coazd4yedH69b+TOSTFV1CEzN0ezjoGyOaYR9QBhp2E=";
    };
  
 +  # cmake 4 compatibility
 +  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail "cmake_minimum_required(VERSION 2.8.5)" "cmake_minimum_required(VERSION 3.10)"
++    substituteInPlace CMakeLists.txt --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
 +  '';
 +
    nativeBuildInputs = [ cmake ];
  
-   buildInputs = [
+   cmakeFlags = [
