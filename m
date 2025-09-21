@@ -1,27 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jetuml: init at 3.9
-Date: Sun, 21 Sep 2025 23:27:27 +0000
-Message-ID: <445085.rc2366439923@nixpkgs.nixlore.dev>
-In-Reply-To: <445085.rc2366423252@nixpkgs.nixlore.dev>
-References: <445085@nixpkgs.nixlore.dev> <445085.rc2366423252@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 23:27:49 +0000
+Message-ID: <445085.rc2366440034@nixpkgs.nixlore.dev>
+In-Reply-To: <445085.rc2366422239@nixpkgs.nixlore.dev>
+References: <445085@nixpkgs.nixlore.dev> <445085.rc2366422239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445085#discussion_r2366439923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445085#discussion_r2366440034
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/je/jetuml/package.nix b/pkgs/by-name/je/jetuml/package.nix
-> @@ -0,0 +1,67 @@
+> @@ -0,0 +1,52 @@
 > [...]
-> +  makeWrapper,
-> +}:
+> +    exec = "jetuml";
+> +    comment = meta.description;
+> +  };
 > +
-> +let
-> +  jdkWithFX = jdk.override { enableJavaFX = true; };
-> +in
-> +stdenvNoCC.mkDerivation rec {
+> +  installPhase = ''
+> +    mkdir -p $out/bin $out/share/java $out/share/icons
 > +
+> +    cp -r ${desktopItem}/share/applications $out/share/
 
-Remove unnecessary blank lines.
+yes
