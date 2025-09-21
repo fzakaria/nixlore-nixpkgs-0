@@ -1,78 +1,80 @@
 From: "Ivy Pierlot" <ivyp@outlook.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] karabiner-dk: init at 6.2.0
-Date: Sun, 21 Sep 2025 12:07:16 +0000
-Message-ID: <444944.patch.f3b50077a64a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kanata: add darwinDriver output based on sources
+Date: Sun, 21 Sep 2025 12:07:17 +0000
+Message-ID: <444944.patch.cd98a4732e85@nixpkgs.nixlore.dev>
 In-Reply-To: <444944@nixpkgs.nixlore.dev>
 References: <444944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444944/commits/f3b50077a64a542f9be4bbe72aca51a599618652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444944/commits/cd98a4732e85ed7cf3f4b371de184acad234fe62
 X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is used specifically by karabiner-elements which does package it
-with it, however, other programs such as kanata and kmonad may use
-different versions than the one bundled with karabiner-elements
-
-Co-authored-by: qzylinra <225773816+qzylinra@users.noreply.github.com>
 ---
- pkgs/by-name/ka/karabiner-dk/package.nix | 48 ++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/ka/karabiner-dk/package.nix
+ pkgs/by-name/ka/kanata/package.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ka/karabiner-dk/package.nix b/pkgs/by-name/ka/karabiner-dk/package.nix
-new file mode 100644
-index 000000000000..1a296619d4aa
---- /dev/null
-+++ b/pkgs/by-name/ka/karabiner-dk/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  cpio,
-+  xar,
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  driver-version ? null,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "karabiner-driverkit-virtualhiddevice";
-+  version = if driver-version != null then driver-version else "6.2.0";
+diff --git a/pkgs/by-name/ka/kanata/package.nix b/pkgs/by-name/ka/kanata/package.nix
+index 0290d48346d3..3f807ffa8774 100644
+--- a/pkgs/by-name/ka/kanata/package.nix
++++ b/pkgs/by-name/ka/kanata/package.nix
+@@ -4,20 +4,23 @@
+   apple-sdk_13,
+   darwinMinVersionHook,
+   rustPlatform,
++  runCommand,
++  karabiner-dk,
+   fetchFromGitHub,
+   versionCheckHook,
+   nix-update-script,
+   writeShellScriptBin,
++  jq,
+   withCmd ? false,
+ }:
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "kanata";
+   version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jtroo";
+     repo = "kanata";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-xxAIwiwCQugDXpWga9bQ9ZGfem46rwDlmf64dX/tw7g=";
+   };
+ 
+@@ -33,7 +36,6 @@ rustPlatform.buildRustPackage rec {
+       echo 'ProductVersion: 13.0'
+     '')
+   ];
+-
+   buildFeatures = lib.optional withCmd "cmd";
+ 
+   postInstall = ''
+@@ -47,6 +49,17 @@ rustPlatform.buildRustPackage rec {
+ 
+   passthru = {
+     updateScript = nix-update-script { };
++    darwinDriver = lib.optional stdenv.hostPlatform.isDarwin (
++      karabiner-dk.override ({
++        driver-version = builtins.readFile "${
++          runCommand "darwin-driver-version" { } ''
++            DRIVER_FOLDER="$(find "${finalAttrs.cargoDeps}" -type d -name "karabiner-driverkit-*" )"
++            cat "$DRIVER_FOLDER/c_src/Karabiner-DriverKit-VirtualHIDDevice/version.json" | ${lib.getExe jq} --raw-output .package_version | tr -d '\n' > $out
++          ''
 +
-+  src = fetchFromGitHub {
-+    owner = "pqrs-org";
-+    repo = "Karabiner-DriverKit-VirtualHIDDevice";
-+    tag = "v6.2.0";
-+    sha256 = "sha256-Gw40F9gB+9sDg8swiOCfpCbc1gNHR0NbISOEJmpkWz8=";
-+  };
-+  nativeBuildInputs = [
-+    cpio
-+    xar
-+  ];
-+  unpackPhase = ''
-+    runHook preUnpack
-+    xar -xf $src/dist/Karabiner-DriverKit-VirtualHIDDevice-${finalAttrs.version}.pkg
-+    zcat Payload | cpio -i
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out
-+    cp -R ./Applications ./Library $out
-+    find $out -name '._embedded.provisionprofile' | xargs rm
-+    runHook postInstall
-+  '';
-+  dontFixup = true;
-+  passthru.updateScript = nix-update-script { };
-+  meta = {
-+    changelog = "https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/tag/v${finalAttrs.version}";
-+    description = "Implements a virtual keyboard and virtual mouse using DriverKit on macOS";
-+    homepage = "https://karabiner-elements.pqrs.org/";
-+    maintainers = with lib.maintainers; [ auscyber ];
-+    license = lib.licenses.unlicense;
-+    platforms = lib.platforms.darwin;
-+  };
++        }";
++      })
++    );
+   };
+ 
+   meta = with lib; {
+@@ -60,4 +73,4 @@ rustPlatform.buildRustPackage rec {
+     platforms = platforms.unix;
+     mainProgram = "kanata";
+   };
+-}
 +})
