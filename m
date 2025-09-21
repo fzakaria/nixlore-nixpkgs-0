@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trl: 0.22.2 -> 0.23.0
-Date: Sun, 21 Sep 2025 13:25:25 +0000
-Message-ID: <443540.merged.1758461125@nixpkgs.nixlore.dev>
-In-Reply-To: <443540@nixpkgs.nixlore.dev>
-References: <443540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.xcode: add 26
+Date: Sun, 21 Sep 2025 13:35:37 +0000
+Message-ID: <443493.r3250028182@nixpkgs.nixlore.dev>
+In-Reply-To: <443493@nixpkgs.nixlore.dev>
+References: <443493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443540
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443493#pullrequestreview-3250028182
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e12d7485d604f8952beac3be6f7e81fa075e796.
+Approved.
+
+LGTM
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>
