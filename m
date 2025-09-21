@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] alcom: 1.0.1 -> 1.1.4
-Date: Sun, 21 Sep 2025 23:33:05 +0000
-Message-ID: <444895.c3316340863@nixpkgs.nixlore.dev>
-In-Reply-To: <444895@nixpkgs.nixlore.dev>
-References: <444895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kiro: 0.2.38 -> 0.2.59
+Date: Sun, 21 Sep 2025 23:34:36 +0000
+Message-ID: <444777.c3316341762@nixpkgs.nixlore.dev>
+In-Reply-To: <444777@nixpkgs.nixlore.dev>
+References: <444777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444895#issuecomment-3316340863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444777#issuecomment-3316341762
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +16,54 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 444895`
-Commit: [`110a05c388ea310b88d40d31884129dee87e2c38`](https://github.com/NixOS/nixpkgs/commit/110a05c388ea310b88d40d31884129dee87e2c38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/110a05c388ea310b88d40d31884129dee87e2c38..pull/444895/head))
-Merge: [`1f1a9c4bd2ac3e471a94afade2ed67f915826c2f`](https://github.com/NixOS/nixpkgs/commit/1f1a9c4bd2ac3e471a94afade2ed67f915826c2f)
+Command: `nixpkgs-review pr 444777`
+Commit: [`9797411a824fd08a12f53dc0074acd5019bc5e5a`](https://github.com/NixOS/nixpkgs/commit/9797411a824fd08a12f53dc0074acd5019bc5e5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9797411a824fd08a12f53dc0074acd5019bc5e5a..pull/444777/head))
+Merge: [`109b0ab384d74844f907e83b37cd9f4f2f3a0f0b`](https://github.com/NixOS/nixpkgs/commit/109b0ab384d74844f907e83b37cd9f4f2f3a0f0b)
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17900260861
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17900320963
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- alcom
+- kiro
+- kiro-fhs
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alcom
-
----
-### `x86_64-darwin`
 :white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- kiro
+
+---
+
+Error logs: `x86_64-darwin`
+
+kiro
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/rrm462nkdp1xbynywzvma3zr963ixxzg-202509172055-Kiro-dmg-darwin-x64.dmg
+do not know how to unpack source archive /nix/store/rrm462nkdp1xbynywzvma3zr963ixxzg-202509172055-Kiro-dmg-darwin-x64.dmg</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- kiro
+
+---
+
+Error logs: `aarch64-darwin`
+
+kiro
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/dap6xsi2qn5kh65pzbi3gbabqwwcjlvz-202509172055-Kiro-dmg-darwin-arm64.dmg
+do not know how to unpack source archive /nix/store/dap6xsi2qn5kh65pzbi3gbabqwwcjlvz-202509172055-Kiro-dmg-darwin-arm64.dmg</pre>
