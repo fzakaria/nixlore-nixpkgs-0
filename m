@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
-Date: Sun, 21 Sep 2025 08:49:46 +0000
-Message-ID: <431371.rc2366116048@nixpkgs.nixlore.dev>
-In-Reply-To: <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
-References: <431371@nixpkgs.nixlore.dev> <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 08:53:49 +0000
+Message-ID: <431371.c3315802481@nixpkgs.nixlore.dev>
+In-Reply-To: <431371@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2366116048
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#issuecomment-3315802481
+X-GitHub-Login: Nyxvectar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dingtalk/package.nix b/pkgs/by-name/di/dingtalk/package.nix
-> @@ -0,0 +1,237 @@
-> [...]
-> +
-> +  buildInputs = libraries;
-> +  dontWrapQtApps = true;
-> +
-> +  installPhase = ''
-> +      runHook preUnpack
-> +    dpkg -x $src .
-> +    mv opt/apps/com.alibabainc.dingtalk/files/version version
-
-Don't do these unnecessary things
+Got it, I will correct them around several days later
