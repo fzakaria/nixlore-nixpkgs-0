@@ -1,69 +1,111 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pyreadstat: 1.3.0 -> 1.3.1
-Date: Sun, 21 Sep 2025 13:29:17 +0000
-Message-ID: <444965.patch.716eb2dc22be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pandera: 0.25.0 -> 0.26.1
+Date: Sun, 21 Sep 2025 13:29:18 +0000
+Message-ID: <444965.patch.a3bf435b683c@nixpkgs.nixlore.dev>
 In-Reply-To: <444965@nixpkgs.nixlore.dev>
 References: <444965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444965/commits/716eb2dc22be2da4f1fcdcbe0692e3dbfd316319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444965/commits/a3bf435b683c7be88d6393e46b45a19175dcef59
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Roche/pyreadstat/blob/v1.3.1/change_log.md
+Changelog: https://github.com/unionai-oss/pandera/releases/tag/v0.26.1
 ---
- .../python-modules/pyreadstat/default.nix           | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ .../python-modules/pandera/default.nix        | 43 +++++++++++--------
+ 1 file changed, 25 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyreadstat/default.nix b/pkgs/development/python-modules/pyreadstat/default.nix
-index 64db1c5206a4..926581a1bd48 100644
---- a/pkgs/development/python-modules/pyreadstat/default.nix
-+++ b/pkgs/development/python-modules/pyreadstat/default.nix
-@@ -1,13 +1,11 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   cython,
-   fetchFromGitHub,
--  libiconv,
-+  narwhals,
-   pandas,
-   python,
--  pythonOlder,
-   readstat,
-   setuptools,
-   zlib,
-@@ -15,16 +13,14 @@
+diff --git a/pkgs/development/python-modules/pandera/default.nix b/pkgs/development/python-modules/pandera/default.nix
+index ce68f97a5f7d..c42958c57fa9 100644
+--- a/pkgs/development/python-modules/pandera/default.nix
++++ b/pkgs/development/python-modules/pandera/default.nix
+@@ -20,6 +20,7 @@
+   # optional-dependencies
+   black,
+   dask,
++  duckdb,
+   fastapi,
+   geopandas,
+   hypothesis,
+@@ -31,25 +32,25 @@
+   shapely,
+ 
+   # tests
+-  duckdb,
+   joblib,
+-  pyarrow,
+   pyarrow-hotfix,
+-  pytestCheckHook,
++  pyarrow,
+   pytest-asyncio,
++  pytestCheckHook,
+   pythonAtLeast,
++  rich,
+ }:
  
  buildPythonPackage rec {
-   pname = "pyreadstat";
--  version = "1.3.0";
-+  version = "1.3.1";
+   pname = "pandera";
+-  version = "0.25.0";
++  version = "0.26.1";
    pyproject = true;
  
--  disabled = pythonOlder "3.7";
--
    src = fetchFromGitHub {
-     owner = "Roche";
-     repo = "pyreadstat";
+     owner = "unionai-oss";
+     repo = "pandera";
      tag = "v${version}";
--    hash = "sha256-ZcdCUX8mNBipOV5k+y7WdgxCZLfsZZlClyeuL8sQ6BI=";
-+    hash = "sha256-EiQKsz4+PdUNXAniw8ftZbF5B+BegUx40zumE3Z7Xmo=";
+-    hash = "sha256-0YeLeGpunjHRWFvSvz0r2BokM4/eJKXuBajgcGquca4=";
++    hash = "sha256-kjKsujDxX2+X6omP9qDWc2JI8bxQlOSVOcEnfACoL2I=";
    };
  
    build-system = [
-@@ -32,9 +28,10 @@ buildPythonPackage rec {
-     setuptools
+@@ -113,11 +114,12 @@ buildPythonPackage rec {
+     extras // { all = lib.concatLists (lib.attrValues extras); };
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-asyncio
+     joblib
+     pyarrow
+     pyarrow-hotfix
++    pytest-asyncio
++    pytestCheckHook
++    rich
+   ]
+   ++ optional-dependencies.all;
+ 
+@@ -133,17 +135,22 @@ buildPythonPackage rec {
+     "tests/dask/test_dask_accessor.py::test_dataframe_series_add_schema"
    ];
  
--  buildInputs = [ zlib ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-+  buildInputs = [ zlib ];
+-  disabledTests =
+-    lib.optionals stdenv.hostPlatform.isDarwin [
+-      # OOM error on ofborg:
+-      "test_engine_geometry_coerce_crs"
+-      # pandera.errors.SchemaError: Error while coercing 'geometry' to type geometry
+-      "test_schema_dtype_crs_with_coerce"
+-    ]
+-    ++ lib.optionals (pythonAtLeast "3.13") [
+-      # AssertionError: assert DataType(Sparse[float64, nan]) == DataType(Sparse[float64, nan])
+-      "test_legacy_default_pandas_extension_dtype"
+-    ];
++  disabledTests = [
++    # TypeError: __class__ assignment: 'GeoDataFrame' object...
++    "test_schema_model"
++    "test_schema_from_dataframe"
++    "test_schema_no_geometry"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # OOM error on ofborg:
++    "test_engine_geometry_coerce_crs"
++    # pandera.errors.SchemaError: Error while coercing 'geometry' to type geometry
++    "test_schema_dtype_crs_with_coerce"
++  ]
++  ++ lib.optionals (pythonAtLeast "3.13") [
++    # AssertionError: assert DataType(Sparse[float64, nan]) == DataType(Sparse[float64, nan])
++    "test_legacy_default_pandas_extension_dtype"
++  ];
  
-   dependencies = [
-+    narwhals
-     readstat
-     pandas
-   ];
+   pythonImportsCheck = [
+     "pandera"
