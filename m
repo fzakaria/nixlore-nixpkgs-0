@@ -1,37 +1,30 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/24] mupdf: fix vendored freeglut build with cmake 4
-Date: Sun, 21 Sep 2025 16:22:23 +0000
-Message-ID: <445006.patch.aed017224490@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/24] curlWithGnuTls: provide correct ngtcp2
+Date: Sun, 21 Sep 2025 16:22:24 +0000
+Message-ID: <445006.patch.1b7f1c3c0e44@nixpkgs.nixlore.dev>
 In-Reply-To: <445006@nixpkgs.nixlore.dev>
 References: <445006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/aed017224490f9bbfc09b8561a3a62f1600bfac7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/1b7f1c3c0e44db88582e09989e24d609f303051f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mu/mupdf/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/mu/mupdf/package.nix b/pkgs/by-name/mu/mupdf/package.nix
-index 663afebde3b7..739c52db2bd9 100644
---- a/pkgs/by-name/mu/mupdf/package.nix
-+++ b/pkgs/by-name/mu/mupdf/package.nix
-@@ -57,6 +57,14 @@ let
-       rev = "13ae6aa2c2f9a7b4266fc2e6116c876237f40477";
-       hash = "sha256-0fuE0lm9rlAaok2Qe0V1uUrgP4AjMWgp3eTbw8G6PMM=";
-     };
-+
-+    patches = [ ];
-+
-+    # cmake 4 compatibility, upstream is dead
-+    postPatch = ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 2.8.8 FATAL_ERROR)" "CMAKE_MINIMUM_REQUIRED(VERSION 3.10 FATAL_ERROR)"
-+    '';
-   });
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2658dab60eee..c207a2bb091e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2646,6 +2646,7 @@ with pkgs;
+   curlWithGnuTls = curl.override {
+     gnutlsSupport = true;
+     opensslSupport = false;
++    ngtcp2 = ngtcp2-gnutls;
+   };
  
- in
+   curl-impersonate-ff = curl-impersonate.curl-impersonate-ff;
