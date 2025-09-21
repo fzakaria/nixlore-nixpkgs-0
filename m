@@ -1,17 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sorairolake" <sorairolake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turtle-build: 0.4.8 -> 0.4.9
-Date: Sun, 21 Sep 2025 17:52:33 +0000
-Message-ID: <444852.r3250104956@nixpkgs.nixlore.dev>
-In-Reply-To: <444852@nixpkgs.nixlore.dev>
-References: <444852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 0.6.0 -> 0.6.10
+Date: Sun, 21 Sep 2025 17:53:02 +0000
+Message-ID: <444784.c3316153405@nixpkgs.nixlore.dev>
+In-Reply-To: <444784@nixpkgs.nixlore.dev>
+References: <444784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444852#pullrequestreview-3250104956
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444784#issuecomment-3316153405
+X-GitHub-Login: sorairolake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We can add shell completions:
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+- tombi-toml/tombi#1012
+- <https://github.com/tombi-toml/tombi/releases/tag/v0.6.9>
