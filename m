@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pytest-rerunfailures: 15.1 -> 16.0.1
-Date: Sun, 21 Sep 2025 11:18:15 +0000
-Message-ID: <439716.c3315929033@nixpkgs.nixlore.dev>
-In-Reply-To: <439716@nixpkgs.nixlore.dev>
-References: <439716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests-pkcs12: 1.25 -> 1.27
+Date: Sun, 21 Sep 2025 12:47:59 +0000
+Message-ID: <439673.merged.1758458879@nixpkgs.nixlore.dev>
+In-Reply-To: <439673@nixpkgs.nixlore.dev>
+References: <439673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439716#issuecomment-3315929033
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439673
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@das-g merge not permitted (#305350): 
-pkgs/development/python-modules/pytest-rerunfailures/default.nix is not in pkgs/by-name/
+Merged into master as e1d5d138d21927b772d458579222e82eae0d8fb6.
