@@ -1,28 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.waymax: skip failing tests
-Date: Sun, 21 Sep 2025 08:29:36 +0000
-Message-ID: <444899.c3315739690@nixpkgs.nixlore.dev>
-In-Reply-To: <444899@nixpkgs.nixlore.dev>
-References: <444899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw4x-launcher: 1.0.2-2 -> 1.1.2
+Date: Sun, 21 Sep 2025 08:33:59 +0000
+Message-ID: <444859.r3249804030@nixpkgs.nixlore.dev>
+In-Reply-To: <444859@nixpkgs.nixlore.dev>
+References: <444859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444899#issuecomment-3315739690
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444859#pullrequestreview-3249804030
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Binaries tested.
 
-Command: `nixpkgs-review pr 444899`
-Commit: `1233b9c33b7a3b32d693729a1c4b1ebd46c4cb10`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.waymax
-- python312Packages.waymax.dist
+Reviewed-by: andrew-field <andrew-field@users.noreply.github.com>
