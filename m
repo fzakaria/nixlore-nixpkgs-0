@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/by-name/README: explicitly suggest version specific override interfaces
-Date: Sun, 21 Sep 2025 17:48:32 +0000
-Message-ID: <444420.rc2366325230@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 17:53:12 +0000
+Message-ID: <444420.rc2366327127@nixpkgs.nixlore.dev>
 In-Reply-To: <444420.rc2366309669@nixpkgs.nixlore.dev>
 References: <444420@nixpkgs.nixlore.dev> <444420.rc2366309669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420#discussion_r2366325230
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420#discussion_r2366327127
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +This approach also has the benefit that, if the expectation of the package changes to require a different version of `libbar`, a downstream user with an override of this argument will receive an error.
 > +This is comparable to a merge conflict in git: It's much better to be forced to explicitly address the conflict instead of silently keeping the override - which might lead to a different problem that is likely much harder to debug.
 
-So, this is anecdotal evidence of course, but I had been using logseq for a year or two at some point, and there was barely a commit where I didn't have to do something like `logseq.override { electron_27 = final.electron; }`, each time with a different number. The pin would usually be marked insecure, and whichever version electron would _actually_ be compatible was fairly random.
+I'm not sure I understand why you think there should be an exception made here. What I understand is that you think `logseq` had pinned an electron version that was just wrong because it was insecure and/or the package was broken with it. Instead, it *could* have pinned a different, working version *or* could have just used `electron` without a pin.
 
-Sentiment basically is: out-of-tree customization is the one (technical) feature about Nixpkgs that, IMO and only maybe, excuses all our other crimes and debts, so advertising a policy or recommendation that, applied at large, might make it even harder to maintain overlays does not seem like a desirable tradeoff to me.
+But.. how is that related to this PR? This just sounds like `logseq` was not well maintained.
