@@ -1,24 +1,15 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-plugins: init at 0.2.3
-Date: Sun, 21 Sep 2025 20:12:26 +0000
-Message-ID: <443828.c3316236676@nixpkgs.nixlore.dev>
-In-Reply-To: <443828@nixpkgs.nixlore.dev>
-References: <443828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasp-desktop: fix build by not depending on removed cran package
+Date: Sun, 21 Sep 2025 20:30:13 +0000
+Message-ID: <444029.merged.1758486613@nixpkgs.nixlore.dev>
+In-Reply-To: <444029@nixpkgs.nixlore.dev>
+References: <444029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828#issuecomment-3316236676
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444029
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found:
-
-```nix
-  cargoBuildFlags = [ "--bin" "mdbook-tabs" ];
-  cargoInstallFlags = [ "--bin" "mdbook-tabs" ];
-```
-
-Which seems to work as `result/bin` now only contains `mdbook-tabs`. The `mdbook-trunk` executable is not here anymore.
-
-But as I'm not familiar to Rust or Nix enough, I'm not sure if this is the right way to do it.
+Merged into staging as 5aba864ed701d0a71d0d9d1bb1a16a3875ab95af.
