@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "techyporcupine" <techyporcupine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetuml: init at 3.9
-Date: Sun, 21 Sep 2025 23:27:49 +0000
-Message-ID: <445085.rc2366440034@nixpkgs.nixlore.dev>
-In-Reply-To: <445085.rc2366422239@nixpkgs.nixlore.dev>
-References: <445085@nixpkgs.nixlore.dev> <445085.rc2366422239@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cups-kyodialog
+Date: Sun, 21 Sep 2025 23:30:12 +0000
+Message-ID: <445069.c3316339407@nixpkgs.nixlore.dev>
+In-Reply-To: <445069@nixpkgs.nixlore.dev>
+References: <445069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445085#discussion_r2366440034
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445069#issuecomment-3316339407
+X-GitHub-Login: techyporcupine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jetuml/package.nix b/pkgs/by-name/je/jetuml/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    exec = "jetuml";
-> +    comment = meta.description;
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/share/java $out/share/icons
-> +
-> +    cp -r ${desktopItem}/share/applications $out/share/
-
-yes
+Fixed in  #445074
