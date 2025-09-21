@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyq: 10.0.0 -> 11.0.0
-Date: Sun, 21 Sep 2025 15:58:55 +0000
-Message-ID: <444143.merged.1758470335@nixpkgs.nixlore.dev>
-In-Reply-To: <444143@nixpkgs.nixlore.dev>
-References: <444143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.88 -> 2.0.91
+Date: Sun, 21 Sep 2025 15:59:32 +0000
+Message-ID: <444125.merged.1758470372@nixpkgs.nixlore.dev>
+In-Reply-To: <444125@nixpkgs.nixlore.dev>
+References: <444125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444125
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23b961869fe18fbd8ba6b73116f08f3897a5219c.
+Merged into master as 3eb9ddde504b9c57fc0a6ae0e0fd1861e1c86fad.
