@@ -1,25 +1,18 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fusion44" <fusion44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildKernelModule: init
-Date: Sun, 21 Sep 2025 06:53:33 +0000
-Message-ID: <443122.c3315550292@nixpkgs.nixlore.dev>
-In-Reply-To: <443122@nixpkgs.nixlore.dev>
-References: <443122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_104: init at 0.2.104
+Date: Sun, 21 Sep 2025 07:16:13 +0000
+Message-ID: <443183.c3315576809@nixpkgs.nixlore.dev>
+In-Reply-To: <443183@nixpkgs.nixlore.dev>
+References: <443183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443122#issuecomment-3315550292
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183#issuecomment-3315576809
+X-GitHub-Login: fusion44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will the hook take care of adding `kernel.version` to the name, disabling `pic` hardening by default, and other things that we want to do here?
+I've created a flake for v0.2.103:
+https://github.com/fusion44/wasm-bindgen-cli-flake  
 
-I am asking because I am not familiar with how hooks work on Nixpkgs. 
-
-I would assume the scope of this builder function will increase over time.
-
-> The Python and Rust ones cause issues when there are mixed languages/build systems involved
-
-Kernel itself and Kernel modules are generally written in C, and if Rust dependencies are required, packages can pass `cargoDeps` to stdenv.mkDerivation.
-
-I am not too worried about possible conflicts for now, and nor in the foreseeable future (5 years or so). Kernel community moves a lot slower, and I don't think they will suddenly throw another language in the mix. Rather, I expect Rust adoption in the kernel to grow.
+I do not intend to support this flake forever if we can find a more permanent nixpkgs based solution.
