@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_staging-25.05]_json=5Fc:_don=E2=80=99?= =?utf-8?q?t_build_apps?=
-Date: Sat, 20 Sep 2025 22:46:42 +0000
-Message-ID: <443335.closed.1758408402@nixpkgs.nixlore.dev>
-In-Reply-To: <443335@nixpkgs.nixlore.dev>
-References: <443335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{pyheif, heif-image-plugin}: drop
+Date: Sun, 21 Sep 2025 00:28:33 +0000
+Message-ID: <443260.r3249322478@nixpkgs.nixlore.dev>
+In-Reply-To: <443260@nixpkgs.nixlore.dev>
+References: <443260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443335
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443260#pullrequestreview-3249322478
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: RatCornu <RatCornu@users.noreply.github.com>
