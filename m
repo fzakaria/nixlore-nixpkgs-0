@@ -1,15 +1,18 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaysome: 2.1.2 -> 2.3.1
-Date: Sun, 21 Sep 2025 09:16:48 +0000
-Message-ID: <443719.merged.1758446208@nixpkgs.nixlore.dev>
-In-Reply-To: <443719@nixpkgs.nixlore.dev>
-References: <443719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.direnv-nvim: init at 2025-08-26
+Date: Sun, 21 Sep 2025 09:20:19 +0000
+Message-ID: <443817.c3315870073@nixpkgs.nixlore.dev>
+In-Reply-To: <443817@nixpkgs.nixlore.dev>
+References: <443817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443719
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443817#issuecomment-3315870073
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5d2b193e6dd9640bbdfea5383f9511f2941b212.
+> would actionshrimp-direnv-nvim be best for prefixing, or is there a better style for it? unsure if there is a styleguide for that sort of thing.
+
+I would rather choose one of them if possible.
+Isn't one of them more "official" or obviously more popular than the other?
