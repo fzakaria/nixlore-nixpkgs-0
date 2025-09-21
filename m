@@ -1,24 +1,29 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "bolives-hax" <bolives-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scanpy: skip failing test
-Date: Sun, 21 Sep 2025 11:35:55 +0000
-Message-ID: <444787.rc2366189413@nixpkgs.nixlore.dev>
-In-Reply-To: <444787.patch.a1f7894b5c43@nixpkgs.nixlore.dev>
-References: <444787@nixpkgs.nixlore.dev> <444787.patch.a1f7894b5c43@nixpkgs.nixlore.dev>
+Subject: Re: nixos/rutorrent: rutorrent big torrent file not working
+Date: Sun, 21 Sep 2025 11:37:24 +0000
+Message-ID: <444930.c3315938262@nixpkgs.nixlore.dev>
+In-Reply-To: <444930@nixpkgs.nixlore.dev>
+References: <444930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444787#discussion_r2366189413
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444930#issuecomment-3315938262
+X-GitHub-Login: bolives-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scanpy/default.nix b/pkgs/development/python-modules/scanpy/default.nix
-> @@ -165,6 +165,9 @@ buildPythonPackage rec {
->  
->      # fails to find the trivial test script for some reason:
->      "test_external"
-> +
-> +    # AssertionError: Not equal to tolerance rtol=1e-07, atol=0
-> +    "test_connectivities_euclidean"
+Hey, this behavior doesn't stem from rtorrent & rutorrent but rather its the default configuration `services.phpfpm` has regarding `upload_max_filesize` and `post_max_size`. Simply increase the limits and it should work.
 
-@GaetanLepage will we remember to re-enable it in the next release when the test is [fixed upstream](https://github.com/scverse/scanpy/commits/main/tests/test_neighbors.py)?
+In my case I've set them to
+
+```nix
+{
+services.phpfpm.phpOptions = ''
+  upload_max_filesize = 64M
+  max_file_uploads = 200
+  post_max_size = 128M
+'';
+}
+```
+
+but feel free to set them to whatever you like as long as it fixes your issue :3
