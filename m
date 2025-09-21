@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/63] COSMIC Beta
-Date: Sun, 21 Sep 2025 00:08:54 +0000
-Message-ID: <440950.c3315381147@nixpkgs.nixlore.dev>
-In-Reply-To: <440950@nixpkgs.nixlore.dev>
-References: <440950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/file-roller: drop and remove from GNOME module
+Date: Sun, 21 Sep 2025 01:14:04 +0000
+Message-ID: <440775.c3315414767@nixpkgs.nixlore.dev>
+In-Reply-To: <440775@nixpkgs.nixlore.dev>
+References: <440775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950#issuecomment-3315381147
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440775#issuecomment-3315414767
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And if you do `nix build .#cosmic-inital-setup --store /tmp/test` does it work?
-
-No, it does not, lol
+@jtojnar Have your thoughts changed about removing the module entirely? I'm also okay with removing the module just for GNOME if it turns out the module is necessary for program function on other environments.
