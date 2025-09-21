@@ -1,43 +1,32 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.uvicorn: 0.35.0 -> 0.36.0
-Date: Sun, 21 Sep 2025 13:19:19 +0000
-Message-ID: <444962.patch.b32008b6e710@nixpkgs.nixlore.dev>
-In-Reply-To: <444962@nixpkgs.nixlore.dev>
-References: <444962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.telethon: 1.40.0 -> 1.41.1
+Date: Sun, 21 Sep 2025 13:19:20 +0000
+Message-ID: <444957.c3315991744@nixpkgs.nixlore.dev>
+In-Reply-To: <444957@nixpkgs.nixlore.dev>
+References: <444957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444962/commits/b32008b6e71053298d03680f471d2b4ceaad2957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444957#issuecomment-3315991744
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/encode/uvicorn/compare/0.35.0...0.36.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/encode/uvicorn/blob/0.36.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444957`
+Commit: `d04366ae440039a9db444925ab1468e64012f236`
+
 ---
- pkgs/development/python-modules/uvicorn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
-index ed7eb42839f7..b994df1b0ede 100644
---- a/pkgs/development/python-modules/uvicorn/default.nix
-+++ b/pkgs/development/python-modules/uvicorn/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "uvicorn";
--  version = "0.35.0";
-+  version = "0.36.0";
-   disabled = pythonOlder "3.8";
- 
-   pyproject = true;
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "encode";
-     repo = "uvicorn";
-     tag = version;
--    hash = "sha256-6tuLL0KMggujYI97HSSBHjiLrePwEkxFHjq2HWl8kqE=";
-+    hash = "sha256-jbn+nDBKzHchXkduRjlNdAMqho1gVQlA6tc7VHAfNS4=";
-   };
- 
-   outputs = [
+  :white_check_mark: 6 packages built:
+
+- python312Packages.telethon
+- python312Packages.telethon.dist
+- python313Packages.telethon
+- python313Packages.telethon.dist
+- tg-archive
+- tg-archive.dist
