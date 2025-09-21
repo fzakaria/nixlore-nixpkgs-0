@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bottleneck: 1.5.0 -> 1.6.0
-Date: Sun, 21 Sep 2025 16:34:58 +0000
-Message-ID: <441372.merged.1758472498@nixpkgs.nixlore.dev>
-In-Reply-To: <441372@nixpkgs.nixlore.dev>
-References: <441372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: 1.33.3 -> 1.34.0
+Date: Sun, 21 Sep 2025 16:47:50 +0000
+Message-ID: <441158.r3250087443@nixpkgs.nixlore.dev>
+In-Reply-To: <441158@nixpkgs.nixlore.dev>
+References: <441158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441372
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441158#pullrequestreview-3250087443
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c5166922ad59b1d93478f4dc9490d4759c748a1.
+Approved.
+
+LGTM! 🙌
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
