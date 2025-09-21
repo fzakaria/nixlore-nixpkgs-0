@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustical: 0.9.3 -> 0.9.8
-Date: Sun, 21 Sep 2025 16:57:55 +0000
-Message-ID: <444425.r3250090086@nixpkgs.nixlore.dev>
-In-Reply-To: <444425@nixpkgs.nixlore.dev>
-References: <444425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zram: prevent implicitly disabling negative-sized ZRAM
+Date: Sun, 21 Sep 2025 16:59:02 +0000
+Message-ID: <444426.r3250090386@nixpkgs.nixlore.dev>
+In-Reply-To: <444426@nixpkgs.nixlore.dev>
+References: <444426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444425#pullrequestreview-3250090086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444426#pullrequestreview-3250090386
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
