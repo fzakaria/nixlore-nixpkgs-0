@@ -1,48 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scipp: fix 25.08.0 hash from #438905
-Date: Sun, 21 Sep 2025 13:08:04 +0000
-Message-ID: <444684.c3315985621@nixpkgs.nixlore.dev>
-In-Reply-To: <444684@nixpkgs.nixlore.dev>
-References: <444684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nvme-rs: 0.1.1 -> 0.2.0
+Date: Sun, 21 Sep 2025 13:08:50 +0000
+Message-ID: <444956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444684#issuecomment-3315985621
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #444927.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 444684`
-Commit: `7c8a94d7cd4501e0f9fcb697e20c417b87441b82`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.plopp
-- python312Packages.plopp.dist
-- python312Packages.scipp
-- python312Packages.scipp.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
-- python313Packages.scipp
-- python313Packages.scipp.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.plopp
-- python312Packages.plopp.dist
-- python312Packages.scipp
-- python312Packages.scipp.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
-- python313Packages.scipp
-- python313Packages.scipp.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/444956
+base-commit: ee0b6fbd8ba1143868af6cfb745fa7ef640903f0
