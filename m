@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildKernelModule: init
-Date: Sun, 21 Sep 2025 12:12:38 +0000
-Message-ID: <443122.c3315956133@nixpkgs.nixlore.dev>
-In-Reply-To: <443122@nixpkgs.nixlore.dev>
-References: <443122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clever-tools: 3.14.1 -> 4.1.0
+Date: Sun, 21 Sep 2025 12:36:26 +0000
+Message-ID: <443126.c3315968863@nixpkgs.nixlore.dev>
+In-Reply-To: <443126@nixpkgs.nixlore.dev>
+References: <443126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443122#issuecomment-3315956133
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443126#issuecomment-3315968863
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be able to add the dependencies, and it would be able to disable pic.  It would not be able to change the version, which would be fine, IMO.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5881
