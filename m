@@ -1,50 +1,58 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/26] openscad: fix on darwin
-Date: Sun, 21 Sep 2025 22:00:01 +0000
-Message-ID: <445078.patch.e8ea109858ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/26] tinygltf: unvendor json & stb
+Date: Sun, 21 Sep 2025 22:00:02 +0000
+Message-ID: <445078.patch.974b7b39d7c2@nixpkgs.nixlore.dev>
 In-Reply-To: <445078@nixpkgs.nixlore.dev>
 References: <445078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445078/commits/e8ea109858ee69b84e994624db7796b72d028ad4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445078/commits/974b7b39d7c2160c5ec33df951d9e6be4ad2fcd7
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: jopejoe1 <34899572+jopejoe1@users.noreply.github.com>
 ---
- pkgs/by-name/op/openscad/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/by-name/ti/tinygltf/package.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/by-name/op/openscad/package.nix b/pkgs/by-name/op/openscad/package.nix
-index a4256d035061..e914d3043f83 100644
---- a/pkgs/by-name/op/openscad/package.nix
-+++ b/pkgs/by-name/op/openscad/package.nix
-@@ -84,6 +84,15 @@ stdenv.mkDerivation rec {
-         sed -i 's/& / \&/g;s/\*\*/\0 /g;s/^\(.\)  /\1\t/' "$out"
-       '';
-     })
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # ref. https://github.com/openscad/openscad/pull/4013 merged upstream
-+    (fetchpatch {
-+      name = "mem_fun-to-mem_fn.patch";
-+      url = "https://github.com/openscad/openscad/commit/c9a1abbedfbf6dda9a23d3ad5844d11e5278a928.patch";
-+      hash = "sha256-Man9ledRREb7U+2UOQ0VkpiwbYQjyVOY21YaRFObZc8=";
-+    })
+diff --git a/pkgs/by-name/ti/tinygltf/package.nix b/pkgs/by-name/ti/tinygltf/package.nix
+index 564114244456..c9bf9ad7ec82 100644
+--- a/pkgs/by-name/ti/tinygltf/package.nix
++++ b/pkgs/by-name/ti/tinygltf/package.nix
+@@ -1,8 +1,16 @@
+ {
+   lib,
 +
+   stdenv,
+   fetchFromGitHub,
++  nix-update-script,
++
++  # nativeBuildInputs
+   cmake,
++
++  # propagatedBuildInputs
++  nlohmann_json,
++  stb,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -20,6 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
    ];
  
-   postPatch = ''
-@@ -92,6 +101,11 @@ stdenv.mkDerivation rec {
- 
-     substituteInPlace src/openscad.cc \
-       --replace-fail 'boost::join' 'boost::algorithm::join'
-+  ''
-+  # ref. https://github.com/openscad/openscad/pull/4253 merged upstream but does not apply
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace src/FreetypeRenderer.h \
-+      --replace-fail ": public std::unary_function<const GlyphData *, void>" ""
-   '';
- 
-   nativeBuildInputs = [
++  propagatedBuildInputs = [
++    nlohmann_json
++    stb
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "TINYGLTF_INSTALL_VENDOR" false)
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Header only C++11 tiny glTF 2.0 library";
+     homepage = "https://github.com/syoyo/tinygltf";
