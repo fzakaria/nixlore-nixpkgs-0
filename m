@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clucene_core: fix build with cmake 4
-Date: Sun, 21 Sep 2025 12:12:14 +0000
-Message-ID: <444789.merged.1758456734@nixpkgs.nixlore.dev>
-In-Reply-To: <444789@nixpkgs.nixlore.dev>
-References: <444789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hydroxide: init module
+Date: Sun, 21 Sep 2025 12:12:31 +0000
+Message-ID: <444924.rc2366203068@nixpkgs.nixlore.dev>
+In-Reply-To: <444924.patch.b37f3402501d@nixpkgs.nixlore.dev>
+References: <444924@nixpkgs.nixlore.dev> <444924.patch.b37f3402501d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444789
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444924#discussion_r2366203068
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74832c369de4250252071cfb3aafa967ba37189a.
+> diff --git a/nixos/modules/services/mail/hydroxide.nix b/nixos/modules/services/mail/hydroxide.nix
+> @@ -0,0 +1,236 @@
+> [...]
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        StateDirectory = "hydroxide";
+> +
+> +        Restart = "on-failure";
+> +        RestartSec = 5;
+> +
+> +        LoadCredential = "auth:${cfg.authfile}";
+
+TODO: this needs to be conditional
