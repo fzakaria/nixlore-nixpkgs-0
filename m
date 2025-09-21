@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java LTS branches
-Date: Sun, 21 Sep 2025 19:20:07 +0000
-Message-ID: <445019.c3316207801@nixpkgs.nixlore.dev>
-In-Reply-To: <445019@nixpkgs.nixlore.dev>
-References: <445019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.arelle: 2.30.25 -> 2.37.59
+Date: Sun, 21 Sep 2025 19:20:32 +0000
+Message-ID: <444607.c3316208073@nixpkgs.nixlore.dev>
+In-Reply-To: <444607@nixpkgs.nixlore.dev>
+References: <444607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445019#issuecomment-3316207801
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444607#issuecomment-3316208073
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are you asking for exactly? We have `jdk{21,17,11,8}`, `temurin-{,jre-}bin-{21,17,11,8}`.
+BTW, why was this merged into staging?
