@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] container-canary: init at 0.5.0
-Date: Sun, 21 Sep 2025 09:20:48 +0000
-Message-ID: <444907.c3315870314@nixpkgs.nixlore.dev>
-In-Reply-To: <444907@nixpkgs.nixlore.dev>
-References: <444907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.3.18 -> 1.3.19
+Date: Sun, 21 Sep 2025 09:24:08 +0000
+Message-ID: <444772.merged.1758446648@nixpkgs.nixlore.dev>
+In-Reply-To: <444772@nixpkgs.nixlore.dev>
+References: <444772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444907#issuecomment-3315870314
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444772
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The project is called `container-canary` but in their [Makefile](https://github.com/NVIDIA/container-canary/blob/4c667f7ebbaff326ef840be8fd97cb316232fcc2/Makefile#L5-L15) they build a binary called `canary`.
-
-if they want the executable to be called `canary`, i think we should respect that. it's also shorter than `container-canary`
+Merged into master as a1f79a1770d05af18111fbbe2a3ab2c42c0f6cd0.
