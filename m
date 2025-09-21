@@ -1,35 +1,45 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/24] bcg729: fix build with cmake 4
-Date: Sun, 21 Sep 2025 16:22:19 +0000
-Message-ID: <445006.patch.000ab07c06c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/24] jitterentropy: backport patch for cmake 4 compatibility
+Date: Sun, 21 Sep 2025 16:22:20 +0000
+Message-ID: <445006.patch.f7dc374d2b22@nixpkgs.nixlore.dev>
 In-Reply-To: <445006@nixpkgs.nixlore.dev>
 References: <445006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/000ab07c06c6fc76b4fd61f578391f52eca6c4c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/f7dc374d2b22e775aff0af22f53b9b327e5bb81f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bc/bcg729/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/ji/jitterentropy/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/bc/bcg729/package.nix b/pkgs/by-name/bc/bcg729/package.nix
-index f21ffa6b0533..17ef2cdd090d 100644
---- a/pkgs/by-name/bc/bcg729/package.nix
-+++ b/pkgs/by-name/bc/bcg729/package.nix
-@@ -22,7 +22,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/ji/jitterentropy/package.nix b/pkgs/by-name/ji/jitterentropy/package.nix
+index bf5a6409a6f5..0c23a9204a98 100644
+--- a/pkgs/by-name/ji/jitterentropy/package.nix
++++ b/pkgs/by-name/ji/jitterentropy/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   cmake,
+   fetchFromGitHub,
++  fetchpatch,
+ }:
  
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
--      --replace '\$'{exec_prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR}
-+      --replace-fail '\$'{exec_prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR}
+ stdenv.mkDerivation rec {
+@@ -16,6 +17,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-A7a0kg9JRiNNKJbLJu5Fbu6ZgCwv3+3oDhZr3jwNXmM=";
+   };
+ 
++  patches = [
++    # cmake 4 compatibility
++    (fetchpatch {
++      url = "https://github.com/smuellerDD/jitterentropy-library/commit/047beb1bf9ef7a14e63f3e4f2d4e79f673baa7ec.patch";
++      hash = "sha256-m/cfI7s7sdjkZjkKL/w/rNZzP/t3eimbVryMW5+crw4=";
++    })
++  ];
 +
-+    # cmake 4 compatibility, upstream has patches but they don't backport cleanly
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 3.1)" "cmake_minimum_required(VERSION 3.10)"
-   '';
+   nativeBuildInputs = [ cmake ];
  
-   meta = {
+   outputs = [
