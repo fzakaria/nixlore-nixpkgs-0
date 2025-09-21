@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherry-studio: 1.5.7 -> 1.5.11
-Date: Sun, 21 Sep 2025 18:56:55 +0000
-Message-ID: <445008.merged.1758481015@nixpkgs.nixlore.dev>
-In-Reply-To: <445008@nixpkgs.nixlore.dev>
-References: <445008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnxslim: 0.1.68 -> 0.1.69
+Date: Sun, 21 Sep 2025 18:57:11 +0000
+Message-ID: <444929.merged.1758481031@nixpkgs.nixlore.dev>
+In-Reply-To: <444929@nixpkgs.nixlore.dev>
+References: <444929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444929
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3c3f978d3119649046882ea3b2fd83acebc6dfe.
+Merged into master as af4c3ffc2d94dbc55e4861d46f6ed2751fb7ce9c.
