@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] postgresql_jdbc: add junixsocket-common and junixsocket-native-common
-Date: Sun, 21 Sep 2025 11:24:21 +0000
-Message-ID: <443533.closed.1758453861@nixpkgs.nixlore.dev>
-In-Reply-To: <443533@nixpkgs.nixlore.dev>
-References: <443533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aic8800: init at 4.0+git20250410.b99ca8b6-2
+Date: Sun, 21 Sep 2025 12:33:04 +0000
+Message-ID: <443520.rc2366210360@nixpkgs.nixlore.dev>
+In-Reply-To: <443520.rc2362787620@nixpkgs.nixlore.dev>
+References: <443520@nixpkgs.nixlore.dev> <443520.rc2362787620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443533
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#discussion_r2366210360
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/os-specific/linux/aic8800/default.nix b/pkgs/os-specific/linux/aic8800/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  makeFlags = kernelModuleMakeFlags ++ [
+> +    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+> +  ];
+> +
+> +  patchPhase = ''
+> +    runHook prePatch
+> +
+> +    dpkg-source --before-build .
+
+Makes sense. Comment sounds good in that case.
