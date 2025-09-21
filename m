@@ -1,17 +1,31 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.2.29 -> 0.2.30
-Date: Sun, 21 Sep 2025 18:52:43 +0000
-Message-ID: <444979.r3250122787@nixpkgs.nixlore.dev>
-In-Reply-To: <444979@nixpkgs.nixlore.dev>
-References: <444979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openproject-cli: init at 0.5.3
+Date: Sun, 21 Sep 2025 18:54:07 +0000
+Message-ID: <445022.rc2366348562@nixpkgs.nixlore.dev>
+In-Reply-To: <445022.patch.815be1567e1c@nixpkgs.nixlore.dev>
+References: <445022@nixpkgs.nixlore.dev> <445022.patch.815be1567e1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444979#pullrequestreview-3250122787
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445022#discussion_r2366348562
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openproject-cli/package.nix b/pkgs/by-name/op/openproject-cli/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    mkdir -p completions
+> +    PATH="$out/bin:$PATH"
+> +
+> +    op completion bash > completions/op
+> +    op completion zsh > completions/op.zsh
+> +    op completion fish > completions/op.fish
+> +
+> +    # Install to correct standard locations
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Without this guard it will attempt to run the built executable. This may not work if cross-compiling. 
+```suggestion
+    ''
+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+```
