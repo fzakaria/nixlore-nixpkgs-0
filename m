@@ -1,31 +1,48 @@
-From: "jasonxue" <jason@xuechunxi.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update jasonxue1's fingerprint
-Date: Sun, 21 Sep 2025 08:54:00 +0000
-Message-ID: <444908.patch.43544851a730@nixpkgs.nixlore.dev>
-In-Reply-To: <444908@nixpkgs.nixlore.dev>
-References: <444908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-do: 0.1.10 -> 0.1.11
+Date: Sun, 21 Sep 2025 08:54:18 +0000
+Message-ID: <444897.c3315804172@nixpkgs.nixlore.dev>
+In-Reply-To: <444897@nixpkgs.nixlore.dev>
+References: <444897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444908/commits/43544851a7308ada81bbda1f9a46635c664e7abb
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444897#issuecomment-3315804172
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 50a2312d4e7c..4adac94f9526 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11606,7 +11606,7 @@
-     name = "jasonxue";
-     keys = [
-       {
--        fingerprint = "067A 9B58 DAC4 1C31 D688  81A9 EC23 DBDD B617 6861";
-+        fingerprint = "D6D8 A0A8 6FAC 3D8E D85C  523D F7BA 32A3 FCB0 260A";
-       }
-     ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444897`
+Commit: `ca71525822cde456b7528511795635db7ad052bd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
