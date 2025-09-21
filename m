@@ -1,61 +1,131 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "Jappie3" <jappie3+git@jappie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: add rfc42 settings option
-Date: Sun, 21 Sep 2025 09:43:15 +0000
-Message-ID: <444920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: add rfc42 settings option
+Date: Sun, 21 Sep 2025 09:43:16 +0000
+Message-ID: <444920.patch.96db6a275431@nixpkgs.nixlore.dev>
+In-Reply-To: <444920@nixpkgs.nixlore.dev>
+References: <444920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444920/commits/96db6a275431301a4de4d024a6e6a52169067760
 X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TL;DR: `settings` option for nginx that bypasses all other options (and checks / assertions), meant for advanced usecases / low(er)-level access to the config file.
-
-The initial intent of this PR is to gauge interest for this option and get some early feedback before I put a ton of time into this.
-
-I first got the idea for a rfc42-type settings option for nginx from the conversation in https://github.com/NixOS/nixpkgs/pull/414331, and I hacked most of this up during the final day of nixcon. A lot of the code is very similar to my rfc42 dovecot PR (https://github.com/NixOS/nixpkgs/pull/410912/).
-
-Tested using the example config from https://nginx.org/en/docs/example.html, nix-ifying it & feeding it to the `settings` option, then running `sort` on it & checking the diff between original & result using `git diff sorted_test_conf.conf sorted_result.conf --ignore-all-space`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/web-servers/nginx/default.nix    | 88 ++++++++++++++++++-
+ 1 file changed, 86 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444920
-base-commit: f7e6405b31545865b74ebb9c56a1137d5fd07e6c
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index e557ee92f7a7..76cc6ea813d7 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -159,8 +159,10 @@ let
+   '';
+ 
+   configFile =
+-    (if cfg.validateConfigFile then pkgs.writers.writeNginxConfig else pkgs.writeText) "nginx.conf"
+-      ''
++    if cfg.settings != { } then
++      cfg.generatedConfigFile
++    else
++      (if cfg.validateConfigFile then pkgs.writers.writeNginxConfig else pkgs.writeText) "nginx.conf" ''
+         ${cfg.prependConfig}
+ 
+         pid /run/nginx/nginx.pid;
+@@ -574,6 +576,59 @@ let
+   mkCertOwnershipAssertion = import ../../../security/acme/mk-cert-ownership-assertion.nix lib;
+ 
+   oldHTTP2 = (versionOlder cfg.package.version "1.25.1" && !(cfg.package.pname == "angie"));
++
++  toOption =
++    i: n: v:
++    "${i}${toString n} ${v};";
++
++  formatKeyValue =
++    let
++      inherit (lib)
++        isInt
++        isBool
++        isString
++        isAttrs
++        isList
++        isPath
++        isDerivation
++        traceSeq
++        ;
++    in
++    indent: n: v:
++    if (v == null) then
++      ""
++    else if isInt v then
++      toOption indent n (toString v)
++    else if isBool v then
++      toOption indent n (if v then "on" else "off")
++    else if isString v then
++      toOption indent n v
++    else if isList v then
++      # we need to go from 'n = [1 2]' to 'n=1; n=2;'
++      # so call formatKeyValue with name & value, which is constructed by
++      # mapping over v to get something like [{name=n; value=1;} {name=n; value=2;}]
++      lib.lists.map (attrs: formatKeyValue indent attrs.name attrs.value) (
++        lib.lists.imap0 (i: _: {
++          name = n;
++          value = lib.lists.elemAt v i;
++        }) v
++      )
++    else if isPath v || isDerivation v then
++      # paths -> copy to store
++      # derivations -> just use output path instead of looping over the attrs
++      toOption indent n "${v}"
++    else if isAttrs v then
++      concatStringsSep "\n" (
++        [ "${indent}${n} {" ]
++        # use 4 spaces when indenting
++        ++ lib.lists.flatten (mapAttrsToList (formatKeyValue "${indent}    ") v)
++        ++ [ "${indent}}" ]
++      )
++    else
++      throw (traceSeq v "services.nginx.settings: unexpected type");
++
++  toNginxConf =
++    conf: concatStringsSep "\n" (lib.lists.flatten (lib.mapAttrsToList (formatKeyValue "") conf));
+ in
+ 
+ {
+@@ -581,6 +636,35 @@ in
+     services.nginx = {
+       enable = mkEnableOption "Nginx Web Server";
+ 
++      settings = mkOption {
++        description = ''
++          RFC42-style settings option that provides lower level access to the nginx config.
++          Using this option bypasses all other nginx options.
++        '';
++        default = { };
++        type =
++          let
++            valueType = lib.types.oneOf (
++              with lib.types;
++              [
++                bool
++                int
++                str
++                path
++                attrs
++              ]
++            );
++          in
++          lib.types.attrsOf valueType;
++      };
++
++      generatedConfigFile = mkOption {
++        description = "nginx config file generated by parsing the `settings` option";
++        defaultText = "";
++        default = pkgs.writers.writeNginxConfig "nginx.conf" (toNginxConf cfg.settings);
++        readOnly = true;
++      };
++
+       statusPage = mkOption {
+         default = false;
+         type = types.bool;
