@@ -1,43 +1,49 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop andrewsmith
-Date: Sun, 21 Sep 2025 02:43:37 +0000
-Message-ID: <444843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop andrewsmith
+Date: Sun, 21 Sep 2025 02:43:38 +0000
+Message-ID: <444843.patch.15986e4806df@nixpkgs.nixlore.dev>
+In-Reply-To: <444843@nixpkgs.nixlore.dev>
+References: <444843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444843/commits/15986e4806dfdc629a90a37352a25edb78287e56
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Last nixpkgs activity was Feb 2023. Not an org member. No response to 11 PRs.
-
-Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/tree/99b4fe0118ad739cbd4f9d60d76c020317908135/maintainers#losing-maintainer-status)
-
-@andrewsmith: if you'd like to stay involved, please respond within a week and join the NixOS org (following the instructions in the "Tools for maintainers" section of maintainers/README.md).
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix    | 6 ------
+ pkgs/by-name/sq/squawk/package.nix | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444843
-base-commit: e8fd2a575e2871d7e9e54cce162c571a1ab73909
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1c862445d161..3a4417d87920 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1648,12 +1648,6 @@
+     githubId = 106511;
+     name = "Andrew Kelley";
+   };
+-  andrewsmith = {
+-    email = "andrew@velvet.software";
+-    github = "andrewsmith";
+-    githubId = 29887;
+-    name = "Andrew Smith";
+-  };
+   Andy3153 = {
+     name = "Andrei Dobrete";
+     email = "andy3153@protonmail.com";
+diff --git a/pkgs/by-name/sq/squawk/package.nix b/pkgs/by-name/sq/squawk/package.nix
+index 78f9c71cdbc2..949aff3d97f7 100644
+--- a/pkgs/by-name/sq/squawk/package.nix
++++ b/pkgs/by-name/sq/squawk/package.nix
+@@ -49,6 +49,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://squawkhq.com";
+     changelog = "https://github.com/sbdchd/squawk/blob/v${version}/CHANGELOG.md";
+     license = with lib.licenses; [ gpl3Only ];
+-    maintainers = with lib.maintainers; [ andrewsmith ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
