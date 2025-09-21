@@ -1,22 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk,nixos/amdvlk: drop
-Date: Sun, 21 Sep 2025 16:08:14 +0000
-Message-ID: <444693.rc2366292090@nixpkgs.nixlore.dev>
-In-Reply-To: <444693.patch.a0201020e257@nixpkgs.nixlore.dev>
-References: <444693@nixpkgs.nixlore.dev> <444693.patch.a0201020e257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelib: init at 0-unstable-2025-12-12
+Date: Sun, 21 Sep 2025 16:08:41 +0000
+Message-ID: <444811.r3250076819@nixpkgs.nixlore.dev>
+In-Reply-To: <444811@nixpkgs.nixlore.dev>
+References: <444811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444693#discussion_r2366292090
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444811#pullrequestreview-3250076819
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -138,6 +138,8 @@
->  
->  - The `no-broken-symlink` build hook now also fails builds whose output derivation contains links to $TMPDIR (typically /build, which contains the build directory).
->  
-> +- `hardware.amdgpu.amdvlk` and the `amdvlk` package have been removed, as they have been deprecated by AMD. They suggest switching to RADV instead.
+Approved.
 
-I think this makes it sound like switching to RADV requires some action, but in fact you don't have anything to do, besides removing the option(s) from configuration.nix.
+GG
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
