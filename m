@@ -1,55 +1,121 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] tt-metal: prepare for ttnn
-Date: Sun, 21 Sep 2025 00:32:14 +0000
-Message-ID: <444813.patch.77d54055f692@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.ttnn: init
+Date: Sun, 21 Sep 2025 00:32:15 +0000
+Message-ID: <444813.patch.5410e415ab31@nixpkgs.nixlore.dev>
 In-Reply-To: <444813@nixpkgs.nixlore.dev>
 References: <444813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444813/commits/77d54055f6926e9d195df70d1166ef14d9872f0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444813/commits/5410e415ab31e2d917918a88eda8d568dce6e7b4
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tt/tt-metal/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../python-modules/ttnn/default.nix           | 82 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ttnn/default.nix
 
-diff --git a/pkgs/by-name/tt/tt-metal/package.nix b/pkgs/by-name/tt/tt-metal/package.nix
-index e3bd0cb73278..1554c3647ce3 100644
---- a/pkgs/by-name/tt/tt-metal/package.nix
-+++ b/pkgs/by-name/tt/tt-metal/package.nix
-@@ -26,6 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ZIUjZLifRVmpWpG8Ty+I+pwgpIf5r9gJkI8ULTau4OE=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "build"
+diff --git a/pkgs/development/python-modules/ttnn/default.nix b/pkgs/development/python-modules/ttnn/default.nix
+new file mode 100644
+index 000000000000..eb575fe07137
+--- /dev/null
++++ b/pkgs/development/python-modules/ttnn/default.nix
+@@ -0,0 +1,82 @@
++{
++  stdenv,
++  buildPythonPackage,
++  autoPatchelfHook,
++  tt-metal,
++  python,
++  setuptools,
++  setuptools-scm,
++  numpy,
++  loguru,
++  networkx,
++  graphviz,
++  click,
++  pyyaml,
++  pydantic,
++}:
++buildPythonPackage {
++  pname = "ttnn";
++
++  inherit (tt-metal) src version;
++
++  pyproject = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
 +  ];
 +
-   cpm = fetchurl {
-     url = "https://github.com/cpm-cmake/CPM.cmake/releases/download/v0.40.2/CPM.cmake";
-     hash = "sha256-yM3DLAOBZTjOInge1ylk3IZLKjSjENO3EEgSpcotg10=";
-@@ -52,6 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "CPM_USE_LOCAL_PACKAGES" true)
-     (lib.cmakeFeature "VERSION_NUMERIC" finalAttrs.version)
-     (lib.cmakeBool "ENABLE_TRACY" true)
-+    (lib.cmakeBool "WITH_PYTHON_BINDINGS" true)
-+    (lib.cmakeBool "TT_UNITY_BUILDS" true)
-+    (lib.cmakeBool "TT_INSTALL" true)
-     (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
-   ];
- 
-@@ -69,6 +77,10 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r ../build/_deps/tt-logger-src/include/tt-logger $out/include/tt-logger
-   '';
- 
-+  postInstall = ''
-+    cp -r ../build $build
++  buildInputs = [
++    # For libstdc++
++    stdenv.cc.cc
++  ];
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    numpy
++    loguru
++    networkx
++    graphviz
++    click
++    pyyaml
++    pydantic
++  ];
++
++  pythonRelaxDeps = [
++    "numpy"
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools==70.1.0" "setuptools>=70.1.0" \
++      --replace-fail "setuptools-scm==8.1.0" "setuptools-scm>=8.1.0"
++
++    patchShebangs build_metal.sh
++
++    export TT_FROM_PRECOMPILED_DIR=$(pwd)
++
++    cp -r ${tt-metal.build} build
++    chmod -R u+w build
++
++    cp ${tt-metal}/lib/_ttnn.so build/lib/
++
++    ln -s ${tt-metal}/libexec/tt-metalium/runtime runtime
++
++    sed -i 's|/opt/tenstorrent/sfpi|${tt-metal.sfpi}|g' ttnn/ttnn/library_tweaks.py
 +  '';
 +
-   enableParallelBuilding = true;
++  postInstall = ''
++    patchelf --remove-rpath $out/${python.sitePackages}/ttnn/_ttnn.cpython-*
++    patchelf --add-rpath ${tt-metal}/lib $out/${python.sitePackages}/ttnn/_ttnn.cpython-*
++
++    # Needs to be empty so nobody gets a "ModuleNotFoundError: No module named 'tt_metal'"
++    echo "" > $out/${python.sitePackages}/tracy/__init__.py
++  '';
++
++  meta = tt-metal.meta // {
++    description = "Open source library of neural network operations built on the tt-metal programming model";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6c52c2614bbf..97156335d87c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18766,6 +18766,8 @@ self: super: with self; {
  
-   nativeBuildInputs = [
+   ttn-client = callPackage ../development/python-modules/ttn-client { };
+ 
++  ttnn = callPackage ../development/python-modules/ttnn { };
++
+   ttp = callPackage ../development/python-modules/ttp { };
+ 
+   ttp-templates = callPackage ../development/python-modules/ttp-templates { };
