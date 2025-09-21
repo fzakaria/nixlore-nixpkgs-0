@@ -1,51 +1,29 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratchet: 0.10.2 -> 0.11.4
-Date: Sun, 21 Sep 2025 15:19:40 +0000
-Message-ID: <444990.c3316062333@nixpkgs.nixlore.dev>
-In-Reply-To: <444990@nixpkgs.nixlore.dev>
-References: <444990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: new workflow for kernel changes
+Date: Sun, 21 Sep 2025 15:19:56 +0000
+Message-ID: <444973.rc2366274052@nixpkgs.nixlore.dev>
+In-Reply-To: <444973.patch.9f95c2ace2ba@nixpkgs.nixlore.dev>
+References: <444973@nixpkgs.nixlore.dev> <444973.patch.9f95c2ace2ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444990#issuecomment-3316062333
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444973#discussion_r2366274052
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -495,6 +495,31 @@ In order to help the decision, CI automatically assigns [`rebuild` labels](https
+> [...]
+> +
+> +### Changes rebuilding all tests
+> +[test-driver-rebuild]: #changes-rebuilding-all-tests
+> +
+> +Changes causing a rebuild of all tests get a special [`10.rebuild-all-nixos-tests`](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A10.rebuild-nixos-tests) label.
+> +
+> +This means that all VM tests get rebuild which poses a significant impact on the build infrastructure.
+> +Hence, these PRs should either target a `staging`-branch or `batch-with-kernel-updates`, provided the following conditions apply:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 444990`
-Commit: [`5c927ff3ab8bb640e202bdd8d3d7dec7e45e96f0`](https://github.com/NixOS/nixpkgs/commit/5c927ff3ab8bb640e202bdd8d3d7dec7e45e96f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c927ff3ab8bb640e202bdd8d3d7dec7e45e96f0..pull/444990/head))
-Merge: [`6d41f40923725a28c115f4727aefa4410c0276f2`](https://github.com/NixOS/nixpkgs/commit/6d41f40923725a28c115f4727aefa4410c0276f2)
-
-Logs: https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/17895306093
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ratchet
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ratchet
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ratchet
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ratchet
+```suggestion
+Hence, these PRs should either target a `staging`-branch or `batch-with-kernel-updates`, provided one of the following conditions applies:
+```
