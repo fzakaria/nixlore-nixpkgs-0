@@ -1,55 +1,55 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reposilite: 3.5.25 -> 3.5.26
-Date: Sun, 21 Sep 2025 20:14:47 +0000
-Message-ID: <445048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reposilite: 3.5.25 -> 3.5.26
+Date: Sun, 21 Sep 2025 20:14:48 +0000
+Message-ID: <445048.patch.3fef34abf5c0@nixpkgs.nixlore.dev>
+In-Reply-To: <445048@nixpkgs.nixlore.dev>
+References: <445048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445048/commits/3fef34abf5c0620e9968aed4b62d577214c60099
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/dzikoysk/reposilite/releases/tag/3.5.26
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+changelog: https://github.com/dzikoysk/reposilite/releases/tag/3.5.26
 ---
+ pkgs/by-name/re/reposilite/package.nix  |  4 ++--
+ pkgs/by-name/re/reposilite/plugins.json | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445048
-base-commit: e9ead8a12d017f72a8c6d7bb02d60437cf66affa
+diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
+index 46ca11c74a69..3d8305400ace 100644
+--- a/pkgs/by-name/re/reposilite/package.nix
++++ b/pkgs/by-name/re/reposilite/package.nix
+@@ -18,11 +18,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "Reposilite";
+-  version = "3.5.25";
++  version = "3.5.26";
+ 
+   src = fetchurl {
+     url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${finalAttrs.version}/reposilite-${finalAttrs.version}-all.jar";
+-    hash = "sha256-g1a+9TGRqRK4qcJW2ZACsiew5f27T4qkm/A+c7sVxHI=";
++    hash = "sha256-JSvp4Ka/98AkeExrSA2WCNoqMQAmpCllIRNyHzhkzqM=";
+   };
+ 
+   dontUnpack = true;
+diff --git a/pkgs/by-name/re/reposilite/plugins.json b/pkgs/by-name/re/reposilite/plugins.json
+index ac86004919ca..2f3286980ee3 100644
+--- a/pkgs/by-name/re/reposilite/plugins.json
++++ b/pkgs/by-name/re/reposilite/plugins.json
+@@ -1,7 +1,7 @@
+ {
+-  "checksum": "sha256-NAB69EvfAP/2EegqR9ni5bdk5MtYd/Rzn40nUqfivfY=",
+-  "groovy": "sha256-WjQy9nUz3LWv/AaTyZFfD/55ukt/FaXrGF3h7tc8KJg=",
+-  "migration": "sha256-djEeQIwfNxgaMmPAmQQT+KC1qwP58sjEbQI6nqqTKNo=",
+-  "prometheus": "sha256-avwHOdv0kj9TrK9fxhGTNzyFTn0Rjr70PTNDeyUz4cw=",
+-  "swagger": "sha256-8Zit1SWYVJv+hn+VR38QBTSMuyucnaNfZePNPN6LhI8="
++  "checksum": "sha256-MSQMx4bD59cTnKb6u5tV2twFkOwSNPs5i5boknuXzbU=",
++  "groovy": "sha256-3/YRKsAsPhghxacLGQp/GvNJ6RHqGhmVwx3iPn5epgw=",
++  "migration": "sha256-HxWKemXxeuhNgfFtj8ztKu8hZVhN8suI2KnS94Qg8G0=",
++  "prometheus": "sha256-Y+d+HudqEgLR5a5u9kq66w6Y0sYhjBDIYBsBUAYl06w=",
++  "swagger": "sha256-a3yoOWxIhXb/pHlstPTBE1DnLBjchKxbIU1G/5kB6Mc="
+ }
