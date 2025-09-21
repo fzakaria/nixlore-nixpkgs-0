@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.django-js-reverse: 0.10.1-b1 -> 0.10.2
-Date: Sun, 21 Sep 2025 07:44:37 +0000
-Message-ID: <444877.c3315630083@nixpkgs.nixlore.dev>
-In-Reply-To: <444877@nixpkgs.nixlore.dev>
-References: <444877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.airium: 0.2.6 -> 0.2.7
+Date: Sun, 21 Sep 2025 07:46:04 +0000
+Message-ID: <444879.c3315633392@nixpkgs.nixlore.dev>
+In-Reply-To: <444879@nixpkgs.nixlore.dev>
+References: <444879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444877#issuecomment-3315630083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444879#issuecomment-3315633392
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 444877`
-Commit: `689bdd159f3057d795cd096070ae130dc60d9b98`
+Command: `nixpkgs-review pr 444879`
+Commit: `190a64ef119743174040f8272dfc2a639e488a38`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 4 packages built:
 
-- python312Packages.django-js-reverse
-- python312Packages.django-js-reverse.dist
-- python313Packages.django-js-reverse
-- python313Packages.django-js-reverse.dist
-- tandoor-recipes
+- python312Packages.airium
+- python312Packages.airium.dist
+- python313Packages.airium
+- python313Packages.airium.dist
