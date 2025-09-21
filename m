@@ -1,57 +1,38 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] laszip_2: build with autoreconfHook
-Date: Sun, 21 Sep 2025 22:11:55 +0000
-Message-ID: <445081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] laszip_2: remove with lib;
+Date: Sun, 21 Sep 2025 22:11:56 +0000
+Message-ID: <445081.patch.9cf0dfd9bae7@nixpkgs.nixlore.dev>
+In-Reply-To: <445081@nixpkgs.nixlore.dev>
+References: <445081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445081/commits/9cf0dfd9bae7bbd2bae469f04ca5f391b2ca76a4
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-laszip_2 not compatible with cmake4, hence build with autoreconfHook
-
-ref: https://gitlab.archlinux.org/archlinux/packaging/packages/laszip2/-/blob/main/PKGBUILD?ref_type=heads
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/la/laszip_2/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445081
-base-commit: eee1da712c6d96d7421202d6840ffcd4746644ce
+diff --git a/pkgs/by-name/la/laszip_2/package.nix b/pkgs/by-name/la/laszip_2/package.nix
+index 735e3e9c3836..d8b7915f23c4 100644
+--- a/pkgs/by-name/la/laszip_2/package.nix
++++ b/pkgs/by-name/la/laszip_2/package.nix
+@@ -18,11 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Turn quickly bulky LAS files into compact LAZ files without information loss";
+     homepage = "https://laszip.org";
+-    license = licenses.lgpl2;
+-    maintainers = [ maintainers.michelk ];
+-    platforms = platforms.unix;
++    license = lib.licenses.lgpl2;
++    maintainers = with lib.maintainers; [ michelk ];
++    platforms = lib.platforms.unix;
+   };
+ })
