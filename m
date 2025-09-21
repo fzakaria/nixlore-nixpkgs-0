@@ -1,47 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nchat: 5.9.15 -> 5.10.15
-Date: Sun, 21 Sep 2025 20:58:36 +0000
-Message-ID: <445063.patch.838da61159cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nchat: add withWhatsApp option
+Date: Sun, 21 Sep 2025 20:58:37 +0000
+Message-ID: <445063.patch.9dcc878bde76@nixpkgs.nixlore.dev>
 In-Reply-To: <445063@nixpkgs.nixlore.dev>
 References: <445063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445063/commits/838da61159cf5bc62e197326011e952726404fca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445063/commits/9dcc878bde762e3fd6cbc5e10ac18a3bb384e2cf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nc/nchat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nc/nchat/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/nc/nchat/package.nix b/pkgs/by-name/nc/nchat/package.nix
-index 6683ee822646..19441701e476 100644
+index 19441701e476..efce66782045 100644
 --- a/pkgs/by-name/nc/nchat/package.nix
 +++ b/pkgs/by-name/nc/nchat/package.nix
-@@ -15,13 +15,13 @@
+@@ -12,6 +12,7 @@
+   cmake,
+   gperf,
+   nix-update-script,
++  withWhatsApp ? (!stdenv.isDarwin), # macOS 12.0+ required
  }:
  
  let
--  version = "5.9.15";
-+  version = "5.10.15";
+@@ -89,7 +90,8 @@ stdenv.mkDerivation rec {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "d99kris";
-     repo = "nchat";
-     tag = "v${version}";
--    hash = "sha256-I7A6+zhHXE+LSfqnWESsXF1U4Y0Bw1Vt7gZblRqWSMQ=";
-+    hash = "sha256-wA0sLOcCDPi3w1naIx/Q82DJk/tl/LTnrUBbMAPvvFU=";
-   };
+   cmakeFlags = [
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++    (lib.cmakeBool "HAS_WHATSAPP" withWhatsApp)
+   ];
  
-   libcgowm = buildGoModule {
-@@ -29,7 +29,7 @@ let
-     inherit version src;
- 
-     sourceRoot = "${src.name}/lib/wmchat/go";
--    vendorHash = "sha256-rovzblnXfDDyWyYR3G9irFaSopiZSeax+48R/vD/ktY=";
-+    vendorHash = "sha256-u64b9z/B0j3qArMfxJ8QolgDc9k7Q+LqrQRle3nN7eM=";
- 
-     buildPhase = ''
-       runHook preBuild
+   passthru = {
