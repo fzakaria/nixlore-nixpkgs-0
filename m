@@ -1,28 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] octoprint: 1.11.2 -> 1.11.3
-Date: Sun, 21 Sep 2025 15:23:46 +0000
-Message-ID: <443843.c3316064555@nixpkgs.nixlore.dev>
-In-Reply-To: <443843@nixpkgs.nixlore.dev>
-References: <443843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.plugin-sudope: 0-unstable-2021-04-11 -> 0-unstable-2025-09-16
+Date: Sun, 21 Sep 2025 15:46:24 +0000
+Message-ID: <443944.merged.1758469584@nixpkgs.nixlore.dev>
+In-Reply-To: <443944@nixpkgs.nixlore.dev>
+References: <443944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443843#issuecomment-3316064555
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443944
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443843`
-Commit: `24f5a18648c9ed728991bcf49b6800f92124e25c`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- octoprint
-- octoprint.dist
+Merged into master as 76dd43d4732f6361263a10c6b356914a88f9eec9.
