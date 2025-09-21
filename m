@@ -1,171 +1,57 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.sqlite-migrate: 0.1a2 -> 0.1b0
-Date: Sun, 21 Sep 2025 13:30:19 +0000
-Message-ID: <444958.c3315997480@nixpkgs.nixlore.dev>
-In-Reply-To: <444958@nixpkgs.nixlore.dev>
-References: <444958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.whitenoise: 6.9.0 -> 6.11.0
+Date: Sun, 21 Sep 2025 13:31:03 +0000
+Message-ID: <444966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444958#issuecomment-3315997480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444966
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/evansd/whitenoise/compare/6.9.0...6.11.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/evansd/whitenoise/blob/6.11.0/docs/changelog.rst
 
-Command: `nixpkgs-review pr 444958`
-Commit: `27754fc2007206e3ed896839f53dfbe9e8c123e8`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 145 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- llm
-- python312Packages.llm
-- python312Packages.llm-anthropic
-- python312Packages.llm-anthropic.dist
-- python312Packages.llm-cmd
-- python312Packages.llm-cmd.dist
-- python312Packages.llm-command-r
-- python312Packages.llm-command-r.dist
-- python312Packages.llm-deepseek
-- python312Packages.llm-deepseek.dist
-- python312Packages.llm-docs
-- python312Packages.llm-docs.dist
-- python312Packages.llm-echo
-- python312Packages.llm-echo.dist
-- python312Packages.llm-fragments-github
-- python312Packages.llm-fragments-github.dist
-- python312Packages.llm-fragments-pypi
-- python312Packages.llm-fragments-pypi.dist
-- python312Packages.llm-fragments-reader
-- python312Packages.llm-fragments-reader.dist
-- python312Packages.llm-fragments-symbex
-- python312Packages.llm-fragments-symbex.dist
-- python312Packages.llm-gemini
-- python312Packages.llm-gemini.dist
-- python312Packages.llm-gguf
-- python312Packages.llm-gguf.dist
-- python312Packages.llm-git
-- python312Packages.llm-git.dist
-- python312Packages.llm-github-copilot
-- python312Packages.llm-github-copilot.dist
-- python312Packages.llm-grok
-- python312Packages.llm-grok.dist
-- python312Packages.llm-groq
-- python312Packages.llm-groq.dist
-- python312Packages.llm-hacker-news
-- python312Packages.llm-hacker-news.dist
-- python312Packages.llm-jq
-- python312Packages.llm-jq.dist
-- python312Packages.llm-llama-server
-- python312Packages.llm-llama-server.dist
-- python312Packages.llm-mistral
-- python312Packages.llm-mistral.dist
-- python312Packages.llm-ollama
-- python312Packages.llm-ollama.dist
-- python312Packages.llm-openai-plugin
-- python312Packages.llm-openai-plugin.dist
-- python312Packages.llm-openrouter
-- python312Packages.llm-openrouter.dist
-- python312Packages.llm-pdf-to-images
-- python312Packages.llm-pdf-to-images.dist
-- python312Packages.llm-perplexity
-- python312Packages.llm-perplexity.dist
-- python312Packages.llm-sentence-transformers
-- python312Packages.llm-sentence-transformers.dist
-- python312Packages.llm-templates-fabric
-- python312Packages.llm-templates-fabric.dist
-- python312Packages.llm-templates-github
-- python312Packages.llm-templates-github.dist
-- python312Packages.llm-tools-datasette
-- python312Packages.llm-tools-datasette.dist
-- python312Packages.llm-tools-quickjs
-- python312Packages.llm-tools-quickjs.dist
-- python312Packages.llm-tools-simpleeval
-- python312Packages.llm-tools-simpleeval.dist
-- python312Packages.llm-tools-sqlite
-- python312Packages.llm-tools-sqlite.dist
-- python312Packages.llm-venice
-- python312Packages.llm-venice.dist
-- python312Packages.llm-video-frames
-- python312Packages.llm-video-frames.dist
-- python312Packages.llm.dist
-- python312Packages.sqlite-migrate
-- python312Packages.sqlite-migrate.dist
-- python313Packages.llm
-- python313Packages.llm-anthropic
-- python313Packages.llm-anthropic.dist
-- python313Packages.llm-cmd
-- python313Packages.llm-cmd.dist
-- python313Packages.llm-command-r
-- python313Packages.llm-command-r.dist
-- python313Packages.llm-deepseek
-- python313Packages.llm-deepseek.dist
-- python313Packages.llm-docs
-- python313Packages.llm-docs.dist
-- python313Packages.llm-echo
-- python313Packages.llm-echo.dist
-- python313Packages.llm-fragments-github
-- python313Packages.llm-fragments-github.dist
-- python313Packages.llm-fragments-pypi
-- python313Packages.llm-fragments-pypi.dist
-- python313Packages.llm-fragments-reader
-- python313Packages.llm-fragments-reader.dist
-- python313Packages.llm-fragments-symbex
-- python313Packages.llm-fragments-symbex.dist
-- python313Packages.llm-gemini
-- python313Packages.llm-gemini.dist
-- python313Packages.llm-gguf
-- python313Packages.llm-gguf.dist
-- python313Packages.llm-git
-- python313Packages.llm-git.dist
-- python313Packages.llm-github-copilot
-- python313Packages.llm-github-copilot.dist
-- python313Packages.llm-grok
-- python313Packages.llm-grok.dist
-- python313Packages.llm-groq
-- python313Packages.llm-groq.dist
-- python313Packages.llm-hacker-news
-- python313Packages.llm-hacker-news.dist
-- python313Packages.llm-jq
-- python313Packages.llm-jq.dist
-- python313Packages.llm-llama-server
-- python313Packages.llm-llama-server.dist
-- python313Packages.llm-mistral
-- python313Packages.llm-mistral.dist
-- python313Packages.llm-ollama
-- python313Packages.llm-ollama.dist
-- python313Packages.llm-openai-plugin
-- python313Packages.llm-openai-plugin.dist
-- python313Packages.llm-openrouter
-- python313Packages.llm-openrouter.dist
-- python313Packages.llm-pdf-to-images
-- python313Packages.llm-pdf-to-images.dist
-- python313Packages.llm-perplexity
-- python313Packages.llm-perplexity.dist
-- python313Packages.llm-sentence-transformers
-- python313Packages.llm-sentence-transformers.dist
-- python313Packages.llm-templates-fabric
-- python313Packages.llm-templates-fabric.dist
-- python313Packages.llm-templates-github
-- python313Packages.llm-templates-github.dist
-- python313Packages.llm-tools-datasette
-- python313Packages.llm-tools-datasette.dist
-- python313Packages.llm-tools-quickjs
-- python313Packages.llm-tools-quickjs.dist
-- python313Packages.llm-tools-simpleeval
-- python313Packages.llm-tools-simpleeval.dist
-- python313Packages.llm-tools-sqlite
-- python313Packages.llm-tools-sqlite.dist
-- python313Packages.llm-venice
-- python313Packages.llm-venice.dist
-- python313Packages.llm-video-frames
-- python313Packages.llm-video-frames.dist
-- python313Packages.llm.dist
-- python313Packages.sqlite-migrate
-- python313Packages.sqlite-migrate.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444966
+base-commit: 545b70fb2f373872e31d27aaa523c7a4c13a6569
