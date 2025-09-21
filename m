@@ -1,18 +1,17 @@
-From: "sorairolake" <sorairolake@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.6.0 -> 0.6.10
-Date: Sun, 21 Sep 2025 17:53:02 +0000
-Message-ID: <444784.c3316153405@nixpkgs.nixlore.dev>
-In-Reply-To: <444784@nixpkgs.nixlore.dev>
-References: <444784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-router: 2.5.0 -> 2.6.0
+Date: Sun, 21 Sep 2025 17:53:20 +0000
+Message-ID: <444842.r3250105159@nixpkgs.nixlore.dev>
+In-Reply-To: <444842@nixpkgs.nixlore.dev>
+References: <444842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444784#issuecomment-3316153405
-X-GitHub-Login: sorairolake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444842#pullrequestreview-3250105159
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can add shell completions:
+Approved.
 
-- tombi-toml/tombi#1012
-- <https://github.com/tombi-toml/tombi/releases/tag/v0.6.9>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
