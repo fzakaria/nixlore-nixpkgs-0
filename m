@@ -1,34 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] libnoise: fix build with cmake 4
-Date: Sun, 21 Sep 2025 16:22:16 +0000
-Message-ID: <445006.patch.4aa66d911bf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] opencascade-occt: fix build with cmake 4
+Date: Sun, 21 Sep 2025 16:22:17 +0000
+Message-ID: <445006.patch.a431cb383acb@nixpkgs.nixlore.dev>
 In-Reply-To: <445006@nixpkgs.nixlore.dev>
 References: <445006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/4aa66d911bf5e662b810d0aaeab86cf397b21d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/a431cb383acb7cf606b5e17969d64ae29d94277f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libnoise/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/op/opencascade-occt/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/li/libnoise/package.nix b/pkgs/by-name/li/libnoise/package.nix
-index c71de90dabb1..14f847fd5900 100644
---- a/pkgs/by-name/li/libnoise/package.nix
-+++ b/pkgs/by-name/li/libnoise/package.nix
-@@ -16,6 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-coazd4yedH69b+TOSTFV1CEzN0ezjoGyOaYR9QBhp2E=";
-   };
- 
-+  # cmake 4 compatibility
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [
+diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
+index 5e0edc8a9ade..f211a6ae7994 100644
+--- a/pkgs/by-name/op/opencascade-occt/package.nix
++++ b/pkgs/by-name/op/opencascade-occt/package.nix
+@@ -65,6 +65,9 @@ stdenv.mkDerivation rec {
+     (lib.cmakeBool "USE_RAPIDJSON" true)
+     # Enable exception handling for release builds.
+     (lib.cmakeBool "BUILD_RELEASE_DISABLE_EXCEPTIONS" false)
++    # cmake 4 compatibility, old versions upstream need like 3 patches to get to a
++    # supported version, so just use the big hammer
++    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
+   ]
+   ++ lib.optionals withVtk [
+     (lib.cmakeBool "USE_VTK" true)
