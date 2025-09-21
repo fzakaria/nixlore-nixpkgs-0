@@ -1,35 +1,45 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] haskell.compiler.ghc9103: fix eval with removal of llvmPackages_15
-Date: Sun, 21 Sep 2025 05:32:40 +0000
-Message-ID: <444862.patch.916333cd339f@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] ngtcp2: fix static build
+Date: Sun, 21 Sep 2025 05:32:41 +0000
+Message-ID: <444862.patch.f661657f60fc@nixpkgs.nixlore.dev>
 In-Reply-To: <444862@nixpkgs.nixlore.dev>
 References: <444862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862/commits/916333cd339f1df0df457f6c1ae6cacf5db05dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862/commits/f661657f60fcc628fcf7fb4277d8746c9c5b773a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While LLVM 15 was removed on staging, GHC 9.10.3 was introducd on
-haskell-updates.
 ---
- pkgs/top-level/haskell-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/libraries/ngtcp2/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index a905eefbb019..827685681415 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -173,9 +173,7 @@ in
-         # https://github.com/xattr/xattr/issues/44 and
-         # https://github.com/xattr/xattr/issues/55 are solved.
-         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--        # 2023-01-15: Support range >= 11 && < 16
--        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
--        llvmPackages = pkgs.llvmPackages_15;
-+        inherit buildTargetLlvmPackages llvmPackages;
-       };
-       ghc910 = compiler.ghc9103;
-       ghc9121 = callPackage ../development/compilers/ghc/9.12.1.nix {
+diff --git a/pkgs/development/libraries/ngtcp2/default.nix b/pkgs/development/libraries/ngtcp2/default.nix
+index bf595f473050..9de9314dc37d 100644
+--- a/pkgs/development/libraries/ngtcp2/default.nix
++++ b/pkgs/development/libraries/ngtcp2/default.nix
+@@ -36,9 +36,19 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optional withJemalloc jemalloc;
+ 
+-  cmakeFlags = [
+-    (lib.cmakeBool "ENABLE_STATIC_LIB" false)
+-  ];
++  cmakeFlags =
++    if stdenv.hostPlatform.isStatic then
++      [
++        # The examples try to link against `ngtcp2_crypto_ossl` and `ngtcp2` libraries.
++        # This works in the dynamic case where the targets have the same name, but not here where they're suffixed with `_static`.
++        (lib.cmakeBool "ENABLE_LIB_ONLY" true)
++        (lib.cmakeBool "ENABLE_SHARED_LIB" false)
++        (lib.cmakeBool "ENABLE_STATIC_LIB" true)
++      ]
++    else
++      [
++        (lib.cmakeBool "ENABLE_STATIC_LIB" false)
++      ];
+ 
+   doCheck = true;
+ 
