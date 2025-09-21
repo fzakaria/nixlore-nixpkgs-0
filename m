@@ -1,30 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cyberduck: add maintainer iedame
-Date: Sun, 21 Sep 2025 17:29:48 +0000
-Message-ID: <445016.patch.f4537eb3207f@nixpkgs.nixlore.dev>
-In-Reply-To: <445016@nixpkgs.nixlore.dev>
-References: <445016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-09-05 -> 0-unstable-2025-09-14
+Date: Sun, 21 Sep 2025 17:31:06 +0000
+Message-ID: <444586.merged.1758475866@nixpkgs.nixlore.dev>
+In-Reply-To: <444586@nixpkgs.nixlore.dev>
+References: <444586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445016/commits/f4537eb3207fd6e019c26da5815a93eda1e6fd02
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444586
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyberduck/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/cy/cyberduck/package.nix b/pkgs/by-name/cy/cyberduck/package.nix
-index 8ec704005524..cc77e28457b8 100644
---- a/pkgs/by-name/cy/cyberduck/package.nix
-+++ b/pkgs/by-name/cy/cyberduck/package.nix
-@@ -53,6 +53,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       emilytrau
-       DimitarNestorov
-+      iedame
-     ];
-     platforms = lib.platforms.darwin;
-     mainProgram = "cyberduck";
+Merged into master as eb47c84ff98a134ca3bf666cbf3a104ac5ba8c80.
