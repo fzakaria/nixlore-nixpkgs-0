@@ -1,15 +1,15 @@
-From: "crasm" <crasm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyopengl: 3.1.9 -> 3.1.10
-Date: Sun, 21 Sep 2025 20:15:01 +0000
-Message-ID: <444234.c3316237848@nixpkgs.nixlore.dev>
-In-Reply-To: <444234@nixpkgs.nixlore.dev>
-References: <444234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.jax: 0.7.1 -> 0.7.2
+Date: Sun, 21 Sep 2025 20:52:58 +0000
+Message-ID: <444138.merged.1758487978@nixpkgs.nixlore.dev>
+In-Reply-To: <444138@nixpkgs.nixlore.dev>
+References: <444138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444234#issuecomment-3316237848
-X-GitHub-Login: crasm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444138
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not experienced with nixpkgs and/or python so if somebody else wants this fixed sooner, please feel free to take over. I will otherwise investigate this at my own pace.
+Merged into master as 4df663206a3ef72e27d32f3ebf249ecb08ac5141.
