@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mistral-common: 1.8.5 -> 1.8.8
-Date: Sun, 21 Sep 2025 18:50:58 +0000
-Message-ID: <445028.patch.7f5594419d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <445028@nixpkgs.nixlore.dev>
-References: <445028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openproject-cli: init at 0.5.3
+Date: Sun, 21 Sep 2025 18:52:27 +0000
+Message-ID: <445022.rc2366348016@nixpkgs.nixlore.dev>
+In-Reply-To: <445022.patch.815be1567e1c@nixpkgs.nixlore.dev>
+References: <445022@nixpkgs.nixlore.dev> <445022.patch.815be1567e1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445028/commits/7f5594419d9fe15347d77bd851303a1629cabbde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445022#discussion_r2366348016
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mistral-common/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/op/openproject-cli/package.nix b/pkgs/by-name/op/openproject-cli/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    op completion zsh > completions/op.zsh
+> +    op completion fish > completions/op.fish
+> +
+> +    # Install to correct standard locations
+> +    installShellCompletion \
+> +      --bash completions/op \
+> +      --zsh completions/op.zsh \
+> +      --fish completions/op.fish
 
-diff --git a/pkgs/development/python-modules/mistral-common/default.nix b/pkgs/development/python-modules/mistral-common/default.nix
-index 2daf4cf77c13..227ea66cd923 100644
---- a/pkgs/development/python-modules/mistral-common/default.nix
-+++ b/pkgs/development/python-modules/mistral-common/default.nix
-@@ -33,14 +33,14 @@
- 
- buildPythonPackage rec {
-   pname = "mistral-common";
--  version = "1.8.5";
-+  version = "1.8.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mistralai";
-     repo = "mistral-common";
-     tag = "v${version}";
--    hash = "sha256-k0En4QHQGzuUm6kdAyPQhbCrmwX3ay/xJ/ktCxiZIBk=";
-+    hash = "sha256-rvW2idAqdCZi7+DsHJXczJKbfceZQ4lQyHScLOqxFIc=";
-   };
- 
-   build-system = [ setuptools ];
+Can just use process replacement to pipe into the command.
+
+Also a silly nit but it's usually in alphabetical order.
+```suggestion
+    installShellCompletion --cmd op \
+      --bash <($out/bin/op completion bash) \
+      --fish <($out/bin/op completion fish) \
+      --fish <($out/bin/op completion zsh)
+```
