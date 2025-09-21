@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stack: provide hpack 0.38.1 to match upstream binaries
-Date: Sun, 21 Sep 2025 08:15:27 +0000
-Message-ID: <444773.closed.1758442527@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 08:15:29 +0000
+Message-ID: <444773.reopened.1758442529@nixpkgs.nixlore.dev>
 In-Reply-To: <444773@nixpkgs.nixlore.dev>
 References: <444773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
