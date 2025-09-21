@@ -1,22 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
-Date: Sun, 21 Sep 2025 17:42:53 +0000
-Message-ID: <444428.rc2366323111@nixpkgs.nixlore.dev>
-In-Reply-To: <444428.rc2366223443@nixpkgs.nixlore.dev>
-References: <444428@nixpkgs.nixlore.dev> <444428.rc2366223443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: fixes (WIP)
+Date: Sun, 21 Sep 2025 17:47:22 +0000
+Message-ID: <444403.rc2366324842@nixpkgs.nixlore.dev>
+In-Reply-To: <444403.rc2363971765@nixpkgs.nixlore.dev>
+References: <444403@nixpkgs.nixlore.dev> <444403.rc2363971765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2366323111
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444403#discussion_r2366324842
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -235,6 +235,10 @@ in
->          system.fsPackages = [ cfg.package ];
->          services.udev.packages = [ cfg.package ];
+> diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+> @@ -67,20 +67,20 @@
+> [...]
+>    cargoDeps = rustPlatform.fetchCargoVendor {
+>      inherit src;
+>      name = "${pname}-${version}-vendor";
+> -    hash = "sha256-A4I0xAGmwF9Th+g8bWEmhCRTAp4Q6GYkejHKDqoczY4=";
+> +    hash = "sha256-owy+6RttjVDCfsnn7MLuMn9/esHPwb7Z7jXqJ4IHfaE=";
+>    };
 >  
-> +        boot.extraModulePackages = lib.optionals (!config.boot.kernelPackages.bcachefs.meta.broken) [
+>    # Can't use fetchFromGitHub as the build expects a zipfile
 
-Hm, `meta.broken` is how our ZFS kernel package indicates its kernel compatibility. Though we don't try to read that value to determine whether to include it, given that it's the only option for ZFS anyway... Still, I think that a package which is marked broken is cleaner than the attr mysteriously not existing; I think the latter would be much more confusing to encounter if you didn't know why the external module didn't support your kernel.
+@dotlambda I'm stumped. When I get the swagger-ui sources via `fetchzip`, everything works: the custom Rust build script copies it to `$OUT_DIR` and goes on. When I get the source from GitHub and package it in a Zip, everything I tried results in a `PermissionError` when Rust tries to copy it. Can you point me to an example in nixpkgs?
