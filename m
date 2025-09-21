@@ -1,29 +1,27 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/63] COSMIC Beta
-Date: Sun, 21 Sep 2025 15:20:47 +0000
-Message-ID: <440950.rc2366274428@nixpkgs.nixlore.dev>
-In-Reply-To: <440950.rc2366207880@nixpkgs.nixlore.dev>
-References: <440950@nixpkgs.nixlore.dev> <440950.rc2366207880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/irqbalance: add nixos test
+Date: Sun, 21 Sep 2025 15:20:57 +0000
+Message-ID: <440903.rc2366274486@nixpkgs.nixlore.dev>
+In-Reply-To: <440903.patch.4d63ee76205d@nixpkgs.nixlore.dev>
+References: <440903@nixpkgs.nixlore.dev> <440903.patch.4d63ee76205d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950#discussion_r2366274428
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440903#discussion_r2366274486
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-initial-setup/package.nix b/pkgs/by-name/co/cosmic-initial-setup/package.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/nixos/tests/irqbalance.nix b/nixos/tests/irqbalance.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +    hash = "sha256-o9/X9YwwcmkQ462/fUqOgb6OyQ5C23nyWuaKPFkz+QY=";
-> +  };
+> +  testScript = ''
+> +    machine.wait_for_unit("irqbalance.service")
 > +
-> +  cargoHash = "sha256-orwK9gcFXK4/+sfwRubcz0PP6YAFqsENRHnlSLttLxM=";
+> +    machine.wait_until_succeeds("journalctl -u irqbalance.service --grep='Package 0'")
 > +
-> +  # cargo-auditable fails during the build when compiling the `crabtime::function`
-> +  # procedural macro. It panics because the `--out-dir` flag is not passed to
-> +  # the rustc wrapper.
+> +    machine.sleep(5)
+> +
+> +    unmanaged_irq_count = machine.succeed("journalctl -u irqbalance.service -o cat --grep 'affinity is now unmanaged' | sort -u | wc -l")
 
-I haven't investigated this issue, but it happens in this function:
-
-https://github.com/pop-os/cosmic-initial-setup/blob/7d5c21cf1bd725a4264f53c990e5cc1b9da20985/src/page/welcome.rs#L11
+I'd argue that it'd make more sense to use `machine.wait_until_succeeds` here. `sleep` is super error-prone, especially on build infra.
