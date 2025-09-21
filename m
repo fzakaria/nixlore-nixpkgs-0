@@ -1,26 +1,56 @@
-From: "youmu-ze-goast3" <youmu-ze-goast3@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/rutorrent: Can't find .meta for magnets
-Date: Sun, 21 Sep 2025 10:45:05 +0000
-Message-ID: <444933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lvm2: 2.03.34 -> 2.03.35
+Date: Sun, 21 Sep 2025 10:50:52 +0000
+Message-ID: <444934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444933
-X-GitHub-Login: youmu-ze-goast3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444934
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey when I add magnet such as
-```
-magnet:?xt=urn:btih:%D9%84%EF%BF%BDz%EF%BF%BD%EF%BF%BD{!L%D8%B6%04%EF%BF%BD%EF%BF%BDbL}%EF%BF%BD%EF%BF%BDz&tr=https%3A%2F%2Facademictorrents.com%2Fannounce.php&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce
-```
-I took from (https://academictorrents.com/details/d984f67af9917b214cd8b6048ab5624c7df6a07a) for showing it here. The meta never actually resolve
+## Things done
+Closes https://github.com/NixOS/nixpkgs/issues/444858
 
-https://github.com/user-attachments/assets/722d45c5-8348-4f78-b7d4-778e682689ea
+https://gitlab.com/lvmteam/lvm2/-/tags/v2_03_35
 
-Adding .torrent directly or using another torrent software to convert magnet link to actual real .torrent and then importing it working too
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I'm on x86 tested on release 25.05 commit `e0470c53ebd387cc61bbb817707681de234e1ac7` but also tried commit at the end from #216713
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/444933
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444934
+base-commit: ec35b86b4c65b090f4ebc4977e747ad2bf827fb5
