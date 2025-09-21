@@ -1,31 +1,35 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/installer: Fix clevisZfsParentDatasetFallback with systemd stage 1
-Date: Sun, 21 Sep 2025 06:21:48 +0000
-Message-ID: <444868.patch.81e3c0ed30d4@nixpkgs.nixlore.dev>
-In-Reply-To: <444868@nixpkgs.nixlore.dev>
-References: <444868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk,nixos/amdvlk: drop
+Date: Sun, 21 Sep 2025 06:21:55 +0000
+Message-ID: <444693.rc2365968765@nixpkgs.nixlore.dev>
+In-Reply-To: <444693.patch.a0201020e257@nixpkgs.nixlore.dev>
+References: <444693@nixpkgs.nixlore.dev> <444693.patch.a0201020e257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444868/commits/81e3c0ed30d4810dd7b9372cfbbd7a0746ca9390
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444693#discussion_r2365968765
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/installer.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/configuration/gpu-accel.chapter.md b/nixos/doc/manual/configuration/gpu-accel.chapter.md
+> @@ -97,7 +97,7 @@ example:
+> 
+>  ```ShellSession
+>  $ export \
+> -  VK_ICD_FILENAMES=`nix-build '<nixpkgs>' --no-out-link -A amdvlk`/share/vulkan/icd.d/amd_icd64.json
+> +  VK_ICD_FILENAMES=`nix-build '<nixpkgs>' --no-out-link -A mesa`/share/vulkan/icd.d/radeon_icdx86_64.json
+>  ```
+>  The second mechanism is to add the Vulkan driver package to
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index efc63412d5f7..313f0219f604 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -1096,7 +1096,7 @@ let
-           ${
-             if systemdStage1 then
-               ''
--                target.wait_for_text("Enter key for rpool/root")
-+                target.wait_for_text("Enter key for rpool${optionalString (!parentDataset) "/root"}")
-               ''
-             else
-               ''
+Which package specifically for vulkan that needs to be added in `hardware.graphics.extraPackages`?
+
+Mesa is part of the system by default and does not need any workaround as far as I can see.
+
+Also `share/vulkan` dir is empty for me, but somehow `vulkan-tools`'s `vulkaninfo` works by default?
+```
+❯  ls /run/current-system/sw/share/vulkan 
+```
+https://github.com/user-attachments/assets/52719d6e-800e-4b5a-9b72-622ea53ae5a0
+
+These paths are not in `environment.pathsToLink`, should we add them there? CC @K900.
