@@ -1,12 +1,12 @@
 From: "erichelgeson" <erichelgeson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snowemu: init at 1.1.0
-Date: Sun, 21 Sep 2025 18:59:30 +0000
-Message-ID: <440511.rc2366350336@nixpkgs.nixlore.dev>
-In-Reply-To: <440511.rc2357103402@nixpkgs.nixlore.dev>
-References: <440511@nixpkgs.nixlore.dev> <440511.rc2357103402@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 19:00:16 +0000
+Message-ID: <440511.rc2366350500@nixpkgs.nixlore.dev>
+In-Reply-To: <440511.rc2357068128@nixpkgs.nixlore.dev>
+References: <440511@nixpkgs.nixlore.dev> <440511.rc2357068128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440511#discussion_r2366350336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440511#discussion_r2366350500
 X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sn/snowemu/package.nix b/pkgs/by-name/sn/snowemu/package.nix
 > @@ -0,0 +1,84 @@
 > [...]
-> +    xorg.libX11
-> +    xorg.libXcursor
-> +    xorg.libXrandr
-> +    xorg.libXi
-> +  ];
-> +
-> +  postInstall = ''
-> +    mv $out/bin/snow_frontend_egui $out/bin/snowemu
+> +      desktopName = "Snow Emulator";
+> +      comment = meta.description;
+> +      genericName = "Vintage Macintosh emulator";
+> +      categories = [
+> +        "Game"
+> +        "Emulator"
+> +      ];
+> +    })
 
-Talking with the maintainer is the reason, upstream will change to this too.
+Why retype the description? Fixed names.
