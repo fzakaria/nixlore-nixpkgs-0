@@ -1,61 +1,25 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.supervisor: 4.2.5 -> 4.3.0
-Date: Sun, 21 Sep 2025 02:55:57 +0000
-Message-ID: <443729.c3315456698@nixpkgs.nixlore.dev>
-In-Reply-To: <443729@nixpkgs.nixlore.dev>
-References: <443729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.dashy: init
+Date: Sun, 21 Sep 2025 04:01:06 +0000
+Message-ID: <443896.r3249378421@nixpkgs.nixlore.dev>
+In-Reply-To: <443896@nixpkgs.nixlore.dev>
+References: <443896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443729#issuecomment-3315456698
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443896#pullrequestreview-3249378421
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-## `nixpkgs-review` result
+Looks good 👍 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Test passed for me locally:
+```shell
+❯ nix build .#dashy-ui.tests.dashy --print-out-paths 
+/nix/store/8q8kk0z2wm2140w7kib8vx9zj98f0sbi-vm-test-run-dashy
+```
 
-Command: `nixpkgs-review pr 443729`
-Commit: `d91a615d2561681d74be66e2ae68f00ef4e2503c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.supervisor
-- python312Packages.supervisor.dist
-- python313Packages.supervisor
-- python313Packages.supervisor.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.supervisor
-- python312Packages.supervisor.dist
-- python313Packages.supervisor
-- python313Packages.supervisor.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.supervisor
-- python312Packages.supervisor.dist
-- python313Packages.supervisor
-- python313Packages.supervisor.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.supervisor
-- python312Packages.supervisor.dist
-- python313Packages.supervisor
-- python313Packages.supervisor.dist
+Reviewed-by: pedorich-n <pedorich-n@users.noreply.github.com>
