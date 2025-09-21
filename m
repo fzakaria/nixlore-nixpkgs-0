@@ -1,17 +1,17 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: music-assistant: unable to use librespotify due to upstream using a custom fork
-Date: Sat, 20 Sep 2025 22:02:49 +0000
-Message-ID: <436670.c3315287884@nixpkgs.nixlore.dev>
-In-Reply-To: <436670@nixpkgs.nixlore.dev>
-References: <436670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: bump to jdk24
+Date: Sun, 21 Sep 2025 02:51:53 +0000
+Message-ID: <436889.c3315455128@nixpkgs.nixlore.dev>
+In-Reply-To: <436889@nixpkgs.nixlore.dev>
+References: <436889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436670#issuecomment-3315287884
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436889#issuecomment-3315455128
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My workaround for now, for those interested:
-- https://github.com/sweenu/nixfiles/blob/f0db2739f05d54b22917f93b51a63815b84e82f9/overlays/music-assistant.nix
-- https://github.com/sweenu/nixfiles/blob/f0db2739f05d54b22917f93b51a63815b84e82f9/hosts/najdorf/hass.nix#L5
+We might want to consider moving to zulu, see PR #444844
+
+Related: https://github.com/NixOS/nixpkgs/issues/444846
