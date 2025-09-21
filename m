@@ -1,22 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java LTS branches
-Date: Sun, 21 Sep 2025 20:15:14 +0000
-Message-ID: <445019.c3316237947@nixpkgs.nixlore.dev>
-In-Reply-To: <445019@nixpkgs.nixlore.dev>
-References: <445019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 304.250901.0 -> 309.250918.1
+Date: Sun, 21 Sep 2025 20:16:08 +0000
+Message-ID: <444728.c3316238370@nixpkgs.nixlore.dev>
+In-Reply-To: <444728@nixpkgs.nixlore.dev>
+References: <444728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445019#issuecomment-3316237947
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444728#issuecomment-3316238370
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > I cant find it in search.nixos.org and assume the search is exhaustive
-> > 
-> > 
-> > Nope, the search is not exhaustive.
-> 
-> search.nixos.org shows `temurin-bin` -- which is the same as `temurin-bin-21` (it just filters out the duplicate name)
-
-Yes, aliases and nested package sets not marked with `recurseIntoAttrs` (or marked with `dontRecurseIntoAttrs`) are excluded from search. It's far from ideal. But that would have to be addressed/fixed in https://github.com/NixOS/nixos-search.
+@NixOS/nixpkgs-merge-bot merge
