@@ -1,20 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS AMIs: send whole host public keys
-Date: Sun, 21 Sep 2025 15:59:12 +0000
-Message-ID: <442408.c3316084699@nixpkgs.nixlore.dev>
-In-Reply-To: <442408@nixpkgs.nixlore.dev>
-References: <442408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.makeAlias: init with by-name support
+Date: Sun, 21 Sep 2025 15:59:50 +0000
+Message-ID: <442066.rc2366289187@nixpkgs.nixlore.dev>
+In-Reply-To: <442066.rc2366274927@nixpkgs.nixlore.dev>
+References: <442066@nixpkgs.nixlore.dev> <442066.rc2366274927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442408#issuecomment-3316084699
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442066#discussion_r2366289187
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up work scoped out for this PR:
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1958,7 +1955,6 @@ mapAliases {
+>    pgroonga = throw "'pgroonga' has been removed. Use 'postgresqlPackages.pgroonga' instead."; # Added 2025-07-19
+>    pgtap = throw "'pgtap' has been removed. Use 'postgresqlPackages.pgtap' instead."; # Added 2025-07-19
+>    plv8 = throw "'plv8' has been removed. Use 'postgresqlPackages.plv8' instead."; # Added 2025-07-19
+> -  postcss-cli = throw "postcss-cli has been removed because it was broken"; # added 2025-03-24
 
-I think `systemd.services.print-host-key` should be factored out into a separate module. It's not EC2-specific, but useful on any platform with an externally machine-readable serial log.
-If anything, it's `ssh/sshd.nix`-adjacent, so around there would be a natural location.
-
-(And in a modular service, it would even be part of the `sshd` service module as a sub-service, but that's not relevant for now)
+Yes, because it's exactly the case that would hit `abort`. The `throw` as added in 2025-03, so needs to be removed in 25.11 - so right now. This is done in separate commits, it is first moved to an alias, which is then confirmed to hit the `abort` - and then later removed in a second commit to clean that up. This shows how this workflow would work at branch-off.
