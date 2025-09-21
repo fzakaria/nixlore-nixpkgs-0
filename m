@@ -1,12 +1,12 @@
 From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uradvd: 0-unstable-2025-08-16 -> r26-1e64364d
-Date: Sun, 21 Sep 2025 10:13:30 +0000
-Message-ID: <443901.rc2366160554@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 10:15:48 +0000
+Message-ID: <443901.rc2366161353@nixpkgs.nixlore.dev>
 In-Reply-To: <443901.rc2365546463@nixpkgs.nixlore.dev>
 References: <443901@nixpkgs.nixlore.dev> <443901.rc2365546463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443901#discussion_r2366160554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443901#discussion_r2366161353
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,5 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +    version = "uradvd ${finalAttrs.version}";
 > +  };
 
-@GaetanLepage Or is the versionCheckHook considered superior to the version passthru test, nevertheless?
-If so, why?
+found out why: https://aux-docs.pyrox.pages.gay/Nixpkgs/Standard-Environment/passthru.chapter/
+
+will resolve this immediately
