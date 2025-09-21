@@ -1,43 +1,57 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.aiopvapi: 3.1.1 -> 3.2.1
-Date: Sun, 21 Sep 2025 07:24:34 +0000
-Message-ID: <444881.patch.baa904899633@nixpkgs.nixlore.dev>
-In-Reply-To: <444881@nixpkgs.nixlore.dev>
-References: <444881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.pydaikin: 2.16.0 -> 2.16.1
+Date: Sun, 21 Sep 2025 07:24:41 +0000
+Message-ID: <444882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444881/commits/baa9048996336ec97eec477b1dc4a06b167bcef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444882
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sander76/aio-powerview-api/compare/v3.1.1...v3.2.1
+Diff: https://github.com/fredrike/pydaikin/compare/v2.16.0...v2.16.1
 
-Changelog: https://github.com/sander76/aio-powerview-api/releases/tag/v3.2.1
+Changelog: https://github.com/fredrike/pydaikin/releases/tag/v2.16.1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/aiopvapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiopvapi/default.nix b/pkgs/development/python-modules/aiopvapi/default.nix
-index b7582d18d38a..a1a741040eac 100644
---- a/pkgs/development/python-modules/aiopvapi/default.nix
-+++ b/pkgs/development/python-modules/aiopvapi/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiopvapi";
--  version = "3.1.1";
-+  version = "3.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sander76";
-     repo = "aio-powerview-api";
-     tag = "v${version}";
--    hash = "sha256-WtTqtVr1oL86dpsAIK55pbXWU4X/cajVLlggd6hfM4c=";
-+    hash = "sha256-DBpu1vjK0uYwXF1fbbdoeqCd3a6VdeClhsTGkbf8o7U=";
-   };
- 
-   build-system = [ setuptools ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444882
+base-commit: 587f34fcb52003d0947396b2888b82777ad96ed5
