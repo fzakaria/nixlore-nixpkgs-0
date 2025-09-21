@@ -1,43 +1,60 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] laszip: 3.4.3 -> 3.4.4
-Date: Sun, 21 Sep 2025 21:37:51 +0000
-Message-ID: <445076.patch.01f6588a2484@nixpkgs.nixlore.dev>
-In-Reply-To: <445076@nixpkgs.nixlore.dev>
-References: <445076@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_notesnook_3.0.19_=E2=86=92_3.2.4?=
+Date: Sun, 21 Sep 2025 21:56:12 +0000
+Message-ID: <445077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445076/commits/01f6588a2484a9a448ef5fbba34ee94157cefcf1
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445077
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/laszip/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/la/laszip/package.nix b/pkgs/by-name/la/laszip/package.nix
-index 0f82562f2ffd..4b4250ec37db 100644
---- a/pkgs/by-name/la/laszip/package.nix
-+++ b/pkgs/by-name/la/laszip/package.nix
-@@ -7,16 +7,18 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "3.4.3";
-+  version = "3.4.4";
-   pname = "laszip";
- 
-   src = fetchFromGitHub {
-     owner = "LASzip";
-     repo = "LASzip";
-     rev = finalAttrs.version;
--    hash = "sha256-9fzal54YaocONtguOCxnP7h1LejQPQ0dKFiCzfvTjCY=";
-+    hash = "sha256-v/oLU69zqDW1o1HTlay7GDh1Kbmv1rarII2Fz5HWCqg=";
-   };
- 
-+  hardeningDisable = [ "format" ]; # -Werror=format-security
-+
-   nativeBuildInputs = [
-     cmake
-   ]
+- Stable (25.05)
+
+### Package name
+
+notesnook
+
+### Upstream version
+
+3.2.4
+
+### Nixpkgs version
+
+3.0.19
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@cig0 @j0lol
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/445077
