@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] helium: init at 0.4.6.1
-Date: Sun, 21 Sep 2025 06:26:02 +0000
-Message-ID: <444577.c3315537798@nixpkgs.nixlore.dev>
-In-Reply-To: <444577@nixpkgs.nixlore.dev>
-References: <444577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackit-cli: 0.41.0 -> 0.42.0
+Date: Sun, 21 Sep 2025 06:27:50 +0000
+Message-ID: <444825.merged.1758436070@nixpkgs.nixlore.dev>
+In-Reply-To: <444825@nixpkgs.nixlore.dev>
+References: <444825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444577#issuecomment-3315537798
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444825
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't understand what to do?
-
-this package needs at least one maintainer with commit permissions for nixos/nixpkgs, so that they can merge critical updates ASAP. you will not get such permissions after the package is merged, you'll have to request them explicitly for yourself
+Merged into master as 6916e57dfc084ef094c4d16fcbc4dba5a9a9ea24.
