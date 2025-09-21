@@ -1,17 +1,28 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparrow: bump to jdk24
-Date: Sun, 21 Sep 2025 02:51:53 +0000
-Message-ID: <436889.c3315455128@nixpkgs.nixlore.dev>
-In-Reply-To: <436889@nixpkgs.nixlore.dev>
-References: <436889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptcpdump: init at 0.37.0
+Date: Sun, 21 Sep 2025 10:31:28 +0000
+Message-ID: <437003.rc2366166534@nixpkgs.nixlore.dev>
+In-Reply-To: <437003.patch.bea5958c63ff@nixpkgs.nixlore.dev>
+References: <437003@nixpkgs.nixlore.dev> <437003.patch.bea5958c63ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436889#issuecomment-3315455128
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437003#discussion_r2366166534
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might want to consider moving to zulu, see PR #444844
+> diff --git a/pkgs/by-name/pt/ptcpdump/package.nix b/pkgs/by-name/pt/ptcpdump/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  buildGoModule,
+> +  libpcap,
+> +}:
+> +
+> +buildGoModule (final: {
+> +
 
-Related: https://github.com/NixOS/nixpkgs/issues/444846
+```suggestion
+```
