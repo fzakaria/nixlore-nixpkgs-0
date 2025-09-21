@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "lalityalamanchili" <lalityalamanchili@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: modernize
-Date: Sun, 21 Sep 2025 13:28:34 +0000
-Message-ID: <444921.merged.1758461314@nixpkgs.nixlore.dev>
-In-Reply-To: <444921@nixpkgs.nixlore.dev>
-References: <444921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] helium: init at 0.4.6.1
+Date: Sun, 21 Sep 2025 13:28:45 +0000
+Message-ID: <444577.c3315996649@nixpkgs.nixlore.dev>
+In-Reply-To: <444577@nixpkgs.nixlore.dev>
+References: <444577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444921
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444577#issuecomment-3315996649
+X-GitHub-Login: lalityalamanchili
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad2ca0443f740ca2eeb570c46ae9f505cc70396c.
+@mweinelt  Anyone I can add to the maintainers list?
