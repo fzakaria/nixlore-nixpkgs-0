@@ -1,57 +1,136 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler: remove references to xattr/xattr's issue tracker
-Date: Sun, 21 Sep 2025 20:03:15 +0000
-Message-ID: <445043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler: remove references xattr missing flag issues
+Date: Sun, 21 Sep 2025 20:03:16 +0000
+Message-ID: <445043.patch.5df909ab58e3@nixpkgs.nixlore.dev>
+In-Reply-To: <445043@nixpkgs.nixlore.dev>
+References: <445043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445043/commits/5df909ab58e34cae173daaeb7defcf050b3753d4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apple no longer ships a patched version of xattr/xattr, but instead added its own implementation in C, see bafc6ff88df03e765a35efd140e. Consequently, we can't expect them to be able to simply merge any changes Apple makes anymore.
+darwin.xattr used to be a fork of python3.pkgs.xattr.
+bafc6ff88df03e765a35efd140e switched darwin.xattr to Apple's new
+C implementation of the tool.
 
-Reducing the amount of python we need for GHC seems like a good idea in general as well.
+When I originally packaged darwin.xattr (283d622397539f196416657d),
+I linked tickets on the original tool's issue tracker suggesting to
+add support for flags added by Apple in their fork. This has since
+happened, so we could possibly switch to python3.pkgs.xattr.
 
-## Things done
+However, I think it's no longer a good idea:
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Bootstrapping-wise a C tool is considerably simpler.
+- GHC upstream tests against Apple's xattr(1) implementation in their
+  CI. Especially now, since they no longer share a direct ancestry,
+  it seems unwise to assume the tools will behave the same.
 ---
+ pkgs/top-level/haskell-packages.nix | 30 -----------------------------
+ 1 file changed, 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445043
-base-commit: 9dd4e71f8e09034e0949b818ef4676a36db2f394
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 89b54879e69b..b013eaefd123 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -90,9 +90,6 @@ in
+           # https://gitlab.haskell.org/ghc/ghc/-/issues/21914
+           bb.packages.ghc902Binary;
+         inherit (buildPackages.python3Packages) sphinx;
+-        # Need to use apple's patched xattr until
+-        # https://github.com/xattr/xattr/issues/44 and
+-        # https://github.com/xattr/xattr/issues/55 are solved.
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+@@ -100,18 +97,12 @@ in
+       ghc963 = callPackage ../development/compilers/ghc/9.6.3.nix {
+         bootPkgs = bb.packages.ghc924Binary;
+         inherit (buildPackages.python3Packages) sphinx;
+-        # Need to use apple's patched xattr until
+-        # https://github.com/xattr/xattr/issues/44 and
+-        # https://github.com/xattr/xattr/issues/55 are solved.
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+       ghc967 = callPackage ../development/compilers/ghc/9.6.7.nix {
+         bootPkgs = bb.packages.ghc924Binary;
+         inherit (buildPackages.python3Packages) sphinx;
+-        # Need to use apple's patched xattr until
+-        # https://github.com/xattr/xattr/issues/44 and
+-        # https://github.com/xattr/xattr/issues/55 are solved.
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+@@ -123,9 +114,6 @@ in
+           else
+             bb.packages.ghc963Binary;
+         inherit (buildPackages.python3Packages) sphinx;
+-        # Need to use apple's patched xattr until
+-        # https://github.com/xattr/xattr/issues/44 and
+-        # https://github.com/xattr/xattr/issues/55 are solved.
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+@@ -142,9 +130,6 @@ in
+           else
+             bb.packages.ghc963Binary;
+         inherit (buildPackages.python3Packages) sphinx;
+-        # Need to use apple's patched xattr until
+-        # https://github.com/xattr/xattr/issues/44 and
+-        # https://github.com/xattr/xattr/issues/55 are solved.
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+@@ -160,9 +145,6 @@ in
+           else
+             bb.packages.ghc963Binary;
+         inherit (buildPackages.python3Packages) sphinx;
+-        # Need to use apple's patched xattr until
+-        # https://github.com/xattr/xattr/issues/44 and
+-        # https://github.com/xattr/xattr/issues/55 are solved.
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+@@ -178,9 +160,6 @@ in
+           else
+             bb.packages.ghc963Binary;
+         inherit (buildPackages.python3Packages) sphinx;
+-        # Need to use apple's patched xattr until
+-        # https://github.com/xattr/xattr/issues/44 and
+-        # https://github.com/xattr/xattr/issues/55 are solved.
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         # 2023-01-15: Support range >= 11 && < 16
+         buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
+@@ -192,9 +171,6 @@ in
+           # No suitable bindist packaged yet
+           bb.packages.ghc9103;
+         inherit (buildPackages.python3Packages) sphinx;
+-        # Need to use apple's patched xattr until
+-        # https://github.com/xattr/xattr/issues/44 and
+-        # https://github.com/xattr/xattr/issues/55 are solved.
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+@@ -203,9 +179,6 @@ in
+           # No suitable bindist packaged yet
+           bb.packages.ghc9103;
+         inherit (buildPackages.python3Packages) sphinx;
+-        # Need to use apple's patched xattr until
+-        # https://github.com/xattr/xattr/issues/44 and
+-        # https://github.com/xattr/xattr/issues/55 are solved.
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+@@ -213,9 +186,6 @@ in
+       ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
+         bootPkgs = bb.packages.ghc984Binary;
+         inherit (buildPackages.python3Packages) sphinx;
+-        # Need to use apple's patched xattr until
+-        # https://github.com/xattr/xattr/issues/44 and
+-        # https://github.com/xattr/xattr/issues/55 are solved.
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
