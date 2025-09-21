@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.98 -> 1.99
-Date: Sun, 21 Sep 2025 15:05:50 +0000
-Message-ID: <444157.r3250057235@nixpkgs.nixlore.dev>
-In-Reply-To: <444157@nixpkgs.nixlore.dev>
-References: <444157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.glfw: 2.9.0 -> 2.10.0
+Date: Sun, 21 Sep 2025 15:06:41 +0000
+Message-ID: <444155.r3250057548@nixpkgs.nixlore.dev>
+In-Reply-To: <444155@nixpkgs.nixlore.dev>
+References: <444155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444157#pullrequestreview-3250057235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444155#pullrequestreview-3250057548
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
