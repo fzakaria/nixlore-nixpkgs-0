@@ -1,36 +1,55 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/26] lib3mf: replace-warn -> replace-fail
-Date: Sun, 21 Sep 2025 21:59:44 +0000
-Message-ID: <445078.patch.a405bcdd1a82@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/26] tinygltf: init at 2.9.6
+Date: Sun, 21 Sep 2025 21:59:45 +0000
+Message-ID: <445078.patch.dfe018a51c1e@nixpkgs.nixlore.dev>
 In-Reply-To: <445078@nixpkgs.nixlore.dev>
 References: <445078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445078/commits/a405bcdd1a827d1a598c54c7fc9654ccf323696a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445078/commits/dfe018a51c1e3a081ae5d43a032e8fe8fec6b272
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <7258858+SuperSandro2000@users.noreply.github.com>
 ---
- pkgs/by-name/li/lib3mf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ti/tinygltf/package.nix | 30 ++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tinygltf/package.nix
 
-diff --git a/pkgs/by-name/li/lib3mf/package.nix b/pkgs/by-name/li/lib3mf/package.nix
-index 2b29e533a5b5..78bd87350071 100644
---- a/pkgs/by-name/li/lib3mf/package.nix
-+++ b/pkgs/by-name/li/lib3mf/package.nix
-@@ -95,9 +95,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # functions are no longer in openssl, remove them from test cleanup function
-     substituteInPlace Tests/CPP_Bindings/Source/UnitTest_EncryptionUtils.cpp \
--      --replace-warn "RAND_cleanup();" "" \
--      --replace-warn "EVP_cleanup();" "" \
--      --replace-warn "CRYPTO_cleanup_all_ex_data();" ""
-+      --replace-fail "RAND_cleanup();" "" \
-+      --replace-fail "EVP_cleanup();" "" \
-+      --replace-fail "CRYPTO_cleanup_all_ex_data();" ""
- 
-     # Fix CMake export
-     substituteInPlace cmake/lib3mfConfig.cmake \
+diff --git a/pkgs/by-name/ti/tinygltf/package.nix b/pkgs/by-name/ti/tinygltf/package.nix
+new file mode 100644
+index 000000000000..564114244456
+--- /dev/null
++++ b/pkgs/by-name/ti/tinygltf/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tinygltf";
++  version = "2.9.6";
++
++  src = fetchFromGitHub {
++    owner = "syoyo";
++    repo = "tinygltf";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3dBxfdXeTbzeQAXaBXFaflLgXYeuOfESdq6V3+0iCXY=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  meta = {
++    description = "Header only C++11 tiny glTF 2.0 library";
++    homepage = "https://github.com/syoyo/tinygltf";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nim65s ];
++    platforms = lib.platforms.unix;
++  };
++})
