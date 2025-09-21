@@ -1,56 +1,86 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geos: drop version 3.9
-Date: Sun, 21 Sep 2025 15:21:04 +0000
-Message-ID: <444993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geos 3.9: drop it
+Date: Sun, 21 Sep 2025 15:21:05 +0000
+Message-ID: <444993.patch.9a9ff611c4ce@nixpkgs.nixlore.dev>
+In-Reply-To: <444993@nixpkgs.nixlore.dev>
+References: <444993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444993/commits/9a9ff611c4ceba3833929dd209d3b78c16cec777
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-We have kept geos 3.9 for other packages, but it seems no one is using it any more, so dropping it.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/geos/3.9.nix | 34 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/libraries/geos/3.9.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444993
-base-commit: 4dce2ab5195023ee223ac4634595d0ae651a5622
+diff --git a/pkgs/development/libraries/geos/3.9.nix b/pkgs/development/libraries/geos/3.9.nix
+deleted file mode 100644
+index 70cfa917993b..000000000000
+--- a/pkgs/development/libraries/geos/3.9.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  cmake,
+-  testers,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "geos";
+-  version = "3.9.5";
+-
+-  src = fetchurl {
+-    url = "https://download.osgeo.org/geos/geos-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-xsmu36iGT7RLp4kRQIRCOCv9BpDPLUCRrjgFyGN4kDY=";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  enableParallelBuilding = true;
+-
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-
+-  meta = with lib; {
+-    description = "C++ port of the Java Topology Suite (JTS)";
+-    mainProgram = "geos-config";
+-    homepage = "https://trac.osgeo.org/geos";
+-    license = licenses.lgpl21Only;
+-    pkgConfigModules = [ "geos" ];
+-    maintainers = with lib.maintainers; [
+-      willcohen
+-    ];
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a30a122bbfa3..3983c112f00e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -989,6 +989,7 @@ mapAliases {
+   gdmd = throw "gdmd has been removed from Nixpkgs, as it depends on GDC which was removed"; # Added 2025-08-08
+   gdome2 = throw "'gdome2' has been removed from nixpkgs, as it is umaintained and obsolete"; # Added 2024-12-29
+   geocode-glib = throw "'geocode-glib' has been removed, as it was unused and used outdated libraries"; # Added 2025-04-16
++  geos_3_9 = throw "geos_3_9 has been removed from nixpkgs. Please use a more recent 'geos' instead."; # Added 2025-09-21
+   geos_3_11 = throw "geos_3_11 has been removed from nixpkgs. Please use a more recent 'geos' instead."; # Added 2024-11-29
+   gfbgraph = throw "'gfbgraph' has been removed as it was archived upstream and unused in nixpkgs"; # Added 2025-04-20
+   gfortran48 = throw "'gfortran48' has been removed from nixpkgs"; # Added 2024-09-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0009535f6e20..196e75750e22 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7528,8 +7528,6 @@ with pkgs;
+ 
+   geos = callPackage ../development/libraries/geos { };
+ 
+-  geos_3_9 = callPackage ../development/libraries/geos/3.9.nix { };
+-
+   gettext = callPackage ../development/libraries/gettext { };
+ 
+   gdalMinimal = gdal.override {
