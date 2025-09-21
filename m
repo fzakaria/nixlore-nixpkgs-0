@@ -1,55 +1,116 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "youmu-ze-goast3" <youmu-ze-goast3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.nocasedict: fetch src from GitHub
-Date: Sun, 21 Sep 2025 09:52:04 +0000
-Message-ID: <444922.patch.33dde7063168@nixpkgs.nixlore.dev>
-In-Reply-To: <444922@nixpkgs.nixlore.dev>
-References: <444922@nixpkgs.nixlore.dev>
+Subject: nixos/rutorrent: rutorrent rpc freezes
+Date: Sun, 21 Sep 2025 09:53:09 +0000
+Message-ID: <444923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444922/commits/33dde706316889c430952306b06cd3598e057415
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444923
+X-GitHub-Login: youmu-ze-goast3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nocasedict/default.nix            | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Hey I use this module like described at https://github.com/NixOS/nixpkgs/pull/216713 here:
 
-diff --git a/pkgs/development/python-modules/nocasedict/default.nix b/pkgs/development/python-modules/nocasedict/default.nix
-index 29f623b6da7d..795cccae5539 100644
---- a/pkgs/development/python-modules/nocasedict/default.nix
-+++ b/pkgs/development/python-modules/nocasedict/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   pytestCheckHook,
-   setuptools,
-   setuptools-scm,
-@@ -12,9 +12,11 @@ buildPythonPackage rec {
-   version = "2.1.0";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-tWPVhRy7DgsQ+7YYm6h+BhLSLlpvOgBKRXOrWziqqn0=";
-+  src = fetchFromGitHub {
-+    owner = "pywbem";
-+    repo = "nocasedict";
-+    tag = version;
-+    hash = "sha256-6n0id4WBdrD+rYX9tFuynA6bV1n1LjVy5dj/TgXNkPw=";
-   };
- 
-   build-system = [
-@@ -29,7 +31,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Case-insensitive ordered dictionary for Python";
-     homepage = "https://github.com/pywbem/nocasedict";
--    changelog = "https://github.com/pywbem/nocasedict/blob/${version}/docs/changes.rst";
-+    changelog = "https://github.com/pywbem/nocasedict/blob/${src.tag}/docs/changes.rst";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = [ ];
-   };
+#a> I've tried this branch. What's a minimal configuration for making the webui work?
+>
+> ```nix
+> services.rutorrent.enable = true;
+> services.rtorrent.enable = true;
+> ```
+>
+> Don't seem to cut it, no http server seems to be listening
+```nix
+
+{pkgs,...}: {
+  services.rtorrent = {
+    openFirewall = true;
+    enable = true;
+    port = 5000;
+    # TODO my pkgs.rtorrent crashes due to bad addresses/pointers being used trough/because of/from/... libcrypto or sth dunno there is an issue on github
+    # (maybe this is fixed already)
+     package = pkgs.jesec-rtorrent;
+  };
+  
+  services = {
+    nginx = {
+      enable = true;
+      virtualHosts."127.0.0.1" = {
+        enableACME = false;
+        addSSL = false;
+      };
+    };
+    rutorrent = {
+      enable = true;
+      hostName = "127.0.0.1";
+      nginx = {
+        enable =  true;
+      };
+      # they shouldn't be required with the default config but its pretty neat stuff that comes for free
+      # basically as its part of the repo already
+      plugins = [
+        "httprpc"
+        "data" # adds an http download optoion to the files tab 
+        "diskspace"  #well shows diskspace
+        "edit" # allows you to edit trackers of a torrent
+        "erasedata"  # allows deleting a torrent AND erasing data
+        "theme" #allows custom themes
+        "trafic" #traffic stats (yes its spelled like this)
+        "seedingtime" #see 
+        "create"  #make torrents
+        "rss" #can use feeds
+        "throttle" #set speed limitations for torrents
+        #"cookies" #if sb needs to auth to tracker with cookies
+        #"retrackers" automatically adds our trackers tofiles
+        "scheduler" #allows to set speed/ul/dl limitations based on daytime/time frames
+        #"autotools" #do shit on lets say completed dl
+        "datadir" #so you can change it
+        "geoip" #so you can see nice lil country flags
+        "tracklabels" # make a label for eachtracker
+        "ratio" #ratio limits
+        #"unpack" # so you can unrar/unzip downloaded shit
+        "extsearch" # internal search function to many public/private trackers
+        #"loginmgr" # for sites when cookies fail to use rss/pluginextsearch
+        #"rssurlrewrite" # rewrite http links for rss feeds with regular expressions
+        #"feeds"
+        "mediainfo"
+        #"history"
+        "screenshots"
+        "spectrogram" #show the spectogram of torrent files
+        "_task" # dependency for some of the plugins
+        "uploadeta" #shows ETA
+        "bulk_magnet" #pulk operations with magnets
+  
+        "check_port" #check if were connectable
+        "filedrop" #drop files into it (multiple)
+        "source" #download torrent file from ui back to client
+        "_getdir" #comfortable host fs navitator bar
+      ];
+    };
+  };
+}
+```
+seems to work for me
+
+![image](https://github.com/NixOS/nixpkgs/assets/125610892/92b4266c-fa2e-464b-94ef-479849ffd51d)
+
+_Originally posted by @bolives-hax in https://github.com/NixOS/nixpkgs/issues/216713#issuecomment-1939779514_
+
+. It sort of work but every once in a while rutorrent become unresponsive. This can be during loading screen :
+
+https://github.com/user-attachments/assets/6323118a-cd66-4101-ad7a-3adf4422fadc
+
+upon accessing the nginx OR it can be when it was already loaded succesfully and working for a while but then saying request time out in webui:
+
+https://github.com/user-attachments/assets/0a44a8dc-2e4e-4a61-b249-4f25fa300119
+
+until it work again 90 second later.
+
+When I check logs of nginx i see sth like this
+```
+Sep 12 03:41:33 nixos nginx[PID]: 2025/09/12 03:41:33 [error] ...#....: *.... upstream timed out (110: Connection timed out) while reading response header from upstream, client: $MY_IP, $MORE_DOX, upstream: fastcgi://unix:/run/phpfpm/rutorrent.sock
+```
+in `systemctl status nginx.service`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/444923
