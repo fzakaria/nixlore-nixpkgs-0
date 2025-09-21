@@ -1,15 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 140.0.7339.127 -> 140.0.7339.185
-Date: Sat, 20 Sep 2025 22:01:42 +0000
-Message-ID: <443869.c3315287196@nixpkgs.nixlore.dev>
-In-Reply-To: <443869@nixpkgs.nixlore.dev>
-References: <443869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.8.1 -> 1.9.2
+Date: Sun, 21 Sep 2025 00:15:26 +0000
+Message-ID: <443695.c3315385305@nixpkgs.nixlore.dev>
+In-Reply-To: <443695@nixpkgs.nixlore.dev>
+References: <443695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443869#issuecomment-3315287196
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443695#issuecomment-3315385305
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect it's the upstream https://github.com/chromium/chromium/commit/ae6950f6fb2ee87e3a04b47f7da2dc0e8f078dcb change. Not the first program that breaks on dmabuf tranche formats on my card. I'll do a bit of experimenting with local reverts and file upstream bug.
+After further testing and building the package locally on my Macs with the sandbox enabled, I can confirm it builds successfully when using the following expression:
+`doCheck = !stdenv.isDarwin;`
+
+I've also tested the core functionality, including backup and restore to S3, and it works as expected without any issues.
+
+This confirms that the problem is specifically related to the test environment under the Darwin sandbox. I'm open to suggestions from the community on how to properly fix this `panic: open /etc/protocols: operation not permitted` error. Any help or pointers would be greatly appreciated.
+
+`__darwinAllowLocalNetworking = true;` did not work.
