@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.githubkit: 0.13.0 -> 0.13.2
-Date: Sun, 21 Sep 2025 13:17:29 +0000
-Message-ID: <444952.c3315990777@nixpkgs.nixlore.dev>
-In-Reply-To: <444952@nixpkgs.nixlore.dev>
-References: <444952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pysmb: 1.2.11 -> 1.2.13
+Date: Sun, 21 Sep 2025 13:18:20 +0000
+Message-ID: <444953.c3315991207@nixpkgs.nixlore.dev>
+In-Reply-To: <444953@nixpkgs.nixlore.dev>
+References: <444953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444952#issuecomment-3315990777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444953#issuecomment-3315991207
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 444952`
-Commit: `6542e2993189c87a8ed5ebe7364491481e2ee5d2`
+Command: `nixpkgs-review pr 444953`
+Commit: `8f731a5b8e490142c4fdac27234f560b61ce2107`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 10 packages built:
 
-- python312Packages.githubkit
-- python312Packages.githubkit.dist
-- python313Packages.githubkit
-- python313Packages.githubkit.dist
+- home-assistant-component-tests.airvisual
+- home-assistant-component-tests.airvisual_pro
+- python312Packages.pyairvisual
+- python312Packages.pyairvisual.dist
+- python312Packages.pysmb
+- python312Packages.pysmb.dist
+- python313Packages.pyairvisual
+- python313Packages.pyairvisual.dist
+- python313Packages.pysmb
+- python313Packages.pysmb.dist
