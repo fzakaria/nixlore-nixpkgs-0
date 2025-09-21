@@ -1,31 +1,15 @@
-From: "Sapphire" <imsapphire0@gmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alcom: fix meta.mainProgram
-Date: Sun, 21 Sep 2025 08:06:58 +0000
-Message-ID: <444895.patch.110a05c388ea@nixpkgs.nixlore.dev>
-In-Reply-To: <444895@nixpkgs.nixlore.dev>
-References: <444895@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Sun, 21 Sep 2025 08:07:22 +0000
+Message-ID: <444721.c3315684752@nixpkgs.nixlore.dev>
+In-Reply-To: <444721@nixpkgs.nixlore.dev>
+References: <444721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444895/commits/110a05c388ea310b88d40d31884129dee87e2c38
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3315684752
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 530b79aa41318d78645ed9e7b4cbb796f9928a21)
----
- pkgs/by-name/al/alcom/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
-index d704d50058e1..2552d83ff769 100644
---- a/pkgs/by-name/al/alcom/package.nix
-+++ b/pkgs/by-name/al/alcom/package.nix
-@@ -71,6 +71,6 @@ rustPackages_1_88.rustPlatform.buildRustPackage {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ Scrumplex ];
-     broken = stdenv.hostPlatform.isDarwin;
--    mainProgram = "alcom";
-+    mainProgram = "ALCOM";
-   };
- }
+@NixOS/hyprland: Hyprland v0.51.0 was released 2 weeks ago and since has been on unstable. No blockers yet unless @fufexan wants to add anything else.
