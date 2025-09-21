@@ -1,15 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-groq: 0.3.7 -> 0.3.8
-Date: Sun, 21 Sep 2025 13:12:24 +0000
-Message-ID: <444187.merged.1758460344@nixpkgs.nixlore.dev>
-In-Reply-To: <444187@nixpkgs.nixlore.dev>
-References: <444187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchurl: reuse lib.normalizeHashes
+Date: Sun, 21 Sep 2025 13:15:41 +0000
+Message-ID: <444328.rc2366226230@nixpkgs.nixlore.dev>
+In-Reply-To: <444328.patch.1044c4d9024e@nixpkgs.nixlore.dev>
+References: <444328@nixpkgs.nixlore.dev> <444328.patch.1044c4d9024e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444187
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444328#discussion_r2366226230
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d6a49fe2a7bfed898d6de6150ad75a4030a740b.
+> diff --git a/lib/fetchers.nix b/lib/fetchers.nix
+> @@ -112,16 +118,19 @@ rec {
+>        args
+>      else
+>        let
+> +        hashTypes_ = unique ([ "hash" ] ++ hashTypes);
+
+[nit] I'd find `hashTypes'` more idiomatic — it's basically what the `'` character in identifiers is there for.
