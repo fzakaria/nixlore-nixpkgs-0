@@ -1,17 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dbt-adapters: 1.16.6 -> 1.16.7
-Date: Sun, 21 Sep 2025 14:49:53 +0000
-Message-ID: <443912.r3250052148@nixpkgs.nixlore.dev>
-In-Reply-To: <443912@nixpkgs.nixlore.dev>
-References: <443912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] octoprint: 1.11.2 -> 1.11.3
+Date: Sun, 21 Sep 2025 15:23:46 +0000
+Message-ID: <443843.c3316064555@nixpkgs.nixlore.dev>
+In-Reply-To: <443843@nixpkgs.nixlore.dev>
+References: <443843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443912#pullrequestreview-3250052148
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443843#issuecomment-3316064555
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443843`
+Commit: `24f5a18648c9ed728991bcf49b6800f92124e25c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- octoprint
+- octoprint.dist
