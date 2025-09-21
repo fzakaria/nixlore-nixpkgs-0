@@ -1,38 +1,38 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/27] rocmPackages.hipfft: remove unneeded git dependency
-Date: Sun, 21 Sep 2025 05:21:40 +0000
-Message-ID: <444860.patch.48ed59bf1548@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/27] rocmPackages.rocdbgapi: remove unneeded git dependency
+Date: Sun, 21 Sep 2025 05:21:41 +0000
+Message-ID: <444860.patch.61e4694381c6@nixpkgs.nixlore.dev>
 In-Reply-To: <444860@nixpkgs.nixlore.dev>
 References: <444860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444860/commits/48ed59bf15482ad39e014ef7ea43df8d37716a44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444860/commits/61e4694381c60133585abc0f77c623c1133c2137
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/6/hipfft/default.nix | 2 --
+ pkgs/development/rocm-modules/6/rocdbgapi/default.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/6/hipfft/default.nix b/pkgs/development/rocm-modules/6/hipfft/default.nix
-index 1002b0b3d16f..bd4c2505eb6c 100644
---- a/pkgs/development/rocm-modules/6/hipfft/default.nix
-+++ b/pkgs/development/rocm-modules/6/hipfft/default.nix
-@@ -6,7 +6,6 @@
+diff --git a/pkgs/development/rocm-modules/6/rocdbgapi/default.nix b/pkgs/development/rocm-modules/6/rocdbgapi/default.nix
+index 0140218222a7..b3203f03d4c3 100644
+--- a/pkgs/development/rocm-modules/6/rocdbgapi/default.nix
++++ b/pkgs/development/rocm-modules/6/rocdbgapi/default.nix
+@@ -5,7 +5,6 @@
+   rocmUpdateScript,
    cmake,
    rocm-cmake,
-   clr,
 -  git,
-   rocfft,
-   gtest,
-   boost,
-@@ -47,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
+   rocm-comgr,
+   rocm-runtime,
+   hwdata,
+@@ -82,7 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
    nativeBuildInputs = [
-     clr
--    git
      cmake
      rocm-cmake
-   ];
+-    git
+   ]
+   ++ lib.optionals buildDocs [
+     writableTmpDirAsHomeHook
