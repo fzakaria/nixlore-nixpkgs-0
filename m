@@ -1,56 +1,81 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/27] rocmPackages.ck4inductor: don't depend on rocm-merged-llvm
-Date: Sun, 21 Sep 2025 05:21:51 +0000
-Message-ID: <444860.patch.766dabeb3845@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/27] rocmPackages.hipify: don't depend on rocm-merged-llvm
+Date: Sun, 21 Sep 2025 05:21:52 +0000
+Message-ID: <444860.patch.ded510a11145@nixpkgs.nixlore.dev>
 In-Reply-To: <444860@nixpkgs.nixlore.dev>
 References: <444860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444860/commits/766dabeb38450d1c01c1f0b3035f384638c84883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444860/commits/ded510a1114526d5c2afd4f0837cf91b51ba1b89
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rocm-modules/6/composable_kernel/ck4inductor.nix          | 4 ++--
- pkgs/development/rocm-modules/6/default.nix                   | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/6/default.nix    |  4 ----
+ .../rocm-modules/6/hipify/default.nix          | 18 +++++++++++-------
+ 2 files changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix b/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
-index c60552c490a2..5f839677bca0 100644
---- a/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
-+++ b/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
-@@ -3,9 +3,9 @@
-   python,
-   composable_kernel,
-   lib,
-+  rocm-toolchain,
-   setuptools,
-   setuptools-scm,
--  rocm-merged-llvm,
- }:
- buildPythonPackage {
-   pyproject = true;
-@@ -25,7 +25,7 @@ buildPythonPackage {
-   propagatedBuildInputs = [
-     # At runtime will fail to compile anything with ck4inductor without this
-     # can't easily use in checks phase because most of the compiler machinery is in torch
--    rocm-merged-llvm
-+    rocm-toolchain
-   ];
-   checkPhase = ''
-     if [ ! -d "$out/${python.sitePackages}/ck4inductor" ]; then
 diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
-index 4bacc45b30ee..418f608b5707 100644
+index 418f608b5707..7a7450f9f633 100644
 --- a/pkgs/development/rocm-modules/6/default.nix
 +++ b/pkgs/development/rocm-modules/6/default.nix
-@@ -177,7 +177,7 @@ let
+@@ -89,10 +89,6 @@ let
  
-       ck4inductor = pyPackages.callPackage ./composable_kernel/ck4inductor.nix {
-         inherit (self) composable_kernel;
--        inherit (llvm) rocm-merged-llvm;
-+        inherit (llvm) rocmcxx;
+       hipify = self.callPackage ./hipify {
+         stdenv = origStdenv;
+-        inherit (llvm)
+-          clang
+-          rocm-merged-llvm
+-          ;
        };
  
-       half = self.callPackage ./half { };
+       # hsakmt was merged into rocm-runtime
+diff --git a/pkgs/development/rocm-modules/6/hipify/default.nix b/pkgs/development/rocm-modules/6/hipify/default.nix
+index 1fe6e969a776..8d77fed0cf2e 100644
+--- a/pkgs/development/rocm-modules/6/hipify/default.nix
++++ b/pkgs/development/rocm-modules/6/hipify/default.nix
+@@ -4,9 +4,7 @@
+   fetchFromGitHub,
+   rocmUpdateScript,
+   cmake,
+-  clang,
+-  libxml2,
+-  rocm-merged-llvm,
++  llvm,
+   zlib,
+   zstd,
+   perl,
+@@ -23,21 +21,27 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-uj25WmGCpwouS1yzW9Oil5Vyrbyj5yRITvWF9WaGozM=";
+   };
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
++    perl
++    llvm.rocm-toolchain
+   ];
+ 
+   buildInputs = [
+-    libxml2
+-    rocm-merged-llvm
++    llvm.llvm
++    llvm.clang-unwrapped
++    perl
+     zlib
+     zstd
+-    perl
+   ];
+ 
++  env.CXXFLAGS = "-I${lib.getInclude llvm.llvm}/include -I${lib.getInclude llvm.clang-unwrapped}/include";
++
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+-      --replace "\''${LLVM_TOOLS_BINARY_DIR}/clang" "${clang}/bin/clang"
++      --replace-fail "\''${LLVM_TOOLS_BINARY_DIR}/clang" "${llvm.rocm-toolchain}/bin/clang"
+     chmod +x bin/*
+   '';
+ 
