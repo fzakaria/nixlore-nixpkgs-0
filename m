@@ -1,27 +1,33 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
-Date: Sun, 21 Sep 2025 18:14:40 +0000
-Message-ID: <444257.rc2366334515@nixpkgs.nixlore.dev>
-In-Reply-To: <444257.rc2365697245@nixpkgs.nixlore.dev>
-References: <444257@nixpkgs.nixlore.dev> <444257.rc2365697245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/by-name/README: explicitly suggest version specific override interfaces
+Date: Sun, 21 Sep 2025 18:22:19 +0000
+Message-ID: <444420.rc2366337094@nixpkgs.nixlore.dev>
+In-Reply-To: <444420.rc2366309669@nixpkgs.nixlore.dev>
+References: <444420@nixpkgs.nixlore.dev> <444420.rc2366309669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#discussion_r2366334515
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420#discussion_r2366337094
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/coq/with-packages.nix b/pkgs/applications/science/logic/coq/with-packages.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
+> @@ -62,16 +62,12 @@ The above expression is called using these arguments by default:
 > [...]
-> +
-> +  coqPath = lib.makeSearchPath "user-contrib" (
-> +    map (x: "${x}/lib/coq/${coq.coq-version}") allPackages
-> +  );
-> +
-> +  ocamlPath = lib.makeSearchPath "site-lib" (
-> +    map (x: "${x}/lib/ocaml/${coq.ocaml.version}") ([ coq.ocamlPackages.findlib ] ++ allPackages)
-> +  );
+>  
+> -```nix
+> -{
+> -  libfoo = callPackage ../by-name/so/some-package/package.nix { libbar = libbar_2; };
+> -}
+> -```
+> +This approach also has the benefit that, if the expectation of the package changes to require a different version of `libbar`, a downstream user with an override of this argument will receive an error.
+> +This is comparable to a merge conflict in git: It's much better to be forced to explicitly address the conflict instead of silently keeping the override - which might lead to a different problem that is likely much harder to debug.
 
-Done
+> So if you're unhappy with that, don't use logseq IMO.
+
+Indeed, I no longer do
+
+> I also don't think it's that hard to change one line of code
+
+One line, perhaps. That's why I'm uncomfortable advertising this approach as "preferable"
