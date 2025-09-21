@@ -1,28 +1,51 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uradvd: 0-unstable-2025-08-16 -> r26-1e64364d
-Date: Sun, 21 Sep 2025 10:25:11 +0000
-Message-ID: <443901.rc2366164439@nixpkgs.nixlore.dev>
-In-Reply-To: <443901.rc2365546463@nixpkgs.nixlore.dev>
-References: <443901@nixpkgs.nixlore.dev> <443901.rc2365546463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go 0.17.12 -> 0.18.3
+Date: Sun, 21 Sep 2025 11:55:56 +0000
+Message-ID: <443752.c3315947141@nixpkgs.nixlore.dev>
+In-Reply-To: <443752@nixpkgs.nixlore.dev>
+References: <443752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443901#discussion_r2366164439
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443752#issuecomment-3315947141
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
-> @@ -23,6 +31,12 @@ stdenv.mkDerivation {
->      runHook postInstall
->    '';
->  
-> +  passthru.tests.version = testers.testVersion {
-> +    package = uradvd;
-> +    command = "uradvd --version";
-> +    version = "uradvd ${finalAttrs.version}";
-> +  };
+## `nixpkgs-review` result
 
-done in 1a5ffd7a5521c3a6e4269caf285748523976a7ff
-I feel like this might be less strict than before?
-the versionCheckHook appears to just check for `contains`, so omitting characters from the version does not fail the build now.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 443752`
+Commit: [`056b3f48f10b90efc8299c93cf75e45b97d4f7ef`](https://github.com/NixOS/nixpkgs/commit/056b3f48f10b90efc8299c93cf75e45b97d4f7ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/056b3f48f10b90efc8299c93cf75e45b97d4f7ef..pull/443752/head))
+Merge: [`585a533416aa6701482b4d0a3934d77f3be5a075`](https://github.com/NixOS/nixpkgs/commit/585a533416aa6701482b4d0a3934d77f3be5a075)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/17893121797
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vacuum-go
