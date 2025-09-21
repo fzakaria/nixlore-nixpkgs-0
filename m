@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pychess: 1.0.5 -> 1.0.6
-Date: Sun, 21 Sep 2025 17:14:43 +0000
-Message-ID: <442646.merged.1758474883@nixpkgs.nixlore.dev>
-In-Reply-To: <442646@nixpkgs.nixlore.dev>
-References: <442646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] switch-to-configuration-ng: wait for `NameOwnerChanged` after systemd `Reexecute`
+Date: Sun, 21 Sep 2025 18:25:42 +0000
+Message-ID: <442756.r3250114437@nixpkgs.nixlore.dev>
+In-Reply-To: <442756@nixpkgs.nixlore.dev>
+References: <442756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442646
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442756#pullrequestreview-3250114437
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66c5dbf7f5ffade00549562e2461b2e81edc531f.
+Approved.
+
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
