@@ -1,56 +1,42 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "Benoit de Chezelles" <benoit.dechezelles@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xremap: 0.11.0 -> 0.13.0
-Date: Sun, 21 Sep 2025 15:54:55 +0000
-Message-ID: <445003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xremap: 0.11.0 -> 0.13.0
+Date: Sun, 21 Sep 2025 15:54:56 +0000
+Message-ID: <445003.patch.def97afd9e4f@nixpkgs.nixlore.dev>
+In-Reply-To: <445003@nixpkgs.nixlore.dev>
+References: <445003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445003/commits/def97afd9e4fb0e730d1af796fabf0635f5abd82
 X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating xremap, a key remapper for X11/Wayland
-https://github.com/xremap/xremap/blob/master/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xr/xremap/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445003
-base-commit: 974dc3afa193b85c1ffb5717e3c6bba5bfa83578
+diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
+index 1f4ebe8fac54..49a13676fba6 100644
+--- a/pkgs/by-name/xr/xremap/package.nix
++++ b/pkgs/by-name/xr/xremap/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ let
+   pname = "xremap";
+-  version = "0.11.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xremap";
+     repo = "xremap";
+     tag = "v${version}";
+-    hash = "sha256-Uzs1Pao/CV0pQd8AAk8FXD2v0O/wlFvmZkbHlqYCOEQ=";
++    hash = "sha256-h2vufEy4/Z3rSZFxXMDpqAkl16duSqwwmcUmVZ2owFo=";
+   };
+ 
+-  cargoHash = "sha256-F1ao5YJv9UiU53Hg3UunE2gZc6iiB95zmCWjiHSkmHk=";
++  cargoHash = "sha256-AH3K7xmDxoit6i4/KWfyyL7rQS0nRkXuwuwmkfdojpU=";
+ 
+   buildXremap =
+     {
