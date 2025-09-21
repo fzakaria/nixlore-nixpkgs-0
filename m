@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazyssh: 0.2.0 -> 0.2.1
-Date: Sun, 21 Sep 2025 03:20:44 +0000
-Message-ID: <444849.patch.9073dbe49a9f@nixpkgs.nixlore.dev>
-In-Reply-To: <444849@nixpkgs.nixlore.dev>
-References: <444849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shutter: drop
+Date: Sun, 21 Sep 2025 03:22:15 +0000
+Message-ID: <444850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444849/commits/9073dbe49a9fad455ae4cd14d3e561348d130f53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444850
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazyssh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Has been broken on nixpkgs since 2023.
 
-diff --git a/pkgs/by-name/la/lazyssh/package.nix b/pkgs/by-name/la/lazyssh/package.nix
-index d4ad0f548efc..f27a88834072 100644
---- a/pkgs/by-name/la/lazyssh/package.nix
-+++ b/pkgs/by-name/la/lazyssh/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lazyssh";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "Adembc";
-     repo = "lazyssh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0R/H+HaJ13dQhLbFgLAvv4MhXADT3UqWeyTgegKjFxM=";
-+    hash = "sha256-g+arg/fB8YUmMtgVv5dmaYvj0uI1OeFngrHJAcKJkLU=";
-   };
- 
--  vendorHash = "sha256-/RgjcAy2H9sWMWDA3QxMkT4LkzxvZqOZzKeR9u9bsH0=";
-+  vendorHash = "sha256-OMlpqe7FJDqgppxt4t8lJ1KnXICOh6MXVXoKkYJ74Ks=";
- 
-   ldflags = [
-     "-X=main.version=${finalAttrs.version}"
+Closes: #221095
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [X] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444850
+base-commit: e8fd2a575e2871d7e9e54cce162c571a1ab73909
