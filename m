@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sonarsource.sonarlint-vscode: 4.27.0 -> 4.30.0
-Date: Sat, 20 Sep 2025 16:21:18 +0000
-Message-ID: <431452.merged.1758385278@nixpkgs.nixlore.dev>
-In-Reply-To: <431452@nixpkgs.nixlore.dev>
-References: <431452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
+Date: Sun, 21 Sep 2025 05:43:17 +0000
+Message-ID: <431371.rc2365959197@nixpkgs.nixlore.dev>
+In-Reply-To: <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev> <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431452
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2365959197
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb28cc699af0cb43b1020617c64bf4453a246412.
+> diff --git a/pkgs/by-name/di/dingtalk/package.nix b/pkgs/by-name/di/dingtalk/package.nix
+> @@ -0,0 +1,277 @@
+> [...]
+> +          xorg.xcbutilrenderutil
+> +          xorg.xcbutilwm
+> +        ]
+> +      }
+> +  '';
+> +
+> +  meta = {
+> +    description = "An enterprise-level communication platform developed by Alibaba";
+
+```suggestion
+    description = "Enterprise-level communication platform developed by Alibaba";
+```
