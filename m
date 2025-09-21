@@ -1,13 +1,13 @@
-From: "felissedano" <felissedano@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jetuml: init at 3.9
-Date: Sun, 21 Sep 2025 23:23:38 +0000
-Message-ID: <445085.rc2366438408@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 23:27:27 +0000
+Message-ID: <445085.rc2366439923@nixpkgs.nixlore.dev>
 In-Reply-To: <445085.rc2366423252@nixpkgs.nixlore.dev>
 References: <445085@nixpkgs.nixlore.dev> <445085.rc2366423252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445085#discussion_r2366438408
-X-GitHub-Login: felissedano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445085#discussion_r2366439923
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenvNoCC.mkDerivation rec {
 > +
 
-I did not quite understand the things to change here, is it possible to explain a bit more? Thanks
+Remove unnecessary blank lines.
