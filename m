@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynng: 0.8.1-unstable-2025-05-14 -> 0.9.0
-Date: Sat, 20 Sep 2025 21:26:43 +0000
-Message-ID: <438657.r3249287854@nixpkgs.nixlore.dev>
-In-Reply-To: <438657@nixpkgs.nixlore.dev>
-References: <438657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] penelope: 0.12.4-unstable-2024-10-21 -> 0.14.8
+Date: Sun, 21 Sep 2025 12:37:37 +0000
+Message-ID: <438734.closed.1758458257@nixpkgs.nixlore.dev>
+In-Reply-To: <438734@nixpkgs.nixlore.dev>
+References: <438734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438657#pullrequestreview-3249287854
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438734
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Not a valid update: rev does not correspond to the tag 0.8.1.
+Closed without merging.
