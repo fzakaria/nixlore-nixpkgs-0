@@ -1,15 +1,31 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elasticsearch8: 8.19.0 -> 8.19.1
-Date: Sun, 21 Sep 2025 07:39:35 +0000
-Message-ID: <444869.merged.1758440375@nixpkgs.nixlore.dev>
-In-Reply-To: <444869@nixpkgs.nixlore.dev>
-References: <444869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiohomekit: 3.2.17 -> 3.2.18
+Date: Sun, 21 Sep 2025 07:40:04 +0000
+Message-ID: <444876.c3315620116@nixpkgs.nixlore.dev>
+In-Reply-To: <444876@nixpkgs.nixlore.dev>
+References: <444876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444876#issuecomment-3315620116
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe3fd1e6eb912d068abe3d040a8162fc68d67691.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444876`
+Commit: `bfc7ccc05479678a5dbf142281a25bc166116ff9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.homekit_controller
+- python312Packages.aiohomekit
+- python312Packages.aiohomekit.dist
+- python313Packages.aiohomekit
+- python313Packages.aiohomekit.dist
