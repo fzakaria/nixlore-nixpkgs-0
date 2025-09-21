@@ -1,55 +1,50 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "Sean Gilligan" <sean@msgilligan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sparrow: upgrade to zulu24
-Date: Sun, 21 Sep 2025 17:39:07 +0000
-Message-ID: <445018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sparrow: upgrade to zulu24
+Date: Sun, 21 Sep 2025 17:39:08 +0000
+Message-ID: <445018.patch.a7ca96b1b028@nixpkgs.nixlore.dev>
+In-Reply-To: <445018@nixpkgs.nixlore.dev>
+References: <445018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445018/commits/a7ca96b1b028bca5cfa030ee39ae4364dc66848a
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This should help close Issue #444846 - Remove Java 23 (from Nixpkgs)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sp/sparrow/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445018
-base-commit: 42f73e171d5ec33ee8c64604c6f76d0a3e78d53d
+diff --git a/pkgs/by-name/sp/sparrow/package.nix b/pkgs/by-name/sp/sparrow/package.nix
+index bcdd75194d5c..10d0ad29f679 100644
+--- a/pkgs/by-name/sp/sparrow/package.nix
++++ b/pkgs/by-name/sp/sparrow/package.nix
+@@ -7,7 +7,7 @@
+   makeDesktopItem,
+   copyDesktopItems,
+   autoPatchelfHook,
+-  jdk23,
++  zulu24,
+   gtk3,
+   gsettings-desktop-schemas,
+   writeScript,
+@@ -27,7 +27,7 @@ let
+   pname = "sparrow";
+   version = "2.2.3";
+ 
+-  openjdk = jdk23.override { enableJavaFX = true; };
++  openjdk = zulu24.override { enableJavaFX = true; };
+ 
+   sparrowArch =
+     {
+@@ -139,7 +139,7 @@ let
+       # Extract the JDK's JIMAGE and generate a list of modules.
+       mkdir modules
+       pushd modules
+-      jimage extract ${openjdk}/lib/openjdk/lib/modules
++      jimage extract ${openjdk}/lib/modules
+       ls | xargs -d " " -- echo > ../manifest.txt
+       popd
+     '';
