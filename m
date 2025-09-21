@@ -1,55 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pysmb: 1.2.11 -> 1.2.13
-Date: Sun, 21 Sep 2025 13:02:31 +0000
-Message-ID: <444953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pysmb: 1.2.11 -> 1.2.13
+Date: Sun, 21 Sep 2025 13:02:32 +0000
+Message-ID: <444953.patch.8f731a5b8e49@nixpkgs.nixlore.dev>
+In-Reply-To: <444953@nixpkgs.nixlore.dev>
+References: <444953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444953/commits/8f731a5b8e490142c4fdac27234f560b61ce2107
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/miketeo/pysmb/releases/tag/pysmb-1.2.13
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pysmb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444953
-base-commit: 9d8c0d262306c08ec4b0def2f33fdd1e3f8b095d
+diff --git a/pkgs/development/python-modules/pysmb/default.nix b/pkgs/development/python-modules/pysmb/default.nix
+index db2ea0b39592..09c225e4bff4 100644
+--- a/pkgs/development/python-modules/pysmb/default.nix
++++ b/pkgs/development/python-modules/pysmb/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysmb";
+-  version = "1.2.11";
++  version = "1.2.13";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "miketeo";
+     repo = "pysmb";
+     tag = "pysmb-${version}";
+-    hash = "sha256-V5RSEHtAi8TaKlrSGc1EQbm1ty6mUonfZ3iME6fDwY8=";
++    hash = "sha256-CLjpUkDCtAZyneM+KFTE1G1Q3NIRRw2sIytIv30ZUgI=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Experimental SMB/CIFS library to support file sharing between Windows and Linux machines";
+     homepage = "https://pysmb.readthedocs.io/";
+-    changelog = "https://github.com/miketeo/pysmb/releases/tag/pysmb-${version}";
++    changelog = "https://github.com/miketeo/pysmb/releases/tag/${src.tag}";
+     license = licenses.zlib;
+     maintainers = with maintainers; [ kamadorueda ];
+   };
