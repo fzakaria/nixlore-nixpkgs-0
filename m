@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-pce-fast: 0-unstable-2025-08-01 -> 0-unstable-2025-09-19
-Date: Sun, 21 Sep 2025 02:50:59 +0000
-Message-ID: <444847.patch.cb1effcbadc9@nixpkgs.nixlore.dev>
-In-Reply-To: <444847@nixpkgs.nixlore.dev>
-References: <444847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] thunderbird-latest-bin-unwrapped: 142.0 -> 143.0
+Date: Sun, 21 Sep 2025 02:52:30 +0000
+Message-ID: <444848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444847/commits/cb1effcbadc99595317809580fed1a2e25a448af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emulators/libretro/cores/beetle-pce-fast.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #444779.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix b/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
-index d39d929f85df..b63e41159517 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-pce-fast";
--  version = "0-unstable-2025-08-01";
-+  version = "0-unstable-2025-09-19";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-pce-fast-libretro";
--    rev = "c95e401e1dd37522b6d84d0017702cfece2be840";
--    hash = "sha256-xCjavWWWyNTnJyzCr+N2l3On2iflg+HzXCxOxLZvSew=";
-+    rev = "1524cc63104aece5a90ed7dd181b444a16313134";
-+    hash = "sha256-hNcYdkqZauoCrNMHy4YaH0ZsqUofoYb8USi0r5bbmkk=";
-   };
- 
-   makefile = "Makefile";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/444848
+base-commit: c536be27fe88f91a3023671beabf618f19768e0a
