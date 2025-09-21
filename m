@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 304.250901.0 -> 309.250918.1
-Date: Sun, 21 Sep 2025 20:53:42 +0000
-Message-ID: <444728.c3316256337@nixpkgs.nixlore.dev>
-In-Reply-To: <444728@nixpkgs.nixlore.dev>
-References: <444728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: remove references to xattr/xattr's issue tracker
+Date: Sun, 21 Sep 2025 20:54:37 +0000
+Message-ID: <445043.c3316256838@nixpkgs.nixlore.dev>
+In-Reply-To: <445043@nixpkgs.nixlore.dev>
+References: <445043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444728#issuecomment-3316256337
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445043#issuecomment-3316256838
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #445060
+I'm confused a bit by the PR description and the content - it's just removing comments. Somehow the description doesn't explain the change in a way that I understand, yet.
+
+I *think* the reasoning is along the lines of "we give up on an old plan", so we just remove comments. But somehow the description lacks the connecting bits - for example how python is involved.
