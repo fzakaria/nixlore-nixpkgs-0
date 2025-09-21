@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ctagdrc: init at 0.1.1
-Date: Sun, 21 Sep 2025 13:56:59 +0000
-Message-ID: <443017.rc2366242700@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 14:05:19 +0000
+Message-ID: <443017.rc2366245588@nixpkgs.nixlore.dev>
 In-Reply-To: <443017.rc2366164435@nixpkgs.nixlore.dev>
 References: <443017@nixpkgs.nixlore.dev> <443017.rc2366164435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443017#discussion_r2366242700
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443017#discussion_r2366245588
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Otherwise, segfault will happen
 > +  NIX_LDFLAGS = (
 
-like https://github.com/NixOS/nixpkgs/blob/c9f8e9942a6f78de6741419f05ac23ec4f7d3d92/pkgs/by-name/ql/qlog/package.nix#L24
+OK, done.
