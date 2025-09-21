@@ -1,32 +1,45 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] opencascade-occt: fix build with cmake 4
-Date: Sun, 21 Sep 2025 16:22:17 +0000
-Message-ID: <445006.patch.a431cb383acb@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] c-blosc: backport patch for cmake 4 compatibility
+Date: Sun, 21 Sep 2025 16:22:18 +0000
+Message-ID: <445006.patch.d94376d87f0f@nixpkgs.nixlore.dev>
 In-Reply-To: <445006@nixpkgs.nixlore.dev>
 References: <445006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/a431cb383acb7cf606b5e17969d64ae29d94277f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/d94376d87f0fa85c2aeb7483d2521bcce824ce86
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opencascade-occt/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/c-blosc/1.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
-index 5e0edc8a9ade..f211a6ae7994 100644
---- a/pkgs/by-name/op/opencascade-occt/package.nix
-+++ b/pkgs/by-name/op/opencascade-occt/package.nix
-@@ -65,6 +65,9 @@ stdenv.mkDerivation rec {
-     (lib.cmakeBool "USE_RAPIDJSON" true)
-     # Enable exception handling for release builds.
-     (lib.cmakeBool "BUILD_RELEASE_DISABLE_EXCEPTIONS" false)
-+    # cmake 4 compatibility, old versions upstream need like 3 patches to get to a
-+    # supported version, so just use the big hammer
-+    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
-   ]
-   ++ lib.optionals withVtk [
-     (lib.cmakeBool "USE_VTK" true)
+diff --git a/pkgs/development/libraries/c-blosc/1.nix b/pkgs/development/libraries/c-blosc/1.nix
+index 169f27b0f937..a1443571ce5e 100644
+--- a/pkgs/development/libraries/c-blosc/1.nix
++++ b/pkgs/development/libraries/c-blosc/1.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   testers,
+ 
+@@ -23,6 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-YelKkEXAh27J0Mq1BExGuKNCYBgJCc3nwmmWLr4ZfVI=";
+   };
+ 
++  patches = [
++    # backport patch for cmake 4 compatibility
++    (fetchpatch {
++      url = "https://github.com/Blosc/c-blosc/commit/051b9d2cb9437e375dead8574f66d80ebce47bee.patch";
++      hash = "sha256-90dUd8KQqq+uVbngfoKF45rmFxbLVVgZjg0Xfc/vpcc=";
++    })
++  ];
++
+   # https://github.com/NixOS/nixpkgs/issues/144170
+   postPatch = ''
+     sed -i -E \
