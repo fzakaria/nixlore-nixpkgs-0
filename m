@@ -1,23 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/network-interfaces: IP types for interfaces, gateways, and routes
-Date: Sun, 21 Sep 2025 11:41:16 +0000
-Message-ID: <440943.c3315940115@nixpkgs.nixlore.dev>
-In-Reply-To: <440943@nixpkgs.nixlore.dev>
-References: <440943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/63] COSMIC Beta
+Date: Sun, 21 Sep 2025 12:25:52 +0000
+Message-ID: <440950.rc2366207880@nixpkgs.nixlore.dev>
+In-Reply-To: <440950.patch.a3b4bdbb8481@nixpkgs.nixlore.dev>
+References: <440950@nixpkgs.nixlore.dev> <440950.patch.a3b4bdbb8481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440943#issuecomment-3315940115
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950#discussion_r2366207880
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I  don't think that necessary to do now, in part because I don't know if the expression is actually capable of creating a large stack.
+> diff --git a/pkgs/by-name/co/cosmic-initial-setup/package.nix b/pkgs/by-name/co/cosmic-initial-setup/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    hash = "sha256-o9/X9YwwcmkQ462/fUqOgb6OyQ5C23nyWuaKPFkz+QY=";
+> +  };
+> +
+> +  cargoHash = "sha256-orwK9gcFXK4/+sfwRubcz0PP6YAFqsENRHnlSLttLxM=";
+> +
+> +  # cargo-auditable fails during the build when compiling the `crabtime::function`
+> +  # procedural macro. It panics because the `--out-dir` flag is not passed to
+> +  # the rustc wrapper.
 
-I think it would be if we also expose this as a library function, right? I.e. if this gets called "further down" the stack.
-
-> Fortunately the stack overflows only happen for large inputs and/or certain regular expressions
-
-So, one reason I remembered this is that I managed to crash several Nix implementations on Darwin a few months back with a regex I wrote (that was way smaller than this) -- I don't know what it was since it was on the work machine of my previous employer.
-
-Anyways, I cannot reproduce it with the IPv6 regex on the community builder. So if we test this with all supported Nix/Lix versions here and we're fine, then it's fine for me.
+Do we know why not?  It's very unusual to see an error like this.
