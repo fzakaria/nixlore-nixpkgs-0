@@ -1,15 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name/README: explicitly suggest version specific override interfaces
-Date: Sun, 21 Sep 2025 13:33:50 +0000
-Message-ID: <444420.merged.1758461630@nixpkgs.nixlore.dev>
-In-Reply-To: <444420@nixpkgs.nixlore.dev>
-References: <444420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkik: 1.0.0 -> 1.1.1
+Date: Sun, 21 Sep 2025 13:35:38 +0000
+Message-ID: <444459.c3316000360@nixpkgs.nixlore.dev>
+In-Reply-To: <444459@nixpkgs.nixlore.dev>
+References: <444459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444459#issuecomment-3316000360
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c37e1179a9f92f8a82de7e007f587d034affec2e.
+@yzhou216 it looks like you didn't accept the invitation to the NixOS org when becoming maintainer. This means you can't be requested for review properly, and also that you're missing some permissions in the repo that each maintainer has (closing issues, for example).
+
+Please consider requesting the invite to the org again, see https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#tools-for-maintainers for how.
