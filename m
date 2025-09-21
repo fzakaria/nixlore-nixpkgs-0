@@ -1,43 +1,32 @@
-From: "ajs124" <git@ajs124.de>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lvm2: 2.03.34 -> 2.03.35
-Date: Sun, 21 Sep 2025 15:33:20 +0000
-Message-ID: <444998.patch.1b93c178d06d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: 2.03.34 -> 2.03.35
+Date: Sun, 21 Sep 2025 15:33:40 +0000
+Message-ID: <444998.c3316070259@nixpkgs.nixlore.dev>
 In-Reply-To: <444998@nixpkgs.nixlore.dev>
 References: <444998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444998/commits/1b93c178d06d2acc1899564cc990b59cfd80cf3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444998#issuecomment-3316070259
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/lvmteam/lvm2/-/tags/v2_03_35
----
- pkgs/os-specific/linux/lvm2/2_03.nix   | 4 ++--
- pkgs/os-specific/linux/lvm2/common.nix | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/lvm2/2_03.nix b/pkgs/os-specific/linux/lvm2/2_03.nix
-index 546913d7e88d..19e62bd4a2f7 100644
---- a/pkgs/os-specific/linux/lvm2/2_03.nix
-+++ b/pkgs/os-specific/linux/lvm2/2_03.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "2.03.34";
--  hash = "sha256-P05459bEkii00XPqCOvhWIc9VEV/un0x0qvr3d0Odbk=";
-+  version = "2.03.35";
-+  hash = "sha256-6/KLNCdTXitavZmRzYObYWIqDb+4yG3w968fadyqg3E=";
- }
-diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
-index cd75479ab652..e5c480935230 100644
---- a/pkgs/os-specific/linux/lvm2/common.nix
-+++ b/pkgs/os-specific/linux/lvm2/common.nix
-@@ -204,6 +204,7 @@ stdenv.mkDerivation rec {
-       moveToOutput bin/blkdeactivate $scripts
-       moveToOutput bin/lvmdump $scripts
-       moveToOutput bin/lvm_import_vdo $scripts
-+      moveToOutput bin/lvmpersist $scripts
-       moveToOutput libexec/lvresize_fs_helper $scripts/lib
-     ''
-     + lib.optionalString (!enableCmdlib) ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444998 --package lvm2`
+Commit: `1b93c178d06d2acc1899564cc990b59cfd80cf3a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- lvm2
+- lvm2.bin (lvm2.bin.bin, lvm2.bin.dev, lvm2.bin.lib, lvm2.bin.man, lvm2.bin.scripts)
+- lvm2.dev (lvm2.dev.bin, lvm2.dev.dev, lvm2.dev.lib, lvm2.dev.man, lvm2.dev.scripts)
+- lvm2.lib (lvm2.lib.bin, lvm2.lib.dev, lvm2.lib.lib, lvm2.lib.man, lvm2.lib.scripts)
+- lvm2.man (lvm2.man.bin, lvm2.man.dev, lvm2.man.lib, lvm2.man.man, lvm2.man.scripts)
+- lvm2.scripts (lvm2.scripts.bin, lvm2.scripts.dev, lvm2.scripts.lib, lvm2.scripts.man, lvm2.scripts.scripts)
