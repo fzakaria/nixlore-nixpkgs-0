@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: atomically update copied destination files
-Date: Sun, 21 Sep 2025 19:04:58 +0000
-Message-ID: <444960.rc2366351794@nixpkgs.nixlore.dev>
-In-Reply-To: <444960.rc2366257078@nixpkgs.nixlore.dev>
-References: <444960@nixpkgs.nixlore.dev> <444960.rc2366257078@nixpkgs.nixlore.dev>
+Subject: Re: nixos/network-interfaces: installs `host` instead of `bind` causing collisions when wanting to use other parts of `bind` (e.g. `dig`)
+Date: Sun, 21 Sep 2025 19:07:47 +0000
+Message-ID: <444898.c3316200130@nixpkgs.nixlore.dev>
+In-Reply-To: <444898@nixpkgs.nixlore.dev>
+References: <444898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444960#discussion_r2366351794
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444898#issuecomment-3316200130
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -64,7 +64,18 @@ class SystemIdentifier(NamedTuple):
-> [...]
-> +        except:
-> +            # We should never leave a partially written file in /boot
-> +            # since we would not re-write it on subsequent runs.
-> +            # FIXME: This approach is not resistant to e.g. SIGKILL,
-> +            # it would be better to write to a temporary file first
-> +            # and move it into place later.
-> +            dest.unlink()
-> +            raise
-
-@dramforever suggestion sounds good to me.
+It seems like that new option was introduced specifically to allow overriding `corePackages`, so I'll use that.
