@@ -1,43 +1,46 @@
-From: "K900" <me@0upti.me>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] dht: 0.27-unstable -> 0.27-unstable-2025-05-01
-Date: Sun, 21 Sep 2025 05:31:24 +0000
-Message-ID: <444862.patch.409561c736d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] toml11: apply patch for Clang 21
+Date: Sun, 21 Sep 2025 05:31:25 +0000
+Message-ID: <444862.patch.4753827f00c1@nixpkgs.nixlore.dev>
 In-Reply-To: <444862@nixpkgs.nixlore.dev>
 References: <444862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862/commits/409561c736d6bb907318129221f04bf9f83125a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862/commits/4753827f00c1a5b9c1605eb0a21aa3d041fbe279
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We were already technically tracking unstable here,
-so just update to the latest commit which includes
-a cmake 4 fix.
+Apply upstream patch that did not make into a release yet: https://github.com/ToruNiina/toml11/pull/285
 ---
- pkgs/by-name/dh/dht/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/to/toml11/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/dh/dht/package.nix b/pkgs/by-name/dh/dht/package.nix
-index e8df700e31e8..821131430596 100644
---- a/pkgs/by-name/dh/dht/package.nix
-+++ b/pkgs/by-name/dh/dht/package.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
+index df5b4253b90f..8bf21b712a05 100644
+--- a/pkgs/by-name/to/toml11/package.nix
++++ b/pkgs/by-name/to/toml11/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
++  fetchpatch,
+ }:
  
- stdenv.mkDerivation {
-   pname = "dht";
--  version = "0.27";
-+  version = "0.27-unstable-2025-05-01";
- 
-   src = fetchFromGitHub {
-     # Use transmission fork from post-0.27-transmission branch
-     owner = "transmission";
-     repo = "dht";
--    rev = "015585510e402a057ec17142711ba2b568b5fd62";
--    sha256 = "m4utcxqE3Mn5L4IQ9UfuJXj2KkXXnqKBGqh7kHHGMJQ=";
-+    rev = "38c9f261d9b58b76b9eaf85f84ec1b35151a1eac";
-+    hash = "sha256-Y6CQhHnXS0YiL9K2VQtHeksuqgqYj7yvGYQr5nVC+yc=";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -17,6 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [ cmake ];
++  patches = [
++    (fetchpatch {
++      name = "literal-operator-whitespace.patch";
++      url = "https://patch-diff.githubusercontent.com/raw/ToruNiina/toml11/pull/285.patch";
++      hash = "sha256-LZPr/cY6BZXC6/rBIAMCcqEdnhJs1AvbrPjpHF76uKg=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ];
