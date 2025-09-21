@@ -1,30 +1,17 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stats: add iedame to maintainers
-Date: Sun, 21 Sep 2025 21:14:57 +0000
-Message-ID: <445071.patch.8c57cc63690f@nixpkgs.nixlore.dev>
-In-Reply-To: <445071@nixpkgs.nixlore.dev>
-References: <445071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: don't define metal test for linux
+Date: Sun, 21 Sep 2025 21:15:48 +0000
+Message-ID: <445066.r3250163522@nixpkgs.nixlore.dev>
+In-Reply-To: <445066@nixpkgs.nixlore.dev>
+References: <445066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445071/commits/8c57cc63690fdc3354404be61c396d51f47b334f
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445066#pullrequestreview-3250163522
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stats/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index d7a7e400bdfb..3d5f7e311e18 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -37,6 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       FlameFlag
-       emilytrau
-+      iedame
-     ];
-     platforms = lib.platforms.darwin;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
