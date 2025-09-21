@@ -1,71 +1,44 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: 0.38.1 -> 0.40.1
-Date: Sun, 21 Sep 2025 02:54:53 +0000
-Message-ID: <442849.c3315456280@nixpkgs.nixlore.dev>
-In-Reply-To: <442849@nixpkgs.nixlore.dev>
-References: <442849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lix: disable AWS if not available on the host platform
+Date: Sun, 21 Sep 2025 06:10:04 +0000
+Message-ID: <442710.rc2365965993@nixpkgs.nixlore.dev>
+In-Reply-To: <442710.rc2365862480@nixpkgs.nixlore.dev>
+References: <442710@nixpkgs.nixlore.dev> <442710.rc2365862480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442849#issuecomment-3315456280
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442710#discussion_r2365965993
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- ## `nixpkgs-review` result
+> diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+> @@ -78,7 +78,11 @@ assert lib.assertMsg (
+> [...]
+>    enableStatic ? stdenv.hostPlatform.isStatic,
+>    enableStrictLLVMChecks ? true,
+> -  withAWS ? !enableStatic && (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin),
+> +  withAWS ?
+> +    lib.meta.availableOn stdenv.hostPlatform aws-c-common
+> +    && !enableStatic
+> +    && (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin),
+> +  aws-c-common,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Adding it is necessary for using it in `lib.meta.availableOn stdenv.hostPlatform aws-c-common`. And we need to check `awc-c-common` instead of `aws-sdk-cpp` because it's `awc-c-common` that explicitly doesn't support big-endian:
 
-Command: `nixpkgs-review pr 442849`
-Commit: `3b9b08212a390463388a214e05cfe31042402a55`
+https://github.com/NixOS/nixpkgs/blob/8eaee110344796db060382e15d3af0a9fc396e0e/pkgs/by-name/aw/aws-c-common/package.nix#L58-L59
 
----
-### `x86_64-linux`
+…and `lib.meta.availableOn` doesn't care about the availability of dependencies (`aws-sdk-cpp` -> `aws-crt-cpp` -> `aws-c-common`):
 
-  :white_check_mark: 12 packages built:
+```
+↪ nix repl --file . --arg crossSystem '(import ./lib).systems.examples.ppc64-elfv1'
+Lix 2.94.0-dev
+Type :? for help.
+Loading installable ''...
+Added 23493 variables.
+nix-repl> lib.meta.availableOn stdenv.hostPlatform aws-c-common
+false
 
-- linuxKernel.packages.linux_5_10.sysdig
-- linuxKernel.packages.linux_5_15.sysdig
-- linuxKernel.packages.linux_5_4.sysdig
-- linuxKernel.packages.linux_6_1.sysdig
-- linuxPackages.sysdig (linuxKernel.packages.linux_6_12.sysdig)
-- linuxPackages_latest.sysdig (linuxKernel.packages.linux_6_16.sysdig)
-- linuxKernel.packages.linux_6_6.sysdig
-- linuxPackages_latest-libre.sysdig (linuxKernel.packages.linux_latest_libre.sysdig)
-- linuxPackages-libre.sysdig (linuxKernel.packages.linux_libre.sysdig)
-- linuxPackages_xanmod.sysdig (linuxKernel.packages.linux_xanmod.sysdig)
-- linuxPackages_xanmod_latest.sysdig (linuxKernel.packages.linux_xanmod_latest.sysdig, linuxPackages_xanmod_stable.sysdig)
-- sysdig
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- linuxKernel.packages.linux_5_4.sysdig
-
-  :white_check_mark: 9 packages built:
-
-- linuxKernel.packages.linux_5_10.sysdig
-- linuxKernel.packages.linux_5_15.sysdig
-- linuxKernel.packages.linux_6_1.sysdig
-- linuxPackages.sysdig (linuxKernel.packages.linux_6_12.sysdig)
-- linuxPackages_latest.sysdig (linuxKernel.packages.linux_6_16.sysdig)
-- linuxKernel.packages.linux_6_6.sysdig
-- linuxPackages_latest-libre.sysdig (linuxKernel.packages.linux_latest_libre.sysdig)
-- linuxPackages-libre.sysdig (linuxKernel.packages.linux_libre.sysdig)
-- sysdig
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sysdig
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sysdig
+nix-repl> lib.meta.availableOn stdenv.hostPlatform aws-sdk-cpp  
+true
+```
