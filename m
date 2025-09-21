@@ -1,17 +1,20 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_notesnook_3.0.19_=E2=86=92_3.2.4?=
-Date: Sun, 21 Sep 2025 22:15:14 +0000
-Message-ID: <445077.c3316298920@nixpkgs.nixlore.dev>
-In-Reply-To: <445077@nixpkgs.nixlore.dev>
-References: <445077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] notesnook: 3.0.19 -> 3.2.4
+Date: Sun, 21 Sep 2025 22:16:26 +0000
+Message-ID: <445084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445077#issuecomment-3316298920
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445084
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already done for unstable (https://nixpk.gs/pr-tracker.html?pr=443635), so this is a backport request.
+Bot-based backport to `release-25.05`, triggered by a label in #443635.
 
-I've checked the various release notes at https://blog.notesnook.com/, and I don't see any breaking changes.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445084
+base-commit: c536be27fe88f91a3023671beabf618f19768e0a
