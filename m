@@ -1,45 +1,57 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "kirpy0x" <kirpy0x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stats: 2.11.51 -> 2.11.54, add myself to maintainers
-Date: Sun, 21 Sep 2025 21:22:53 +0000
-Message-ID: <445071.c3316271870@nixpkgs.nixlore.dev>
-In-Reply-To: <445071@nixpkgs.nixlore.dev>
-References: <445071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gossip: add copyDesktopItems mimeTypes
+Date: Sun, 21 Sep 2025 21:23:49 +0000
+Message-ID: <445073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445071#issuecomment-3316271870
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445073
+X-GitHub-Login: kirpy0x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds the missing copyDesktopItems nativeBuildInput to ensure that Gossip gets the .desktop file copied over to show in a users launcher app.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+It also adds the missing mimeTypes x-scheme-handler/nostr as is included in the upstream app.
 
-Command: `nixpkgs-review pr 445071`
-Commit: [`c462665aaae22eecbbf84222d440c44283f69eab`](https://github.com/NixOS/nixpkgs/commit/c462665aaae22eecbbf84222d440c44283f69eab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c462665aaae22eecbbf84222d440c44283f69eab..pull/445071/head))
-Merge: [`dd3cf8a1cfdb60c2e946d9c99718bb91147f8d35`](https://github.com/NixOS/nixpkgs/commit/dd3cf8a1cfdb60c2e946d9c99718bb91147f8d35)
+## Things done
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17899057924
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- stats
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- stats
+GitHub: https://github.com/NixOS/nixpkgs/pull/445073
+base-commit: 6dad8b681a5abeefdec3cb0bbe668a5041590e4d
