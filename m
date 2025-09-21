@@ -1,15 +1,15 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swww: 0.10.3 -> 0.11.2
-Date: Sun, 21 Sep 2025 00:51:30 +0000
-Message-ID: <441535.c3315405910@nixpkgs.nixlore.dev>
-In-Reply-To: <441535@nixpkgs.nixlore.dev>
-References: <441535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snapserver: migrate to settings option
+Date: Sun, 21 Sep 2025 09:32:35 +0000
+Message-ID: <441245.c3315875935@nixpkgs.nixlore.dev>
+In-Reply-To: <441245@nixpkgs.nixlore.dev>
+References: <441245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441535#issuecomment-3315405910
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441245#issuecomment-3315875935
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to v0.11.2
+Since the 0.30.0 -> 0.32.3 update, snapclient pulseaudio output  is no longer working (probably due to https://github.com/badaix/snapcast/commit/70858352a2e2bf23022524900fdca22212bbf2b5 )
