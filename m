@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croc: 10.2.4 -> 10.2.5
-Date: Sun, 21 Sep 2025 15:26:19 +0000
-Message-ID: <444994.patch.d30409b79280@nixpkgs.nixlore.dev>
-In-Reply-To: <444994@nixpkgs.nixlore.dev>
-References: <444994@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_anki_25.07.5_=E2=86=92_25.09.2?=
+Date: Sun, 21 Sep 2025 15:26:20 +0000
+Message-ID: <444995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444994/commits/d30409b79280263318c4ecf0e071368cae4f9179
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444995
+X-GitHub-Login: s9gf4ult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/croc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cr/croc/package.nix b/pkgs/by-name/cr/croc/package.nix
-index e723164ee215..b2cfb2090241 100644
---- a/pkgs/by-name/cr/croc/package.nix
-+++ b/pkgs/by-name/cr/croc/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "croc";
--  version = "10.2.4";
-+  version = "10.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = "croc";
-     rev = "v${version}";
--    hash = "sha256-iC2Yki8RN+csvNvIQP65bAIN1Q0KR5DUIiZqEVZqG+o=";
-+    hash = "sha256-6zeJfRZFpfHsNSD1dICPoOt9HQBaw2eKSX4LH7fLyEk=";
-   };
- 
--  vendorHash = "sha256-bFn2C5py2STLz8YBlnyK2XDBlgoBnXujeBizN9cDTI0=";
-+  vendorHash = "sha256-zMN4SxgnHwLBZ8Lqk6wj/Ne3Hx41VVhf/01DgHT8/Tk=";
- 
-   subPackages = [ "." ];
- 
+- Unstable (25.11)
+
+### Package name
+
+anki
+
+### Upstream version
+
+25.09.2
+
+### Nixpkgs version
+
+25.07.5
+
+### Changelog
+
+https://github.com/ankitects/anki/releases/tag/25.09.2
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@euank @JuneStepp @oxij 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/444995
