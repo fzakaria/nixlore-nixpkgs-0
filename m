@@ -1,23 +1,17 @@
-From: "corps-fini" <corps-fini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/anubis: UNIX sockets disappear with multiple Anubis instances
-Date: Sun, 21 Sep 2025 17:21:41 +0000
-Message-ID: <444985.c3316134450@nixpkgs.nixlore.dev>
-In-Reply-To: <444985@nixpkgs.nixlore.dev>
-References: <444985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmountains: 2.13 -> 2.15
+Date: Sun, 21 Sep 2025 17:21:52 +0000
+Message-ID: <444639.r3250096758@nixpkgs.nixlore.dev>
+In-Reply-To: <444639@nixpkgs.nixlore.dev>
+References: <444639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444985#issuecomment-3316134450
-X-GitHub-Login: corps-fini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444639#pullrequestreview-3250096758
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime:
-```nix
-  systemd.services."<instance 1>".serviceConfig = {
-    RuntimeDirectory = lib.mkForce "anubis-<instance 1>";
-  };
-  systemd.services."<instance 2>".serviceConfig = {
-    RuntimeDirectory = lib.mkForce "anubis-<instance 2>";
-  };
-```
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
