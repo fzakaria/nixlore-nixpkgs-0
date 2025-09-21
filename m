@@ -1,44 +1,37 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cargo-auditable: 0.7.0 -> 0.7.1
-Date: Sun, 21 Sep 2025 21:14:39 +0000
-Message-ID: <445070.patch.b65c58337cc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cosmic-initial-setup: enable cargo-auditable
+Date: Sun, 21 Sep 2025 21:14:40 +0000
+Message-ID: <445070.patch.d3ba28e00b96@nixpkgs.nixlore.dev>
 In-Reply-To: <445070@nixpkgs.nixlore.dev>
 References: <445070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445070/commits/b65c58337cc15bcbeaf33ed34cf385e1d52b9741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445070/commits/d3ba28e00b967d0a7c7d02cab1ba4a53ebb1d53c
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/cargo-auditable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-initial-setup/package.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
-index 480006bc79f5..fb1802afed60 100644
---- a/pkgs/development/compilers/rust/cargo-auditable.nix
-+++ b/pkgs/development/compilers/rust/cargo-auditable.nix
-@@ -10,18 +10,18 @@
- let
-   args = rec {
-     pname = "cargo-auditable";
--    version = "0.7.0";
-+    version = "0.7.1";
+diff --git a/pkgs/by-name/co/cosmic-initial-setup/package.nix b/pkgs/by-name/co/cosmic-initial-setup/package.nix
+index 63558e905a57..3a8cafe7f796 100644
+--- a/pkgs/by-name/co/cosmic-initial-setup/package.nix
++++ b/pkgs/by-name/co/cosmic-initial-setup/package.nix
+@@ -27,14 +27,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-     src = fetchFromGitHub {
-       owner = "rust-secure-code";
-       repo = "cargo-auditable";
-       tag = "v${version}";
--      hash = "sha256-hFdG3LEPhk1UqlmWwFaHs9d2xyl6edb4WfOYgcE9/8I=";
-+      hash = "sha256-t5il9CVhYZtmKrWxBoDpKZaGTPjpBO6Cotw0vuAthvc=";
-     };
+   buildFeatures = [ "nixos" ];
  
-     cargoDeps = rustPlatform.fetchCargoVendor {
-       inherit pname version src;
--      hash = "sha256-2dAlo+5rwzU2DxsbjBfri/lF6NFIvNeY7gx8we/5aQs=";
-+      hash = "sha256-2ZbRANFMExILSUrrft2fRWjScy0kMreyQMtHWA7iRds=";
-     };
- 
-     checkFlags = [
+-  # cargo-auditable fails during the build when compiling the `crabtime::function`
+-  # procedural macro. It panics because the `--out-dir` flag is not passed to
+-  # the rustc wrapper.
+-  #
+-  # Reported this issue upstream in:
+-  # https://github.com/rust-secure-code/cargo-auditable/issues/225
+-  auditable = false;
+-
+   nativeBuildInputs = [
+     libcosmicAppHook
+     just
