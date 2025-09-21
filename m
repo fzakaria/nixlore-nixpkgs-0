@@ -1,45 +1,37 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] python313Packages.pycurl: backport patch for curl 8.16 compatibility
-Date: Sun, 21 Sep 2025 16:22:22 +0000
-Message-ID: <445006.patch.0aa7d6049afb@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] mupdf: fix vendored freeglut build with cmake 4
+Date: Sun, 21 Sep 2025 16:22:23 +0000
+Message-ID: <445006.patch.aed017224490@nixpkgs.nixlore.dev>
 In-Reply-To: <445006@nixpkgs.nixlore.dev>
 References: <445006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/0aa7d6049afba3cac450b49cebd717365fd13ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/aed017224490f9bbfc09b8561a3a62f1600bfac7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycurl/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/mu/mupdf/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
-index d4850147e1ab..beac9451932a 100644
---- a/pkgs/development/python-modules/pycurl/default.nix
-+++ b/pkgs/development/python-modules/pycurl/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   isPyPy,
-   fetchFromGitHub,
-+  fetchpatch,
-   curl,
-   openssl,
-   bottle,
-@@ -27,6 +28,14 @@ buildPythonPackage rec {
-     hash = "sha256-M4rO0CaI2SmjdJVS7hWnJZrL72WvayB4aKn707KoNiQ=";
-   };
- 
-+  patches = [
-+    # curl 8.16 compatibility
-+    (fetchpatch {
-+      url = "https://github.com/pycurl/pycurl/commit/eb7f52eeef85feb6c117678d52803050bbdd7bc8.patch";
-+      hash = "sha256-hdwazS7R9duuMd/7S3SNAxVcToo3GhtyWu/1Q6qTMYc=";
-+    })
-+  ];
+diff --git a/pkgs/by-name/mu/mupdf/package.nix b/pkgs/by-name/mu/mupdf/package.nix
+index 663afebde3b7..739c52db2bd9 100644
+--- a/pkgs/by-name/mu/mupdf/package.nix
++++ b/pkgs/by-name/mu/mupdf/package.nix
+@@ -57,6 +57,14 @@ let
+       rev = "13ae6aa2c2f9a7b4266fc2e6116c876237f40477";
+       hash = "sha256-0fuE0lm9rlAaok2Qe0V1uUrgP4AjMWgp3eTbw8G6PMM=";
+     };
 +
-   preConfigure = ''
-     substituteInPlace setup.py \
-       --replace-fail '--static-libs' '--libs'
++    patches = [ ];
++
++    # cmake 4 compatibility, upstream is dead
++    postPatch = ''
++      substituteInPlace CMakeLists.txt \
++        --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 2.8.8 FATAL_ERROR)" "CMAKE_MINIMUM_REQUIRED(VERSION 3.10 FATAL_ERROR)"
++    '';
+   });
+ 
+ in
