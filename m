@@ -1,23 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove optional builtins prefixes from prelude functions
-Date: Sun, 21 Sep 2025 08:48:42 +0000
-Message-ID: <444432.rc2366114759@nixpkgs.nixlore.dev>
-In-Reply-To: <444432.rc2365899255@nixpkgs.nixlore.dev>
-References: <444432@nixpkgs.nixlore.dev> <444432.rc2365899255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpiboot: 20250227-132106 -> 20250908-162618-bookworm
+Date: Sun, 21 Sep 2025 08:57:14 +0000
+Message-ID: <444159.c3315813225@nixpkgs.nixlore.dev>
+In-Reply-To: <444159@nixpkgs.nixlore.dev>
+References: <444159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444432#discussion_r2366114759
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444159#issuecomment-3315813225
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
-> @@ -66,7 +66,7 @@ rec {
->    */
->    convertToPackagePlatformAttrs =
->      packagePlatformPaths:
-> -    builtins.filter (x: x != null) (builtins.map convertToPackagePlatformAttr packagePlatformPaths);
-> +    builtins.filter (x: x != null) (map convertToPackagePlatformAttr packagePlatformPaths);
-
-While `filter` is a builtin, it is not available in global scope, the prefix can't be removed there.
+@NixOS/nixpkgs-merge-bot merge
