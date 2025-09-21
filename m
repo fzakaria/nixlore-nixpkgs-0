@@ -1,28 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karabiner-dk: init at 6.2.0
-Date: Sun, 21 Sep 2025 13:03:02 +0000
-Message-ID: <444872.rc2366221637@nixpkgs.nixlore.dev>
-In-Reply-To: <444872.patch.f3b50077a64a@nixpkgs.nixlore.dev>
-References: <444872@nixpkgs.nixlore.dev> <444872.patch.f3b50077a64a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scipp: fix 25.08.0 hash from #438905
+Date: Sun, 21 Sep 2025 13:03:14 +0000
+Message-ID: <444684.c3315982812@nixpkgs.nixlore.dev>
+In-Reply-To: <444684@nixpkgs.nixlore.dev>
+References: <444684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444872#discussion_r2366221637
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444684#issuecomment-3315982812
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/karabiner-dk/package.nix b/pkgs/by-name/ka/karabiner-dk/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "Karabiner-DriverKit-VirtualHIDDevice";
-> +  version = "6.2.0";
-> +  src = fetchurl {
-> +    url = "https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/download/v${finalAttrs.version}/Karabiner-DriverKit-VirtualHIDDevice-${finalAttrs.version}.pkg";
-> +
-> +    sha256 = "sha256-noxGI58HSBYSQeQkRIV5ASJOXIL1tYoXMd9McL8HNqg=";
-> +
+> Note how r-ryantm's PR was merged on August 31st, but upstream's release seems to be from September 1st: https://github.com/scipp/scipp/releases/tag/25.08.0
 
-```suggestion
-```
+Ahh yes I see. Makes sense. Thanks for the clarification. I guess it could be an argument to pin to a commit hash and get a notice when that happens...at least if particular projects develop a habit of this.
+
+Same problem with github actions workflows publishers is motive behind https://github.com/sethvargo/ratchet for example.
