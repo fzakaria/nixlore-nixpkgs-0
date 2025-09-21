@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "non-bin" <non-bin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdl-sub: 2025.09.09 -> 2025.09.13
-Date: Sun, 21 Sep 2025 11:31:12 +0000
-Message-ID: <444926.merged.1758454272@nixpkgs.nixlore.dev>
-In-Reply-To: <444926@nixpkgs.nixlore.dev>
-References: <444926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beszel: 0.12.3 -> 0.12.9
+Date: Sun, 21 Sep 2025 11:33:06 +0000
+Message-ID: <444939.c3315936231@nixpkgs.nixlore.dev>
+In-Reply-To: <444939@nixpkgs.nixlore.dev>
+References: <444939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444926
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444939#issuecomment-3315936231
+X-GitHub-Login: non-bin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed8912bc6dcfae45a941b4342e49321e5b842a75.
+hold on, forgot to change the hash. Gimme a min
