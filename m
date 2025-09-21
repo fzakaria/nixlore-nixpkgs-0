@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.urllib3-future: 2.13.908 -> 2.14.900
-Date: Sun, 21 Sep 2025 12:32:32 +0000
-Message-ID: <444948.patch.e31814da01a2@nixpkgs.nixlore.dev>
-In-Reply-To: <444948@nixpkgs.nixlore.dev>
-References: <444948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 3.0.40 -> 3.0.41
+Date: Sun, 21 Sep 2025 12:33:04 +0000
+Message-ID: <444834.merged.1758457984@nixpkgs.nixlore.dev>
+In-Reply-To: <444834@nixpkgs.nixlore.dev>
+References: <444834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444948/commits/e31814da01a283cd1581a91f9ef33520ca614fc4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444834
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index 84c1d9eb6405..a5f7869421ed 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "urllib3-future";
--  version = "2.13.908";
-+  version = "2.14.900";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
-     tag = version;
--    hash = "sha256-0Kvq9RxW/ClHQpnPl3JosTh2r195bpou3dSPmGwTGtY=";
-+    hash = "sha256-TMxYnvGkLZEaE4ECgzIN6XTI8OMI5N9mNcsvXeYCVbM=";
-   };
- 
-   postPatch = ''
+Merged into master as f75417a0c006913fc5bf1481aa8100a6dbc0e744.
