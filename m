@@ -1,30 +1,25 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plasma-applet-resources-monitor: init at 3.1.1
-Date: Sun, 21 Sep 2025 06:03:37 +0000
-Message-ID: <443059.rc2365964483@nixpkgs.nixlore.dev>
-In-Reply-To: <443059.patch.b48ae6214252@nixpkgs.nixlore.dev>
-References: <443059@nixpkgs.nixlore.dev> <443059.patch.b48ae6214252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildKernelModule: init
+Date: Sun, 21 Sep 2025 06:53:33 +0000
+Message-ID: <443122.c3315550292@nixpkgs.nixlore.dev>
+In-Reply-To: <443122@nixpkgs.nixlore.dev>
+References: <443122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443059#discussion_r2365964483
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443122#issuecomment-3315550292
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plasma-applet-resources-monitor/package.nix b/pkgs/by-name/pl/plasma-applet-resources-monitor/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "Resources monitor - Plasma 6 widget";
-> +    longDescription = ''
-> +      Plasmoid for monitoring CPU, memory, network traffic, GPUs and disks IO.
-> +    '';
-> +    license = lib.licenses.gpl3Only;
+Will the hook take care of adding `kernel.version` to the name, disabling `pic` hardening by default, and other things that we want to do here?
 
-The author fixed their license mismatch, it's `gpl3Plus` now: https://github.com/orblazer/plasma-applet-resources-monitor/commit/e60aa0168c39d8470631714924ccce653f8a75c2. Welp, it's already outside of 3.1.1, so keep it as a reminder for when a new version comes out
-```suggestion
-    license = lib.licenses.gpl3Only; # TODO: gpl3Plus established in e60aa0168c39d8470631714924ccce653f8a75c2
-```
+I am asking because I am not familiar with how hooks work on Nixpkgs. 
+
+I would assume the scope of this builder function will increase over time.
+
+> The Python and Rust ones cause issues when there are mixed languages/build systems involved
+
+Kernel itself and Kernel modules are generally written in C, and if Rust dependencies are required, packages can pass `cargoDeps` to stdenv.mkDerivation.
+
+I am not too worried about possible conflicts for now, and nor in the foreseeable future (5 years or so). Kernel community moves a lot slower, and I don't think they will suddenly throw another language in the mix. Rather, I expect Rust adoption in the kernel to grow.
