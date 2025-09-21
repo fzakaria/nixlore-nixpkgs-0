@@ -1,72 +1,104 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] flint, ntl: Fix pkgsStatic builds, clean-up derivations
-Date: Sun, 21 Sep 2025 20:21:26 +0000
-Message-ID: <445050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ntl: to finalAttrs, strictDeps, fix static and cross builds.
+Date: Sun, 21 Sep 2025 20:21:27 +0000
+Message-ID: <445050.patch.b5cfb40cc169@nixpkgs.nixlore.dev>
+In-Reply-To: <445050@nixpkgs.nixlore.dev>
+References: <445050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445050/commits/b5cfb40cc1690f06b32fa482814cb13635d29c46
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-ntl:
-1. rec -> finalAttrs
-2. sha256 -> hash
-3. strictDeps
-4. perl to depsBuildBuild as it is for running the configure script
-5. `dontAddStaticConfigureFlags = true` so that autotools flags aren't appended to the perl configure script
-6. Set AR to a prefixed one
-7. Only generate static libs in pkgsStatic
-8. remove `with lib;`
-
-flint:
-1. rec -> finalAttrs
-2. strictDeps = true
-3. Add a boehm option (defaulted to off)
-4. Remove `with lib;`
-5. Patch so that `make check` can actually link the tests
-
-I tested both normally and with `pkgsStatic.flint`
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/nt/ntl/package.nix | 33 +++++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445050
-base-commit: e04c2b1a38a404f15ca6bb13619d8aa15691b9ed
+diff --git a/pkgs/by-name/nt/ntl/package.nix b/pkgs/by-name/nt/ntl/package.nix
+index 41a6191654d9..f52ac96c7fba 100644
+--- a/pkgs/by-name/nt/ntl/package.nix
++++ b/pkgs/by-name/nt/ntl/package.nix
+@@ -13,24 +13,24 @@
+ 
+ assert withGf2x -> gf2x != null;
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ntl";
+   version = "11.5.1";
+ 
+   src = fetchurl {
+-    url = "http://www.shoup.net/ntl/ntl-${version}.tar.gz";
+-    sha256 = "sha256-IQ0GwxMGy8bq9oFEU8Vsd22djo3zbXTrMG9qUj0caoo=";
++    url = "http://www.shoup.net/ntl/ntl-${finalAttrs.version}.tar.gz";
++    hash = "sha256-IQ0GwxMGy8bq9oFEU8Vsd22djo3zbXTrMG9qUj0caoo=";
+   };
+ 
++  strictDeps = true;
++  depsBuildBuild = [
++    perl # needed for ./configure
++  ];
+   buildInputs = [
+     gmp
+   ];
+ 
+-  nativeBuildInputs = [
+-    perl # needed for ./configure
+-  ];
+-
+-  sourceRoot = "${pname}-${version}/src";
++  sourceRoot = "ntl-${finalAttrs.version}/src";
+ 
+   enableParallelBuilding = true;
+ 
+@@ -42,9 +42,9 @@ stdenv.mkDerivation rec {
+   configurePlatforms = [ ];
+ 
+   # reference: http://shoup.net/ntl/doc/tour-unix.html
++  dontAddStaticConfigureFlags = true; # perl config doesn't understand it.
+   configureFlags = [
+     "DEF_PREFIX=$(out)"
+-    "SHARED=on" # genereate a shared library (as well as static)
+     "NATIVE=off" # don't target code to current hardware (reproducibility, portability)
+     "TUNE=${
+       if tune then
+@@ -55,15 +55,20 @@ stdenv.mkDerivation rec {
+         "generic" # "chooses options that should be OK for most platforms"
+     }"
+     "CXX=${stdenv.cc.targetPrefix}c++"
++    "AR=${stdenv.cc.targetPrefix}ar"
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
++    "SHARED=on" # genereate a shared library
+   ]
+   ++ lib.optionals withGf2x [
+     "NTL_GF2X_LIB=on"
+     "GF2X_PREFIX=${gf2x}"
+   ];
+ 
++  enableParallelChecking = true;
+   doCheck = true; # takes some time
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Library for doing Number Theory";
+     longDescription = ''
+       NTL is a high-performance, portable C++ library providing data
+@@ -76,11 +81,11 @@ stdenv.mkDerivation rec {
+     homepage = "http://www.shoup.net/ntl/";
+     # also locally at "${src}/doc/tour-changes.html";
+     changelog = "https://www.shoup.net/ntl/doc/tour-changes.html";
+-    teams = [ teams.sage ];
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.all;
++    teams = [ lib.teams.sage ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.all;
+     # Does not cross compile
+     # https://github.com/libntl/ntl/issues/8
+     broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+   };
+-}
++})
