@@ -1,40 +1,43 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] terraform-docs: pin buildGoModule to 1.24
-Date: Sun, 21 Sep 2025 19:52:33 +0000
-Message-ID: <445041.patch.cfeec4150a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] terraform-docs: build with CGO_ENABLED=0, strip debug information
+Date: Sun, 21 Sep 2025 19:52:34 +0000
+Message-ID: <445041.patch.3e4d98de1257@nixpkgs.nixlore.dev>
 In-Reply-To: <445041@nixpkgs.nixlore.dev>
 References: <445041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445041/commits/cfeec4150a45579391e20da408258935c3d1b852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445041/commits/3e4d98de12573f2518dd90b6417a47bd6f54430d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/terraform-docs/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/terraform-docs/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/te/terraform-docs/package.nix b/pkgs/by-name/te/terraform-docs/package.nix
-index fbee13db8c5c..5dd27067b76c 100644
+index 5dd27067b76c..05f044413b5f 100644
 --- a/pkgs/by-name/te/terraform-docs/package.nix
 +++ b/pkgs/by-name/te/terraform-docs/package.nix
-@@ -1,11 +1,15 @@
- {
-   stdenv,
-   lib,
--  buildGoModule,
-+  # Build fails with Go 1.25, with the following error:
-+  # 'vendor/golang.org/x/tools/internal/tokeninternal/tokeninternal.go:64:9: invalid array length -delta * delta (constant -256 of type int64)'
-+  # Wait for upstream to update their vendored dependencies before unpinning.
-+  buildGo124Module,
-   fetchFromGitHub,
-   installShellFiles,
- }:
--buildGoModule rec {
-+
-+buildGo124Module rec {
-   pname = "terraform-docs";
-   version = "0.20.0";
+@@ -16,12 +16,19 @@ buildGo124Module rec {
+   src = fetchFromGitHub {
+     owner = "terraform-docs";
+     repo = "terraform-docs";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-DiKoYAe7vcNy35ormKHYZcZrGK/MEb6VmcHWPgrbmUg=";
+   };
  
+   vendorHash = "sha256-ynyYpX41LJxGhf5kF2AULj+VKROjsvTjVPBnqG+JGSg=";
+ 
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  env.CGO_ENABLED = 0;
++
+   excludedPackages = [ "scripts" ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
