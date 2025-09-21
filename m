@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] [staging-next] yajl, libuvc: CMake 4 compat (#445015)
-Date: Sun, 21 Sep 2025 05:31:38 +0000
-Message-ID: <444862.patch.b8b6b30ae0b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] Merge master into staging-next
+Date: Sun, 21 Sep 2025 05:31:39 +0000
+Message-ID: <444862.patch.7aea249c7bf7@nixpkgs.nixlore.dev>
 In-Reply-To: <444862@nixpkgs.nixlore.dev>
 References: <444862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862/commits/b8b6b30ae0b6c39706740dd30523723ac5d5793d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862/commits/7aea249c7bf7b162bb4728714b38ce394a0e0ba9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b8b6b30ae0b6c39706740dd30523723ac5d5793d is a merge and has no patch of its own.]
+[nixlore: commit 7aea249c7bf7b162bb4728714b38ce394a0e0ba9 is a merge and has no patch of its own.]
