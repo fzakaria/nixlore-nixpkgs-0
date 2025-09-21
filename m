@@ -1,63 +1,95 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: use makeBinaryWrapper to wrap mpv executable
-Date: Sun, 21 Sep 2025 10:30:57 +0000
-Message-ID: <444931.patch.6a75458a27d5@nixpkgs.nixlore.dev>
-In-Reply-To: <444931@nixpkgs.nixlore.dev>
-References: <444931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nocasedict: fetch src from GitHub
+Date: Sun, 21 Sep 2025 10:32:00 +0000
+Message-ID: <444922.c3315905618@nixpkgs.nixlore.dev>
+In-Reply-To: <444922@nixpkgs.nixlore.dev>
+References: <444922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444931/commits/6a75458a27d5f25b095efd54681042dafeec9b40
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444922#issuecomment-3315905618
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/default.nix | 4 ++--
- pkgs/applications/video/mpv/wrapper.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result for [#444922](https://github.com/NixOS/nixpkgs/pull/444922)
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 6eeb4c40a1ad..b11bccf732b1 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -39,7 +39,7 @@
-   libvdpau,
-   libxkbcommon,
-   lua,
--  makeWrapper,
-+  makeBinaryWrapper,
-   libgbm,
-   meson,
-   mujs,
-@@ -159,7 +159,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     buildPackages.darwin.sigtool
-     swift
--    makeWrapper
-+    makeBinaryWrapper
-   ]
-   ++ lib.optionals waylandSupport [ wayland-scanner ];
- 
-diff --git a/pkgs/applications/video/mpv/wrapper.nix b/pkgs/applications/video/mpv/wrapper.nix
-index 874aedb7c076..bbfdab038454 100644
---- a/pkgs/applications/video/mpv/wrapper.nix
-+++ b/pkgs/applications/video/mpv/wrapper.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   buildEnv,
-   lib,
--  makeWrapper,
-+  makeBinaryWrapper,
-   mpvScripts,
-   symlinkJoin,
-   writeTextDir,
-@@ -102,7 +102,7 @@ let
-       # TODO: don't link all mpv outputs and convert package to mpv-unwrapped?
-       paths = [ mpv.all ];
- 
--      nativeBuildInputs = [ makeWrapper ];
-+      nativeBuildInputs = [ makeBinaryWrapper ];
- 
-       passthru.unwrapped = mpv;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444922`
+Commit: [`f99b2c33d6b70b09d8ea0fa1e233f6c3b629f9e6`](https://github.com/NixOS/nixpkgs/commit/f99b2c33d6b70b09d8ea0fa1e233f6c3b629f9e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f99b2c33d6b70b09d8ea0fa1e233f6c3b629f9e6..pull/444922/head))
+Merge: [`07ded811a4b18948d14f7747c9ba6780179b4ecf`](https://github.com/NixOS/nixpkgs/commit/07ded811a4b18948d14f7747c9ba6780179b4ecf)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/17892118245
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- nagiosPlugins.check_esxi_hardware
+- python312Packages.pywbem
+- python312Packages.pywbem.dist
+- python313Packages.pywbem
+- python313Packages.pywbem.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nocasedict
+- python312Packages.nocasedict.dist
+- python313Packages.nocasedict
+- python313Packages.nocasedict.dist
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- nagiosPlugins.check_esxi_hardware
+- python312Packages.pywbem
+- python312Packages.pywbem.dist
+- python313Packages.pywbem
+- python313Packages.pywbem.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nocasedict
+- python312Packages.nocasedict.dist
+- python313Packages.nocasedict
+- python313Packages.nocasedict.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 5 packages failed to build:
+
+- nagiosPlugins.check_esxi_hardware
+- python312Packages.pywbem
+- python312Packages.pywbem.dist
+- python313Packages.pywbem
+- python313Packages.pywbem.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nocasedict
+- python312Packages.nocasedict.dist
+- python313Packages.nocasedict
+- python313Packages.nocasedict.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 5 packages failed to build:
+
+- nagiosPlugins.check_esxi_hardware
+- python312Packages.pywbem
+- python312Packages.pywbem.dist
+- python313Packages.pywbem
+- python313Packages.pywbem.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nocasedict
+- python312Packages.nocasedict.dist
+- python313Packages.nocasedict
+- python313Packages.nocasedict.dist
