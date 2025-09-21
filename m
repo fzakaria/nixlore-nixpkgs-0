@@ -1,17 +1,171 @@
-From: "bolives-hax" <bolives-hax@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/rutorrent: rutorrent rpc freezes
-Date: Sun, 21 Sep 2025 13:29:28 +0000
-Message-ID: <444923.c3315997028@nixpkgs.nixlore.dev>
-In-Reply-To: <444923@nixpkgs.nixlore.dev>
-References: <444923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.sqlite-migrate: 0.1a2 -> 0.1b0
+Date: Sun, 21 Sep 2025 13:30:19 +0000
+Message-ID: <444958.c3315997480@nixpkgs.nixlore.dev>
+In-Reply-To: <444958@nixpkgs.nixlore.dev>
+References: <444958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444923#issuecomment-3315997028
-X-GitHub-Login: bolives-hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444958#issuecomment-3315997480
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also maybe try not to share the xmlrpc with for example lidarr or radarr or such software nor expose it over the network while rutorrent is using it directly. As **to my knowledge** rtorrent doesn't support multiple things connecting to the rpcsock at the same time. 
+## `nixpkgs-review` result
 
-If you want to have other software access rtorrent though [PluginHTTPRP](https://github.com/Novik/ruTorrent/wiki/PluginHTTPRPC) exists and is pretty neat! If you want to use it make sure to not use `/RPC2` or whatever it was previously exposed as but instead use `/plugins/httprpc/action.php` (I tested this in transdroid and I've been told it also works in the *rarr suites which is usually what people connect to rtorrent other than rutorrent ig)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444958`
+Commit: `27754fc2007206e3ed896839f53dfbe9e8c123e8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 145 packages built:
+
+- llm
+- python312Packages.llm
+- python312Packages.llm-anthropic
+- python312Packages.llm-anthropic.dist
+- python312Packages.llm-cmd
+- python312Packages.llm-cmd.dist
+- python312Packages.llm-command-r
+- python312Packages.llm-command-r.dist
+- python312Packages.llm-deepseek
+- python312Packages.llm-deepseek.dist
+- python312Packages.llm-docs
+- python312Packages.llm-docs.dist
+- python312Packages.llm-echo
+- python312Packages.llm-echo.dist
+- python312Packages.llm-fragments-github
+- python312Packages.llm-fragments-github.dist
+- python312Packages.llm-fragments-pypi
+- python312Packages.llm-fragments-pypi.dist
+- python312Packages.llm-fragments-reader
+- python312Packages.llm-fragments-reader.dist
+- python312Packages.llm-fragments-symbex
+- python312Packages.llm-fragments-symbex.dist
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python312Packages.llm-git
+- python312Packages.llm-git.dist
+- python312Packages.llm-github-copilot
+- python312Packages.llm-github-copilot.dist
+- python312Packages.llm-grok
+- python312Packages.llm-grok.dist
+- python312Packages.llm-groq
+- python312Packages.llm-groq.dist
+- python312Packages.llm-hacker-news
+- python312Packages.llm-hacker-news.dist
+- python312Packages.llm-jq
+- python312Packages.llm-jq.dist
+- python312Packages.llm-llama-server
+- python312Packages.llm-llama-server.dist
+- python312Packages.llm-mistral
+- python312Packages.llm-mistral.dist
+- python312Packages.llm-ollama
+- python312Packages.llm-ollama.dist
+- python312Packages.llm-openai-plugin
+- python312Packages.llm-openai-plugin.dist
+- python312Packages.llm-openrouter
+- python312Packages.llm-openrouter.dist
+- python312Packages.llm-pdf-to-images
+- python312Packages.llm-pdf-to-images.dist
+- python312Packages.llm-perplexity
+- python312Packages.llm-perplexity.dist
+- python312Packages.llm-sentence-transformers
+- python312Packages.llm-sentence-transformers.dist
+- python312Packages.llm-templates-fabric
+- python312Packages.llm-templates-fabric.dist
+- python312Packages.llm-templates-github
+- python312Packages.llm-templates-github.dist
+- python312Packages.llm-tools-datasette
+- python312Packages.llm-tools-datasette.dist
+- python312Packages.llm-tools-quickjs
+- python312Packages.llm-tools-quickjs.dist
+- python312Packages.llm-tools-simpleeval
+- python312Packages.llm-tools-simpleeval.dist
+- python312Packages.llm-tools-sqlite
+- python312Packages.llm-tools-sqlite.dist
+- python312Packages.llm-venice
+- python312Packages.llm-venice.dist
+- python312Packages.llm-video-frames
+- python312Packages.llm-video-frames.dist
+- python312Packages.llm.dist
+- python312Packages.sqlite-migrate
+- python312Packages.sqlite-migrate.dist
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-anthropic.dist
+- python313Packages.llm-cmd
+- python313Packages.llm-cmd.dist
+- python313Packages.llm-command-r
+- python313Packages.llm-command-r.dist
+- python313Packages.llm-deepseek
+- python313Packages.llm-deepseek.dist
+- python313Packages.llm-docs
+- python313Packages.llm-docs.dist
+- python313Packages.llm-echo
+- python313Packages.llm-echo.dist
+- python313Packages.llm-fragments-github
+- python313Packages.llm-fragments-github.dist
+- python313Packages.llm-fragments-pypi
+- python313Packages.llm-fragments-pypi.dist
+- python313Packages.llm-fragments-reader
+- python313Packages.llm-fragments-reader.dist
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-fragments-symbex.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+- python313Packages.llm-git
+- python313Packages.llm-git.dist
+- python313Packages.llm-github-copilot
+- python313Packages.llm-github-copilot.dist
+- python313Packages.llm-grok
+- python313Packages.llm-grok.dist
+- python313Packages.llm-groq
+- python313Packages.llm-groq.dist
+- python313Packages.llm-hacker-news
+- python313Packages.llm-hacker-news.dist
+- python313Packages.llm-jq
+- python313Packages.llm-jq.dist
+- python313Packages.llm-llama-server
+- python313Packages.llm-llama-server.dist
+- python313Packages.llm-mistral
+- python313Packages.llm-mistral.dist
+- python313Packages.llm-ollama
+- python313Packages.llm-ollama.dist
+- python313Packages.llm-openai-plugin
+- python313Packages.llm-openai-plugin.dist
+- python313Packages.llm-openrouter
+- python313Packages.llm-openrouter.dist
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-pdf-to-images.dist
+- python313Packages.llm-perplexity
+- python313Packages.llm-perplexity.dist
+- python313Packages.llm-sentence-transformers
+- python313Packages.llm-sentence-transformers.dist
+- python313Packages.llm-templates-fabric
+- python313Packages.llm-templates-fabric.dist
+- python313Packages.llm-templates-github
+- python313Packages.llm-templates-github.dist
+- python313Packages.llm-tools-datasette
+- python313Packages.llm-tools-datasette.dist
+- python313Packages.llm-tools-quickjs
+- python313Packages.llm-tools-quickjs.dist
+- python313Packages.llm-tools-simpleeval
+- python313Packages.llm-tools-simpleeval.dist
+- python313Packages.llm-tools-sqlite
+- python313Packages.llm-tools-sqlite.dist
+- python313Packages.llm-venice
+- python313Packages.llm-venice.dist
+- python313Packages.llm-video-frames
+- python313Packages.llm-video-frames.dist
+- python313Packages.llm.dist
+- python313Packages.sqlite-migrate
+- python313Packages.sqlite-migrate.dist
