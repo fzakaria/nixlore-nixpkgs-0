@@ -1,57 +1,31 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "Onni Hakala" <onni@flaky.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [testing] duckdb: 1.3.2 -> 1.4.0
-Date: Sun, 21 Sep 2025 14:32:48 +0000
-Message-ID: <444982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] duckdb: 1.3.2 -> 1.4.0
+Date: Sun, 21 Sep 2025 14:32:49 +0000
+Message-ID: <444982.patch.0b23756dcf2f@nixpkgs.nixlore.dev>
+In-Reply-To: <444982@nixpkgs.nixlore.dev>
+References: <444982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444982/commits/0b23756dcf2fb55cd9db8affc7288783a9b9c12c
 X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This [draft] PR was created to run CI to reveal the next nixpkgs-review error described in https://github.com/NixOS/nixpkgs/pull/444225#issuecomment-3316083087 rebased after having fixed the broken scipp hash in https://github.com/NixOS/nixpkgs/pull/444684 initially causing nixpkgs-review to fail on #444225 prior to the op of #444225 having done so.
-
 ---
+ pkgs/by-name/du/duckdb/versions.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444982
-base-commit: e9ff8825add60c465423746bfb546a2bd29d750b
+diff --git a/pkgs/by-name/du/duckdb/versions.json b/pkgs/by-name/du/duckdb/versions.json
+index a6127ebe6d3e..ba4e4f481afa 100644
+--- a/pkgs/by-name/du/duckdb/versions.json
++++ b/pkgs/by-name/du/duckdb/versions.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "1.3.2",
+-  "rev": "0b83e5d2f68bc02dfefde74b846bd039f078affa",
+-  "hash": "sha256-6NMQ893g+nOiH8dnb63oa+fZMNXs8N6tJv+Er4x547U="
++  "version": "1.4.0",
++  "rev": "b8a06e4a22672e254cd0baa68a3dbed2eb51c56e",
++  "hash": "sha256-ywQU+G8+VF+CiCb0Kgnx9cqKBBUEs4JG0iqh/OQS980="
+ }
