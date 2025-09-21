@@ -1,72 +1,56 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/27] rocmPackages.hipcc: don't depend on rocm-merged-llvm
-Date: Sun, 21 Sep 2025 05:21:50 +0000
-Message-ID: <444860.patch.645a298fb34f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/27] rocmPackages.ck4inductor: don't depend on rocm-merged-llvm
+Date: Sun, 21 Sep 2025 05:21:51 +0000
+Message-ID: <444860.patch.766dabeb3845@nixpkgs.nixlore.dev>
 In-Reply-To: <444860@nixpkgs.nixlore.dev>
 References: <444860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444860/commits/645a298fb34fb8b882540da4285733afb3e8bcdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444860/commits/766dabeb38450d1c01c1f0b3035f384638c84883
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/6/default.nix      |  5 +----
- .../development/rocm-modules/6/hipcc/default.nix | 16 +++++++++++-----
- 2 files changed, 12 insertions(+), 9 deletions(-)
+ .../rocm-modules/6/composable_kernel/ck4inductor.nix          | 4 ++--
+ pkgs/development/rocm-modules/6/default.nix                   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix b/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
+index c60552c490a2..5f839677bca0 100644
+--- a/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
++++ b/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
+@@ -3,9 +3,9 @@
+   python,
+   composable_kernel,
+   lib,
++  rocm-toolchain,
+   setuptools,
+   setuptools-scm,
+-  rocm-merged-llvm,
+ }:
+ buildPythonPackage {
+   pyproject = true;
+@@ -25,7 +25,7 @@ buildPythonPackage {
+   propagatedBuildInputs = [
+     # At runtime will fail to compile anything with ck4inductor without this
+     # can't easily use in checks phase because most of the compiler machinery is in torch
+-    rocm-merged-llvm
++    rocm-toolchain
+   ];
+   checkPhase = ''
+     if [ ! -d "$out/${python.sitePackages}/ck4inductor" ]; then
 diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
-index 7c259148e23d..4bacc45b30ee 100644
+index 4bacc45b30ee..418f608b5707 100644
 --- a/pkgs/development/rocm-modules/6/default.nix
 +++ b/pkgs/development/rocm-modules/6/default.nix
-@@ -80,10 +80,7 @@ let
+@@ -177,7 +177,7 @@ let
  
-       hip-common = self.callPackage ./hip-common { };
- 
--      hipcc = self.callPackage ./hipcc {
--        stdenv = origStdenv;
+       ck4inductor = pyPackages.callPackage ./composable_kernel/ck4inductor.nix {
+         inherit (self) composable_kernel;
 -        inherit (llvm) rocm-merged-llvm;
--      };
-+      hipcc = self.callPackage ./hipcc { stdenv = origStdenv; };
++        inherit (llvm) rocmcxx;
+       };
  
-       # Replaces hip, opencl-runtime, and rocclr
-       clr = self.callPackage ./clr { };
-diff --git a/pkgs/development/rocm-modules/6/hipcc/default.nix b/pkgs/development/rocm-modules/6/hipcc/default.nix
-index 4dc1c609036e..1525cb49b223 100644
---- a/pkgs/development/rocm-modules/6/hipcc/default.nix
-+++ b/pkgs/development/rocm-modules/6/hipcc/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  rocm-merged-llvm,
-+  llvm,
-   cmake,
-   lsb-release,
- }:
-@@ -9,13 +9,19 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hipcc";
-   # In-tree with ROCm LLVM
--  inherit (rocm-merged-llvm) version;
--  src = rocm-merged-llvm.llvm-src;
-+  inherit (llvm.llvm) version;
-+  src = llvm.llvm.monorepoSrc;
-   sourceRoot = "${finalAttrs.src.name}/amd/hipcc";
-+  strictDeps = true;
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    llvm.rocm-toolchain
-+    cmake
-+  ];
- 
--  buildInputs = [ rocm-merged-llvm ];
-+  buildInputs = [
-+    llvm.clang-unwrapped
-+  ];
- 
-   patches = [
-     # https://github.com/ROCm/llvm-project/pull/183
+       half = self.callPackage ./half { };
