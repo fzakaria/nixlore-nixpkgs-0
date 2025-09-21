@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiopvapi: 3.1.1 -> 3.2.1
-Date: Sun, 21 Sep 2025 13:32:52 +0000
-Message-ID: <444881.merged.1758461572@nixpkgs.nixlore.dev>
-In-Reply-To: <444881@nixpkgs.nixlore.dev>
-References: <444881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pick-colour-picker: use standard version number, add updateScript
+Date: Sun, 21 Sep 2025 13:33:08 +0000
+Message-ID: <444835.merged.1758461588@nixpkgs.nixlore.dev>
+In-Reply-To: <444835@nixpkgs.nixlore.dev>
+References: <444835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444881
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444835
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ada0a723e3e75951c70709acdb9e3c192cfced0.
+Merged into master as 6e2fc6903bfc66a81918cc6ea27a3c4df9a9abaa.
