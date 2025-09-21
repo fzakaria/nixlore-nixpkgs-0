@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ghc: 9.8.4 -> 9.10.3; Stackage LTS: 23.27 -> 24.9
-Date: Sat, 20 Sep 2025 21:15:11 +0000
-Message-ID: <429810.c3315264888@nixpkgs.nixlore.dev>
-In-Reply-To: <429810@nixpkgs.nixlore.dev>
-References: <429810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.awkward: 2.8.5 -> 2.8.9
+Date: Sun, 21 Sep 2025 08:20:20 +0000
+Message-ID: <429815.closed.1758442820@nixpkgs.nixlore.dev>
+In-Reply-To: <429815@nixpkgs.nixlore.dev>
+References: <429815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3315264888
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things to look into fixing on staging(-next):
-
-- [x] Downgrade hpack for stack https://github.com/NixOS/nixpkgs/pull/444773
-- [ ] Fix krank https://github.com/guibou/krank/pull/101
-- [ ] taffybar more or less blocked on https://github.com/taffybar/taffybar/issues/606
-- [x] arbtt https://github.com/NixOS/nixpkgs/pull/444799
-- [ ] termonad https://github.com/cdepillabout/termonad/issues/253 https://github.com/cdepillabout/termonad/issues/250
-- [ ] lhs2tex
-- [x] https://github.com/NixOS/nixpkgs/pull/444786
-- [x] monad-bayes
-- [x] binrep https://github.com/NixOS/nixpkgs/pull/444799
-- [x] patat
-- [x] spago https://github.com/NixOS/nixpkgs/pull/324944
+Closed without merging.
