@@ -1,19 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 6479 -> 6670
-Date: Sun, 21 Sep 2025 21:57:01 +0000
-Message-ID: <445014.c3316288214@nixpkgs.nixlore.dev>
-In-Reply-To: <445014@nixpkgs.nixlore.dev>
-References: <445014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpredict-unstable: 2.2.1-unstable-2024-09-17 -> 2.2.1-unstable-2025-09-20
+Date: Sun, 21 Sep 2025 22:04:04 +0000
+Message-ID: <444977.merged.1758492244@nixpkgs.nixlore.dev>
+In-Reply-To: <444977@nixpkgs.nixlore.dev>
+References: <444977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445014#issuecomment-3316288214
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444977
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are there some specific requirements for RoCm builders?
-
-:sweat_smile: only as a hack due to rebuild times making it very hard to maintain the package set
-
-https://github.com/NixOS/nixpkgs/blob/5aba864ed701d0a71d0d9d1bb1a16a3875ab95af/pkgs/development/rocm-modules/6/llvm/default.nix#L230-L238
+Merged into master as 64ce3a4d0edc7e0857d5c6a54dc7aea97c08303d.
