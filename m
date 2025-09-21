@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] stuntrally: update meta.description
-Date: Sun, 21 Sep 2025 20:38:54 +0000
-Message-ID: <445054.patch.f87cab852c70@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] stuntrally: enable strict deps
+Date: Sun, 21 Sep 2025 20:38:55 +0000
+Message-ID: <445054.patch.826a9b2ccb1d@nixpkgs.nixlore.dev>
 In-Reply-To: <445054@nixpkgs.nixlore.dev>
 References: <445054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445054/commits/f87cab852c70a72e3650c18d4a42a01ff37b0bff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445054/commits/826a9b2ccb1d3b77d696ad81fbcd699e9c5603e8
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/st/stuntrally/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/st/stuntrally/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/st/stuntrally/package.nix b/pkgs/by-name/st/stuntrally/package.nix
-index 006391a14f03..5215b97cbaf7 100644
+index 5215b97cbaf7..204132e7deb1 100644
 --- a/pkgs/by-name/st/stuntrally/package.nix
 +++ b/pkgs/by-name/st/stuntrally/package.nix
-@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
+@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "@GAME_CONFIG_DIR@" "$out/share/stuntrally3/config"
+   '';
  
-   meta = {
--    description = "Stunt Rally game with Track Editor, based on VDrift and OGRE";
-+    description = "3D racing game with Sci-Fi elements and own Track Editor";
-     homepage = "https://cryham.org/stuntrally/";
-     mainProgram = "stuntrally3";
-     license = lib.licenses.gpl3Plus;
++  strictDeps = true;
+   nativeBuildInputs = [
+     cmake
+     pkg-config
