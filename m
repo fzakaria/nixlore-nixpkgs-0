@@ -1,27 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aks-mcp-server: init at v0.0.08
-Date: Sun, 21 Sep 2025 17:46:01 +0000
-Message-ID: <443662.rc2366324477@nixpkgs.nixlore.dev>
-In-Reply-To: <443662.rc2354470101@nixpkgs.nixlore.dev>
-References: <443662@nixpkgs.nixlore.dev> <443662.rc2354470101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide(java-users): clean callPackage overrides, by-name some
+Date: Sun, 21 Sep 2025 19:12:19 +0000
+Message-ID: <443954.c3316203057@nixpkgs.nixlore.dev>
+In-Reply-To: <443954@nixpkgs.nixlore.dev>
+References: <443954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443662#discussion_r2366324477
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443954#issuecomment-3316203057
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ak/aks-mcp-server/package.nix b/pkgs/by-name/ak/aks-mcp-server/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +      Service clusters through the Model Context Protocol. It translates natural
-> +      language requests into AKS operations and provides cluster information,
-> +      network details, and resource management capabilities.
-> +    '';
-> +    homepage = "https://github.com/Azure/aks-mcp";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ];
-> +    platforms = platforms.unix; # Now supports both Linux and macOS with withoutebpf
-
-Arguably we should drop this entirely, as `buildGoModule` makes `meta.platforms` default to what we know the Go compiler within Nixpkgs supports — whether this needs to be updated for Windows (right now it’s just the Unixes), I don’t know, but might be best to just stick with it.
+@wolfgangwalther should I drop the changes to `maptool` also?
