@@ -1,37 +1,15 @@
-From: "hackeryarn" <artemchernyak@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kustomize-sops: add binary
-Date: Sun, 21 Sep 2025 14:38:19 +0000
-Message-ID: <444984.patch.3749d1efccac@nixpkgs.nixlore.dev>
-In-Reply-To: <444984@nixpkgs.nixlore.dev>
-References: <444984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] phpPackages.composer: 2.8.11 -> 2.8.12
+Date: Sun, 21 Sep 2025 14:39:39 +0000
+Message-ID: <444949.merged.1758465579@nixpkgs.nixlore.dev>
+In-Reply-To: <444949@nixpkgs.nixlore.dev>
+References: <444949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444984/commits/3749d1efccac49b5f4d31c1f6daefbb0908f5976
-X-GitHub-Login: hackeryarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444949
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kustomize/kustomize-sops.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/kustomize/kustomize-sops.nix b/pkgs/development/tools/kustomize/kustomize-sops.nix
-index 9db6c4d19ccf..12f356002eed 100644
---- a/pkgs/development/tools/kustomize/kustomize-sops.nix
-+++ b/pkgs/development/tools/kustomize/kustomize-sops.nix
-@@ -18,10 +18,12 @@ buildGoModule rec {
-   vendorHash = "sha256-UyDW4WgDgEygMxrxbCATxlPk9KAuc9lO/ldSFyydZUA=";
- 
-   installPhase = ''
-+    mkdir -p $out/bin
-     mkdir -p $out/lib/viaduct.ai/v1/ksops/
-     mkdir -p $out/lib/viaduct.ai/v1/ksops-exec/
--    mv $GOPATH/bin/kustomize-sops $out/lib/viaduct.ai/v1/ksops/ksops
--    ln -s $out/lib/viaduct.ai/v1/ksops/ksops $out/lib/viaduct.ai/v1/ksops-exec/ksops-exec
-+    mv $GOPATH/bin/kustomize-sops $out/bin/ksops
-+    ln -s $out/bin/ksops $out/lib/viaduct.ai/v1/ksops-exec/ksops-exec
-+    ln -s $ous/bin/ksops $out/lib/viaduct.ai/v1/ksops/ksops
-   '';
- 
-   # Tests are broken in a nix environment
+Merged into release-25.05 as 2bb4218e1e25df83bf9db0a71aeedad09b684659.
