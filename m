@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 6479 -> 6670
-Date: Sun, 21 Sep 2025 17:17:11 +0000
-Message-ID: <445014.patch.66bfbcbba297@nixpkgs.nixlore.dev>
-In-Reply-To: <445014@nixpkgs.nixlore.dev>
-References: <445014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-09-05 -> 0-unstable-2025-09-14
+Date: Sun, 21 Sep 2025 17:19:39 +0000
+Message-ID: <444586.r3250096191@nixpkgs.nixlore.dev>
+In-Reply-To: <444586@nixpkgs.nixlore.dev>
+References: <444586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445014/commits/66bfbcbba297958d5c1f6aab2375df75e2774de9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444586#pullrequestreview-3250096191
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 782bc5fe98bf..1c6a8c92341f 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -75,13 +75,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "6479";
-+  version = "6670";
- 
-   src = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-wgfYjG9m/ainCI85FlCb12Dz01R+pZfFeDX613M4xpQ=";
-+    hash = "sha256-B4Qog7RLcre8KB9N+aVUZSJwlkHIIcCxR8jySoxbXoQ=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
