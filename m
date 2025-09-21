@@ -1,55 +1,58 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cargo-auditable: 0.6.5 -> 0.7.1
-Date: Sun, 21 Sep 2025 21:14:37 +0000
-Message-ID: <445070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cargo-auditable: 0.6.5 -> 0.7.0
+Date: Sun, 21 Sep 2025 21:14:38 +0000
+Message-ID: <445070.patch.de074e602fe5@nixpkgs.nixlore.dev>
+In-Reply-To: <445070@nixpkgs.nixlore.dev>
+References: <445070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445070/commits/de074e602fe517bbd40f2e248f2a64f68f2ab0f7
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: rust-secure-code/cargo-auditable#225
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../compilers/rust/cargo-auditable.nix           | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445070
-base-commit: 254f2523a7e842ef33dfc8a594bcabafc8bf8dc9
+diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
+index 37728f81d5b3..480006bc79f5 100644
+--- a/pkgs/development/compilers/rust/cargo-auditable.nix
++++ b/pkgs/development/compilers/rust/cargo-auditable.nix
+@@ -10,23 +10,31 @@
+ let
+   args = rec {
+     pname = "cargo-auditable";
+-    version = "0.6.5";
++    version = "0.7.0";
+ 
+     src = fetchFromGitHub {
+       owner = "rust-secure-code";
+       repo = "cargo-auditable";
+-      rev = "v${version}";
+-      sha256 = "sha256-zjv2/qZM0vRyz45DeKRtPHaamv2iLtjpSedVTEXeDr8=";
++      tag = "v${version}";
++      hash = "sha256-hFdG3LEPhk1UqlmWwFaHs9d2xyl6edb4WfOYgcE9/8I=";
+     };
+ 
+     cargoDeps = rustPlatform.fetchCargoVendor {
+       inherit pname version src;
+-      hash = "sha256-oTPGmoGlNfPVZ6qha/oXyPJp94fT2cNlVggbIGHf2bc=";
++      hash = "sha256-2dAlo+5rwzU2DxsbjBfri/lF6NFIvNeY7gx8we/5aQs=";
+     };
+ 
+     checkFlags = [
+       # requires wasm32-unknown-unknown target
+       "--skip=test_wasm"
++      # Fails starting from 0.6.6 due to rustc argument parsing changes
++      # (pico-args eq-separator feature or --emit flag handling).
++      "--skip=test_self_hosting"
++      # Fails starting from 0.7.0 when the test runs with sbom=true.
++      # The test sets CARGO_BUILD_SBOM=true which propagates to nested cargo builds.
++      # Nested builds try to use `-Z sbom`, but stable Cargo doesn't support this flag.
++      # (RUSTC_BOOTSTRAP=1 only affects rustc, not Cargo's -Z flags)
++      "--skip=test_proc_macro"
+     ];
+ 
+     meta = with lib; {
