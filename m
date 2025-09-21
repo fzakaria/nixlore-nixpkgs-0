@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uradvd: 0-unstable-2025-08-16 -> r26-1e64364d
-Date: Sun, 21 Sep 2025 13:01:13 +0000
-Message-ID: <443901.rc2366220883@nixpkgs.nixlore.dev>
-In-Reply-To: <443901.rc2365546463@nixpkgs.nixlore.dev>
-References: <443901@nixpkgs.nixlore.dev> <443901.rc2365546463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go 0.17.12 -> 0.18.3
+Date: Sun, 21 Sep 2025 13:12:07 +0000
+Message-ID: <443752.c3315987934@nixpkgs.nixlore.dev>
+In-Reply-To: <443752@nixpkgs.nixlore.dev>
+References: <443752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443901#discussion_r2366220883
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443752#issuecomment-3315987934
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ur/uradvd/package.nix b/pkgs/by-name/ur/uradvd/package.nix
-> @@ -23,6 +31,12 @@ stdenv.mkDerivation {
->      runHook postInstall
->    '';
->  
-> +  passthru.tests.version = testers.testVersion {
-> +    package = uradvd;
-> +    command = "uradvd --version";
-> +    version = "uradvd ${finalAttrs.version}";
-> +  };
-
-`versionCheckHook` runs at build time, whereas `passthru.tests.version` need to be run separately.
-Yes, the test works with a "contains" strategy, but this is good enough.
+Thanks, all is fine but before someone merges this you'll need to squash the commits into one `vacuum-go: 0.17.12 -> 0.18.3`
