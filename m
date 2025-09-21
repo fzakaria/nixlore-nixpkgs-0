@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nrc-wrapper-go: init at v1.3.8-2
-Date: Sun, 21 Sep 2025 00:31:45 +0000
-Message-ID: <443525.r3249322972@nixpkgs.nixlore.dev>
-In-Reply-To: <443525@nixpkgs.nixlore.dev>
-References: <443525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] postgresql_jdbc: add junixsocket-common and junixsocket-native-common
+Date: Sun, 21 Sep 2025 11:24:21 +0000
+Message-ID: <443533.closed.1758453861@nixpkgs.nixlore.dev>
+In-Reply-To: <443533@nixpkgs.nixlore.dev>
+References: <443533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443525#pullrequestreview-3249322972
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443533
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Closed without merging.
