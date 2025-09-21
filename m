@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_065/100]_haskellPackages.pandoc-crossref:_revert_patch_r?= =?utf-8?q?equiring_pandoc>=3D3.8_(=E2=80=A6?=
-Date: Sun, 21 Sep 2025 05:32:07 +0000
-Message-ID: <444862.patch.f921c6fa2ad3@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] ihaskell: re-enable ihaskell-diagrams
+Date: Sun, 21 Sep 2025 05:32:08 +0000
+Message-ID: <444862.patch.d74914e95884@nixpkgs.nixlore.dev>
 In-Reply-To: <444862@nixpkgs.nixlore.dev>
 References: <444862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862/commits/f921c6fa2ad3da61c7c233e32fd6c22844c39b24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444862/commits/d74914e95884b2628eacc1fed8042a9c604ef58d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f921c6fa2ad3da61c7c233e32fd6c22844c39b24 is a merge and has no patch of its own.]
+---
+ pkgs/development/tools/haskell/ihaskell/wrapper.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/haskell/ihaskell/wrapper.nix b/pkgs/development/tools/haskell/ihaskell/wrapper.nix
+index 21984b6e8da4..d33fb0fa5bf7 100644
+--- a/pkgs/development/tools/haskell/ihaskell/wrapper.nix
++++ b/pkgs/development/tools/haskell/ihaskell/wrapper.nix
+@@ -14,9 +14,7 @@ let
+     [
+       self.ihaskell
+       self.ihaskell-blaze
+-      # Doesn't work with latest ihaskell versions missing an unrelated change
+-      # https://github.com/IHaskell/IHaskell/issues/1378
+-      # self.ihaskell-diagrams
++      self.ihaskell-diagrams
+     ]
+     ++ packages self
+   );
