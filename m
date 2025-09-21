@@ -1,29 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nebula: enable reloadable configuration
-Date: Sun, 21 Sep 2025 17:08:29 +0000
-Message-ID: <444668.rc2366312061@nixpkgs.nixlore.dev>
-In-Reply-To: <444668.rc2366028992@nixpkgs.nixlore.dev>
-References: <444668@nixpkgs.nixlore.dev> <444668.rc2366028992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.arelle: 2.30.25 -> 2.37.59
+Date: Sun, 21 Sep 2025 17:08:34 +0000
+Message-ID: <444607.c3316126583@nixpkgs.nixlore.dev>
+In-Reply-To: <444607@nixpkgs.nixlore.dev>
+References: <444607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444668#discussion_r2366312061
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444607#issuecomment-3316126583
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
-> @@ -212,47 +268,10 @@ in
-> [...]
-> -                You will likely experience connectivity issues: https://nebula.defined.net/docs/config/listen/#listenport
-> -              ''
-> -              settings
-> -          );
-> +          settings = genSettings netName netCfg;
-> +          generatedConfigFile = genConfigFile netName settings;
-> +          configFile =
-> +            if netCfg.enableReload then "/etc/nebula/${netName}-nebula.yml" else generatedConfigFile;
+Alright I pushed a commit that makes use of `lib.fix` to get rid of whatever crazy schenanigans were going on with those self references.
 
-That's reasonable! To fix that, one thing you could do is use lib.versionAtLeast on `config.system.stateVersion` with 25.11 as the version, and document it in the release notes.
-
-So if the user has their stateVersion recent, it always keeps the file in the new location, otherwise it only does that if they have enabled reloads (which is reasonable)
+Also, I opted to use `command -v` (it is similar to `which`) for checking the gui executable.
