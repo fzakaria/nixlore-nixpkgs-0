@@ -1,44 +1,38 @@
-From: "Zirconium419122" <Zirconium419122@users.noreply.github.com>
+From: "Zirconium419122" <rasmus@liaskar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastchess: 1.5.0-alpha -> 1.6.0-alpha
-Date: Sun, 21 Sep 2025 14:00:30 +0000
-Message-ID: <444976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastchess: 1.5.0-alpha -> 1.6.0-alpha
+Date: Sun, 21 Sep 2025 14:00:31 +0000
+Message-ID: <444976.patch.616b19c5b9d6@nixpkgs.nixlore.dev>
+In-Reply-To: <444976@nixpkgs.nixlore.dev>
+References: <444976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444976/commits/616b19c5b9d647b348e41bf59f6d4cd393b10777
 X-GitHub-Login: Zirconium419122
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update fastchess from `1.5.0-alpha` to `1.6.0-alpha`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
+ pkgs/by-name/fa/fastchess/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444976
-base-commit: 4eec41eb91ed90e77a6e9d58f1209759cbe309e0
+diff --git a/pkgs/by-name/fa/fastchess/package.nix b/pkgs/by-name/fa/fastchess/package.nix
+index 33ff803c7070..b5d8f46b6d18 100644
+--- a/pkgs/by-name/fa/fastchess/package.nix
++++ b/pkgs/by-name/fa/fastchess/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fastchess";
+-  version = "1.5.0-alpha";
++  version = "1.6.0-alpha";
+ 
+   src = fetchFromGitHub {
+     owner = "Disservin";
+     repo = "fastchess";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hpp10ioAh063LpZa5t2HCX+Fsr8Z6fhPIaTzMgtT1go=";
++    hash = "sha256-CyV9pKCqVXvgm/Lx62v6l3cr2xsVBs1iMOXAsGbpfXI=";
+   };
+ 
+   nativeBuildInputs = [
