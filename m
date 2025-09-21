@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: new workflow for kernel changes
-Date: Sun, 21 Sep 2025 15:18:29 +0000
-Message-ID: <444973.rc2366273235@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 15:19:23 +0000
+Message-ID: <444973.rc2366273719@nixpkgs.nixlore.dev>
 In-Reply-To: <444973.patch.9f95c2ace2ba@nixpkgs.nixlore.dev>
 References: <444973@nixpkgs.nixlore.dev> <444973.patch.9f95c2ace2ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444973#discussion_r2366273235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444973#discussion_r2366273719
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
 > @@ -495,6 +495,31 @@ In order to help the decision, CI automatically assigns [`rebuild` labels](https
->  As a rule of thumb, if the number of rebuilds is **500 or more**, consider targeting the `staging` branch instead of `master`; if the number is **1000 or more**, the pull request causes a mass rebuild, and should target the `staging` branch.
->  See [previously merged pull requests to the staging branches](https://github.com/NixOS/nixpkgs/issues?q=base%3Astaging+-base%3Astaging-next+is%3Amerged) to get a sense for what changes are considered mass rebuilds.
->  
-> +Please note that changes to the Linux kernel are an exception to this rule. These PRs go to `batch-with-kernel-updates`,
+> [...]
 > +see [the next section for more context](#changes-rebuilding-all-tests).
 > +
 > +### Changes rebuilding all tests
+> +[test-driver-rebuild]: #changes-rebuilding-all-tests
+> +
+> +Changes causing a rebuild of all tests get a special [`10.rebuild-all-nixos-tests`](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A10.rebuild-nixos-tests) label.
+> +
+> +This means that all VM tests get rebuild which poses a significant impact on the build infrastructure.
 
-I think we should be clear here that this is about these VM tests, not about passthru tests or so.
-
-```suggestion
-### Changes rebuilding all NixOS tests
-```
+This is a bit repetitive with the sentence before, yes all these tests are rebuild.
