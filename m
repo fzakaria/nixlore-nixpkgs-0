@@ -1,16 +1,27 @@
-From: "getreu" <getreu@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpnote: 1.25.14 -> 1.25.15
-Date: Sun, 21 Sep 2025 21:12:46 +0000
-Message-ID: <444935.c3316266784@nixpkgs.nixlore.dev>
-In-Reply-To: <444935@nixpkgs.nixlore.dev>
-References: <444935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: upgrade to zulu24
+Date: Sun, 21 Sep 2025 21:19:25 +0000
+Message-ID: <445018.c3316270221@nixpkgs.nixlore.dev>
+In-Reply-To: <445018@nixpkgs.nixlore.dev>
+References: <445018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444935#issuecomment-3316266784
-X-GitHub-Login: getreu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445018#issuecomment-3316270221
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445018`
+Commit: `a7ca96b1b028bca5cfa030ee39ae4364dc66848a`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sparrow
