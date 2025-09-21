@@ -1,17 +1,37 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Sun, 21 Sep 2025 05:27:20 +0000
-Message-ID: <444721.c3315513935@nixpkgs.nixlore.dev>
-In-Reply-To: <444721@nixpkgs.nixlore.dev>
-References: <444721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] rocmPackages: clean up, reduce closure sizes
+Date: Sun, 21 Sep 2025 05:28:07 +0000
+Message-ID: <444860.c3315514196@nixpkgs.nixlore.dev>
+In-Reply-To: <444860@nixpkgs.nixlore.dev>
+References: <444860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3315513935
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444860#issuecomment-3315514196
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/cosmic plans to add an ISO (#402741) once the packages are bumped to 'Beta 1' (#440950). Is there something that we need to do to make the ISOs available on `https://releases.nixos.org/nixos/25.11/nixos-25.11.$revision.$gitSha/nixos-cosmic-25.11.$revision.$gitSha-$system.iso`?
+## `nixpkgs-review` result
 
-We don't want to point beginners straight to Hydra to get their ISOs from, neither do we want to make the ISOs available on `nixos.org/download/`. I'd appreciate if instructions regarding this were provided in #402741 (so as to keep this thread specific to the release).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444860 --checkout commit --package rocmPackages.gfx90a.rocblas --package rocmPackages.gfx90a.hipblas --package rocmPackages.gfx90a.hipsparse --package rocmPackages.gfx90a.rocsparse --package rocmPackages.gfx90a.rocr-debug-agent --package rocmPackages.gfx90a.rocdbgapi --package rocmPackages.gfx90a.rocprofiler --package rocmPackages.gfx90a.hipfft --package rocmPackages.gfx90a.rocmlir --package rocmPackages.gfx90a.rocalution`
+Commit: `63462515d21d0a6db9516791f86cc0d9f5c4c8cb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- rocmPackages.gfx90a.hipblas
+- rocmPackages.gfx90a.hipfft
+- rocmPackages.gfx90a.hipsparse
+- rocmPackages.gfx90a.rocalution
+- rocmPackages.gfx90a.rocblas
+- rocmPackages.gfx90a.rocdbgapi
+- rocmPackages.gfx90a.rocdbgapi.doc (rocmPackages.gfx90a.rocdbgapi.doc.doc)
+- rocmPackages.gfx90a.rocmlir
+- rocmPackages.gfx90a.rocprofiler
+- rocmPackages.gfx90a.rocr-debug-agent
+- rocmPackages.gfx90a.rocsparse
