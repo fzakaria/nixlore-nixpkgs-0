@@ -1,52 +1,45 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/24] python313Packages.channels: 4.2.2 -> 4.3.1
-Date: Sun, 21 Sep 2025 16:22:27 +0000
-Message-ID: <445006.patch.086a9abf1260@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/24] jellyfin-ffmpeg: import patch from mainline ffmpeg to fix build
+Date: Sun, 21 Sep 2025 16:22:28 +0000
+Message-ID: <445006.patch.c1445975790f@nixpkgs.nixlore.dev>
 In-Reply-To: <445006@nixpkgs.nixlore.dev>
 References: <445006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/086a9abf1260f2f5db67562db6a41693f0d0143d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/c1445975790f9dae762653334165fc524a88a90f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/channels/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/channels/default.nix b/pkgs/development/python-modules/channels/default.nix
-index b7b66ffc7dea..e526925b696b 100644
---- a/pkgs/development/python-modules/channels/default.nix
-+++ b/pkgs/development/python-modules/channels/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+index 2b57715cb68a..dda534d81406 100644
+--- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
++++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+@@ -1,6 +1,7 @@
+ {
+   ffmpeg_7-full,
+   fetchFromGitHub,
++  fetchpatch2,
+   lib,
+ }:
  
- buildPythonPackage rec {
-   pname = "channels";
--  version = "4.2.2";
-+  version = "4.3.1";
-   pyproject = true;
+@@ -26,7 +27,13 @@ in
+     ];
  
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "django";
-     repo = "channels";
-     tag = version;
--    hash = "sha256-Hx6ItDLt+QAy43SvyYVUY76Sva7+MYjcz0wJeXES/HQ=";
-+    hash = "sha256-dRKK6AQNlPdBQumbLmPyOTW96N/PJ9yUY6GYe5x/c+A=";
-   };
+     # Clobber upstream patches as they don't apply to the Jellyfin fork
+-    patches = [ ];
++    patches = [
++      (fetchpatch2 {
++        name = "lcevcdec-4.0.0-compat.patch";
++        url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/fa23202cc7baab899894e8d22d82851a84967848.patch";
++        hash = "sha256-Ixkf1xzuDGk5t8J/apXKtghY0X9cfqSj/q987zrUuLQ=";
++      })
++    ];
  
-   build-system = [ setuptools ];
-@@ -46,6 +46,11 @@ buildPythonPackage rec {
-   ]
-   ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-+  # won't run in sandbox
-+  disabledTestPaths = [
-+    "tests/sample_project/tests/test_selenium.py"
-+  ];
-+
-   pythonImportsCheck = [ "channels" ];
- 
-   meta = with lib; {
+     postPatch = ''
+       for file in $(cat debian/patches/series); do
