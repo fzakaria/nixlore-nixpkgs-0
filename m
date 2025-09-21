@@ -1,159 +1,60 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dbt-common: 1.28.0-unstable-2025-08-14 -> 1.36.0-unstable-2025-11-10; add updateScript
-Date: Sun, 21 Sep 2025 01:38:33 +0000
-Message-ID: <444827.c3315423740@nixpkgs.nixlore.dev>
-In-Reply-To: <444827@nixpkgs.nixlore.dev>
-References: <444827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plecost: 1.1.4 -> 0-unstable-2022-08-03
+Date: Sun, 21 Sep 2025 01:39:43 +0000
+Message-ID: <444830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444827#issuecomment-3315423740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444830
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/iniqua/plecost/compare/aa40e504bee95cf731f0cc9f228bcf5fdfbe6194..4895e345d71bffe956be43530632e303dd379a5f
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This is an upgrade. Because "the project's tagging system is incompatible with what we expect from versions",
+we need to set the version to 0-unstable-date, then set the updater accordingly.
 
-Command: `nixpkgs-review pr 444827`
-Commit: [`3da38a73e99a405c75d71aff94a0e21ce954db64`](https://github.com/NixOS/nixpkgs/commit/3da38a73e99a405c75d71aff94a0e21ce954db64) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3da38a73e99a405c75d71aff94a0e21ce954db64..pull/444827/head))
-Merge: [`6aa87aa0fcd29d6920dc5ed38c5a598385a76493`](https://github.com/NixOS/nixpkgs/commit/6aa87aa0fcd29d6920dc5ed38c5a598385a76493)
+Closes: #440412
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17887223037
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 28 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- dbt (python313Packages.dbt-core)
-- dbt.dist (python313Packages.dbt-core.dist)
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-core
-- python312Packages.dbt-core.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
-- python313Packages.dbt-adapters
-- python313Packages.dbt-adapters.dist
-- python313Packages.dbt-bigquery
-- python313Packages.dbt-bigquery.dist
-- python313Packages.dbt-common
-- python313Packages.dbt-common.dist
-- python313Packages.dbt-postgres
-- python313Packages.dbt-postgres.dist
-- python313Packages.dbt-redshift
-- python313Packages.dbt-redshift.dist
-- python313Packages.dbt-snowflake
-- python313Packages.dbt-snowflake.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 28 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- dbt (python313Packages.dbt-core)
-- dbt.dist (python313Packages.dbt-core.dist)
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-core
-- python312Packages.dbt-core.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
-- python313Packages.dbt-adapters
-- python313Packages.dbt-adapters.dist
-- python313Packages.dbt-bigquery
-- python313Packages.dbt-bigquery.dist
-- python313Packages.dbt-common
-- python313Packages.dbt-common.dist
-- python313Packages.dbt-postgres
-- python313Packages.dbt-postgres.dist
-- python313Packages.dbt-redshift
-- python313Packages.dbt-redshift.dist
-- python313Packages.dbt-snowflake
-- python313Packages.dbt-snowflake.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 28 packages built:
-
-- dbt (python313Packages.dbt-core)
-- dbt.dist (python313Packages.dbt-core.dist)
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-core
-- python312Packages.dbt-core.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
-- python313Packages.dbt-adapters
-- python313Packages.dbt-adapters.dist
-- python313Packages.dbt-bigquery
-- python313Packages.dbt-bigquery.dist
-- python313Packages.dbt-common
-- python313Packages.dbt-common.dist
-- python313Packages.dbt-postgres
-- python313Packages.dbt-postgres.dist
-- python313Packages.dbt-redshift
-- python313Packages.dbt-redshift.dist
-- python313Packages.dbt-snowflake
-- python313Packages.dbt-snowflake.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 28 packages built:
-
-- dbt (python313Packages.dbt-core)
-- dbt.dist (python313Packages.dbt-core.dist)
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-core
-- python312Packages.dbt-core.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
-- python313Packages.dbt-adapters
-- python313Packages.dbt-adapters.dist
-- python313Packages.dbt-bigquery
-- python313Packages.dbt-bigquery.dist
-- python313Packages.dbt-common
-- python313Packages.dbt-common.dist
-- python313Packages.dbt-postgres
-- python313Packages.dbt-postgres.dist
-- python313Packages.dbt-redshift
-- python313Packages.dbt-redshift.dist
-- python313Packages.dbt-snowflake
-- python313Packages.dbt-snowflake.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/444830
+base-commit: 51c8f9cfaae8306d135095bcdb3df9027f95542d
