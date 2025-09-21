@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "averyvigolo" <averyvigolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egctl: init at 1.5.1
-Date: Sun, 21 Sep 2025 13:27:44 +0000
-Message-ID: <428636.c3315996178@nixpkgs.nixlore.dev>
-In-Reply-To: <428636@nixpkgs.nixlore.dev>
-References: <428636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pihole-ftl: Fix files.macvendor setting, and download database (fixes #428282)
+Date: Sun, 21 Sep 2025 16:28:39 +0000
+Message-ID: <428690.rc2366298931@nixpkgs.nixlore.dev>
+In-Reply-To: <428690.rc2330320680@nixpkgs.nixlore.dev>
+References: <428690@nixpkgs.nixlore.dev> <428690.rc2330320680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428636#issuecomment-3315996178
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428690#discussion_r2366298931
+X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/pihole-ftl-setup-script.nix b/nixos/modules/services/networking/pihole-ftl-setup-script.nix
+> @@ -22,8 +22,10 @@ in
+>    pihole="${lib.getExe pihole}"
+>    jq="${lib.getExe pkgs.jq}"
+>  
+> +  ${lib.getExe pkgs.curl} "${lib.strings.escapeShellArg cfg.macvendorURL}" -o "${cfg.settings.files.macvendor}"
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2557
+Thanks, good call. I also went ahead and made it non-fatal, because we don't want a hard dependency on an external website.
