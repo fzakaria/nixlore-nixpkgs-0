@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anydesk: 7.0.2 -> 7.1.0
-Date: Sun, 21 Sep 2025 13:31:48 +0000
-Message-ID: <444496.merged.1758461508@nixpkgs.nixlore.dev>
-In-Reply-To: <444496@nixpkgs.nixlore.dev>
-References: <444496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blake3: 1.0.5 -> 1.0.6
+Date: Sun, 21 Sep 2025 13:32:03 +0000
+Message-ID: <444544.r3250027026@nixpkgs.nixlore.dev>
+In-Reply-To: <444544@nixpkgs.nixlore.dev>
+References: <444544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444496
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444544#pullrequestreview-3250027026
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93cdeedf468eb7836e9bad9373224e6a63269a9f.
+Approved.
+
+LGTM.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
