@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: 0.38.1 -> 0.40.1
-Date: Sun, 21 Sep 2025 19:39:51 +0000
-Message-ID: <442849.merged.1758483591@nixpkgs.nixlore.dev>
-In-Reply-To: <442849@nixpkgs.nixlore.dev>
-References: <442849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 1.12.12 -> 1.12.13
+Date: Sun, 21 Sep 2025 20:28:43 +0000
+Message-ID: <442615.r3250151391@nixpkgs.nixlore.dev>
+In-Reply-To: <442615@nixpkgs.nixlore.dev>
+References: <442615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442849
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442615#pullrequestreview-3250151391
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce185573219368080cf2da416be182247d592d74.
+Approved.
+
+Reviewed-by: peterhoeg <peterhoeg@users.noreply.github.com>
