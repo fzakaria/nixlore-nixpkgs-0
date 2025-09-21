@@ -1,33 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
-Date: Sun, 21 Sep 2025 03:20:35 +0000
-Message-ID: <444470.c3315467489@nixpkgs.nixlore.dev>
-In-Reply-To: <444470@nixpkgs.nixlore.dev>
-References: <444470@nixpkgs.nixlore.dev>
+Subject: Re: wine: `nix store optimise` breaks wine
+Date: Sun, 21 Sep 2025 04:21:35 +0000
+Message-ID: <444543.c3315489344@nixpkgs.nixlore.dev>
+In-Reply-To: <444543@nixpkgs.nixlore.dev>
+References: <444543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#issuecomment-3315467489
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444543#issuecomment-3315489344
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I'm a bit puzzled about this report: I have been using wine with nix.optimise.automatic on NixOS for almost a decade and never noticed any problem.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+you have to be quite unlucky, and the application you run has to load the affected dlls _and_ behave in a certain way for this to happen. this Inquisitor game is kinda like a perfect storm (btw I don't play this, I was looking into a bug report).
 
-Command: `nixpkgs-review pr 444470`
-Commit: `84360d8b5b525c8f3272ed0cbde65c3d48c8d9dc`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- cocom-tool-set
-- nixpkgs-manual
+i checked all my wine dlls, `winealsa.drv` and `winepulse.drv` are literally the only ones that are deduplicated.
