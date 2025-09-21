@@ -1,59 +1,55 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.nocasedict: fetch src from GitHub
-Date: Sun, 21 Sep 2025 09:52:03 +0000
-Message-ID: <444922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.nocasedict: fetch src from GitHub
+Date: Sun, 21 Sep 2025 09:52:04 +0000
+Message-ID: <444922.patch.33dde7063168@nixpkgs.nixlore.dev>
+In-Reply-To: <444922@nixpkgs.nixlore.dev>
+References: <444922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444922/commits/33dde706316889c430952306b06cd3598e057415
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- ~~Missing `setuptools-scm` in `build-system`~~
-  - Already done in https://github.com/NixOS/nixpkgs/commit/804305fc1f20028839106f249ece8fc3d3894a33
-- ~~Leftover `pythonOlder` constraint that doesn't apply anymore since we dropped Python 3.9~~
-  - Already done in https://github.com/NixOS/nixpkgs/commit/804305fc1f20028839106f249ece8fc3d3894a33
-- `src` is currently fetched from PyPI
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/nocasedict/default.nix            | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444922
-base-commit: 7b912d4ac18fac5ce4b3a51d6b4960278721131f
+diff --git a/pkgs/development/python-modules/nocasedict/default.nix b/pkgs/development/python-modules/nocasedict/default.nix
+index 29f623b6da7d..795cccae5539 100644
+--- a/pkgs/development/python-modules/nocasedict/default.nix
++++ b/pkgs/development/python-modules/nocasedict/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   pytestCheckHook,
+   setuptools,
+   setuptools-scm,
+@@ -12,9 +12,11 @@ buildPythonPackage rec {
+   version = "2.1.0";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-tWPVhRy7DgsQ+7YYm6h+BhLSLlpvOgBKRXOrWziqqn0=";
++  src = fetchFromGitHub {
++    owner = "pywbem";
++    repo = "nocasedict";
++    tag = version;
++    hash = "sha256-6n0id4WBdrD+rYX9tFuynA6bV1n1LjVy5dj/TgXNkPw=";
+   };
+ 
+   build-system = [
+@@ -29,7 +31,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Case-insensitive ordered dictionary for Python";
+     homepage = "https://github.com/pywbem/nocasedict";
+-    changelog = "https://github.com/pywbem/nocasedict/blob/${version}/docs/changes.rst";
++    changelog = "https://github.com/pywbem/nocasedict/blob/${src.tag}/docs/changes.rst";
+     license = lib.licenses.lgpl21Plus;
+     maintainers = [ ];
+   };
