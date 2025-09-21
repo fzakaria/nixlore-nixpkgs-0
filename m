@@ -1,19 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "crasm" <crasm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jax: 0.7.1 -> 0.7.2
-Date: Sun, 21 Sep 2025 19:50:35 +0000
-Message-ID: <444138.r3250139932@nixpkgs.nixlore.dev>
-In-Reply-To: <444138@nixpkgs.nixlore.dev>
-References: <444138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyopengl: 3.1.9 -> 3.1.10
+Date: Sun, 21 Sep 2025 20:15:01 +0000
+Message-ID: <444234.c3316237848@nixpkgs.nixlore.dev>
+In-Reply-To: <444234@nixpkgs.nixlore.dev>
+References: <444234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444138#pullrequestreview-3250139932
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444234#issuecomment-3316237848
+X-GitHub-Login: crasm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff lgtm, thanks @GaetanLepage !
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+I am not experienced with nixpkgs and/or python so if somebody else wants this fixed sooner, please feel free to take over. I will otherwise investigate this at my own pace.
