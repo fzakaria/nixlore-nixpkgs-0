@@ -1,22 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib.makeAlias: init with by-name support
-Date: Sun, 21 Sep 2025 15:21:56 +0000
-Message-ID: <442066.rc2366274927@nixpkgs.nixlore.dev>
-In-Reply-To: <442066.patch.5416614eb4d1@nixpkgs.nixlore.dev>
-References: <442066@nixpkgs.nixlore.dev> <442066.patch.5416614eb4d1@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 15:23:06 +0000
+Message-ID: <442066.rc2366275457@nixpkgs.nixlore.dev>
+In-Reply-To: <442066.patch.8fad5a400674@nixpkgs.nixlore.dev>
+References: <442066@nixpkgs.nixlore.dev> <442066.patch.8fad5a400674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442066#discussion_r2366274927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442066#discussion_r2366275457
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1958,7 +1955,6 @@ mapAliases {
->    pgroonga = throw "'pgroonga' has been removed. Use 'postgresqlPackages.pgroonga' instead."; # Added 2025-07-19
->    pgtap = throw "'pgtap' has been removed. Use 'postgresqlPackages.pgtap' instead."; # Added 2025-07-19
->    plv8 = throw "'plv8' has been removed. Use 'postgresqlPackages.plv8' instead."; # Added 2025-07-19
-> -  postcss-cli = throw "postcss-cli has been removed because it was broken"; # added 2025-03-24
+> diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
+> @@ -32,27 +36,35 @@ let
+> [...]
+>  in
+>  # TODO: Consider optimising this using `builtins.deepSeq packageFiles`,
+>  # which could free up the above thunks and reduce GC times.
+>  # Currently this would be hard to measure until we have more packages
+>  # and ideally https://github.com/NixOS/nix/pull/8895
+>  self: super:
+>  {
+> +  _isAlias = name: packages.${name}.type or null == "alias";
 
-Is it intentional that this was removed in this PR without replacement?
+I think we should use double underscores for this, to match `__spliced` and the like.
