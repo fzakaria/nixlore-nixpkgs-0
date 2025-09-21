@@ -1,20 +1,19 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geos: drop version 3.9
-Date: Sun, 21 Sep 2025 15:47:56 +0000
-Message-ID: <444993.c3316078158@nixpkgs.nixlore.dev>
-In-Reply-To: <444993@nixpkgs.nixlore.dev>
-References: <444993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] container-canary: init at 0.5.0
+Date: Sun, 21 Sep 2025 15:49:36 +0000
+Message-ID: <444907.c3316079009@nixpkgs.nixlore.dev>
+In-Reply-To: <444907@nixpkgs.nixlore.dev>
+References: <444907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444993#issuecomment-3316078158
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444907#issuecomment-3316079009
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > The project is called `container-canary` but in their [Makefile](https://github.com/NVIDIA/container-canary/blob/4c667f7ebbaff326ef840be8fd97cb316232fcc2/Makefile#L5-L15) they build a binary called `canary`.
+> 
+> if they want the executable to be called `canary`, i think we should respect that. it's also shorter than `container-canary`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 444993`
-Commit: `619e69aef20f44e852f35a08b7d23dffcbf0db45`
+Alright, let's keep it at `canary`
