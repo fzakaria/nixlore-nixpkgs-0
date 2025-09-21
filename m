@@ -1,60 +1,30 @@
-From: "K900" <me@0upti.me>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/24] dotnet_*: pin LLVM 20
-Date: Sun, 21 Sep 2025 16:22:34 +0000
-Message-ID: <445006.patch.ddc5133b0c86@nixpkgs.nixlore.dev>
-In-Reply-To: <445006@nixpkgs.nixlore.dev>
-References: <445006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.arelle: 2.30.25 -> 2.37.59
+Date: Sun, 21 Sep 2025 16:24:03 +0000
+Message-ID: <444607.rc2366297219@nixpkgs.nixlore.dev>
+In-Reply-To: <444607.patch.b3a2805da041@nixpkgs.nixlore.dev>
+References: <444607@nixpkgs.nixlore.dev> <444607.patch.b3a2805da041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445006/commits/ddc5133b0c86061fd71f62230e058af48c0f4354
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444607#discussion_r2366297219
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build with Clang 21, segfaults almost immediately if patched.
-We should probably let upstream figure this one out.
----
- pkgs/development/compilers/dotnet/vmr.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/arelle/test-cli.nix b/pkgs/development/python-modules/arelle/test-cli.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +    arelleCmdLine --about --disablePersistentConfig 2>&1 | grep "An open source XBRL platform" > /dev/null
+> +
+> +    ${lib.optionalString arelle.hasGUI ''
+> +      # Test executables exist and are accessible
+> +      if [ -f "${lib.getBin arelle}/bin/arelleGUI" ]; then
+> +        test -x "${lib.getBin arelle}/bin/arelleGUI"
+> +      fi
+> +    ''}
 
-diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
-index d9fea00ac495..784ede8d2954 100644
---- a/pkgs/development/compilers/dotnet/vmr.nix
-+++ b/pkgs/development/compilers/dotnet/vmr.nix
-@@ -1,5 +1,5 @@
- {
--  clangStdenv,
-+  llvmPackages_20,
-   lib,
-   fetchurl,
-   dotnetCorePackages,
-@@ -8,7 +8,6 @@
-   git,
-   cmake,
-   pkg-config,
--  llvm,
-   zlib,
-   icu,
-   lttng-ust_2_12,
-@@ -37,7 +36,10 @@
- }:
- 
- let
--  stdenv = if clangStdenv.hostPlatform.isDarwin then swiftPackages.stdenv else clangStdenv;
-+  llvmPackages = llvmPackages_20;
-+
-+  stdenv =
-+    if llvmPackages.stdenv.hostPlatform.isDarwin then swiftPackages.stdenv else llvmPackages.stdenv;
- 
-   inherit (stdenv)
-     isLinux
-@@ -101,7 +103,7 @@ stdenv.mkDerivation rec {
-     # this gets copied into the tree, but we still need the sandbox profile
-     bootstrapSdk
-     # the propagated build inputs in llvm.dev break swift compilation
--    llvm.out
-+    llvmPackages.llvm.out
-     zlib
-     _icu
-     openssl
+I've made ofborg discover both `arelle` and `arelle-headless` tests on `arelle` and I've kept this for the GUI package, because we don't have a real GUI test yet.
+It basically tests our `gui` parameter handling a bit.
+
+It's the only remaining executable bit check.
