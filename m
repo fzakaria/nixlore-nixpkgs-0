@@ -1,58 +1,52 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.equinox: disable speed tests
-Date: Sun, 21 Sep 2025 09:18:11 +0000
-Message-ID: <444916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.equinox: disable speed tests
+Date: Sun, 21 Sep 2025 09:18:12 +0000
+Message-ID: <444916.patch.9e48a4b1761e@nixpkgs.nixlore.dev>
+In-Reply-To: <444916@nixpkgs.nixlore.dev>
+References: <444916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444916/commits/9e48a4b1761edc5722d8e79b19f3b9c945b9ac12
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These tests depend on system load and keep failing on Hydra.
-
-- https://hydra.nixos.org/build/306565524/nixlog/1
-- https://hydra.nixos.org/build/307658048/nixlog/1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/equinox/default.nix           | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/444916
-base-commit: 8ec075c30f534183d7a28bcc73ce1862638f1b51
+diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
+index b56147a10b5b..afb839592c5f 100644
+--- a/pkgs/development/python-modules/equinox/default.nix
++++ b/pkgs/development/python-modules/equinox/default.nix
+@@ -52,14 +52,6 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  # Relax speed constraints on tests that can fail on busy builders
+-  postPatch = ''
+-    substituteInPlace tests/test_while_loop.py \
+-      --replace-fail "speed < 0.1" "speed < 0.5" \
+-      --replace-fail "speed < 0.5" "speed < 1" \
+-      --replace-fail "speed < 1" "speed < 20"
+-  '';
+-
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+@@ -76,7 +68,13 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++  disabledTests = [
++    # These depend on system load and keep failing on Hydra.
++    "test_speed_while"
++    "test_speed_buffer_while"
++    "test_speed_grad_checkpointed_while"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # SystemError: nanobind::detail::nb_func_error_except(): exception could not be translated!
+     "test_filter"
+   ];
