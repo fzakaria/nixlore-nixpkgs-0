@@ -1,20 +1,15 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "brightmeows" <brightmeows@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: updated zfs snapshotter support for k3s
-Date: Sun, 21 Sep 2025 17:03:11 +0000
-Message-ID: <439993.c3316122783@nixpkgs.nixlore.dev>
-In-Reply-To: <439993@nixpkgs.nixlore.dev>
-References: <439993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lampghost: init at 0.3.1
+Date: Sun, 21 Sep 2025 17:10:15 +0000
+Message-ID: <439591.c3316127617@nixpkgs.nixlore.dev>
+In-Reply-To: <439591@nixpkgs.nixlore.dev>
+References: <439591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439993#issuecomment-3316122783
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439591#issuecomment-3316127617
+X-GitHub-Login: brightmeows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @wrmilling this look useful?
-
-About to board a flight, can review later. 
-
-
-@NixOS/k3s for wider visibility.
+I use the `finalAttrs.pname` for convenient, because my `nur-packages` repo has `lampghost-dev` package.
