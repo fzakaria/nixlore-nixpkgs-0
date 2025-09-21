@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.{cabal-cargs,binrep,regression-simple,arbtt,dataframe,patat,monad-bayes}: jailbreak
-Date: Sun, 21 Sep 2025 08:14:40 +0000
-Message-ID: <444799.reopened.1758442480@nixpkgs.nixlore.dev>
-In-Reply-To: <444799@nixpkgs.nixlore.dev>
-References: <444799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhall-lsp-server: fix build
+Date: Sun, 21 Sep 2025 08:15:01 +0000
+Message-ID: <444786.closed.1758442501@nixpkgs.nixlore.dev>
+In-Reply-To: <444786@nixpkgs.nixlore.dev>
+References: <444786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444786
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
