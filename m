@@ -1,27 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: atomically update copied destination files
-Date: Sun, 21 Sep 2025 20:21:41 +0000
-Message-ID: <444960.rc2366378127@nixpkgs.nixlore.dev>
-In-Reply-To: <444960.rc2366257078@nixpkgs.nixlore.dev>
-References: <444960@nixpkgs.nixlore.dev> <444960.rc2366257078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: drop version 3.9
+Date: Sun, 21 Sep 2025 20:24:10 +0000
+Message-ID: <444993.rc2366379060@nixpkgs.nixlore.dev>
+In-Reply-To: <444993.rc2366364713@nixpkgs.nixlore.dev>
+References: <444993@nixpkgs.nixlore.dev> <444993.rc2366364713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444960#discussion_r2366378127
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444993#discussion_r2366379060
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -64,7 +64,18 @@ class SystemIdentifier(NamedTuple):
-> [...]
-> +        except:
-> +            # We should never leave a partially written file in /boot
-> +            # since we would not re-write it on subsequent runs.
-> +            # FIXME: This approach is not resistant to e.g. SIGKILL,
-> +            # it would be better to write to a temporary file first
-> +            # and move it into place later.
-> +            dest.unlink()
-> +            raise
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -989,7 +989,7 @@ mapAliases {
+>    gdmd = throw "gdmd has been removed from Nixpkgs, as it depends on GDC which was removed"; # Added 2025-08-08
+>    gdome2 = throw "'gdome2' has been removed from nixpkgs, as it is umaintained and obsolete"; # Added 2024-12-29
+>    geocode-glib = throw "'geocode-glib' has been removed, as it was unused and used outdated libraries"; # Added 2025-04-16
+> -  geos_3_11 = throw "geos_3_11 has been removed from nixpkgs. Please use a more recent 'geos' instead."; # Added 2024-11-29
 
-The code tries to be defensive and uses atomic filesystem operations and fsync() where appropriate.
+I'm not sure if there's an alias removal schedule, but as far as I know most old aliases are kept around.
