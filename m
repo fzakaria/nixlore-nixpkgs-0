@@ -1,45 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keka: 1.4.6 -> 1.6.0, add myself to maintainers
-Date: Sun, 21 Sep 2025 19:45:38 +0000
-Message-ID: <445039.c3316222000@nixpkgs.nixlore.dev>
-In-Reply-To: <445039@nixpkgs.nixlore.dev>
-References: <445039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.79.1 -> 0.80.0
+Date: Sun, 21 Sep 2025 19:47:09 +0000
+Message-ID: <445036.c3316222829@nixpkgs.nixlore.dev>
+In-Reply-To: <445036@nixpkgs.nixlore.dev>
+References: <445036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445039#issuecomment-3316222000
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445036#issuecomment-3316222829
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 445039`
-Commit: [`e17e4729771e448162cf770a8a06bb40fdbe1ca9`](https://github.com/NixOS/nixpkgs/commit/e17e4729771e448162cf770a8a06bb40fdbe1ca9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e17e4729771e448162cf770a8a06bb40fdbe1ca9..pull/445039/head))
-Merge: [`f3e3cac32c5a9c0241ae4bd40b8dbc0caaa684ef`](https://github.com/NixOS/nixpkgs/commit/f3e3cac32c5a9c0241ae4bd40b8dbc0caaa684ef)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17898076565
+Command: `nixpkgs-review pr 445036`
+Commit: `d0e8acba289550c01036c699510c6b223a642f38`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- keka
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- keka
+- portfolio
