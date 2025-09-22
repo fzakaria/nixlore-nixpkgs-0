@@ -1,15 +1,15 @@
 From: "m-j-r" <m-j-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] [Backport release-25.05] gnomeExtensions.gsconnect: 62 -> 66 (#442742)
-Date: Mon, 22 Sep 2025 09:47:43 +0000
-Message-ID: <445181.patch.d73955e5ce72@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] [Backport release-25.05] paretosecurity: 0.3.3 -> 0.3.4 (#442429)
+Date: Mon, 22 Sep 2025 09:47:44 +0000
+Message-ID: <445181.patch.82fea1a3d756@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/d73955e5ce72cc8d5ead5ce67d6fdfd56f62ceda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/82fea1a3d75607db5c1a74d4a118267b62770049
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d73955e5ce72cc8d5ead5ce67d6fdfd56f62ceda is a merge and has no patch of its own.]
+[nixlore: commit 82fea1a3d75607db5c1a74d4a118267b62770049 is a merge and has no patch of its own.]
