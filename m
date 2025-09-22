@@ -1,8 +1,8 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.misoc: 0-unstable-2024-05-14 -> 0.12
-Date: Mon, 22 Sep 2025 12:20:56 +0000
-Message-ID: <436614.closed.1758543656@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 12:23:37 +0000
+Message-ID: <436614.reopened.1758543817@nixpkgs.nixlore.dev>
 In-Reply-To: <436614@nixpkgs.nixlore.dev>
 References: <436614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
