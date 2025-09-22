@@ -1,43 +1,47 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] ocamlPackages.raven-sowilo: init at 1.0.0_alpha2
-Date: Mon, 22 Sep 2025 11:47:12 +0000
-Message-ID: <445206.patch.f21beab255fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] ocamlPackages.raven-fehu: init at 1.0.0_alpha2
+Date: Mon, 22 Sep 2025 11:47:13 +0000
+Message-ID: <445206.patch.32b81ffa3f02@nixpkgs.nixlore.dev>
 In-Reply-To: <445206@nixpkgs.nixlore.dev>
 References: <445206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445206/commits/f21beab255fcc611fb3c91ebcb73149dd394231f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445206/commits/32b81ffa3f028c87d59c45b8f2fd04e141ddc6d1
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/raven/sowilo.nix            | 30 +++++++++++++++++++
+ pkgs/development/ocaml-modules/raven/fehu.nix | 34 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/raven/sowilo.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/raven/fehu.nix
 
-diff --git a/pkgs/development/ocaml-modules/raven/sowilo.nix b/pkgs/development/ocaml-modules/raven/sowilo.nix
+diff --git a/pkgs/development/ocaml-modules/raven/fehu.nix b/pkgs/development/ocaml-modules/raven/fehu.nix
 new file mode 100644
-index 000000000000..90703699a8f8
+index 000000000000..0decf203ea89
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/raven/sowilo.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/ocaml-modules/raven/fehu.nix
+@@ -0,0 +1,34 @@
 +{
 +  buildDunePackage,
 +  alcotest,
 +  raven,
++  raven-kaun,
 +  raven-rune,
++  yojson,
 +}:
 +
 +buildDunePackage {
-+  pname = "sowilo";
++  pname = "fehu";
 +
 +  inherit (raven) version src postUnpack;
 +
 +  propagatedBuildInputs = [
++    raven-kaun
 +    raven-rune
++    yojson
 +  ];
 +
 +  doCheck = true;
@@ -47,23 +51,23 @@ index 000000000000..90703699a8f8
 +  ];
 +
 +  meta = raven.meta // {
-+    description = "Computer vision extensions for Rune";
++    description = "Reinforcement learning framework for OCaml";
 +    longDescription = ''
-+      Computer vision operations and algorithms built on top of the Rune library.
-+      Provides image processing, feature extraction, and other vision-related functionality.
++      Fehu is a reinforcement learning framework built on Raven's ecosystem,
++      providing environments, algorithms, and training utilities
 +    '';
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 3a41d88191fb..34fc033cbd96 100644
+index 34fc033cbd96..744a22004709 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1829,6 +1829,8 @@ let
+@@ -1817,6 +1817,8 @@ let
  
-         raven-saga = callPackage ../development/ocaml-modules/raven/saga.nix { };
+         raven = callPackage ../development/ocaml-modules/raven { };
  
-+        raven-sowilo = callPackage ../development/ocaml-modules/raven/sowilo.nix { };
++        raven-fehu = callPackage ../development/ocaml-modules/raven/fehu.nix { };
 +
-         raven-talon = callPackage ../development/ocaml-modules/raven/talon.nix { };
+         raven-hugin = callPackage ../development/ocaml-modules/raven/hugin.nix { };
  
-         raylib = callPackage ../development/ocaml-modules/raylib { };
+         raven-kaun = callPackage ../development/ocaml-modules/raven/kaun.nix { };
