@@ -1,25 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] apple-sdk: clean up and improve compatibility with Swift
-Date: Mon, 22 Sep 2025 01:22:56 +0000
-Message-ID: <445094.rc2366498005@nixpkgs.nixlore.dev>
-In-Reply-To: <445094.rc2366472688@nixpkgs.nixlore.dev>
-References: <445094@nixpkgs.nixlore.dev> <445094.rc2366472688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetuml: init at 3.9
+Date: Mon, 22 Sep 2025 01:24:41 +0000
+Message-ID: <445085.rc2366499183@nixpkgs.nixlore.dev>
+In-Reply-To: <445085.rc2366484032@nixpkgs.nixlore.dev>
+References: <445085@nixpkgs.nixlore.dev> <445085.rc2366484032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445094#discussion_r2366498005
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445085#discussion_r2366499183
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apple-sdk/package.nix b/pkgs/by-name/ap/apple-sdk/package.nix
-> @@ -90,6 +90,11 @@ stdenvNoCC.mkDerivation (
->          ln -s "${sdkName}" "$sdkpath/MacOSX${sdkMajor}.sdk"
->          ln -s "${sdkName}" "$sdkpath/MacOSX.sdk"
->  
-> +        # Swift adds these locations to its search paths. Avoid spurious warnings by making sure they exist.
-> +        mkdir -p "$platformPath/Developer/Library/Frameworks"
-> +        mkdir -p "$platformPath/Developer/Library/PrivateFrameworks"
-> +        mkdir -p "$platformPath/Developer/usr/lib"
+> diff --git a/pkgs/by-name/je/jetuml/package.nix b/pkgs/by-name/je/jetuml/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    ${jdkWithFX}/lib/openjdk/bin/jar xf $src jet.png
+> +    install -Dm444 jet.png $out/share/icons/hicolor/48x48/jet.png
+> +    install -Dm444 jet.png $out/share/icons/hicolor/128x128/jet.png
+> +
+> +    install -Dm444 $src $out/share/java/JetUML-${finalAttrs.version}.jar
 
-I wouldn’t expect it to print those paths. It should only print `$DEVELOPER_DIR`.
+this is also ok
