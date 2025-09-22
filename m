@@ -1,60 +1,29 @@
-From: "Ivy Fan-Chiang" <dev@ivyfanchiang.ca>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.reditorsupport.r-syntax: init at 0.1.3
-Date: Mon, 22 Sep 2025 15:14:45 +0000
-Message-ID: <445246.patch.6c74b6e48c66@nixpkgs.nixlore.dev>
-In-Reply-To: <445246@nixpkgs.nixlore.dev>
-References: <445246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libLAS: fix build with cmake4
+Date: Mon, 22 Sep 2025 15:20:21 +0000
+Message-ID: <445202.rc2368968787@nixpkgs.nixlore.dev>
+In-Reply-To: <445202.rc2368117616@nixpkgs.nixlore.dev>
+References: <445202@nixpkgs.nixlore.dev> <445202.rc2368117616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445246/commits/6c74b6e48c66e37ff6dbc890fce0ac512d5451f5
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445202#discussion_r2368968787
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     |  2 ++
- .../reditorsupport.r-syntax/default.nix       | 21 +++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/reditorsupport.r-syntax/default.nix
+> diff --git a/pkgs/by-name/li/libLAS/package.nix b/pkgs/by-name/li/libLAS/package.nix
+> @@ -53,32 +63,33 @@ stdenv.mkDerivation rec {
+> [...]
+> -    "-DWITH_LASZIP=ON"
+> -    # libLAS is currently not compatible with LASzip 3,
+> -    # see https://github.com/libLAS/libLAS/issues/144.
+> -    "-DLASZIP_INCLUDE_DIR=${laszip_2}/include"
+> -    "-DCMAKE_EXE_LINKER_FLAGS=-pthread"
+> +    (lib.cmakeBool "WITH_LASZIP" true)
+> +    (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-pthread")
+> +    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 3a5014d9a677..a81d3a102d4d 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3971,6 +3971,8 @@ let
- 
-       reditorsupport.r = callPackage ./reditorsupport.r { };
- 
-+      reditorsupport.r-syntax = callPackage ./reditorsupport.r-syntax { };
-+
-       release-candidate.vscode-scheme-repl = callPackage ./release-candidate.vscode-scheme-repl { };
- 
-       reloadedextensions.reloaded-cpp = buildVscodeMarketplaceExtension {
-diff --git a/pkgs/applications/editors/vscode/extensions/reditorsupport.r-syntax/default.nix b/pkgs/applications/editors/vscode/extensions/reditorsupport.r-syntax/default.nix
-new file mode 100644
-index 000000000000..bd024aed190a
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/reditorsupport.r-syntax/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, vscode-utils }:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "r-syntax";
-+    publisher = "REditorSupport";
-+    version = "0.1.3";
-+    hash = "sha256-grkfkmyERVUkB8kSH+NPd2Mv4WF/h/obw8ebmxPx5zU=";
-+  };
-+  meta = {
-+    changelog = "https://marketplace.visualstudio.com/items/REditorSupport.r-syntax/changelog";
-+    description = "R Synxtax Highlight for Visual Studio Code";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=REditorSupport.r-syntax";
-+    homepage = "https://github.com/REditorSupport/vscode-R-syntax";
-+    license = lib.licenses.mit;
-+    maintainers = [
-+      lib.maintainers.ivyfanchiang
-+      lib.maintainers.pandapip1
-+    ];
-+  };
-+}
+> Please do a `substituteInPlace CMakeLists.txt --replace-fail` if possible, so that we can know once this is no longer necessary due to upstream fixing it and drop it then. I’d also recommend 3.10 over 3.5, which is already deprecated.
+
+from 3.10 to what ? or just use cmake_minimum_required(VERSION 3.10)
