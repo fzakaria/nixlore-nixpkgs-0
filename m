@@ -1,15 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 1.2.0 -> 1.3.2
-Date: Mon, 22 Sep 2025 20:05:13 +0000
-Message-ID: <445032.c3321280835@nixpkgs.nixlore.dev>
-In-Reply-To: <445032@nixpkgs.nixlore.dev>
-References: <445032@nixpkgs.nixlore.dev>
+Subject: Re: `services.wyoming.piper.<name>.useCuda` uses unknown option `config.cudaSupport`
+Date: Mon, 22 Sep 2025 20:13:48 +0000
+Message-ID: <444597.c3321327153@nixpkgs.nixlore.dev>
+In-Reply-To: <444597@nixpkgs.nixlore.dev>
+References: <444597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445032#issuecomment-3321280835
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444597#issuecomment-3321327153
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream PR was merged. Should this be updated to pull the patch from upstream `main`?
+I missed that this was only added to piper and the wyoming-piper version with CUDA support remains unreleased.
+
+https://github.com/rhasspy/wyoming-piper/commit/a9bedf7947b6813807caa9eba22c745cad68e5c1
