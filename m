@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ciel: 3.9.7 -> 3.9.8
-Date: Mon, 22 Sep 2025 10:45:58 +0000
-Message-ID: <445190.patch.f99f2f5b1fda@nixpkgs.nixlore.dev>
-In-Reply-To: <445190@nixpkgs.nixlore.dev>
-References: <445190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.arelle.tests.cli: Unhardcode version
+Date: Mon, 22 Sep 2025 10:47:28 +0000
+Message-ID: <445191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445190/commits/f99f2f5b1fda07f14c3c8b3af3fc66382cdddae0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445191
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/ciel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Just fixing a small mistake in a test that slipped through
 
-diff --git a/pkgs/by-name/ci/ciel/package.nix b/pkgs/by-name/ci/ciel/package.nix
-index afa7f52af388..06a3f970cb45 100644
---- a/pkgs/by-name/ci/ciel/package.nix
-+++ b/pkgs/by-name/ci/ciel/package.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ciel";
--  version = "3.9.7";
-+  version = "3.9.8";
- 
-   src = fetchFromGitHub {
-     owner = "AOSC-Dev";
-     repo = "ciel-rs";
-     tag = "v${version}";
--    hash = "sha256-GLgCepIZf08m4xywU0Erh5QWCSAcvGoE7/AOrBwCEWQ=";
-+    hash = "sha256-swYIy+e+N4MVmNXSttLUWKmG2xj9TA9sWwCrIdo+gIA=";
-   };
- 
--  cargoHash = "sha256-SWI7K/fi3DkbvEZ1nS5GfVkjvdwjd2oZbJFaELge34A=";
-+  cargoHash = "sha256-RBtERA9CkTdW++ikHkV1X11hg49IrvVFIdTi1qQp+ok=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Addresses https://github.com/NixOS/nixpkgs/pull/444607#discussion_r2366358499
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445191
+base-commit: e19dd86f333545abde8477b5ada342d64158fe3c
