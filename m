@@ -1,29 +1,38 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.monai: 1.5.0 -> 1.5.1
-Date: Mon, 22 Sep 2025 23:26:13 +0000
-Message-ID: <445297.c3321869038@nixpkgs.nixlore.dev>
-In-Reply-To: <445297@nixpkgs.nixlore.dev>
-References: <445297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apache-beam: 2.67.0 -> 2.68.0
+Date: Mon, 22 Sep 2025 23:28:04 +0000
+Message-ID: <445349.c3321874956@nixpkgs.nixlore.dev>
+In-Reply-To: <445349@nixpkgs.nixlore.dev>
+References: <445349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445297#issuecomment-3321869038
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445349#issuecomment-3321874956
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> unpacking source archive /build/download.tar.gz
-> error: hash mismatch in fixed-output derivation '/nix/store/cq5h5b2g9z12b6h9gbfgj8v53fwyr4gl-source.drv':
->          specified: sha256-I0cZOHrTYGm07LCdVaXxBgEzPT4jHHbWskgACRqnXBQ=
->             got:    sha256-GhyUOp/iLpuKKQAwQsA6D7IiW8ym8QTC4OmRxEKydVA=
-> ```
+## `nixpkgs-review` result
 
-Unfortunately I didn't take my own advice:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-    # note: upstream consistently seems to modify the tag shortly after release,
-    # so best to wait a few days before updating
-```
+Command: `nixpkgs-review pr 445349`
+Commit: `7a99a4f06f14c8b3b8c67fdc6d4a005e91b9ec47`
 
-Fixed now.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.tensorflow-datasets
+- python312Packages.tensorflow-datasets.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
