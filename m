@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.datamodel-code-generator: 0.32.0 -> 0.33.0
-Date: Mon, 22 Sep 2025 06:55:56 +0000
-Message-ID: <444987.merged.1758524156@nixpkgs.nixlore.dev>
-In-Reply-To: <444987@nixpkgs.nixlore.dev>
-References: <444987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/yggdrasil: refactor
+Date: Mon, 22 Sep 2025 06:58:39 +0000
+Message-ID: <444604.rc2366904584@nixpkgs.nixlore.dev>
+In-Reply-To: <444604.patch.2245c43b61a8@nixpkgs.nixlore.dev>
+References: <444604@nixpkgs.nixlore.dev> <444604.patch.2245c43b61a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444987
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444604#discussion_r2366904584
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d77c52f5cddb8b959a6d7749fe854f8b32f7d0d.
+> diff --git a/nixos/tests/yggdrasil.nix b/nixos/tests/yggdrasil.nix
+> @@ -1,11 +1,15 @@
+>  let
+
+Can we keep the same key material for alice and bob, maybe convert alice's to the new representation, and prepare bobs in the old format (to simulate persistent keys not changing with this PR)?
