@@ -1,40 +1,59 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: use correct output on Darwin
-Date: Mon, 22 Sep 2025 11:28:57 +0000
-Message-ID: <445097.c3318408339@nixpkgs.nixlore.dev>
-In-Reply-To: <445097@nixpkgs.nixlore.dev>
-References: <445097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sentence-transformers: 5.1.0 -> 5.1.1
+Date: Mon, 22 Sep 2025 11:30:06 +0000
+Message-ID: <445201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445097#issuecomment-3318408339
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445201
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-toml11:
 
-```
-In file included from /private/tmp/nix-build-toml11-4.4.0.drv-0/source/tests/test_comments.cpp:4:
-In file included from /private/tmp/nix-build-toml11-4.4.0.drv-0/source/include/toml.hpp:40:
-In file included from /private/tmp/nix-build-toml11-4.4.0.drv-0/source/include/toml11/literal.hpp:4:
-/private/tmp/nix-build-toml11-4.4.0.drv-0/source/include/toml11/fwd/literal_fwd.hpp:22:26: error: identifier '_toml' preceded by whitespace in a literal operat>
-   22 | ::toml::value operator"" _toml(const char* str, std::size_t len);
-      |               ~~~~~~~~~~~^~~~~
-      |               operator""_toml
-In file included from /private/tmp/nix-build-toml11-4.4.0.drv-0/source/tests/test_comments.cpp:4:
-In file included from /private/tmp/nix-build-toml11-4.4.0.drv-0/source/include/toml.hpp:40:
-In file included from /private/tmp/nix-build-toml11-4.4.0.drv-0/source/include/toml11/literal.hpp:7:
-/private/tmp/nix-build-toml11-4.4.0.drv-0/source/include/toml11/impl/literal_impl.hpp:118:12: error: identifier '_toml' preceded by whitespace in a literal ope>
-  118 | operator"" _toml(const char* str, std::size_t len)
-      | ~~~~~~~~~~~^~~~~
-      | operator""_toml
-2 errors generated.
-make[2]: *** [tests/CMakeFiles/test_comments.dir/build.make:79: tests/CMakeFiles/test_comments.dir/test_comments.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1220: tests/CMakeFiles/test_comments.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-2 warnings generated.
-[  9%] Linking CXX executable toml11_encoder
-[  9%] Built target toml11_encoder
-make: *** [Makefile:146: all] Error 2
-```
+## Things done
+
+Diff: https://github.com/UKPLab/sentence-transformers/compare/v5.1.0...v5.1.1
+Changelog: https://github.com/UKPLab/sentence-transformers/releases/tag/v5.1.1
+
+cc @dit7ya
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445201
+base-commit: 78e50a3885f455050af10a4e29ea6e7a01280f09
