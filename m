@@ -1,33 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python313Packages.img2pdf: skip tests that fail on aarch64
-Date: Mon, 22 Sep 2025 15:27:19 +0000
-Message-ID: <445248.patch.36c6cb850b23@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_060/100]_[Backport_release-25.05]_amazon-q-cli:_1.12.1_-?= =?utf-8?q?>_1.13.1;_add_darwin_t=E2=80=A6?=
+Date: Mon, 22 Sep 2025 15:27:20 +0000
+Message-ID: <445248.patch.de09b42d5161@nixpkgs.nixlore.dev>
 In-Reply-To: <445248@nixpkgs.nixlore.dev>
 References: <445248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/36c6cb850b23cd1bb86d547554c0a385e7517399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/de09b42d516192456653a8690a5820b01cad0e82
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 68d85497cac3c732fb5a3d0a90507e9751d3bb0f)
----
- pkgs/development/python-modules/img2pdf/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
-index 2f9cd6a685d4..413eb08c4c86 100644
---- a/pkgs/development/python-modules/img2pdf/default.nix
-+++ b/pkgs/development/python-modules/img2pdf/default.nix
-@@ -83,6 +83,9 @@ buildPythonPackage rec {
-     "test_miff_cmyk16"
-     "test_png_gray16"
-     "test_png_rgb16"
-+    # these only fail on aarch64
-+    "test_png_rgba8"
-+    "test_png_gray8a"
-   ];
- 
-   pythonImportsCheck = [ "img2pdf" ];
+[nixlore: commit de09b42d516192456653a8690a5820b01cad0e82 is a merge and has no patch of its own.]
