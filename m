@@ -1,51 +1,37 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/75] nixos/neovim: clean up environment.etc expression
-Date: Mon, 22 Sep 2025 23:30:44 +0000
-Message-ID: <445357.patch.d8ba39479dc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/75] nixos/networking: clean up wlanListDeviceFirst expression
+Date: Mon, 22 Sep 2025 23:30:45 +0000
+Message-ID: <445357.patch.6521738f8454@nixpkgs.nixlore.dev>
 In-Reply-To: <445357@nixpkgs.nixlore.dev>
 References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/d8ba39479dc41135ecafff8a98b3f5c805b50e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/6521738f8454db37868cb993b267d85fb6a7ec40
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/neovim.nix | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ nixos/modules/tasks/network-interfaces.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
-index ce549b14ef7a..e2d2e9063ada 100644
---- a/nixos/modules/programs/neovim.nix
-+++ b/nixos/modules/programs/neovim.nix
-@@ -167,19 +167,15 @@ in
-     # from other packages will be used by neovim.
-     environment.pathsToLink = [ "/share/nvim" ];
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 4b7e788bc33b..f79bc593a310 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1866,8 +1866,12 @@ in
+               wlanListDeviceFirst =
+                 device: interfaces:
+                 if hasAttr device interfaces then
+-                  mapAttrsToList (n: v: v // { _iName = n; }) (filterAttrs (n: _: n == device) interfaces)
+-                  ++ mapAttrsToList (n: v: v // { _iName = n; }) (filterAttrs (n: _: n != device) interfaces)
++                  pipe interfaces [
++                    (mapAttrs (n: v: v // { _iName = n; }))
++                    attrsToList
++                    (partition ({ name, ... }: name == device))
++                    ({ right, wrong }: right ++ wrong)
++                  ]
+                 else
+                   mapAttrsToList (n: v: v // { _iName = n; }) interfaces;
  
--    environment.etc = builtins.listToAttrs (
--      builtins.attrValues (
--        builtins.mapAttrs (name: value: {
--          name = "xdg/nvim/${name}";
--          value = builtins.removeAttrs (
--            value
--            // {
--              target = "xdg/nvim/${value.target}";
--            }
--          ) (lib.optionals (builtins.isNull value.source) [ "source" ]);
--        }) cfg.runtime
--      )
--    );
-+    environment.etc = lib.mapAttrs' (name: value: {
-+      name = "xdg/nvim/${name}";
-+      value = lib.removeAttrs (
-+        value
-+        // {
-+          target = "xdg/nvim/${value.target}";
-+        }
-+      ) (lib.optionals (builtins.isNull value.source) [ "source" ]);
-+    }) cfg.runtime;
- 
-     programs.neovim.finalPackage = pkgs.wrapNeovim cfg.package {
-       inherit (cfg)
