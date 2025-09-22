@@ -1,31 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "m-j-r" <m-j-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] postgresqlPackages.vectorchord: remove useFetchCargoVendor
-Date: Mon, 22 Sep 2025 09:47:25 +0000
-Message-ID: <445181.patch.0d1d0b005734@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_013/100]_[25.05]_postgresqlPackages.vectorchord:_remove_?= =?utf-8?q?useFetchCargoVendor_(#=E2=80=A6?=
+Date: Mon, 22 Sep 2025 09:47:26 +0000
+Message-ID: <445181.patch.33a3182b99a1@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/0d1d0b0057349fe99d529ba8c2b9732db93c93f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/33a3182b99a11c4ca4b0654f1ebc1fd712bad0b6
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: On master this was done in a treewide change.
----
- pkgs/servers/sql/postgresql/ext/vectorchord/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix b/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
-index 8b920a5e1257..e155b32960fd 100644
---- a/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
-+++ b/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
-@@ -57,7 +57,6 @@ buildPgrxExtension' (finalAttrs: {
-     rust-jemalloc-sys'
-   ];
- 
--  useFetchCargoVendor = true;
-   cargoHash = "sha256-8NwfsJn5dnvog3fexzLmO3v7/3+L7xtv+PHWfCCWoHY=";
- 
-   # Include upgrade scripts in the final package
+[nixlore: commit 33a3182b99a11c4ca4b0654f1ebc1fd712bad0b6 is a merge and has no patch of its own.]
