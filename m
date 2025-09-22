@@ -1,35 +1,48 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] haskellPackages.blockio-uring: update issue reference
-Date: Mon, 22 Sep 2025 00:57:59 +0000
-Message-ID: <445108.patch.9f3dd3807fe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] haskellPackages.serialport: explain why we skip the test suite
+Date: Mon, 22 Sep 2025 00:58:00 +0000
+Message-ID: <445108.patch.fd445063559f@nixpkgs.nixlore.dev>
 In-Reply-To: <445108@nixpkgs.nixlore.dev>
 References: <445108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445108/commits/9f3dd3807fe618cf9ef6380500d7b61df451e182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445108/commits/fd445063559fe7ebe6e11d2050af8030a530d5aa
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream added support for liburing 2.11, but since then we have updated
-to liburing 2.12.
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ pkgs/development/haskell-modules/configuration-nix.nix    | 4 ++++
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 1dca02112466..27e50181c9b1 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -531,8 +531,8 @@ broken-packages:
-   - bliplib # failure in job https://hydra.nixos.org/build/233195751 at 2023-09-02
-   - blockchain # failure in job https://hydra.nixos.org/build/233245492 at 2023-09-02
-   - blockhash # failure in job https://hydra.nixos.org/build/233227049 at 2023-09-02
--  - blockio-uring # failure in job https://hydra.nixos.org/build/302801498, https://github.com/well-typed/blockio-uring/issues/44 at 2025-07-27
--  - blockio-uring # https://github.com/well-typed/blockio-uring/issues/44, added 2025-07-27
-+  - blockio-uring # failure in job https://hydra.nixos.org/build/302801498, https://github.com/well-typed/blockio-uring/issues/47 at 2025-07-27
-+  - blockio-uring # https://github.com/well-typed/blockio-uring/issues/47, added 2025-07-27
-   - Blogdown # failure in job https://hydra.nixos.org/build/233239841 at 2023-09-02
-   - BlogLiterately # failure in job https://hydra.nixos.org/build/233202164 at 2023-09-02
-   - bloodhound-amazonka-auth # failure building library in job https://hydra.nixos.org/build/237245625 at 2023-10-21
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 6610e0601ee9..9f296b21b9d0 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -841,9 +841,6 @@ with haskellLib;
+   # Upstream notified by e-mail.
+   permutation = dontCheck super.permutation;
+ 
+-  # https://github.com/jputcu/serialport/issues/25
+-  serialport = dontCheck super.serialport;
+-
+   # Test suite depends on source code being available
+   simple-affine-space = dontCheck super.simple-affine-space;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 16573cbe5051..d7591a3b53cc 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -286,6 +286,10 @@ builtins.intersectAttrs super {
+     }))
+   ];
+ 
++  # Test suite requires access to an actual serial port
++  # https://github.com/jputcu/serialport/issues/25 krank:ignore-line
++  serialport = dontCheck super.serialport;
++
+   # Provides a library and an executable (pretty-derivation)
+   nix-derivation = enableSeparateBinOutput super.nix-derivation;
+ 
