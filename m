@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "priyaananthasankar" <priyaananthasankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rure: 0.2.2 -> 0.2.3
-Date: Mon, 22 Sep 2025 01:48:33 +0000
-Message-ID: <443813.r3250305753@nixpkgs.nixlore.dev>
-In-Reply-To: <443813@nixpkgs.nixlore.dev>
-References: <443813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aks-mcp-server: init at v0.0.08
+Date: Mon, 22 Sep 2025 01:49:04 +0000
+Message-ID: <443662.c3316493438@nixpkgs.nixlore.dev>
+In-Reply-To: <443662@nixpkgs.nixlore.dev>
+References: <443662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443813#pullrequestreview-3250305753
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443662#issuecomment-3316493438
+X-GitHub-Login: priyaananthasankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> In this PR, but in a separate commit that is before the commit adding the package please.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Done
