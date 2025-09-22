@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] bcachefs-tools: 1.25.1 -> 1.25.2
-Date: Mon, 22 Sep 2025 09:48:12 +0000
-Message-ID: <445181.patch.fe7bd4778f0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nixos/bcachefs, bcachefs: add johnrtitor as maintainer
+Date: Mon, 22 Sep 2025 09:48:13 +0000
+Message-ID: <445181.patch.86f63746e4b0@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/fe7bd4778f0a7648ef57798318888fd0eab980aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/86f63746e4b0a1058d5ce79234720a50a11777c3
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ba61ea2c10cd33d99eab37df7444165628a3067)
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Let's give it a try once again, now that I am back on Bcachefs
 
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+(cherry picked from commit 4cd9dd4a87e7b71790d6a06d17961ebb76da68ed)
+---
+ nixos/modules/tasks/filesystems/bcachefs.nix | 4 ++++
+ pkgs/by-name/bc/bcachefs-tools/package.nix   | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index 6a77f835e97a..1d51d54c22c3 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -211,4 +211,8 @@ in
+       })
+     ]
+   );
++
++  meta = {
++    inherit (pkgs.bcachefs-tools.meta) maintainers;
++  };
+ }
 diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 9f5ad44fea17..d9d063eb2c12 100644
+index d9d063eb2c12..878604d9d882 100644
 --- a/pkgs/by-name/bc/bcachefs-tools/package.nix
 +++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.25.1";
-+  version = "1.25.2";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P6h0n90akgGoFL292UpYTspq1QjcnBDjwvSGyO91xQg=";
-+    hash = "sha256-4MscYFlUwGrFhjpQs1ifDMh5j+t9x7rokOtR2SmhCro=";
-   };
- 
-   nativeBuildInputs = [
+@@ -129,6 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+       davidak
++      johnrtitor
+       Madouura
+     ];
+     platforms = lib.platforms.linux;
