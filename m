@@ -1,24 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_35-bin: mark as insecure because it's EOL; electron-source.electron_35: remove as it's EOL
-Date: Mon, 22 Sep 2025 04:43:46 +0000
-Message-ID: <442413.c3316748737@nixpkgs.nixlore.dev>
-In-Reply-To: <442413@nixpkgs.nixlore.dev>
-References: <442413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: patch for issue #434096
+Date: Mon, 22 Sep 2025 07:18:02 +0000
+Message-ID: <442479.c3317303357@nixpkgs.nixlore.dev>
+In-Reply-To: <442479@nixpkgs.nixlore.dev>
+References: <442479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442413#issuecomment-3316748737
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442479#issuecomment-3317303357
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Hey-hey! Sorry for a delayed response.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-442413-to-release-25.05 origin/release-25.05
-cd .worktree/backport-442413-to-release-25.05
-git switch --create backport-442413-to-release-25.05
-git cherry-pick -x f4f73f206e8a198a69f1ba5b3a8be05a1adafed2 b67464cfb67bc88be9a8b627b1f0ab22618746fa
-```
+- The cache situation is currently handled by creating a PR to target the `staging` branch (beware of mass pings if switching target, read more in the CONTRIBUTOR's guide)
+- As a rule of thumb, a PR affecting 500+ "packages" is better sent to `staging`
+
+Now, regarding your changes... I really wish `Nix` hadn't chosen to use spaces to join lists when exporting `env`. Newlines would have been so much less annoying. Unfortunately, it will probably never be worth changing, so the next frontier is `__structuredAttrs`.
+
+Pre-processing lists on Nixpkgs side to export them newline-separated instead of space-separated is similarly retrograde: we should just build tools to finally allow `__structuredAttrs` by default. For example, instead of changing all these python packages to look for `CMAKE_FLAGS_NL` (making them aware of `cmakeFlags` environment was a hack in the first place), we could mark all those derivations `__structuredAttrs = true` and replace `environ["cmakeFlags"].split` with `json.load(...)["cmakeFlags"]`, and fix all the failures that come with it. Mind, there will also be failures coming from the fact that we abuse setup hooks to extend `cmakeFlagsArray`-the bash list, without reflecting it in JSON or in `cmakeFlags`...
