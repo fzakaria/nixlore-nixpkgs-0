@@ -1,50 +1,27 @@
-From: "Jairo Llopis" <jairo@moduon.team>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.manifestoo-core: add tests
-Date: Mon, 22 Sep 2025 13:47:54 +0000
-Message-ID: <445225.patch.f09bbbc21788@nixpkgs.nixlore.dev>
-In-Reply-To: <445225@nixpkgs.nixlore.dev>
-References: <445225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] idris2: Move to by-name, clean-up, add `withPackages` helper, make unwrapped compiler
+Date: Mon, 22 Sep 2025 13:49:11 +0000
+Message-ID: <445120.rc2368507678@nixpkgs.nixlore.dev>
+In-Reply-To: <445120.patch.429035971208@nixpkgs.nixlore.dev>
+References: <445120@nixpkgs.nixlore.dev> <445120.patch.429035971208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445225/commits/f09bbbc21788c7f8968461077c2d3615591a3250
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445120#discussion_r2368507678
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/manifestoo-core/default.nix         | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/by-name/id/idris2/package.nix b/pkgs/by-name/id/idris2/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    self:
+> +    let
+> +      inherit (self) callPackage;
+> +    in
+> +    {
+> +      # Compiler version & repo
+> +      idris2-version = "0.7.0";
+> +      idris2-src = fetchFromGitHub {
 
-diff --git a/pkgs/development/python-modules/manifestoo-core/default.nix b/pkgs/development/python-modules/manifestoo-core/default.nix
-index bd13239399d3..1bb2106a90d1 100644
---- a/pkgs/development/python-modules/manifestoo-core/default.nix
-+++ b/pkgs/development/python-modules/manifestoo-core/default.nix
-@@ -1,10 +1,14 @@
- {
-   buildPythonPackage,
-+  coverage,
-+  git,
-   typing-extensions,
-   fetchPypi,
-   lib,
-   nix-update-script,
-   hatch-vcs,
-+  pkg-metadata,
-+  pytestCheckHook,
-   pythonOlder,
-   importlib-resources,
- }:
-@@ -26,6 +30,12 @@ buildPythonPackage rec {
-     lib.optionals (pythonOlder "3.7") [ importlib-resources ]
-     ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
- 
-+  nativeCheckInputs = [
-+    git
-+    pytestCheckHook
-+  ];
-+  checkInputs = coverage.optional-dependencies.toml ++ [ pkg-metadata ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
+nit: non-derivation variable names should be camelCase.
