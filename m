@@ -1,31 +1,39 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/75] nixos/authelia: lib.filterAttrs -> lib.removeAttrs
-Date: Mon, 22 Sep 2025 23:30:51 +0000
-Message-ID: <445357.patch.1206acc22c52@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/75] nixos/prometheus-exporters/mail: lib.filterAttrs -> lib.removeAttrs
+Date: Mon, 22 Sep 2025 23:30:52 +0000
+Message-ID: <445357.patch.f905a208c4bc@nixpkgs.nixlore.dev>
 In-Reply-To: <445357@nixpkgs.nixlore.dev>
 References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/1206acc22c529982e2a4536de27dd446c54d504d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/f905a208c4bc73a196b86b44edbb52f2b6130400
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/authelia.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../modules/services/monitoring/prometheus/exporters/mail.nix  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
-index 5dc438473a1d..059337e3a425 100644
---- a/nixos/modules/services/security/authelia.nix
-+++ b/nixos/modules/services/security/authelia.nix
-@@ -270,7 +270,7 @@ let
-     lib.updateManyAttrsByPath [
-       {
-         path = lib.init pathList;
--        update = old: lib.filterAttrs (n: v: n != (lib.last pathList)) old;
-+        update = old: lib.removeAttrs old [ (lib.last pathList) ];
-       }
-     ] set;
- in
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/mail.nix b/nixos/modules/services/monitoring/prometheus/exporters/mail.nix
+index 7dc40293d464..61ca738fdd31 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/mail.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/mail.nix
+@@ -15,6 +15,7 @@ let
+     nameValuePair
+     toLower
+     filterAttrs
++    removeAttrs
+     escapeShellArg
+     literalExpression
+     mkIf
+@@ -41,7 +42,7 @@ let
+           )
+         else
+           nameValuePair (toLower name) value
+-      ) (filterAttrs (n: _: !(n == "_module")) cfg.configuration)
++      ) (removeAttrs cfg.configuration [ "_module" ])
+     )
+   );
+ 
