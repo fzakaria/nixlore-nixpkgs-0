@@ -1,26 +1,15 @@
-From: "auscyber" <auscyber@users.noreply.github.com>
+From: "sorairolake" <sorairolake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karabiner-elements: fix notarisation
-Date: Mon, 22 Sep 2025 13:55:36 +0000
-Message-ID: <444622.rc2368540630@nixpkgs.nixlore.dev>
-In-Reply-To: <444622.rc2368461401@nixpkgs.nixlore.dev>
-References: <444622@nixpkgs.nixlore.dev> <444622.rc2368461401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 0.6.0 -> 0.6.10
+Date: Mon, 22 Sep 2025 13:57:01 +0000
+Message-ID: <444784.c3319202663@nixpkgs.nixlore.dev>
+In-Reply-To: <444784@nixpkgs.nixlore.dev>
+References: <444784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444622#discussion_r2368540630
-X-GitHub-Login: auscyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444784#issuecomment-3319202663
+X-GitHub-Login: sorairolake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/karabiner-elements/package.nix b/pkgs/by-name/ka/karabiner-elements/package.nix
-> @@ -54,6 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
->      cp -R Karabiner-DriverKit-VirtualHIDDevice.pkg/Applications Karabiner-DriverKit-VirtualHIDDevice.pkg/Library $driver
->  
->      cp "$out/Library/Application Support/org.pqrs/Karabiner-Elements/package-version" "$out/Library/Application Support/org.pqrs/Karabiner-Elements/version"
-> +    runHook postInstall
-> +  '';
-> +
-> +  postInstall = ''
-> +    find $out -type f -name '._embedded.provisionprofile' -exec rm -rf {} \;
-
-but adding that png stripper does work now, check it in apparency, pristine and clean with those patch scripts
+@psibi I created #445228 because I don't know much about Nix language.
