@@ -1,34 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] tomcat10: 10.1.43 -> 10.1.44
-Date: Mon, 22 Sep 2025 15:27:35 +0000
-Message-ID: <445248.patch.dbe8dd59e21c@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] picocrypt: 1.48 -> 1.49
+Date: Mon, 22 Sep 2025 15:27:36 +0000
+Message-ID: <445248.patch.6cbd18920030@nixpkgs.nixlore.dev>
 In-Reply-To: <445248@nixpkgs.nixlore.dev>
 References: <445248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/dbe8dd59e21c3a789e044cd1136cfdde976adb51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/6cbd18920030c8afd6c41f7855284507fd785708
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 83432fe50679da9ea9a4e2809b8779d23412b20d)
+https://github.com/Picocrypt/Picocrypt/releases/tag/1.49
+Diff: https://github.com/Picocrypt/Picocrypt/compare/1.48...1.49
+(cherry picked from commit 9a6df14a146dc12c3963f4ea0ed8737b8e50061e)
 ---
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pi/picocrypt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 84a7bb32024c..3bd3c1eaa959 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -65,8 +65,8 @@ in
+diff --git a/pkgs/by-name/pi/picocrypt/package.nix b/pkgs/by-name/pi/picocrypt/package.nix
+index 3700983f5760..b9085ca4be4b 100644
+--- a/pkgs/by-name/pi/picocrypt/package.nix
++++ b/pkgs/by-name/pi/picocrypt/package.nix
+@@ -15,18 +15,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "picocrypt";
+-  version = "1.48";
++  version = "1.49";
+ 
+   src = fetchFromGitHub {
+     owner = "Picocrypt";
+     repo = "Picocrypt";
+     tag = finalAttrs.version;
+-    hash = "sha256-Gvh6t/jFRBCX+I9CYkXV265PiRSSvH6qAgkU0fA/v4A=";
++    hash = "sha256-B10PP/V8xvYbA6rQHWdav/KtQKecNUmwvj9qMYqml8E=";
    };
  
-   tomcat10 = common {
--    version = "10.1.43";
--    hash = "sha256-hZ0Vx/DgjlQ6klv4RyjuIWbHELFKYvvJvn9Y8XqpZ10=";
-+    version = "10.1.44";
-+    hash = "sha256-4CDC+oZJ8d6au8LdznDdYemX0O0WHuAqMN5LIhJjvpw=";
-   };
+   sourceRoot = "${finalAttrs.src.name}/src";
  
-   tomcat11 = common {
+-  vendorHash = "sha256-HvtQFoAK4+DX2Mwzf5f39tTnxJcH7Dox/otlvPVczeA=";
++  vendorHash = "sha256-0fEy/YuZa7dENfL3y+NN4SLWYwOLmXqHHJEiU37AkX4=";
+ 
+   ldflags = [
+     "-s"
