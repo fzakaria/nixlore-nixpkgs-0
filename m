@@ -1,22 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/yggdrasil: refactor
-Date: Mon, 22 Sep 2025 06:55:46 +0000
-Message-ID: <444604.rc2366899178@nixpkgs.nixlore.dev>
-In-Reply-To: <444604.patch.2245c43b61a8@nixpkgs.nixlore.dev>
-References: <444604@nixpkgs.nixlore.dev> <444604.patch.2245c43b61a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.datamodel-code-generator: 0.32.0 -> 0.33.0
+Date: Mon, 22 Sep 2025 06:55:56 +0000
+Message-ID: <444987.merged.1758524156@nixpkgs.nixlore.dev>
+In-Reply-To: <444987@nixpkgs.nixlore.dev>
+References: <444987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444604#discussion_r2366899178
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444987
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
-> @@ -124,12 +183,6 @@ in
->  
->        package = lib.mkPackageOption pkgs "yggdrasil" { };
->  
-> -      persistentKeys = lib.mkEnableOption ''
-
-Please add a release note entry summarizing the changes.
+Merged into master as 8d77c52f5cddb8b959a6d7749fe854f8b32f7d0d.
