@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-spanner: 3.57.0 -> 3.58.0
-Date: Mon, 22 Sep 2025 07:30:19 +0000
-Message-ID: <445161.patch.c51b8be1579f@nixpkgs.nixlore.dev>
-In-Reply-To: <445161@nixpkgs.nixlore.dev>
-References: <445161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mosquitto: 2.0.21 -> 2.0.22
+Date: Mon, 22 Sep 2025 07:32:23 +0000
+Message-ID: <445162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445161/commits/c51b8be1579f6c23541592978feecabde515b97d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445162
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-spanner/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #424579.
 
-diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-index 3cc0c1430697..19263faa4656 100644
---- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-@@ -33,14 +33,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-spanner";
--  version = "3.57.0";
-+  version = "3.58.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "python-spanner";
-     tag = "v${version}";
--    hash = "sha256-XZfG3xk2DYcqzOkVKVRT+O81R+hL4CCfl+/E2WLThYA=";
-+    hash = "sha256-bIagQjQv+oatIo8mkA8t5wP9igMnorkiudgyWkVnJcg=";
-   };
- 
-   build-system = [ setuptools ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445162
+base-commit: 033cc13ab4c1a60b3527b242755aa625001ff1f9
