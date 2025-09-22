@@ -1,37 +1,20 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] app2unit: add passthru.updateScript, 1.0.3 -> 1.1.2
-Date: Mon, 22 Sep 2025 16:42:26 +0000
-Message-ID: <445261.c3320120965@nixpkgs.nixlore.dev>
-In-Reply-To: <445261@nixpkgs.nixlore.dev>
-References: <445261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] limine: 9.6.5 -> 9.6.6
+Date: Mon, 22 Sep 2025 16:42:31 +0000
+Message-ID: <445270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445261#issuecomment-3320120965
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445270
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#445261](https://github.com/NixOS/nixpkgs/pull/445261)
+Bot-based backport to `release-25.05`, triggered by a label in #441219.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 445261`
-Commit: [`99ff53c762e98edaba7338b0ec53fc497d7efa56`](https://github.com/NixOS/nixpkgs/commit/99ff53c762e98edaba7338b0ec53fc497d7efa56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99ff53c762e98edaba7338b0ec53fc497d7efa56..pull/445261/head))
-Merge: [`06e3e416a99e7affb9b8c84047e7891513ce3959`](https://github.com/NixOS/nixpkgs/commit/06e3e416a99e7affb9b8c84047e7891513ce3959)
-
-Logs: https://github.com/fugidev/nixpkgs-review-gha/actions/runs/17922044027
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- app2unit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- app2unit
+GitHub: https://github.com/NixOS/nixpkgs/pull/445270
+base-commit: a1d077f13b84282308e9c64c1a473bed1346f592
