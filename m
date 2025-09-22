@@ -1,21 +1,55 @@
-From: "gunbux" <gunbux@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/scx-loader: init scx-loader at 1.0.16
-Date: Mon, 22 Sep 2025 15:07:56 +0000
-Message-ID: <445224.c3319627379@nixpkgs.nixlore.dev>
-In-Reply-To: <445224@nixpkgs.nixlore.dev>
-References: <445224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] code-oss: init at 1.104.3
+Date: Mon, 22 Sep 2025 15:11:00 +0000
+Message-ID: <445245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445224#issuecomment-3319627379
-X-GitHub-Login: gunbux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445245
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> R.e. scx_loader, I'm partially in the loop here, but why doesn't it support C schedulers? Doesn't it simply run a configured binary?
+Fixes #26698
 
-Looking at the code [here](https://github.com/sched-ext/scx/blob/2d9839cb2675c95e8470760f3089cd21a98de797/tools/scx_loader/src/lib.rs#L22), seems like it's just an enum, if we do care about supporting C schedulers, updating the enum is an option?
+## Things done
 
-> To be honest I deliberately ignored this binary as on NixOS we could do pretty much everything already.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Personally for me, being able to have different modes with preconfigured flags and arguments would be quite convenient working out of different laptops. That, plus the ability to switch schedulers without privilege, personally feel like enough additional convenience features to justify a separate module. But I would think the current module would satisfy most users for sure.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445245
+base-commit: d14a6b85f0def4855a36caf63f65a96dfcc71a27
