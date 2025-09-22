@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ci/pinned: update
-Date: Mon, 22 Sep 2025 13:08:32 +0000
-Message-ID: <445221.merged.1758546512@nixpkgs.nixlore.dev>
-In-Reply-To: <445221@nixpkgs.nixlore.dev>
-References: <445221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpkg: fix build on case-insensitive filesystems; add install check
+Date: Mon, 22 Sep 2025 13:11:34 +0000
+Message-ID: <445168.r3252697279@nixpkgs.nixlore.dev>
+In-Reply-To: <445168@nixpkgs.nixlore.dev>
+References: <445168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445221
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445168#pullrequestreview-3252697279
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ed7eefd7da6c3150e2f11cba5e986ab4be643fcc.
+Changes requested.
+
+Please fix the case sensitivity issue instead - Darwin systems don't necessarily have a case-insensitive store and this isn't a version compatibility issue AFAICT.
