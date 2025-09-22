@@ -1,22 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tkinter: fix python 3.11 compatibility
-Date: Mon, 22 Sep 2025 09:06:54 +0000
-Message-ID: <445166.r3251320217@nixpkgs.nixlore.dev>
-In-Reply-To: <445166@nixpkgs.nixlore.dev>
-References: <445166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] cyberduck: 9.1.2.42722 -> 9.2.4.43667, add myself to maintainers
+Date: Mon, 22 Sep 2025 09:09:36 +0000
+Message-ID: <445058.r3251330066@nixpkgs.nixlore.dev>
+In-Reply-To: <445058@nixpkgs.nixlore.dev>
+References: <445058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445166#pullrequestreview-3251320217
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445058#pullrequestreview-3251330066
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 34 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 734d9fee04c01a56b1e1464f53219625d40e3ef5 cf31694264abd8c9f016622fdbfba3f4d24d9f1b
-  git push --force-with-lease
-  ```
+Approved.
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
