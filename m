@@ -1,17 +1,55 @@
-From: "JakeHillion" <JakeHillion@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/scx-loader: init scx-loader at 1.0.16
-Date: Mon, 22 Sep 2025 15:13:02 +0000
-Message-ID: <445224.c3319657509@nixpkgs.nixlore.dev>
-In-Reply-To: <445224@nixpkgs.nixlore.dev>
-References: <445224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions.reditorsupport.r-syntax: init at 0.1.3
+Date: Mon, 22 Sep 2025 15:14:43 +0000
+Message-ID: <445246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445224#issuecomment-3319657509
-X-GitHub-Login: JakeHillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445246
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking at the code [here](https://github.com/sched-ext/scx/blob/2d9839cb2675c95e8470760f3089cd21a98de797/tools/scx_loader/src/lib.rs#L22), seems like it's just an enum, if we do care about supporting C schedulers, updating the enum is an option?
+New VSCode extension for [R Syntax](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r-syntax), required to use the [R Extension](https://search.nixos.org/packages?channel=unstable&show=vscode-extensions.reditorsupport.r&query=reditor) maintained by @Pandapip1
 
-Is that enum necessary anymore with the new config? I think the config should be the source of truth for what schedulers can be run, and it shouldn't be hardcoded. But I think that's a different discussion to having `scx_loader` as a NixOS service.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445246
+base-commit: 284cd2429180356021bd1fb1661b3944d4dcf88e
