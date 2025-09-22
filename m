@@ -1,15 +1,25 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 1.2.0 -> 1.3.2
-Date: Mon, 22 Sep 2025 14:23:40 +0000
-Message-ID: <445032.c3319357473@nixpkgs.nixlore.dev>
-In-Reply-To: <445032@nixpkgs.nixlore.dev>
-References: <445032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scanpy: skip failing test
+Date: Mon, 22 Sep 2025 14:39:14 +0000
+Message-ID: <444787.rc2368761195@nixpkgs.nixlore.dev>
+In-Reply-To: <444787.rc2366189413@nixpkgs.nixlore.dev>
+References: <444787@nixpkgs.nixlore.dev> <444787.rc2366189413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445032#issuecomment-3319357473
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444787#discussion_r2368761195
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@msgilligan it looks like it's a test failing on macOs because the package configured `doCheck = true` which I don't find very useful for java projects tbh. If you have the time and energy to get to the bottom of this, please go ahead. If not I would be okay with not running the tests, which will also significantly speed up building this package.
+> diff --git a/pkgs/development/python-modules/scanpy/default.nix b/pkgs/development/python-modules/scanpy/default.nix
+> @@ -165,6 +165,9 @@ buildPythonPackage rec {
+>  
+>      # fails to find the trivial test script for some reason:
+>      "test_external"
+> +
+> +    # AssertionError: Not equal to tolerance rtol=1e-07, atol=0
+> +    "test_connectivities_euclidean"
+
+I subscribed on the repo's release notifications.
+I think I'll remember when updating it next time :)
