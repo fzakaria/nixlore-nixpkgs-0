@@ -1,114 +1,122 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.smpp-twisted3: init at 0.8
-Date: Mon, 22 Sep 2025 12:56:10 +0000
-Message-ID: <445219.patch.70ccbb6d143b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pysim: 0.3-unstable-2023-08-13 -> 1.0-unstable-2025-09-04
+Date: Mon, 22 Sep 2025 12:56:11 +0000
+Message-ID: <445219.patch.82e228f89c1e@nixpkgs.nixlore.dev>
 In-Reply-To: <445219@nixpkgs.nixlore.dev>
 References: <445219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445219/commits/70ccbb6d143bab2815b587a2757621494f8ee49d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445219/commits/82e228f89c1e1edddfc6d57d3fdeeb9a0242345d
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/smpp-twisted3/default.nix  | 75 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/smpp-twisted3/default.nix
+ .../python-modules/pysim/default.nix          | 49 ++++++++++++-------
+ 1 file changed, 32 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smpp-twisted3/default.nix b/pkgs/development/python-modules/smpp-twisted3/default.nix
-new file mode 100644
-index 000000000000..ef7ae1954707
---- /dev/null
-+++ b/pkgs/development/python-modules/smpp-twisted3/default.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  stdenv,
-+  writeScript,
+diff --git a/pkgs/development/python-modules/pysim/default.nix b/pkgs/development/python-modules/pysim/default.nix
+index 99563f726096..7d8d8f3d9716 100644
+--- a/pkgs/development/python-modules/pysim/default.nix
++++ b/pkgs/development/python-modules/pysim/default.nix
+@@ -2,56 +2,67 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  nix-update-script,
 +
-+  # Build system and deps
-+  setuptools,
-+  twisted,
+   setuptools,
+   pytestCheckHook,
++
++  asn1tools,
++  bidict,
++  cmd2,
+   colorlog,
+-  smpp-pdu,
+-  pyscard,
+-  packaging,
++  construct,
++  cryptography,
+   gsm0338,
+-  bidict,
+   jsonpath-ng,
+-  termcolor,
+-  pyyaml,
++  packaging,
+   pycryptodomex,
+-  construct,
++  pyosmocom,
++  pyscard,
+   pyserial,
+   pytlv,
+-  cmd2,
++  pyyaml,
 +  smpp-pdu,
-+
-+  # Tests
-+  pytestCheckHook,
-+  mock,
-+  pyopenssl,
-+  service-identity,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "smpp-twisted3";
-+  version = "0.8";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "jookies";
-+    repo = "smpp.twisted";
-+    rev = "c9b266f54e44e7aff964b64cfb05ca1ecbcd7710"; # v0.8
-+    hash = "sha256-Uz5f4RCHE4+XTe0jBWVDfinWTHNvrf9jXvsM9ad00uk=";
-+  };
-+
-+  __darwinAllowLocalNetworking = true;
-+
++  smpp-twisted3,
++  termcolor,
+ }:
+ 
+ buildPythonPackage {
+   pname = "pysim";
+-  version = "unstable-2023-08-13";
++  version = "1.0-unstable-2025-09-04";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "osmocom";
+     repo = "pysim";
+-    rev = "09ff0e2b433b7143d5b40b4494744569b805e554";
+-    hash = "sha256-7IwIovGR0GcS1bidSqoytmombK6NkLSVAfKB2teW2JU=";
++    rev = "92841f2cd5f65aec0dfa3ad7a7643605c54abf3a";
++    hash = "sha256-gXnc8QsHsF5XQO14fOszBnFeo5Mh/w5TNpY6zBTZdrk=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace setup.py --replace 'smpp.pdu @ git+https://github.com/hologram-io/smpp.pdu' 'smpp.pdu'
++    substituteInPlace setup.py --replace-fail 'smpp.pdu @ git+https://github.com/hologram-io/smpp.pdu' 'smpp.pdu'
+   '';
+ 
+-  nativeBuildInputs = [ setuptools ];
 +  build-system = [ setuptools ];
-+
+ 
+-  propagatedBuildInputs = [
 +  dependencies = [
-+    twisted
-+    smpp-pdu
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pyopenssl
-+    mock
-+    service-identity
-+  ];
-+
-+  # Tests fail with sandbox
-+  doCheck = !(stdenv.hostPlatform.isDarwin);
-+
-+  passthru.updateScript = writeScript "update-${pname}" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p yq git common-updater-scripts perl
-+
-+    tmpdir="$(mktemp -d)"
-+    git clone --depth=1 "${src.gitRepoUrl}" "$tmpdir"
-+
-+    pushd "$tmpdir"
-+    newVersion=$(yq -r '.version|ltrimstr("v")' nfpm.yaml | tr -d '\n')
-+    newRevision=$(git show -s --pretty='format:%H')
-+    popd
-+
-+    rm -rf "$tmpdir"
-+    update-source-version --rev="$newRevision" "python3Packages.${pname}" "$newVersion"
-+    perl -pe 's/^(.*rev.*=.*# v)([\d\.]+)$/''${1}'"''${newVersion}"'/' \
-+      -i 'pkgs/development/python-modules/${pname}/default.nix'
-+  '';
++    asn1tools
+     bidict
+     cmd2
+     colorlog
+     construct
++    cryptography
+     gsm0338
+     jsonpath-ng
+     packaging
+     pycryptodomex
++    pyosmocom
+     pyscard
+     pyserial
+     pytlv
+     pyyaml
+     smpp-pdu
++    smpp-twisted3
+     termcolor
+   ];
+ 
+@@ -59,10 +70,14 @@ buildPythonPackage {
+ 
+   pythonImportsCheck = [ "pySim" ];
+ 
+-  meta = with lib; {
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
 +
 +  meta = {
-+    description = "SMPP 3.4 client built on Twisted";
-+    homepage = "https://pypi.org/project/smpp.twisted3";
-+    license = lib.licenses.asl20;
+     description = "Python tool to program SIMs / USIMs / ISIMs";
+     homepage = "https://github.com/osmocom/pysim";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ flokli ];
++    license = lib.licenses.gpl2;
 +    maintainers = with lib.maintainers; [ flokli ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2ceb25f28a56..9cfff84fba90 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16955,6 +16955,8 @@ self: super: with self; {
- 
-   smpp-pdu = callPackage ../development/python-modules/smpp-pdu { };
- 
-+  smpp-twisted3 = callPackage ../development/python-modules/smpp-twisted3 { };
-+
-   smpplib = callPackage ../development/python-modules/smpplib { };
- 
-   smtpdfix = callPackage ../development/python-modules/smtpdfix { };
+   };
+ }
