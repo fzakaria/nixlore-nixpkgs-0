@@ -1,55 +1,55 @@
 From: "vaascoo" <vaascoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.referencer-nvim: init at 2025-09-19
-Date: Mon, 22 Sep 2025 00:55:57 +0000
-Message-ID: <445107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.referencer-nvim: init at 2025-09-19
+Date: Mon, 22 Sep 2025 00:55:58 +0000
+Message-ID: <445107.patch.b1af7d40901c@nixpkgs.nixlore.dev>
+In-Reply-To: <445107@nixpkgs.nixlore.dev>
+References: <445107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445107/commits/b1af7d40901c71146afcde8aef582d238eaa8914
 X-GitHub-Login: vaascoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `referencer.nvim` to the list of generated vim plugins.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445107
-base-commit: 58a7e4755d9879ed261afe603e1dc4ee11eaf650
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index ae1974398da2..f353bbf7e110 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -13184,6 +13184,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  referencer-nvim = buildVimPlugin {
++    pname = "referencer.nvim";
++    version = "2025-09-19";
++    src = fetchFromGitHub {
++      owner = "romus204";
++      repo = "referencer.nvim";
++      rev = "9348bf5761a4ffa762285737a36e05bf1846eb8a";
++      sha256 = "0xjhsxv845lf5y03i6haiq94qkakzw8yb2sw7vsc4z5iqj4lpiqf";
++    };
++    meta.homepage = "https://github.com/romus204/referencer.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   refjump-nvim = buildVimPlugin {
+     pname = "refjump.nvim";
+     version = "2025-04-04";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 626164676424..9c4def9bd463 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1012,6 +1012,7 @@ https://github.com/rafaqz/ranger.vim/,,
+ https://github.com/vim-scripts/rcshell.vim/,,
+ https://github.com/ryvnf/readline.vim/,,
+ https://github.com/theprimeagen/refactoring.nvim/,,
++https://github.com/romus204/referencer.nvim/,HEAD,
+ https://github.com/mawkler/refjump.nvim/,HEAD,
+ https://github.com/tversteeg/registers.nvim/,,
+ https://github.com/vladdoster/remember.nvim/,,
