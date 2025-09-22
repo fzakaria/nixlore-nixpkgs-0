@@ -1,31 +1,15 @@
-From: =?utf-8?q?Adrian_Sad=C5=82ocha?= <adrian@sadlocha.eu>
+From: "m-j-r" <m-j-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] taskwarrior3: add Necior to maintainers
-Date: Mon, 22 Sep 2025 09:47:35 +0000
-Message-ID: <445181.patch.8c9e93bd5e5c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_023/100]_[Backport_release-25.05]_taskwarrior3:_add_Neci?= =?utf-8?q?or_to_maintainers_(#44=E2=80=A6?=
+Date: Mon, 22 Sep 2025 09:47:36 +0000
+Message-ID: <445181.patch.4f9a81b4721f@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/8c9e93bd5e5c8285d92288e8065a93823d763181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/4f9a81b4721fb41f82c63d758b8cd253b97dcc49
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb2b1093afaf3fc6927bb984798daf522a68c804)
----
- pkgs/by-name/ta/taskwarrior3/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
-index 0224cbe2d8aa..3f100fbb6b7c 100644
---- a/pkgs/by-name/ta/taskwarrior3/package.nix
-+++ b/pkgs/by-name/ta/taskwarrior3/package.nix
-@@ -122,6 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
-       oxalica
-       mlaradji
-       doronbehar
-+      Necior
-     ];
-     mainProgram = "task";
-     platforms = lib.platforms.unix;
+[nixlore: commit 4f9a81b4721fb41f82c63d758b8cd253b97dcc49 is a merge and has no patch of its own.]
