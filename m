@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] sarasa-gothic: 1.0.31 -> 1.0.32
-Date: Mon, 22 Sep 2025 09:47:27 +0000
-Message-ID: <445181.patch.60b0f9f6e84a@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] nixos/nextcloud: remove X-XSS-Protection
+Date: Mon, 22 Sep 2025 09:47:28 +0000
+Message-ID: <445181.patch.b7338ccd189a@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/60b0f9f6e84a8e307424b68540c842b65773fd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/b7338ccd189a2d05e7d870dae449323423667b9d
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4fba03f32d51a702b53a57e4e15f00582aa8a10)
----
- pkgs/by-name/sa/sarasa-gothic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+see https://github.com/nextcloud/server/pull/53476
 
-diff --git a/pkgs/by-name/sa/sarasa-gothic/package.nix b/pkgs/by-name/sa/sarasa-gothic/package.nix
-index bde9f2cb2df4..0d72da67a5de 100644
---- a/pkgs/by-name/sa/sarasa-gothic/package.nix
-+++ b/pkgs/by-name/sa/sarasa-gothic/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sarasa-gothic";
--  version = "1.0.31";
-+  version = "1.0.32";
- 
-   src = fetchurl {
-     # Use the 'ttc' files here for a smaller closure size.
-     # (Using 'ttf' files gives a closure size about 15x larger, as of November 2021.)
-     url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${finalAttrs.version}/Sarasa-TTC-${finalAttrs.version}.zip";
--    hash = "sha256-6jVbe37lbpPmNzyiBb6fUfru3EZ71Eco9BuXNzgdQD8=";
-+    hash = "sha256-XgWtuNtBqizk9HHiVyQRuUeCBrra2Hq9jnlvZdPjNTQ=";
-   };
- 
-   sourceRoot = ".";
+(cherry picked from commit 06c99c29c95b33260b3513adfaa7c0c144d00a56)
+---
+ nixos/modules/services/web-apps/nextcloud.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 8c3212b7b2f1..48cb600b94d2 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -1531,7 +1531,6 @@ in
+           index index.php index.html /index.php$request_uri;
+           ${optionalString (cfg.nginx.recommendedHttpHeaders) ''
+             add_header X-Content-Type-Options nosniff;
+-            add_header X-XSS-Protection "1; mode=block";
+             add_header X-Robots-Tag "noindex, nofollow";
+             add_header X-Permitted-Cross-Domain-Policies none;
+             add_header X-Frame-Options sameorigin;
