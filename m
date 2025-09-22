@@ -1,15 +1,46 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_008/100]_[Backport_release-25.05]_librewolf-bin-unwrappe?= =?utf-8?q?d:_141.0-1_->_141.0.3-=E2=80=A6?=
-Date: Mon, 22 Sep 2025 15:26:28 +0000
-Message-ID: <445248.patch.a25e69b645ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] raycast: 1.102.3 -> 1.102.4
+Date: Mon, 22 Sep 2025 15:26:29 +0000
+Message-ID: <445248.patch.b02ced336f99@nixpkgs.nixlore.dev>
 In-Reply-To: <445248@nixpkgs.nixlore.dev>
 References: <445248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/a25e69b645eccc5a44acd0e8085899a332446ebd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/b02ced336f996fba1f80f82d98f37a19c4edc12b
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a25e69b645eccc5a44acd0e8085899a332446ebd is a merge and has no patch of its own.]
+(cherry picked from commit 556a853c492ae69477f3bdfe9c80f95ca306ac70)
+---
+ pkgs/by-name/ra/raycast/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
+index 8c01dd5dd048..37d9ef4606eb 100644
+--- a/pkgs/by-name/ra/raycast/package.nix
++++ b/pkgs/by-name/ra/raycast/package.nix
+@@ -12,19 +12,19 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "raycast";
+-  version = "1.102.3";
++  version = "1.102.4";
+ 
+   src =
+     {
+       aarch64-darwin = fetchurl {
+         name = "Raycast.dmg";
+         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
+-        hash = "sha256-rb67RWmv4zJs4osGt/4D5XfV3ZT1YbwhHAhEqPrCxCk=";
++        hash = "sha256-VYwvU9DWowE+34ZBAsqIjGJGnHVfdVWGl4baL5boN8M=";
+       };
+       x86_64-darwin = fetchurl {
+         name = "Raycast.dmg";
+         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
+-        hash = "sha256-1CCIrqDv7h0z/49X9UrObeWmyAz++XpMdZ58ilW4wIM=";
++        hash = "sha256-LMkHWs/H5ESdp+JaUG0rlI9UVx29WYcU44t0fBAWg8A=";
+       };
+     }
+     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");
