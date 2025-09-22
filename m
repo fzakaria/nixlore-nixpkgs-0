@@ -1,398 +1,78 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] idris2: Make a compiler pkgset
-Date: Mon, 22 Sep 2025 02:21:03 +0000
-Message-ID: <445120.patch.fa2c3ecdc4c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] idris2: Make prelude library build helper
+Date: Mon, 22 Sep 2025 02:21:04 +0000
+Message-ID: <445120.patch.622489c23a69@nixpkgs.nixlore.dev>
 In-Reply-To: <445120@nixpkgs.nixlore.dev>
 References: <445120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445120/commits/fa2c3ecdc4c962079236bf68563f61a1b389270d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445120/commits/622489c23a691e1bc2f23736af1a97b1007d4e70
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/id/idris2/libidris2_support.nix  |   7 +-
- pkgs/by-name/id/idris2/package.nix            | 171 +++---------------
- pkgs/by-name/id/idris2/unwrapped.nix          | 154 ++++++++++++++++
- .../compilers/idris2/idris2-api.nix           |   2 +-
- 4 files changed, 180 insertions(+), 154 deletions(-)
- create mode 100644 pkgs/by-name/id/idris2/unwrapped.nix
+ pkgs/by-name/id/idris2/mkPrelude.nix | 39 ++++++++++++++++++++++++++++
+ pkgs/by-name/id/idris2/package.nix   |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/id/idris2/mkPrelude.nix
 
-diff --git a/pkgs/by-name/id/idris2/libidris2_support.nix b/pkgs/by-name/id/idris2/libidris2_support.nix
-index 81d6c10c9cd5..538da01e26d7 100644
---- a/pkgs/by-name/id/idris2/libidris2_support.nix
-+++ b/pkgs/by-name/id/idris2/libidris2_support.nix
-@@ -2,12 +2,13 @@
-   stdenv,
-   lib,
-   gmp,
--  src,
--  version,
-+  idris2-src,
-+  idris2-version,
- }:
- stdenv.mkDerivation (finalAttrs: {
--  inherit version src;
-   pname = "libidris2_support";
-+  version = idris2-version;
-+  src = idris2-src;
- 
-   strictDeps = true;
-   buildInputs = [ gmp ];
-diff --git a/pkgs/by-name/id/idris2/package.nix b/pkgs/by-name/id/idris2/package.nix
-index 3698414cb005..694160d9d5c1 100644
---- a/pkgs/by-name/id/idris2/package.nix
-+++ b/pkgs/by-name/id/idris2/package.nix
-@@ -1,156 +1,27 @@
- {
-   lib,
--  stdenv,
-+  newScope,
-   fetchFromGitHub,
--  chez,
--  chez-racket,
--  clang,
--  gmp,
--  installShellFiles,
--  gambit,
--  nodejs,
--  zsh,
--  callPackage,
--  idris2Packages,
--  testers,
- }:
- let
--  inherit (stdenv.hostPlatform) extensions;
--
--  version = "0.7.0";
--  src = fetchFromGitHub {
--    owner = "idris-lang";
--    repo = "Idris2";
--    rev = "v${version}";
--    hash = "sha256-VwveX3fZfrxEsytpbOc5Tm6rySpLFhTt5132J6rmrmM=";
--  };
--
--  # Runtime library
--  libidris2_support = callPackage ./libidris2_support.nix { inherit src version; };
--  libsupportLib = lib.makeLibraryPath [ libidris2_support ];
--  libsupportShare = lib.makeSearchPath "share" [ libidris2_support ];
--
--  platformChez =
--    if (stdenv.system == "x86_64-linux") || (lib.versionAtLeast chez.version "10.0.0") then
--      chez
--    else
--      chez-racket;
--
--  unwrapped = stdenv.mkDerivation (finalAttrs: {
--    inherit version src;
--    pname = "idris2";
--
--    postPatch = ''
--      shopt -s globstar
--
--      # Patch all occurences of the support lib with an absolute path so it
--      # works without wrapping.
--      substituteInPlace **/*.idr \
--        --replace-quiet "libidris2_support" "${libidris2_support}/lib/libidris2_support${extensions.sharedLibrary}"
--
--      substituteInPlace src/Compiler/RefC/CC.idr \
--        --replace-fail "libidris2_support${extensions.sharedLibrary}.a" "libidris2_support.a"
--
--      patchShebangs --build tests
--    '';
--
--    strictDeps = true;
--    nativeBuildInputs = [
--      clang
--      platformChez
--      installShellFiles
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ zsh ];
--    buildInputs = [
--      platformChez
--      gmp
--      libidris2_support
--    ];
--
--    enableParallelBuilding = true;
--
--    makeFlags = [
--      "PREFIX=${placeholder "out"}"
--      "IDRIS2_SUPPORT_DIR=${libsupportLib}"
--    ]
--    ++ lib.optional stdenv.hostPlatform.isDarwin "OS=";
--
--    # The name of the main executable of pkgs.chez is `scheme`
--    buildFlags = [
--      "bootstrap"
--      "SCHEME=scheme"
--      "IDRIS2_LIBS=${libsupportLib}"
--      "IDRIS2_DATA=${libsupportShare}"
--    ];
--
--    doCheck = false;
--    checkTarget = "test";
--    nativeCheckInputs = [
--      gambit
--      nodejs
--    ];
--    checkFlags = [
--      "INTERACTIVE="
--      "IDRIS2_DATA=${libsupportShare}"
--      "IDRIS2_LIBS=${libsupportLib}"
--      "TEST_IDRIS2_DATA=${libsupportShare}"
--      "TEST_IDRIS2_LIBS=${libsupportLib}"
--      "TEST_IDRIS2_SUPPORT_DIR=${libsupportLib}"
--    ];
--
--    postInstall = ''
--      # Remove existing idris2 wrapper that sets incorrect LD_LIBRARY_PATH
--      rm $out/bin/idris2
--
--      # The only thing we need from idris2_app is the actual binary, which is
--      # a Chez Scheme object.
--      # The extensions is .so on Darwin and Linux for some reason
--      mv $out/bin/idris2_app/idris2.so $out/bin/idris2
--
--      rm -rf $out/bin/idris2_app
--    ''
--    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--      installShellCompletion --cmd idris2 \
--        --bash <($out/bin/idris2 --bash-completion-script idris2)
--    '';
--
--    # Run package tests
--    passthru = {
--      inherit libidris2_support;
--      tests = {
--        wrapped = testers.testVersion {
--          package = finalAttrs.finalPackage.withPackages (p: [ p.idris2Api ]);
--        };
--      }
--      // (callPackage ./tests.nix {
--        idris2 = finalAttrs.finalPackage;
--        idris2Packages = idris2Packages.override { idris2 = finalAttrs.finalPackage; };
--      });
--
--      chez = platformChez;
--
--      withPackages =
--        f:
--        callPackage ./wrapped.nix {
--          idris2-unwrapped = finalAttrs.finalPackage;
--          extraPackages = f idris2Packages;
--        };
--    };
--
--    meta = {
--      description = "Purely functional programming language with first class types";
--      mainProgram = "idris2";
--      homepage = "https://github.com/idris-lang/Idris2";
--      changelog = "https://github.com/idris-lang/Idris2/releases/tag/v${finalAttrs.version}";
--      license = lib.licenses.bsd3;
--      maintainers = with lib.maintainers; [
--        fabianhjr
--        wchresta
--        mattpolzin
--        RossSmyth
--      ];
--      platforms = lib.platforms.all;
--    };
--  });
-+  idris2CompilerPackages = lib.makeScope newScope (
-+    self:
-+    let
-+      inherit (self) callPackage;
-+    in
-+    {
-+      # Compiler version & repo
-+      idris2-version = "0.7.0";
-+      idris2-src = fetchFromGitHub {
-+        owner = "idris-lang";
-+        repo = "Idris2";
-+        rev = "v${self.idris2-version}";
-+        hash = "sha256-VwveX3fZfrxEsytpbOc5Tm6rySpLFhTt5132J6rmrmM=";
-+      };
-+
-+      libidris2_support = callPackage ./libidris2_support.nix { };
-+      idris2-unwrapped = callPackage ./unwrapped.nix { };
-+    }
-+  );
- in
--unwrapped.withPackages (_: [ ])
-+idris2CompilerPackages.idris2-unwrapped.withPackages (_: [ ])
-diff --git a/pkgs/by-name/id/idris2/unwrapped.nix b/pkgs/by-name/id/idris2/unwrapped.nix
+diff --git a/pkgs/by-name/id/idris2/mkPrelude.nix b/pkgs/by-name/id/idris2/mkPrelude.nix
 new file mode 100644
-index 000000000000..42ac86fb5def
+index 000000000000..90659c8c4fe6
 --- /dev/null
-+++ b/pkgs/by-name/id/idris2/unwrapped.nix
-@@ -0,0 +1,154 @@
++++ b/pkgs/by-name/id/idris2/mkPrelude.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
-+  stdenv,
-+  chez,
-+  chez-racket,
-+  clang,
-+  gmp,
-+  installShellFiles,
-+  gambit,
-+  nodejs,
-+  zsh,
-+  callPackage,
-+  idris2Packages,
-+  testers,
-+  libidris2_support,
-+  idris2-version,
++  stdenvNoCC,
 +  idris2-src,
++  idris2-version,
++  idris2-unwrapped,
 +}:
-+let
-+  inherit (stdenv.hostPlatform) extensions;
++lib.extendMkDerivation {
++  constructDrv = stdenvNoCC.mkDerivation;
 +
-+  # Runtime library
-+  libsupportLib = lib.makeLibraryPath [ libidris2_support ];
-+  libsupportShare = lib.makeSearchPath "share" [ libidris2_support ];
-+
-+  platformChez =
-+    if (stdenv.system == "x86_64-linux") || (lib.versionAtLeast chez.version "10.0.0") then
-+      chez
-+    else
-+      chez-racket;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "idris2";
-+  version = idris2-version;
-+  src = idris2-src;
-+
-+  postPatch = ''
-+    shopt -s globstar
-+
-+    # Patch all occurences of the support lib with an absolute path so it
-+    # works without wrapping.
-+    substituteInPlace **/*.idr \
-+      --replace-quiet "libidris2_support" "${libidris2_support}/lib/libidris2_support${extensions.sharedLibrary}"
-+
-+    # The remove changes libidris2_support.a to /nix/store/..../libidris2_support.so.a
-+    # Fix that up so the reference-counted C backend works
-+    substituteInPlace src/Compiler/RefC/CC.idr \
-+      --replace-fail "libidris2_support${extensions.sharedLibrary}.a" "libidris2_support.a"
-+
-+    substituteInPlace bootstrap-stage2.sh \
-+      --replace-fail "MAKE all" "MAKE idris2-exec"
-+
-+    patchShebangs --build tests
-+  '';
-+
-+  strictDeps = true;
-+  nativeBuildInputs = [
-+    clang
-+    platformChez
-+    installShellFiles
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ zsh ];
-+  buildInputs = [
-+    platformChez
-+    gmp
-+    libidris2_support
++  excludeDrvArgNames = [
++    "dependencies"
 +  ];
 +
-+  enableParallelBuilding = true;
++  extendDrvArgs =
++    finalAttrs:
++    {
++      name,
++      dependencies ? [ ],
++    }:
++    {
++      pname = name;
++      version = idris2-version;
++      src = idris2-src;
++      strictDeps = true;
 +
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+    "IDRIS2_SUPPORT_DIR=${libsupportLib}"
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isDarwin "OS=";
++      makeFlags = "IDRIS2=${lib.getExe idris2-unwrapped}";
 +
-+  # The name of the main executable of pkgs.chez is `scheme`
-+  buildFlags = [
-+    "bootstrap"
-+    "SCHEME=scheme"
-+    "IDRIS2_LIBS=${libsupportLib}"
-+    "IDRIS2_DATA=${libsupportShare}"
-+  ];
++      enableParallelBuilding = true;
++      preBuild = ''
++        cd libs/${name}
++      '';
 +
-+  doCheck = false;
-+  checkTarget = "test";
-+  nativeCheckInputs = [
-+    gambit
-+    nodejs
-+  ];
-+  checkFlags = [
-+    "INTERACTIVE="
-+    "IDRIS2_DATA=${libsupportShare}"
-+    "IDRIS2_LIBS=${libsupportLib}"
-+    "TEST_IDRIS2_DATA=${libsupportShare}"
-+    "TEST_IDRIS2_LIBS=${libsupportLib}"
-+    "TEST_IDRIS2_SUPPORT_DIR=${libsupportLib}"
-+  ];
-+
-+  installTargets = "install-idris2";
-+
-+  postInstall = ''
-+    # Remove existing idris2 wrapper that sets incorrect LD_LIBRARY_PATH
-+    rm $out/bin/idris2
-+
-+    # The only thing we need from idris2_app is the actual binary, which is a Chez
-+    # scheme object and for some reason *.so on darwin too
-+    mv $out/bin/idris2_app/idris2.so $out/bin/idris2
-+
-+    rm -rf $out/bin/idris2_app
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd idris2 \
-+      --bash <($out/bin/idris2 --bash-completion-script idris2)
-+  '';
-+
-+  # Run package tests
-+  passthru = {
-+    inherit libidris2_support;
-+    tests = {
-+      wrapped = testers.testVersion {
-+        package = finalAttrs.finalPackage.withPackages (p: [ p.idris2Api ]);
++      env = {
++        IDRIS2_PREFIX = placeholder "out";
++        IDRIS2_PACKAGE_PATH = lib.makeSearchPath "idris2-${idris2-version}" dependencies;
 +      };
-+    }
-+    // (callPackage ./tests.nix {
-+      idris2 = finalAttrs.finalPackage;
-+      idris2Packages = idris2Packages.override { idris2 = finalAttrs.finalPackage; };
-+    });
-+
-+    chez = platformChez;
-+
-+    withPackages =
-+      f:
-+      callPackage ./wrapped.nix {
-+        idris2-unwrapped = finalAttrs.finalPackage;
-+        extraPackages = f idris2Packages;
-+      };
-+  };
-+
-+  meta = {
-+    description = "Purely functional programming language with first class types";
-+    mainProgram = "idris2";
-+    homepage = "https://github.com/idris-lang/Idris2";
-+    changelog = "https://github.com/idris-lang/Idris2/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
-+      fabianhjr
-+      wchresta
-+      mattpolzin
-+      RossSmyth
-+    ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/development/compilers/idris2/idris2-api.nix b/pkgs/development/compilers/idris2/idris2-api.nix
-index bd408a64dee1..49f24e927176 100644
---- a/pkgs/development/compilers/idris2/idris2-api.nix
-+++ b/pkgs/development/compilers/idris2/idris2-api.nix
-@@ -2,7 +2,7 @@
- let
-   inherit (idris2Packages) idris2 buildIdris;
-   apiPkg = buildIdris {
--    inherit (idris2) src version;
-+    inherit (idris2.unwrapped) src version;
-     ipkgName = "idris2api";
-     idrisLibraries = [ ];
-     preBuild = ''
++    };
++}
+diff --git a/pkgs/by-name/id/idris2/package.nix b/pkgs/by-name/id/idris2/package.nix
+index 694160d9d5c1..77adf53b0c34 100644
+--- a/pkgs/by-name/id/idris2/package.nix
++++ b/pkgs/by-name/id/idris2/package.nix
+@@ -18,6 +18,8 @@ let
+         rev = "v${self.idris2-version}";
+         hash = "sha256-VwveX3fZfrxEsytpbOc5Tm6rySpLFhTt5132J6rmrmM=";
+       };
++      # Prelude libraries
++      mkPrelude = callPackage ./mkPrelude.nix { }; # Build helper
+ 
+       libidris2_support = callPackage ./libidris2_support.nix { };
+       idris2-unwrapped = callPackage ./unwrapped.nix { };
