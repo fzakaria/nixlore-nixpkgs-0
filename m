@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "octvs" <octvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mosquitto: add `retain_expiry_interval` freeform key
-Date: Mon, 22 Sep 2025 21:16:08 +0000
-Message-ID: <445313.c3321517567@nixpkgs.nixlore.dev>
-In-Reply-To: <445313@nixpkgs.nixlore.dev>
-References: <445313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nchat: 5.9.15 -> 5.10.15
+Date: Mon, 22 Sep 2025 21:20:16 +0000
+Message-ID: <445063.c3321529474@nixpkgs.nixlore.dev>
+In-Reply-To: <445063@nixpkgs.nixlore.dev>
+References: <445063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445313#issuecomment-3321517567
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445063#issuecomment-3321529474
+X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the point of even restricting the set of attrbutes if we use `freeformType`?
+Tested from cache, works well for me with the changes from the latest release, specifically the unread chat colors. :+1:
