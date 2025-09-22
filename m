@@ -1,51 +1,43 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] ocamlPackages.raven-kaun: init at 1.0.0_alpha2
-Date: Mon, 22 Sep 2025 11:47:11 +0000
-Message-ID: <445206.patch.4ae135d157e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] ocamlPackages.raven-sowilo: init at 1.0.0_alpha2
+Date: Mon, 22 Sep 2025 11:47:12 +0000
+Message-ID: <445206.patch.f21beab255fc@nixpkgs.nixlore.dev>
 In-Reply-To: <445206@nixpkgs.nixlore.dev>
 References: <445206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445206/commits/4ae135d157e982d1b811c9751d7b86f2ed93a209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445206/commits/f21beab255fcc611fb3c91ebcb73149dd394231f
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/raven/kaun.nix | 45 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/raven/kaun.nix
+ .../ocaml-modules/raven/sowilo.nix            | 30 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/raven/sowilo.nix
 
-diff --git a/pkgs/development/ocaml-modules/raven/kaun.nix b/pkgs/development/ocaml-modules/raven/kaun.nix
+diff --git a/pkgs/development/ocaml-modules/raven/sowilo.nix b/pkgs/development/ocaml-modules/raven/sowilo.nix
 new file mode 100644
-index 000000000000..9a704cd10ec3
+index 000000000000..90703699a8f8
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/raven/kaun.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/ocaml-modules/raven/sowilo.nix
+@@ -0,0 +1,30 @@
 +{
 +  buildDunePackage,
 +  alcotest,
-+  domainslib,
 +  raven,
-+  raven-nx-datasets,
 +  raven-rune,
-+  raven-saga,
-+  yojson,
 +}:
 +
 +buildDunePackage {
-+  pname = "kaun";
++  pname = "sowilo";
 +
 +  inherit (raven) version src postUnpack;
 +
 +  propagatedBuildInputs = [
-+    domainslib
-+    raven-nx-datasets
 +    raven-rune
-+    raven-saga
-+    yojson
 +  ];
 +
 +  doCheck = true;
@@ -54,31 +46,24 @@ index 000000000000..9a704cd10ec3
 +    alcotest
 +  ];
 +
-+  # delete tests that require internet connection
-+  preCheck = ''
-+    rm -r kaun/test/{bert,gpt2}
-+  '';
-+
 +  meta = raven.meta // {
-+    description = "Flax-inspired neural network library for OCaml";
++    description = "Computer vision extensions for Rune";
 +    longDescription = ''
-+      Kaun brings modern deep learning to OCaml with a flexible,
-+      type-safe API for building and training neural networks.
-+      It leverages Rune for automatic differentiation and computation graph optimization
-+      while maintaining OCaml's functional programming advantages.
++      Computer vision operations and algorithms built on top of the Rune library.
++      Provides image processing, feature extraction, and other vision-related functionality.
 +    '';
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 034b528d54fc..3a41d88191fb 100644
+index 3a41d88191fb..34fc033cbd96 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1819,6 +1819,8 @@ let
+@@ -1829,6 +1829,8 @@ let
  
-         raven-hugin = callPackage ../development/ocaml-modules/raven/hugin.nix { };
+         raven-saga = callPackage ../development/ocaml-modules/raven/saga.nix { };
  
-+        raven-kaun = callPackage ../development/ocaml-modules/raven/kaun.nix { };
++        raven-sowilo = callPackage ../development/ocaml-modules/raven/sowilo.nix { };
 +
-         raven-nx = callPackage ../development/ocaml-modules/raven/nx.nix { };
+         raven-talon = callPackage ../development/ocaml-modules/raven/talon.nix { };
  
-         raven-nx-datasets = callPackage ../development/ocaml-modules/raven/nx-datasets.nix { };
+         raylib = callPackage ../development/ocaml-modules/raylib { };
