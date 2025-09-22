@@ -1,40 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/75] nixos/logrotate: lib.foldr -> lib.any
-Date: Mon, 22 Sep 2025 23:31:21 +0000
-Message-ID: <445357.patch.b44e1cc96a8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/75] nixos/orangefs: lib.mapAttrsToList -> lib.attrNames
+Date: Mon, 22 Sep 2025 23:31:22 +0000
+Message-ID: <445357.patch.9e4442801209@nixpkgs.nixlore.dev>
 In-Reply-To: <445357@nixpkgs.nixlore.dev>
 References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/b44e1cc96a8b46feff1508f1d09779500a42c5f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/9e44428012097d6d89e9b0afd8ffcf297feebd6d
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/logging/logrotate.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/network-filesystems/orangefs/server.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
-index 92878f055ce8..0276e74848e0 100644
---- a/nixos/modules/services/logging/logrotate.nix
-+++ b/nixos/modules/services/logging/logrotate.nix
-@@ -120,7 +120,7 @@ let
-     '';
-   };
+diff --git a/nixos/modules/services/network-filesystems/orangefs/server.nix b/nixos/modules/services/network-filesystems/orangefs/server.nix
+index 99d7b27011c2..6e5a356b97fc 100644
+--- a/nixos/modules/services/network-filesystems/orangefs/server.nix
++++ b/nixos/modules/services/network-filesystems/orangefs/server.nix
+@@ -7,7 +7,7 @@
+ let
+   cfg = config.services.orangefs.server;
  
--  mailOption = lib.optionalString (lib.foldr (n: a: a || (n.mail or false) != false) false (
-+  mailOption = lib.optionalString (lib.any (n: n.mail or true) (
-     lib.attrValues cfg.settings
-   )) "--mail=${pkgs.mailutils}/bin/mail";
- in
-@@ -146,7 +146,7 @@ in
-   options = {
-     services.logrotate = {
-       enable = lib.mkEnableOption "the logrotate systemd service" // {
--        default = lib.foldr (n: a: a || n.enable) false (lib.attrValues cfg.settings);
-+        default = lib.any (n: n.enable) (lib.attrValues cfg.settings);
-         defaultText = lib.literalExpression "cfg.settings != {}";
-       };
+-  aliases = lib.mapAttrsToList (alias: url: alias) cfg.servers;
++  aliases = lib.attrNames cfg.servers;
  
+   # Maximum handle number is 2^63
+   maxHandle = 9223372036854775806;
