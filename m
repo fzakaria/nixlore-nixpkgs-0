@@ -1,29 +1,63 @@
-From: "kira" <67888720+koffydrop@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushellPlugins.semver: add other platforms
-Date: Mon, 22 Sep 2025 14:22:29 +0000
-Message-ID: <445233.patch.1c8f065f6488@nixpkgs.nixlore.dev>
-In-Reply-To: <445233@nixpkgs.nixlore.dev>
-References: <445233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastexcel: 0.15.1 -> 0.16.0
+Date: Mon, 22 Sep 2025 14:24:08 +0000
+Message-ID: <445226.c3319364072@nixpkgs.nixlore.dev>
+In-Reply-To: <445226@nixpkgs.nixlore.dev>
+References: <445226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445233/commits/1c8f065f6488a8b34973b3bf765a8a85b03bef8a
-X-GitHub-Login: koffydrop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445226#issuecomment-3319364072
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/plugins/semver.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/shells/nushell/plugins/semver.nix b/pkgs/shells/nushell/plugins/semver.nix
-index 531f78df8176..a499e201e4dc 100644
---- a/pkgs/shells/nushell/plugins/semver.nix
-+++ b/pkgs/shells/nushell/plugins/semver.nix
-@@ -27,6 +27,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ koffydrop ];
-     mainProgram = "nu_plugin_semver";
--    platforms = lib.platforms.linux;
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445226`
+Commit: [`2c15f76fedac81e0faa7e1d66843247c417cf7a7`](https://github.com/NixOS/nixpkgs/commit/2c15f76fedac81e0faa7e1d66843247c417cf7a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c15f76fedac81e0faa7e1d66843247c417cf7a7..pull/445226/head))
+Merge: [`14296ba82005c0d5fc48a289eb819f55f257abc0`](https://github.com/NixOS/nixpkgs/commit/14296ba82005c0d5fc48a289eb819f55f257abc0)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17917712084
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fastexcel
+- python312Packages.fastexcel.dist
+- python313Packages.fastexcel
+- python313Packages.fastexcel.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fastexcel
+- python312Packages.fastexcel.dist
+- python313Packages.fastexcel
+- python313Packages.fastexcel.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fastexcel
+- python312Packages.fastexcel.dist
+- python313Packages.fastexcel
+- python313Packages.fastexcel.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.fastexcel
+- python312Packages.fastexcel.dist
+- python313Packages.fastexcel
+- python313Packages.fastexcel.dist
