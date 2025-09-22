@@ -1,12 +1,12 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] infisical: 0.41.90 -> 0.43.22
-Date: Mon, 22 Sep 2025 05:18:55 +0000
-Message-ID: <440298.c3316944962@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 07:08:27 +0000
+Message-ID: <440298.c3317276582@nixpkgs.nixlore.dev>
 In-Reply-To: <440298@nixpkgs.nixlore.dev>
 References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298#issuecomment-3316944962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298#issuecomment-3317276582
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,35 +17,35 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
 Command: `nixpkgs-review pr 440298`
-Commit: [`00732621f93a50bebb115b23b9978b4da3db6eea`](https://github.com/NixOS/nixpkgs/commit/00732621f93a50bebb115b23b9978b4da3db6eea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00732621f93a50bebb115b23b9978b4da3db6eea..pull/440298/head))
-Merge: [`057a5bb63c1f78199f56a3afd50ab0963b72ce78`](https://github.com/NixOS/nixpkgs/commit/057a5bb63c1f78199f56a3afd50ab0963b72ce78)
+Commit: [`c7dfc03c173f1d5a4e1579c7fa1173af055158f0`](https://github.com/NixOS/nixpkgs/commit/c7dfc03c173f1d5a4e1579c7fa1173af055158f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7dfc03c173f1d5a4e1579c7fa1173af055158f0..pull/440298/head))
+Merge: [`fbd66915d30196a7921f36a5a16c0f9d229aef9a`](https://github.com/NixOS/nixpkgs/commit/fbd66915d30196a7921f36a5a16c0f9d229aef9a)
 
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/17904737414
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/17907136992
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - infisical
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - infisical
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - infisical
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - infisical
