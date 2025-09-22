@@ -1,35 +1,30 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] haskell.packages.ghc902Binary.reflection: make krank ignore closed issues
-Date: Mon, 22 Sep 2025 14:36:35 +0000
-Message-ID: <445237.patch.a166ac351ddc@nixpkgs.nixlore.dev>
-In-Reply-To: <445237@nixpkgs.nixlore.dev>
-References: <445237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-ci-linter: init at 2.4.0
+Date: Mon, 22 Sep 2025 14:36:36 +0000
+Message-ID: <445230.rc2368748681@nixpkgs.nixlore.dev>
+In-Reply-To: <445230.patch.664b29a0eea1@nixpkgs.nixlore.dev>
+References: <445230@nixpkgs.nixlore.dev> <445230.patch.664b29a0eea1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445237/commits/a166ac351ddcdf56f614049a24b7d58f4b1bf155
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445230#discussion_r2368748681
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This workaround is for a GHC bug that has never gotten addressed in GHC 9.0.*.
----
- pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gi/gitlab-ci-linter/package.nix b/pkgs/by-name/gi/gitlab-ci-linter/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  CGO_ENABLED = 0;
+> +
+> +  meta = {
+> +    description = "gitlab-ci lint tool for validating .gitlab-ci.yml using Gitlab API. Can be used as git pre-commit hook. Can be used with custom Gitlab instance.";
+> +    homepage = "https://gitlab.com/orobardet/gitlab-ci-linter";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ caniko ];
+> +    mainProgram = pname;
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index a204f4d41fb3..96f528c83b69 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -135,8 +135,9 @@ self: super: {
-   ghc-lib = doDistribute self.ghc-lib_9_2_8_20230729;
- 
-   # Test suite sometimes segfaults with GHC 9.0.1 and 9.0.2
--  # https://github.com/ekmett/reflection/issues/51
--  # https://gitlab.haskell.org/ghc/ghc/-/issues/21141
-+  # due to a GHC bug that has been fixed for GHC >= 9.2.2
-+  # https://github.com/ekmett/reflection/issues/51    krank:ignore-line
-+  # https://gitlab.haskell.org/ghc/ghc/-/issues/21141 krank:ignore-line
-   reflection = dontCheck super.reflection;
- 
-   # Disable tests pending resolution of
+reusing pname is an antipattern tho, spell the executables and paths explicitly
+```suggestion
+    mainProgram = "gitlab-ci-linter";
+```
