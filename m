@@ -1,36 +1,37 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] haskell.packages.ghc902Binary.retry: drop obsolete override
-Date: Mon, 22 Sep 2025 12:32:58 +0000
-Message-ID: <445213.patch.22d7eeead2d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] haskell.packages.ghc902Binary.inline-c-cpp: remove broken/obsolete override
+Date: Mon, 22 Sep 2025 12:32:59 +0000
+Message-ID: <445213.patch.ffd683af2b3f@nixpkgs.nixlore.dev>
 In-Reply-To: <445213@nixpkgs.nixlore.dev>
 References: <445213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/22d7eeead2d06db4596d20a898c2f5893a8cc332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/ffd683af2b3f098bf5a92df4408202cdc4f91c12
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issues has been resolved in >= 0.9. Note that it's not possible to
-test this at the moment since retry (indirectly) depends on
-TemplateHaskell which doesn't work with our bindists.
+This depends on a GHC patch which the only remaining GHC 9.0.*,
+ghc902Binary, doesn't have, being a bindist and all.
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ .../development/haskell-modules/configuration-ghc-9.0.x.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 96f528c83b69..1a967110b3be 100644
+index 1a967110b3be..338f661232eb 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -140,10 +140,6 @@ self: super: {
-   # https://gitlab.haskell.org/ghc/ghc/-/issues/21141 krank:ignore-line
-   reflection = dontCheck super.reflection;
+@@ -153,12 +153,6 @@ self: super: {
+   # Tests require nothunks < 0.3 (conflicting with Stackage) for GHC < 9.8
+   aeson = dontCheck super.aeson;
  
--  # Disable tests pending resolution of
--  # https://github.com/Soostone/retry/issues/71
--  retry = dontCheck super.retry;
+-  # We use a GHC patch to support the fix for https://github.com/fpco/inline-c/issues/127
+-  # which means that the upstream cabal file isn't allowed to add the flag.
+-  inline-c-cpp =
+-    (if isDarwin then appendConfigureFlags [ "--ghc-option=-fcompact-unwind" ] else x: x)
+-      super.inline-c-cpp;
 -
-   ghc-api-compat = unmarkBroken super.ghc-api-compat;
- 
-   # 2021-09-18: cabal2nix does not detect the need for ghc-api-compat.
+   # 2022-05-31: weeder 2.4.* requires GHC 9.2
+   weeder = doDistribute self.weeder_2_3_1;
+   # Unnecessarily strict upper bound on lens
