@@ -1,10 +1,10 @@
 From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_zettlr_3.4.4_=E2=86=92_3.6.0?=
-Date: Mon, 22 Sep 2025 06:15:32 +0000
-Message-ID: <445152@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_session-desktop_1.15.2_=E2=86=92_1.16.10?=
+Date: Mon, 22 Sep 2025 06:16:47 +0000
+Message-ID: <445153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445153
 X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-zettlr
+session-desktop
 
 ### Upstream version
 
-3.6.0
+1.16.10
 
 ### Nixpkgs version
 
-3.4.4
+1.15.2
 
 ### Changelog
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-@tfmoraes
+@Alexnortung
 
 ---
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/445152
+GitHub: https://github.com/NixOS/nixpkgs/issues/445153
