@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] gancioPlugins.telegram-bridge: 1.0.5 -> 1.0.6
-Date: Mon, 22 Sep 2025 07:49:30 +0000
-Message-ID: <445164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gancioPlugins.telegram-bridge: 1.0.5 -> 1.0.6
+Date: Mon, 22 Sep 2025 07:49:31 +0000
+Message-ID: <445164.patch.ae4c948f5902@nixpkgs.nixlore.dev>
+In-Reply-To: <445164@nixpkgs.nixlore.dev>
+References: <445164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445164/commits/ae4c948f590268475feb2455ae2660170e6db8cd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #419166.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a5be232da00cb75da1975a02d7456917c4e6b465)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/445164
-base-commit: 033cc13ab4c1a60b3527b242755aa625001ff1f9
+ pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix b/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix
+index 989ad2354952..0efaabed05d7 100644
+--- a/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix
++++ b/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gancio-plugin-telegram-bridge";
+-  version = "1.0.5";
++  version = "1.0.6";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "bcn.convocala";
+     repo = "gancio-plugin-telegram-bridge";
+     rev = "v${version}";
+-    hash = "sha256-URiyV7bl8t25NlVJM/gEqPB67TZ4vQdfu4mvHITteSQ=";
++    hash = "sha256-J7FIfJjounrq/hPQk58mYXigjD7BZQWoE4aGi0eJ4sY=";
+   };
+ 
+   # upstream doesn't provide a yarn.lock file
