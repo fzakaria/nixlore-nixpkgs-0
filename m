@@ -1,15 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] various: use more accurate int types
-Date: Mon, 22 Sep 2025 17:42:21 +0000
-Message-ID: <445244.c3320437379@nixpkgs.nixlore.dev>
-In-Reply-To: <445244@nixpkgs.nixlore.dev>
-References: <445244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nats-server: 2.11.9 -> 2.12.0
+Date: Mon, 22 Sep 2025 17:42:25 +0000
+Message-ID: <445241.c3320437610@nixpkgs.nixlore.dev>
+In-Reply-To: <445241@nixpkgs.nixlore.dev>
+References: <445241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445244#issuecomment-3320437379
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445241#issuecomment-3320437610
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, would want a secondary review to confirm all looks good.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445241`
+Commit: `142f67846e4f4c86b4e8893b1ee017415b633a6a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nats-server
+- python312Packages.nats-py
+- python312Packages.nats-py.dist
+- python313Packages.nats-py
+- python313Packages.nats-py.dist
