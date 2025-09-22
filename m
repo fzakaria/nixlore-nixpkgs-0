@@ -1,12 +1,12 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] itsycal: 0.15.5 -> 0.15.6, add myself to maintainers
-Date: Mon, 22 Sep 2025 04:15:19 +0000
-Message-ID: <445052.r3250532319@nixpkgs.nixlore.dev>
-In-Reply-To: <445052@nixpkgs.nixlore.dev>
-References: <445052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] istat-menus: 7.10.2 -> 7.10.4, add myself as maintainer
+Date: Mon, 22 Sep 2025 04:17:12 +0000
+Message-ID: <445046.r3250534129@nixpkgs.nixlore.dev>
+In-Reply-To: <445046@nixpkgs.nixlore.dev>
+References: <445046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445052#pullrequestreview-3250532319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445046#pullrequestreview-3250534129
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
