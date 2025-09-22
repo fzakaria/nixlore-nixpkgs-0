@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] sarasa-gothic: 1.0.32 -> 1.0.33
-Date: Mon, 22 Sep 2025 09:47:39 +0000
-Message-ID: <445181.patch.5e91b93f59df@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] gnomeExtensions.gsconnect: no with lib; in meta
+Date: Mon, 22 Sep 2025 09:47:40 +0000
+Message-ID: <445181.patch.25afb42a5dfb@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/5e91b93f59df436461f5674e86fcdfc294ed97a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/25afb42a5dfb8e5c065de3ec9cc2ba88af991e9f
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c421dc7aa3853bb28348c6dce1c1fd1e9475f141)
+(cherry picked from commit fd6649a37406e46600b0f6680ab00d2f24534f94)
 ---
- pkgs/by-name/sa/sarasa-gothic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/extensions/gsconnect/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sa/sarasa-gothic/package.nix b/pkgs/by-name/sa/sarasa-gothic/package.nix
-index 0d72da67a5de..9514d0a2a102 100644
---- a/pkgs/by-name/sa/sarasa-gothic/package.nix
-+++ b/pkgs/by-name/sa/sarasa-gothic/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sarasa-gothic";
--  version = "1.0.32";
-+  version = "1.0.33";
- 
-   src = fetchurl {
-     # Use the 'ttc' files here for a smaller closure size.
-     # (Using 'ttf' files gives a closure size about 15x larger, as of November 2021.)
-     url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${finalAttrs.version}/Sarasa-TTC-${finalAttrs.version}.zip";
--    hash = "sha256-XgWtuNtBqizk9HHiVyQRuUeCBrra2Hq9jnlvZdPjNTQ=";
-+    hash = "sha256-aIZWTrG1NimE6cPzs1drrTfvbHAuObUOjlPgZv3PaSg=";
+diff --git a/pkgs/desktops/gnome/extensions/gsconnect/default.nix b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
+index a9283b808027..a34faf4c0857 100644
+--- a/pkgs/desktops/gnome/extensions/gsconnect/default.nix
++++ b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
+@@ -116,12 +116,12 @@ stdenv.mkDerivation rec {
+     };
    };
  
-   sourceRoot = ".";
+-  meta = with lib; {
++  meta = {
+     description = "KDE Connect implementation for Gnome Shell";
+     homepage = "https://github.com/GSConnect/gnome-shell-extension-gsconnect/wiki";
+-    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.doronbehar ];
+-    teams = [ teams.gnome ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ doronbehar ];
++    teams = [ lib.teams.gnome ];
++    platforms = lib.platforms.linux;
+   };
+ }
