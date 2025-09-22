@@ -1,32 +1,45 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.equinox: relax time threshold on performance test
-Date: Mon, 22 Sep 2025 09:27:08 +0000
-Message-ID: <445177.patch.f79376146f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <445177@nixpkgs.nixlore.dev>
-References: <445177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sloth-app: 3.3 -> 3.4, add myself to maintainers
+Date: Mon, 22 Sep 2025 09:31:53 +0000
+Message-ID: <445175.c3317809117@nixpkgs.nixlore.dev>
+In-Reply-To: <445175@nixpkgs.nixlore.dev>
+References: <445175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445177/commits/f79376146f4f54473464330bf650b16af137d9a1
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445175#issuecomment-3317809117
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/equinox/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
-index 01cf6219a370..bd32fa99bbb2 100644
---- a/pkgs/development/python-modules/equinox/default.nix
-+++ b/pkgs/development/python-modules/equinox/default.nix
-@@ -37,7 +37,8 @@ buildPythonPackage rec {
-     substituteInPlace tests/test_while_loop.py \
-       --replace-fail "speed < 0.1" "speed < 0.5" \
-       --replace-fail "speed < 0.5" "speed < 1" \
--      --replace-fail "speed < 1" "speed < 20"
-+      --replace-fail "speed < 1" "speed < 20" \
-+      --replace-fail "speed < 2" "speed < 20"
-   '';
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445175`
+Commit: [`054c4a69b198e5c9f1626437504bef9c8b46dc8a`](https://github.com/NixOS/nixpkgs/commit/054c4a69b198e5c9f1626437504bef9c8b46dc8a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/054c4a69b198e5c9f1626437504bef9c8b46dc8a..pull/445175/head))
+Merge: [`0c8ad97c64f9c33b8e58fd1d85b7bd48a82348f5`](https://github.com/NixOS/nixpkgs/commit/0c8ad97c64f9c33b8e58fd1d85b7bd48a82348f5)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17910713116
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sloth-app
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sloth-app
