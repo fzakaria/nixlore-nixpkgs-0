@@ -1,15 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.18.4 -> 0.18.5
-Date: Mon, 22 Sep 2025 19:48:42 +0000
-Message-ID: <445271.c3321185840@nixpkgs.nixlore.dev>
-In-Reply-To: <445271@nixpkgs.nixlore.dev>
-References: <445271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] various: use `types.port` instead of `types.int`
+Date: Mon, 22 Sep 2025 19:49:24 +0000
+Message-ID: <445243.r3254929575@nixpkgs.nixlore.dev>
+In-Reply-To: <445243@nixpkgs.nixlore.dev>
+References: <445243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445271#issuecomment-3321185840
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445243#pullrequestreview-3254929575
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure whether we should wait for servo here :eyes:
+Approved.
+
+💯
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
