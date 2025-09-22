@@ -1,13 +1,13 @@
-From: "auscyber" <auscyber@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] karabiner-elements: fix notarisation
-Date: Mon, 22 Sep 2025 13:42:31 +0000
-Message-ID: <444622.rc2368474145@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 13:43:48 +0000
+Message-ID: <444622.rc2368480486@nixpkgs.nixlore.dev>
 In-Reply-To: <444622.rc2368461401@nixpkgs.nixlore.dev>
 References: <444622@nixpkgs.nixlore.dev> <444622.rc2368461401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444622#discussion_r2368474145
-X-GitHub-Login: auscyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444622#discussion_r2368480486
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    find $out -type f -name '._embedded.provisionprofile' -exec rm -rf {} \;
 
-everything i have in postInstall is to in fact, restore the codesignature and notarization
+Maybe we can use a different command to extract the Payload so we don't need to do this
