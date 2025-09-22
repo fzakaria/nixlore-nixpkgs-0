@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "iljod" <iljod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.piqp: 0.6.0 -> 0.6.2
-Date: Mon, 22 Sep 2025 22:12:02 +0000
-Message-ID: <445339.merged.1758579122@nixpkgs.nixlore.dev>
-In-Reply-To: <445339@nixpkgs.nixlore.dev>
-References: <445339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vagrant: 2.4.8 -> 2.4.9
+Date: Mon, 22 Sep 2025 22:15:31 +0000
+Message-ID: <445249.c3321662966@nixpkgs.nixlore.dev>
+In-Reply-To: <445249@nixpkgs.nixlore.dev>
+References: <445249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445339
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445249#issuecomment-3321662966
+X-GitHub-Login: iljod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2df4479a9e3f72e7ac3c2c84d2ff7b6d1075b705.
+This is my first nixos contribution, so if I'm doing things wrong I'd be glad to fix them :).
