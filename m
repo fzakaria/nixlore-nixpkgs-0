@@ -1,17 +1,17 @@
-From: "jjramsey" <jjramsey@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wayfire_0.9.0_=E2=86=92_0.10.0?=
-Date: Mon, 22 Sep 2025 13:26:37 +0000
-Message-ID: <439031.c3319032708@nixpkgs.nixlore.dev>
-In-Reply-To: <439031@nixpkgs.nixlore.dev>
-References: <439031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calceph: init at 4.0.5
+Date: Mon, 22 Sep 2025 17:47:11 +0000
+Message-ID: <438803.c3320469184@nixpkgs.nixlore.dev>
+In-Reply-To: <438803@nixpkgs.nixlore.dev>
+References: <438803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439031#issuecomment-3319032708
-X-GitHub-Login: jjramsey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438803#issuecomment-3320469184
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When is the 25.11 release?
+> Hey, just checking that there's nothing else that needs to be done before this gets merged. Do we need to ping someone with merge access?
 
-@Notarin Here's the release schedule: https://github.com/NixOS/nixpkgs/issues/443568
+If you have someone with commit bit that is okay being pinged, then sure
