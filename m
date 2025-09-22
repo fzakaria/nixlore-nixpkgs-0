@@ -1,16 +1,28 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/prosody:_substitute_environment_variables?= =?utf-8?q?_to_allow_securely_loa=E2=80=A6?=
-Date: Sun, 21 Sep 2025 17:00:05 +0000
-Message-ID: <431286.c3316120669@nixpkgs.nixlore.dev>
-In-Reply-To: <431286@nixpkgs.nixlore.dev>
-References: <431286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: use 16k page size for jemalloc pages
+Date: Mon, 22 Sep 2025 00:38:06 +0000
+Message-ID: <431493.c3316403869@nixpkgs.nixlore.dev>
+In-Reply-To: <431493@nixpkgs.nixlore.dev>
+References: <431493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431286#issuecomment-3316120669
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431493#issuecomment-3316403869
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prosody supports reading secrets from files via environment variables:
-https://prosody.im/doc/configure#environment-variables
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431493`
+Commit: `5cada6a2e7e62668f524d951b55b0de43f458044`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- difftastic
+- nix-unit
