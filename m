@@ -1,55 +1,105 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-continuwuity: 0.5.0-rc.7 -> 0.5.0-rc.8
-Date: Mon, 22 Sep 2025 02:45:56 +0000
-Message-ID: <445125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-continuwuity: 0.5.0-rc.7 -> 0.5.0-rc.8
+Date: Mon, 22 Sep 2025 02:45:57 +0000
+Message-ID: <445125.patch.4b5ac6c684fe@nixpkgs.nixlore.dev>
+In-Reply-To: <445125@nixpkgs.nixlore.dev>
+References: <445125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445125/commits/4b5ac6c684fefe8a332537b388d26eb6b8da3020
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://forgejo.ellis.link/continuwuation/continuwuity/compare/v0.5.0-rc.7...v0.5.0-rc.8
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ma/matrix-continuwuity/cargolock.patch    | 32 -------------------
+ .../ma/matrix-continuwuity/package.nix        | 17 ++++------
+ 2 files changed, 6 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/by-name/ma/matrix-continuwuity/cargolock.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445125
-base-commit: e730acd83bf3bfd20fc2aba80d40e3e6f3802d29
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/cargolock.patch b/pkgs/by-name/ma/matrix-continuwuity/cargolock.patch
+deleted file mode 100644
+index aca29fdf6602..000000000000
+--- a/pkgs/by-name/ma/matrix-continuwuity/cargolock.patch
++++ /dev/null
+@@ -1,32 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index 5d7192b6..ce9b1302 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -3900,8 +3900,9 @@ dependencies = [
+- 
+- [[package]]
+- name = "resolv-conf"
+--version = "0.7.4"
+--source = "git+https://forgejo.ellis.link/continuwuation/resolv-conf?rev=56251316cc4127bcbf36e68ce5e2093f4d33e227#56251316cc4127bcbf36e68ce5e2093f4d33e227"
+-+version = "0.7.5"
+-+source = "registry+https://github.com/rust-lang/crates.io-index"
+-+checksum = "6b3789b30bd25ba102de4beabd95d21ac45b69b1be7d14522bab988c526d6799"
+- 
+- [[package]]
+- name = "rgb"
+-diff --git a/Cargo.toml b/Cargo.toml
+-index c656e183..2942ad07 100644
+---- a/Cargo.toml
+-+++ b/Cargo.toml
+-@@ -592,9 +592,8 @@ rev = "e4ae7628fe4fcdacef9788c4c8415317a4489941"
+- 
+- # Allows no-aaaa option in resolv.conf
+- # Use 1-indexed line numbers when displaying parse error messages
+--[patch.crates-io.resolv-conf]
+--git = "https://forgejo.ellis.link/continuwuation/resolv-conf"
+--rev = "56251316cc4127bcbf36e68ce5e2093f4d33e227"
+-+[workspace.dependencies.resolv-conf]
+-+version = "0.7.5"
+- 
+- #
+- # Our crates
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+index 5af8647fb9d9..a7c21310e492 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+@@ -28,13 +28,13 @@ let
+     }).overrideAttrs
+       (
+         final: old: {
+-          version = "10.4.2";
++          version = "10.5.1";
+           src = fetchFromGitea {
+             domain = "forgejo.ellis.link";
+             owner = "continuwuation";
+             repo = "rocksdb";
+-            rev = "10.4.fb";
+-            hash = "sha256-/Hvy1yTH/0D5aa7bc+/uqFugCQq4InTdwlRw88vA5IY=";
++            rev = "10.5.fb";
++            hash = "sha256-X4ApGLkHF9ceBtBg77dimEpu720I79ffLoyPa8JMHaU=";
+           };
+ 
+           patches = [ ];
+@@ -77,22 +77,17 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-continuwuity";
+-  version = "0.5.0-rc.7";
++  version = "0.5.0-rc.8";
+ 
+-  # Switch back to fetchFromGitea once archive download errors are fixed
+   src = fetchFromGitea {
+     domain = "forgejo.ellis.link";
+     owner = "continuwuation";
+     repo = "continuwuity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-u1k1r95qBoEizeILR5rrM5lDFz2a2NjUwM9TTi0HNjw=";
++    hash = "sha256-5XjEwEYzWANm2k0GKFuHV3no65ReWPbCq+xMUH13zuI=";
+   };
+ 
+-  # Patch to fix linking issue caused by resolv-conf which needs to be incorporated
+-  # into continuwuity upstream.
+-  cargoPatches = [ ./cargolock.patch ];
+-
+-  cargoHash = "sha256-1ECD8RZ918TM1IX3jkTDNhCR5Zye0a3ii0zeIPy8jlI=";
++  cargoHash = "sha256-uMr1DLwiMwIKN5IeALwQfh2xmAGPyQtxvT/uM0gfPvA=";
+ 
+   nativeBuildInputs = [
+     pkg-config
