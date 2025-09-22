@@ -1,29 +1,17 @@
-From: "felissedano" <felissedano@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetuml: init at 3.9
-Date: Mon, 22 Sep 2025 01:45:55 +0000
-Message-ID: <445085.rc2366518099@nixpkgs.nixlore.dev>
-In-Reply-To: <445085.rc2366484032@nixpkgs.nixlore.dev>
-References: <445085@nixpkgs.nixlore.dev> <445085.rc2366484032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: build aarch64 from source
+Date: Mon, 22 Sep 2025 01:52:09 +0000
+Message-ID: <445113.c3316499108@nixpkgs.nixlore.dev>
+In-Reply-To: <445113@nixpkgs.nixlore.dev>
+References: <445113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445085#discussion_r2366518099
-X-GitHub-Login: felissedano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445113#issuecomment-3316499108
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jetuml/package.nix b/pkgs/by-name/je/jetuml/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    ${jdkWithFX}/lib/openjdk/bin/jar xf $src jet.png
-> +    install -Dm444 jet.png $out/share/icons/hicolor/48x48/jet.png
-> +    install -Dm444 jet.png $out/share/icons/hicolor/128x128/jet.png
-> +
-> +    install -Dm444 $src $out/share/java/JetUML-${finalAttrs.version}.jar
+> Did the scripting additions magically start working? We had issues with arm64e compilation not working. I already have a PR for converting to source build #353182 that was separated from #352621 because scripting additions wouldn't work with building from source in nixpkgs.
 
-> Personally I think it's better to just use the upstream icon and not place it in one of the size-specific subdirs.
-
-@RossSmyth  Could you elaborate further? Is it putting the png file directly in the `$out/share/icons` instead of inside a `hicolor/<dimension>` folder?
+it did, for me it actually suddenly did, i'm on tahoe and using head with these derivation and it works perfectly
