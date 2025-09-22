@@ -1,70 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] deltachat-desktop: 1.60.1 -> 2.10.0
-Date: Mon, 22 Sep 2025 09:48:27 +0000
-Message-ID: <445181.patch.529ea78173f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] p2pool: 4.9.1 -> 4.10.1
+Date: Mon, 22 Sep 2025 09:48:28 +0000
+Message-ID: <445181.patch.04b8cea7d92e@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/529ea78173f8f19528df6f989c351a414523e628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/04b8cea7d92ec7372ff04d23d1844913cdd406fc
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-desktop/compare/refs/tags/v1.60.1...refs/tags/v2.10.0
-
-Changelog: https://github.com/deltachat/deltachat-desktop/blob/v2.10.0/CHANGELOG.md
-(cherry picked from commit 9a37e4e2c2faccb5e6fc8ad04c92ee719ac32460)
+(cherry picked from commit 98f8e1954fbe496b17f7ed2526171282349dbcaa)
 ---
- pkgs/by-name/de/deltachat-desktop/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/p2/p2pool/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
-index 106319a9d8dd..096c1176dcdd 100644
---- a/pkgs/by-name/de/deltachat-desktop/package.nix
-+++ b/pkgs/by-name/de/deltachat-desktop/package.nix
-@@ -19,17 +19,17 @@
+diff --git a/pkgs/by-name/p2/p2pool/package.nix b/pkgs/by-name/p2/p2pool/package.nix
+index 234466f9006b..216a7532bbdb 100644
+--- a/pkgs/by-name/p2/p2pool/package.nix
++++ b/pkgs/by-name/p2/p2pool/package.nix
+@@ -16,13 +16,13 @@
  
- let
-   deltachat-rpc-server' = deltachat-rpc-server.overrideAttrs rec {
--    version = "1.159.5";
-+    version = "2.10.0";
-     src = fetchFromGitHub {
-       owner = "chatmail";
-       repo = "core";
-       tag = "v${version}";
--      hash = "sha256-qooN7XRWFqR/bVPAQ8e7KOYNnBD9E70uAesaLUUeXXs=";
-+      hash = "sha256-boS8Awxp9Z/4TrYfqRF77K01dAcEZOfr+oOqMOEeUig=";
-     };
-     cargoDeps = rustPlatform.fetchCargoVendor {
-       pname = "deltachat-core-rust";
-       inherit version src;
--      hash = "sha256-TmizhgXMYX0hn4GnsL1QiSyMdahebh0QFbk/cOA48jg=";
-+      hash = "sha256-fSuVq0ODYvKLU2peQuutfuSerZl2cfRCu/w0E6eQRV8=";
-     };
-   };
-   electron = electron_37;
-@@ -37,19 +37,19 @@ let
- in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "deltachat-desktop";
--  version = "1.60.1";
-+  version = "2.10.0";
+   pname = "p2pool";
+-  version = "4.9.1";
++  version = "4.10.1";
  
    src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WrP4C4zebbRdxy08oQzR3vkO2IBUfsRPnkU1aWqolB4=";
-+    hash = "sha256-97a82xHoFWCdO6dB1nhTYqosWA2Cf6cRfg2eTaiZd8g=";
+     owner = "SChernykh";
+     repo = "p2pool";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-jjY/+ZS7UYecHTQT93WAUZYYc+CZpG4Vbotmsq65un0=";
++    hash = "sha256-oxUxgooIiesSyew8t/0asa/sEV4I8C+Firp5cLi0fnU=";
+     fetchSubmodules = true;
    };
  
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-PBCmyNmlH88y5s7+8WHcei8SP3Q0lIAAnAQn9uaFxLc=";
-+    hash = "sha256-SJyLLsUH1tm/ADJ6yJo5yCTE/rjHVOhHw3plGQUgD3M=";
-   };
- 
-   nativeBuildInputs = [
