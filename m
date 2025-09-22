@@ -1,29 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-ci-linter: init at 2.4.0
-Date: Mon, 22 Sep 2025 14:35:23 +0000
-Message-ID: <445230.rc2368742832@nixpkgs.nixlore.dev>
-In-Reply-To: <445230.patch.664b29a0eea1@nixpkgs.nixlore.dev>
-References: <445230@nixpkgs.nixlore.dev> <445230.patch.664b29a0eea1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libLAS: fix build with cmake4
+Date: Mon, 22 Sep 2025 14:35:52 +0000
+Message-ID: <445202.rc2368745385@nixpkgs.nixlore.dev>
+In-Reply-To: <445202.rc2368117616@nixpkgs.nixlore.dev>
+References: <445202@nixpkgs.nixlore.dev> <445202.rc2368117616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445230#discussion_r2368742832
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445202#discussion_r2368745385
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab-ci-linter/package.nix b/pkgs/by-name/gi/gitlab-ci-linter/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/by-name/li/libLAS/package.nix b/pkgs/by-name/li/libLAS/package.nix
+> @@ -53,32 +63,33 @@ stdenv.mkDerivation rec {
 > [...]
-> +  pname = "gitlab-ci-linter";
-> +  version = "2.4.0";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "gitlab.com";
-> +    owner = "orobardet";
-> +    repo = "gitlab-ci-linter";
-> +    rev = "v${version}";
+> -    "-DWITH_LASZIP=ON"
+> -    # libLAS is currently not compatible with LASzip 3,
+> -    # see https://github.com/libLAS/libLAS/issues/144.
+> -    "-DLASZIP_INCLUDE_DIR=${laszip_2}/include"
+> -    "-DCMAKE_EXE_LINKER_FLAGS=-pthread"
+> +    (lib.cmakeBool "WITH_LASZIP" true)
+> +    (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-pthread")
+> +    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
 
-```suggestion
-    tag = "v${version}";
-```
+Please do a `substituteInPlace CMakeLists.txt --replace-fail` if possible, so that we can know once this is no longer necessary due to upstream fixing it and drop it then. I’d also recommend 3.10 over 3.5, which is already deprecated.
