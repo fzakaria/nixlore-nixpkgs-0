@@ -1,29 +1,41 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/irqbalance: add nixos test
-Date: Sun, 21 Sep 2025 23:49:02 +0000
-Message-ID: <440903.rc2366447769@nixpkgs.nixlore.dev>
-In-Reply-To: <440903.rc2366274486@nixpkgs.nixlore.dev>
-References: <440903@nixpkgs.nixlore.dev> <440903.rc2366274486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weblate: 5.13.1 -> 5.13.3
+Date: Mon, 22 Sep 2025 01:52:30 +0000
+Message-ID: <440862.c3316499462@nixpkgs.nixlore.dev>
+In-Reply-To: <440862@nixpkgs.nixlore.dev>
+References: <440862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440903#discussion_r2366447769
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440862#issuecomment-3316499462
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/irqbalance.nix b/nixos/tests/irqbalance.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  testScript = ''
-> +    machine.wait_for_unit("irqbalance.service")
-> +
-> +    machine.wait_until_succeeds("journalctl -u irqbalance.service --grep='Package 0'")
-> +
-> +    machine.sleep(5)
-> +
-> +    unmanaged_irq_count = machine.succeed("journalctl -u irqbalance.service -o cat --grep 'affinity is now unmanaged' | sort -u | wc -l")
+## `nixpkgs-review` result
 
-I don't mind changing it to `wait_until_succeeds`, but I reckon this command will always succeed and provide either of the numbers 0, 1 or 2? I suppose I could remove the `sleep` maybe, since we're already waiting for `Package 0` beforehand. I added the sleep initially, thinking it would be an okay way to try to catch more unmanaged IRQs in the failure case where there are too many.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-What do you think?
+Command: `nixpkgs-review pr 440862`
+Commit: [`978d730107735cc060829429d8c8d3bf6f21e6da`](https://github.com/NixOS/nixpkgs/commit/978d730107735cc060829429d8c8d3bf6f21e6da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/978d730107735cc060829429d8c8d3bf6f21e6da..pull/440862/head))
+Merge: [`312b0c62d4edc950b97cb0ff5fb289f948a6a4a0`](https://github.com/NixOS/nixpkgs/commit/312b0c62d4edc950b97cb0ff5fb289f948a6a4a0)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17902147877
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- weblate
+- weblate.dist
+- weblate.static
