@@ -1,15 +1,17 @@
-From: "Chemaclass" <Chemaclass@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phel: 0.19.1 -> 0.21.0
-Date: Mon, 22 Sep 2025 07:02:53 +0000
-Message-ID: <440013.c3317253586@nixpkgs.nixlore.dev>
-In-Reply-To: <440013@nixpkgs.nixlore.dev>
-References: <440013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: updated zfs snapshotter support for k3s
+Date: Mon, 22 Sep 2025 09:51:21 +0000
+Message-ID: <439993.c3317905654@nixpkgs.nixlore.dev>
+In-Reply-To: <439993@nixpkgs.nixlore.dev>
+References: <439993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440013#issuecomment-3317253586
-X-GitHub-Login: Chemaclass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439993#issuecomment-3317905654
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! Looking forward to the next one that just came today hehe https://github.com/phel-lang/phel-lang/releases/tag/v0.22.0
+> @wrmilling this look useful?
+
+Yes, looks useful. But I'd have kept the external containerd configuration documentation. (Internal / External containerd)
