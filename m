@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-mongodb: 0.2.0 -> 0.2.0.dev1
-Date: Mon, 22 Sep 2025 01:57:28 +0000
-Message-ID: <445115.patch.b15c4e4f4322@nixpkgs.nixlore.dev>
-In-Reply-To: <445115@nixpkgs.nixlore.dev>
-References: <445115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: build aarch64 from source
+Date: Mon, 22 Sep 2025 02:00:01 +0000
+Message-ID: <445113.c3316507680@nixpkgs.nixlore.dev>
+In-Reply-To: <445113@nixpkgs.nixlore.dev>
+References: <445113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445115/commits/b15c4e4f4322bb2152f415df5af0efbc1bb17a35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445113#issuecomment-3316507680
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
-index 293aebc76c04..2f687d856398 100644
---- a/pkgs/development/python-modules/langchain-mongodb/default.nix
-+++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-mongodb";
--  version = "0.2.0";
-+  version = "0.2.0.dev1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-mongodb==${version}";
--    hash = "sha256-Jd9toXkS9dGtSIrJQ/5W+swV1z2BJOJKBtkyGzj3oSc=";
-+    hash = "sha256-WWWOs0hg0hTWUGA7e8lkl4oUI1yVL0HJEq+wyx9YYcE=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/mongodb";
+however it might need preferlocalbuild, because i think cached not built on not own machine might fail
