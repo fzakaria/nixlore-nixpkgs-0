@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/36] nixos/websockify: use `types.port`
-Date: Mon, 22 Sep 2025 14:51:40 +0000
-Message-ID: <445243.patch.a1954d11063f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/36] nixos/taskserver: use `types.port`
+Date: Mon, 22 Sep 2025 14:51:41 +0000
+Message-ID: <445243.patch.5137d1adae38@nixpkgs.nixlore.dev>
 In-Reply-To: <445243@nixpkgs.nixlore.dev>
 References: <445243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445243/commits/a1954d11063f6927d1aa46e54dd67a2c39b8c285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445243/commits/5137d1adae3882c5ce62eb1655820fdb79aa95cc
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/websockify.nix | 2 +-
+ nixos/modules/services/misc/taskserver/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/websockify.nix b/nixos/modules/services/networking/websockify.nix
-index c9219fc17d51..5e17e9bc7818 100644
---- a/nixos/modules/services/networking/websockify.nix
-+++ b/nixos/modules/services/networking/websockify.nix
-@@ -36,7 +36,7 @@ in
-       portMap = mkOption {
-         description = "Ports to map by default.";
-         default = { };
--        type = types.attrsOf types.int;
-+        type = types.attrsOf types.port;
+diff --git a/nixos/modules/services/misc/taskserver/default.nix b/nixos/modules/services/misc/taskserver/default.nix
+index c21b4384ba43..8a860ba44142 100644
+--- a/nixos/modules/services/misc/taskserver/default.nix
++++ b/nixos/modules/services/misc/taskserver/default.nix
+@@ -329,7 +329,7 @@ in
        };
-     };
-   };
+ 
+       listenPort = lib.mkOption {
+-        type = lib.types.int;
++        type = lib.types.port;
+         default = 53589;
+         description = ''
+           Port number of the Taskserver.
