@@ -1,15 +1,39 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] [Backport release-25.05] openxr-loader: 1.1.47 -> 1.1.50 (#433254)
-Date: Mon, 22 Sep 2025 15:26:49 +0000
-Message-ID: <445248.patch.621b6bfe0e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] fluent-bit: 4.0.3 -> 4.0.5
+Date: Mon, 22 Sep 2025 15:26:50 +0000
+Message-ID: <445248.patch.01ccba375831@nixpkgs.nixlore.dev>
 In-Reply-To: <445248@nixpkgs.nixlore.dev>
 References: <445248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/621b6bfe0e52978d73ceba87c4ba28917c467cf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/01ccba375831890f45284d4cf70cd6eceeed6f11
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 621b6bfe0e52978d73ceba87c4ba28917c467cf5 is a merge and has no patch of its own.]
+(cherry picked from commit 38b7e3688f23d0ed838e2c2be486b82e02b676f7)
+---
+ pkgs/by-name/fl/fluent-bit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fl/fluent-bit/package.nix b/pkgs/by-name/fl/fluent-bit/package.nix
+index f950612128db..2d6def07f392 100644
+--- a/pkgs/by-name/fl/fluent-bit/package.nix
++++ b/pkgs/by-name/fl/fluent-bit/package.nix
+@@ -29,13 +29,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fluent-bit";
+-  version = "4.0.3";
++  version = "4.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "fluent";
+     repo = "fluent-bit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hxlvidzrEE/5xzka414CerGQ/Vi2jXUnNvO/oSxrHQQ=";
++    hash = "sha256-wxis93xdSVRHpBfl06DlOkDnch58iSpXFMAFCtOXzbU=";
+   };
+ 
+   # The source build documentation covers some dependencies and CMake options.
