@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciinema_3: 3.0.0-rc.5 -> 3.0.0
-Date: Mon, 22 Sep 2025 17:09:51 +0000
-Message-ID: <443203.merged.1758560991@nixpkgs.nixlore.dev>
-In-Reply-To: <443203@nixpkgs.nixlore.dev>
-References: <443203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lix: add nix-update
+Date: Mon, 22 Sep 2025 18:05:37 +0000
+Message-ID: <443236.c3320582175@nixpkgs.nixlore.dev>
+In-Reply-To: <443236@nixpkgs.nixlore.dev>
+References: <443236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443203
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443236#issuecomment-3320582175
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2df70e59285757d84963daf039e709369af2352d.
+Thanks @yuyuyureka!
