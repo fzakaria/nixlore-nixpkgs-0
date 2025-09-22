@@ -1,283 +1,115 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] idris2: Put prelude in seperate derivation
-Date: Mon, 22 Sep 2025 02:21:05 +0000
-Message-ID: <445120.patch.429035971208@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] docs: Add to docs and release notes
+Date: Mon, 22 Sep 2025 02:21:06 +0000
+Message-ID: <445120.patch.efa5600771ec@nixpkgs.nixlore.dev>
 In-Reply-To: <445120@nixpkgs.nixlore.dev>
 References: <445120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445120/commits/429035971208da8e9bd04234312e1aa087694833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445120/commits/efa5600771ecb2198c862af60835b4a9ab3e5f8b
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/id/idris2/base.nix               |  5 +++++
- pkgs/by-name/id/idris2/contrib.nix            | 12 ++++++++++
- pkgs/by-name/id/idris2/linear.nix             | 12 ++++++++++
- pkgs/by-name/id/idris2/network.nix            | 14 ++++++++++++
- pkgs/by-name/id/idris2/package.nix            |  6 +++++
- pkgs/by-name/id/idris2/prelude.nix            |  6 +++++
- pkgs/by-name/id/idris2/test.nix               | 14 ++++++++++++
- pkgs/by-name/id/idris2/unwrapped.nix          | 19 +++++++++++++++-
- pkgs/by-name/id/idris2/wrapped.nix            | 22 +++++++++++++++++--
- .../compilers/idris2/build-idris.nix          |  4 ++--
- .../compilers/idris2/idris2-lsp.nix           | 17 +++++++-------
- 11 files changed, 118 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/by-name/id/idris2/base.nix
- create mode 100644 pkgs/by-name/id/idris2/contrib.nix
- create mode 100644 pkgs/by-name/id/idris2/linear.nix
- create mode 100644 pkgs/by-name/id/idris2/network.nix
- create mode 100644 pkgs/by-name/id/idris2/prelude.nix
- create mode 100644 pkgs/by-name/id/idris2/test.nix
+ doc/languages-frameworks/idris2.section.md | 69 ++++++++++++++++++++++
+ doc/release-notes/rl-2511.section.md       |  2 +
+ 2 files changed, 71 insertions(+)
 
-diff --git a/pkgs/by-name/id/idris2/base.nix b/pkgs/by-name/id/idris2/base.nix
-new file mode 100644
-index 000000000000..2d0b1aa5ebe9
---- /dev/null
-+++ b/pkgs/by-name/id/idris2/base.nix
-@@ -0,0 +1,5 @@
-+{ mkPrelude, prelude }:
-+mkPrelude {
-+  name = "base";
-+  dependencies = [ prelude ];
-+}
-diff --git a/pkgs/by-name/id/idris2/contrib.nix b/pkgs/by-name/id/idris2/contrib.nix
-new file mode 100644
-index 000000000000..4d15fe54961e
---- /dev/null
-+++ b/pkgs/by-name/id/idris2/contrib.nix
-@@ -0,0 +1,12 @@
-+{
-+  mkPrelude,
-+  prelude,
-+  base,
-+}:
-+mkPrelude {
-+  name = "contrib";
-+  dependencies = [
-+    prelude
-+    base
-+  ];
-+}
-diff --git a/pkgs/by-name/id/idris2/linear.nix b/pkgs/by-name/id/idris2/linear.nix
-new file mode 100644
-index 000000000000..162618d272ac
---- /dev/null
-+++ b/pkgs/by-name/id/idris2/linear.nix
-@@ -0,0 +1,12 @@
-+{
-+  mkPrelude,
-+  prelude,
-+  base,
-+}:
-+mkPrelude {
-+  name = "linear";
-+  dependencies = [
-+    prelude
-+    base
-+  ];
-+}
-diff --git a/pkgs/by-name/id/idris2/network.nix b/pkgs/by-name/id/idris2/network.nix
-new file mode 100644
-index 000000000000..c5c6deee1813
---- /dev/null
-+++ b/pkgs/by-name/id/idris2/network.nix
-@@ -0,0 +1,14 @@
-+{
-+  mkPrelude,
-+  prelude,
-+  base,
-+  linear,
-+}:
-+mkPrelude {
-+  name = "network";
-+  dependencies = [
-+    prelude
-+    base
-+    linear
-+  ];
-+}
-diff --git a/pkgs/by-name/id/idris2/package.nix b/pkgs/by-name/id/idris2/package.nix
-index 77adf53b0c34..1b296d002c1f 100644
---- a/pkgs/by-name/id/idris2/package.nix
-+++ b/pkgs/by-name/id/idris2/package.nix
-@@ -20,6 +20,12 @@ let
-       };
-       # Prelude libraries
-       mkPrelude = callPackage ./mkPrelude.nix { }; # Build helper
-+      prelude = callPackage ./prelude.nix { };
-+      base = callPackage ./base.nix { };
-+      linear = callPackage ./linear.nix { };
-+      network = callPackage ./network.nix { };
-+      contrib = callPackage ./contrib.nix { };
-+      test = callPackage ./test.nix { };
+diff --git a/doc/languages-frameworks/idris2.section.md b/doc/languages-frameworks/idris2.section.md
+index 953222b9b315..a9b524250a37 100644
+--- a/doc/languages-frameworks/idris2.section.md
++++ b/doc/languages-frameworks/idris2.section.md
+@@ -1,5 +1,57 @@
+ # Idris2 {#sec-idris2}
  
-       libidris2_support = callPackage ./libidris2_support.nix { };
-       idris2-unwrapped = callPackage ./unwrapped.nix { };
-diff --git a/pkgs/by-name/id/idris2/prelude.nix b/pkgs/by-name/id/idris2/prelude.nix
-new file mode 100644
-index 000000000000..7dd74db76f0d
---- /dev/null
-+++ b/pkgs/by-name/id/idris2/prelude.nix
-@@ -0,0 +1,6 @@
-+{
-+  mkPrelude,
-+}:
-+mkPrelude {
-+  name = "prelude";
-+}
-diff --git a/pkgs/by-name/id/idris2/test.nix b/pkgs/by-name/id/idris2/test.nix
-new file mode 100644
-index 000000000000..6cbe06e0e487
---- /dev/null
-+++ b/pkgs/by-name/id/idris2/test.nix
-@@ -0,0 +1,14 @@
-+{
-+  mkPrelude,
-+  prelude,
-+  base,
-+  contrib,
-+}:
-+mkPrelude {
-+  name = "test";
-+  dependencies = [
-+    prelude
-+    base
-+    contrib
-+  ];
-+}
-diff --git a/pkgs/by-name/id/idris2/unwrapped.nix b/pkgs/by-name/id/idris2/unwrapped.nix
-index 42ac86fb5def..1aa7c86e9077 100644
---- a/pkgs/by-name/id/idris2/unwrapped.nix
-+++ b/pkgs/by-name/id/idris2/unwrapped.nix
-@@ -121,9 +121,26 @@ stdenv.mkDerivation (finalAttrs: {
-       wrapped = testers.testVersion {
-         package = finalAttrs.finalPackage.withPackages (p: [ p.idris2Api ]);
-       };
++When developing using Idris2, by default the Idris compiler only has the minimal support libraries in its environment. This means that it will not attempt to read any libraries installed
++globally, for example in the `$HOME` directory. The recommended way to use Idris2 is to wrap the compiler in an environment that provides these packages per-project, for example in a
++devShell.
 +
-+      prelude = testers.runCommand {
-+        name = "idris2-prelude-wrapped";
-+        script = ''
-+          local packages=$(idris2 --list-packages)
++```nix
++{
++  pkgs ? import <nixpkgs> { },
++}:
++pkgs.mkShell {
++  packages = [ (idris2.withPackages (p: [ p.idris2Api ])) ];
++}
++```
++or, alternatively if Nix is used to build the Idris2 project:
 +
-+          if ! [[ $packages =~ "contrib" ]]; then
-+            exit 1
-+          fi
++```nix
++{
++  pkgs ? import <nixpkgs> { },
++}:
++pkgs.mkShell {
++  inputsFrom = [ (pkgs.callPackage ./package.nix { }) ];
++}
++```
 +
-+          touch "$out"
-+        '';
++By default, the Idris2 compiler provided by Nixpkgs does not read globally installed packages, nor can install them. Running `idris2 --install` will fail because the Nix store is
++a read-only file-system. If globally-installed packages are desired rather than the above strategy, one can set `IDRIS2_PREFIX`, or additional `IDRIS2_PACKAGE_PATH` entries
++for the compiler to read from. The following snippet will append `$HOME/.idris2` to `$IDRIS2_PACKAGE_PATH`, and if such a variable does not exist, create it. The Nixpkg's Idris2
++compiler append a few required libraries to this path variable, but any paths in the user's environment will be prefixed to those libraries.
 +
-+        nativeBuildInputs = [
-+          (finalAttrs.finalPackage.withPackages (_: [ ]))
-+        ];
-+      };
-     }
-     // (callPackage ./tests.nix {
--      idris2 = finalAttrs.finalPackage;
-+      idris2 = finalAttrs.finalPackage.withPackages (_: [ ]);
-       idris2Packages = idris2Packages.override { idris2 = finalAttrs.finalPackage; };
-     });
++```nix
++{
++  pkgs ? import <nixpkgs> { },
++}:
++pkgs.mkShell {
++  packages = [ (idris2.withPackages (p: [ p.idris2Api ])) ];
++  shellHook = ''
++    IDRIS2_PACKAGE_PATH="''${IDRIS2_PACKAGE_PATH:+$IDRIS2_PACKAGE_PATH}$HOME/.idris2"
++  '';
++}
++```
++The following snippet will allow the Idris2 to run `idris2 --install` successfully:
++```nix
++{
++  pkgs ? import <nixpkgs> { },
++}:
++pkgs.mkShell {
++  packages = [ (idris2.withPackages (p: [ p.idris2Api ])) ];
++  shellHook = ''
++    IDRIS2_PREFIX="$HOME/.idris2"
++  '';
++}
++```
++
+ In addition to exposing the Idris2 compiler itself, Nixpkgs exposes an `idris2Packages.buildIdris` helper to make it a bit more ergonomic to build Idris2 executables or libraries.
  
-diff --git a/pkgs/by-name/id/idris2/wrapped.nix b/pkgs/by-name/id/idris2/wrapped.nix
-index 237f6761fc2a..c1170dc2d854 100644
---- a/pkgs/by-name/id/idris2/wrapped.nix
-+++ b/pkgs/by-name/id/idris2/wrapped.nix
-@@ -3,17 +3,34 @@
-   makeBinaryWrapper,
-   symlinkJoin,
-   idris2-unwrapped,
-+  prelude,
-+  linear,
-+  base,
-+  network,
-+  contrib,
-+  test,
-   extraPackages ? [ ],
- }:
- let
-+  preludeLibs = [
-+    prelude
-+    linear
-+    base
-+    network
-+    contrib
-+    test
-+  ];
-   supportLibrariesPath = lib.makeLibraryPath [ idris2-unwrapped.libidris2_support ];
-   supportSharePath = lib.makeSearchPath "share" [ idris2-unwrapped.libidris2_support ];
-+  packagePath = lib.makeSearchPath "idris2-${idris2-unwrapped.version}" (
-+    preludeLibs ++ extraPackages
-+  );
- in
- symlinkJoin {
-   inherit (idris2-unwrapped) version;
-   pname = "idris2-wrapped";
+ The `buildIdris` function takes an attribute set that defines at a minimum the `src` and `ipkgName` of the package to be built and any `idrisLibraries` required to build it. The `src` is the same source you're familiar with and the `ipkgName` must be the name of the `ipkg` file for the project (omitting the `.ipkg` extension). The `idrisLibraries` is a list of other library derivations created with `buildIdris`. You can optionally specify other derivation properties as needed but sensible defaults for `configurePhase`, `buildPhase`, and `installPhase` are provided.
+@@ -56,3 +108,20 @@ lspPkg.executable
+ ```
  
--  paths = [ idris2-unwrapped ] ++ extraPackages;
-+  paths = [ idris2-unwrapped ];
+ The above uses the default value of `withSource = false` for the `idris2Api` but could be modified to include that library's source by passing `(idris2Api { withSource = true; })` to `idrisLibraries` instead. `idris2Api` in the above derivation comes built in with `idris2Packages`. This library exposes many of the otherwise internal APIs of the Idris2 compiler.
++
++The compiler package can be instantiated with packages on its `IDRIS2_PACKAGES` path from the `idris2Packages` set.
++
++```nix
++{
++  idris2,
++  devShell,
++}:
++let
++  myIdris = idris2.withPackages (p: [ p.idris2Api ]);
++in
++devShell {
++  packages = [ myIdris ];
++}
++```
++
++This search path is extended from the path already in the user's environment.
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 81389bf97a8b..4e42fcca7ec7 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -267,6 +267,8 @@
  
-   nativeBuildInputs = [ makeBinaryWrapper ];
+ - `installShellCompletion`: now supports Nushell completion files
  
-@@ -22,12 +39,13 @@ symlinkJoin {
-       --set CHEZ "${lib.getExe idris2-unwrapped.chez}" \
-       --suffix IDRIS2_LIBS ':' "${supportLibrariesPath}" \
-       --suffix IDRIS2_DATA ':' "${supportSharePath}" \
--      --suffix IDRIS2_PACKAGE_PATH ':' "$out/idris2-${idris2-unwrapped.version}" \
-+      --suffix IDRIS2_PACKAGE_PATH ':' ${packagePath} \
-       --suffix LD_LIBRARY_PATH ':' "${supportLibrariesPath}" \
-       --suffix DYLD_LIBRARY_PATH ':' "${supportLibrariesPath}"
-   '';
++- `idris2` supports being instantiated with a package environment with `idris.withPackages (p: [ ])`
++
+ - New hardening flags, `strictflexarrays1` and `strictflexarrays3` were made available, corresponding to the gcc/clang options `-fstrict-flex-arrays=1` and `-fstrict-flex-arrays=3` respectively.
  
-   passthru = {
-+    prelude = preludeLibs;
-     unwrapped = idris2-unwrapped;
-     src = idris2-unwrapped.src;
-   }
-diff --git a/pkgs/development/compilers/idris2/build-idris.nix b/pkgs/development/compilers/idris2/build-idris.nix
-index 9a5a1f2818d7..93fb40f2af86 100644
---- a/pkgs/development/compilers/idris2/build-idris.nix
-+++ b/pkgs/development/compilers/idris2/build-idris.nix
-@@ -49,8 +49,8 @@ let
-   idrName = "idris2-${idris2.version}";
-   libSuffix = "lib/${idrName}";
-   libDirs = libs: (lib.makeSearchPath libSuffix libs) + ":${idris2}/${idrName}";
--  supportDir = "${idris2}/${idrName}/lib";
--  drvAttrs = removeAttrs attrs [
-+  supportDir = "${idris2.libidris2_support}/lib";
-+  drvAttrs = builtins.removeAttrs attrs [
-     "ipkgName"
-     "idrisLibraries"
-   ];
-diff --git a/pkgs/development/compilers/idris2/idris2-lsp.nix b/pkgs/development/compilers/idris2/idris2-lsp.nix
-index f5a3d93eab4a..68f7084df45e 100644
---- a/pkgs/development/compilers/idris2/idris2-lsp.nix
-+++ b/pkgs/development/compilers/idris2/idris2-lsp.nix
-@@ -6,17 +6,18 @@
- }:
- 
- let
--  globalLibraries =
-+  globalLibrariesPath =
-     let
-       idrName = "idris2-${idris2Packages.idris2.version}";
--      libSuffix = "lib/${idrName}";
-     in
--    [
--      "\\$HOME/.nix-profile/lib/${idrName}"
--      "/run/current-system/sw/lib/${idrName}"
--      "${idris2Packages.idris2}/${idrName}"
--    ];
--  globalLibrariesPath = builtins.concatStringsSep ":" globalLibraries;
-+    lib.makeSearchPath idrName (
-+      [
-+        "\\$HOME/.nix-profile/lib/"
-+        "/run/current-system/sw/lib/"
-+        "${idris2Packages.idris2}"
-+      ]
-+      ++ idris2Packages.idris2.prelude
-+    );
- 
-   inherit (idris2Packages) idris2Api;
-   lspLib = idris2Packages.buildIdris {
+ - `gramps` has been updated to 6.0.0
