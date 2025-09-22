@@ -1,19 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlaplus-toolbox: 1.7.1 -> 1.7.4
-Date: Mon, 22 Sep 2025 03:08:37 +0000
-Message-ID: <441183.r3250454922@nixpkgs.nixlore.dev>
-In-Reply-To: <441183@nixpkgs.nixlore.dev>
-References: <441183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.smpp-pdu: unstable-2022-09-02 -> 0.3
+Date: Mon, 22 Sep 2025 07:19:31 +0000
+Message-ID: <441197.closed.1758525571@nixpkgs.nixlore.dev>
+In-Reply-To: <441197@nixpkgs.nixlore.dev>
+References: <441197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441183#pullrequestreview-3250454922
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441197
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Closed without merging.
