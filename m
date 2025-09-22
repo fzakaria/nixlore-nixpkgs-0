@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers/scripts/remove-old-aliases.py: convert aliases to warnings before throwing or removing; aliases: cleanup
-Date: Sat, 13 Sep 2025 17:31:29 +0000
-Message-ID: <427017.c3288665893@nixpkgs.nixlore.dev>
-In-Reply-To: <427017@nixpkgs.nixlore.dev>
-References: <427017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 11.2.1 -> 11.5.0
+Date: Mon, 22 Sep 2025 08:20:36 +0000
+Message-ID: <427006.merged.1758529236@nixpkgs.nixlore.dev>
+In-Reply-To: <427006@nixpkgs.nixlore.dev>
+References: <427006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427017#issuecomment-3288665893
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427006
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That PR looks great!
-
-This served as a good reminder for me to cherry-pick the fixes to aliases.nix I made here (missing dates + an extra "throw" in the exception string). Those would be helpful for your solution too, I think. They are in #442683 now.
+Merged into staging as e19dd86f333545abde8477b5ada342d64158fe3c.
