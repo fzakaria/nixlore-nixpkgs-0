@@ -1,30 +1,28 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] shh: add jk as maintainer
-Date: Mon, 22 Sep 2025 12:48:53 +0000
-Message-ID: <445216.patch.844d63e83084@nixpkgs.nixlore.dev>
-In-Reply-To: <445216@nixpkgs.nixlore.dev>
-References: <445216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: use correct output on Darwin
+Date: Mon, 22 Sep 2025 12:48:58 +0000
+Message-ID: <445097.c3318806530@nixpkgs.nixlore.dev>
+In-Reply-To: <445097@nixpkgs.nixlore.dev>
+References: <445097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445216/commits/844d63e83084081cbf9bf6e07329bd490932a6e1
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445097#issuecomment-3318806530
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shh/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+```
+nix-repl> haskellPackages.cabal2nix.outputs
+[
+  "out"
+  "doc"
+]
 
-diff --git a/pkgs/by-name/sh/shh/package.nix b/pkgs/by-name/sh/shh/package.nix
-index 0b76ce44c34f..b8940661b542 100644
---- a/pkgs/by-name/sh/shh/package.nix
-+++ b/pkgs/by-name/sh/shh/package.nix
-@@ -104,6 +104,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       erdnaxe
-       kuflierl
-+      jk
-     ];
-   };
- })
+nix-repl> haskellPackages.cabal2nix-unstable.outputs
+[
+  "out"
+  "doc"
+  "bin"
+]
+```
