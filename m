@@ -1,33 +1,32 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] doc/haskell: make krank ignore informational issue reference
-Date: Mon, 22 Sep 2025 12:33:08 +0000
-Message-ID: <445213.patch.3bb02f408147@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] test.haskell: make krank ignore purely informational issue reference
+Date: Mon, 22 Sep 2025 12:33:09 +0000
+Message-ID: <445213.patch.19420d092f94@nixpkgs.nixlore.dev>
 In-Reply-To: <445213@nixpkgs.nixlore.dev>
 References: <445213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/3bb02f4081473472dd84fb06039e5f182a4639d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/19420d092f9435bbfe6e6a6ea9f5c20c11e8cd07
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/haskell.section.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/test/haskell/upstreamStackHpackVersion/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index adeca607b44d..f81c1b77d84e 100644
---- a/doc/languages-frameworks/haskell.section.md
-+++ b/doc/languages-frameworks/haskell.section.md
-@@ -1257,8 +1257,8 @@ it does for the unstable branches.
- ### Why is topic X not covered in this section? Why is section Y missing? {#haskell-why-not-covered}
- 
- We have been working on [moving the nixpkgs Haskell documentation back into the
--nixpkgs manual](https://github.com/NixOS/nixpkgs/issues/121403). Since this
--process has not been completed yet, you may find some topics missing here
-+nixpkgs manual](https://github.com/NixOS/nixpkgs/issues/121403). <!-- krank:ignore-line -->
-+Since this process has not been completed yet, you may find some topics missing here
- covered in the old [haskell4nix docs](https://haskell4nix.readthedocs.io/).
- 
- If you feel any important topic is not documented at all, feel free to comment
+diff --git a/pkgs/test/haskell/upstreamStackHpackVersion/default.nix b/pkgs/test/haskell/upstreamStackHpackVersion/default.nix
+index 5092bb473049..5b7a7ff724b5 100644
+--- a/pkgs/test/haskell/upstreamStackHpackVersion/default.nix
++++ b/pkgs/test/haskell/upstreamStackHpackVersion/default.nix
+@@ -5,7 +5,8 @@
+ # matches with the version of hpack used by the upstream stack release.  This
+ # is because hpack works slightly differently based on the version, and it can
+ # be frustrating to use hpack in a team setting when members are using different
+-# versions. See for more info: https://github.com/NixOS/nixpkgs/issues/223390
++# versions. See for more info:
++# https://github.com/NixOS/nixpkgs/issues/223390 krank:ignore-line
+ #
+ # This test is written as a fixed-output derivation, because we need to access
+ # accesses the internet to download the upstream stack release.
