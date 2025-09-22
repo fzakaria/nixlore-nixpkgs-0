@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pyreadstat: 1.3.0 -> 1.3.1
-Date: Mon, 22 Sep 2025 20:36:17 +0000
-Message-ID: <444965.merged.1758573377@nixpkgs.nixlore.dev>
-In-Reply-To: <444965@nixpkgs.nixlore.dev>
-References: <444965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lla: 0.4.0 -> 0.4.2
+Date: Mon, 22 Sep 2025 20:39:16 +0000
+Message-ID: <444919.r3255116561@nixpkgs.nixlore.dev>
+In-Reply-To: <444919@nixpkgs.nixlore.dev>
+References: <444919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444965
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444919#pullrequestreview-3255116561
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 803b1683f562edc00665874bf98c1aad0b111482.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
