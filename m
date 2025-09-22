@@ -1,30 +1,17 @@
-From: "Elliot" <hack00mind@gmail.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lapce: remove myself as maintainer
-Date: Mon, 22 Sep 2025 03:49:52 +0000
-Message-ID: <445135.patch.3013d2d957bb@nixpkgs.nixlore.dev>
-In-Reply-To: <445135@nixpkgs.nixlore.dev>
-References: <445135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] {python3packages.py,}meshlab: 2023.12 -> 2025.07 + use system dependencies , and update dependencies
+Date: Mon, 22 Sep 2025 03:53:25 +0000
+Message-ID: <445078.rc2366660413@nixpkgs.nixlore.dev>
+In-Reply-To: <445078.patch.8f27f46238c8@nixpkgs.nixlore.dev>
+References: <445078@nixpkgs.nixlore.dev> <445078.patch.8f27f46238c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445135/commits/3013d2d957bb496421ab67e8e400ed6465fab659
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445078#discussion_r2366660413
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lapce/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/by-name/me/meshlab/1617_cmake-use-system-dependencies-install-exports.patch b/pkgs/by-name/me/meshlab/1617_cmake-use-system-dependencies-install-exports.patch
 
-diff --git a/pkgs/by-name/la/lapce/package.nix b/pkgs/by-name/la/lapce/package.nix
-index 6ad86e3f36be..44880910a362 100644
---- a/pkgs/by-name/la/lapce/package.nix
-+++ b/pkgs/by-name/la/lapce/package.nix
-@@ -103,7 +103,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/lapce/lapce";
-     changelog = "https://github.com/lapce/lapce/releases/tag/v${version}";
-     license = with lib.licenses; [ asl20 ];
--    maintainers = with lib.maintainers; [ elliot ];
-     mainProgram = "lapce";
-   };
- }
+Have you considered making an upstream PR for this?
