@@ -1,31 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc910.{hinotify,fsnotify}: drop obsolete dontChecks
-Date: Mon, 22 Sep 2025 19:36:18 +0000
-Message-ID: <445312.patch.261fe109b4f3@nixpkgs.nixlore.dev>
-In-Reply-To: <445312@nixpkgs.nixlore.dev>
-References: <445312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/murmur: Use lib.types.path where possible
+Date: Mon, 22 Sep 2025 19:38:31 +0000
+Message-ID: <445293.merged.1758569911@nixpkgs.nixlore.dev>
+In-Reply-To: <445293@nixpkgs.nixlore.dev>
+References: <445293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445312/commits/261fe109b4f39436fcd1842b478be3fb5036d6c5
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445293
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has since added proper 9.10 compatibility.
----
- pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-index 9bf63d98ac6b..ea22d88a9e40 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-@@ -88,7 +88,5 @@ in
-   # Test suite issues
-   #
-   call-stack = dontCheck super.call-stack; # https://github.com/sol/call-stack/issues/19
--  fsnotify = dontCheck super.fsnotify; # https://github.com/haskell-fswatch/hfsnotify/issues/115
--  hinotify = pkgs.haskell.lib.dontCheck super.hinotify; # https://github.com/kolmodin/hinotify/issues/38
-   monad-dijkstra = dontCheck super.monad-dijkstra; # needs hlint 3.10
- }
+Merged into master as 329da78738174c13b12dee7797a3cd5cfd804b9a.
