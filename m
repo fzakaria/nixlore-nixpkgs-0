@@ -1,48 +1,54 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: always include libc++ in the search path
-Date: Mon, 22 Sep 2025 01:13:03 +0000
-Message-ID: <445095.rc2366491770@nixpkgs.nixlore.dev>
-In-Reply-To: <445095.rc2366471421@nixpkgs.nixlore.dev>
-References: <445095@nixpkgs.nixlore.dev> <445095.rc2366471421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yabai: build aarch64 from source
+Date: Mon, 22 Sep 2025 01:19:32 +0000
+Message-ID: <445113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445095#discussion_r2366491770
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445113
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -140,6 +140,20 @@ if [ "$NIX_ENFORCE_NO_NATIVE_@suffixSalt@" = 1 ]; then
-> [...]
-> +# as the default sysroot on Darwin, not having the libc++ headers causes them not
-> +# to be found when `clang` is used to compile C++ code. This happens with various
-> +# build systems such as Bazel and SwiftPM. It can also happen when Swift tries to
-> +# import code or headers that use C++ (because Swift will try to compile the code
-> +# with just `clang` instead of using `clang++`.
-> +if [[ "$isCxx" = 0 && "@darwinMinVersion@" ]]; then
-> +    # This duplicates the behavior of a native toolchain, which can find the
-> +    # libc++ headers but requires `-lc++` to be specified explicitly when linking.
 
-How are you testing? Aside from my Swift branch, which worked, this is what I get when I `nix develop` something early in the bootstrap (like libiconv-1.17; because I haven’t bootstrapped) and try to compile a C++ file with `clang`.
-```shell
-$ cat test.cpp
-#include <algorithm>
-#include <array>
-#include <iostream>
-#include <cstdint>
+## Things done
 
-int main() {
-	std::array<std::int32_t, 4> x = { 1, 2, 3, 4 };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-	std::for_each(x.begin(), x.end(), [](int32_t& val) {
-		std::cout << "value: " << val << std::endl;
-	});
-}
-$ clang test.cpp -c -o test.o
-$ clang test.o -o test -lc++
-$ ./test
-value: 1
-value: 2
-value: 3
-value: 4
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445113
+base-commit: 37253372771ec189b0624e15805ca85755b22440
