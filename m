@@ -1,15 +1,45 @@
-From: "m-j-r" <m-j-r@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] [Backport release-25.05] percona-server: 8.4.5-5 -> 8.4.6-6 (#443239)
-Date: Mon, 22 Sep 2025 09:48:35 +0000
-Message-ID: <445181.patch.1cadcec514fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] nixos/invoiceplane: block access to ipconfig.php
+Date: Mon, 22 Sep 2025 09:48:36 +0000
+Message-ID: <445181.patch.9617c56e45f4@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/1cadcec514faf3a400de4c3362f3150d9b817258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/9617c56e45f4048d91def7b0bac3a800d39c3a89
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1cadcec514faf3a400de4c3362f3150d9b817258 is a merge and has no patch of its own.]
+Upstream uses this method to protect sensitive data in their example
+config: https://github.com/InvoicePlane/InvoicePlane/blob/v1.6.3/ipconfig.php.example#L1
+
+(cherry picked from commit c7fb59251ce6b092e02e6decd17683165b0dd9d3)
+---
+ nixos/modules/services/web-apps/invoiceplane.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
+index 4501f1154517..1a01f0c17ceb 100644
+--- a/nixos/modules/services/web-apps/invoiceplane.nix
++++ b/nixos/modules/services/web-apps/invoiceplane.nix
+@@ -16,6 +16,8 @@ let
+   invoiceplane-config =
+     hostName: cfg:
+     pkgs.writeText "ipconfig.php" ''
++      # <?php exit('No direct script access allowed'); ?>
++
+       IP_URL=http://${hostName}
+       ENABLE_DEBUG=false
+       DISABLE_SETUP=false
+@@ -353,6 +355,9 @@ in
+             if ! grep -q IP_URL "${cfg.stateDir}/ipconfig.php"; then
+               cp "${invoiceplane-config hostName cfg}" "${cfg.stateDir}/ipconfig.php"
+             fi
++            if ! grep -q 'php exit' "${cfg.stateDir}/ipconfig.php"; then
++              sed -i "1i # <?php exit('No direct script access allowed'); ?>" "${cfg.stateDir}/ipconfig.php"
++            fi
+           '') eachSite
+         );
+         wantedBy = [ "multi-user.target" ];
