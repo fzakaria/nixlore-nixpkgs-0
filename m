@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jost Alemann" <jost_alemann@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] percona-server: 8.4.5-5 -> 8.4.6-6
-Date: Mon, 22 Sep 2025 09:48:32 +0000
-Message-ID: <445181.patch.946007790977@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] dua: 2.31.0 -> 2.32.0
+Date: Mon, 22 Sep 2025 09:48:33 +0000
+Message-ID: <445181.patch.29aefc2f6bde@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/946007790977dd9df23dd2aadf7cd0c435048e75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/29aefc2f6bde1eedbe512eaaab9a59917c90a818
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b3070505fbac734adc14c99b6567e183cf05e70)
+Changelog: https://github.com/Byron/dua-cli/releases/tag/v2.32.0
+Diff: https://github.com/Byron/dua-cli/compare/v2.31.0...v2.32.0
+(cherry picked from commit a6d796f56dc1ab0aa1a1504f92291f417a49929e)
 ---
- pkgs/servers/sql/percona-server/8_4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/du/dua/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/percona-server/8_4.nix b/pkgs/servers/sql/percona-server/8_4.nix
-index 9635493e2003..3ad0cdf9bea6 100644
---- a/pkgs/servers/sql/percona-server/8_4.nix
-+++ b/pkgs/servers/sql/percona-server/8_4.nix
-@@ -50,11 +50,11 @@ assert !(withJemalloc && withTcmalloc);
+diff --git a/pkgs/by-name/du/dua/package.nix b/pkgs/by-name/du/dua/package.nix
+index 438afe2df78c..4043d4267153 100644
+--- a/pkgs/by-name/du/dua/package.nix
++++ b/pkgs/by-name/du/dua/package.nix
+@@ -8,13 +8,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "percona-server";
--  version = "8.4.5-5";
-+  version = "8.4.6-6";
+ rustPlatform.buildRustPackage rec {
+   pname = "dua";
+-  version = "2.31.0";
++  version = "2.32.0";
  
-   src = fetchurl {
-     url = "https://downloads.percona.com/downloads/Percona-Server-${lib.versions.majorMinor finalAttrs.version}/Percona-Server-${finalAttrs.version}/source/tarball/percona-server-${finalAttrs.version}.tar.gz";
--    hash = "sha256-i0f/Ndwqbn6qyqLSBK5FbBW12ZUzYMy2JQ2o1o2Y9q8=";
-+    hash = "sha256-q01k+/TzvT7h52bqn9icc6VMlrUUjMDNKz0UdTyAWjU=";
+   src = fetchFromGitHub {
+     owner = "Byron";
+     repo = "dua-cli";
+     tag = "v${version}";
+-    hash = "sha256-GwNA3rKZ754B6/wGfE3YYv7/w3pt+0T/leYOfdiXzTs=";
++    hash = "sha256-u8g7X/70ZsZF6vUiVnisItwSMiNXgiAdOXqGUT34EaY=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     postFetch = ''
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
+     '';
    };
  
-   nativeBuildInputs = [
+-  cargoHash = "sha256-T4wvvrTeXsHCoIpvHmAMWcsxtxx5o7Nvky/TkwVyfAA=";
++  cargoHash = "sha256-6WjaKGCnEoHCIDqMHtp/dpdHbrUe2XOxCtstQCuXPyc=";
+ 
+   checkFlags = [
+     # Skip interactive tests
