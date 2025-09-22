@@ -1,21 +1,22 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.direnv-nvim: init at 2025-08-26
-Date: Mon, 22 Sep 2025 14:33:57 +0000
-Message-ID: <443817.c3319435209@nixpkgs.nixlore.dev>
-In-Reply-To: <443817@nixpkgs.nixlore.dev>
-References: <443817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 1.12.1 -> 1.13.0
+Date: Mon, 22 Sep 2025 14:43:51 +0000
+Message-ID: <443899.c3319493868@nixpkgs.nixlore.dev>
+In-Reply-To: <443899@nixpkgs.nixlore.dev>
+References: <443899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443817#issuecomment-3319435209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443899#issuecomment-3319493868
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is not really our job as a distribution, I don't see a reason why we should hold back this PR, even though solution would be ugly. It's user's responsibility to choose whatever plugin they prefer, and we should not stand in the way
+> Looks like this update regressed `fetchFromGitHub`. I get paths now instead of hashes. Reverting to 0.12.1 resolves the issue for me.
+> 
+> ```diff
+> -    hash = "sha256-rfCwMn2msiRoIvhsdK6hyp3BjDy5AGziX4Or0cb9bKc=";
+> +    hash = "path: /nix/store/6dbnr03nv862rmk208s84jmdr92y9bca-source";
+> ```
 
-I agree, but committing on a given namespace choice is a non-reversible operation.
-Also, as these plugins are very young, I would say that it makes sense to wait for a bit before packaging them both.
-If one clearly comes on top in the next weeks, I would rather wait and let it claim the `vimPlugins.direnv-nvim` attribute name.
-
-I think that having both plugins packaged right now, prefixed by their author's name is very impractical for the user.
+cc @Mic92
