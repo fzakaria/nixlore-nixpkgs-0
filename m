@@ -1,27 +1,40 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libLAS: fix build with cmake4
-Date: Mon, 22 Sep 2025 12:32:33 +0000
-Message-ID: <445202.rc2368117616@nixpkgs.nixlore.dev>
-In-Reply-To: <445202.patch.86ddf570fd2e@nixpkgs.nixlore.dev>
-References: <445202@nixpkgs.nixlore.dev> <445202.patch.86ddf570fd2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages: stackage LTS 24.10 -> LTS 24.12
+Date: Mon, 22 Sep 2025 12:32:39 +0000
+Message-ID: <445213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445202#discussion_r2368117616
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libLAS/package.nix b/pkgs/by-name/li/libLAS/package.nix
-> @@ -53,32 +63,33 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "-DWITH_LASZIP=ON"
-> -    # libLAS is currently not compatible with LASzip 3,
-> -    # see https://github.com/libLAS/libLAS/issues/144.
-> -    "-DLASZIP_INCLUDE_DIR=${laszip_2}/include"
-> -    "-DCMAKE_EXE_LINKER_FLAGS=-pthread"
-> +    (lib.cmakeBool "WITH_LASZIP" true)
-> +    (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-pthread")
-> +    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
+### This Merge
 
-Please add a comment why this is needed.
+This PR is the regular merge of the `haskell-updates` branch into `staging`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #429810. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445213
+base-commit: 3834f731a1a0355d641b8e22148dd151bddad52d
