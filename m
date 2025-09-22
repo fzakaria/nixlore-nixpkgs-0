@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-arch-lint: init at 1.13.0
-Date: Mon, 22 Sep 2025 16:18:18 +0000
-Message-ID: <445236.r3253665571@nixpkgs.nixlore.dev>
-In-Reply-To: <445236@nixpkgs.nixlore.dev>
-References: <445236@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_session-desktop_1.15.2_=E2=86=92_1.16.10?=
+Date: Mon, 22 Sep 2025 16:18:27 +0000
+Message-ID: <445153.c3319994695@nixpkgs.nixlore.dev>
+In-Reply-To: <445153@nixpkgs.nixlore.dev>
+References: <445153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445236#pullrequestreview-3253665571
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445153#issuecomment-3319994695
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-and an important thing: squash your maintainers order commit into the `maintainers: add` one
+To be honest we should have an update script for this package.
