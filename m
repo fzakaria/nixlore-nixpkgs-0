@@ -1,34 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] tomcat9: 9.0.107 -> 9.0.108
-Date: Mon, 22 Sep 2025 15:27:33 +0000
-Message-ID: <445248.patch.1a98b7d6ac1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] tomcat: 11.0.9 -> 11.0.10
+Date: Mon, 22 Sep 2025 15:27:34 +0000
+Message-ID: <445248.patch.2dae4e519d36@nixpkgs.nixlore.dev>
 In-Reply-To: <445248@nixpkgs.nixlore.dev>
 References: <445248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/1a98b7d6ac1ca53c7680e8a55dbb424585f0b216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/2dae4e519d36711e4f23d5f26227afde7f27e9f6
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a58f01c29f5593a55e0c1b7ecd4d9f34883fef0a)
+(cherry picked from commit 0d90820359145ec8a07b5305a5f4e5b715d0697b)
 ---
  pkgs/servers/http/tomcat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 84a7bb32024c..33f30746b093 100644
+index 84a7bb32024c..272297f584ce 100644
 --- a/pkgs/servers/http/tomcat/default.nix
 +++ b/pkgs/servers/http/tomcat/default.nix
-@@ -60,8 +60,8 @@ let
- in
- {
-   tomcat9 = common {
--    version = "9.0.107";
--    hash = "sha256-08qgrQpltJMafTrsok5VQc90O6X6nlGr2ls6MdC0hX0=";
-+    version = "9.0.108";
-+    hash = "sha256-qpEnzHOPUyqjTjR7MGqCFX+1tJm/wCi0/69521lW0o0=";
+@@ -70,7 +70,7 @@ in
    };
  
-   tomcat10 = common {
+   tomcat11 = common {
+-    version = "11.0.9";
+-    hash = "sha256-YsVio60p26PqBPWK4x6/yGXPISAzUWP88PwD1CbtOoc=";
++    version = "11.0.10";
++    hash = "sha256-6w4ybJed9iyiqq0igUalagYyP9Okroz8NP8NLeWKMNY=";
+   };
+ }
