@@ -1,32 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] nixfmt-classic: note current ticket for bounds issue
-Date: Mon, 22 Sep 2025 12:33:13 +0000
-Message-ID: <445213.patch.3712b50a4a5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] haskellPackages.pfile: note current ticket for bounds issue
+Date: Mon, 22 Sep 2025 12:33:14 +0000
+Message-ID: <445213.patch.e13fa666211f@nixpkgs.nixlore.dev>
 In-Reply-To: <445213@nixpkgs.nixlore.dev>
 References: <445213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/3712b50a4a5ae1178064d3ae2b3ac984ae2d82c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/e13fa666211f519b0aa6c087543316f945495182
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e1be481d1b97..e77a9dc10b77 100644
+index e77a9dc10b77..33920e2f810a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -671,7 +671,8 @@ with haskellLib;
-     postPatch = "sed -i s/home/tmp/ test/Spec.hs";
-   }) super.shell-conduit;
+@@ -690,8 +690,8 @@ with haskellLib;
+     hash = "sha256-feGEuALVJ0Zl8zJPIfgEFry9eH/MxA0Aw7zlDq0PC/s=";
+   }) super.algebraic-graphs;
  
--  # https://github.com/serokell/nixfmt/issues/130
-+  # No maintenance planned until eventual removal
-+  # https://github.com/NixOS/nixfmt/issues/340#issuecomment-3315920564
-   nixfmt = doJailbreak super.nixfmt;
+-  # Too strict bounds on hspec
+-  # https://github.com/illia-shkroba/pfile/issues/2
++  # Too strict bounds on filepath, hpsec, tasty, tasty-quickcheck, transformers
++  # https://github.com/illia-shkroba/pfile/issues/3
+   pfile = doJailbreak super.pfile;
  
-   # Too strict upper bounds on turtle and text
+   # Manually maintained
