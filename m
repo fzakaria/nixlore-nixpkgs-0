@@ -1,15 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm, nixos/sddm: drop qt5 variant
-Date: Mon, 22 Sep 2025 06:34:31 +0000
-Message-ID: <444954.merged.1758522871@nixpkgs.nixlore.dev>
-In-Reply-To: <444954@nixpkgs.nixlore.dev>
-References: <444954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.3.2 -> 18.4.0
+Date: Mon, 22 Sep 2025 06:35:20 +0000
+Message-ID: <444991.c3317178942@nixpkgs.nixlore.dev>
+In-Reply-To: <444991@nixpkgs.nixlore.dev>
+References: <444991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444954
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444991#issuecomment-3317178942
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4a417c07d553124377c4a92fc6d14c6bf747f3f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444991`
+Commit: `b695fba515f1f7daca8583f39ff297b4c8017eb6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gitaly
+- gitlab
+- gitlab-ee
+- gitlab-elasticsearch-indexer
+- gitlab-pages
+- gitlab-workhorse
