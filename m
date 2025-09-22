@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beauty-line-icon-theme: 0.0.4 -> 2.4
-Date: Mon, 22 Sep 2025 21:49:54 +0000
-Message-ID: <444643.merged.1758577794@nixpkgs.nixlore.dev>
-In-Reply-To: <444643@nixpkgs.nixlore.dev>
-References: <444643@nixpkgs.nixlore.dev>
+Subject: Re: `services.wyoming.piper.<name>.useCuda` uses unknown option `config.cudaSupport`
+Date: Mon, 22 Sep 2025 21:57:20 +0000
+Message-ID: <444597.c3321621145@nixpkgs.nixlore.dev>
+In-Reply-To: <444597@nixpkgs.nixlore.dev>
+References: <444597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444643
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444597#issuecomment-3321621145
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6626bbdcb8d158b4a4cbed5f9fe348d5a0cae5ee.
+Can you try https://github.com/NixOS/nixpkgs/pull/445344?
