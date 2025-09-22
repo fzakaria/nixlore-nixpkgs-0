@@ -1,55 +1,34 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc902Binary: let krank ignore informational issue ref
-Date: Mon, 22 Sep 2025 14:40:26 +0000
-Message-ID: <445239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc902Binary: let krank ignore informational issue ref
+Date: Mon, 22 Sep 2025 14:40:27 +0000
+Message-ID: <445239.patch.8384592a78ff@nixpkgs.nixlore.dev>
+In-Reply-To: <445239@nixpkgs.nixlore.dev>
+References: <445239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445239/commits/8384592a78ffd15b6e0832e15c0fd9c18c1527ae
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuild split out from #445108.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/compilers/ghc/subopt.bash | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445239
-base-commit: 0538dd63b869e9c8179c330558e32307653387ee
+diff --git a/pkgs/development/compilers/ghc/subopt.bash b/pkgs/development/compilers/ghc/subopt.bash
+index 1f3d3a3ebdcc..0f3817fdeab1 100644
+--- a/pkgs/development/compilers/ghc/subopt.bash
++++ b/pkgs/development/compilers/ghc/subopt.bash
+@@ -14,8 +14,9 @@
+ #
+ # No attempt is made to support custom LLVM optimization flags, or the
+ # undocumented flag to disable TBAA, or avoid
+-# <https://gitlab.haskell.org/ghc/ghc/-/issues/23870>, as these are not
+-# required to bootstrap GHC and at worst will produce an error message.
++# <https://gitlab.haskell.org/ghc/ghc/-/issues/23870> (krank:ignore-line),
++# as these are not required to bootstrap GHC and at worst will produce an
++# error message.
+ #
+ # It is called `subopt` to reflect the fact that it uses `opt(1)` as a
+ # subprocess, and the fact that the GHC build system situation
