@@ -1,17 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia: packages precompile even after build stage when using `withPackages`
-Date: Mon, 22 Sep 2025 23:48:40 +0000
-Message-ID: <445298.c3321917247@nixpkgs.nixlore.dev>
-In-Reply-To: <445298@nixpkgs.nixlore.dev>
-References: <445298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.5.11 -> 1.6.42
+Date: Mon, 22 Sep 2025 23:48:47 +0000
+Message-ID: <445315.c3321917732@nixpkgs.nixlore.dev>
+In-Reply-To: <445315@nixpkgs.nixlore.dev>
+References: <445315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445298#issuecomment-3321917247
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445315#issuecomment-3321917732
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Vortriz -- this tends to happen when Julia picks a different depot to precompile into from the one in the Nix store. Do you have a depot in `~/.julia`?
-
-Did this work for you properly before https://github.com/NixOS/nixpkgs/pull/433332? If so that would be a regression.
+Tested build on aarch64-darwin.
+Everything seems good on the macOS side.
+https://github.com/user-attachments/assets/ecc607fe-bf67-4a44-b0de-f6afb6d7200e
