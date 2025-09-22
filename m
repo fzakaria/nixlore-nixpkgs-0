@@ -1,23 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
-Date: Mon, 22 Sep 2025 16:23:12 +0000
-Message-ID: <444470.rc2369272609@nixpkgs.nixlore.dev>
-In-Reply-To: <444470.rc2369163407@nixpkgs.nixlore.dev>
-References: <444470@nixpkgs.nixlore.dev> <444470.rc2369163407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typr: init at 1.0.1.20
+Date: Mon, 22 Sep 2025 16:23:20 +0000
+Message-ID: <444295.rc2369273361@nixpkgs.nixlore.dev>
+In-Reply-To: <444295.patch.1981a619ae76@nixpkgs.nixlore.dev>
+References: <444295@nixpkgs.nixlore.dev> <444295.patch.1981a619ae76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#discussion_r2369272609
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444295#discussion_r2369273361
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-> @@ -223,3 +223,7 @@ in
->    }
->    .${majorVersion} or [ ]
->  )
+> diff --git a/pkgs/by-name/ty/typr/package.nix b/pkgs/by-name/ty/typr/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  rev = "ca2b1dd5d3796904cc83830d245ebe0978ed87c0";
+> +  version = "1.0.1.20";
+> +  pyproject = true;
 > +
-> +++ optional targetPlatform.isWindows [
+> +  src = fetchFromGitHub {
+> +    owner = "DriftingOtter";
+> +    repo = "Typr";
+> +    rev = "${rev}";
 
-It would be good to have this as a comment in the code, then. and maybe name the patch accordingly too. (e.g. `pre-libc-cxx-support.patch` or something)
+don't overthink this
+```suggestion
+  version = "1.0.1.20";
+  pyproject = true;
+
+  src = fetchFromGitHub {
+    owner = "DriftingOtter";
+    repo = "Typr";
+    rev = "ca2b1dd5d3796904cc83830d245ebe0978ed87c0";
+```
