@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] istat-menus: 7.10.2 -> 7.10.4, add myself as maintainer
-Date: Mon, 22 Sep 2025 04:17:12 +0000
-Message-ID: <445046.r3250534129@nixpkgs.nixlore.dev>
-In-Reply-To: <445046@nixpkgs.nixlore.dev>
-References: <445046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 0.6.0 -> 0.6.10
+Date: Mon, 22 Sep 2025 04:17:54 +0000
+Message-ID: <444784.c3316708092@nixpkgs.nixlore.dev>
+In-Reply-To: <444784@nixpkgs.nixlore.dev>
+References: <444784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445046#pullrequestreview-3250534129
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444784#issuecomment-3316708092
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+@sorairolake Thanks, that's a good idea. Do you want to open a new PR for it ?
