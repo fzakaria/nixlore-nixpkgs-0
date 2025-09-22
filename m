@@ -1,15 +1,31 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ee: 1.5.2 -> 1.5.2-unstable-2024-06-20, adopt
-Date: Mon, 22 Sep 2025 00:05:14 +0000
-Message-ID: <440169.c3316361883@nixpkgs.nixlore.dev>
-In-Reply-To: <440169@nixpkgs.nixlore.dev>
-References: <440169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irtt: init at 0.9.1
+Date: Mon, 22 Sep 2025 01:18:24 +0000
+Message-ID: <440150.rc2366494842@nixpkgs.nixlore.dev>
+In-Reply-To: <440150.patch.1e9b76630ab9@nixpkgs.nixlore.dev>
+References: <440150@nixpkgs.nixlore.dev> <440150.patch.1e9b76630ab9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440169#issuecomment-3316361883
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440150#discussion_r2366494842
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that previous version was unstable too, I just add suffix
+> diff --git a/pkgs/by-name/ir/irtt/package.nix b/pkgs/by-name/ir/irtt/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    owner = "heistp";
+> +    repo = "irtt";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-b0Od/KWV408PP/rPtqMr+lTyPXlxigLEU2/by6gjfxg=";
+> +  };
+> +
+> +  vendorHash = "sha256-Mxdvb1d44dag1/jKjSVAzqYBed/lylyamgwQwj9THl4=";
+> +
+
+```nix
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "version";
+  doInstallCheck = true;
+```
