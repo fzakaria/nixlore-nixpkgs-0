@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trimesh: 4.8.1 -> 4.8.2
-Date: Mon, 22 Sep 2025 22:15:41 +0000
-Message-ID: <444698.merged.1758579341@nixpkgs.nixlore.dev>
-In-Reply-To: <444698@nixpkgs.nixlore.dev>
-References: <444698@nixpkgs.nixlore.dev>
+Subject: Re: Remove Java 23
+Date: Mon, 22 Sep 2025 23:15:07 +0000
+Message-ID: <444846.c3321836339@nixpkgs.nixlore.dev>
+In-Reply-To: <444846@nixpkgs.nixlore.dev>
+References: <444846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444698
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444846#issuecomment-3321836339
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43fc34a11128bf63df1c0c1495c690423307aaa2.
+I do wonder if it would be better to downgrade it to the last LTS that works?
