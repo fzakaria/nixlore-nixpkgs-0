@@ -1,27 +1,17 @@
 From: "priyaananthasankar" <priyaananthasankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aks-mcp-server: init at v0.0.08
-Date: Sun, 21 Sep 2025 23:34:21 +0000
-Message-ID: <443662.rc2366442254@nixpkgs.nixlore.dev>
-In-Reply-To: <443662.rc2366426357@nixpkgs.nixlore.dev>
-References: <443662@nixpkgs.nixlore.dev> <443662.rc2366426357@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 00:31:54 +0000
+Message-ID: <443662.c3316395395@nixpkgs.nixlore.dev>
+In-Reply-To: <443662@nixpkgs.nixlore.dev>
+References: <443662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443662#discussion_r2366442254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443662#issuecomment-3316395395
 X-GitHub-Login: priyaananthasankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ak/aks-mcp-server/package.nix b/pkgs/by-name/ak/aks-mcp-server/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +buildGoModule (finalAttrs: {
-> +  pname = "aks-mcp-server";
-> +  version = "v0.0.8";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Azure";
-> +    repo = "aks-mcp";
-> +    rev = "a653c33a9847d9ed9e4b12623245f9f9746acea9";
+> Looking good. You need to add a commit before the commit that adds your package that adds yourself to the maintainer list. Also please squash all your commits.
 
-Done
+Done. I added myself into maintainer-list in this PR itself. is that ok?
