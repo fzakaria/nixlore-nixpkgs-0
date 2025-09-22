@@ -1,42 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "m-j-r" <m-j-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] gnomeExtensions.gsconnect: 62 -> 66
-Date: Mon, 22 Sep 2025 09:47:42 +0000
-Message-ID: <445181.patch.1f90656cac21@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] [Backport release-25.05] gnomeExtensions.gsconnect: 62 -> 66 (#442742)
+Date: Mon, 22 Sep 2025 09:47:43 +0000
+Message-ID: <445181.patch.d73955e5ce72@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/1f90656cac215393f711228c62ea0993fcd21913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/d73955e5ce72cc8d5ead5ce67d6fdfd56f62ceda
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GSConnect/gnome-shell-extension-gsconnect/compare/v62...v66
-(cherry picked from commit 4a2b05d457092be8ca48c198730544a6c674084c)
----
- pkgs/desktops/gnome/extensions/gsconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/extensions/gsconnect/default.nix b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
-index 98b9b11d0202..3dc94311f766 100644
---- a/pkgs/desktops/gnome/extensions/gsconnect/default.nix
-+++ b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell-extension-gsconnect";
--  version = "62";
-+  version = "66";
- 
-   outputs = [
-     "out"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GSConnect";
-     repo = "gnome-shell-extension-gsconnect";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-HFm04XC61AjkJSt4YBc4dO9v563w+LsYDSaZckPYE14=";
-+    hash = "sha256-QPvdSmt4aUkPvaOUonovrCxW4pxrgoopXGi3KSukVD8=";
-   };
- 
-   patches = [
+[nixlore: commit d73955e5ce72cc8d5ead5ce67d6fdfd56f62ceda is a merge and has no patch of its own.]
