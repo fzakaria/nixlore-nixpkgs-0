@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/75] idris-modules: lib.mapAttrsToList -> lib.attrValues
-Date: Mon, 22 Sep 2025 23:31:29 +0000
-Message-ID: <445357.patch.76cd3ea55f55@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/75] androidenv/tests: lib.mapAttrsToList -> lib.attrValues
+Date: Mon, 22 Sep 2025 23:31:30 +0000
+Message-ID: <445357.patch.be635886e3ae@nixpkgs.nixlore.dev>
 In-Reply-To: <445357@nixpkgs.nixlore.dev>
 References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/76cd3ea55f55c56cdf59464062405a91dd92810e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/be635886e3ae11e2213b93b58734404033e1c822
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/idris-modules/default.nix | 2 +-
+ pkgs/development/mobile/androidenv/test-suite.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/idris-modules/default.nix b/pkgs/development/idris-modules/default.nix
-index 7272318511d9..77001fc7c9a3 100644
---- a/pkgs/development/idris-modules/default.nix
-+++ b/pkgs/development/idris-modules/default.nix
-@@ -65,7 +65,7 @@ let
+diff --git a/pkgs/development/mobile/androidenv/test-suite.nix b/pkgs/development/mobile/androidenv/test-suite.nix
+index cc03d2fe3261..ad77963605f3 100644
+--- a/pkgs/development/mobile/androidenv/test-suite.nix
++++ b/pkgs/development/mobile/androidenv/test-suite.nix
+@@ -19,7 +19,7 @@ in
+ stdenv.mkDerivation {
+   name = "androidenv-test-suite";
+   version = lib.substring 0 8 (builtins.hashFile "sha256" ./repo.json);
+-  buildInputs = lib.mapAttrsToList (name: value: value) all-tests;
++  buildInputs = lib.attrValues all-tests;
  
-       # The set of libraries that comes with idris
- 
--      builtins = pkgs.lib.mapAttrsToList (name: value: value) builtins_;
-+      builtins = pkgs.lib.attrValues builtins_;
- 
-       # Libraries
- 
+   buildCommand = ''
+     touch $out
