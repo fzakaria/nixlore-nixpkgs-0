@@ -1,17 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 1.2.0 -> 1.3.2
-Date: Mon, 22 Sep 2025 19:18:23 +0000
-Message-ID: <445032.c3320969611@nixpkgs.nixlore.dev>
-In-Reply-To: <445032@nixpkgs.nixlore.dev>
-References: <445032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: allow unixd-tasks to read /etc/{passwd/group/shadow}
+Date: Mon, 22 Sep 2025 19:25:56 +0000
+Message-ID: <444710.merged.1758569156@nixpkgs.nixlore.dev>
+In-Reply-To: <444710@nixpkgs.nixlore.dev>
+References: <444710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445032#issuecomment-3320969611
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444710
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I tried to resist, but @britter nerd-swiped me. I found and fixed the issue and submitted a fix upstream:
-
-https://github.com/Stirling-Tools/Stirling-PDF/pull/4477
+Merged into master as 5b9188c03d604337dcc71a383273a2cba762e279.
