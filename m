@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: fix geph5-client-gui
-Date: Mon, 22 Sep 2025 21:24:48 +0000
-Message-ID: <442929.merged.1758576288@nixpkgs.nixlore.dev>
-In-Reply-To: <442929@nixpkgs.nixlore.dev>
-References: <442929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/chrony: do not require CAP_SYS_TIME when not controlling system clock
+Date: Mon, 22 Sep 2025 21:35:35 +0000
+Message-ID: <443011.r3255266551@nixpkgs.nixlore.dev>
+In-Reply-To: <443011@nixpkgs.nixlore.dev>
+References: <443011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442929
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443011#pullrequestreview-3255266551
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 718009c78b0c7e576bb9e28f54b55592208a5b1c.
+Approved.
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
