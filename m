@@ -1,32 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs-lib/pythonVars: add support for imports and lib.mkRaw
-Date: Mon, 22 Sep 2025 21:55:47 +0000
-Message-ID: <444053.c3321617987@nixpkgs.nixlore.dev>
-In-Reply-To: <444053@nixpkgs.nixlore.dev>
-References: <444053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinecone: 0.11.0-unstable-2023-08-10 -> 0.11.0-unstable-2025-03-04
+Date: Mon, 22 Sep 2025 21:56:50 +0000
+Message-ID: <443839.merged.1758578210@nixpkgs.nixlore.dev>
+In-Reply-To: <443839@nixpkgs.nixlore.dev>
+References: <443839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444053#issuecomment-3321617987
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443839
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 444053`
-Commit: `b7cdcad8952fe19ea7da103c5c9384bde380c122`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- tests.pkgs-lib
+Merged into master as 283bd88de4d31aac4d81b756243267f4530caa5b.
