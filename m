@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/36] nixos/foundationdb: use `types.port`
-Date: Mon, 22 Sep 2025 14:51:39 +0000
-Message-ID: <445243.patch.09d9af7b7361@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/36] nixos/websockify: use `types.port`
+Date: Mon, 22 Sep 2025 14:51:40 +0000
+Message-ID: <445243.patch.a1954d11063f@nixpkgs.nixlore.dev>
 In-Reply-To: <445243@nixpkgs.nixlore.dev>
 References: <445243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445243/commits/09d9af7b7361e3c75d99cfac66cf755300b3d19f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445243/commits/a1954d11063f6927d1aa46e54dd67a2c39b8c285
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/foundationdb.nix | 2 +-
+ nixos/modules/services/networking/websockify.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/databases/foundationdb.nix b/nixos/modules/services/databases/foundationdb.nix
-index 5cce94ac6d5e..c05bfc47bb77 100644
---- a/nixos/modules/services/databases/foundationdb.nix
-+++ b/nixos/modules/services/databases/foundationdb.nix
-@@ -94,7 +94,7 @@ in
+diff --git a/nixos/modules/services/networking/websockify.nix b/nixos/modules/services/networking/websockify.nix
+index c9219fc17d51..5e17e9bc7818 100644
+--- a/nixos/modules/services/networking/websockify.nix
++++ b/nixos/modules/services/networking/websockify.nix
+@@ -36,7 +36,7 @@ in
+       portMap = mkOption {
+         description = "Ports to map by default.";
+         default = { };
+-        type = types.attrsOf types.int;
++        type = types.attrsOf types.port;
+       };
      };
- 
-     listenPortStart = lib.mkOption {
--      type = lib.types.int;
-+      type = lib.types.port;
-       default = 4500;
-       description = ''
-         Starting port number for database listening sockets. Every FDB process binds to a
+   };
