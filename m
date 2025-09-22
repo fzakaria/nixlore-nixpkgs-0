@@ -1,29 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: new workflow for kernel changes
-Date: Mon, 22 Sep 2025 19:01:03 +0000
-Message-ID: <444973.rc2369907733@nixpkgs.nixlore.dev>
-In-Reply-To: <444973.patch.9f95c2ace2ba@nixpkgs.nixlore.dev>
-References: <444973@nixpkgs.nixlore.dev> <444973.patch.9f95c2ace2ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stirling-pdf: 1.2.0 -> 1.3.2
+Date: Mon, 22 Sep 2025 19:18:23 +0000
+Message-ID: <445032.c3320969611@nixpkgs.nixlore.dev>
+In-Reply-To: <445032@nixpkgs.nixlore.dev>
+References: <445032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444973#discussion_r2369907733
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445032#issuecomment-3320969611
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -495,6 +495,31 @@ In order to help the decision, CI automatically assigns [`rebuild` labels](https
-> [...]
->  
-> +Please note that changes to the Linux kernel are an exception to this rule. These PRs go to `batch-with-kernel-updates`,
-> +see [the next section for more context](#changes-rebuilding-all-tests).
-> +
-> +### Changes rebuilding all tests
-> +[test-driver-rebuild]: #changes-rebuilding-all-tests
-> +
-> +Changes causing a rebuild of all tests get a special [`10.rebuild-all-nixos-tests`](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A10.rebuild-nixos-tests) label.
+Well, I tried to resist, but @britter nerd-swiped me. I found and fixed the issue and submitted a fix upstream:
 
-```suggestion
-Changes causing a rebuild of all tests get a special [`10.rebuild-nixos-tests`](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A10.rebuild-nixos-tests) label.
-```
+https://github.com/Stirling-Tools/Stirling-PDF/pull/4477
