@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iwmenu: 0.2.0 -> 0.3.0
-Date: Mon, 22 Sep 2025 21:01:03 +0000
-Message-ID: <445332.patch.a21e620a2b8f@nixpkgs.nixlore.dev>
-In-Reply-To: <445332@nixpkgs.nixlore.dev>
-References: <445332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] game-devices-udev-rules: 0.24 -> 0.25
+Date: Mon, 22 Sep 2025 21:01:06 +0000
+Message-ID: <445331.c3321476123@nixpkgs.nixlore.dev>
+In-Reply-To: <445331@nixpkgs.nixlore.dev>
+References: <445331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445332/commits/a21e620a2b8f194ab1a9328eedcb0cdf944a5d35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445331#issuecomment-3321476123
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/iw/iwmenu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/iw/iwmenu/package.nix b/pkgs/by-name/iw/iwmenu/package.nix
-index 3af0857cf1c1..fffb931cb033 100644
---- a/pkgs/by-name/iw/iwmenu/package.nix
-+++ b/pkgs/by-name/iw/iwmenu/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "iwmenu";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "e-tho";
-     repo = "iwmenu";
-     tag = "v${version}";
--    hash = "sha256-F1w2Lp0/iXUHh0PXAZ/wD78C2uVtAcWlEKqBI5I/hnE=";
-+    hash = "sha256-Xge7olQxXrdLvtXrjOCEf4/maGmQa/OSQ38KqrOWvoY=";
-   };
- 
--  cargoHash = "sha256-NjA8n11pOytXsotEQurYxDHPhwXG5vpdlyscmVUIzfA=";
-+  cargoHash = "sha256-yi42BrdcAVEbkvPOyi4VxWO6F0x7vbjLZ/hLqWdeIn0=";
- 
-   meta = {
-     homepage = "https://github.com/e-tho/iwmenu";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445331`
+Commit: [`a446b38252a983944a47eb9b2c4c7671b51d9884`](https://github.com/NixOS/nixpkgs/commit/a446b38252a983944a47eb9b2c4c7671b51d9884) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a446b38252a983944a47eb9b2c4c7671b51d9884..pull/445331/head))
+Merge: [`b2634bb8cdcafdf44f314290b7fba7b8efeca385`](https://github.com/NixOS/nixpkgs/commit/b2634bb8cdcafdf44f314290b7fba7b8efeca385)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/17928263306
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- game-devices-udev-rules
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- game-devices-udev-rules
