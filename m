@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: Update Notarin
-Date: Mon, 22 Sep 2025 09:05:29 +0000
-Message-ID: <445171.merged.1758531929@nixpkgs.nixlore.dev>
-In-Reply-To: <445171@nixpkgs.nixlore.dev>
-References: <445171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tkinter: fix python 3.11 compatibility
+Date: Mon, 22 Sep 2025 09:06:07 +0000
+Message-ID: <445166.c3317708020@nixpkgs.nixlore.dev>
+In-Reply-To: <445166@nixpkgs.nixlore.dev>
+References: <445166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445171
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445166#issuecomment-3317708020
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 677c8c74b766610756fc09ce22fcab3994d5cf5b.
+Uh, this probably better targets staging, hu? :sweat_smile: Didn't expect that many packages depend on tkinter.
