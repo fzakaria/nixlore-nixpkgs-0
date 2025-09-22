@@ -1,28 +1,19 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cudaPackages: patch for issue #434096
-Date: Mon, 22 Sep 2025 07:28:05 +0000
-Message-ID: <442479.rc2366967962@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 07:45:29 +0000
+Message-ID: <442479.c3317397788@nixpkgs.nixlore.dev>
 In-Reply-To: <442479@nixpkgs.nixlore.dev>
 References: <442479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442479#discussion_r2366967962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442479#issuecomment-3317397788
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/setup-hook.sh b/pkgs/development/interpreters/python/setup-hook.sh
-> @@ -24,3 +24,9 @@ export PYTHONHASHSEED=0;
->  # Determinism. Whenever Python is included, it should not check user site-packages.
->  # This option is only relevant when the sandbox is disabled.
->  export PYTHONNOUSERSITE=1;
-> +
-> +# Prefer array flags via CMAKE_FLAGS_NL; fall back to legacy cmakeFlags.
-> +if [ "${cmakeFlagsArray+x}" = x ] && ((${#cmakeFlagsArray[@]})); then
-> +  export CMAKE_FLAGS_NL
-> +  CMAKE_FLAGS_NL="$(printf '%s\n' "${cmakeFlagsArray[@]}")"
+So how do we go about this?
 
-This`CMAKE_FLAGS_NL` is, I think, populated at hook loading time which might be before the cmake hook happens to load but surely before any hooks, including e.g. `preConfigureHooks`, "execute", which is also a synchronization issue of sorts.
+We still need to locate the piece of code that you say interprets `;` as a shell `;`, because that's indubitably a bug, and it seems local, and fixing it will already treat the symptom. The "list-valued `-D`s" already are safe-enough in `cmakeFlags`, as long as we don't `sh -c "... ${cmakeFlags}"`
 
-You could of course balance this by also moving this line to `preConfigureHooks`, but you see how that's still substantial work that's not solving the root cause, and despite this cost it'd still be fragile and risk executing in the wrong order
+Then, each of those monkey-patched `setup.py` scripts is also bogus, because it either only reads the environment-exported `cmakeFlags`, or the JSON-exported `cmakeFlags`, but never the dynamically populated bash list. Devising a local solution for this would also help with the future (ongoing? let's pretend and call it "ongoing") migration to `__structuredAttrs`. Without changing much, and without touching the python or cmake hooks that are deep in the bootstrap chain, you could `makeSetupHook ...` anew, and prepare a bash function that would move things from `cmakeFlagsArray` to somewhere an external process can read (the environment, or the JSON). Each time you add a word or a line to the environment, you'd also remove it from the bash list, to ensure there's no duplication. Then we can have those specific setup-py-monkey-patching packages import your hook, and run the helper function sometime before the configuration phase. That's all still stateful and somewhat ugly, but hopefully a step towards untying our hands.
