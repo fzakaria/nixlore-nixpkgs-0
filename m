@@ -1,47 +1,48 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/75] lib/strings-with-deps: lib.listToAttrs -> { }
-Date: Mon, 22 Sep 2025 23:31:50 +0000
-Message-ID: <445357.patch.7b28ac18911e@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/75] nixos/users-groups: lib.listToAttrs -> { }
+Date: Mon, 22 Sep 2025 23:31:51 +0000
+Message-ID: <445357.patch.405757904878@nixpkgs.nixlore.dev>
 In-Reply-To: <445357@nixpkgs.nixlore.dev>
 References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/7b28ac18911e17c4e64231506a03cae6a4f2e14d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/405757904878adc59c47b3e632307563702bb0fc
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/strings-with-deps.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ nixos/modules/config/users-groups.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/lib/strings-with-deps.nix b/lib/strings-with-deps.nix
-index 6322cad11995..883f4c8e4dab 100644
---- a/lib/strings-with-deps.nix
-+++ b/lib/strings-with-deps.nix
-@@ -46,7 +46,6 @@ let
-     concatStringsSep
-     head
-     isAttrs
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index 59f1b44483df..b70dd8ebd9ed 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -25,7 +25,6 @@ let
+     hasAttr
+     id
+     length
 -    listToAttrs
-     tail
-     ;
- in
-@@ -152,15 +151,7 @@ rec {
-           else if done ? ${entry} then
-             f done (tail todo)
-           else
--            f (
--              done
--              // listToAttrs [
--                {
--                  name = entry;
--                  value = 1;
--                }
--              ]
--            ) ([ predefined.${entry} ] ++ tail todo);
-+            f (done // { ${entry} = 1; }) ([ predefined.${entry} ] ++ tail todo);
-     in
-     (f { } arg).result;
- 
+     literalExpression
+     mapAttrs'
+     mapAttrsToList
+@@ -584,14 +583,9 @@ let
+         let
+           id = toString (getAttr idAttr (getAttr name set));
+           exists = hasAttr id acc;
+-          newAcc =
+-            acc
+-            // (listToAttrs [
+-              {
+-                name = id;
+-                value = true;
+-              }
+-            ]);
++          newAcc = acc // {
++            ${id} = true;
++          };
+         in
+         if dup then
+           args
