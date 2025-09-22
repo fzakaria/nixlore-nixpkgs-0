@@ -1,27 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] treewide: Fix passthru.updateScripts of NGI-maintained derivations
-Date: Mon, 22 Sep 2025 12:22:14 +0000
-Message-ID: <444745.rc2368066740@nixpkgs.nixlore.dev>
-In-Reply-To: <444745.rc2367989490@nixpkgs.nixlore.dev>
-References: <444745@nixpkgs.nixlore.dev> <444745.rc2367989490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages: stackage LTS 24.10 -> LTS 24.11
+Date: Mon, 22 Sep 2025 12:27:43 +0000
+Message-ID: <445051.r3252418624@nixpkgs.nixlore.dev>
+In-Reply-To: <445051@nixpkgs.nixlore.dev>
+References: <445051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444745#discussion_r2368066740
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445051#pullrequestreview-3252418624
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autobase/package.nix b/pkgs/by-name/au/autobase/package.nix
-> @@ -27,7 +33,60 @@ buildNpmPackage (finalAttrs: {
-> [...]
-> +      name = "update-autobase-lockfile-npmDepsHash";
-> +      runtimeInputs = [
-> +        nix
-> +        nodejs
-> +        prefetch-npm-deps
-> +        sd
-> +      ];
-> +      text = ''
+Approved.
 
-You mean a file? Sure, can do.
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
