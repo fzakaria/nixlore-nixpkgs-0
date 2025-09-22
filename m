@@ -1,15 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: use correct output on Darwin
-Date: Mon, 22 Sep 2025 12:39:59 +0000
-Message-ID: <445097.c3318768012@nixpkgs.nixlore.dev>
-In-Reply-To: <445097@nixpkgs.nixlore.dev>
-References: <445097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cryptonite: let krank ignore issue reference in patch
+Date: Mon, 22 Sep 2025 12:44:03 +0000
+Message-ID: <445111.r3252519681@nixpkgs.nixlore.dev>
+In-Reply-To: <445111@nixpkgs.nixlore.dev>
+References: <445111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445097#issuecomment-3318768012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445111#pullrequestreview-3252519681
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In principle yes, but I don't understand why it causes cabal2nix to fail, but *not* cabal2nix-unstable. That worries me a bit.
+Approved.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
