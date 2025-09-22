@@ -1,15 +1,32 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgs-lib/pythonVars: add support for imports and lib.mkRaw
-Date: Mon, 22 Sep 2025 21:55:15 +0000
-Message-ID: <444053.r3255304259@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 21:55:47 +0000
+Message-ID: <444053.c3321617987@nixpkgs.nixlore.dev>
 In-Reply-To: <444053@nixpkgs.nixlore.dev>
 References: <444053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444053#pullrequestreview-3255304259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444053#issuecomment-3321617987
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-code and comments wise everything LGTM.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444053`
+Commit: `b7cdcad8952fe19ea7da103c5c9384bde380c122`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- tests.pkgs-lib
