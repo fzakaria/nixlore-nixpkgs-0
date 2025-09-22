@@ -1,15 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-15 -> GE-Proton10-16
-Date: Mon, 22 Sep 2025 10:29:26 +0000
-Message-ID: <445088.merged.1758536966@nixpkgs.nixlore.dev>
-In-Reply-To: <445088@nixpkgs.nixlore.dev>
-References: <445088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-15 -> GE-Proton10-16
+Date: Mon, 22 Sep 2025 10:30:07 +0000
+Message-ID: <445189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445088
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445189
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc106e06bf20e6a0fbaf70348e64ae264c9dbe51.
+Bot-based backport to `release-25.05`, triggered by a label in #445088.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445189
+base-commit: 033cc13ab4c1a60b3527b242755aa625001ff1f9
