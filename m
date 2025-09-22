@@ -1,39 +1,77 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python313Packages.ge25519: 1.5.1 -> 2.0.0
-Date: Mon, 22 Sep 2025 09:57:03 +0000
-Message-ID: <445183.patch.e69666e24a9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python313Packages.bitlist: 1.2.0 -> 2.0.0
+Date: Mon, 22 Sep 2025 09:57:04 +0000
+Message-ID: <445183.patch.33fde3aa45bb@nixpkgs.nixlore.dev>
 In-Reply-To: <445183@nixpkgs.nixlore.dev>
 References: <445183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445183/commits/e69666e24a9b61bedad7c637f2eba4a3ebca7a31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445183/commits/33fde3aa45bb5839adf8fc6fb671de36d73ab652
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ge25519/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bitlist/default.nix        | 23 +++++++------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ge25519/default.nix b/pkgs/development/python-modules/ge25519/default.nix
-index d8bf085d7142..695dbe7235dd 100644
---- a/pkgs/development/python-modules/ge25519/default.nix
-+++ b/pkgs/development/python-modules/ge25519/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/bitlist/default.nix b/pkgs/development/python-modules/bitlist/default.nix
+index 0744302e4af5..c4c715c4a959 100644
+--- a/pkgs/development/python-modules/bitlist/default.nix
++++ b/pkgs/development/python-modules/bitlist/default.nix
+@@ -2,38 +2,31 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  setuptools,
+-  wheel,
+   parts,
+-  pytestCheckHook,
+   pytest-cov-stub,
+-  pythonOlder,
++  pytestCheckHook,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "ge25519";
--  version = "1.5.1";
+   pname = "bitlist";
+-  version = "1.2.0";
 +  version = "2.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-VKDPiSdufWwrNcZSRTByFU4YGoJrm48TDm1nt4VyclA=";
-+    hash = "sha256-eqduw1nMHMiMIvhzXA1Zg2foqQscQwFLhgm9aJYvmuo=";
+-    hash = "sha256-+/rBno+OH7yEiN4K9VC6BCEPuOv8nNp0hU+fWegjqPw=";
++    hash = "sha256-mbXSvIUYsnZy/pmZLFXa1bqrwK+JZ2eySuDRCVAs1zk=";
    };
  
-   build-system = [ setuptools ];
+-  build-system = [
+-    setuptools
+-    wheel
+-  ];
+-
+   pythonRelaxDeps = [ "parts" ];
+ 
++  build-system = [ setuptools ];
++
+   dependencies = [ parts ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+     pytest-cov-stub
++    pytestCheckHook
+   ];
+ 
+   pythonImportsCheck = [ "bitlist" ];
+@@ -41,7 +34,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library for working with little-endian list representation of bit strings";
+     homepage = "https://github.com/lapets/bitlist";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }
