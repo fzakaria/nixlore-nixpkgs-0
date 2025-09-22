@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-instrumentation: 0.4.0 -> 0.4.1
-Date: Mon, 22 Sep 2025 05:41:12 +0000
-Message-ID: <445147.patch.fc27751026a6@nixpkgs.nixlore.dev>
-In-Reply-To: <445147@nixpkgs.nixlore.dev>
-References: <445147@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_openseachest_24.08.1_=E2=86=92_25.05.2?=
+Date: Mon, 22 Sep 2025 05:58:30 +0000
+Message-ID: <445148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445147/commits/fc27751026a6d62f87ce8563f40866aadf18a669
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445148
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-instrumentation/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Package name
 
-diff --git a/pkgs/development/python-modules/llama-index-instrumentation/default.nix b/pkgs/development/python-modules/llama-index-instrumentation/default.nix
-index 40774b99d19f..acc9cdebf04f 100644
---- a/pkgs/development/python-modules/llama-index-instrumentation/default.nix
-+++ b/pkgs/development/python-modules/llama-index-instrumentation/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-instrumentation";
--  version = "0.4.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_instrumentation";
-     inherit version;
--    hash = "sha256-847MHwK2wferhCY7qmRn+sn4ZTjA7iVUKFPeRieKvqc=";
-+    hash = "sha256-p50N0rq6NPBf9DVNY6mbISMiY1uK+mzJbtAKfhHr/cM=";
-   };
- 
-   pythonRelaxDeps = [ "pydantic" ];
+openseachest
+
+### Version in unstable
+
+25.05.2
+
+### Version in stable
+
+24.08.1
+
+### Reasoning for backport
+
+_No response_
+
+### Notify maintainers
+
+@justinas
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/445148
