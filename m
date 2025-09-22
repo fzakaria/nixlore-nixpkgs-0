@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] precious: 0.9.0 -> 0.10.0
-Date: Mon, 22 Sep 2025 23:36:56 +0000
-Message-ID: <445358.patch.307436361e41@nixpkgs.nixlore.dev>
-In-Reply-To: <445358@nixpkgs.nixlore.dev>
-References: <445358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.5.11 -> 1.6.42
+Date: Mon, 22 Sep 2025 23:40:23 +0000
+Message-ID: <445315.c3321902509@nixpkgs.nixlore.dev>
+In-Reply-To: <445315@nixpkgs.nixlore.dev>
+References: <445315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445358/commits/307436361e416507cf9a3657636d04e59128bb27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445315#issuecomment-3321902509
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/precious/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I'm not quite familiar with things needs to be done here. Is there any extra effort I need to check before submit this pull request?
 
-diff --git a/pkgs/by-name/pr/precious/package.nix b/pkgs/by-name/pr/precious/package.nix
-index 4eb78dea8bf0..b59055913bbe 100644
---- a/pkgs/by-name/pr/precious/package.nix
-+++ b/pkgs/by-name/pr/precious/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "precious";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "houseabsolute";
-     repo = "precious";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-moJk8bwMlYtfo+Iq/OcjJkQJQiirZ6oKSoATpW3KcQI=";
-+    hash = "sha256-bHrn78wzdkxV92Lp3MzNUpSvMTyc8l3tw+z5NBxJPoA=";
-   };
- 
--  cargoHash = "sha256-nvHP5/njvkXcI3QtFU4CijXaX5l4DabMMVzvktvFNvA=";
-+  cargoHash = "sha256-OA1C98C0BHEVl056UCL5alT292djuBDGFjZn2HAytEQ=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+It is generally recommended to check by building it after an update. I believe it is also buildable by a gh bot command but I'm not sure how. 
+
+For now, I'll check if this runs on aarch64-darwin. This commit seems good to me.
