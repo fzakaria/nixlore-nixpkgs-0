@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datafusion: 48.0.0 -> 49.0.0
-Date: Mon, 22 Sep 2025 20:49:53 +0000
-Message-ID: <445068.merged.1758574193@nixpkgs.nixlore.dev>
-In-Reply-To: <445068@nixpkgs.nixlore.dev>
-References: <445068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.13 -> 2.0.14
+Date: Mon, 22 Sep 2025 20:53:08 +0000
+Message-ID: <445330.c3321454400@nixpkgs.nixlore.dev>
+In-Reply-To: <445330@nixpkgs.nixlore.dev>
+References: <445330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445068
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445330#issuecomment-3321454400
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6d44bae48cb3a5c9bc6fa07fb5add5102456ec5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445330`
+Commit: `4c24f90950ba35beb94bb658b4c2a768168b23b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bloop
