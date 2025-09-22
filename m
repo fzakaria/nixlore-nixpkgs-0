@@ -1,15 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/murmur: Use lib.types.path where possible
-Date: Mon, 22 Sep 2025 18:06:13 +0000
-Message-ID: <445293.c3320585304@nixpkgs.nixlore.dev>
-In-Reply-To: <445293@nixpkgs.nixlore.dev>
-References: <445293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cc-wrapper: make availability warnings into errors
+Date: Mon, 22 Sep 2025 18:06:33 +0000
+Message-ID: <445119.c3320587033@nixpkgs.nixlore.dev>
+In-Reply-To: <445119@nixpkgs.nixlore.dev>
+References: <445119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445293#issuecomment-3320585304
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445119#issuecomment-3320587033
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test mumble
+> This is also a trial run for possibly using only the newest SDK on Darwin.
+
+Exciting.
