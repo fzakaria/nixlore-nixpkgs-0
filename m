@@ -1,37 +1,19 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "JakeHillion" <JakeHillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskell.packages.ghc902Binary.inline-c-cpp: remove broken/obsolete override
-Date: Mon, 22 Sep 2025 14:36:37 +0000
-Message-ID: <445237.patch.adbc3f1031f5@nixpkgs.nixlore.dev>
-In-Reply-To: <445237@nixpkgs.nixlore.dev>
-References: <445237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/scx-loader: init scx-loader at 1.0.16
+Date: Mon, 22 Sep 2025 14:37:12 +0000
+Message-ID: <445224.c3319454261@nixpkgs.nixlore.dev>
+In-Reply-To: <445224@nixpkgs.nixlore.dev>
+References: <445224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445237/commits/adbc3f1031f59b41a6ded0f0cd63354d741be001
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445224#issuecomment-3319454261
+X-GitHub-Login: JakeHillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This depends on a GHC patch which the only remaining GHC 9.0.*,
-ghc902Binary, doesn't have, being a bindist and all.
----
- .../development/haskell-modules/configuration-ghc-9.0.x.nix | 6 ------
- 1 file changed, 6 deletions(-)
+The choice in some downstreams is to stop packaging C schedulers, and I think this is reasonable. They're toy examples, not really useful, and anyone who wants to play with them is probably building from source anyway.
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 1a967110b3be..338f661232eb 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -153,12 +153,6 @@ self: super: {
-   # Tests require nothunks < 0.3 (conflicting with Stackage) for GHC < 9.8
-   aeson = dontCheck super.aeson;
- 
--  # We use a GHC patch to support the fix for https://github.com/fpco/inline-c/issues/127
--  # which means that the upstream cabal file isn't allowed to add the flag.
--  inline-c-cpp =
--    (if isDarwin then appendConfigureFlags [ "--ghc-option=-fcompact-unwind" ] else x: x)
--      super.inline-c-cpp;
--
-   # 2022-05-31: weeder 2.4.* requires GHC 9.2
-   weeder = doDistribute self.weeder_2_3_1;
-   # Unnecessarily strict upper bound on lens
+R.e. scx_loader, I'm partially in the loop here, but why doesn't it support C schedulers? Doesn't it simply run a configured binary?
+
+I do agree that the basic systemd service we have now that's configured declaratively is fine for me, but some desktop users enjoy switching scheduler dynamically a lot and doing that without privilege could be useful (if a bit scary).
