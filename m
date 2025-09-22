@@ -1,34 +1,35 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] haskell.compiler.ghc902Binary: let krank ignore informational issue ref
-Date: Mon, 22 Sep 2025 12:32:56 +0000
-Message-ID: <445213.patch.344c3ca02b8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] haskell.packages.ghc902Binary.reflection: make krank ignore closed issues
+Date: Mon, 22 Sep 2025 12:32:57 +0000
+Message-ID: <445213.patch.a11b0c435e62@nixpkgs.nixlore.dev>
 In-Reply-To: <445213@nixpkgs.nixlore.dev>
 References: <445213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/344c3ca02b8bf4a778fa784aa8c22fd2df55eb29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/a11b0c435e62a194f88f96224eaf230c2e2385bb
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This workaround is for a GHC bug that has never gotten addressed in GHC 9.0.*.
 ---
- pkgs/development/compilers/ghc/subopt.bash | 5 +++--
+ pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/subopt.bash b/pkgs/development/compilers/ghc/subopt.bash
-index 1f3d3a3ebdcc..0f3817fdeab1 100644
---- a/pkgs/development/compilers/ghc/subopt.bash
-+++ b/pkgs/development/compilers/ghc/subopt.bash
-@@ -14,8 +14,9 @@
- #
- # No attempt is made to support custom LLVM optimization flags, or the
- # undocumented flag to disable TBAA, or avoid
--# <https://gitlab.haskell.org/ghc/ghc/-/issues/23870>, as these are not
--# required to bootstrap GHC and at worst will produce an error message.
-+# <https://gitlab.haskell.org/ghc/ghc/-/issues/23870> (krank:ignore-line),
-+# as these are not required to bootstrap GHC and at worst will produce an
-+# error message.
- #
- # It is called `subopt` to reflect the fact that it uses `opt(1)` as a
- # subprocess, and the fact that the GHC build system situation
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index a204f4d41fb3..96f528c83b69 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -135,8 +135,9 @@ self: super: {
+   ghc-lib = doDistribute self.ghc-lib_9_2_8_20230729;
+ 
+   # Test suite sometimes segfaults with GHC 9.0.1 and 9.0.2
+-  # https://github.com/ekmett/reflection/issues/51
+-  # https://gitlab.haskell.org/ghc/ghc/-/issues/21141
++  # due to a GHC bug that has been fixed for GHC >= 9.2.2
++  # https://github.com/ekmett/reflection/issues/51    krank:ignore-line
++  # https://gitlab.haskell.org/ghc/ghc/-/issues/21141 krank:ignore-line
+   reflection = dontCheck super.reflection;
+ 
+   # Disable tests pending resolution of
