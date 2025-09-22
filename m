@@ -1,27 +1,29 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 1.2.0 -> 1.3.2
-Date: Mon, 22 Sep 2025 08:59:38 +0000
-Message-ID: <445032.c3317681784@nixpkgs.nixlore.dev>
-In-Reply-To: <445032@nixpkgs.nixlore.dev>
-References: <445032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libxml2: 2.14.6 -> 2.15.0
+Date: Mon, 22 Sep 2025 09:10:56 +0000
+Message-ID: <444599.c3317725718@nixpkgs.nixlore.dev>
+In-Reply-To: <444599@nixpkgs.nixlore.dev>
+References: <444599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445032#issuecomment-3317681784
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444599#issuecomment-3317725718
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Things tested:
+- `libxml2`
+- `libxslt`
+- `python3Packages.lxml`
+- `xmlsec`
+- `librsvg`
+- `perlPackages.XMLLibXML` (includes some other perl xml deps)
+- `xmlstarlet`
+- `dvdauthor`
+- `python3Packages.beautifulsoup4`
+- `ldc`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is basically all of the things that complained in the `libxml2` 2.13 -> 2.14 transition. I am reasonably confident this is not going to explode completely, even if merged now.
 
-Command: `nixpkgs-review pr 445032`
-Commit: `2c960a66d9cc3f2831b24c1e37a0be778ae8acaa`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stirling-pdf
+However, `librsvg` having a failing test because of the maximum element count is still concerning. I'll need to verify this is not a security-critical regression in `libxml2`. After that, this *should* be fine to merge.
