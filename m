@@ -1,30 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] beetsPackages.filetote: mark as broken
-Date: Mon, 22 Sep 2025 11:58:13 +0000
-Message-ID: <445208.patch.5a6538d6ff5f@nixpkgs.nixlore.dev>
-In-Reply-To: <445208@nixpkgs.nixlore.dev>
-References: <445208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 31.6.1 to 31.6.2
+Date: Mon, 22 Sep 2025 12:00:01 +0000
+Message-ID: <445196.merged.1758542401@nixpkgs.nixlore.dev>
+In-Reply-To: <445196@nixpkgs.nixlore.dev>
+References: <445196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445208/commits/5a6538d6ff5f6338ec22442cf38c1d85f218d7fa
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445196
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/beets/plugins/filetote.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/tools/audio/beets/plugins/filetote.nix b/pkgs/tools/audio/beets/plugins/filetote.nix
-index fdda27b7bc87..d397658bd8da 100644
---- a/pkgs/tools/audio/beets/plugins/filetote.nix
-+++ b/pkgs/tools/audio/beets/plugins/filetote.nix
-@@ -84,5 +84,7 @@ python3Packages.buildPythonApplication rec {
-     maintainers = with maintainers; [ dansbandit ];
-     license = licenses.mit;
-     inherit (beets.meta) platforms;
-+    # https://github.com/gtronset/beets-filetote/issues/211
-+    broken = true;
-   };
- }
+Merged into master as e5407b55bdfe2c554c6bf0bcd092a970056e6064.
