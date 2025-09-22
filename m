@@ -1,27 +1,20 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] go: build PIE by default
-Date: Mon, 22 Sep 2025 16:59:27 +0000
-Message-ID: <442965.rc2369440468@nixpkgs.nixlore.dev>
-In-Reply-To: <442965.rc2367420560@nixpkgs.nixlore.dev>
-References: <442965@nixpkgs.nixlore.dev> <442965.rc2367420560@nixpkgs.nixlore.dev>
+Subject: Re: kde-plasma-6.4.5: crash
+Date: Mon, 22 Sep 2025 18:40:26 +0000
+Message-ID: <442630.c3320767346@nixpkgs.nixlore.dev>
+In-Reply-To: <442630@nixpkgs.nixlore.dev>
+References: <442630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442965#discussion_r2369440468
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442630#issuecomment-3320767346
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
-> @@ -104,13 +111,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
->      ${lib.optionalString isCross ''
->        # Independent from host/target, CC should produce code for the building system.
->        # We only set it when cross-compiling.
->        export CC=${buildPackages.stdenv.cc}/bin/cc
-> +      # Prefer external linker for cross, teaching go's internal linker to do cross right is hard
-> +      # This flag is baked into the compiler and not just for bootstrap
-> +      export GO_EXTLINK_ENABLED=1
+> One of my systems (on `nixos-unstable`) is affected and I'm currently trying out the following workaround – will update here if it's not fully effective, but it seems to be for now:
+> 
+> * Disabled Media Player applet in each System Tray widget (this system has multiple displays and I have a System Tray on each because reasons).
+> * Disabled media controls on the lock screen.
 
-Should be fixed now, I was able to `nix build .#pkgsCross.ppc64-elfv1.{buildPackages.go,clickhouse-backup}`, as well as the previous testcases.
+This also solved the issue for me temporarily. Thanks for the workaround!
