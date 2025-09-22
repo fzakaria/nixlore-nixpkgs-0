@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/75] jupyter: lib.any -> lib.elem
-Date: Mon, 22 Sep 2025 23:31:10 +0000
-Message-ID: <445357.patch.36f016435d7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/75] zynaddsubfx: lib.any -> lib.elem
+Date: Mon, 22 Sep 2025 23:31:11 +0000
+Message-ID: <445357.patch.2db267f5107f@nixpkgs.nixlore.dev>
 In-Reply-To: <445357@nixpkgs.nixlore.dev>
 References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/36f016435d7e78604fb33578e22c217c396151b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/2db267f5107f30733a3d7de9d5572738a230324a
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jupyter/kernel.nix | 2 +-
+ pkgs/applications/audio/zynaddsubfx/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/jupyter/kernel.nix b/pkgs/applications/editors/jupyter/kernel.nix
-index 4496b943997b..2a72d84c47f7 100644
---- a/pkgs/applications/editors/jupyter/kernel.nix
-+++ b/pkgs/applications/editors/jupyter/kernel.nix
-@@ -62,7 +62,7 @@ in
-                 "logo64"
-                 "extraPaths"
-               ];
--              kernel = lib.filterAttrs (n: v: (lib.any (x: x == n) allowedKernelKeys)) unfilteredKernel;
-+              kernel = lib.filterAttrs (n: v: (lib.elem n allowedKernelKeys)) unfilteredKernel;
-               config = builtins.toJSON (
-                 kernel
-                 // {
+diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
+index fafaee34b67a..a63f7bb0bdf9 100644
+--- a/pkgs/applications/audio/zynaddsubfx/default.nix
++++ b/pkgs/applications/audio/zynaddsubfx/default.nix
+@@ -48,7 +48,7 @@
+   ctestCheckHook,
+ }:
+ 
+-assert builtins.any (g: guiModule == g) [
++assert builtins.elem guiModule [
+   "fltk"
+   "ntk"
+   "zest"
