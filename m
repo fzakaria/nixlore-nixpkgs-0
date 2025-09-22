@@ -1,30 +1,36 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-ci-linter: init at 2.4.0
+Subject: [PATCH 2/3] haskell.packages.ghc902Binary.retry: drop obsolete override
 Date: Mon, 22 Sep 2025 14:36:36 +0000
-Message-ID: <445230.rc2368748681@nixpkgs.nixlore.dev>
-In-Reply-To: <445230.patch.664b29a0eea1@nixpkgs.nixlore.dev>
-References: <445230@nixpkgs.nixlore.dev> <445230.patch.664b29a0eea1@nixpkgs.nixlore.dev>
+Message-ID: <445237.patch.0dd3b7b53696@nixpkgs.nixlore.dev>
+In-Reply-To: <445237@nixpkgs.nixlore.dev>
+References: <445237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445230#discussion_r2368748681
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445237/commits/0dd3b7b53696b7001f32404e48894f08139d071f
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab-ci-linter/package.nix b/pkgs/by-name/gi/gitlab-ci-linter/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  CGO_ENABLED = 0;
-> +
-> +  meta = {
-> +    description = "gitlab-ci lint tool for validating .gitlab-ci.yml using Gitlab API. Can be used as git pre-commit hook. Can be used with custom Gitlab instance.";
-> +    homepage = "https://gitlab.com/orobardet/gitlab-ci-linter";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ caniko ];
-> +    mainProgram = pname;
+The issues has been resolved in >= 0.9. Note that it's not possible to
+test this at the moment since retry (indirectly) depends on
+TemplateHaskell which doesn't work with our bindists.
+---
+ pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-reusing pname is an antipattern tho, spell the executables and paths explicitly
-```suggestion
-    mainProgram = "gitlab-ci-linter";
-```
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index 96f528c83b69..1a967110b3be 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -140,10 +140,6 @@ self: super: {
+   # https://gitlab.haskell.org/ghc/ghc/-/issues/21141 krank:ignore-line
+   reflection = dontCheck super.reflection;
+ 
+-  # Disable tests pending resolution of
+-  # https://github.com/Soostone/retry/issues/71
+-  retry = dontCheck super.retry;
+-
+   ghc-api-compat = unmarkBroken super.ghc-api-compat;
+ 
+   # 2021-09-18: cabal2nix does not detect the need for ghc-api-compat.
