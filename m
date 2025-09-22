@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armadillo: 15.0.2 -> 15.0.3
-Date: Mon, 22 Sep 2025 15:40:10 +0000
-Message-ID: <445255.patch.fd8e1075ee78@nixpkgs.nixlore.dev>
-In-Reply-To: <445255@nixpkgs.nixlore.dev>
-References: <445255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-arch-lint: init at 1.13.0
+Date: Mon, 22 Sep 2025 15:47:31 +0000
+Message-ID: <445236.rc2369105919@nixpkgs.nixlore.dev>
+In-Reply-To: <445236.patch.37676209d136@nixpkgs.nixlore.dev>
+References: <445236@nixpkgs.nixlore.dev> <445236.patch.37676209d136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445255/commits/fd8e1075ee78033e44abf3ab00d8b858a68aa0c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445236#discussion_r2369105919
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/armadillo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/go/go-arch-lint/package.nix b/pkgs/by-name/go/go-arch-lint/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +      installShellCompletion --cmd go-arch-lint \
+> +        --bash <(${goarchlintBin}/bin/go-arch-lint completion bash) \
+> +        --fish <(${goarchlintBin}/bin/go-arch-lint completion fish) \
+> +        --zsh <(${goarchlintBin}/bin/go-arch-lint completion zsh)
+> +    '';
+> +
+> +  meta = {
+> +    description = "GoLang architecture linter (checker) tool. Will check all project import path and compare with arch rules defined in yml file.";
 
-diff --git a/pkgs/by-name/ar/armadillo/package.nix b/pkgs/by-name/ar/armadillo/package.nix
-index 559a00a907ac..f81a7db70d85 100644
---- a/pkgs/by-name/ar/armadillo/package.nix
-+++ b/pkgs/by-name/ar/armadillo/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "armadillo";
--  version = "15.0.2";
-+  version = "15.0.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
--    hash = "sha256-mQq0zLfv8bbXBAnpqn+kEZh3rF9dELohnphGCrPk1us=";
-+    hash = "sha256-n1XsEPCpH7ZHmrTtKzelJEWu6RdwaiONFwtSIMAi/kM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```suggestion
+    description = "GoLang architecture linter (checker) tool. Will check all project import path and compare with arch rules defined in yml file";
+```
