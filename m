@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.math-functions: drop obsolete workaround on darwin
-Date: Mon, 22 Sep 2025 11:21:47 +0000
-Message-ID: <445099.closed.1758540107@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 11:21:49 +0000
+Message-ID: <445099.reopened.1758540109@nixpkgs.nixlore.dev>
 In-Reply-To: <445099@nixpkgs.nixlore.dev>
 References: <445099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
