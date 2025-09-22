@@ -1,49 +1,40 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/36] nixos/nfsd: use `types.port`
-Date: Mon, 22 Sep 2025 14:51:55 +0000
-Message-ID: <445243.patch.ceb57eba5a7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/36] nixos/3proxy: use `types.port`
+Date: Mon, 22 Sep 2025 14:51:56 +0000
+Message-ID: <445243.patch.0d2a07b795d5@nixpkgs.nixlore.dev>
 In-Reply-To: <445243@nixpkgs.nixlore.dev>
 References: <445243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445243/commits/ceb57eba5a7af5f800c5d0a519dd04ee4dab0501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445243/commits/0d2a07b795d5e266059880ebe7f6fa7cd4f6cb2d
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/network-filesystems/nfsd.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/3proxy.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/network-filesystems/nfsd.nix b/nixos/modules/services/network-filesystems/nfsd.nix
-index 8729945fc3fd..9d3c3f9e4188 100644
---- a/nixos/modules/services/network-filesystems/nfsd.nix
-+++ b/nixos/modules/services/network-filesystems/nfsd.nix
-@@ -81,7 +81,7 @@ in
-         };
- 
-         mountdPort = lib.mkOption {
--          type = lib.types.nullOr lib.types.int;
-+          type = lib.types.nullOr lib.types.port;
-           default = null;
-           example = 4002;
-           description = ''
-@@ -90,7 +90,7 @@ in
-         };
- 
-         lockdPort = lib.mkOption {
--          type = lib.types.nullOr lib.types.int;
-+          type = lib.types.nullOr lib.types.port;
-           default = null;
-           example = 4001;
-           description = ''
-@@ -101,7 +101,7 @@ in
-         };
- 
-         statdPort = lib.mkOption {
--          type = lib.types.nullOr lib.types.int;
-+          type = lib.types.nullOr lib.types.port;
-           default = null;
-           example = 4000;
-           description = ''
+diff --git a/nixos/modules/services/networking/3proxy.nix b/nixos/modules/services/networking/3proxy.nix
+index aa76e57417fb..dca17e8194ef 100644
+--- a/nixos/modules/services/networking/3proxy.nix
++++ b/nixos/modules/services/networking/3proxy.nix
+@@ -83,7 +83,7 @@ in
+               '';
+             };
+             bindPort = lib.mkOption {
+-              type = lib.types.nullOr lib.types.int;
++              type = lib.types.nullOr lib.types.port;
+               default = null;
+               example = 3128;
+               description = ''
+@@ -192,7 +192,7 @@ in
+                       '';
+                     };
+                     targetPorts = lib.mkOption {
+-                      type = lib.types.listOf lib.types.int;
++                      type = lib.types.listOf lib.types.port;
+                       default = [ ];
+                       example = [
+                         80
