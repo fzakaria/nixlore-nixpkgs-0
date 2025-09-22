@@ -1,15 +1,37 @@
-From: "m-j-r" <m-j-r@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_078/100]_[Backport_release-25.05]_lxqt-wayland-session:_?= =?utf-8?q?add_passthru.providedS=E2=80=A6?=
-Date: Mon, 22 Sep 2025 09:48:31 +0000
-Message-ID: <445181.patch.9e0aaf47e753@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] percona-server: 8.4.5-5 -> 8.4.6-6
+Date: Mon, 22 Sep 2025 09:48:32 +0000
+Message-ID: <445181.patch.946007790977@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/9e0aaf47e753be6c92328261ef27f0b1a94ad232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/946007790977dd9df23dd2aadf7cd0c435048e75
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9e0aaf47e753be6c92328261ef27f0b1a94ad232 is a merge and has no patch of its own.]
+(cherry picked from commit 5b3070505fbac734adc14c99b6567e183cf05e70)
+---
+ pkgs/servers/sql/percona-server/8_4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/percona-server/8_4.nix b/pkgs/servers/sql/percona-server/8_4.nix
+index 9635493e2003..3ad0cdf9bea6 100644
+--- a/pkgs/servers/sql/percona-server/8_4.nix
++++ b/pkgs/servers/sql/percona-server/8_4.nix
+@@ -50,11 +50,11 @@ assert !(withJemalloc && withTcmalloc);
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "percona-server";
+-  version = "8.4.5-5";
++  version = "8.4.6-6";
+ 
+   src = fetchurl {
+     url = "https://downloads.percona.com/downloads/Percona-Server-${lib.versions.majorMinor finalAttrs.version}/Percona-Server-${finalAttrs.version}/source/tarball/percona-server-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-i0f/Ndwqbn6qyqLSBK5FbBW12ZUzYMy2JQ2o1o2Y9q8=";
++    hash = "sha256-q01k+/TzvT7h52bqn9icc6VMlrUUjMDNKz0UdTyAWjU=";
+   };
+ 
+   nativeBuildInputs = [
