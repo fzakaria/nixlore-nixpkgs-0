@@ -1,31 +1,53 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/75] androidenv/tests: lib.mapAttrsToList -> lib.attrValues
-Date: Mon, 22 Sep 2025 23:31:30 +0000
-Message-ID: <445357.patch.be635886e3ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/75] libreoffice: lib.flatten map -> lib.concatMap
+Date: Mon, 22 Sep 2025 23:31:31 +0000
+Message-ID: <445357.patch.e04eb3327907@nixpkgs.nixlore.dev>
 In-Reply-To: <445357@nixpkgs.nixlore.dev>
 References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/be635886e3ae11e2213b93b58734404033e1c822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/e04eb3327907b7379144ccbc51c8c508e9b28d78
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/mobile/androidenv/test-suite.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/office/libreoffice/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/mobile/androidenv/test-suite.nix b/pkgs/development/mobile/androidenv/test-suite.nix
-index cc03d2fe3261..ad77963605f3 100644
---- a/pkgs/development/mobile/androidenv/test-suite.nix
-+++ b/pkgs/development/mobile/androidenv/test-suite.nix
-@@ -19,7 +19,7 @@ in
- stdenv.mkDerivation {
-   name = "androidenv-test-suite";
-   version = lib.substring 0 8 (builtins.hashFile "sha256" ./repo.json);
--  buildInputs = lib.mapAttrsToList (name: value: value) all-tests;
-+  buildInputs = lib.attrValues all-tests;
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index fe84fd6fdca0..31b55559564d 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -165,8 +165,8 @@ assert builtins.elem variant [
  
-   buildCommand = ''
-     touch $out
+ let
+   inherit (lib)
+-    flatten
+     flip
++    concatMap
+     concatMapStrings
+     concatStringsSep
+     getDev
+@@ -248,8 +248,8 @@ let
+   # See `postPatch` for details
+   kdeDeps = symlinkJoin {
+     name = "libreoffice-kde-dependencies-${version}";
+-    paths = flatten (
+-      map
++    paths =
++      concatMap
+         (e: [
+           (getDev e)
+           (getLib e)
+@@ -262,8 +262,7 @@ let
+           kdePackages.ki18n
+           kdePackages.kio
+           kdePackages.kwindowsystem
+-        ]
+-    );
++        ];
+   };
+   tarballPath = "external/tarballs";
+ 
