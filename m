@@ -1,42 +1,24 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] tuba: 0.10.0 -> 0.10.1
+Subject: Re: [PATCH 000/100] plausible: Fix RiscV cross-compilation
 Date: Mon, 22 Sep 2025 15:26:41 +0000
-Message-ID: <445248.patch.72561e596856@nixpkgs.nixlore.dev>
+Message-ID: <445248.r3253544265@nixpkgs.nixlore.dev>
 In-Reply-To: <445248@nixpkgs.nixlore.dev>
 References: <445248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/72561e59685690441d8e5540303ae7483dc09679
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248#pullrequestreview-3253544265
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GeopJr/Tuba/compare/v0.10.0...v0.10.1
+Changes requested.
 
-Changelog: https://github.com/GeopJr/Tuba/releases/tag/v0.10.1
-(cherry picked from commit 83f5f0e44e60cfb6297b710b8f919381692e80ee)
----
- pkgs/by-name/tu/tuba/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tu/tuba/package.nix b/pkgs/by-name/tu/tuba/package.nix
-index 71f7a5893875..81a566154812 100644
---- a/pkgs/by-name/tu/tuba/package.nix
-+++ b/pkgs/by-name/tu/tuba/package.nix
-@@ -37,13 +37,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tuba";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "GeopJr";
-     repo = "Tuba";
-     rev = "v${version}";
--    hash = "sha256-q+AwtmvLf0AFrCK2YlRFrrXakULHLh749TV/iwapIlw=";
-+    hash = "sha256-t1L1TP1G6jr/jjhBYelidobzHSrjupgus19T+cMdj0I=";
-   };
- 
-   nativeBuildInputs = [
+The PR's base branch is set to `master`, but 6907 commits from the `release-25.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-25.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
+  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 48f4c982de68d966421d2b6f1ddbeb6227cc5ceb
+  git push --force-with-lease
+  ```
