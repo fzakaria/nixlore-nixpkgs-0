@@ -1,48 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastexcel: 0.15.1 -> 0.16.0
-Date: Mon, 22 Sep 2025 13:54:35 +0000
-Message-ID: <445226.patch.2c15f76fedac@nixpkgs.nixlore.dev>
-In-Reply-To: <445226@nixpkgs.nixlore.dev>
-References: <445226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixd: 2.6.4 -> 2.7.0
+Date: Mon, 22 Sep 2025 13:55:09 +0000
+Message-ID: <445227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445226/commits/2c15f76fedac81e0faa7e1d66843247c417cf7a7
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445227
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ToucanToco/fastexcel/compare/v0.15.1...v0.16.0
+Release Notes:
+https://github.com/nix-community/nixd/releases/tag/2.7.0
 
-Changelog: https://github.com/ToucanToco/fastexcel/releases/tag/v0.16.0
+Nix-related changes adapated from commit:
+https://github.com/nix-community/nixd/commit/52322139bb3ea930c2504a5a4ab9232fa40284c6
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/fastexcel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastexcel/default.nix b/pkgs/development/python-modules/fastexcel/default.nix
-index a67d04082635..b4db317f45ae 100644
---- a/pkgs/development/python-modules/fastexcel/default.nix
-+++ b/pkgs/development/python-modules/fastexcel/default.nix
-@@ -20,19 +20,19 @@
- 
- buildPythonPackage rec {
-   pname = "fastexcel";
--  version = "0.15.1";
-+  version = "0.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ToucanToco";
-     repo = "fastexcel";
-     tag = "v${version}";
--    hash = "sha256-kGGtTgy8k6TeP4iwonIwiQKiYMFAXw9v5Q5dpdcYP7A=";
-+    hash = "sha256-6pEE3l3qJ3Nir4oDFXdsGiX/2d1w3bqH0nrIOjBt9PM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-SdraNHOicCjIKFaTSRn4dEzfW8w243y/w9ym9JduMQo=";
-+    hash = "sha256-ULRK7GjMEs0mN/H491XANDT7eipOdPfJyGFtPBM3SC8=";
-   };
- 
-   nativeBuildInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445227
+base-commit: ae41c334a4504c6a8575583e57719f4b664687e6
