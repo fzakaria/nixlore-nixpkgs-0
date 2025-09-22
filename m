@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
-Date: Mon, 22 Sep 2025 01:46:25 +0000
-Message-ID: <444470.c3316489554@nixpkgs.nixlore.dev>
-In-Reply-To: <444470@nixpkgs.nixlore.dev>
-References: <444470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyssh: 20250201 -> 20250501
+Date: Mon, 22 Sep 2025 03:15:40 +0000
+Message-ID: <444474.r3250465595@nixpkgs.nixlore.dev>
+In-Reply-To: <444474@nixpkgs.nixlore.dev>
+References: <444474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#issuecomment-3316489554
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444474#pullrequestreview-3250465595
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais f7cb759accc7b0d6b51369640e2d5f7e789ae28d is my current approach to the zero-rebuild thing.  What we'd do is just revert that one commit on staging.
+Approved.
 
-Alternately I could squash all the changes and then make another branch with the revert.
+Reviewed-by: qweered <qweered@users.noreply.github.com>
