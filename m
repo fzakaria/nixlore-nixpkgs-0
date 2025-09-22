@@ -1,15 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove Java 23
-Date: Mon, 22 Sep 2025 23:15:07 +0000
-Message-ID: <444846.c3321836339@nixpkgs.nixlore.dev>
-In-Reply-To: <444846@nixpkgs.nixlore.dev>
-References: <444846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: upgrade to zulu25
+Date: Mon, 22 Sep 2025 23:29:50 +0000
+Message-ID: <444844.c3321879925@nixpkgs.nixlore.dev>
+In-Reply-To: <444844@nixpkgs.nixlore.dev>
+References: <444844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444846#issuecomment-3321836339
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444844#issuecomment-3321879925
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do wonder if it would be better to downgrade it to the last LTS that works?
+sparrow is built with temurin 22, which isn't an LTS release. So, if JFX 23 and 24 get dropped that we'd be using JDK 25 with JFX 21. I have concerns about that.
+
+An approach which may work is to use the Temurin JDK which comes bundled with sparrow. Currently the sparrow package removes the bundled JDK, but since Nixpkgs has a package for Temurin, it suggests that it may be possible to get the bundled JDK to work.
