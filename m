@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfml: 3.0.1 -> 3.0.2
-Date: Mon, 22 Sep 2025 16:24:52 +0000
-Message-ID: <445253.r3253877267@nixpkgs.nixlore.dev>
-In-Reply-To: <445253@nixpkgs.nixlore.dev>
-References: <445253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unison-ucm: 0.5.47 -> 0.5.48
+Date: Mon, 22 Sep 2025 16:25:57 +0000
+Message-ID: <445262.r3253883595@nixpkgs.nixlore.dev>
+In-Reply-To: <445262@nixpkgs.nixlore.dev>
+References: <445262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445253#pullrequestreview-3253877267
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445262#pullrequestreview-3253883595
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+LGTM but since you've added aarch64-linux I think that you should add it to the `platforms` metadata for the derivation.
+
+Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
