@@ -1,85 +1,114 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyosmocom: init at 0.0.9
-Date: Mon, 22 Sep 2025 12:56:09 +0000
-Message-ID: <445219.patch.88b0cfefc173@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.smpp-twisted3: init at 0.8
+Date: Mon, 22 Sep 2025 12:56:10 +0000
+Message-ID: <445219.patch.70ccbb6d143b@nixpkgs.nixlore.dev>
 In-Reply-To: <445219@nixpkgs.nixlore.dev>
 References: <445219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445219/commits/88b0cfefc173928bc5e3d715ed3443a4b7f3cc53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445219/commits/70ccbb6d143bab2815b587a2757621494f8ee49d
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyosmocom/default.nix      | 46 +++++++++++++++++++
+ .../python-modules/smpp-twisted3/default.nix  | 75 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyosmocom/default.nix
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/smpp-twisted3/default.nix
 
-diff --git a/pkgs/development/python-modules/pyosmocom/default.nix b/pkgs/development/python-modules/pyosmocom/default.nix
+diff --git a/pkgs/development/python-modules/smpp-twisted3/default.nix b/pkgs/development/python-modules/smpp-twisted3/default.nix
 new file mode 100644
-index 000000000000..e38edcbbbf1e
+index 000000000000..ef7ae1954707
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyosmocom/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/smpp-twisted3/default.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitea,
-+  nix-update-script,
++  fetchFromGitHub,
++  stdenv,
++  writeScript,
 +
++  # Build system and deps
 +  setuptools,
-+  pytestCheckHook,
++  twisted,
++  smpp-pdu,
 +
-+  construct,
-+  gsm0338,
++  # Tests
++  pytestCheckHook,
++  mock,
++  pyopenssl,
++  service-identity,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyosmocom";
-+  version = "0.0.9";
-+  pyproject = true;
++  pname = "smpp-twisted3";
++  version = "0.8";
++  format = "setuptools";
 +
-+  src = fetchFromGitea {
-+    domain = "gitea.osmocom.org";
-+    owner = "osmocom";
-+    repo = "pyosmocom";
-+    rev = version;
-+    hash = "sha256-RPhJyBqPSzDr9xoeKAPDj/fY1q6gnzvF+7dP7+KAdGw=";
-+    # 404 not found: https://gitea.osmocom.org/osmocom/pyosmocom/archive/refs/tags/0.0.9.tar.gz
-+    forceFetchGit = true;
++  src = fetchFromGitHub {
++    owner = "jookies";
++    repo = "smpp.twisted";
++    rev = "c9b266f54e44e7aff964b64cfb05ca1ecbcd7710"; # v0.8
++    hash = "sha256-Uz5f4RCHE4+XTe0jBWVDfinWTHNvrf9jXvsM9ad00uk=";
 +  };
++
++  __darwinAllowLocalNetworking = true;
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    construct
-+    gsm0338
++    twisted
++    smpp-pdu
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pyopenssl
++    mock
++    service-identity
++  ];
 +
-+  passthru.updateScript = nix-update-script { };
++  # Tests fail with sandbox
++  doCheck = !(stdenv.hostPlatform.isDarwin);
++
++  passthru.updateScript = writeScript "update-${pname}" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p yq git common-updater-scripts perl
++
++    tmpdir="$(mktemp -d)"
++    git clone --depth=1 "${src.gitRepoUrl}" "$tmpdir"
++
++    pushd "$tmpdir"
++    newVersion=$(yq -r '.version|ltrimstr("v")' nfpm.yaml | tr -d '\n')
++    newRevision=$(git show -s --pretty='format:%H')
++    popd
++
++    rm -rf "$tmpdir"
++    update-source-version --rev="$newRevision" "python3Packages.${pname}" "$newVersion"
++    perl -pe 's/^(.*rev.*=.*# v)([\d\.]+)$/''${1}'"''${newVersion}"'/' \
++      -i 'pkgs/development/python-modules/${pname}/default.nix'
++  '';
 +
 +  meta = {
-+    description = "Python osmocom core libraries";
-+    homepage = "https://gitea.osmocom.org/osmocom/pyosmocom";
-+    license = lib.licenses.gpl2;
++    description = "SMPP 3.4 client built on Twisted";
++    homepage = "https://pypi.org/project/smpp.twisted3";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ flokli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3a8500b0412d..2ceb25f28a56 100644
+index 2ceb25f28a56..9cfff84fba90 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13670,6 +13670,8 @@ self: super: with self; {
+@@ -16955,6 +16955,8 @@ self: super: with self; {
  
-   pyosmium = callPackage ../development/python-modules/pyosmium { inherit (pkgs) lz4; };
+   smpp-pdu = callPackage ../development/python-modules/smpp-pdu { };
  
-+  pyosmocom = callPackage ../development/python-modules/pyosmocom { };
++  smpp-twisted3 = callPackage ../development/python-modules/smpp-twisted3 { };
 +
-   pyosoenergyapi = callPackage ../development/python-modules/pyosoenergyapi { };
+   smpplib = callPackage ../development/python-modules/smpplib { };
  
-   pyosohotwaterapi = callPackage ../development/python-modules/pyosohotwaterapi { };
+   smtpdfix = callPackage ../development/python-modules/smtpdfix { };
