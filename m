@@ -1,17 +1,17 @@
-From: "swdunlop" <swdunlop@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nats-server: 2.11.9 -> 2.12.0
-Date: Mon, 22 Sep 2025 14:53:07 +0000
-Message-ID: <445241.r3253323788@nixpkgs.nixlore.dev>
-In-Reply-To: <445241@nixpkgs.nixlore.dev>
-References: <445241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.packages.ghc902Binary: clean up some overrides indicated by krank
+Date: Mon, 22 Sep 2025 14:55:44 +0000
+Message-ID: <445237.r3253340628@nixpkgs.nixlore.dev>
+In-Reply-To: <445237@nixpkgs.nixlore.dev>
+References: <445237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445241#pullrequestreview-3253323788
-X-GitHub-Login: swdunlop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445237#pullrequestreview-3253340628
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: swdunlop <swdunlop@users.noreply.github.com>
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
