@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosec: 2.22.8 -> 2.22.9
-Date: Mon, 22 Sep 2025 21:27:42 +0000
-Message-ID: <445247.r3255247233@nixpkgs.nixlore.dev>
-In-Reply-To: <445247@nixpkgs.nixlore.dev>
-References: <445247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.formulaic: 1.2.0 -> 1.2.1
+Date: Mon, 22 Sep 2025 21:27:59 +0000
+Message-ID: <445199.merged.1758576479@nixpkgs.nixlore.dev>
+In-Reply-To: <445199@nixpkgs.nixlore.dev>
+References: <445199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445247#pullrequestreview-3255247233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445199
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as bbee20c1a6eda6a5338dd7c14991c6ab2e7d7d96.
