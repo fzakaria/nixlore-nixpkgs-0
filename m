@@ -1,34 +1,32 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] haskellPackages.math-functions: drop obsolete workaround on darwin
-Date: Mon, 22 Sep 2025 12:32:49 +0000
-Message-ID: <445213.patch.b44638878db2@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] haskell.compiler.ghc9{4,63}: let krank ignore issue ref in patch
+Date: Mon, 22 Sep 2025 12:32:50 +0000
+Message-ID: <445213.patch.c4b2ed56e944@nixpkgs.nixlore.dev>
 In-Reply-To: <445213@nixpkgs.nixlore.dev>
 References: <445213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/b44638878db25140a11fea6641245b246966ea05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/c4b2ed56e944ba0da882d394c5b91cf7a63759e4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue has been resolved.
+This is a historical issue that we no longer need workarounds for with
+recent GHC versions.
 ---
- pkgs/development/haskell-modules/configuration-darwin.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/compilers/ghc/docs-sphinx-7.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 5967401419b1..d77a6dc74a06 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -36,10 +36,6 @@ self: super:
- 
-     double-conversion = addExtraLibrary pkgs.libcxx super.double-conversion;
- 
--    # "erf table" test fails on Darwin
--    # https://github.com/bos/math-functions/issues/63
--    math-functions = dontCheck super.math-functions;
--
-     # darwin doesn't have sub-second resolution
-     # https://github.com/hspec/mockery/issues/11
-     mockery = overrideCabal (drv: {
+diff --git a/pkgs/development/compilers/ghc/docs-sphinx-7.patch b/pkgs/development/compilers/ghc/docs-sphinx-7.patch
+index 49fa45d1b9a2..d1321c421492 100644
+--- a/pkgs/development/compilers/ghc/docs-sphinx-7.patch
++++ b/pkgs/development/compilers/ghc/docs-sphinx-7.patch
+@@ -1,6 +1,6 @@
+ Fix build of docs after sphinx update.
+ https://github.com/sphinx-doc/sphinx/pull/11381
+-https://gitlab.haskell.org/ghc/ghc/-/issues/24129
++https://gitlab.haskell.org/ghc/ghc/-/issues/24129 krank:ignore-line
+ --- a/docs/users_guide/rtd-theme/layout.html
+ +++ b/docs/users_guide/rtd-theme/layout.html
+ @@ -67 +67 @@
