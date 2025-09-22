@@ -1,49 +1,46 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] uutils-coreutils: 0.2.0 -> 0.2.2
-Date: Mon, 22 Sep 2025 09:47:33 +0000
-Message-ID: <445181.patch.cb5a00d30327@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] raycast: 1.102.5 -> 1.102.7
+Date: Mon, 22 Sep 2025 09:47:34 +0000
+Message-ID: <445181.patch.f75ca93c366f@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/cb5a00d30327b7cb1a6a4aaf680c6358c09a1471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/f75ca93c366f8e80176d16113b7c7719ebe729a9
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uutils/coreutils/compare/0.2.0...0.2.2
-
-Changelog: https://github.com/uutils/coreutils/releases/tag/0.2.2
-(cherry picked from commit 04da692121e320e5fe1a34394a4ddbcc14a9ca99)
+(cherry picked from commit 5ae6bc6af9107a4a9b45677d6ca0f07e44e0b0a1)
 ---
- pkgs/by-name/uu/uutils-coreutils/package.nix | 6 +++---
+ pkgs/by-name/ra/raycast/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
-index 4dc9c368ae18..dfa3b0e8f117 100644
---- a/pkgs/by-name/uu/uutils-coreutils/package.nix
-+++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
-@@ -21,19 +21,19 @@ assert selinuxSupport -> lib.meta.availableOn stdenv.hostPlatform libselinux;
+diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
+index 769381bf6270..ade8e723421b 100644
+--- a/pkgs/by-name/ra/raycast/package.nix
++++ b/pkgs/by-name/ra/raycast/package.nix
+@@ -12,19 +12,19 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uutils-coreutils";
--  version = "0.2.0";
-+  version = "0.2.2";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "raycast";
+-  version = "1.102.5";
++  version = "1.102.7";
  
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "coreutils";
-     tag = finalAttrs.version;
--    hash = "sha256-jxjg2RIZaemA6jgfdE1KX8G6c/NWumecoJMFx7dspz8=";
-+    hash = "sha256-VcwdCi40Tm8J3t0qFSFGvRwW6B5cCDj1wm+H3i20axo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
-     name = "uutils-coreutils-${finalAttrs.version}";
--    hash = "sha256-SFuAWzmYd1N7czUyC/7CYrCObYfoKrC5oORFxXtbwhE=";
-+    hash = "sha256-/QNOrfqdMviOVP1Fzorc6RAsgLDSKtg/MXfXJEzxwMc=";
-   };
- 
-   patches = [
+   src =
+     {
+       aarch64-darwin = fetchurl {
+         name = "Raycast.dmg";
+         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
+-        hash = "sha256-Fh46CsAeE9TpqVlYCc6s5ytO5dm+xoDJ7NawML4D9R4=";
++        hash = "sha256-nfkgwSmIIRtsU6j+/y9xWO7KaBDQCrphftyn58/Pqrk=";
+       };
+       x86_64-darwin = fetchurl {
+         name = "Raycast.dmg";
+         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
+-        hash = "sha256-tBFnk5R9BqfL+MH1tBY76al7/jVzqpfI7yIGADQh6wQ=";
++        hash = "sha256-4H8TlPEkp5m+E+Eo3VvNE9F5g7v3h4F6inf7UysTW0U=";
+       };
+     }
+     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");
