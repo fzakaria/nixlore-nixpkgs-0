@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.{cabal-cargs,binrep,regression-simple,arbtt,dataframe,patat,monad-bayes}: jailbreak
-Date: Mon, 22 Sep 2025 11:23:12 +0000
-Message-ID: <444799.c3318382769@nixpkgs.nixlore.dev>
-In-Reply-To: <444799@nixpkgs.nixlore.dev>
-References: <444799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: remove references to xattr/xattr's issue tracker
+Date: Mon, 22 Sep 2025 11:24:03 +0000
+Message-ID: <445043.merged.1758540243@nixpkgs.nixlore.dev>
+In-Reply-To: <445043@nixpkgs.nixlore.dev>
+References: <445043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444799#issuecomment-3318382769
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445043
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what you mean by "truncated". There are no hard restrictions on commit message subject line length in principal.
+Merged into haskell-updates as ce72c7443285ce5774e59471ade81d5ac47503a8.
