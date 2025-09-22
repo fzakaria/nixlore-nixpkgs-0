@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc: drop libstdc++ patch
-Date: Mon, 22 Sep 2025 19:22:09 +0000
-Message-ID: <445308.closed.1758568929@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 19:22:11 +0000
+Message-ID: <445308.reopened.1758568931@nixpkgs.nixlore.dev>
 In-Reply-To: <445308@nixpkgs.nixlore.dev>
 References: <445308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
