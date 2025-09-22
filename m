@@ -1,39 +1,15 @@
-From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
+From: "m-j-r" <m-j-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] iina: 1.3.5 -> 1.4.0
-Date: Mon, 22 Sep 2025 09:48:42 +0000
-Message-ID: <445181.patch.cc86a59d0702@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] [Backport release-25.05] iina: 1.3.5 -> 1.4.0 (#443389)
+Date: Mon, 22 Sep 2025 09:48:43 +0000
+Message-ID: <445181.patch.13443ca9329b@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/cc86a59d0702914aea893eff1b1597a4666ca0d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/13443ca9329bec48ff5b29d29dd599619903dd44
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iina/iina/compare/v1.3.5...v1.4.0
-Diff: https://github.com/iina/iina/compare/v1.3.5...v1.4.0
-(cherry picked from commit f6f862c70072fbac565633c407809d9739d5f934)
----
- pkgs/by-name/ii/iina/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ii/iina/package.nix b/pkgs/by-name/ii/iina/package.nix
-index 982cd67746db..5f52bc09b9fb 100644
---- a/pkgs/by-name/ii/iina/package.nix
-+++ b/pkgs/by-name/ii/iina/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "iina";
--  version = "1.3.5";
-+  version = "1.4.0";
- 
-   src = fetchurl {
-     url = "https://github.com/iina/iina/releases/download/v${finalAttrs.version}/IINA.v${finalAttrs.version}.dmg";
--    hash = "sha256-O4uRmfQaGMKqizDlgk0MnazMHVkXaDLqZQ9TP8vcajg=";
-+    hash = "sha256-S5gHyI1dQcqmNfCkCDI649gKMwVHZpisLaRyYTakgbg=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+[nixlore: commit 13443ca9329bec48ff5b29d29dd599619903dd44 is a merge and has no patch of its own.]
