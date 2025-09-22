@@ -1,47 +1,39 @@
 From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] raycast: 1.102.7 -> 1.103.0
-Date: Mon, 22 Sep 2025 09:48:44 +0000
-Message-ID: <445181.patch.22b5279f61b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] alt-tab-macos: 7.27.0 -> 7.28.0
+Date: Mon, 22 Sep 2025 09:48:45 +0000
+Message-ID: <445181.patch.648ca7ab82ab@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/22b5279f61b0123ca8fb07924238d1fe7d7ac0ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/648ca7ab82ab3999b092f369890b2928736155a9
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.raycast.com/changelog/1-103-0
-(cherry picked from commit 45d5f669f16e8087da83585d2749d5ece9c89730)
+Changelog: https://github.com/lwouis/alt-tab-macos/releases/tag/v7.28.0
+Diff: https://github.com/lwouis/alt-tab-macos/compare/v7.27.0...v7.28.0
+(cherry picked from commit b573b2247dc67843d430a4b57fb011ba0c2d6d02)
 ---
- pkgs/by-name/ra/raycast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/al/alt-tab-macos/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
-index ade8e723421b..b4eb8d03a7fb 100644
---- a/pkgs/by-name/ra/raycast/package.nix
-+++ b/pkgs/by-name/ra/raycast/package.nix
-@@ -12,19 +12,19 @@
+diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
+index e802523417af..455e5aca54c7 100644
+--- a/pkgs/by-name/al/alt-tab-macos/package.nix
++++ b/pkgs/by-name/al/alt-tab-macos/package.nix
+@@ -8,11 +8,11 @@
  
  stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.102.7";
-+  version = "1.103.0";
+   pname = "alt-tab-macos";
+-  version = "7.27.0";
++  version = "7.28.0";
  
-   src =
-     {
-       aarch64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
--        hash = "sha256-nfkgwSmIIRtsU6j+/y9xWO7KaBDQCrphftyn58/Pqrk=";
-+        hash = "sha256-nHxGcFM4tr+AO2C4+MQTveeEnaLNHQscC9vOFYfgrf8=";
-       };
-       x86_64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
--        hash = "sha256-4H8TlPEkp5m+E+Eo3VvNE9F5g7v3h4F6inf7UysTW0U=";
-+        hash = "sha256-ds32HExl4UloN+68gM64cysu335BRZ25zGaPDao0AD0=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");
+   src = fetchurl {
+     url = "https://github.com/lwouis/alt-tab-macos/releases/download/v${finalAttrs.version}/AltTab-${finalAttrs.version}.zip";
+-    hash = "sha256-jjtgpfKzLj2cAUvpjlC9STmp8EN3y+rdQVKJvTHzoXM=";
++    hash = "sha256-Wdn/NwVHePYyO9VGu8qXbzCFWXcX1jM9pN4p+BNOxsI=";
+   };
+ 
+   sourceRoot = ".";
