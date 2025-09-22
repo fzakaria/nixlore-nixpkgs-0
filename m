@@ -1,74 +1,42 @@
-From: "yunz-dev" <112053367+yunz-dev@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bunster: 0.9.0 -> 0.14.0
-Date: Mon, 22 Sep 2025 17:30:39 +0000
-Message-ID: <445285.patch.bd1ab0da757b@nixpkgs.nixlore.dev>
-In-Reply-To: <445285@nixpkgs.nixlore.dev>
-References: <445285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 5.15.0.1 -> 5.16.0.2
+Date: Mon, 22 Sep 2025 17:37:04 +0000
+Message-ID: <445263.c3320403191@nixpkgs.nixlore.dev>
+In-Reply-To: <445263@nixpkgs.nixlore.dev>
+References: <445263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445285/commits/bd1ab0da757b0c32c1af9d665f07a3d946a4228a
-X-GitHub-Login: yunz-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445263#issuecomment-3320403191
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--
+## `nixpkgs-review` result
 
-Update pkgs/by-name/bu/bunster/package.nix
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Co-authored-by: diniamo <55629891+diniamo@users.noreply.github.com>
+Command: `nixpkgs-review pr 445263`
+Commit: [`8b8555f3d9825affb0a398e3cb40180190b5f6a0`](https://github.com/NixOS/nixpkgs/commit/8b8555f3d9825affb0a398e3cb40180190b5f6a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b8555f3d9825affb0a398e3cb40180190b5f6a0..pull/445263/head))
+Merge: [`ef4a5d452792417f9d77090c28c9faf549293ba0`](https://github.com/NixOS/nixpkgs/commit/ef4a5d452792417f9d77090c28c9faf549293ba0)
 
-format(bunster)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17923138550
+
 ---
- pkgs/by-name/bu/bunster/package.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/bu/bunster/package.nix b/pkgs/by-name/bu/bunster/package.nix
-index a9d285bdf5cb..88d75ed0fe72 100644
---- a/pkgs/by-name/bu/bunster/package.nix
-+++ b/pkgs/by-name/bu/bunster/package.nix
-@@ -4,34 +4,35 @@
-   fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
--  stdenv,
-+  util-linux,
- }:
- 
- buildGoModule rec {
-   pname = "bunster";
--  version = "0.9.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "yassinebenaid";
-     repo = "bunster";
-     tag = "v${version}";
--    hash = "sha256-HE5Wp5A0wc5jgs9kNkCH1f82Y+SkILHvOwlQAsC6DVU=";
-+    hash = "sha256-7OT4C4A65Q662sO9yGPsYO5Tjph6Defro8+89b8etu0=";
-   };
- 
--  vendorHash = "sha256-Gs+8J+yEVynsBte3Hnx7jnYRPa/61CIISDbMyDKhPRE=";
--  # checks fail on aarch64-darwin but binary still builds successfully
--  doCheck = !stdenv.hostPlatform.isDarwin;
-+  vendorHash = "sha256-Npm4LEINzeAf8qof0Sp86MIxA3uPRjdkMTHn+gtQrfQ=";
-+
-+  nativeCheckInputs = [ util-linux ];
-+  checkFlags = [ "-skip=TestBunster/tests/(conditionals|builtins|01)" ];
- 
--  nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
--  versionCheckProgramArg = "version";
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
- 
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Compile shell scripts to static binaries";
-     homepage = "https://github.com/yassinebenaid/bunster";
--    changelog = "https://github.com/yassinebenaid/bunster/releases/tag/v{version}";
-+    changelog = "https://github.com/yassinebenaid/bunster/releases/tag/v${version}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
-       yunz
+  :white_check_mark: 1 package built:
+
+- megasync
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
