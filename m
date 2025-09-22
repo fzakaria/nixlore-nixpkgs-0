@@ -1,71 +1,62 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] apple-sdk: fix broken symlink check
-Date: Mon, 22 Sep 2025 00:10:39 +0000
-Message-ID: <445094.patch.2ea12938b987@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] apple-sdk: link CUPS headers into the sysroot
+Date: Mon, 22 Sep 2025 00:10:40 +0000
+Message-ID: <445094.patch.475f17b86511@nixpkgs.nixlore.dev>
 In-Reply-To: <445094@nixpkgs.nixlore.dev>
 References: <445094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445094/commits/2ea12938b987069eb884ea6df25d194c34e8127f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445094/commits/475f17b86511588080ce61cfcb2c36a9a243a868
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Not having the CUPS headers in the sysroot causes problems for Swift’s
+module importer when it tries to import AppKit, which depends on CUPS
+headers. The module importer is effectively an unwrapped Clang, so the
+headers need to be symlinked there instead of just propagated.
 ---
- .../ap/apple-sdk/common/add-core-symbolication.nix        | 1 -
- pkgs/by-name/ap/apple-sdk/common/propagate-xcrun.nix      | 8 ++++++--
- pkgs/by-name/ap/apple-sdk/package.nix                     | 6 ------
- 3 files changed, 6 insertions(+), 9 deletions(-)
+ pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix | 9 ++++++---
+ pkgs/stdenv/darwin/default.nix                        | 1 +
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apple-sdk/common/add-core-symbolication.nix b/pkgs/by-name/ap/apple-sdk/common/add-core-symbolication.nix
-index 68704a0d4a4c..10935377cd22 100644
---- a/pkgs/by-name/ap/apple-sdk/common/add-core-symbolication.nix
-+++ b/pkgs/by-name/ap/apple-sdk/common/add-core-symbolication.nix
-@@ -42,7 +42,6 @@ in
- self: super: {
-   buildPhase = super.buildPhase or "" + ''
-     mkdir -p System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/Headers
--    ln -s A System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/Current
-     ln -s Versions/Current/Headers System/Library/PrivateFrameworks/CoreSymbolication.framework/Headers
-     cp '${CoreSymbolication}/include/'*.h System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/Headers
-   '';
-diff --git a/pkgs/by-name/ap/apple-sdk/common/propagate-xcrun.nix b/pkgs/by-name/ap/apple-sdk/common/propagate-xcrun.nix
-index f993441c757e..3a07fe78d803 100644
---- a/pkgs/by-name/ap/apple-sdk/common/propagate-xcrun.nix
-+++ b/pkgs/by-name/ap/apple-sdk/common/propagate-xcrun.nix
-@@ -38,11 +38,15 @@ self: super: {
-     # Include `libtool` in the toolchain, so `xcrun -find libtool` can find it without requiring `cctools.libtool`
-     # as a `nativeBuildInput`.
-     mkdir -p "$toolchainsPath/usr/bin"
--    ln -s '${cctools.libtool}/bin/${stdenv.cc.targetPrefix}libtool' "$toolchainsPath/usr/bin/libtool"
-+    if [ -e '${cctools.libtool}/bin/${stdenv.cc.targetPrefix}libtool' ]; then
-+      ln -s '${cctools.libtool}/bin/${stdenv.cc.targetPrefix}libtool' "$toolchainsPath/usr/bin/libtool"
-+    fi
+diff --git a/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix b/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
+index fe58181980b6..f9551b5b9bad 100644
+--- a/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
++++ b/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
+@@ -56,16 +56,19 @@ self: super: {
+       darwin.libsbuf
+       # Shipped with the SDK only as a library with no headers
+       (lib.getLib darwin.libutil)
+-      # Required by some SDK headers
+-      cupsHeaders
+     ]
+     # x86_64-darwin links the object files from Csu when targeting very old releases
+     ++ lib.optionals stdenvNoCC.hostPlatform.isx86_64 [ darwin.Csu ];
  
-     # Include additional binutils required by some packages (such as Chromium).
-     for tool in lipo nm otool size strip; do
--      ln -s '${darwin.binutils-unwrapped}/bin/${stdenv.cc.targetPrefix}'$tool "$toolchainsPath/usr/bin/$tool"
-+      if [ -e '${darwin.binutils-unwrapped}/bin/${stdenv.cc.targetPrefix}'$tool ]; then
-+        ln -s '${darwin.binutils-unwrapped}/bin/${stdenv.cc.targetPrefix}'$tool "$toolchainsPath/usr/bin/$tool"
-+      fi
+   # The Darwin module for Swift requires certain headers to be included in the SDK (and not just be propagated).
+   buildPhase = super.buildPhase or "" + ''
+-    for header in '${lib.getDev libiconv}/include/'* '${lib.getDev ncurses}/include/'*; do
++    for header in '${lib.getDev libiconv}/include/'* '${lib.getDev ncurses}/include/'* '${cupsHeaders}/include/'*; do
+       ln -s "$header" "usr/include/$(basename "$header")"
      done
    '';
++
++  # Exported to allow the headers to pass the requisites check in the stdenv bootstrap.
++  passthru = (super.passthru or { }) // {
++    cups-headers = cupsHeaders;
++  };
  }
-diff --git a/pkgs/by-name/ap/apple-sdk/package.nix b/pkgs/by-name/ap/apple-sdk/package.nix
-index 04b32f07a642..1633010d4f3d 100644
---- a/pkgs/by-name/ap/apple-sdk/package.nix
-+++ b/pkgs/by-name/ap/apple-sdk/package.nix
-@@ -58,12 +58,6 @@ stdenvNoCC.mkDerivation (
- 
-     dontConfigure = true;
- 
--    # TODO(@connorbaker):
--    # This is a quick fix unblock builds broken by https://github.com/NixOS/nixpkgs/pull/370750.
--    # Fails due to a reflexive symlink:
--    # $out/Platforms/MacOSX.platform/Developer/SDKs/MacOSX11.3.sdk/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/A
--    dontCheckForBrokenSymlinks = true;
--
-     strictDeps = true;
- 
-     setupHooks = [
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 0edf63dbc71e..0a5a29fad85b 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -1121,6 +1121,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+             with prevStage;
+             [
+               apple-sdk
++              apple-sdk.cups-headers
+               bashNonInteractive
+               bzip2.bin
+               bzip2.out
