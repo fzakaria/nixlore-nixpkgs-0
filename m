@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc{94,96,98,912}.haskell-language-server: Fix build
-Date: Mon, 22 Sep 2025 11:21:57 +0000
-Message-ID: <444937.c3318376846@nixpkgs.nixlore.dev>
-In-Reply-To: <444937@nixpkgs.nixlore.dev>
-References: <444937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.{cabal-cargs,binrep,regression-simple,arbtt,dataframe,patat,monad-bayes}: jailbreak
+Date: Mon, 22 Sep 2025 11:23:12 +0000
+Message-ID: <444799.c3318382769@nixpkgs.nixlore.dev>
+In-Reply-To: <444799@nixpkgs.nixlore.dev>
+References: <444799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444937#issuecomment-3318376846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444799#issuecomment-3318382769
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merge conflict
+Not sure what you mean by "truncated". There are no hard restrictions on commit message subject line length in principal.
