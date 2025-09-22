@@ -1,49 +1,58 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] nixos/hostapd: use more accurate int types
-Date: Mon, 22 Sep 2025 14:56:15 +0000
-Message-ID: <445244.patch.54f5ec23ece9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] nixos/resilio: use more accurate int types
+Date: Mon, 22 Sep 2025 14:56:16 +0000
+Message-ID: <445244.patch.016298079e1d@nixpkgs.nixlore.dev>
 In-Reply-To: <445244@nixpkgs.nixlore.dev>
 References: <445244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445244/commits/54f5ec23ece9a3f4a6e554838e3378eb5754e00c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445244/commits/016298079e1d05bdee8a0c64db659e0fdd67e227
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/hostapd.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/resilio.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-index 5fa3cadb9a7e..a9c686763ca9 100644
---- a/nixos/modules/services/networking/hostapd.nix
-+++ b/nixos/modules/services/networking/hostapd.nix
-@@ -274,7 +274,7 @@ in
-               channel = mkOption {
-                 default = 0;
-                 example = 11;
--                type = types.int;
-+                type = types.ints.positive;
-                 description = ''
-                   The channel to operate on. Use 0 to enable ACS (Automatic Channel Selection).
-                   Beware that not every device supports ACS in which case {command}`hostapd`
-@@ -571,7 +571,7 @@ in
-                     options = {
-                       logLevel = mkOption {
-                         default = 2;
--                        type = types.int;
-+                        type = types.ints.between 0 4;
-                         description = ''
-                           Levels (minimum value for logged events):
-                           0 = verbose debugging
-@@ -957,7 +957,7 @@ in
-                                 vlanid = mkOption {
-                                   default = null;
-                                   example = 1;
--                                  type = types.nullOr types.int;
-+                                  type = types.nullOr types.ints.unsigned;
-                                   description = "If this attribute is given, all clients using this entry will get tagged with the given VLAN ID.";
-                                 };
+diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
+index 25ad4b13daf2..2b72d7cbffc0 100644
+--- a/nixos/modules/services/networking/resilio.nix
++++ b/nixos/modules/services/networking/resilio.nix
+@@ -113,7 +113,7 @@ in
+       };
  
+       listeningPort = mkOption {
+-        type = types.int;
++        type = types.port;
+         default = 0;
+         example = 44444;
+         description = ''
+@@ -139,7 +139,7 @@ in
+       };
+ 
+       downloadLimit = mkOption {
+-        type = types.int;
++        type = types.ints.unsigned;
+         default = 0;
+         example = 1024;
+         description = ''
+@@ -148,7 +148,7 @@ in
+       };
+ 
+       uploadLimit = mkOption {
+-        type = types.int;
++        type = types.ints.unsigned;
+         default = 0;
+         example = 1024;
+         description = ''
+@@ -166,7 +166,7 @@ in
+       };
+ 
+       httpListenPort = mkOption {
+-        type = types.int;
++        type = types.port;
+         default = 9000;
+         description = ''
+           HTTP port to bind on.
