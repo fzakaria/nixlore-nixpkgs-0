@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler: remove references to xattr/xattr's issue tracker
-Date: Mon, 22 Sep 2025 01:21:06 +0000
-Message-ID: <445043.c3316453630@nixpkgs.nixlore.dev>
-In-Reply-To: <445043@nixpkgs.nixlore.dev>
-References: <445043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw4x-launcher: update homepage
+Date: Mon, 22 Sep 2025 01:23:08 +0000
+Message-ID: <444617.merged.1758504188@nixpkgs.nixlore.dev>
+In-Reply-To: <444617@nixpkgs.nixlore.dev>
+References: <444617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445043#issuecomment-3316453630
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444617
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reworded. I guess you had to be there.
+Merged into master as e730acd83bf3bfd20fc2aba80d40e3e6f3802d29.
