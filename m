@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c-blosc2: 2.21.1 -> 2.21.3
-Date: Mon, 22 Sep 2025 21:04:18 +0000
-Message-ID: <445333.patch.474f3e8cbbde@nixpkgs.nixlore.dev>
-In-Reply-To: <445333@nixpkgs.nixlore.dev>
-References: <445333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lldap: use systemd's LoadCredential for secrets
+Date: Mon, 22 Sep 2025 21:04:23 +0000
+Message-ID: <445260.rc2370303283@nixpkgs.nixlore.dev>
+In-Reply-To: <445260.patch.19041ae3ce33@nixpkgs.nixlore.dev>
+References: <445260@nixpkgs.nixlore.dev> <445260.patch.19041ae3ce33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445333/commits/474f3e8cbbde22454db343d62f8d1e062ff73b71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445260#discussion_r2370303283
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/c-blosc/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
+> @@ -149,6 +187,8 @@ in
+>              default = null;
+>              description = ''
+>                Path to a file containing the JWT secret.
+> +
+> +              **Deprecated**: Use `credentials.LLDAP_JWT_SECRET_FILE` instead.
 
-diff --git a/pkgs/development/libraries/c-blosc/2.nix b/pkgs/development/libraries/c-blosc/2.nix
-index 424f30b6547a..93ebcc7d95de 100644
---- a/pkgs/development/libraries/c-blosc/2.nix
-+++ b/pkgs/development/libraries/c-blosc/2.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "c-blosc2";
--  version = "2.21.1";
-+  version = "2.21.3";
- 
-   src = fetchFromGitHub {
-     owner = "Blosc";
-     repo = "c-blosc2";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Ra/LhLV78Gr2rXIKZIFx3+oJ+Fk03tfmguoGL4P9J5c=";
-+    sha256 = "sha256-jHp3l9sV5SiIOUjY2NUd5G+rH/8wr3TLZ+q/F8TAVhU=";
-   };
- 
-   # https://github.com/NixOS/nixpkgs/issues/144170
+We can't do these deprecations. These are defined upstream in their config file format, and we are just documenting the options, that we're interacting with in the module.
+
+In fact, most (all?) of lldap's supported environment variables are auto-mapped from these options, and I'd consider the config file option to be the primary source. (Your decision to prefer the env var is still correct though, IMO)
+
+See other uses of `freeformType` to get an idea how this works.
+
+What you can do, is add warnings (or assertions in severe cases) where setting these option would interfere with our credential handling. In fact some of them are only documented, so we can mention them in warnings.
