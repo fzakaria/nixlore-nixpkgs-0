@@ -1,32 +1,27 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler.ghc9{4,63}: let krank ignore issue ref in patch
-Date: Mon, 22 Sep 2025 01:01:44 +0000
-Message-ID: <445109.patch.c8cf731c065c@nixpkgs.nixlore.dev>
-In-Reply-To: <445109@nixpkgs.nixlore.dev>
-References: <445109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apple-sdk: clean up and improve compatibility with Swift
+Date: Mon, 22 Sep 2025 01:02:41 +0000
+Message-ID: <445094.rc2366485615@nixpkgs.nixlore.dev>
+In-Reply-To: <445094.rc2366472111@nixpkgs.nixlore.dev>
+References: <445094@nixpkgs.nixlore.dev> <445094.rc2366472111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445109/commits/c8cf731c065c501008d8fa11f5096ea5acae7921
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445094#discussion_r2366485615
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a historical issue that we no longer need workarounds for with
-recent GHC versions.
----
- pkgs/development/compilers/ghc/docs-sphinx-7.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix b/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
+> @@ -66,8 +64,11 @@ self: super: {
+> [...]
+> -      for header in '${lib.getDev libiconv}/include/'* '${lib.getDev ncurses}/include/'*; do
+> +      for header in '${lib.getDev libiconv}/include/'* '${lib.getDev ncurses}/include/'* '${cupsHeaders}/include/'*; do
+>          ln -s "$header" "usr/include/$(basename "$header")"
+>        done
+>      '';
+> +
+> +  # Exported to allow the headers to pass the requisites check in the stdenv bootstrap.
+> +  passthru = (super.passthru or { }) // { cups-headers = cupsHeaders; };
 
-diff --git a/pkgs/development/compilers/ghc/docs-sphinx-7.patch b/pkgs/development/compilers/ghc/docs-sphinx-7.patch
-index 49fa45d1b9a2..d1321c421492 100644
---- a/pkgs/development/compilers/ghc/docs-sphinx-7.patch
-+++ b/pkgs/development/compilers/ghc/docs-sphinx-7.patch
-@@ -1,6 +1,6 @@
- Fix build of docs after sphinx update.
- https://github.com/sphinx-doc/sphinx/pull/11381
--https://gitlab.haskell.org/ghc/ghc/-/issues/24129
-+https://gitlab.haskell.org/ghc/ghc/-/issues/24129 krank:ignore-line
- --- a/docs/users_guide/rtd-theme/layout.html
- +++ b/docs/users_guide/rtd-theme/layout.html
- @@ -67 +67 @@
+The convention for packages is kebab case, but the convention for variables is camel case. This is an exported package, so I followed the package convention. I could change the variable name, but it would make the diff bigger.
