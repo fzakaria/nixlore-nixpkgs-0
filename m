@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] fluent-bit: 4.0.3 -> 4.0.5
-Date: Mon, 22 Sep 2025 15:26:50 +0000
-Message-ID: <445248.patch.01ccba375831@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_031/100]_[25.05]_velocity:_3.4.0-unstable-2025-05-09_->_?= =?utf-8?q?3.4.0-unstable-2025-08=E2=80=A6?=
+Date: Mon, 22 Sep 2025 15:26:51 +0000
+Message-ID: <445248.patch.1f5b78734ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <445248@nixpkgs.nixlore.dev>
 References: <445248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/01ccba375831890f45284d4cf70cd6eceeed6f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/1f5b78734ff0f83786ead84d47fd3950e08e1a99
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 38b7e3688f23d0ed838e2c2be486b82e02b676f7)
----
- pkgs/by-name/fl/fluent-bit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fl/fluent-bit/package.nix b/pkgs/by-name/fl/fluent-bit/package.nix
-index f950612128db..2d6def07f392 100644
---- a/pkgs/by-name/fl/fluent-bit/package.nix
-+++ b/pkgs/by-name/fl/fluent-bit/package.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fluent-bit";
--  version = "4.0.3";
-+  version = "4.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "fluent";
-     repo = "fluent-bit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hxlvidzrEE/5xzka414CerGQ/Vi2jXUnNvO/oSxrHQQ=";
-+    hash = "sha256-wxis93xdSVRHpBfl06DlOkDnch58iSpXFMAFCtOXzbU=";
-   };
- 
-   # The source build documentation covers some dependencies and CMake options.
+[nixlore: commit 1f5b78734ff0f83786ead84d47fd3950e08e1a99 is a merge and has no patch of its own.]
