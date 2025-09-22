@@ -1,58 +1,77 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/pinned: update
-Date: Mon, 22 Sep 2025 13:02:11 +0000
-Message-ID: <445221.patch.87d0f767cf64@nixpkgs.nixlore.dev>
-In-Reply-To: <445221@nixpkgs.nixlore.dev>
-References: <445221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-swap: 156 -> 165
+Date: Mon, 22 Sep 2025 13:04:00 +0000
+Message-ID: <445207.c3318882897@nixpkgs.nixlore.dev>
+In-Reply-To: <445207@nixpkgs.nixlore.dev>
+References: <445207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445221/commits/87d0f767cf6401ea8d2c73482ff61d63817f0372
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445207#issuecomment-3318882897
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gives us Nix 2.31 in Eval and nixf-diagnose 0.1.4 which has
-auto-fix mode.
+## `nixpkgs-review` result
 
-From the nixpkgs-unstable channel:
-https://hydra.nixos.org/build/308169374#tabs-buildinputs
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Changes for treefmt-nix:
-https://github.com/numtide/treefmt-nix/compare/7d81f6fb2e19bf84f1c65135d1060d829fae2408...128222dc911b8e2e18939537bed1762b7f3a04aa
+Command: `nixpkgs-review pr 445207`
+Commit: [`f7091efa8a6b253880e47c89b6cb38015ae9ddb0`](https://github.com/NixOS/nixpkgs/commit/f7091efa8a6b253880e47c89b6cb38015ae9ddb0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7091efa8a6b253880e47c89b6cb38015ae9ddb0..pull/445207/head))
+Merge: [`8d1c1ccc32a1bd4fc845c4619635c37e49d50761`](https://github.com/NixOS/nixpkgs/commit/8d1c1ccc32a1bd4fc845c4619635c37e49d50761)
 
-(cherry picked from commit 4c675a3f9d08713f80c2f741b3574813fd3c3a87)
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/17915834091
+
 ---
- ci/pinned.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### `x86_64-linux`
 
-diff --git a/ci/pinned.json b/ci/pinned.json
-index 14a454c2e258..7f922fff0fe0 100644
---- a/ci/pinned.json
-+++ b/ci/pinned.json
-@@ -9,9 +9,9 @@
-       },
-       "branch": "nixpkgs-unstable",
-       "submodules": false,
--      "revision": "641d909c4a7538f1539da9240dedb1755c907e40",
--      "url": "https://github.com/NixOS/nixpkgs/archive/641d909c4a7538f1539da9240dedb1755c907e40.tar.gz",
--      "hash": "10hpb1aw884k3zzcy1mhf47dqvfagiyx7kr6hg0p5xcwg04mkx8x"
-+      "revision": "a1f79a1770d05af18111fbbe2a3ab2c42c0f6cd0",
-+      "url": "https://github.com/NixOS/nixpkgs/archive/a1f79a1770d05af18111fbbe2a3ab2c42c0f6cd0.tar.gz",
-+      "hash": "06lqp08pfgnsn8kb4kdpjmmjyhj4bgniv7yf9bjczg4kn25l1dz6"
-     },
-     "treefmt-nix": {
-       "type": "Git",
-@@ -22,9 +22,9 @@
-       },
-       "branch": "main",
-       "submodules": false,
--      "revision": "7d81f6fb2e19bf84f1c65135d1060d829fae2408",
--      "url": "https://github.com/numtide/treefmt-nix/archive/7d81f6fb2e19bf84f1c65135d1060d829fae2408.tar.gz",
--      "hash": "1cg20q8ja8k2nb7mzy95hgmd8whxapc3fbyndh1ip5dr6d1grxfs"
-+      "revision": "128222dc911b8e2e18939537bed1762b7f3a04aa",
-+      "url": "https://github.com/numtide/treefmt-nix/archive/128222dc911b8e2e18939537bed1762b7f3a04aa.tar.gz",
-+      "hash": "1p81chik0sb8aligng579m4h0klnndxv76z0p4gyhr4g3s9cydpw"
-     }
-   },
-   "version": 5
+  :white_check_mark: 1 package built:
+
+- llama-swap
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- llama-swap
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- llama-swap
+
+---
+
+Error logs: `x86_64-darwin`
+
+llama-swap
+<pre>        	            	+++ Actual
+        	            	@@ -1,2 +1,2 @@
+        	            	-(proxy.ProcessState) (len=5) &quot;ready&quot;
+        	            	+(proxy.ProcessState) (len=7) &quot;stopped&quot;
+
+        	Test:       	TestProcess_AutomaticallyStartsUpstream
+    process_test.go:46:
+        	Error Trace:	/nix/build/nix-8394-351459438/source/proxy/process_test.go:46
+        	Error:      	Not equal:
+        	            	expected: 200
+        	            	actual  : 502
+        	Test:       	TestProcess_AutomaticallyStartsUpstream
+        	Messages:   	Expected status code 200, got 502
+    process_test.go:47:
+        	Error Trace:	/nix/build/nix-8394-351459438/source/proxy/process_test.go:47
+        	Error:      	&quot;unable to start process: health check timed out after 5s\n&quot; does not contain &quot;testing91931&quot;
+        	Test:       	TestProcess_AutomaticallyStartsUpstream
+FAIL
+FAIL	github.com/mostlygeek/llama-swap/proxy	41.513s
+FAIL</pre>
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- llama-swap
