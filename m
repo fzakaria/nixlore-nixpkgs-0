@@ -1,41 +1,42 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] komikku: 1.84.0 -> 1.85.0
-Date: Mon, 22 Sep 2025 15:26:40 +0000
-Message-ID: <445248.patch.a8e52c87b204@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] tuba: 0.10.0 -> 0.10.1
+Date: Mon, 22 Sep 2025 15:26:41 +0000
+Message-ID: <445248.patch.72561e596856@nixpkgs.nixlore.dev>
 In-Reply-To: <445248@nixpkgs.nixlore.dev>
 References: <445248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/a8e52c87b2048bde76a5d33ee82f75ec4a05a7c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/72561e59685690441d8e5540303ae7483dc09679
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 67ee45bea0205b93f257c9ea5890e234fedccba4)
+Diff: https://github.com/GeopJr/Tuba/compare/v0.10.0...v0.10.1
+
+Changelog: https://github.com/GeopJr/Tuba/releases/tag/v0.10.1
+(cherry picked from commit 83f5f0e44e60cfb6297b710b8f919381692e80ee)
 ---
- pkgs/by-name/ko/komikku/package.nix | 4 ++--
+ pkgs/by-name/tu/tuba/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index 3a86a338e38b..e0c2c19262cc 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/by-name/tu/tuba/package.nix b/pkgs/by-name/tu/tuba/package.nix
+index 71f7a5893875..81a566154812 100644
+--- a/pkgs/by-name/tu/tuba/package.nix
++++ b/pkgs/by-name/tu/tuba/package.nix
+@@ -37,13 +37,13 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.84.0";
-+  version = "1.85.0";
-   pyproject = false;
+ stdenv.mkDerivation rec {
+   pname = "tuba";
+-  version = "0.10.0";
++  version = "0.10.1";
  
-   src = fetchFromGitea {
-@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${version}";
--    hash = "sha256-bzz49ILpqzOStBdRGMhBKkxI4RlVuDjCqhcIjQGGQmk=";
-+    hash = "sha256-ll6F6aVOoqRxzoTrBHdkUAV8CWFVPSt8mNPRqPw4oec=";
+   src = fetchFromGitHub {
+     owner = "GeopJr";
+     repo = "Tuba";
+     rev = "v${version}";
+-    hash = "sha256-q+AwtmvLf0AFrCK2YlRFrrXakULHLh749TV/iwapIlw=";
++    hash = "sha256-t1L1TP1G6jr/jjhBYelidobzHSrjupgus19T+cMdj0I=";
    };
  
    nativeBuildInputs = [
