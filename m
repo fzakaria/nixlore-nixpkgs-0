@@ -1,31 +1,40 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/75] nixos/encrypted-devices: lib.foldr -> lib.any
-Date: Mon, 22 Sep 2025 23:31:20 +0000
-Message-ID: <445357.patch.0688648efd23@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/75] nixos/logrotate: lib.foldr -> lib.any
+Date: Mon, 22 Sep 2025 23:31:21 +0000
+Message-ID: <445357.patch.b44e1cc96a8b@nixpkgs.nixlore.dev>
 In-Reply-To: <445357@nixpkgs.nixlore.dev>
 References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/0688648efd23ccf4e1bbf49060ecdbc02e0612f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/b44e1cc96a8b46feff1508f1d09779500a42c5f8
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/encrypted-devices.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/logging/logrotate.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/tasks/encrypted-devices.nix b/nixos/modules/tasks/encrypted-devices.nix
-index a21d97a52be3..fdbd8b18a894 100644
---- a/nixos/modules/tasks/encrypted-devices.nix
-+++ b/nixos/modules/tasks/encrypted-devices.nix
-@@ -23,7 +23,7 @@ let
-     else
-       filter (dev: dev.encrypted.keyFile == null) encDevs;
+diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+index 92878f055ce8..0276e74848e0 100644
+--- a/nixos/modules/services/logging/logrotate.nix
++++ b/nixos/modules/services/logging/logrotate.nix
+@@ -120,7 +120,7 @@ let
+     '';
+   };
  
--  anyEncrypted = foldr (j: v: v || j.encrypted.enable) false encDevs;
-+  anyEncrypted = any (j: j.encrypted.enable) encDevs;
- 
-   encryptedFSOptions = {
+-  mailOption = lib.optionalString (lib.foldr (n: a: a || (n.mail or false) != false) false (
++  mailOption = lib.optionalString (lib.any (n: n.mail or true) (
+     lib.attrValues cfg.settings
+   )) "--mail=${pkgs.mailutils}/bin/mail";
+ in
+@@ -146,7 +146,7 @@ in
+   options = {
+     services.logrotate = {
+       enable = lib.mkEnableOption "the logrotate systemd service" // {
+-        default = lib.foldr (n: a: a || n.enable) false (lib.attrValues cfg.settings);
++        default = lib.any (n: n.enable) (lib.attrValues cfg.settings);
+         defaultText = lib.literalExpression "cfg.settings != {}";
+       };
  
