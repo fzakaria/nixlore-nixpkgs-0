@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gopass-jsonapi: 1.15.16 -> 1.15.18
-Date: Mon, 22 Sep 2025 12:07:27 +0000
-Message-ID: <443297.merged.1758542847@nixpkgs.nixlore.dev>
-In-Reply-To: <443297@nixpkgs.nixlore.dev>
-References: <443297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.xcode: add 26
+Date: Mon, 22 Sep 2025 12:10:06 +0000
+Message-ID: <443493.c3318603971@nixpkgs.nixlore.dev>
+In-Reply-To: <443493@nixpkgs.nixlore.dev>
+References: <443493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443297
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443493#issuecomment-3318603971
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 696c0c81ea29ab9034ac1b9397b0ea19c7e3a2e4.
+Hmm, I thought the merge queue would merge when all the checks finished, apparently that's not the case. Note to self, just wait and merge manually.
