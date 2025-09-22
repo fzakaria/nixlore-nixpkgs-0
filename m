@@ -1,17 +1,26 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
-Date: Mon, 22 Sep 2025 09:21:44 +0000
-Message-ID: <444257.r3251325449@nixpkgs.nixlore.dev>
-In-Reply-To: <444257@nixpkgs.nixlore.dev>
-References: <444257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alot: fix build, sync python dependencies
+Date: Mon, 22 Sep 2025 10:03:01 +0000
+Message-ID: <444355.rc2367397284@nixpkgs.nixlore.dev>
+In-Reply-To: <444355.patch.d003590ac984@nixpkgs.nixlore.dev>
+References: <444355@nixpkgs.nixlore.dev> <444355.patch.d003590ac984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#pullrequestreview-3251325449
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444355#discussion_r2367397284
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few comments about the Rocq part (I'm less knowledgable about the Nix part).
-I'd rather just remove that stdlib peculiarity and present it as an example in the doc.
-It would also be nice to have this for rocq-core, since coq is the old name now.
+> diff --git a/pkgs/by-name/al/alot/package.nix b/pkgs/by-name/al/alot/package.nix
+> @@ -35,32 +35,37 @@ buildPythonApplication rec {
+>        --replace-fail /usr/share "$out/share"
+>    '';
+>  
+> -  build-system = [
+> -    setuptools-scm
+> -  ]
+> -  ++ lib.optional withManpage sphinx;
+> +  buildInputs = [ file ];
+
+I can build & run alot without it. Why the addition ?
