@@ -1,26 +1,17 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] karabiner-elements: fix notarisation
-Date: Mon, 22 Sep 2025 13:43:48 +0000
-Message-ID: <444622.rc2368480486@nixpkgs.nixlore.dev>
-In-Reply-To: <444622.rc2368461401@nixpkgs.nixlore.dev>
-References: <444622@nixpkgs.nixlore.dev> <444622.rc2368461401@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 13:44:04 +0000
+Message-ID: <444622.c3319134148@nixpkgs.nixlore.dev>
+In-Reply-To: <444622@nixpkgs.nixlore.dev>
+References: <444622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444622#discussion_r2368480486
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444622#issuecomment-3319134148
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/karabiner-elements/package.nix b/pkgs/by-name/ka/karabiner-elements/package.nix
-> @@ -54,6 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
->      cp -R Karabiner-DriverKit-VirtualHIDDevice.pkg/Applications Karabiner-DriverKit-VirtualHIDDevice.pkg/Library $driver
->  
->      cp "$out/Library/Application Support/org.pqrs/Karabiner-Elements/package-version" "$out/Library/Application Support/org.pqrs/Karabiner-Elements/version"
-> +    runHook postInstall
-> +  '';
-> +
-> +  postInstall = ''
-> +    find $out -type f -name '._embedded.provisionprofile' -exec rm -rf {} \;
-
-Maybe we can use a different command to extract the Payload so we don't need to do this
+in the driver especially,
+https://github.com/user-attachments/assets/f7a880d6-77c0-47b1-bc98-d023c4abe366
+there is still the embedding provision profile, and the weird extra which the find is looking for, needs to be removed to maintain notarization and codesignature which it is in this pr
