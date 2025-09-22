@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildNpmPackage: add support for `npm-shrinkwrap.json`
-Date: Mon, 22 Sep 2025 12:40:54 +0000
-Message-ID: <443832.r3252485873@nixpkgs.nixlore.dev>
-In-Reply-To: <443832@nixpkgs.nixlore.dev>
-References: <443832@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 13:10:27 +0000
+Message-ID: <443832.rc2368321112@nixpkgs.nixlore.dev>
+In-Reply-To: <443832.rc2368151319@nixpkgs.nixlore.dev>
+References: <443832@nixpkgs.nixlore.dev> <443832.rc2368151319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443832#pullrequestreview-3252485873
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443832#discussion_r2368321112
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This approach would feel a bit safer to reviewers, and I won't mind merge it and be responsible for it.
+> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
+> @@ -29,7 +37,7 @@ npmConfigHook() {
+>      fi
+>  
+>      local -r cacheLockfile="$npmDeps/package-lock.json"
+> -    local -r srcLockfile="$PWD/package-lock.json"
+> +    local -r srcLockfile="$(ifFileExists "$PWD/npm-shrinkwrap.json" "$PWD/package-lock.json")"
+
+I think that would fail if there were an existing `package-lock.json` file, which is perfectly valid as far as npm is concerned
