@@ -1,141 +1,56 @@
-From: "chun" <lamchunyu00@gmail.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/scx-loader: change scheduler_config to use nix instead of TOML
-Date: Mon, 22 Sep 2025 13:46:42 +0000
-Message-ID: <445224.patch.251122b79ca9@nixpkgs.nixlore.dev>
-In-Reply-To: <445224@nixpkgs.nixlore.dev>
-References: <445224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.manifestoo-core: add tests (and package python3Packages.pkg-metadata)
+Date: Mon, 22 Sep 2025 13:47:52 +0000
+Message-ID: <445225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445224/commits/251122b79ca93d5b0611f8d6d18dc7bde008941c
-X-GitHub-Login: gunbux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445225
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/scheduling/scx-loader.nix        | 98 +++++++++++++------
- 1 file changed, 67 insertions(+), 31 deletions(-)
+- **python3Packages.pkg-metadata: init at 0.3**
+- **python3Packages.manifestoo-core: add tests**
 
-diff --git a/nixos/modules/services/scheduling/scx-loader.nix b/nixos/modules/services/scheduling/scx-loader.nix
-index bf7179421712..b48149ae7bac 100644
---- a/nixos/modules/services/scheduling/scx-loader.nix
-+++ b/nixos/modules/services/scheduling/scx-loader.nix
-@@ -7,6 +7,7 @@
- }:
- let
-   cfg = config.services.scx_loader;
-+  tomlFormat = pkgs.formats.toml { };
- in
- {
-   options.services.scx_loader = {
-@@ -63,44 +64,79 @@ in
-     };
- 
-     scheduler_config = lib.mkOption {
--      type = lib.types.lines;
--      default = "";
--      example = ''
--        [scheds.scx_rustland]
--        auto_mode = []
--        gaming_mode = []
--        lowlatency_mode = []
--        powersave_mode = []
--        server_mode = []
--
--        [scheds.scx_lavd]
--        auto_mode = []
--        gaming_mode = ["--performance"]
--        lowlatency_mode = ["--performance"]
--        powersave_mode = ["--powersave"]
--        server_mode = []
--
--        [scheds.scx_flash]
--        auto_mode = []
--        gaming_mode = ["-m", "all"]
--        lowlatency_mode = ["-m", "performance", "-w", "-C", "0"]
--        powersave_mode = ["-m", "powersave", "-I", "10000", "-t", "10000", "-s", "10000", "-S", "1000"]
--        server_mode = ["-m", "all", "-s", "20000", "-S", "1000", "-I", "-1", "-D", "-L"]
--      '';
-+      type = tomlFormat.type;
-+      default = { };
-+      example = {
-+        scheds = {
-+          scx_rustland = {
-+            auto_mode = [ ];
-+            gaming_mode = [ ];
-+            lowlatency_mode = [ ];
-+            powersave_mode = [ ];
-+            server_mode = [ ];
-+          };
-+          scx_lavd = {
-+            auto_mode = [ ];
-+            gaming_mode = [ "--performance" ];
-+            lowlatency_mode = [ "--performance" ];
-+            powersave_mode = [ "--powersave" ];
-+            server_mode = [ ];
-+          };
-+          scx_flash = {
-+            auto_mode = [ ];
-+            gaming_mode = [
-+              "-m"
-+              "all"
-+            ];
-+            lowlatency_mode = [
-+              "-m"
-+              "performance"
-+              "-w"
-+              "-C"
-+              "0"
-+            ];
-+            powersave_mode = [
-+              "-m"
-+              "powersave"
-+              "-I"
-+              "10000"
-+              "-t"
-+              "10000"
-+              "-s"
-+              "10000"
-+              "-S"
-+              "1000"
-+            ];
-+            server_mode = [
-+              "-m"
-+              "all"
-+              "-s"
-+              "20000"
-+              "-S"
-+              "1000"
-+              "-I"
-+              "-1"
-+              "-D"
-+              "-L"
-+            ];
-+          };
-+        };
-+      };
-       description = ''
--        Scheduler configuration in TOML format. This will be added to the generated config file
-+        Scheduler configuration. This will be added to the generated TOML config file
-         after the default_sched and default_mode settings.
-       '';
-     };
-   };
- 
-   config = lib.mkIf cfg.enable {
--    environment.etc."scx_loader/config.toml".text = ''
--      default_sched = "${cfg.default_sched}"
--      default_mode = "${cfg.default_mode}"
--
--      ${cfg.scheduler_config}
--    '';
-+    environment.etc."scx_loader/config.toml".source = tomlFormat.generate "config.toml" (
-+      cfg.scheduler_config
-+      // {
-+        default_sched = cfg.default_sched;
-+        default_mode = cfg.default_mode;
-+      }
-+    );
- 
-     systemd.services.scx_loader = {
-       description = "DBUS on-demand loader of sched_ext schedulers";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445225
+base-commit: ae41c334a4504c6a8575583e57719f4b664687e6
