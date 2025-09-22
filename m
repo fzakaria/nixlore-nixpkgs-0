@@ -1,19 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dipy: 1.9.0 -> 1.11.0
-Date: Mon, 22 Sep 2025 17:16:26 +0000
-Message-ID: <445276.r3254157992@nixpkgs.nixlore.dev>
-In-Reply-To: <445276@nixpkgs.nixlore.dev>
-References: <445276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: 0.17.0 -> 0.18.0
+Date: Mon, 22 Sep 2025 17:18:15 +0000
+Message-ID: <445257.merged.1758561495@nixpkgs.nixlore.dev>
+In-Reply-To: <445257@nixpkgs.nixlore.dev>
+References: <445257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445276#pullrequestreview-3254157992
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445257
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Merged into master as b9b33887be83741763b6c21c4d00ac165062b808.
