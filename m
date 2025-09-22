@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencollada: homogenize and patch for cmake4
-Date: Mon, 22 Sep 2025 21:51:59 +0000
-Message-ID: <445329.r3255297660@nixpkgs.nixlore.dev>
-In-Reply-To: <445329@nixpkgs.nixlore.dev>
-References: <445329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] various: use more accurate int types
+Date: Mon, 22 Sep 2025 21:53:48 +0000
+Message-ID: <445244.merged.1758578028@nixpkgs.nixlore.dev>
+In-Reply-To: <445244@nixpkgs.nixlore.dev>
+References: <445244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445329#pullrequestreview-3255297660
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445244
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 2032412fdb550772cbc2e9f1ca8e38cfbe343bdb.
