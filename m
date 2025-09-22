@@ -1,15 +1,20 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gossip: add copyDesktopItems mimeTypes
-Date: Mon, 22 Sep 2025 07:45:34 +0000
-Message-ID: <445073.merged.1758527134@nixpkgs.nixlore.dev>
-In-Reply-To: <445073@nixpkgs.nixlore.dev>
-References: <445073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gancioPlugins.telegram-bridge: 1.0.5 -> 1.0.6
+Date: Mon, 22 Sep 2025 07:49:30 +0000
+Message-ID: <445164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445073
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c083fabc40cbb298c14dfa6affd95ca5f8f671d3.
+Bot-based backport to `release-25.05`, triggered by a label in #419166.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445164
+base-commit: 033cc13ab4c1a60b3527b242755aa625001ff1f9
