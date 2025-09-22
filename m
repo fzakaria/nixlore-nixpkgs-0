@@ -1,62 +1,59 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix_2_29: drop
-Date: Mon, 22 Sep 2025 21:07:56 +0000
-Message-ID: <445335.patch.713d48c1db8a@nixpkgs.nixlore.dev>
-In-Reply-To: <445335@nixpkgs.nixlore.dev>
-References: <445335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] immich: 1.142.1 -> 1.143.1
+Date: Mon, 22 Sep 2025 21:08:12 +0000
+Message-ID: <445336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445335/commits/713d48c1db8a161a28a1381f99b2ddbde1084f4c
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445336
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 26 +++++--------------
- 1 file changed, 7 insertions(+), 19 deletions(-)
+Diff: https://github.com/immich-app/immich/compare/v1.142.1...v1.143.1
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 877ab89b4a8e..445a993d3af1 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -138,20 +138,6 @@ lib.makeExtensible (
-         self_attribute_name = "nix_2_28";
-       };
- 
--      nixComponents_2_29 = nixDependencies.callPackage ./modular/packages.nix rec {
--        version = "2.29.2";
--        inherit maintainers teams;
--        otherSplices = generateSplicesForNixComponents "nixComponents_2_29";
--        src = fetchFromGitHub {
--          owner = "NixOS";
--          repo = "nix";
--          tag = version;
--          hash = "sha256-50p2sG2RFuRnlS1/Vr5et0Rt+QDgfpNE2C2WWRztnbQ=";
--        };
--      };
--
--      nix_2_29 = addTests "nix_2_29" self.nixComponents_2_29.nix-everything;
--
-       nixComponents_2_30 = nixDependencies.callPackage ./modular/packages.nix rec {
-         version = "2.30.3";
-         inherit maintainers teams;
-@@ -233,11 +219,13 @@ lib.makeExtensible (
-         ) (lib.range 4 23)
-       )
-       // {
--        nixComponents_2_27 = throw "nixComponents_2_27 has been removed. use nixComponents_git.";
--        nix_2_24 = throw "nix_2_24 has been removed. use nix_2_28.";
--        nix_2_26 = throw "nix_2_26 has been removed. use nix_2_28.";
--        nix_2_27 = throw "nix_2_27 has been removed. use nix_2_28.";
--        nix_2_25 = throw "nix_2_25 has been removed. use nix_2_28.";
-+        nixComponents_2_27 = throw "nixComponents_2_27 has been removed. use nixComponents_2_31.";
-+        nixComponents_2_29 = throw "nixComponents_2_29 has been removed. use nixComponents_2_31.";
-+        nix_2_24 = throw "nix_2_24 has been removed. use nix_2_31.";
-+        nix_2_26 = throw "nix_2_26 has been removed. use nix_2_31.";
-+        nix_2_27 = throw "nix_2_27 has been removed. use nix_2_31.";
-+        nix_2_25 = throw "nix_2_25 has been removed. use nix_2_31.";
-+        nix_2_29 = throw "nix_2_29 has been removed. use nix_2_31.";
- 
-         minimum = throw "nixVersions.minimum has been removed. Use a specific version instead.";
-         unstable = throw "nixVersions.unstable has been removed. use nixVersions.latest or the nix flake.";
+Changelog:
+https://github.com/immich-app/immich/releases/tag/v1.143.0
+https://github.com/immich-app/immich/releases/tag/v1.143.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445336
+base-commit: bb0461d390c3d5423f41136fe9b2f3aca1391a9e
