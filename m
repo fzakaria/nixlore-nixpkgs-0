@@ -1,33 +1,45 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] haskellPackages.cryptonite: make krank ignore closed issue tracker
-Date: Mon, 22 Sep 2025 00:58:10 +0000
-Message-ID: <445108.patch.bfae6217959b@nixpkgs.nixlore.dev>
-In-Reply-To: <445108@nixpkgs.nixlore.dev>
-References: <445108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaperglot-cli: 1.1.0 -> 1.1.2
+Date: Mon, 22 Sep 2025 00:58:28 +0000
+Message-ID: <445100.r3250252294@nixpkgs.nixlore.dev>
+In-Reply-To: <445100@nixpkgs.nixlore.dev>
+References: <445100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445108/commits/bfae6217959be606931a647c642a0127662e96df
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445100#pullrequestreview-3250252294
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cryptonite has been abandoned and all issues are reported as closed by
-the GitHub API since the repository has been archived.
----
- pkgs/development/haskell-modules/configuration-arm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
-index 5a4df23a384c..c124a4e5fc1f 100644
---- a/pkgs/development/haskell-modules/configuration-arm.nix
-+++ b/pkgs/development/haskell-modules/configuration-arm.nix
-@@ -117,7 +117,7 @@ self: super:
-   # AARCH32-SPECIFIC OVERRIDES
- 
-   # KAT/ECB/D2 test segfaults on armv7l
--  # https://github.com/haskell-crypto/cryptonite/issues/367
-+  # https://github.com/haskell-crypto/cryptonite/issues/367 krank:ignore-line
-   cryptonite = dontCheck super.cryptonite;
- }
- // lib.optionalAttrs (with pkgs.stdenv.hostPlatform; isAarch && isAndroid) {
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445100`
+Commit: `4a1b1ed9fdc36d0398cba78e28ba20534903efcd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shaperglot-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shaperglot-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shaperglot-cli
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
