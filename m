@@ -1,29 +1,31 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
-Date: Mon, 22 Sep 2025 18:36:11 +0000
-Message-ID: <444470.rc2369812011@nixpkgs.nixlore.dev>
-In-Reply-To: <444470.rc2369352731@nixpkgs.nixlore.dev>
-References: <444470@nixpkgs.nixlore.dev> <444470.rc2369352731@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 18:42:36 +0000
+Message-ID: <444470.rc2369838243@nixpkgs.nixlore.dev>
+In-Reply-To: <444470.rc2369644194@nixpkgs.nixlore.dev>
+References: <444470@nixpkgs.nixlore.dev> <444470.rc2369644194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#discussion_r2369812011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#discussion_r2369838243
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -478,7 +482,12 @@ let
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -594,11 +595,17 @@ stdenvNoCC.mkDerivation {
 > [...]
->            nativeBuildInputs
->            ++ optional separateDebugInfo' ../../build-support/setup-hooks/separate-debug-info.sh
-> -          ++ optional isWindows ../../build-support/setup-hooks/win-dll-link.sh
-> +          ++ optional isWindows (
-> +            if isCygwin then
-> +              ../../build-support/setup-hooks/cygwin-dll-link.sh
-> +            else
-> +              ../../build-support/setup-hooks/win-dll-link.sh
+> +            echo addToSearchPath "LINK_DLL_FOLDERS" "${cc_bin}/lib" >> $out
+> +          ''
+> +        else
+> +          ''
+> +            echo addToSearchPath "LINK_DLL_FOLDERS" "${cc_solib}/lib" > $out
+> +            echo addToSearchPath "LINK_DLL_FOLDERS" "${cc_solib}/lib64" >> $out
+> +            echo addToSearchPath "LINK_DLL_FOLDERS" "${cc_solib}/lib32" >> $out
+> +          '';
 
-The problem is, since it's cross compilation, it would be very easy for me to break something at runtime, which can only be reproduced on windows (or _maybe_ wine).
+Shared libraries in cygwin generally go in `$bin`, and that's what's happening with cygwin1.dll.
 
-I'll try to sort it out, but I mostly did this out of an abundance of caution, and with the expectation that the dll linker would evolve into something that is usable on other windows platforms.
+We actually don't currently need this as long as `cygwin-nobin` is being used, but I'd like to leave open the option of building with a static link to `cygwin1.dll`.
+
+I think in general we don't want to be linking it, because it's essentially the kernel of the operating system, and you don't want multiple instances of `cygwin1.dll` being used in a system.  That was my reasoning for `cygwin-nobin`.
