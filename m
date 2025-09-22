@@ -1,36 +1,30 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] thunderbird-latest-bin-unwrapped: 142.0 -> 143.0
-Date: Mon, 22 Sep 2025 00:38:44 +0000
-Message-ID: <444848.r3250239850@nixpkgs.nixlore.dev>
-In-Reply-To: <444848@nixpkgs.nixlore.dev>
-References: <444848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazarr: 1.5.2 -> 1.5.3
+Date: Mon, 22 Sep 2025 00:39:37 +0000
+Message-ID: <444709.c3316405819@nixpkgs.nixlore.dev>
+In-Reply-To: <444709@nixpkgs.nixlore.dev>
+References: <444709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444848#pullrequestreview-3250239850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444709#issuecomment-3316405819
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Ah, this seems normal: #438518. Strange!
-
-My local nixpkgs-review LGTM.
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review`
-Commit: `004cb3d9fae4a377d00c8b40b29a9c155b2232ed`
+Command: `nixpkgs-review pr 444709  -p nixosTests.bazarr`
+Commit: [`c9cdf9dd33b93cdc783961e491394e1c5df16f3e`](https://github.com/NixOS/nixpkgs/commit/c9cdf9dd33b93cdc783961e491394e1c5df16f3e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9cdf9dd33b93cdc783961e491394e1c5df16f3e..pull/444709/head))
+Merge: [`249880091a29dff102393eff77bf8d61214fc4aa`](https://github.com/NixOS/nixpkgs/commit/249880091a29dff102393eff77bf8d61214fc4aa)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17901174361
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 test built:
 
-- thunderbird-bin
-- thunderbird-latest-bin-unwrapped
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+- nixosTests.bazarr
