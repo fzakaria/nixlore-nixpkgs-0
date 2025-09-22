@@ -1,15 +1,36 @@
-From: "m-j-r" <m-j-r@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_016/100]_[Backport_release-25.05]_nixos/nextcloud:_remov?= =?utf-8?q?e_X-XSS-Protection_(#4=E2=80=A6?=
-Date: Mon, 22 Sep 2025 09:47:29 +0000
-Message-ID: <445181.patch.cb967490891d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] uutils-coreutils: Add myself as maintainer
+Date: Mon, 22 Sep 2025 09:47:30 +0000
+Message-ID: <445181.patch.f1e7cc4ea405@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/cb967490891d022cc3cbd52bdb57d654eb45e4d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/f1e7cc4ea405b3e8511111ab7bad60dfdbbca1ec
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cb967490891d022cc3cbd52bdb57d654eb45e4d8 is a merge and has no patch of its own.]
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+(cherry picked from commit f26bd9d630661a511ad75d35752db80947263ee7)
+---
+ pkgs/by-name/uu/uutils-coreutils/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
+index 155fbd8d9f55..fabb9f2d8e65 100644
+--- a/pkgs/by-name/uu/uutils-coreutils/package.nix
++++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
+@@ -69,7 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://github.com/uutils/coreutils";
+     changelog = "https://github.com/uutils/coreutils/releases/tag/${finalAttrs.version}";
+-    maintainers = with lib.maintainers; [ siraben ];
++    maintainers = with lib.maintainers; [
++      siraben
++      matthiasbeyer
++    ];
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
+   };
