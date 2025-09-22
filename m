@@ -1,21 +1,25 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/config/lix: init
-Date: Mon, 22 Sep 2025 20:39:57 +0000
-Message-ID: <445223.c3321414955@nixpkgs.nixlore.dev>
-In-Reply-To: <445223@nixpkgs.nixlore.dev>
-References: <445223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pystring: 1.1.3 -> 1.1.4-unstable-2025-06-23
+Date: Mon, 22 Sep 2025 20:40:04 +0000
+Message-ID: <445327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445223#issuecomment-3321414955
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445327
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not super easy to review, as I only have nix-darwin systems and this happens completely in nixos. :/
+Update pystring to the latest git version.
+* A version from git is used instead of `1.1.4`, because `1.1.4` does not support cmake 4.
+* The patch that was previously applied is no longer required as the CMakeFile is now available in upstream
 
-As ar as I understand how this works, the previous way of doing this, with the lixPackageSets had the advantage that ofborg/hydra built all the different package sets. With this approach we get to build those packages ourselves, right?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 
-That being said, I was hoping that the existing packageSets could be reworked slightly, so they can serve as the backend for this NixOS overlay. Is that something that is a) even possible and b) upstream able? I have heard that the project does not do overlays as part of nixpkgs, but a packageSet that can also be used as an overlay could perhaps be fine? Another advantage of this approach would be that we can share the brunt of the work (creating the package sets/ overlays in nixpkgs instead having to replicate them in nix-darwin, nixos and everything else).
-
-Other than that, this is way simpler than what I had gotten out of talking to @yayayayaka and you about how this might be done. I really like how clean and simple this has come out.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445327
+base-commit: be3c62115010e4c483bbabf3187592568e17372c
