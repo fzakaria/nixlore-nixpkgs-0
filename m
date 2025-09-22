@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tkinter: fix python 3.11 compatibility
-Date: Mon, 22 Sep 2025 09:06:34 +0000
-Message-ID: <445166.closed.1758531994@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 09:06:36 +0000
+Message-ID: <445166.reopened.1758531996@nixpkgs.nixlore.dev>
 In-Reply-To: <445166@nixpkgs.nixlore.dev>
 References: <445166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
