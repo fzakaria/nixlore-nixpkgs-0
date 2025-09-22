@@ -1,34 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.piqp: 0.6.0 -> 0.6.2
-Date: Mon, 22 Sep 2025 22:09:01 +0000
-Message-ID: <445339.c3321648680@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 22:12:02 +0000
+Message-ID: <445339.merged.1758579122@nixpkgs.nixlore.dev>
 In-Reply-To: <445339@nixpkgs.nixlore.dev>
 References: <445339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445339#issuecomment-3321648680
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445339
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445339`
-Commit: `2fa0d23c2b5e86e3778a5b47476645b82d4fe776`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.piqp
-- python312Packages.piqp.dist
-- python312Packages.qpsolvers
-- python312Packages.qpsolvers.dist
-- python313Packages.piqp
-- python313Packages.piqp.dist
-- python313Packages.qpsolvers
-- python313Packages.qpsolvers.dist
+Merged into master as 2df4479a9e3f72e7ac3c2c84d2ff7b6d1075b705.
