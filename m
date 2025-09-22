@@ -1,12 +1,12 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitlab-ci-linter: init at 2.4.0
-Date: Mon, 22 Sep 2025 14:34:31 +0000
-Message-ID: <445230.rc2368738488@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 14:34:43 +0000
+Message-ID: <445230.rc2368739360@nixpkgs.nixlore.dev>
 In-Reply-To: <445230.patch.664b29a0eea1@nixpkgs.nixlore.dev>
 References: <445230@nixpkgs.nixlore.dev> <445230.patch.664b29a0eea1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445230#discussion_r2368738488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445230#discussion_r2368739360
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/gi/gitlab-ci-linter/package.nix b/pkgs/by-name/gi/gitlab-ci-linter/package.nix
 > @@ -0,0 +1,37 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitLab,
-> +}:
-> +
-> +buildGoModule rec {
+> [...]
+> +  meta = {
+> +    description = "gitlab-ci lint tool for validating .gitlab-ci.yml using Gitlab API. Can be used as git pre-commit hook. Can be used with custom Gitlab instance.";
+> +    homepage = "https://gitlab.com/orobardet/gitlab-ci-linter";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ caniko ];
+> +    mainProgram = pname;
+> +  };
+> +}
 
 ```suggestion
-buildGoModule (finalAttrs: {
+})
 ```
-a bit more convenient for overrides + you can see exactly where which attr comes from + can reuse implicit attrs
