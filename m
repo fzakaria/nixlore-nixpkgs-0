@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: gate command execution for `installShellCompletion` behind `buildPlatform.canExecute hostPlatform`
-Date: Mon, 22 Sep 2025 01:12:36 +0000
-Message-ID: <442353.merged.1758503556@nixpkgs.nixlore.dev>
-In-Reply-To: <442353@nixpkgs.nixlore.dev>
-References: <442353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron_35-bin: mark as insecure because it's EOL; electron-source.electron_35: remove as it's EOL
+Date: Mon, 22 Sep 2025 04:40:17 +0000
+Message-ID: <442413.r3250559082@nixpkgs.nixlore.dev>
+In-Reply-To: <442413@nixpkgs.nixlore.dev>
+References: <442413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442353
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442413#pullrequestreview-3250559082
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37253372771ec189b0624e15805ca85755b22440.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
