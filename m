@@ -1,40 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/36] nixos/resilio: use `types.port`
-Date: Mon, 22 Sep 2025 14:52:03 +0000
-Message-ID: <445243.patch.637a25958768@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/36] nixos/gitlab: use `types.port`
+Date: Mon, 22 Sep 2025 14:52:04 +0000
+Message-ID: <445243.patch.2fb06be29f0a@nixpkgs.nixlore.dev>
 In-Reply-To: <445243@nixpkgs.nixlore.dev>
 References: <445243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445243/commits/637a25958768b9cc82eec425c2e29d8cbf8b8ffc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445243/commits/2fb06be29f0a65c90f6958bcf0028ec3b7222a03
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/resilio.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/gitlab.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
-index 25ad4b13daf2..93e5b2c74cfc 100644
---- a/nixos/modules/services/networking/resilio.nix
-+++ b/nixos/modules/services/networking/resilio.nix
-@@ -113,7 +113,7 @@ in
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index a604bc88b3bf..240561f20278 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -638,7 +638,7 @@ in
+           description = "External address used to access registry from the internet";
+         };
+         externalPort = mkOption {
+-          type = types.int;
++          type = types.port;
+           description = "External port used to access registry from the internet";
+         };
        };
- 
-       listeningPort = mkOption {
--        type = types.int;
-+        type = types.port;
-         default = 0;
-         example = 44444;
-         description = ''
-@@ -166,7 +166,7 @@ in
-       };
- 
-       httpListenPort = mkOption {
--        type = types.int;
-+        type = types.port;
-         default = 9000;
-         description = ''
-           HTTP port to bind on.
