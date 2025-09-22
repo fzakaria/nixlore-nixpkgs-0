@@ -1,15 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: update meta.homepage
-Date: Mon, 22 Sep 2025 01:06:24 +0000
-Message-ID: <445061.merged.1758503184@nixpkgs.nixlore.dev>
-In-Reply-To: <445061@nixpkgs.nixlore.dev>
-References: <445061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] rio: update meta.homepage
+Date: Mon, 22 Sep 2025 01:07:06 +0000
+Message-ID: <445112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445061
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445112
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee9d4a9ecfd2cd415d33729776ed7ad7efd6377c.
+Bot-based backport to `release-25.05`, triggered by a label in #445061.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445112
+base-commit: c536be27fe88f91a3023671beabf618f19768e0a
