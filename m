@@ -1,27 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] apple-sdk: clean up and improve compatibility with Swift
-Date: Mon, 22 Sep 2025 00:39:31 +0000
-Message-ID: <445094.rc2366472111@nixpkgs.nixlore.dev>
-In-Reply-To: <445094.patch.475f17b86511@nixpkgs.nixlore.dev>
-References: <445094@nixpkgs.nixlore.dev> <445094.patch.475f17b86511@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 00:40:28 +0000
+Message-ID: <445094.rc2366472688@nixpkgs.nixlore.dev>
+In-Reply-To: <445094.patch.c93f6d5545b3@nixpkgs.nixlore.dev>
+References: <445094@nixpkgs.nixlore.dev> <445094.patch.c93f6d5545b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445094#discussion_r2366472111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445094#discussion_r2366472688
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix b/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
-> @@ -66,8 +64,11 @@ self: super: {
-> [...]
-> -      for header in '${lib.getDev libiconv}/include/'* '${lib.getDev ncurses}/include/'*; do
-> +      for header in '${lib.getDev libiconv}/include/'* '${lib.getDev ncurses}/include/'* '${cupsHeaders}/include/'*; do
->          ln -s "$header" "usr/include/$(basename "$header")"
->        done
->      '';
-> +
-> +  # Exported to allow the headers to pass the requisites check in the stdenv bootstrap.
-> +  passthru = (super.passthru or { }) // { cups-headers = cupsHeaders; };
+> diff --git a/pkgs/by-name/ap/apple-sdk/package.nix b/pkgs/by-name/ap/apple-sdk/package.nix
+> @@ -90,6 +90,11 @@ stdenvNoCC.mkDerivation (
+>          ln -s "${sdkName}" "$sdkpath/MacOSX${sdkMajor}.sdk"
+>          ln -s "${sdkName}" "$sdkpath/MacOSX.sdk"
+>  
+> +        # Swift adds these locations to its search paths. Avoid spurious warnings by making sure they exist.
+> +        mkdir -p "$platformPath/Developer/Library/Frameworks"
+> +        mkdir -p "$platformPath/Developer/Library/PrivateFrameworks"
+> +        mkdir -p "$platformPath/Developer/usr/lib"
 
-Any reason for the different case here?
+😔
+
+Will `xcode-select --print-path` print this path?
