@@ -1,47 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 11.5.0 -> 12.0.0
-Date: Mon, 22 Sep 2025 01:21:39 +0000
-Message-ID: <445114.patch.a2260884e581@nixpkgs.nixlore.dev>
-In-Reply-To: <445114@nixpkgs.nixlore.dev>
-References: <445114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apple-sdk: clean up and improve compatibility with Swift
+Date: Mon, 22 Sep 2025 01:22:56 +0000
+Message-ID: <445094.rc2366498005@nixpkgs.nixlore.dev>
+In-Reply-To: <445094.rc2366472688@nixpkgs.nixlore.dev>
+References: <445094@nixpkgs.nixlore.dev> <445094.rc2366472688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445114/commits/a2260884e581092471a9df71be0e406add45c7fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445094#discussion_r2366498005
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ap/apple-sdk/package.nix b/pkgs/by-name/ap/apple-sdk/package.nix
+> @@ -90,6 +90,11 @@ stdenvNoCC.mkDerivation (
+>          ln -s "${sdkName}" "$sdkpath/MacOSX${sdkMajor}.sdk"
+>          ln -s "${sdkName}" "$sdkpath/MacOSX.sdk"
+>  
+> +        # Swift adds these locations to its search paths. Avoid spurious warnings by making sure they exist.
+> +        mkdir -p "$platformPath/Developer/Library/Frameworks"
+> +        mkdir -p "$platformPath/Developer/Library/PrivateFrameworks"
+> +        mkdir -p "$platformPath/Developer/usr/lib"
 
-diff --git a/pkgs/by-name/fa/fastly/package.nix b/pkgs/by-name/fa/fastly/package.nix
-index a2c8b81be704..268a56ce919b 100644
---- a/pkgs/by-name/fa/fastly/package.nix
-+++ b/pkgs/by-name/fa/fastly/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "11.5.0";
-+  version = "12.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-o2/gwXODAS4eex6q91hxbNx2RHNt5z8eaT3ZXS7D634=";
-+    hash = "sha256-Cq4pTp9K6vsQrdWz9kMdX1K1KR26e/qPL55xqiZ5kYM=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -34,7 +34,7 @@ buildGoModule rec {
-     "cmd/fastly"
-   ];
- 
--  vendorHash = "sha256-qoRlUCAnJHt9B1w9R4dBtkvqKhk3hum6OjzraPKAzk0=";
-+  vendorHash = "sha256-vjTqT/Gv8FU0HNvYqXIE9OCNRsJ8GbUNXIxXDdhDclc=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+I wouldn’t expect it to print those paths. It should only print `$DEVELOPER_DIR`.
