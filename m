@@ -1,43 +1,15 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] haskellPackages.ihp-openai: add maintainer mpscholten
-Date: Mon, 22 Sep 2025 12:32:53 +0000
-Message-ID: <445213.patch.579cafc7a488@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] haskellPackages.ihp-openai: unbreak (#445026)
+Date: Mon, 22 Sep 2025 12:32:54 +0000
+Message-ID: <445213.patch.ed14964074c3@nixpkgs.nixlore.dev>
 In-Reply-To: <445213@nixpkgs.nixlore.dev>
 References: <445213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/579cafc7a4881aa830d297e237edecb5d1b697a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213/commits/ed14964074c344db4fea91a514defb78f6b9dee9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
- 2 files changed, 2 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 4dfef1e27b2e..f0c49c4681f6 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -376,6 +376,7 @@ package-maintainers:
-     - amazonka
-     - libssh2
-     - sitemap
-+    - ihp-openai
-   ncfavier:
-     - Agda
-     - irc-client
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index acdd5305ae84..ea66cea14080 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -373578,6 +373578,7 @@ self: {
-       ];
-       description = "Call GPT4 from your Haskell apps";
-       license = lib.licenses.mit;
-+      maintainers = [ lib.maintainers.mpscholten ];
-     }
-   ) { };
- 
+[nixlore: commit ed14964074c344db4fea91a514defb78f6b9dee9 is a merge and has no patch of its own.]
