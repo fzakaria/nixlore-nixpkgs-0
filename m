@@ -1,19 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium: xslt rendering broken, gives white (blank) page
-Date: Sun, 21 Sep 2025 20:44:53 +0000
-Message-ID: <430666.c3316252015@nixpkgs.nixlore.dev>
-In-Reply-To: <430666@nixpkgs.nixlore.dev>
-References: <430666@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tailscale: `tailscaled-autoconnect.service` prevents `multi-user.target` from reaching "active" state when server errors
+Date: Mon, 22 Sep 2025 11:56:17 +0000
+Message-ID: <430756.c3318530400@nixpkgs.nixlore.dev>
+In-Reply-To: <430756@nixpkgs.nixlore.dev>
+References: <430756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430666#issuecomment-3316252015
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430756#issuecomment-3318530400
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, sorry for leaving you hanging for that long, but fwiw I have good news. 
+> tailscaled-autoconnect.service currently runs forever if tailscaled fails to connect.
 
-I found the issue! I am not sure why I didn't notice the issue sooner, but it is what it is.
-
-Will file a PR for unstable/master soon and then backport that to release-25.05. Meaning the fix will likely reach you some time within the coming 7 days.
+This should be resolved now in nixos-unstable after #396399. If not, I would be interested to hear.
