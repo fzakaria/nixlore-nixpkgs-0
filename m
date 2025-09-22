@@ -1,91 +1,53 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/newt: declarative resource management
-Date: Mon, 22 Sep 2025 17:00:54 +0000
-Message-ID: <445279.c3320207008@nixpkgs.nixlore.dev>
-In-Reply-To: <445279@nixpkgs.nixlore.dev>
-References: <445279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tlsh: fix build with cmake 4
+Date: Mon, 22 Sep 2025 17:01:56 +0000
+Message-ID: <445281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445279#issuecomment-3320207008
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445281
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WIP WIP, 
-this is the config i am using:
-```
-{ config, pkgs, ... }:
-{
-  # agenix
-  age = {
-    secrets.newtConf.file = ../secrets/newtConf.age;
-    identityPaths = [ "/etc/age/id_ed25519" ];
-  };
-  imports = [ "/home/jack/dev/nix/nixpkgs/nixos/modules/services/networking/newt_TEST.nix" ];
-  services.newt_TEST = {
-    package = pkgs.buildGoModule rec {
-      pname = "newt";
-      version = "1.5.0";
-      src = pkgs.fetchFromGitHub {
-        owner = "fosrl";
-        repo = "newt";
-        tag = version;
-        hash = "sha256-uIlBAqe93MqMSN0Nghlfa1cLbMlcg3iMCzIu0U16h5o=";
-      };
-      vendorHash = "sha256-FeDNv1mLTvXYUDOHzyPP7uA+fOt/j0VT7CM6IyoMuTQ=";
-      postPatch = ''
-        substituteInPlace main.go \
-          --replace-fail "version_replaceme" "${version}"
-      '';
-      ldflags = [
-        "-s"
-        "-w"
-      ];
-    };
+## Things done
 
-    enable = true;
-    settings = {
-      endpoint = "https://pangolin.spectrumtijger.nl";
-    };
-    # this could be a map
-    proxy-resources = {
-      proxy-resources = {
-        jellyfin = {
-          name = "Jellyfin";
-          protocol = "http";
-          full-domain = "jfn.spectrumtijger.nl";
-          host-header = "spectrumtijger.nl";
-          tls-server-name = "spectrumtijger.nl";
-          targets = [
-            {
-              site = "glass-black-capped-marmot";
-              hostname = "localhost";
-              method = "http";
-              port = 8096;
-            }
-          ];
-          auth.sso-enabled = true;
-        };
-        immich = {
-          name = "Immich";
-          protocol = "http";
-          full-domain = "photos.spectrumtijger.nl";
-          host-header = "spectrumtijger.nl";
-          tls-server-name = "spectrumtijger.nl";
-          targets = [
-            {
-              site = "glass-black-capped-marmot";
-              hostname = "localhost";
-              method = "http";
-              port = 2283;
-            }
-          ];
-          auth.sso-enabled = true;
-        };
-      };
-    };
-    environmentFile = config.age.secrets.newtConf.path;
-  };
-}
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445281
+base-commit: 2d5317c1a036fbcf091c2a29f89c11ef456ef2cd
