@@ -1,15 +1,40 @@
-From: "m-j-r" <m-j-r@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_038/100]_[Backport_release-25.05]_invidious:_2.20250504.?= =?utf-8?q?0_->_2.20250913.0_(#44=E2=80=A6?=
-Date: Mon, 22 Sep 2025 09:47:51 +0000
-Message-ID: <445181.patch.ecaf09874aa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.mandown: 1.12.1 -> 1.12.2
+Date: Mon, 22 Sep 2025 09:47:52 +0000
+Message-ID: <445181.patch.72ab9afc1f09@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/ecaf09874aa844f295d6a05b7d6133ab80a5cd7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/72ab9afc1f09b08119c5eb4f8315aac0642d90b0
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ecaf09874aa844f295d6a05b7d6133ab80a5cd7f is a merge and has no patch of its own.]
+(cherry picked from commit 64d8c26461ab118cdfc5eaaf010e7954323ad041)
+---
+ pkgs/development/python-modules/mandown/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mandown/default.nix b/pkgs/development/python-modules/mandown/default.nix
+index e5ba64712239..3f18f9a41923 100644
+--- a/pkgs/development/python-modules/mandown/default.nix
++++ b/pkgs/development/python-modules/mandown/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mandown";
+-  version = "1.12.1";
++  version = "1.12.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "potatoeggy";
+     repo = "mandown";
+     tag = "v${version}";
+-    hash = "sha256-dx92a1YI1BW90E2u+v9fggWzrg0mqsV+INNq+2aLmFI=";
++    hash = "sha256-kbzh6qbex3PzdE53rx9Sxff1lhh1yYjehdEJ9Srq5gY=";
+   };
+ 
+   build-system = [
