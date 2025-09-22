@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 22 Sep 2025 18:53:08 +0000
-Message-ID: <444721.c3320834210@nixpkgs.nixlore.dev>
-In-Reply-To: <444721@nixpkgs.nixlore.dev>
-References: <444721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pypiserver: 2.3.2 -> 2.4.0
+Date: Mon, 22 Sep 2025 19:00:22 +0000
+Message-ID: <444961.c3320871175@nixpkgs.nixlore.dev>
+In-Reply-To: <444961@nixpkgs.nixlore.dev>
+References: <444961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3320834210
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444961#issuecomment-3320871175
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No issues to report for stdenv.
+FYI this PR was a duplicate of this one https://github.com/NixOS/nixpkgs/pull/434976, and it may have broken the package. Unfortunately I haven't had time to dig in or respond to this PR in time.
