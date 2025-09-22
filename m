@@ -1,19 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.equinox: relax time threshold on performance test
-Date: Mon, 22 Sep 2025 09:34:47 +0000
-Message-ID: <445177.r3251430762@nixpkgs.nixlore.dev>
-In-Reply-To: <445177@nixpkgs.nixlore.dev>
-References: <445177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-spanner: 3.57.0 -> 3.58.0
+Date: Mon, 22 Sep 2025 09:37:05 +0000
+Message-ID: <445161.r3251438821@nixpkgs.nixlore.dev>
+In-Reply-To: <445161@nixpkgs.nixlore.dev>
+References: <445161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445177#pullrequestreview-3251430762
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445161#pullrequestreview-3251438821
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks! Let's see if this suffices for the next Hydra build. If not, I'll circle back.
+Change looks good to me.
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
