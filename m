@@ -1,64 +1,37 @@
-From: "ToasterUwU" <Aki@ToasterUwU.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] mprisence: init at 1.2.4
-Date: Mon, 22 Sep 2025 15:27:15 +0000
-Message-ID: <445248.patch.000f2b045472@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] proton-ge-bin: GE-Proton10-11 -> GE-Proton10-12
+Date: Mon, 22 Sep 2025 15:27:16 +0000
+Message-ID: <445248.patch.c5e8147551ce@nixpkgs.nixlore.dev>
 In-Reply-To: <445248@nixpkgs.nixlore.dev>
 References: <445248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/000f2b045472646b58a38779f8d9fa01638b7448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/c5e8147551ce1332e69620264f06583a5353908e
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c08b21a748456085fda4f9f05076e58e68d4fdc)
+(cherry picked from commit 4f3e0b708cadf6ebe60653f8eba3e3c10a7071f3)
 ---
- pkgs/by-name/mp/mprisence/package.nix | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/mp/mprisence/package.nix
+ pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-new file mode 100644
-index 000000000000..70adacdba0dc
---- /dev/null
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  dbus,
-+  openssl,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "mprisence";
-+  version = "1.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "lazykern";
-+    repo = "mprisence";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-eUUUHjR6wnbaPb1QD9luEVvu5qSAxG5c4TuMjnzRV40=";
-+  };
-+
-+  cargoHash = "sha256-BnzDMvwqQ56VFc7AuzsfyZ002qcmRaAOMfipynZ1/Mc=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    dbus
-+    openssl
-+  ];
-+
-+  meta = with lib; {
-+    description = "Highly customizable Discord Rich Presence for MPRIS media players on Linux";
-+    homepage = "https://github.com/lazykern/mprisence";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ toasteruwu ];
-+    sourceProvenance = with sourceTypes; [ fromSource ];
-+    mainProgram = "mprisence";
-+  };
-+})
+diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
+index 1e62be6dfb21..275efa042add 100644
+--- a/pkgs/by-name/pr/proton-ge-bin/package.nix
++++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
+@@ -9,11 +9,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "proton-ge-bin";
+-  version = "GE-Proton10-11";
++  version = "GE-Proton10-12";
+ 
+   src = fetchzip {
+     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
+-    hash = "sha256-gTf8k0fx0KGCHVTQLkZli/CvZMkVVNpgBDpI/eiuynE=";
++    hash = "sha256-mjqcN/gTfAlPDXgJUm8qxH+jvNN8iiIuF33hSQ5Y/Vo=";
+   };
+ 
+   dontUnpack = true;
