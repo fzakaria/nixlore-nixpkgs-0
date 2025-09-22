@@ -1,20 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] witsy: init at 2.14.0
-Date: Mon, 22 Sep 2025 16:42:58 +0000
-Message-ID: <445258.c3320123493@nixpkgs.nixlore.dev>
-In-Reply-To: <445258@nixpkgs.nixlore.dev>
-References: <445258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unison-ucm: 0.5.47 -> 0.5.48
+Date: Mon, 22 Sep 2025 16:43:09 +0000
+Message-ID: <445262.r3253984813@nixpkgs.nixlore.dev>
+In-Reply-To: <445262@nixpkgs.nixlore.dev>
+References: <445262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445258#issuecomment-3320123493
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445262#pullrequestreview-3253984813
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-before i glance at the code: please read the contributing docs on commit conventions
-- squash your commits in one (or rather two, if you are adding a maintainer entry)
-- name the commits accordingly: `maintainers: add USER` and `witsy: init at VERSION` (replace USER and VERSION by your `lib.maintainers` variable name and the package's version respectively)
-- rename the PR, so that it matches your package init commit
+Approved.
 
-May `git rebase -i`, `git commit --amend` and `git push --force` be with you
+Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
