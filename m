@@ -1,47 +1,56 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/pinned: update
-Date: Mon, 22 Sep 2025 12:06:59 +0000
-Message-ID: <445210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/pinned: update
+Date: Mon, 22 Sep 2025 12:07:00 +0000
+Message-ID: <445210.patch.4c675a3f9d08@nixpkgs.nixlore.dev>
+In-Reply-To: <445210@nixpkgs.nixlore.dev>
+References: <445210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445210/commits/4c675a3f9d08713f80c2f741b3574813fd3c3a87
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gives us Nix 2.31 in Eval and nixf-diagnose 0.1.4 which has auto-fix mode.
+This gives us Nix 2.31 in Eval and nixf-diagnose 0.1.4 which has
+auto-fix mode.
 
 From the nixpkgs-unstable channel:
 https://hydra.nixos.org/build/308169374#tabs-buildinputs
 
 Changes for treefmt-nix:
 https://github.com/numtide/treefmt-nix/compare/7d81f6fb2e19bf84f1c65135d1060d829fae2408...128222dc911b8e2e18939537bed1762b7f3a04aa
-
-## Things done
-
-Performance of Eval doesn't change with Nix 2.31. There appears to be slightly less memory usage, but not much of a difference for our use-case here.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ ci/pinned.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445210
-base-commit: 04b167bc34e45806968a3972c928c2006ccefcc6
+diff --git a/ci/pinned.json b/ci/pinned.json
+index 14a454c2e258..7f922fff0fe0 100644
+--- a/ci/pinned.json
++++ b/ci/pinned.json
+@@ -9,9 +9,9 @@
+       },
+       "branch": "nixpkgs-unstable",
+       "submodules": false,
+-      "revision": "641d909c4a7538f1539da9240dedb1755c907e40",
+-      "url": "https://github.com/NixOS/nixpkgs/archive/641d909c4a7538f1539da9240dedb1755c907e40.tar.gz",
+-      "hash": "10hpb1aw884k3zzcy1mhf47dqvfagiyx7kr6hg0p5xcwg04mkx8x"
++      "revision": "a1f79a1770d05af18111fbbe2a3ab2c42c0f6cd0",
++      "url": "https://github.com/NixOS/nixpkgs/archive/a1f79a1770d05af18111fbbe2a3ab2c42c0f6cd0.tar.gz",
++      "hash": "06lqp08pfgnsn8kb4kdpjmmjyhj4bgniv7yf9bjczg4kn25l1dz6"
+     },
+     "treefmt-nix": {
+       "type": "Git",
+@@ -22,9 +22,9 @@
+       },
+       "branch": "main",
+       "submodules": false,
+-      "revision": "7d81f6fb2e19bf84f1c65135d1060d829fae2408",
+-      "url": "https://github.com/numtide/treefmt-nix/archive/7d81f6fb2e19bf84f1c65135d1060d829fae2408.tar.gz",
+-      "hash": "1cg20q8ja8k2nb7mzy95hgmd8whxapc3fbyndh1ip5dr6d1grxfs"
++      "revision": "128222dc911b8e2e18939537bed1762b7f3a04aa",
++      "url": "https://github.com/numtide/treefmt-nix/archive/128222dc911b8e2e18939537bed1762b7f3a04aa.tar.gz",
++      "hash": "1p81chik0sb8aligng579m4h0klnndxv76z0p4gyhr4g3s9cydpw"
+     }
+   },
+   "version": 5
