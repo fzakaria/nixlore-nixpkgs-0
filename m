@@ -1,33 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] nixos/nextcloud: remove X-XSS-Protection
+Subject: Re: [PATCH 000/100] Update whatsapp-for-mac to an available version
 Date: Mon, 22 Sep 2025 09:47:28 +0000
-Message-ID: <445181.patch.b7338ccd189a@nixpkgs.nixlore.dev>
+Message-ID: <445181.r3251485353@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/b7338ccd189a2d05e7d870dae449323423667b9d
-X-GitHub-Login: m-j-r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181#pullrequestreview-3251485353
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/nextcloud/server/pull/53476
+Changes requested.
 
-(cherry picked from commit 06c99c29c95b33260b3513adfaa7c0c144d00a56)
----
- nixos/modules/services/web-apps/nextcloud.nix | 1 -
- 1 file changed, 1 deletion(-)
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 8c3212b7b2f1..48cb600b94d2 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -1531,7 +1531,6 @@ in
-           index index.php index.html /index.php$request_uri;
-           ${optionalString (cfg.nginx.recommendedHttpHeaders) ''
-             add_header X-Content-Type-Options nosniff;
--            add_header X-XSS-Protection "1; mode=block";
-             add_header X-Robots-Tag "noindex, nofollow";
-             add_header X-Permitted-Cross-Domain-Policies none;
-             add_header X-Frame-Options sameorigin;
+Please target `master` instead.
