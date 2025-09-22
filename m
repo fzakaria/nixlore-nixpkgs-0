@@ -1,46 +1,39 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] raycast: 1.102.3 -> 1.102.4
-Date: Mon, 22 Sep 2025 15:26:29 +0000
-Message-ID: <445248.patch.b02ced336f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] vencord: 1.12.9 -> 1.12.10
+Date: Mon, 22 Sep 2025 15:26:30 +0000
+Message-ID: <445248.patch.ff961587b954@nixpkgs.nixlore.dev>
 In-Reply-To: <445248@nixpkgs.nixlore.dev>
 References: <445248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/b02ced336f996fba1f80f82d98f37a19c4edc12b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445248/commits/ff961587b954396d3ebb13e8abf0d419fb2d5275
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 556a853c492ae69477f3bdfe9c80f95ca306ac70)
+(cherry picked from commit f8f392daa858bed30644e728d221834077a82ce9)
 ---
- pkgs/by-name/ra/raycast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ve/vencord/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
-index 8c01dd5dd048..37d9ef4606eb 100644
---- a/pkgs/by-name/ra/raycast/package.nix
-+++ b/pkgs/by-name/ra/raycast/package.nix
-@@ -12,19 +12,19 @@
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index 17839da6b504..292894c3ea83 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -14,13 +14,13 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.102.3";
-+  version = "1.102.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+-  version = "1.12.9";
++  version = "1.12.10";
  
-   src =
-     {
-       aarch64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
--        hash = "sha256-rb67RWmv4zJs4osGt/4D5XfV3ZT1YbwhHAhEqPrCxCk=";
-+        hash = "sha256-VYwvU9DWowE+34ZBAsqIjGJGnHVfdVWGl4baL5boN8M=";
-       };
-       x86_64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
--        hash = "sha256-1CCIrqDv7h0z/49X9UrObeWmyAz++XpMdZ58ilW4wIM=";
-+        hash = "sha256-LMkHWs/H5ESdp+JaUG0rlI9UVx29WYcU44t0fBAWg8A=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-dvQM4xHRcHLRxEh3+V2LKBPv+Es6T1CTbD9/oY912Ys=";
++    hash = "sha256-1id5efh9Zr2hpLnLAej2EMDQHpjdM7U5ZZBDE2p5Ljc=";
+   };
+ 
+   pnpmDeps = pnpm_10.fetchDeps {
