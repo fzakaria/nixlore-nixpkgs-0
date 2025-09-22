@@ -1,32 +1,32 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] haskell.lib.compose.buildStackProject: make krank ignore issue ref
-Date: Mon, 22 Sep 2025 00:58:07 +0000
-Message-ID: <445108.patch.c90b566d4afa@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] vaultenv: clarify that it won't be released to hackage
+Date: Mon, 22 Sep 2025 00:58:08 +0000
+Message-ID: <445108.patch.3e89ba012802@nixpkgs.nixlore.dev>
 In-Reply-To: <445108@nixpkgs.nixlore.dev>
 References: <445108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445108/commits/c90b566d4afaf3d1ab64eec522c7a73f783bf7d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445108/commits/3e89ba01280230019f99c1adedabf55925868082
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Links the issue the line below addresses.
 ---
- pkgs/development/haskell-modules/generic-stack-builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/non-hackage-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/generic-stack-builder.nix b/pkgs/development/haskell-modules/generic-stack-builder.nix
-index d2f6beb5260c..47e0a4086674 100644
---- a/pkgs/development/haskell-modules/generic-stack-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-stack-builder.nix
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (
-     # Non-NixOS git needs cert
-     GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
+index 87e656243589..8ec923735250 100644
+--- a/pkgs/development/haskell-modules/non-hackage-packages.nix
++++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
+@@ -41,7 +41,8 @@ self: super:
  
--    # Fixes https://github.com/commercialhaskell/stack/issues/2358
-+    # Fixes https://github.com/commercialhaskell/stack/issues/2358 krank:ignore-line
-     LANG = "en_US.UTF-8";
+   ghc-settings-edit = self.callPackage ../tools/haskell/ghc-settings-edit { };
  
-     preferLocalBuild = true;
+-  # https://github.com/channable/vaultenv/issues/1
++  # Upstream won't upload vaultenv to Hackage:
++  # https://github.com/channable/vaultenv/issues/1 krank:ignore-line
+   vaultenv = self.callPackage ../tools/haskell/vaultenv { };
+ 
+   # spago is not released to Hackage.
