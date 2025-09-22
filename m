@@ -1,15 +1,15 @@
-From: "Vuks69" <Vuks69@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: add handling of vscode version to update script
-Date: Mon, 22 Sep 2025 09:58:24 +0000
-Message-ID: <444781.closed.1758535104@nixpkgs.nixlore.dev>
-In-Reply-To: <444781@nixpkgs.nixlore.dev>
-References: <444781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] centrifugo: 6.3.0 -> 6.3.1
+Date: Mon, 22 Sep 2025 10:01:33 +0000
+Message-ID: <444572.c3317953116@nixpkgs.nixlore.dev>
+In-Reply-To: <444572@nixpkgs.nixlore.dev>
+References: <444572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444781
-X-GitHub-Login: Vuks69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444572#issuecomment-3317953116
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
