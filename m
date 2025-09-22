@@ -1,17 +1,27 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.githubkit: 0.13.0 -> 0.13.2
-Date: Mon, 22 Sep 2025 04:36:56 +0000
-Message-ID: <444952.r3250555454@nixpkgs.nixlore.dev>
-In-Reply-To: <444952@nixpkgs.nixlore.dev>
-References: <444952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.setproctitle: 1.3.6 -> 1.3.7
+Date: Mon, 22 Sep 2025 04:37:06 +0000
+Message-ID: <444696.rc2366697967@nixpkgs.nixlore.dev>
+In-Reply-To: <444696.patch.daaa0f2d902e@nixpkgs.nixlore.dev>
+References: <444696@nixpkgs.nixlore.dev> <444696.patch.daaa0f2d902e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444952#pullrequestreview-3250555454
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444696#discussion_r2366697967
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/setproctitle/default.nix b/pkgs/development/python-modules/setproctitle/default.nix
+> @@ -5,31 +5,35 @@
+> [...]
+>    pname = "setproctitle";
+> -  version = "1.3.6";
+> +  version = "1.3.7";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.6";
+>  
+>    src = fetchPypi {
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Would you mind switching to `fetchFromGitHub`, which is preferred?
