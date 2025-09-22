@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/75] freebsd/lib: lib.flatten map -> lib.concatMap
-Date: Mon, 22 Sep 2025 23:31:00 +0000
-Message-ID: <445357.patch.245d4a08dbc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/75] vim/vim-utils: lib.flatten map -> lib.concatMap
+Date: Mon, 22 Sep 2025 23:31:01 +0000
+Message-ID: <445357.patch.b35f5c577a91@nixpkgs.nixlore.dev>
 In-Reply-To: <445357@nixpkgs.nixlore.dev>
 References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/245d4a08dbc07e3e19299ff00902c77f00820d0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/b35f5c577a91f16dccf2166289f5acf150ec24ad
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/freebsd/lib/default.nix | 2 +-
+ pkgs/applications/editors/vim/plugins/utils/vim-utils.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/lib/default.nix b/pkgs/os-specific/bsd/freebsd/lib/default.nix
-index d8d975ef71ad..e8662e5232c3 100644
---- a/pkgs/os-specific/bsd/freebsd/lib/default.nix
-+++ b/pkgs/os-specific/bsd/freebsd/lib/default.nix
-@@ -81,7 +81,7 @@
-         else if (builtins.isPath patches) then
-           (if (isDir patches) then (lib.filesystem.listFilesRecursive patches) else [ patches ])
-         else if (builtins.isList patches) then
--          (lib.flatten (builtins.map consolidatePatches patches))
-+          (lib.concatMap consolidatePatches patches)
-         else
-           throw "Bad patches - must be path or derivation or list thereof";
-       consolidated = consolidatePatches patches;
+diff --git a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
+index dbe41260ca06..fd7b2cca015f 100644
+--- a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
++++ b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
+@@ -202,7 +202,7 @@ let
+           startWithDeps = findDependenciesRecursively start;
+           allPlugins = lib.unique (startWithDeps ++ depsOfOptionalPlugins);
+           allPython3Dependencies =
+-            ps: lib.flatten (builtins.map (plugin: (plugin.python3Dependencies or (_: [ ])) ps) allPlugins);
++            ps: lib.concatMap (plugin: (plugin.python3Dependencies or (_: [ ])) ps) allPlugins;
+           python3Env = python3.withPackages allPython3Dependencies;
+ 
+           packdirStart = vimFarm "pack/${packageName}/start" "packdir-start" allPlugins;
