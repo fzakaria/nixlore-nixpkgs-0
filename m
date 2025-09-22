@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixd: 2.6.4 -> 2.7.0
-Date: Mon, 22 Sep 2025 13:55:09 +0000
-Message-ID: <445227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixd: 2.6.4 -> 2.7.0
+Date: Mon, 22 Sep 2025 13:55:10 +0000
+Message-ID: <445227.patch.aa890f5d1c96@nixpkgs.nixlore.dev>
+In-Reply-To: <445227@nixpkgs.nixlore.dev>
+References: <445227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445227/commits/aa890f5d1c9630fdde4c5e995c147ad2c0ac16ab
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,35 +17,54 @@ https://github.com/nix-community/nixd/releases/tag/2.7.0
 
 Nix-related changes adapated from commit:
 https://github.com/nix-community/nixd/commit/52322139bb3ea930c2504a5a4ab9232fa40284c6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../tools/language-servers/nixd/default.nix      | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445227
-base-commit: ae41c334a4504c6a8575583e57719f4b664687e6
+diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+index 0813dcc24fe9..ceb3f269c904 100644
+--- a/pkgs/development/tools/language-servers/nixd/default.nix
++++ b/pkgs/development/tools/language-servers/nixd/default.nix
+@@ -20,15 +20,15 @@
+ }:
+ 
+ let
+-  nix = nixVersions.nix_2_28;
++  nixComponents = nixVersions.nixComponents_2_30;
+   common = rec {
+-    version = "2.6.4";
++    version = "2.7.0";
+ 
+     src = fetchFromGitHub {
+       owner = "nix-community";
+       repo = "nixd";
+       tag = version;
+-      hash = "sha256-K7S626SPzlNCmRhntSKhGP1iyHJXBZEeHliX4iEwbKk=";
++      hash = "sha256-VPUX/68ysFUr1S8JW9I1rU5UcRoyZiCjL+9u2owrs6w=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -102,7 +102,10 @@ in
+       ];
+ 
+       buildInputs = [
+-        nix
++        nixComponents.nix-main
++        nixComponents.nix-expr
++        nixComponents.nix-cmd
++        nixComponents.nix-flake
+         gtest
+         boost
+       ];
+@@ -126,7 +129,10 @@ in
+       sourceRoot = "${common.src.name}/nixd";
+ 
+       buildInputs = [
+-        nix
++        nixComponents.nix-main
++        nixComponents.nix-expr
++        nixComponents.nix-cmd
++        nixComponents.nix-flake
+         nixf
+         nixt
+         llvmPackages.llvm
