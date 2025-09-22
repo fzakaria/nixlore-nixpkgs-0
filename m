@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] railway: 4.7.3 -> 4.8.0
-Date: Mon, 22 Sep 2025 15:43:27 +0000
-Message-ID: <445011.merged.1758555807@nixpkgs.nixlore.dev>
-In-Reply-To: <445011@nixpkgs.nixlore.dev>
-References: <445011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: use makeBinaryWrapper to wrap mpv executable
+Date: Mon, 22 Sep 2025 16:20:50 +0000
+Message-ID: <444931.r3253855518@nixpkgs.nixlore.dev>
+In-Reply-To: <444931@nixpkgs.nixlore.dev>
+References: <444931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445011
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444931#pullrequestreview-3253855518
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02853a43b8744beec08048b255d8da5e2a9413c7.
+Approved.
+
+Verified that `makeBinaryWrapper` supports all parameters we used for `makeWrapper`.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
