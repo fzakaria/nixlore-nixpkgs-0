@@ -1,31 +1,47 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/75] nixos/sanoid: remove lib.mapAttrs noop
-Date: Mon, 22 Sep 2025 23:31:49 +0000
-Message-ID: <445357.patch.a0dc69e02ebd@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/75] lib/strings-with-deps: lib.listToAttrs -> { }
+Date: Mon, 22 Sep 2025 23:31:50 +0000
+Message-ID: <445357.patch.7b28ac18911e@nixpkgs.nixlore.dev>
 In-Reply-To: <445357@nixpkgs.nixlore.dev>
 References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/a0dc69e02ebd87c85dc013380d0106d1fae951c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357/commits/7b28ac18911e17c4e64231506a03cae6a4f2e14d
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/sanoid.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/strings-with-deps.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
-index b8b64075b1d5..be8235d6cc9f 100644
---- a/nixos/modules/services/backup/sanoid.nix
-+++ b/nixos/modules/services/backup/sanoid.nix
-@@ -250,7 +250,7 @@ in
-   config = lib.mkIf cfg.enable {
-     services.sanoid.settings = lib.mkMerge [
-       (lib.mapAttrs' (d: v: lib.nameValuePair ("template_" + d) v) cfg.templates)
--      (lib.mapAttrs (d: v: v) cfg.datasets)
-+      cfg.datasets
-     ];
+diff --git a/lib/strings-with-deps.nix b/lib/strings-with-deps.nix
+index 6322cad11995..883f4c8e4dab 100644
+--- a/lib/strings-with-deps.nix
++++ b/lib/strings-with-deps.nix
+@@ -46,7 +46,6 @@ let
+     concatStringsSep
+     head
+     isAttrs
+-    listToAttrs
+     tail
+     ;
+ in
+@@ -152,15 +151,7 @@ rec {
+           else if done ? ${entry} then
+             f done (tail todo)
+           else
+-            f (
+-              done
+-              // listToAttrs [
+-                {
+-                  name = entry;
+-                  value = 1;
+-                }
+-              ]
+-            ) ([ predefined.${entry} ] ++ tail todo);
++            f (done // { ${entry} = 1; }) ([ predefined.${entry} ] ++ tail todo);
+     in
+     (f { } arg).result;
  
-     systemd.services.sanoid = {
