@@ -1,64 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp: 20250814.0 -> 20250814.1
-Date: Mon, 22 Sep 2025 20:26:53 +0000
-Message-ID: <445302.c3321376312@nixpkgs.nixlore.dev>
-In-Reply-To: <445302@nixpkgs.nixlore.dev>
-References: <445302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shh: 2025.7.13 -> 2025.9.22
+Date: Mon, 22 Sep 2025 20:33:33 +0000
+Message-ID: <445216.c3321397984@nixpkgs.nixlore.dev>
+In-Reply-To: <445216@nixpkgs.nixlore.dev>
+References: <445216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445302#issuecomment-3321376312
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445216#issuecomment-3321397984
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+That was... Fast. To already have a PR ready After 2 hours After Release with extra features.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Anyway, looked into your changes. Firstly thanks for doing the finalattrs change i was procrastinating on.
 
-Command: `nixpkgs-review pr 445302 --package abseil-cpp --package protobuf.tests`
-Commit: `96f7a260cc314ff3989625845fae549f3a282b13`
+Next, it is a great idea to add a VM test, but I don't really think it is worth it to do so for a non networked binary. We already have tests for non networked binaries in the build. Instead I think it would be better if we added tests for services that are not yet tested like web servers and openssh. We also shouldn't directly check the output but run profiling, apply profiling and then finally test the server with the auto generated config enabled.
 
----
-### `x86_64-linux`
+This might be a larger issue, so I would appreciate it if you could seperate that into a new PR. 
 
-  :white_check_mark: 5 packages built:
-
-- abseil-cpp
-- protobuf.tests.grpc
-- protobuf.tests.pythonProtobuf
-- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
-- protobuf.tests.version
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- abseil-cpp
-- protobuf.tests.grpc
-- protobuf.tests.pythonProtobuf
-- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
-- protobuf.tests.version
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- abseil-cpp
-- protobuf.tests.grpc
-- protobuf.tests.pythonProtobuf
-- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
-- protobuf.tests.version
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- abseil-cpp
-- protobuf.tests.grpc
-- protobuf.tests.pythonProtobuf
-- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
-- protobuf.tests.version
+Finally, you for your interest in co-maintaining this package (since @erdnaxe has not interacted with this project since I added it)
