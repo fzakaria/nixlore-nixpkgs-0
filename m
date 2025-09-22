@@ -1,15 +1,27 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: love: fails to launch on darwin
-Date: Mon, 22 Sep 2025 00:38:09 +0000
-Message-ID: <445083.c3316403922@nixpkgs.nixlore.dev>
-In-Reply-To: <445083@nixpkgs.nixlore.dev>
-References: <445083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apple-sdk: clean up and improve compatibility with Swift
+Date: Mon, 22 Sep 2025 00:39:31 +0000
+Message-ID: <445094.rc2366472111@nixpkgs.nixlore.dev>
+In-Reply-To: <445094.patch.475f17b86511@nixpkgs.nixlore.dev>
+References: <445094@nixpkgs.nixlore.dev> <445094.patch.475f17b86511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445083#issuecomment-3316403922
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445094#discussion_r2366472111
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah okay
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix b/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
+> @@ -66,8 +64,11 @@ self: super: {
+> [...]
+> -      for header in '${lib.getDev libiconv}/include/'* '${lib.getDev ncurses}/include/'*; do
+> +      for header in '${lib.getDev libiconv}/include/'* '${lib.getDev ncurses}/include/'* '${cupsHeaders}/include/'*; do
+>          ln -s "$header" "usr/include/$(basename "$header")"
+>        done
+>      '';
+> +
+> +  # Exported to allow the headers to pass the requisites check in the stdenv bootstrap.
+> +  passthru = (super.passthru or { }) // { cups-headers = cupsHeaders; };
+
+Any reason for the different case here?
