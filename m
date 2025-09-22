@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_session-desktop_1.15.2_=E2=86=92_1.16.10?=
-Date: Mon, 22 Sep 2025 16:18:27 +0000
-Message-ID: <445153.c3319994695@nixpkgs.nixlore.dev>
-In-Reply-To: <445153@nixpkgs.nixlore.dev>
-References: <445153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcagent: init at 0.1.0
+Date: Mon, 22 Sep 2025 16:19:43 +0000
+Message-ID: <445102.c3320000940@nixpkgs.nixlore.dev>
+In-Reply-To: <445102@nixpkgs.nixlore.dev>
+References: <445102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445153#issuecomment-3319994695
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445102#issuecomment-3320000940
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be honest we should have an update script for this package.
+I see your pushes anyway, thx. Now squash all the commits to the package init one (each new package is supposed to be added in one step)
