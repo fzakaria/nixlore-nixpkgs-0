@@ -1,39 +1,39 @@
-From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] alt-tab-macos: 7.27.0 -> 7.28.0
-Date: Mon, 22 Sep 2025 09:48:45 +0000
-Message-ID: <445181.patch.648ca7ab82ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] firefox-devedition-unwrapped: 143.0b9 -> 144.0b1
+Date: Mon, 22 Sep 2025 09:48:46 +0000
+Message-ID: <445181.patch.c785f7198533@nixpkgs.nixlore.dev>
 In-Reply-To: <445181@nixpkgs.nixlore.dev>
 References: <445181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/648ca7ab82ab3999b092f369890b2928736155a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181/commits/c785f7198533dc35af6765dff40d4959d5b439e1
 X-GitHub-Login: m-j-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lwouis/alt-tab-macos/releases/tag/v7.28.0
-Diff: https://github.com/lwouis/alt-tab-macos/compare/v7.27.0...v7.28.0
-(cherry picked from commit b573b2247dc67843d430a4b57fb011ba0c2d6d02)
+(cherry picked from commit 81cc12139c8af49f36bb377728e1d3b0bf73b82c)
 ---
- pkgs/by-name/al/alt-tab-macos/package.nix | 4 ++--
+ .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
-index e802523417af..455e5aca54c7 100644
---- a/pkgs/by-name/al/alt-tab-macos/package.nix
-+++ b/pkgs/by-name/al/alt-tab-macos/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "alt-tab-macos";
--  version = "7.27.0";
-+  version = "7.28.0";
- 
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
+index 4e425f2f3d3a..f6739c897714 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
+@@ -10,13 +10,13 @@
+ buildMozillaMach rec {
+   pname = "firefox-devedition";
+   binaryName = pname;
+-  version = "143.0b9";
++  version = "144.0b1";
+   applicationName = "Firefox Developer Edition";
+   requireSigning = false;
+   branding = "browser/branding/aurora";
    src = fetchurl {
-     url = "https://github.com/lwouis/alt-tab-macos/releases/download/v${finalAttrs.version}/AltTab-${finalAttrs.version}.zip";
--    hash = "sha256-jjtgpfKzLj2cAUvpjlC9STmp8EN3y+rdQVKJvTHzoXM=";
-+    hash = "sha256-Wdn/NwVHePYyO9VGu8qXbzCFWXcX1jM9pN4p+BNOxsI=";
+     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "a323bbcc7c8898073e320f3c2701881d849cff31a01a8bad34df7f08945dd7fb7e8cc9afd8aceb209198e8932b7b1d835af45b87459f4454f9a7f48bc85ef690";
++    sha512 = "f50d5ef185f77ab70b43bc52d8d7e5d2e4be731505b8b53fa5a28c18d7e8fb59b4c1d9af3a18b2a2f0a1047133face63ba52991995a848a3c1d956907ef4d926";
    };
  
-   sourceRoot = ".";
+   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
