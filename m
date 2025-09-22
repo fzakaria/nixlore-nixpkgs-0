@@ -1,62 +1,80 @@
-From: "iljod" <iljod@users.noreply.github.com>
+From: "Johan Herland" <johan@herland.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vagrant: 2.4.8 -> 2.4.9
-Date: Mon, 22 Sep 2025 15:28:04 +0000
-Message-ID: <445249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyhdfe: init at 0.2.0
+Date: Mon, 22 Sep 2025 15:28:05 +0000
+Message-ID: <445249.patch.1f2ee6284469@nixpkgs.nixlore.dev>
+In-Reply-To: <445249@nixpkgs.nixlore.dev>
+References: <445249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445249/commits/1f2ee6284469784439c745e7e6be70d21afd1b8b
 X-GitHub-Login: iljod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minimal changes to upgrade to vagrant 2.4.9 as 2.4.8 has compatibility issues with VirtualBox 7.2.x
-
-Resolves https://github.com/NixOS/nixpkgs/issues/443778
-
-## Things done
-
-Updated gemset.nix with the new dependencies 
-Updated the package.nix version and package hash
-
-
-### Tests
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pyhdfe/default.nix         | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyhdfe/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445249
-base-commit: 82f7a6846871246949433224905eb2e844b1fb09
+diff --git a/pkgs/development/python-modules/pyhdfe/default.nix b/pkgs/development/python-modules/pyhdfe/default.nix
+new file mode 100644
+index 000000000000..6b887dceb83b
+--- /dev/null
++++ b/pkgs/development/python-modules/pyhdfe/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  numpy,
++  pytestCheckHook,
++  scipy,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pyhdfe";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jeffgortmaker";
++    repo = "pyhdfe";
++    tag = "v${version}";
++    hash = "sha256-UXVQHf4Nmq/zQZtPaLba4TShhpgPUBwPM+zCEa8qaKs=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    numpy
++    scipy
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "pyhdfe" ];
++
++  meta = {
++    description = "Python 3 implementation of algorithms for absorbing high dimensional fixed effects";
++    homepage = "https://github.com/jeffgortmaker/pyhdfe";
++    changelog = "https://github.com/jeffgortmaker/pyhdfe/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jherland ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 91bf65d44fd2..8774eb223c34 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13140,6 +13140,8 @@ self: super: with self; {
+ 
+   pyhcl = callPackage ../development/python-modules/pyhcl { };
+ 
++  pyhdfe = callPackage ../development/python-modules/pyhdfe { };
++
+   pyheck = callPackage ../development/python-modules/pyheck { };
+ 
+   pyheos = callPackage ../development/python-modules/pyheos { };
