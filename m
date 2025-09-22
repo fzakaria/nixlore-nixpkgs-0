@@ -1,15 +1,19 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karabiner-elements: fix notarisation
-Date: Mon, 22 Sep 2025 13:35:52 +0000
-Message-ID: <444622.c3319086481@nixpkgs.nixlore.dev>
-In-Reply-To: <444622@nixpkgs.nixlore.dev>
-References: <444622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: restrict darwin int ptr workaround to affected GHCs
+Date: Mon, 22 Sep 2025 13:36:38 +0000
+Message-ID: <444983.r3252841911@nixpkgs.nixlore.dev>
+In-Reply-To: <444983@nixpkgs.nixlore.dev>
+References: <444983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444622#issuecomment-3319086481
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444983#pullrequestreview-3252841911
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my testing, only adding `dontFixup = true;` is sufficient for fixing notarization
+Approved.
+
+Did not build, but diff LGTM.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
