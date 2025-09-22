@@ -1,76 +1,37 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscod(e,ium): needs wrapped with `coreutils`, `gnugrep`
-Date: Mon, 22 Sep 2025 16:41:51 +0000
-Message-ID: <445269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] app2unit: add passthru.updateScript, 1.0.3 -> 1.1.2
+Date: Mon, 22 Sep 2025 16:42:26 +0000
+Message-ID: <445261.c3320120965@nixpkgs.nixlore.dev>
+In-Reply-To: <445261@nixpkgs.nixlore.dev>
+References: <445261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445269
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445261#issuecomment-3320120965
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result for [#445261](https://github.com/NixOS/nixpkgs/pull/445261)
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 445261`
+Commit: [`99ff53c762e98edaba7338b0ec53fc497d7efa56`](https://github.com/NixOS/nixpkgs/commit/99ff53c762e98edaba7338b0ec53fc497d7efa56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99ff53c762e98edaba7338b0ec53fc497d7efa56..pull/445261/head))
+Merge: [`06e3e416a99e7affb9b8c84047e7891513ce3959`](https://github.com/NixOS/nixpkgs/commit/06e3e416a99e7affb9b8c84047e7891513ce3959)
 
-https://github.com/NixOS/nixpkgs/blob/8be1ecce7b8cb0981c4ad274cb5e7bd29a77ce38/pkgs/applications/editors/vscode/generic.nix#L316 doesn't wrap with the above packages, so `grep`, `id`, `tr`, `dirname`, `realpath` are not guaranteed to be on path for the `.code-wrapped`/`.codium-wrapped` per the following script.
-
-https://github.com/microsoft/vscode/blob/578dfaecba80127b7e975659bc7b3f1992639768/resources/linux/bin/code.sh
-
-
-### Steps to reproduce
-
-`x=$(which codium); unset PATH; $x`
-
-### Expected behaviour
-
-wrapped
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-/nix/store/b25ls7kxcd1vc9dgh1629r53vnndv5fm-vscodium-1.104.16282/bin/.codium-wrapped: line 16: grep: command not found
-/nix/store/b25ls7kxcd1vc9dgh1629r53vnndv5fm-vscodium-1.104.16282/bin/.codium-wrapped: line 32: id: command not found
-/nix/store/b25ls7kxcd1vc9dgh1629r53vnndv5fm-vscodium-1.104.16282/bin/.codium-wrapped: line 49: dirname: command not found
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-x86_64-linux
-
-### Notify maintainers
-
-@eadwu @Synthetica9 @bobby285271 @johnrtitor @JeffLabonte
-
+Logs: https://github.com/fugidev/nixpkgs-review-gha/actions/runs/17922044027
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- app2unit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/445269
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- app2unit
