@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bzmenu: 0.2.1 -> 0.3.0
-Date: Mon, 22 Sep 2025 21:32:21 +0000
-Message-ID: <445341.patch.8acf3c0933df@nixpkgs.nixlore.dev>
-In-Reply-To: <445341@nixpkgs.nixlore.dev>
-References: <445341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.monai: 1.5.0 -> 1.5.1
+Date: Mon, 22 Sep 2025 21:32:32 +0000
+Message-ID: <445297.r3255259188@nixpkgs.nixlore.dev>
+In-Reply-To: <445297@nixpkgs.nixlore.dev>
+References: <445297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445341/commits/8acf3c0933df006de006659622dc376e264d2c44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445297#pullrequestreview-3255259188
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bz/bzmenu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/bz/bzmenu/package.nix b/pkgs/by-name/bz/bzmenu/package.nix
-index a6f89e8e8f16..f8204bef30cc 100644
---- a/pkgs/by-name/bz/bzmenu/package.nix
-+++ b/pkgs/by-name/bz/bzmenu/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bzmenu";
--  version = "0.2.1";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "e-tho";
-     repo = "bzmenu";
-     tag = "v${version}";
--    hash = "sha256-42ZiENkqFXFhtqn26r9AIsG9sE+W0nGxm2zKdcbY5ss=";
-+    hash = "sha256-5Xb/7DhwZ3hLO1rAceMaR3ifgI36Sn+W+S7PN8EOdOQ=";
-   };
- 
--  cargoHash = "sha256-DvnWw4yH4ghFb368cms981pENez0zTgvpMghDTrah50=";
-+  cargoHash = "sha256-zTwgWk5ix1TGTi8rZjznJqdHbgnRHjA42Ly7PQQiMZw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+```
+unpacking source archive /build/download.tar.gz
+error: hash mismatch in fixed-output derivation '/nix/store/cq5h5b2g9z12b6h9gbfgj8v53fwyr4gl-source.drv':
+         specified: sha256-I0cZOHrTYGm07LCdVaXxBgEzPT4jHHbWskgACRqnXBQ=
+            got:    sha256-GhyUOp/iLpuKKQAwQsA6D7IiW8ym8QTC4OmRxEKydVA=
+```
