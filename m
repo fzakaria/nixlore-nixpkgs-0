@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/miniflux: use freeformType
-Date: Mon, 22 Sep 2025 08:19:14 +0000
-Message-ID: <443744.rc2367086939@nixpkgs.nixlore.dev>
-In-Reply-To: <443744.rc2355850638@nixpkgs.nixlore.dev>
-References: <443744@nixpkgs.nixlore.dev> <443744.rc2355850638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mkCoqDerivation: add support for release.<version>.hash
+Date: Mon, 22 Sep 2025 08:58:38 +0000
+Message-ID: <443726.r3251282511@nixpkgs.nixlore.dev>
+In-Reply-To: <443726@nixpkgs.nixlore.dev>
+References: <443726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443744#discussion_r2367086939
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443726#pullrequestreview-3251282511
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
-> @@ -44,25 +44,53 @@ in
-> [...]
-> +                Address to listen on. Use absolute path for a Unix socket.
-> +                Multiple addresses can be specified, separated by commas.
-> +              '';
-> +              example = "127.0.0.1:8080, 127.0.0.1:8081";
-> +            };
-> +            DATABASE_URL = mkOption {
-> +              type = types.str;
-> +              default = "user=miniflux host=/run/postgresql dbname=miniflux";
+Changes requested.
 
-If I don't get a reply I'll revert to the original version which I think is a lot cleaner and will merge that.
+FTR, we still need a proof of concept that the Coq toolbox https://github.com/rocq-community/coq-nix-toolbox/ can keep working as of today without the deprecated feature
