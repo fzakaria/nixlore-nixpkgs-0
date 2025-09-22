@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 2.6.4 -> 2.7.0
-Date: Mon, 22 Sep 2025 18:21:08 +0000
-Message-ID: <445227.merged.1758565268@nixpkgs.nixlore.dev>
-In-Reply-To: <445227@nixpkgs.nixlore.dev>
-References: <445227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/murmur: Use lib.types.path where possible
+Date: Mon, 22 Sep 2025 18:21:42 +0000
+Message-ID: <445293.r3254469594@nixpkgs.nixlore.dev>
+In-Reply-To: <445293@nixpkgs.nixlore.dev>
+References: <445293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445227
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445293#pullrequestreview-3254469594
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b7d18b5941e82b191e2705668ea3772a52370c9.
+Approved.
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
