@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-lua: disable flakey tests
-Date: Tue, 23 Sep 2025 06:34:11 +0000
-Message-ID: <443771.merged.1758609251@nixpkgs.nixlore.dev>
-In-Reply-To: <443771@nixpkgs.nixlore.dev>
-References: <443771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "qemu: disable debug info on aarch64-linux"
+Date: Tue, 23 Sep 2025 07:09:32 +0000
+Message-ID: <443557.c3322704934@nixpkgs.nixlore.dev>
+In-Reply-To: <443557@nixpkgs.nixlore.dev>
+References: <443557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443771
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443557#issuecomment-3322704934
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2e8c027948bb599719229a05a7d042411d9ef4c.
+🤷🏽  it's hard for me to estimate whether it's worth the costs.  I hope it compresses well, at least.
