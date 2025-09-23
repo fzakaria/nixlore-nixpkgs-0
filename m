@@ -1,15 +1,38 @@
-From: "lesbiannix" <lesbiannix@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] [Backport release-24.11] trafficserver: 9.2.10 -> 9.2.11 (#419352)
-Date: Tue, 23 Sep 2025 04:08:54 +0000
-Message-ID: <445404.patch.156e8324feee@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] thunderbird-latest: 138.0.1 -> 139.0.2
+Date: Tue, 23 Sep 2025 04:08:55 +0000
+Message-ID: <445404.patch.2402431a7850@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/156e8324feee66eb10c2ff9c2d089c9fea199d97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/2402431a78501393c2d92ae1fda4a93b04efa4c3
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 156e8324feee66eb10c2ff9c2d089c9fea199d97 is a merge and has no patch of its own.]
+https://www.thunderbird.net/en-US/thunderbird/138.0.2/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/139.0/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/139.0.1/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/139.0.2/releasenotes/
+(cherry picked from commit 9892cb764162d1c6d9a9685808d5e8b939ce8838)
+---
+ .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index bbe3cc454518..52e4d7927a8d 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -88,8 +88,8 @@ rec {
+   thunderbird = thunderbird-esr;
+ 
+   thunderbird-latest = common {
+-    version = "138.0.1";
+-    sha512 = "2e71ee537292ec1a49237e93c43ed4c1a9eae58becfc7fa9ca0daf1e982c38704cb6d44e92b1bf7b45c5b8c27b23eb3aa7f48b375580f49ee60884dadc5d85b5";
++    version = "139.0.2";
++    sha512 = "edb20c692674dc5c3ba70673f7dd03710bf7ac0ce2be614a7a4b3d2b40b20b4974aab2a621dd5b43720c412a590c08f8b78abeb9b61f288f3217c6a04cc1e8ff";
+ 
+     updateScript = callPackage ./update.nix {
+       attrPath = "thunderbirdPackages.thunderbird-latest";
