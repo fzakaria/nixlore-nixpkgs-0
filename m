@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revert "discord: remove libunity dependency"
-Date: Tue, 23 Sep 2025 18:54:15 +0000
-Message-ID: <445254.merged.1758653655@nixpkgs.nixlore.dev>
-In-Reply-To: <445254@nixpkgs.nixlore.dev>
-References: <445254@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.openssh ( libredirect is not available on static builds.)
+Date: Tue, 23 Sep 2025 18:57:54 +0000
+Message-ID: <445548.c3325189574@nixpkgs.nixlore.dev>
+In-Reply-To: <445548@nixpkgs.nixlore.dev>
+References: <445548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445254
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445548#issuecomment-3325189574
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce8d6b262549263eba64aa56d4c20701757ee329.
+cc also @numinit
+
+I'm pretty unaware of the static build infrastructure.
