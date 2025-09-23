@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elasticmq-server-bin: 1.6.14 -> 1.6.15
-Date: Tue, 23 Sep 2025 01:48:51 +0000
-Message-ID: <445378.patch.28c4c5b16666@nixpkgs.nixlore.dev>
-In-Reply-To: <445378@nixpkgs.nixlore.dev>
-References: <445378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] electron: fix LLVM 21+ build by backporting patch
+Date: Tue, 23 Sep 2025 01:50:22 +0000
+Message-ID: <445370.rc2370800990@nixpkgs.nixlore.dev>
+In-Reply-To: <445370.r3255785569@nixpkgs.nixlore.dev>
+References: <445370@nixpkgs.nixlore.dev> <445370.r3255785569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445378/commits/28c4c5b16666d373fd7bb559ad6ddbea62f73d22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445370#discussion_r2370800990
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/elasticmq-server-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/chromium/patches/fix-enum-out-of-range-ub.patch b/pkgs/applications/networking/browsers/chromium/patches/fix-enum-out-of-range-ub.patch
 
-diff --git a/pkgs/by-name/el/elasticmq-server-bin/package.nix b/pkgs/by-name/el/elasticmq-server-bin/package.nix
-index 6b1d2860f4bc..5490d46aced7 100644
---- a/pkgs/by-name/el/elasticmq-server-bin/package.nix
-+++ b/pkgs/by-name/el/elasticmq-server-bin/package.nix
-@@ -15,11 +15,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elasticmq-server";
--  version = "1.6.14";
-+  version = "1.6.15";
- 
-   src = fetchurl {
-     url = "https://s3-eu-west-1.amazonaws.com/softwaremill-public/elasticmq-server-${finalAttrs.version}.jar";
--    sha256 = "sha256-HVllLHz6zutonaLFwgyQKYSZxfp5QMslxf/PlzGWyG4=";
-+    sha256 = "sha256-alxRZFx+Ulk4KYnlIVOClajk2MmfnfUooku2dMJd7c4=";
-   };
- 
-   # don't do anything?
+Please don't vendor this patch, just `fetchpatch` it, as it has been merged upstream.
+
+See https://github.com/NixOS/nixpkgs/blob/62a71cd27891d0fa64a1649765d2b0997b9dcede/pkgs/README.md#fetching-patches for more details on this.
+
+In the `chromium` expression, you would use `fetchpatch` (not `fetchpatch2`) with Chromium's official Gitiles at <https://chromium.googlesource.com>.
+In the `electron-source` expression, you would use `fetchpatch` (not `fetchpatch2`) with Chromium's official GitHub mirror.
