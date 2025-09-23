@@ -1,55 +1,65 @@
-From: "bmanuel" <bmanuel@users.noreply.github.com>
+From: "Benjamin Manuel" <ben@benmanuel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove bmanuel
-Date: Tue, 23 Sep 2025 18:40:28 +0000
-Message-ID: <445609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove bmanuel
+Date: Tue, 23 Sep 2025 18:40:29 +0000
+Message-ID: <445609.patch.d1e904b5db38@nixpkgs.nixlore.dev>
+In-Reply-To: <445609@nixpkgs.nixlore.dev>
+References: <445609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445609/commits/d1e904b5db387485ecd60b92859c5842e2678fe0
 X-GitHub-Login: bmanuel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing myself from the maintainers list since I am no longer actively using nix.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix       | 6 ------
+ pkgs/by-name/co/copacetic/package.nix | 2 +-
+ pkgs/by-name/ka/kanata/package.nix    | 5 +----
+ 3 files changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445609
-base-commit: 738ff237df998813cafaeade0368fb1ee722ddad
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 09ca05897dba..d5eb311ec9fa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3510,12 +3510,6 @@
+     githubId = 52386117;
+     name = "Blusk";
+   };
+-  bmanuel = {
+-    name = "Benjamin Manuel";
+-    email = "ben@benmanuel.com";
+-    github = "bmanuel";
+-    githubId = 3662307;
+-  };
+   bmilanov = {
+     name = "Biser Milanov";
+     email = "bmilanov11+nixpkgs@gmail.com";
+diff --git a/pkgs/by-name/co/copacetic/package.nix b/pkgs/by-name/co/copacetic/package.nix
+index c8b434f33a35..ea59d9723cac 100644
+--- a/pkgs/by-name/co/copacetic/package.nix
++++ b/pkgs/by-name/co/copacetic/package.nix
+@@ -62,6 +62,6 @@ buildGoModule rec {
+     description = "Tool for directly patching vulnerabilities in container images";
+     license = lib.licenses.asl20;
+     mainProgram = "copa";
+-    maintainers = with lib.maintainers; [ bmanuel ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/by-name/ka/kanata/package.nix b/pkgs/by-name/ka/kanata/package.nix
+index 0290d48346d3..509fc4cd0a21 100644
+--- a/pkgs/by-name/ka/kanata/package.nix
++++ b/pkgs/by-name/ka/kanata/package.nix
+@@ -53,10 +53,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Tool to improve keyboard comfort and usability with advanced customization";
+     homepage = "https://github.com/jtroo/kanata";
+     license = licenses.lgpl3Only;
+-    maintainers = with maintainers; [
+-      bmanuel
+-      linj
+-    ];
++    maintainers = with maintainers; [ linj ];
+     platforms = platforms.unix;
+     mainProgram = "kanata";
+   };
