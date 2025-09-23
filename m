@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.klayout: 0.30.3 -> 0.30.4
-Date: Tue, 23 Sep 2025 20:17:16 +0000
-Message-ID: <442979.c3325401216@nixpkgs.nixlore.dev>
-In-Reply-To: <442979@nixpkgs.nixlore.dev>
-References: <442979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gqlgen: 0.17.78 -> 0.17.79
+Date: Tue, 23 Sep 2025 20:18:30 +0000
+Message-ID: <442989.merged.1758658710@nixpkgs.nixlore.dev>
+In-Reply-To: <442989@nixpkgs.nixlore.dev>
+References: <442989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442979#issuecomment-3325401216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442989
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gdsfactory already failing on master.
+Merged into master as 740ae93546c9ca21d78604ca94bd9f7f2c930124.
