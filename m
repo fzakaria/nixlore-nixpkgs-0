@@ -1,19 +1,20 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splayer: 3.0.0-beta.1 -> 3.0.0-beta.2
-Date: Tue, 23 Sep 2025 06:39:47 +0000
-Message-ID: <445380.r3256469644@nixpkgs.nixlore.dev>
-In-Reply-To: <445380@nixpkgs.nixlore.dev>
-References: <445380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] redmine: 6.0.6 -> 6.0.7
+Date: Tue, 23 Sep 2025 06:39:49 +0000
+Message-ID: <445419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445380#pullrequestreview-3256469644
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #445134.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: ccicnce113424 <ccicnce113424@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445419
+base-commit: d1d883129b193f0b495d75c148c2c3a7d95789a0
