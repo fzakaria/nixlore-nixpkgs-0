@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/99] bettercap: 2.41.1 -> 2.41.4
-Date: Tue, 23 Sep 2025 10:22:23 +0000
-Message-ID: <445493.patch.6e0b9613f591@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/99] pmtiles: 1.28.0 -> 1.28.1
+Date: Tue, 23 Sep 2025 10:22:24 +0000
+Message-ID: <445493.patch.519ebafb33a0@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/6e0b9613f591cdfb2bd863d6d9a5ad5976ad9e62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/519ebafb33a033ea879e490088160fc171fe6050
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/bettercap/package.nix | 4 ++--
+ pkgs/by-name/pm/pmtiles/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/be/bettercap/package.nix b/pkgs/by-name/be/bettercap/package.nix
-index 6b0e6a2462b3..de714e81b051 100644
---- a/pkgs/by-name/be/bettercap/package.nix
-+++ b/pkgs/by-name/be/bettercap/package.nix
-@@ -12,13 +12,13 @@
- 
+diff --git a/pkgs/by-name/pm/pmtiles/package.nix b/pkgs/by-name/pm/pmtiles/package.nix
+index f47ca31492ad..cca23b28c474 100644
+--- a/pkgs/by-name/pm/pmtiles/package.nix
++++ b/pkgs/by-name/pm/pmtiles/package.nix
+@@ -5,13 +5,13 @@
+ }:
  buildGoModule rec {
-   pname = "bettercap";
--  version = "2.41.1";
-+  version = "2.41.4";
+   pname = "pmtiles";
+-  version = "1.28.0";
++  version = "1.28.1";
  
    src = fetchFromGitHub {
-     owner = "bettercap";
-     repo = "bettercap";
-     rev = "v${version}";
--    sha256 = "sha256-NvCAG5+oZ5Xf2gbFKNlLXNxkvvK10py+qksJ5te2aGI=";
-+    sha256 = "sha256-y23gNqS5f/MP+wyRMxe40I+9RuZGyZEok17LIc9Z8O4=";
+     owner = "protomaps";
+     repo = "go-pmtiles";
+     tag = "v${version}";
+-    hash = "sha256-g+QVsvf28LWkT2iEJUvG1f5eOjR444Xca5W5ImCQXvM=";
++    hash = "sha256-Ti6ljJeC6hqA5edzyUqOShBIbdmrsz4TDnQ44TMJQ8Q=";
    };
  
-   vendorHash = "sha256-1kgjMPsj8z2Cl0YWe/1zY0Zuiza0X+ZAIgsMqPhCrMw=";
+   vendorHash = "sha256-kfEzpaFMf0W8Ygtl40LBy3AZQSL+9Uo+n2x9OTOavqk=";
