@@ -1,42 +1,54 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium: fix xlst rendering on `release-25.05`
-Date: Tue, 23 Sep 2025 21:15:15 +0000
-Message-ID: <445642.patch.f23fd9ae51dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chromium: move `export` in `preConfigure` to `env.`
+Date: Tue, 23 Sep 2025 21:15:16 +0000
+Message-ID: <445642.patch.2e91ca96aaad@nixpkgs.nixlore.dev>
 In-Reply-To: <445642@nixpkgs.nixlore.dev>
 References: <445642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445642/commits/f23fd9ae51dd9fb1cc04e27f688ae67cd7034b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445642/commits/2e91ca96aaadcefbc56187d02d89c56a568f6eb9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to ABI mismatches between our patched libxml2 and the vendored
-libxlst, chromium and all of electron-source compile just fine, but then
-fail to actually render xslt content at runtime.
+Better late than never. This was intended to happen a long time ago.
 
-Note that as of now only release-25.05 is affected by this, but the same
-could happen on unstable too. libxlst depends on libxml2, so we should
-only ever use either our versions or the vendored versions for both, but
-never mix our and vendored versions.
-
-(cherry picked from commit 6d30ce519f9eba0a9e8a9a8d0b662de00989e0e4)
+(cherry picked from commit 0d83bf0db367edb3d4df1dc0dbeb5168acbd166a)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../networking/browsers/chromium/common.nix       | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index c3cbe65e9ef3..b1fc1ca1838e 100644
+index b1fc1ca1838e..8a44058383fe 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -164,7 +164,8 @@ let
-     # //third_party/libavif:libavif_enc(//build/toolchain/linux/unbundle:default)
-     #   needs //third_party/libwebp:libwebp_sharpyuv(//build/toolchain/linux/unbundle:default)
-     # "libwebp"
--    "libxslt"
-+    "libxml"
-+    "libxslt" # depends on libxml, always remove or re-add as a pair
-     # "opus"
-   ];
+@@ -801,15 +801,7 @@ let
+       // (extraAttrs.gnFlags or { })
+     );
  
+-    # TODO: Migrate this to env.RUSTC_BOOTSTRAP next mass-rebuild.
+-    # Chromium expects nightly/bleeding edge rustc features to be available.
+-    # Our rustc in nixpkgs follows stable, but since bootstrapping rustc requires
+-    # nightly features too, we can (ab-)use RUSTC_BOOTSTRAP here as well to
+-    # enable those features in our stable builds.
+-    preConfigure = ''
+-      export RUSTC_BOOTSTRAP=1
+-    ''
+-    + lib.optionalString (!isElectron) ''
++    preConfigure = lib.optionalString (!isElectron) ''
+       (
+         cd third_party/node
+         grep patch update_npm_deps | sh
+@@ -830,6 +822,11 @@ let
+       runHook postConfigure
+     '';
+ 
++    # Chromium expects nightly/bleeding edge rustc features to be available.
++    # Our rustc in nixpkgs follows stable, but since bootstrapping rustc requires
++    # nightly features too, we can (ab-)use RUSTC_BOOTSTRAP here as well to
++    # enable those features in our stable builds.
++    env.RUSTC_BOOTSTRAP = 1;
+     # Mute some warnings that are enabled by default. This is useful because
+     # our Clang is always older than Chromium's and the build logs have a size
+     # of approx. 25 MB without this option (and this saves e.g. 66 %).
