@@ -1,27 +1,45 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_intelli-shell:_0.2.7_=E2=86=92_3.1.0?=
-Date: Tue, 23 Sep 2025 11:49:14 +0000
-Message-ID: <445490.rc2372045648@nixpkgs.nixlore.dev>
-In-Reply-To: <445490.patch.6cd8b9babc59@nixpkgs.nixlore.dev>
-References: <445490@nixpkgs.nixlore.dev> <445490.patch.6cd8b9babc59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shh: 2025.7.13 -> 2025.9.22
+Date: Tue, 23 Sep 2025 11:50:02 +0000
+Message-ID: <445216.c3323671797@nixpkgs.nixlore.dev>
+In-Reply-To: <445216@nixpkgs.nixlore.dev>
+References: <445216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445490#discussion_r2372045648
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445216#issuecomment-3323671797
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intelli-shell/package.nix b/pkgs/by-name/in/intelli-shell/package.nix
-> @@ -11,21 +11,46 @@
-> [...]
->    ];
->  
-> +  patchPhase = ''
-> +    echo "Adding missing Debug + PartialEq derives for intelli-shell"
-> +
-> +    # Add Debug + PartialEq for structs and enums in Rust source files
-> +    for file in src/config.rs src/model/template.rs src/model/variable.rs src/model/command.rs src/model/completion.rs; do
-> +      # For each struct that doesn't already have a derive, insert Debug + PartialEq
+## `nixpkgs-review` result
 
-Could you write a bit about the reasoning behind this? Does the code not build as is? Should we notify upstream?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445216`
+Commit: [`844d63e83084081cbf9bf6e07329bd490932a6e1`](https://github.com/NixOS/nixpkgs/commit/844d63e83084081cbf9bf6e07329bd490932a6e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/844d63e83084081cbf9bf6e07329bd490932a6e1..pull/445216/head))
+Merge: [`925a541f65225781ce7d02a7f00e45d282e90edb`](https://github.com/NixOS/nixpkgs/commit/925a541f65225781ce7d02a7f00e45d282e90edb)
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/17943727142
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shh
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
