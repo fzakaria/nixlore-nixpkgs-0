@@ -1,15 +1,15 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "dav-wolff" <dav-wolff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/crowdsec: use full grep path
-Date: Tue, 23 Sep 2025 12:52:11 +0000
-Message-ID: <443167.c3323888348@nixpkgs.nixlore.dev>
-In-Reply-To: <443167@nixpkgs.nixlore.dev>
-References: <443167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lldap: make more overridable. call runHook; use finalAttrs for frontend
+Date: Tue, 23 Sep 2025 12:54:32 +0000
+Message-ID: <443064.c3323896192@nixpkgs.nixlore.dev>
+In-Reply-To: <443064@nixpkgs.nixlore.dev>
+References: <443064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443167#issuecomment-3323888348
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443064#issuecomment-3323896192
+X-GitHub-Login: dav-wolff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @MattSturgeon . I've amended the commit message and force pushed.
+Rebased to solve merge conflicts.
