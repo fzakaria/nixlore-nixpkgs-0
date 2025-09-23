@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] electron: fix LLVM 21+ build by backporting patch
-Date: Tue, 23 Sep 2025 06:43:24 +0000
-Message-ID: <445370.c3322633027@nixpkgs.nixlore.dev>
-In-Reply-To: <445370@nixpkgs.nixlore.dev>
-References: <445370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencollada: homogenize and patch for cmake4
+Date: Tue, 23 Sep 2025 06:44:28 +0000
+Message-ID: <445329.merged.1758609868@nixpkgs.nixlore.dev>
+In-Reply-To: <445329@nixpkgs.nixlore.dev>
+References: <445329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445370#issuecomment-3322633027
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445329
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You built on x86_64-linux, yet on Hydra a dependency failed:
-https://hydra.nixos.org/build/307984951/nixlog/1/tail
-
-EDIT: hmm, same-hashed derivation doesn't fail for me locally (just a single attempt).  I don't know; let me retry on Hydra 🤷🏽   And that succeeded as well.
+Merged into master as a8d005900daf242048a18ab8fc07d7ffe36a812d.
