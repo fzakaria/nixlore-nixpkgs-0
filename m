@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/99] python3Packages.jenkinsapi: 0.3.14 -> 0.3.15
-Date: Tue, 23 Sep 2025 10:22:53 +0000
-Message-ID: <445493.patch.c8442484e9af@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/99] httm: 0.48.4 -> 0.48.5
+Date: Tue, 23 Sep 2025 10:22:54 +0000
+Message-ID: <445493.patch.7158d384261f@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/c8442484e9af6e43159e7605dfae3ca3db88cd8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/7158d384261f291ee0197bab144c5bab60485769
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jenkinsapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ht/httm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jenkinsapi/default.nix b/pkgs/development/python-modules/jenkinsapi/default.nix
-index 15ef6f73b3d6..7cca5d9a67ac 100644
---- a/pkgs/development/python-modules/jenkinsapi/default.nix
-+++ b/pkgs/development/python-modules/jenkinsapi/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/by-name/ht/httm/package.nix b/pkgs/by-name/ht/httm/package.nix
+index 34760679c093..40eb54d392bd 100644
+--- a/pkgs/by-name/ht/httm/package.nix
++++ b/pkgs/by-name/ht/httm/package.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage rec {
-   pname = "jenkinsapi";
--  version = "0.3.14";
-+  version = "0.3.15";
-   format = "pyproject";
+ rustPlatform.buildRustPackage rec {
+   pname = "httm";
+-  version = "0.48.4";
++  version = "0.48.5";
  
    src = fetchFromGitHub {
-     owner = "pycontribs";
-     repo = "jenkinsapi";
-     tag = version;
--    hash = "sha256-s6yamzH+4tobO8gLFVn+5ZZUnmPja675FXQmIjAb/co=";
-+    hash = "sha256-r6GOi/0ALJDy6R6cd/bECk+HVe/AyKZYG96sr9y9o/4=";
+     owner = "kimono-koans";
+     repo = "httm";
+     rev = version;
+-    hash = "sha256-636Two3kGtzpx6gQfvBKhhz5BQflP8joYpw0CY5UnoA=";
++    hash = "sha256-d/yARvzoNkepI4nR22Z0UVBwqRymrmh9oY7ff9g3Lio=";
    };
  
-   nativeBuildInputs = [
+-  cargoHash = "sha256-95xqzwFcTusL50Ue6dsM2BhD6J2Fi/qsrGQYniFVVd4=";
++  cargoHash = "sha256-ZUQ4Q7W6rB17U5mrZWI6UwyfuYLzRk+zm4MpuYU/oAE=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
