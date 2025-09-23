@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hpccm: 23.11.0 -> 25.9.0
-Date: Tue, 23 Sep 2025 16:13:10 +0000
-Message-ID: <445540.merged.1758643990@nixpkgs.nixlore.dev>
-In-Reply-To: <445540@nixpkgs.nixlore.dev>
-References: <445540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] laszip_2: build with autoreconfHook
+Date: Tue, 23 Sep 2025 16:16:46 +0000
+Message-ID: <445081.r3258759447@nixpkgs.nixlore.dev>
+In-Reply-To: <445081@nixpkgs.nixlore.dev>
+References: <445081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445540
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445081#pullrequestreview-3258759447
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fce34f0b3d40a5479036669e632b6d28892af180.
+I was slightly worried. Building with autotools means the cmake files would not be installed. However, turns out cmake files were never installed to begin with. It'd be nice to have, that way there'd be less guessing about include paths. But alas, it is what it is, and in this case autotools build probably won't break much.
