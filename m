@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-repl-kernel: init at unstable-2025-05-05
-Date: Tue, 23 Sep 2025 20:54:17 +0000
-Message-ID: <444390.rc2373427152@nixpkgs.nixlore.dev>
-In-Reply-To: <444390.patch.07bc8504e735@nixpkgs.nixlore.dev>
-References: <444390@nixpkgs.nixlore.dev> <444390.patch.07bc8504e735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
+Date: Tue, 23 Sep 2025 21:16:00 +0000
+Message-ID: <444470.rc2373474445@nixpkgs.nixlore.dev>
+In-Reply-To: <444470.rc2369695186@nixpkgs.nixlore.dev>
+References: <444470@nixpkgs.nixlore.dev> <444470.rc2369695186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444390#discussion_r2373427152
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#discussion_r2373474445
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clang-repl-kernel/default.nix b/pkgs/development/python-modules/clang-repl-kernel/default.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/pkgs/by-name/co/cocom-tool-set/package.nix b/pkgs/by-name/co/cocom-tool-set/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
+> +  pname = "cocom";
+> +  version = "0.996";
 > +
-> +  postInstall = ''
-> +      # Nix-wrap will add PATH/PYTHONPATH automatically to Python scripts in $out/bin.
-> +
-> +      mkdir -p "$out/bin"
-> +
-> +      cat > "$out/bin/clang-repl-kernel-start" <<'SH'
-> +    #!/usr/bin/env python3
+> +  src = fetchgit {
+> +    url = "https://git.code.sf.net/p/cocom/git";
+> +    sha256 = "sha256-utLafkznMC4LrZgF6vKehtIGMwNMwLP9M9Nwu/RyWio=";
+> +    rev = "64ee80224aa13f9944d439f3f90862ca76158705";
+> +  };
 
-I think it would be easier to write that into its own file and reference it via nix syntax.
+I switched it to use the official tarball (like cygwin) and verified it's the same hash as the one in the cygwin source archive.
