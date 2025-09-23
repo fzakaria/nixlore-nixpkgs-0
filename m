@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsoncons: 1.3.2 -> 1.4.1
-Date: Tue, 23 Sep 2025 12:58:51 +0000
-Message-ID: <444136.merged.1758632331@nixpkgs.nixlore.dev>
-In-Reply-To: <444136@nixpkgs.nixlore.dev>
-References: <444136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wgpu-py: 0.23.0 -> 0.24.0
+Date: Tue, 23 Sep 2025 13:27:36 +0000
+Message-ID: <444525.c3324024103@nixpkgs.nixlore.dev>
+In-Reply-To: <444525@nixpkgs.nixlore.dev>
+References: <444525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444136
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444525#issuecomment-3324024103
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eac4a948266cc968377b7189b1fb5cb2245ad25.
+> Change looks good to me.
+
+Parts of wgpu-py were moved into [a separate package](https://rendercanvas.readthedocs.io/stable/index.html) in this release. We'll have to revert the update until that has been packaged.
