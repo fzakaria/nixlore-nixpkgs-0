@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/99] kyverno-chainsaw: 0.2.12 -> 0.2.13
-Date: Tue, 23 Sep 2025 10:22:16 +0000
-Message-ID: <445493.patch.4ef9fc371d25@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/99] python3Packages.posix-ipc: 1.1.1 -> 1.3.0
+Date: Tue, 23 Sep 2025 10:22:17 +0000
+Message-ID: <445493.patch.cc1f67209b71@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/4ef9fc371d25b074d774f5acc661929285e84591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/cc1f67209b719a8faa5cf87c99836ee52c451566
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ky/kyverno-chainsaw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/posix-ipc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-index 7ab72bcd1d9d..6fd629bd51bf 100644
---- a/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-+++ b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/posix-ipc/default.nix b/pkgs/development/python-modules/posix-ipc/default.nix
+index 6c78fc34830d..3612880c2103 100644
+--- a/pkgs/development/python-modules/posix-ipc/default.nix
++++ b/pkgs/development/python-modules/posix-ipc/default.nix
+@@ -7,7 +7,7 @@
  
- buildGoModule rec {
-   pname = "kyverno-chainsaw";
--  version = "0.2.12";
-+  version = "0.2.13";
+ buildPythonPackage rec {
+   pname = "posix-ipc";
+-  version = "1.1.1";
++  version = "1.3.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "chainsaw";
-     rev = "v${version}";
--    hash = "sha256-BxSJu71/KhVtWEOw2V+nteZnvyyoGvrbWQmHGqDtLa0=";
-+    hash = "sha256-DbwqcHBmKAzq3xzUVGOdXjF8uaUWkEKRlz9m7tfyIdY=";
+   disabled = pythonOlder "3.7";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     owner = "osvenskan";
+     repo = "posix_ipc";
+     rev = "rel${version}";
+-    hash = "sha256-xK5CkThqVFVMIxBtgUfHIRNRfmBxKa/DWBYQg7QHl/M=";
++    hash = "sha256-icytv2Cv7rVmlSARtx9ld5Kgo+Xba5fHUUjeKAUnGDM=";
    };
  
--  vendorHash = "sha256-zB2HkY8ryPWln0HcKZPMCSKUnbCh/2UivteN6danNJU=";
-+  vendorHash = "sha256-e4hSfmnROnfLRNvmfN0VFoIR0zVaqBhd0/c4lIyScvY=";
- 
-   subPackages = [ "." ];
- 
+   pythonImportsCheck = [ "posix_ipc" ];
