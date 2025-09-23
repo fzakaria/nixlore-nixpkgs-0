@@ -1,112 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/99] nixos/miniflux: use freeformType
-Date: Tue, 23 Sep 2025 10:22:26 +0000
-Message-ID: <445493.patch.8024b869f4fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/99] python3Packages.pysvn: supports Python 3.13
+Date: Tue, 23 Sep 2025 10:22:27 +0000
+Message-ID: <445493.patch.0dc55f21e40b@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/8024b869f4fe7f236499de76d482ce07a3bb556b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/0dc55f21e40be3b043848cfb48a78651380fcba3
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/miniflux.nix | 64 ++++++++++++++------
- 1 file changed, 44 insertions(+), 20 deletions(-)
+ pkgs/development/python-modules/pysvn/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
-index 8b89c03b24bc..e4ffc1677626 100644
---- a/nixos/modules/services/web-apps/miniflux.nix
-+++ b/nixos/modules/services/web-apps/miniflux.nix
-@@ -17,7 +17,7 @@ let
-     ;
-   cfg = config.services.miniflux;
+diff --git a/pkgs/development/python-modules/pysvn/default.nix b/pkgs/development/python-modules/pysvn/default.nix
+index 715df8648b12..86b11fbad936 100644
+--- a/pkgs/development/python-modules/pysvn/default.nix
++++ b/pkgs/development/python-modules/pysvn/default.nix
+@@ -4,7 +4,6 @@
+   buildPythonPackage,
+   fetchurl,
+   python,
+-  pythonAtLeast,
+   apr,
+   aprutil,
+   bash,
+@@ -18,8 +17,6 @@ buildPythonPackage rec {
+   version = "1.9.23";
+   pyproject = false;
  
--  defaultAddress = "localhost:8080";
-+  boolToInt = b: if b then 1 else 0;
- 
-   pgbin = "${config.services.postgresql.package}/bin";
-   preStart = pkgs.writeScript "miniflux-pre-start" ''
-@@ -44,25 +44,53 @@ in
-       };
- 
-       config = mkOption {
--        type =
--          with types;
--          attrsOf (oneOf [
--            str
--            int
--          ]);
--        example = literalExpression ''
--          {
--            CLEANUP_FREQUENCY = 48;
--            LISTEN_ADDR = "localhost:8080";
--          }
--        '';
-+        type = types.submodule {
-+          freeformType =
-+            with types;
-+            attrsOf (oneOf [
-+              str
-+              int
-+            ]);
-+          options = {
-+            LISTEN_ADDR = mkOption {
-+              type = types.str;
-+              default = "localhost:8080";
-+              description = ''
-+                Address to listen on. Use absolute path for a Unix socket.
-+                Multiple addresses can be specified, separated by commas.
-+              '';
-+              example = "127.0.0.1:8080, 127.0.0.1:8081";
-+            };
-+            DATABASE_URL = mkOption {
-+              type = types.str;
-+              defaultText = "user=miniflux host=/run/postgresql dbname=miniflux";
-+              description = ''
-+                Postgresql connection parameters.
-+                See [lib/pq](https://pkg.go.dev/github.com/lib/pq#hdr-Connection_String_Parameters) for more details.
-+              '';
-+            };
-+            RUN_MIGRATIONS = mkOption {
-+              type = with types; coercedTo bool boolToInt int;
-+              default = true;
-+              description = "Run database migrations.";
-+            };
-+            CREATE_ADMIN = mkOption {
-+              type = with types; coercedTo bool boolToInt int;
-+              default = true;
-+              description = "Create an admin user from environment variables.";
-+            };
-+            WATCHDOG = mkOption {
-+              type = with types; coercedTo bool boolToInt int;
-+              default = true;
-+              description = "Enable or disable Systemd watchdog.";
-+            };
-+          };
-+        };
-+        default = { };
-         description = ''
-           Configuration for Miniflux, refer to
-           <https://miniflux.app/docs/configuration.html>
-           for documentation on the supported values.
+-  disabled = pythonAtLeast "3.13";
 -
--          Correct configuration for the database is already provided.
--          By default, listens on ${defaultAddress}.
-         '';
-       };
- 
-@@ -87,11 +115,7 @@ in
-       }
-     ];
-     services.miniflux.config = {
--      LISTEN_ADDR = mkDefault defaultAddress;
-       DATABASE_URL = lib.mkIf cfg.createDatabaseLocally "user=miniflux host=/run/postgresql dbname=miniflux";
--      RUN_MIGRATIONS = 1;
--      CREATE_ADMIN = lib.mkDefault 1;
--      WATCHDOG = 1;
-     };
- 
-     services.postgresql = lib.mkIf cfg.createDatabaseLocally {
+   src = fetchurl {
+     url = "mirror://sourceforge/project/pysvn/pysvn/V${version}/pysvn-${version}.tar.gz";
+     hash = "sha256-ABru1nng1RaYfZwe0Z0NxE90rU/J2h/BhzUnvgrasCk=";
