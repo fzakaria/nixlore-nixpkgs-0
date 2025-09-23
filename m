@@ -1,59 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] libleidenalg: 0.11.1 -> 0.12.0
-Date: Tue, 23 Sep 2025 09:58:05 +0000
-Message-ID: <445482.patch.6226de268933@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.igraph: 0.11.9 -> 1.0.0
+Date: Tue, 23 Sep 2025 09:58:06 +0000
+Message-ID: <445482.patch.7862797e08a9@nixpkgs.nixlore.dev>
 In-Reply-To: <445482@nixpkgs.nixlore.dev>
 References: <445482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445482/commits/6226de268933d103e8adfec4639f5284c1281749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445482/commits/7862797e08a92e72dc6cc8fc0f9fd65b58821538
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vtraag/libleidenalg/compare/0.11.1...0.12.0
+Diff: https://github.com/igraph/python-igraph/compare/0.11.9...1.0.0
 
-Changelog: https://github.com/vtraag/libleidenalg/releases/tag/0.12.0
+Changelog: https://github.com/igraph/python-igraph/blob/refs/tags/1.0.0/CHANGELOG.md
 ---
- pkgs/by-name/li/libleidenalg/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/igraph/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libleidenalg/package.nix b/pkgs/by-name/li/libleidenalg/package.nix
-index 748cc5982264..7c0dfd5e5c2a 100644
---- a/pkgs/by-name/li/libleidenalg/package.nix
-+++ b/pkgs/by-name/li/libleidenalg/package.nix
-@@ -6,15 +6,15 @@
-   igraph,
- }:
+diff --git a/pkgs/development/python-modules/igraph/default.nix b/pkgs/development/python-modules/igraph/default.nix
+index 1ca2dc1cc08c..59974797d4e5 100644
+--- a/pkgs/development/python-modules/igraph/default.nix
++++ b/pkgs/development/python-modules/igraph/default.nix
+@@ -15,7 +15,7 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libleidenalg";
--  version = "0.11.1";
-+  version = "0.12.0";
+ buildPythonPackage rec {
+   pname = "igraph";
+-  version = "0.11.9";
++  version = "1.0.0";
  
-   src = fetchFromGitHub {
-     owner = "vtraag";
-     repo = "libleidenalg";
--    tag = version;
--    hash = "sha256-hEES/OHvgN0yRDp5ZBZTCQfWr1j7s8NqE+Sp9WMHEEY=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ptfX31/1cUHLluc+Y+g28s4BEoGC0LqC9HH0cpkJRJQ=";
+   pyproject = true;
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+       # export-subst prevents reproducability
+       rm $out/.git_archival.json
+     '';
+-    hash = "sha256-rmIICiIyEr5JCmkDAzcdisVaaKDraTQEquPHjK4d7oU=";
++    hash = "sha256-Y7ZQ1yNoD8A5b6c92OGz9Unietdg1uNt/Za6nxdCSP0=";
    };
  
-   nativeBuildInputs = [
-@@ -26,11 +26,11 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/vtraag/libleidenalg/blob/${version}/CHANGELOG";
-+    changelog = "https://github.com/vtraag/libleidenalg/blob/${finalAttrs.src.tag}/CHANGELOG";
-     description = "C++ library of Leiden algorithm";
-     homepage = "https://github.com/vtraag/libleidenalg";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ dotlambda ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+   postPatch = ''
