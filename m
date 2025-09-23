@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "priyaananthasankar" <priyaananthasankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "qemu: disable debug info on aarch64-linux"
-Date: Tue, 23 Sep 2025 16:16:35 +0000
-Message-ID: <443557.c3324703629@nixpkgs.nixlore.dev>
-In-Reply-To: <443557@nixpkgs.nixlore.dev>
-References: <443557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aks-mcp-server: init at v0.0.08
+Date: Tue, 23 Sep 2025 20:32:15 +0000
+Message-ID: <443662.rc2373383762@nixpkgs.nixlore.dev>
+In-Reply-To: <443662.rc2371240926@nixpkgs.nixlore.dev>
+References: <443662@nixpkgs.nixlore.dev> <443662.rc2371240926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443557#issuecomment-3324703629
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443662#discussion_r2373383762
+X-GitHub-Login: priyaananthasankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just built again.  This time, I got a 1.1G debug output, and a 730M NAR.
+> diff --git a/pkgs/by-name/ak/aks-mcp-server/package.nix b/pkgs/by-name/ak/aks-mcp-server/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  pname = "aks-mcp-server";
+> +  version = "0.0.8";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Azure";
+> +    repo = "aks-mcp";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-pwwMyPRpyc89BQ9c1B8dxWyI06QX0iHNiH79xvilMlQ=";
 
-I find myself debugging QEMU quite a lot, and certainly I don't think there's any remaining reason to vary the presence of debug info by platform, when QEMU has so much platform-specific code.
+Fixed.
