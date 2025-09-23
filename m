@@ -1,38 +1,48 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] docker: use `env`
-Date: Tue, 23 Sep 2025 13:53:15 +0000
-Message-ID: <445546.patch.3934c379948c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] docker_25: 25.0.12 -> 25.0.13
+Date: Tue, 23 Sep 2025 13:53:16 +0000
+Message-ID: <445546.patch.ab83330e086e@nixpkgs.nixlore.dev>
 In-Reply-To: <445546@nixpkgs.nixlore.dev>
 References: <445546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445546/commits/3934c379948c755e75ef8797499451aa43dac57e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445546/commits/ab83330e086e5898ba2fe2eaf37925bb5ced0cc7
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52ff59d0c6eb0fae101b2200e25e7193b3d5815c)
+https://github.com/moby/moby/milestone/207?closed=1
+
+Upstream did not tag a new release for docker/cli, and there are no new
+commits in the 25.0 branch:
+https://github.com/docker/cli/compare/43987fca488a535d810c429f75743d8c7b63bf4f...25.0
+
+https://github.com/moby/moby/compare/v25.0.12...v25.0.13
+(cherry picked from commit 0e0af0deab0a649fb7bfbf1105c690c7ddb7704f)
 ---
- pkgs/applications/virtualization/docker/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/docker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 52fe36b3e7ea..48a9bac4a817 100644
+index 48a9bac4a817..1524e6dba24c 100644
 --- a/pkgs/applications/virtualization/docker/default.nix
 +++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -232,11 +232,12 @@ let
-             runHook postInstall
-           '';
- 
--          DOCKER_BUILDTAGS =
-+          env.DOCKER_BUILDTAGS = toString (
-             lib.optionals withSystemd [ "journald" ]
-             ++ lib.optionals (!withBtrfs) [ "exclude_graphdriver_btrfs" ]
-             ++ lib.optionals (!withLvm) [ "exclude_graphdriver_devicemapper" ]
--            ++ lib.optionals withSeccomp [ "seccomp" ];
-+            ++ lib.optionals withSeccomp [ "seccomp" ]
-+          );
- 
-           meta = docker-meta // {
-             homepage = "https://mobyproject.org/";
+@@ -387,7 +387,7 @@ in
+   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
+   docker_25 =
+     let
+-      version = "25.0.12";
++      version = "25.0.13";
+     in
+     callPackage dockerGen {
+       inherit version;
+@@ -396,7 +396,7 @@ in
+       cliRev = "43987fca488a535d810c429f75743d8c7b63bf4f";
+       cliHash = "sha256-OwufdfuUPbPtgqfPeiKrQVkOOacU2g4ommHb770gV40=";
+       mobyRev = "v${version}";
+-      mobyHash = "sha256-EBOdbFP6UBK1uhXi1IzcPxYihHikuzzwMvv2NHsksYk=";
++      mobyHash = "sha256-X+1QG/toJt+VNLktR5vun8sG3PRoTVBAcekFXxocJdU=";
+       runcRev = "v1.2.5";
+       runcHash = "sha256-J/QmOZxYnMPpzm87HhPTkYdt+fN+yeSUu2sv6aUeTY4=";
+       containerdRev = "v1.7.27";
