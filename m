@@ -1,60 +1,41 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.signxml: 4.0.3 -> 4.0.5
-Date: Tue, 23 Sep 2025 04:08:01 +0000
-Message-ID: <445404.patch.ccf30acccf7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] tio: fix Bash completion
+Date: Tue, 23 Sep 2025 04:08:02 +0000
+Message-ID: <445404.patch.17a44de02511@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/ccf30acccf7b817c01be2562f6204c2e503e5852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/17a44de0251157ef4682e5bd00f6d020ae83de15
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-48994 and CVE-2025-48995.
+`bash-completion` is a runtime dependency, so it needs to be in buildInputs,
+not nativeBuildInputs.
 
-Changes:
-https://github.com/XML-Security/signxml/releases/tag/v4.0.4
-https://github.com/XML-Security/signxml/releases/tag/v4.0.5
-(cherry picked from commit 332c90e8a4a302e6a4a82b08315a34a79e13baa4)
+(cherry picked from commit 7afd638334b1a8dd9e16d9404abf63e30fe32a8b)
 ---
- pkgs/development/python-modules/signxml/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/by-name/ti/tio/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/signxml/default.nix b/pkgs/development/python-modules/signxml/default.nix
-index d848c9b77581..e95ce8284894 100644
---- a/pkgs/development/python-modules/signxml/default.nix
-+++ b/pkgs/development/python-modules/signxml/default.nix
-@@ -8,12 +8,13 @@
-   pyopenssl,
-   pytestCheckHook,
-   pythonOlder,
--  setuptools,
-+  hatchling,
-+  hatch-vcs,
- }:
+diff --git a/pkgs/by-name/ti/tio/package.nix b/pkgs/by-name/ti/tio/package.nix
+index b0c19c703665..f37ffdfb3248 100644
+--- a/pkgs/by-name/ti/tio/package.nix
++++ b/pkgs/by-name/ti/tio/package.nix
+@@ -29,13 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
+     inih
+     lua
+     glib
++    bash-completion
+   ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ darwin.apple_sdk.frameworks.IOKit ];
  
- buildPythonPackage rec {
-   pname = "signxml";
--  version = "4.0.3";
-+  version = "4.0.5";
-   pyproject = true;
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+-    bash-completion
+   ];
  
-   disabled = pythonOlder "3.7";
-@@ -22,10 +23,13 @@ buildPythonPackage rec {
-     owner = "XML-Security";
-     repo = "signxml";
-     tag = "v${version}";
--    hash = "sha256-TZqYNYVzGEhftP/RXiBtThK38AOPLi2DRAwnFh2Za5U=";
-+    hash = "sha256-dO7erKXyX/3qwWVC1laABOb+0yAkCy51rrnG1opL6pY=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
- 
-   dependencies = [
-     certifi
+   meta = with lib; {
