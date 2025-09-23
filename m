@@ -1,25 +1,35 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spectrwm: 3.6.0 -> 3.7.0
-Date: Tue, 23 Sep 2025 06:34:31 +0000
-Message-ID: <445391.rc2371300664@nixpkgs.nixlore.dev>
-In-Reply-To: <445391.patch.d4d15f153ca0@nixpkgs.nixlore.dev>
-References: <445391@nixpkgs.nixlore.dev> <445391.patch.d4d15f153ca0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 6.0.6 -> 6.0.7
+Date: Tue, 23 Sep 2025 06:36:05 +0000
+Message-ID: <445134.r3256459258@nixpkgs.nixlore.dev>
+In-Reply-To: <445134@nixpkgs.nixlore.dev>
+References: <445134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445391#discussion_r2371300664
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445134#pullrequestreview-3256459258
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spectrwm/package.nix b/pkgs/by-name/sp/spectrwm/package.nix
-> @@ -40,6 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    makeFlags = [ "PREFIX=${placeholder "out"}" ];
->  
-> +  passthru.updateScript = writeShellScript "update-spectrwm" ''
-> +    latestVersion=$(${lib.getExe curl} ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --silent --fail --location https://api.github.com/repos/conformal/spectrwm/releases/latest | ${lib.getExe jq} --raw-output .tag_name | grep -oP '\d+' | paste -sd.)
-> +    ${lib.getExe nix-update} spectrwm --version=$latestVersion
-> +  '';
+Approved.
 
-will plain nix-update-script not handle this?
+Looks good,
+
+Upstream changes appears to be minimal: https://www.redmine.org/news/155
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445134`
+Commit: `4993a14b0fa9064029e429b9dcbd73a75c0e13d1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- redmine
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
