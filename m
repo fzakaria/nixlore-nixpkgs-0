@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.arpeggio: 2.0.2 -> 2.0.3
-Date: Tue, 23 Sep 2025 12:41:48 +0000
-Message-ID: <445530.patch.f8ab16bae448@nixpkgs.nixlore.dev>
-In-Reply-To: <445530@nixpkgs.nixlore.dev>
-References: <445530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nchat: 5.9.15 -> 5.10.15
+Date: Tue, 23 Sep 2025 12:43:56 +0000
+Message-ID: <445525.r3257826754@nixpkgs.nixlore.dev>
+In-Reply-To: <445525@nixpkgs.nixlore.dev>
+References: <445525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445530/commits/f8ab16bae448bd0d678115db904a859dc9c217e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445525#pullrequestreview-3257826754
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arpeggio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/arpeggio/default.nix b/pkgs/development/python-modules/arpeggio/default.nix
-index cd98f61d4e52..da31dac82103 100644
---- a/pkgs/development/python-modules/arpeggio/default.nix
-+++ b/pkgs/development/python-modules/arpeggio/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "arpeggio";
--  version = "2.0.2";
-+  version = "2.0.3";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "Arpeggio";
-     inherit version;
--    hash = "sha256-x5CysG4ibS3UaOT7+1t/UGzsZkFgMf3hRBzx3ioLpwA=";
-+    hash = "sha256-noWtNc/GyThnaBfHrpoQAKfHKjTHHbDGhxNsRg0SuF4=";
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+1. Title conventions are the same for commits and PRs. You got the PR name right — make the commit match it. 
+2. Updating version isn't enough, you need to regenerate hashes as well. Set `src`'s `hash` to empty string, run `nix-build -A nchat.src`, fill in the second hash from the error message. Then set vendorHash to empty string and do the same.
+
+After you do all this, `git commit --amend` it — every update should take only one commit
