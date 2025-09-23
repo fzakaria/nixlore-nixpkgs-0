@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot-chat: 0.30.1 -> 0.31.0
-Date: Tue, 23 Sep 2025 11:29:20 +0000
-Message-ID: <436971.merged.1758626960@nixpkgs.nixlore.dev>
-In-Reply-To: <436971@nixpkgs.nixlore.dev>
-References: <436971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/homebox: update module
+Date: Tue, 23 Sep 2025 11:29:30 +0000
+Message-ID: <436651.c3323601368@nixpkgs.nixlore.dev>
+In-Reply-To: <436651@nixpkgs.nixlore.dev>
+References: <436651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436971
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436651#issuecomment-3323601368
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a646fb278f68cdf9d2bde13105911164e6abaf3.
+I think I implemented all the requested changes; if someone could take another look I would appreciate it :)
