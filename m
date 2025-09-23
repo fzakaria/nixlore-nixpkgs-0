@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250919 -> 1.0.2.20250923
-Date: Tue, 23 Sep 2025 07:47:04 +0000
-Message-ID: <445430.c3322809626@nixpkgs.nixlore.dev>
-In-Reply-To: <445430@nixpkgs.nixlore.dev>
-References: <445430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.fastcore: 1.8.8 -> 1.8.11
+Date: Tue, 23 Sep 2025 07:47:48 +0000
+Message-ID: <445427.c3322811713@nixpkgs.nixlore.dev>
+In-Reply-To: <445427@nixpkgs.nixlore.dev>
+References: <445427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445430#issuecomment-3322809626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445427#issuecomment-3322811713
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,26 +16,37 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 445430`
-Commit: `cf893b403c652d69a5d1769260b4a88047c7c878`
+Command: `nixpkgs-review pr 445427`
+Commit: `c626f5fa170f36b6a195504fc8b4635b28c1e9c7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 15 packages built:
+  :white_check_mark: 26 packages built:
 
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- python313Packages.checkdmarc
-- python313Packages.checkdmarc.dist
-- python313Packages.publicsuffixlist
-- python313Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+- ghdorker
+- ghdorker.dist
+- python312Packages.execnb
+- python312Packages.execnb.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.fastcore
+- python312Packages.fastcore.dist
+- python312Packages.fastdownload
+- python312Packages.fastdownload.dist
+- python312Packages.ghapi
+- python312Packages.ghapi.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist
+- python313Packages.execnb
+- python313Packages.execnb.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.fastcore
+- python313Packages.fastcore.dist
+- python313Packages.fastdownload
+- python313Packages.fastdownload.dist
+- python313Packages.ghapi
+- python313Packages.ghapi.dist
+- python313Packages.nbdev
+- python313Packages.nbdev.dist
