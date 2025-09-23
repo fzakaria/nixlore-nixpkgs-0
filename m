@@ -1,88 +1,33 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] workflows/labels: fix pull_request event trigger
-Date: Tue, 23 Sep 2025 04:07:28 +0000
-Message-ID: <445404.patch.d29d2e96026c@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] linux_6_15: 6.15.2 -> 6.15.3
+Date: Tue, 23 Sep 2025 04:07:29 +0000
+Message-ID: <445404.patch.118c904630ca@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/d29d2e96026c6a23b17251d60935980962c46b10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/118c904630ca55aaa7923cb24231211c3b34cbe2
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the job is run with the pull_request trigger for validation of
-changes to the workflow itself, we need to run everything that can be
-run without privileges - but not more.
-
-We tried to do so for the three actions/labeler steps, but failed to set
-up the condition correctly. We also need to exit early for our
-JavaScript based labeler, just before making the mutation requests.
-
-(cherry picked from commit 8ab44fec3709c629e54216b126ddc7dc8a28bc4d)
+(cherry picked from commit 06d87a365839cef8563e23e081e20816b84190c1)
 ---
- .github/workflows/labels.yml | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 2a632be28b57..0ca429421891 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -212,6 +212,11 @@ jobs:
-                   if (approvals.size > 0) after.push(`12.approvals: ${approvals.size > 2 ? '3+' : approvals.size}`)
-                   if (Array.from(maintainers).some(m => approvals.has(m))) after.push('12.approved-by: package-maintainer')
- 
-+                  if (context.eventName == 'pull_request') {
-+                    core.info('Skipping labeling on a pull_request event (no privileges).')
-+                    return
-+                  }
-+
-                   // Remove the ones not needed anymore
-                   await Promise.all(
-                     before.filter(name => !after.includes(name))
-@@ -247,12 +252,12 @@ jobs:
-         name: Labels from touched files
-         if: |
-           github.event_name == 'pull_request_target' &&
--          github.event.pull_request.head.repo.owner.login != 'NixOS' || !(
-+          (github.event.pull_request.head.repo.owner.login != 'NixOS' || !(
-             github.head_ref == 'haskell-updates' ||
-             github.head_ref == 'python-updates' ||
-             github.head_ref == 'staging-next' ||
-             startsWith(github.head_ref, 'staging-next-')
--          )
-+          ))
-         with:
-           repo-token: ${{ secrets.GITHUB_TOKEN }}
-           configuration-path: .github/labeler.yml # default
-@@ -262,12 +267,12 @@ jobs:
-         name: Labels from touched files (no sync)
-         if: |
-           github.event_name == 'pull_request_target' &&
--          github.event.pull_request.head.repo.owner.login != 'NixOS' || !(
-+          (github.event.pull_request.head.repo.owner.login != 'NixOS' || !(
-             github.head_ref == 'haskell-updates' ||
-             github.head_ref == 'python-updates' ||
-             github.head_ref == 'staging-next' ||
-             startsWith(github.head_ref, 'staging-next-')
--          )
-+          ))
-         with:
-           repo-token: ${{ secrets.GITHUB_TOKEN }}
-           configuration-path: .github/labeler-no-sync.yml
-@@ -280,12 +285,12 @@ jobs:
-         # the backport labels.
-         if: |
-           github.event_name == 'pull_request_target' &&
--          github.event.pull_request.head.repo.owner.login == 'NixOS' && (
-+          (github.event.pull_request.head.repo.owner.login == 'NixOS' && (
-             github.head_ref == 'haskell-updates' ||
-             github.head_ref == 'python-updates' ||
-             github.head_ref == 'staging-next' ||
-             startsWith(github.head_ref, 'staging-next-')
--          )
-+          ))
-         with:
-           repo-token: ${{ secrets.GITHUB_TOKEN }}
-           configuration-path: .github/labeler-development-branches.yml
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 6c7ddb2bbea1..6bffd2c4edd9 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -36,7 +36,7 @@
+         "hash": "sha256:06rvydmc2yfspidnsay5hin3i8p4fxy3bvzwnry7gjf9dl5cs71z"
+     },
+     "6.15": {
+-        "version": "6.15.2",
+-        "hash": "sha256:0n28a43nv94vvdkllw5gky9dznymk4myf1jlphfid3jhdimcsn1l"
++        "version": "6.15.3",
++        "hash": "sha256:1c35ima9zklzi0hhmw2xmii6agj3kkycm845fg6xjf2lja4hrd8j"
+     }
+ }
