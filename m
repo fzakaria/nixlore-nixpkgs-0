@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Marv963" <Marv963@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 14.16.0 -> 14.17.0
-Date: Tue, 23 Sep 2025 17:30:28 +0000
-Message-ID: <445464.merged.1758648628@nixpkgs.nixlore.dev>
-In-Reply-To: <445464@nixpkgs.nixlore.dev>
-References: <445464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ldapdomaindump: add pycryptodome runtime dep (fix NTLM on py3.13)
+Date: Tue, 23 Sep 2025 17:31:11 +0000
+Message-ID: <445275.rc2373017294@nixpkgs.nixlore.dev>
+In-Reply-To: <445275.rc2372851694@nixpkgs.nixlore.dev>
+References: <445275@nixpkgs.nixlore.dev> <445275.rc2372851694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445464
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445275#discussion_r2373017294
+X-GitHub-Login: Marv963
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a0ca83a9589213c9ffb28e242bb1456773629fd.
+> diff --git a/pkgs/development/python-modules/ldapdomaindump/default.nix b/pkgs/development/python-modules/ldapdomaindump/default.nix
+> @@ -4,9 +4,9 @@
+>    fetchFromGitHub,
+>    dnspython,
+>    ldap3,
+> +  pycryptodome,
+>    setuptools,
+>  }:
+> -
+
+Thanks a lot for the review!
+You meant the whitespace change, right?
+I’ve fixed it, thanks!
