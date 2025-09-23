@@ -1,19 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwmenu: 0.2.0 -> 0.3.0
-Date: Tue, 23 Sep 2025 15:25:52 +0000
-Message-ID: <445332.c3324508855@nixpkgs.nixlore.dev>
-In-Reply-To: <445332@nixpkgs.nixlore.dev>
-References: <445332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots: 0.19.0 -> 0.19.1
+Date: Tue, 23 Sep 2025 15:26:35 +0000
+Message-ID: <445317.r3258573255@nixpkgs.nixlore.dev>
+In-Reply-To: <445317@nixpkgs.nixlore.dev>
+References: <445317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445332#issuecomment-3324508855
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445317#pullrequestreview-3258573255
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello!
+Approved.
 
-Yes, as long as the package is located in pkgs/by-name, r-ryantm is the PR author and you are marked as a package maintainer, you can summon @NixOS/nixpkgs-merge-bot to merge the PR for you :)
+This fixed a big bug for me
 
-See https://github.com/NixOS/nixpkgs-merge-bot for more details
+Reviewed-by: toastal <toastal@users.noreply.github.com>
