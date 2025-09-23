@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remnote: 1.20.8 -> 1.20.18
-Date: Tue, 23 Sep 2025 11:26:53 +0000
-Message-ID: <445514.patch.8b61448ae4c8@nixpkgs.nixlore.dev>
-In-Reply-To: <445514@nixpkgs.nixlore.dev>
-References: <445514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] lightway: 0-unstable-2025-09-04 -> 0-unstable-2025-09-19
+Date: Tue, 23 Sep 2025 11:27:11 +0000
+Message-ID: <445182.merged.1758626831@nixpkgs.nixlore.dev>
+In-Reply-To: <445182@nixpkgs.nixlore.dev>
+References: <445182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445514/commits/8b61448ae4c8acfc08bd78e85cdae0a308a0a627
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445182
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/remnote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/re/remnote/package.nix b/pkgs/by-name/re/remnote/package.nix
-index 8c91bcd69411..31a14d9e785b 100644
---- a/pkgs/by-name/re/remnote/package.nix
-+++ b/pkgs/by-name/re/remnote/package.nix
-@@ -6,10 +6,10 @@
- }:
- let
-   pname = "remnote";
--  version = "1.20.8";
-+  version = "1.20.18";
-   src = fetchurl {
-     url = "https://download2.remnote.io/remnote-desktop2/RemNote-${version}.AppImage";
--    hash = "sha256-P2fUPYn/ZMBOGZKytrMPPKh4KLbGhQ1jR+dLG5JNfVo=";
-+    hash = "sha256-GxME5+Un6bYoMg9tkcdF3r5kTCdifdWmWtQrihGBloY=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
+Merged into release-25.05 as eaad9a2658875cb63e7fb3e2355a53652fc90d3a.
