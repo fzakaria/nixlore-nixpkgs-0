@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-pinyin-completion-rs: 0.3.1 -> 0.3.2
-Date: Tue, 23 Sep 2025 10:03:31 +0000
-Message-ID: <445360.c3323261991@nixpkgs.nixlore.dev>
-In-Reply-To: <445360@nixpkgs.nixlore.dev>
-References: <445360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: Enable full LTO for release profile
+Date: Tue, 23 Sep 2025 10:04:40 +0000
+Message-ID: <445322.r3257186146@nixpkgs.nixlore.dev>
+In-Reply-To: <445322@nixpkgs.nixlore.dev>
+References: <445322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445360#issuecomment-3323261991
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445322#pullrequestreview-3257186146
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Why are we doing this at all? Is there any real world, measurable performance problem this solves? This triples the build time and I would be surprised if we see any benefits.
