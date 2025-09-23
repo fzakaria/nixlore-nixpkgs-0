@@ -1,15 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thc-hydra: 9.5 -> 9.6
-Date: Tue, 23 Sep 2025 13:02:57 +0000
-Message-ID: <439794.merged.1758632577@nixpkgs.nixlore.dev>
-In-Reply-To: <439794@nixpkgs.nixlore.dev>
-References: <439794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hpccm: 23.11.0 -> 25.3.0
+Date: Tue, 23 Sep 2025 13:03:48 +0000
+Message-ID: <439923.rc2372261811@nixpkgs.nixlore.dev>
+In-Reply-To: <439923.rc2319936037@nixpkgs.nixlore.dev>
+References: <439923@nixpkgs.nixlore.dev> <439923.rc2319936037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439794
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439923#discussion_r2372261811
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1bce7158daee1eff120ab03bc534b7d15f36163.
+> diff --git a/pkgs/development/python-modules/hpccm/default.nix b/pkgs/development/python-modules/hpccm/default.nix
+> @@ -12,7 +12,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "hpccm";
+> -  version = "23.11.0";
+> +  version = "25.3.0";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.7";
+
+This should be changed as part of the update, it's not an unrelated change.
