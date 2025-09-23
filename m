@@ -1,15 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squirrel-sql: 4.8.0 -> 5.0.0
-Date: Tue, 23 Sep 2025 08:22:49 +0000
-Message-ID: <444338.merged.1758615769@nixpkgs.nixlore.dev>
-In-Reply-To: <444338@nixpkgs.nixlore.dev>
-References: <444338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
+Date: Tue, 23 Sep 2025 08:33:21 +0000
+Message-ID: <444257.rc2371575229@nixpkgs.nixlore.dev>
+In-Reply-To: <444257.rc2367223827@nixpkgs.nixlore.dev>
+References: <444257@nixpkgs.nixlore.dev> <444257.rc2367223827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444338
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#discussion_r2371575229
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39c539807bced56fc8dc47c360675b0c28afd2d9.
+> diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
+> @@ -10,6 +10,35 @@ The Coq derivation is overridable through the `coq.override overrides`, where ov
+> [...]
+> +```
+> +
+> +For more flexibility, you can use `coq.withPackages'` with a list (which can make use of arbitrary package sets).
+> +
+> +
+> +```nix
+> +coq_8_20.withPackages' [
+> +  coqPackages_8_19.mathcomp
+
+Just use the same version for everything
+```suggestion
+coq_8_20.withPackages' [
+  coqPackages_8_20.mathcomp
+```
