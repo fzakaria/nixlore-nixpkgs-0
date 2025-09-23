@@ -1,15 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perses: 0.51.1 -> 0.52.0
-Date: Tue, 23 Sep 2025 08:50:12 +0000
-Message-ID: <444867.c3323004244@nixpkgs.nixlore.dev>
-In-Reply-To: <444867@nixpkgs.nixlore.dev>
-References: <444867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: new workflow for kernel changes
+Date: Tue, 23 Sep 2025 08:52:01 +0000
+Message-ID: <444973.rc2371618807@nixpkgs.nixlore.dev>
+In-Reply-To: <444973.rc2366241041@nixpkgs.nixlore.dev>
+References: <444973@nixpkgs.nixlore.dev> <444973.rc2366241041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444867#issuecomment-3323004244
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444973#discussion_r2371618807
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -495,6 +495,34 @@ In order to help the decision, CI automatically assigns [`rebuild` labels](https
+>  As a rule of thumb, if the number of rebuilds is **500 or more**, consider targeting the `staging` branch instead of `master`; if the number is **1000 or more**, the pull request causes a mass rebuild, and should target the `staging` branch.
+>  See [previously merged pull requests to the staging branches](https://github.com/NixOS/nixpkgs/issues?q=base%3Astaging+-base%3Astaging-next+is%3Amerged) to get a sense for what changes are considered mass rebuilds.
+>  
+> +Please note that changes to the Linux kernel are an exception to this rule. These PRs go to `batch-with-kernel-updates`,
+> +see [the next section for more context](#changes-rebuilding-all-tests).
+
+LOL.
+I thought I fixed all of them. Will change that with the next push.
