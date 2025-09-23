@@ -1,56 +1,114 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihrachyshka@nvidia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openapi-generator-cli: build from source
-Date: Tue, 23 Sep 2025 00:52:08 +0000
-Message-ID: <445369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openapi-generator-cli: build from source
+Date: Tue, 23 Sep 2025 00:52:09 +0000
+Message-ID: <445369.patch.26016750ee01@nixpkgs.nixlore.dev>
+In-Reply-To: <445369@nixpkgs.nixlore.dev>
+References: <445369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445369/commits/26016750ee01fc6dbc5ba3ffded0e284719478ba
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **openapi-generator-cli: build from source**
-- **openapi-generator-cli: add booxter as maintainer**
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../op/openapi-generator-cli/package.nix      | 62 +++++++++++--------
+ 1 file changed, 36 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445369
-base-commit: 38ebd4efc4bd9d1690863412d47dd9bdedbfaed5
+diff --git a/pkgs/by-name/op/openapi-generator-cli/package.nix b/pkgs/by-name/op/openapi-generator-cli/package.nix
+index 87968f9980ef..96847c6e2f72 100644
+--- a/pkgs/by-name/op/openapi-generator-cli/package.nix
++++ b/pkgs/by-name/op/openapi-generator-cli/package.nix
+@@ -1,55 +1,65 @@
+ {
+   callPackage,
+   lib,
+-  stdenv,
+-  fetchurl,
+   jre_headless,
++  fetchFromGitHub,
++  maven,
+   makeWrapper,
+ }:
+ 
+ let
+   jre = jre_headless;
+-  this = stdenv.mkDerivation (finalAttrs: {
+-    version = "7.15.0";
++  version = "7.15.0";
++  mainProgram = "openapi-generator-cli";
++  this = maven.buildMavenPackage {
++    inherit version;
++
+     pname = "openapi-generator-cli";
+ 
+-    jarfilename = "openapi-generator-cli-${finalAttrs.version}.jar";
++    src = fetchFromGitHub {
++      owner = "OpenAPITools";
++      repo = "openapi-generator";
++      tag = "v${version}";
++      hash = "sha256-IgjlMOHMASijIt5nMqOZcUpxecbWljHh9rA1YUwUmwM=";
++    };
++
++    mvnHash = "sha256-woHPf7vPja70cNj6Glqr0OGAR8CV8qWiRu0hkmCcCrA=";
++    mvnParameters = "-Duser.home=$TMPDIR";
++    doCheck = false;
++
++    # Otherwise, Gradle fails with `java.net.SocketException: Operation not permitted`
++    __darwinAllowLocalNetworking = true;
+ 
+     nativeBuildInputs = [
+       makeWrapper
+     ];
+ 
+-    src = fetchurl {
+-      url = "mirror://maven/org/openapitools/openapi-generator-cli/${finalAttrs.version}/${finalAttrs.jarfilename}";
+-      sha256 = "sha256-TaGnzbeMOkOx6rBkiJETXow1R9Lu26Ddadrzd/hl82Y=";
+-    };
+-
+-    dontUnpack = true;
+-
+     installPhase = ''
+       runHook preInstall
+ 
+-      install -D "$src" "$out/share/java/${finalAttrs.jarfilename}"
++      mkdir -p $out/bin $out/share/java
++      jarfilename=$out/share/java/openapi-generator-cli.jar
++      install -Dm644 modules/openapi-generator-cli/target/openapi-generator-cli.jar $jarfilename
+ 
+-      makeWrapper ${jre}/bin/java $out/bin/${finalAttrs.pname} \
+-        --add-flags "-jar $out/share/java/${finalAttrs.jarfilename}"
++      makeWrapper ${jre}/bin/java $out/bin/${mainProgram} \
++        --add-flags "-jar $jarfilename"
+ 
+       runHook postInstall
+     '';
+ 
+-    meta = with lib; {
+-      description = "Allows generation of API client libraries (SDK generation), server stubs and documentation automatically given an OpenAPI Spec";
+-      homepage = "https://github.com/OpenAPITools/openapi-generator";
+-      changelog = "https://github.com/OpenAPITools/openapi-generator/releases/tag/v${finalAttrs.version}";
+-      sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ shou ];
+-      mainProgram = "openapi-generator-cli";
+-    };
+-
+     passthru.tests.example = callPackage ./example.nix {
+       openapi-generator-cli = this;
+     };
+-  });
++
++    meta = {
++      description = "Allows generation of API client libraries (SDK generation), server stubs and documentation automatically given an OpenAPI Spec";
++      homepage = "https://github.com/OpenAPITools/openapi-generator";
++      changelog = "https://github.com/OpenAPITools/openapi-generator/releases/tag/v${version}";
++      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++      license = lib.licenses.asl20;
++      maintainers = with lib.maintainers; [ shou ];
++      inherit mainProgram;
++    };
++  };
+ in
+ this
