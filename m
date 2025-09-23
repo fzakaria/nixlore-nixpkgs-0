@@ -1,31 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.setproctitle: 1.3.6 -> 1.3.7
-Date: Tue, 23 Sep 2025 09:26:07 +0000
-Message-ID: <444696.rc2371703487@nixpkgs.nixlore.dev>
-In-Reply-To: <444696.patch.daaa0f2d902e@nixpkgs.nixlore.dev>
-References: <444696@nixpkgs.nixlore.dev> <444696.patch.daaa0f2d902e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc{94,96,98,912}.haskell-language-server: Fix build
+Date: Tue, 23 Sep 2025 09:31:08 +0000
+Message-ID: <444937.c3323142542@nixpkgs.nixlore.dev>
+In-Reply-To: <444937@nixpkgs.nixlore.dev>
+References: <444937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444696#discussion_r2371703487
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444937#issuecomment-3323142542
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/setproctitle/default.nix b/pkgs/development/python-modules/setproctitle/default.nix
-> @@ -1,35 +1,38 @@
-> [...]
->  
-> -  meta = with lib; {
-> +  meta = {
->      description = "Allows a process to change its title (as displayed by system tools such as ps and top)";
->      homepage = "https://github.com/dvarrazzo/py-setproctitle";
-> -    license = licenses.bsdOriginal;
-> -    maintainers = with maintainers; [ exi ];
-> +    changelog = "https://github.com/dvarrazzo/py-setproctitle/blob/version-${version}/HISTORY.rst";
+Not sure how you tested, but CI tells me that 3 packages are currently "removed":
 
-Now that we use fetchFromGitHub let's use
-```suggestion
-    changelog = "https://github.com/dvarrazzo/py-setproctitle/blob/${src.tag}/HISTORY.rst";
 ```
-which is less likely to break
+Removed packages (3)
+    haskell.packages.ghc94.haskell-language-server
+    haskell.packages.ghc96.haskell-language-server
+    haskell.packages.ghc98.haskell-language-server
+```
+
+That's because the haskell package `retrie-1.2.3` is currently marked as broken. Apparently this PR changes dependencies in a way that these 3 depend on that?
