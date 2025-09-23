@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.troposphere: 4.9.3 -> 4.9.4
-Date: Tue, 23 Sep 2025 16:00:02 +0000
-Message-ID: <439639.merged.1758643202@nixpkgs.nixlore.dev>
-In-Reply-To: <439639@nixpkgs.nixlore.dev>
-References: <439639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lampghost: init at 0.3.1
+Date: Tue, 23 Sep 2025 16:01:54 +0000
+Message-ID: <439591.c3324647493@nixpkgs.nixlore.dev>
+In-Reply-To: <439591@nixpkgs.nixlore.dev>
+References: <439591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439639
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439591#issuecomment-3324647493
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7af1c50ca9c595be5e2b66b39b9be68c97617ba.
+It's still spitting out some errors about the clipboard stuff, but at least it renders properly on my end now :)
