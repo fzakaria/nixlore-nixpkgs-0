@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/99] mastodon-archive: 1.4.2 -> 1.4.8
-Date: Tue, 23 Sep 2025 10:23:13 +0000
-Message-ID: <445493.patch.44c4758fd88a@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/99] video-downloader: 0.12.26 -> 0.12.27
+Date: Tue, 23 Sep 2025 10:23:14 +0000
+Message-ID: <445493.patch.156f9ed94887@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/44c4758fd88aab59e27baf420144240d957a9e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/156f9ed94887bb2251efd10fc2bfe4aef240908f
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mastodon-archive/package.nix | 4 ++--
+ pkgs/by-name/vi/video-downloader/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mastodon-archive/package.nix b/pkgs/by-name/ma/mastodon-archive/package.nix
-index 0eb10039b414..02ea1bd784e3 100644
---- a/pkgs/by-name/ma/mastodon-archive/package.nix
-+++ b/pkgs/by-name/ma/mastodon-archive/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/vi/video-downloader/package.nix b/pkgs/by-name/vi/video-downloader/package.nix
+index 08d6b94fba6b..e331b10c2613 100644
+--- a/pkgs/by-name/vi/video-downloader/package.nix
++++ b/pkgs/by-name/vi/video-downloader/package.nix
+@@ -18,14 +18,14 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "mastodon-archive";
--  version = "1.4.2";
-+  version = "1.4.8";
-   pyproject = true;
+ python3Packages.buildPythonApplication rec {
+   pname = "video-downloader";
+-  version = "0.12.26";
++  version = "0.12.27";
+   pyproject = false; # Built with meson
  
    src = fetchFromGitHub {
-     owner = "kensanata";
-     repo = "mastodon-backup";
-     rev = "v${version}";
--    hash = "sha256-b4bYQshz7mwxEfpRYV7ze4C8hz58R9cVp58wHvGFb0A=";
-+    hash = "sha256-yz17ddcA0U9fq1aDlPmD3OkNL6Epzdp9C7L+31yNLBc=";
+     owner = "Unrud";
+     repo = "video-downloader";
+     tag = "v${version}";
+-    hash = "sha256-DwnWKqg4ggtE1GSLtjIYFAIupmY0uQ3wCqgvsYerw0g=";
++    hash = "sha256-OSu2I+c78We7C7OaPaqA09uilnIwQcNN1oNxL8v0kF0=";
    };
  
-   build-system = with python3.pkgs; [
+   propagatedBuildInputs = with python3Packages; [
