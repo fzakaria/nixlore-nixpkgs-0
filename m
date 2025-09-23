@@ -1,26 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arminius-smh" <arminius-smh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pypiserver: 2.3.2 -> 2.4.0
-Date: Tue, 23 Sep 2025 16:18:21 +0000
-Message-ID: <444961.c3324709486@nixpkgs.nixlore.dev>
-In-Reply-To: <444961@nixpkgs.nixlore.dev>
-References: <444961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] hyprshell: update version and wrap program
+Date: Tue, 23 Sep 2025 16:25:48 +0000
+Message-ID: <445042.c3324743285@nixpkgs.nixlore.dev>
+In-Reply-To: <445042@nixpkgs.nixlore.dev>
+References: <445042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444961#issuecomment-3324709486
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445042#issuecomment-3324743285
+X-GitHub-Login: arminius-smh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to work. At least at first glance.
+## `nixpkgs-review` result
 
-```bash
-$ ./result/bin/pypi-server --help
-usage: pypi-server [-h] [-v] [--log-file FILE] [--log-stream STREAM] [--log-frmt FORMAT] [--hash-algo HASH_ALGO] [--backend {auto,simple-dir,cached-dir}] [--version] {run,update} ...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-start PyPI compatible package server serving packages from PACKAGES_DIRECTORY. If PACKAGES_DIRECTORY is not given on the command line, it uses the default ~/packages. pypiserver scans this directory recursively for packages. It skips packages and directories starting with a dot. Multiple package directories may be specified.
+Command: `nixpkgs-review pr 445042`
+Commit: `a9284a1c94bcecfa2d7fb92e73f8eb7a634eefa9`
 
-positional arguments:
-  {run,update}
-...
-``
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprshell
