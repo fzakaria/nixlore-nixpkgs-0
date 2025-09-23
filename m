@@ -1,48 +1,54 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] docker_25: 25.0.12 -> 25.0.13
-Date: Tue, 23 Sep 2025 13:53:16 +0000
-Message-ID: <445546.patch.ab83330e086e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] docker_28: 28.3.3 -> 28.4.0
+Date: Tue, 23 Sep 2025 13:53:17 +0000
+Message-ID: <445546.patch.56bdf11e035e@nixpkgs.nixlore.dev>
 In-Reply-To: <445546@nixpkgs.nixlore.dev>
 References: <445546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445546/commits/ab83330e086e5898ba2fe2eaf37925bb5ced0cc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445546/commits/56bdf11e035edaef15630f54eeece69274fe5d14
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/moby/moby/milestone/207?closed=1
+https://github.com/moby/moby/compare/v28.3.3...v28.4.0
+https://github.com/docker/cli/compare/v28.3.3...v28.4.0
 
-Upstream did not tag a new release for docker/cli, and there are no new
-commits in the 25.0 branch:
-https://github.com/docker/cli/compare/43987fca488a535d810c429f75743d8c7b63bf4f...25.0
-
-https://github.com/moby/moby/compare/v25.0.12...v25.0.13
-(cherry picked from commit 0e0af0deab0a649fb7bfbf1105c690c7ddb7704f)
+https://github.com/moby/moby/milestone/208?closed=1
+https://github.com/docker/cli/milestone/151?closed=1
+(cherry picked from commit 96ccdeb40e111af6b9c59dd097c62ec8dd3c3085)
 ---
- pkgs/applications/virtualization/docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications/virtualization/docker/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 48a9bac4a817..1524e6dba24c 100644
+index 1524e6dba24c..9b2ce626ff4e 100644
 --- a/pkgs/applications/virtualization/docker/default.nix
 +++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -387,7 +387,7 @@ in
-   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
-   docker_25 =
+@@ -443,18 +443,18 @@ in
+ 
+   docker_28 =
      let
--      version = "25.0.12";
-+      version = "25.0.13";
+-      version = "28.3.3";
++      version = "28.4.0";
      in
      callPackage dockerGen {
        inherit version;
-@@ -396,7 +396,7 @@ in
-       cliRev = "43987fca488a535d810c429f75743d8c7b63bf4f";
-       cliHash = "sha256-OwufdfuUPbPtgqfPeiKrQVkOOacU2g4ommHb770gV40=";
+       cliRev = "v${version}";
+-      cliHash = "sha256-+nYpd9VGzzMPcBUfGM7V9MkrslYHDSUlE0vhTqDGc1s=";
++      cliHash = "sha256-SgePAc+GvjZgymu7VA2whwIFEYAfMVUz9G0ppxeOi7M=";
        mobyRev = "v${version}";
--      mobyHash = "sha256-EBOdbFP6UBK1uhXi1IzcPxYihHikuzzwMvv2NHsksYk=";
-+      mobyHash = "sha256-X+1QG/toJt+VNLktR5vun8sG3PRoTVBAcekFXxocJdU=";
-       runcRev = "v1.2.5";
-       runcHash = "sha256-J/QmOZxYnMPpzm87HhPTkYdt+fN+yeSUu2sv6aUeTY4=";
-       containerdRev = "v1.7.27";
+-      mobyHash = "sha256-3SWjoF4sXVuYxnENq5n6ZzPJx6BQXnyP8VXTQaaUSFA=";
+-      runcRev = "v1.2.6";
+-      runcHash = "sha256-XMN+YKdQOQeOLLwvdrC6Si2iAIyyHD5RgZbrOHrQE/g=";
+-      containerdRev = "v1.7.27";
+-      containerdHash = "sha256-H94EHnfW2Z59KcHcbfJn+BipyZiNUvHe50G5EXbrIps=";
++      mobyHash = "sha256-hiuwdemnjhi/622xGcevG4rTC7C+DyUijE585a9APSM=";
++      runcRev = "v1.3.0";
++      runcHash = "sha256-oXoDio3l23Z6UyAhb9oDMo1O4TLBbFyLh9sRWXnfLVY=";
++      containerdRev = "v1.7.28";
++      containerdHash = "sha256-vz7RFJkFkMk2gp7bIMx1kbkDFUMS9s0iH0VoyD9A21s=";
+       tiniRev = "v0.19.0";
+       tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
+     };
