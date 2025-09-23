@@ -1,33 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.mypy-boto3-imagebuilder: 1.40.18 -> 1.40.36
-Date: Tue, 23 Sep 2025 19:09:40 +0000
-Message-ID: <445618.patch.4995d89353a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python313Packages.boto3-stubs: 1.40.35 -> 1.40.36
+Date: Tue, 23 Sep 2025 19:09:41 +0000
+Message-ID: <445618.patch.1de57e492d0f@nixpkgs.nixlore.dev>
 In-Reply-To: <445618@nixpkgs.nixlore.dev>
 References: <445618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445618/commits/4995d89353a04217b6a5b7516becf44261faec90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445618/commits/1de57e492d0f1eefafb5b8c9b6dbcfce40097bb2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e7ff46daf513..29220f78b3ea 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -613,8 +613,8 @@ rec {
-       "sha256-nOj8fkesQ6iVsoLwa/29LYl9X16UUL13k7M2rTEln0U=";
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index c5bbb057872c..233b425e6995 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -359,7 +359,7 @@
  
-   mypy-boto3-imagebuilder =
--    buildMypyBoto3Package "imagebuilder" "1.40.18"
--      "sha256-ESRTEa4C5wrITcd1KyZNVP8fUEgumSoQVpWDnoJz7lc=";
-+    buildMypyBoto3Package "imagebuilder" "1.40.36"
-+      "sha256-aOo29FyR1QdV3DCIQAM/rumH/LjbQozDfmisNyyCi4I=";
+ buildPythonPackage rec {
+   pname = "boto3-stubs";
+-  version = "1.40.35";
++  version = "1.40.36";
+   pyproject = true;
  
-   mypy-boto3-importexport =
-     buildMypyBoto3Package "importexport" "1.40.0"
+   disabled = pythonOlder "3.7";
+@@ -367,7 +367,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "boto3_stubs";
+     inherit version;
+-    hash = "sha256-LW8tvm6bQt63uPvu0FFGHnkGkD8m6ZY00AvkXMQNtBo=";
++    hash = "sha256-nYxTZw4Yd8FrvBoa8QcHxBvNLURtKfIV/Z7esfm7+uo=";
+   };
+ 
+   build-system = [ setuptools ];
