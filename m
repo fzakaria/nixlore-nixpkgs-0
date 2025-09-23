@@ -1,81 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kb-python: init at 0.30.1
-Date: Mon, 22 Sep 2025 21:53:37 +0000
-Message-ID: <438016.c3321609778@nixpkgs.nixlore.dev>
-In-Reply-To: <438016@nixpkgs.nixlore.dev>
-References: <438016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: remove unused test dependencies
+Date: Tue, 23 Sep 2025 04:42:15 +0000
+Message-ID: <437833.rc2371118166@nixpkgs.nixlore.dev>
+In-Reply-To: <437833.rc2334056797@nixpkgs.nixlore.dev>
+References: <437833@nixpkgs.nixlore.dev> <437833.rc2334056797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438016#issuecomment-3321609778
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437833#discussion_r2371118166
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/tree-sitter/segfault-patch.diff b/pkgs/development/python-modules/tree-sitter/segfault-patch.diff
+> @@ -1,13 +0,0 @@
+> ---- i/tree_sitter/core/lib/src/parser.c
+> -+++ w/tree_sitter/core/lib/src/parser.c
+> -@@ -2084,6 +2084,10 @@ void ts_parser_reset(TSParser *self) {
+> -   self->parse_state = (TSParseState) {0};
+> - }
+> - 
+> -+// FIXME: see tree-sitter/py-tree-sitter#330
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 438016`
-Commit: [`44ae3a7d0a77d22f1705ff6901457f8a9e71e082`](https://github.com/NixOS/nixpkgs/commit/44ae3a7d0a77d22f1705ff6901457f8a9e71e082) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44ae3a7d0a77d22f1705ff6901457f8a9e71e082..pull/438016/head))
-Merge: [`9d3ffc360fa5451029298aac7d8bf040132d9486`](https://github.com/NixOS/nixpkgs/commit/9d3ffc360fa5451029298aac7d8bf040132d9486)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/17929254199
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- kb-python
-- kb-python.dist
-- python312Packages.ngs-tools
-- python312Packages.ngs-tools.dist
-- python312Packages.pyseq-align
-- python312Packages.pyseq-align.dist
-- python313Packages.ngs-tools
-- python313Packages.ngs-tools.dist
-- python313Packages.pyseq-align
-- python313Packages.pyseq-align.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.ngs-tools
-- python312Packages.ngs-tools.dist
-- python312Packages.pyseq-align
-- python312Packages.pyseq-align.dist
-- python313Packages.ngs-tools
-- python313Packages.ngs-tools.dist
-- python313Packages.pyseq-align
-- python313Packages.pyseq-align.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.ngs-tools
-- python312Packages.ngs-tools.dist
-- python312Packages.pyseq-align
-- python312Packages.pyseq-align.dist
-- python313Packages.ngs-tools
-- python313Packages.ngs-tools.dist
-- python313Packages.pyseq-align
-- python313Packages.pyseq-align.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.ngs-tools
-- python312Packages.ngs-tools.dist
-- python312Packages.pyseq-align
-- python312Packages.pyseq-align.dist
-- python313Packages.ngs-tools
-- python313Packages.ngs-tools.dist
-- python313Packages.pyseq-align
-- python313Packages.pyseq-align.dist
+Just out of curiosity, I tried to reproduce the test segmentation fail, but looks like it was fixed. Known commit that still fails to build is 26441e09b080cc993e03bdf37992bf0cdc93f2dc one that builds is d5fadba15bda60ab598026b0b526f2d61f91a11c. It's a staging next merge so I didn't go deeper, but I suspect it was fixed in #393857.
