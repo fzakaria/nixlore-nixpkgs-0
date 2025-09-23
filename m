@@ -1,27 +1,28 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
-Date: Tue, 23 Sep 2025 21:16:00 +0000
-Message-ID: <444470.rc2373474445@nixpkgs.nixlore.dev>
-In-Reply-To: <444470.rc2369695186@nixpkgs.nixlore.dev>
-References: <444470@nixpkgs.nixlore.dev> <444470.rc2369695186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typr: init at 1.0.1.20
+Date: Tue, 23 Sep 2025 21:25:30 +0000
+Message-ID: <444295.rc2373494153@nixpkgs.nixlore.dev>
+In-Reply-To: <444295.patch.1981a619ae76@nixpkgs.nixlore.dev>
+References: <444295@nixpkgs.nixlore.dev> <444295.patch.1981a619ae76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#discussion_r2373474445
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444295#discussion_r2373494153
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cocom-tool-set/package.nix b/pkgs/by-name/co/cocom-tool-set/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  pname = "cocom";
-> +  version = "0.996";
+> diff --git a/pkgs/by-name/ty/typr/package.nix b/pkgs/by-name/ty/typr/package.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  lib,
+> +  python3,
+> +  python3Packages,
+> +  fetchFromGitHub,
+> +}:
 > +
-> +  src = fetchgit {
-> +    url = "https://git.code.sf.net/p/cocom/git";
-> +    sha256 = "sha256-utLafkznMC4LrZgF6vKehtIGMwNMwLP9M9Nwu/RyWio=";
-> +    rev = "64ee80224aa13f9944d439f3f90862ca76158705";
-> +  };
+> +python3.pkgs.buildPythonPackage rec {
 
-I switched it to use the official tarball (like cygwin) and verified it's the same hash as the one in the cygwin source archive.
+```suggestion
+python3Packages.buildPythonApplication rec {
+```
