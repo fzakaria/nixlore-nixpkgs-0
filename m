@@ -1,57 +1,40 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] lixVersions.lix_2_90: mark vulnerable
-Date: Tue, 23 Sep 2025 04:08:59 +0000
-Message-ID: <445404.patch.42f2c441ec88@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] libxmp: 4.6.0 -> 4.6.1
+Date: Tue, 23 Sep 2025 04:09:00 +0000
+Message-ID: <445404.patch.b28c605dabd6@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/42f2c441ec8859302e6ee1cde48f063869809a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/b28c605dabd61e89dcfcfaee0dc245eb7569d432
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change-Id: I566861dfeab2e9cce0cbe8b9973ea778da20e6eb
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+(cherry picked from commit b57fc48fd957e56363a3747c16db0b52754c9a69)
 ---
- pkgs/tools/package-management/lix/common.nix  | 3 ++-
- pkgs/tools/package-management/lix/default.nix | 4 ++++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libxmp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
-index 19c7ddc58833..f0133a3b7e4c 100644
---- a/pkgs/tools/package-management/lix/common.nix
-+++ b/pkgs/tools/package-management/lix/common.nix
-@@ -13,6 +13,7 @@
-   docCargoHash ? null,
-   docCargoLock ? null,
-   patches ? [ ],
-+  knownVulnerabilities ? [ ],
-   maintainers ? lib.teams.lix.members,
- }@args:
- assert (hash == null) -> (src != null);
-@@ -304,7 +305,7 @@ stdenv.mkDerivation {
-     '';
-     homepage = "https://lix.systems";
-     license = lib.licenses.lgpl21Plus;
--    inherit maintainers;
-+    inherit maintainers knownVulnerabilities;
-     platforms = lib.platforms.unix;
-     outputsToInstall = [ "out" ] ++ lib.optional enableDocumentation "man";
-     mainProgram = "nix";
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index 4a100c337ffb..e558b1552d8f 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -58,6 +58,10 @@ lib.makeExtensible (self: {
-       version = "2.90.0";
-       hash = "sha256-f8k+BezKdJfmE+k7zgBJiohtS3VkkriycdXYsKOm3sc=";
-       docCargoHash = "sha256-vSf9MyD2XzofZlbzsmh6NP69G+LiX72GX4Um9UJp3dc=";
-+
-+      knownVulnerabilities = [
-+        "Lix is 2.90 is vulnerable to CVE-2025-46415 and CVE-2025-46416 and will not receive updates."
-+      ];
-     }
-   );
+diff --git a/pkgs/by-name/li/libxmp/package.nix b/pkgs/by-name/li/libxmp/package.nix
+index 7d8fcb94a4a3..5e23cb020685 100644
+--- a/pkgs/by-name/li/libxmp/package.nix
++++ b/pkgs/by-name/li/libxmp/package.nix
+@@ -6,7 +6,7 @@
  
+ stdenv.mkDerivation rec {
+   pname = "libxmp";
+-  version = "4.6.0";
++  version = "4.6.1";
+ 
+   meta = with lib; {
+     description = "Extended module player library";
+@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/xmp/libxmp/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-LTxF/lI7UJB+ieYPmjt/TMmquD7J27p3Q+r/vNyzXqY=";
++    sha256 = "sha256-r2Becsg7JKuvAyaTR+JOvD/AbNe0lWUqLGGcH1FLxcs=";
+   };
+ }
