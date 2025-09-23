@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tree-sitter: remove unused test dependencies
-Date: Tue, 23 Sep 2025 08:22:21 +0000
-Message-ID: <437833.merged.1758615741@nixpkgs.nixlore.dev>
-In-Reply-To: <437833@nixpkgs.nixlore.dev>
-References: <437833@nixpkgs.nixlore.dev>
+Subject: Re: aider-chat: ImportError: cannot import name '_imaging' from 'PIL'
+Date: Tue, 23 Sep 2025 08:33:28 +0000
+Message-ID: <437839.c3322951045@nixpkgs.nixlore.dev>
+In-Reply-To: <437839@nixpkgs.nixlore.dev>
+References: <437839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437833
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437839#issuecomment-3322951045
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e7a8776fdf638e2fddeb81020470a7ddf294309.
+The reason is that aider uses the python that is currently in the shell. The aider derivation uses 3.12 so if you are in a shell with a different python you get this problem. Obviously a (bad) way to fix it is to unset `PYTHONPATH` when running aider as that makes the python you want unavailable for tool use. I'm not sure what a good fix is for this.
