@@ -1,33 +1,55 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] electron_35-bin: mark as insecure because it's EOL
-Date: Tue, 23 Sep 2025 09:11:59 +0000
-Message-ID: <445467.patch.875e26cb55d8@nixpkgs.nixlore.dev>
-In-Reply-To: <445467@nixpkgs.nixlore.dev>
-References: <445467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] vscode/extensions/update_installed_exts.sh: log on download failure instead of early exit
+Date: Tue, 23 Sep 2025 09:15:41 +0000
+Message-ID: <445468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445467/commits/875e26cb55d8a7967bf4fc0f0647fd6491d2c45a
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445468
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/blob/dae5dad16799769e1cad1bbd0893dd1f3d3f3382/docs/tutorial/electron-timelines.md
-(cherry picked from commit b67464cfb67bc88be9a8b627b1f0ab22618746fa)
----
- pkgs/development/tools/electron/binary/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This makes the script not fail if you have local extensions that aren’t on the marketplace.
 
-diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
-index 8bd49c6ed39c..7de6c458757f 100644
---- a/pkgs/development/tools/electron/binary/generic.nix
-+++ b/pkgs/development/tools/electron/binary/generic.nix
-@@ -58,7 +58,7 @@ let
-     ];
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     # https://www.electronjs.org/docs/latest/tutorial/electron-timelines
--    knownVulnerabilities = optional (versionOlder version "35.0.0") "Electron version ${version} is EOL";
-+    knownVulnerabilities = optional (versionOlder version "36.0.0") "Electron version ${version} is EOL";
-   };
- 
-   fetcher =
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445468
+base-commit: 24810e2ac2b694f07d06c491a7810bab52f51bcb
