@@ -1,15 +1,20 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: remove self from maintainers list
-Date: Tue, 23 Sep 2025 19:32:47 +0000
-Message-ID: <445620.merged.1758655967@nixpkgs.nixlore.dev>
-In-Reply-To: <445620@nixpkgs.nixlore.dev>
-References: <445620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] espanso: remove self from maintainers list
+Date: Tue, 23 Sep 2025 19:33:33 +0000
+Message-ID: <445626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445620
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445626
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e902ebe21ca6878f3ba0b8293f8059e88ca336a.
+Bot-based backport to `release-25.05`, triggered by a label in #445620.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445626
+base-commit: 53663a59c3ec6bb10aec1e8bab54c01d25fe0ea4
