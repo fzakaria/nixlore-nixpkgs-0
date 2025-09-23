@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.80 -> 0.81
-Date: Tue, 23 Sep 2025 17:55:00 +0000
-Message-ID: <443481.merged.1758650100@nixpkgs.nixlore.dev>
-In-Reply-To: <443481@nixpkgs.nixlore.dev>
-References: <443481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lief: Fix build failure
+Date: Tue, 23 Sep 2025 18:16:07 +0000
+Message-ID: <443471.merged.1758651367@nixpkgs.nixlore.dev>
+In-Reply-To: <443471@nixpkgs.nixlore.dev>
+References: <443471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443481
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443471
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32b47074ca1839e3b1a9fa00ea11bb99878e3ca9.
+Merged into master as 79c98535de85a8553a340d1187e752dbac3b655f.
