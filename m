@@ -1,42 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.poetry-core: 2.2.0 -> 2.2.1
-Date: Tue, 23 Sep 2025 10:07:36 +0000
-Message-ID: <445487.patch.fb37b13f54b5@nixpkgs.nixlore.dev>
-In-Reply-To: <445487@nixpkgs.nixlore.dev>
-References: <445487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] wiki-js: 2.5.307 -> 2.5.308
+Date: Tue, 23 Sep 2025 10:08:02 +0000
+Message-ID: <445488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445487/commits/fb37b13f54b5b7766158b2ea86082470c1bd9ffc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445488
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-poetry/poetry-core/compare/2.2.0...2.2.1
+Bot-based backport to `release-25.05`, triggered by a label in #434537.
 
-Changelog: https://github.com/python-poetry/poetry-core/blob/2.2.1/CHANGELOG.md
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/poetry-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
-index c26bd164c72c..3cc932fa292f 100644
---- a/pkgs/development/python-modules/poetry-core/default.nix
-+++ b/pkgs/development/python-modules/poetry-core/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "poetry-core";
--  version = "2.2.0";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-poetry";
-     repo = "poetry-core";
-     tag = version;
--    hash = "sha256-WLPG8BiM+927qSC+ly5H2IAE2Htm8+wLEjK2AFnMJ58=";
-+    hash = "sha256-l5WTjKa+A66QfWLmrjCQq7ZrSaeuylGIRZr8jsiYq+A=";
-   };
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/445488
+base-commit: 17a76721a11c02a03aa0874690847a3e9df01cd4
