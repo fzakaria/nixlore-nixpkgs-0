@@ -1,23 +1,43 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/grafana: `declarativePlugins` doesn't work with a read-only nix store
-Date: Tue, 23 Sep 2025 08:51:09 +0000
-Message-ID: <445194.c3323006989@nixpkgs.nixlore.dev>
-In-Reply-To: <445194@nixpkgs.nixlore.dev>
-References: <445194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop andrewsmith
+Date: Tue, 23 Sep 2025 08:52:40 +0000
+Message-ID: <445462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445194#issuecomment-3323006989
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445462
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm using microvm.nix and thus mounting /nix read-only, the declarativePlugins option doesn't seem to work with a read-only store,
+Inactive since 2023. Added a single package, then never reacted to review requests for 10 updates since.
 
-I think there's a misunderstanding, the store is under __all__ circumstances read-only. It __must never__ be written to built store-paths (despite some programs try to do so).
+Dropping according to guidelines: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#losing-maintainer-status
 
-So in other words, this looks like a packaging-bug nonetheless.
+@andrewsmith if you'd like to stay a maintainer, please respond within a week.
 
-The problem is that Grafana attempts to install the default drilldown apps. I documented a while ago that you have to install those  by yourself in `declarativePlugins`, but missed that Grafana is actually trying to override this. So I agree it's a bug I should take a look at.
+## Things done
 
-That being said, can you share what's the goal _you_ wanted to achieve? Asking, because I may be able to help you find a workaround in the meantime.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445462
+base-commit: 7ea43b194fff615fe75741cf258988d6571623e0
