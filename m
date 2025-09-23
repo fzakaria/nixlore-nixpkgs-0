@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.12.1.1561 -> 1.12.2.1565
-Date: Tue, 23 Sep 2025 16:21:29 +0000
-Message-ID: <440395.merged.1758644489@nixpkgs.nixlore.dev>
-In-Reply-To: <440395@nixpkgs.nixlore.dev>
-References: <440395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 3.0.4 -> 3.0.5
+Date: Tue, 23 Sep 2025 16:24:19 +0000
+Message-ID: <440420.merged.1758644659@nixpkgs.nixlore.dev>
+In-Reply-To: <440420@nixpkgs.nixlore.dev>
+References: <440420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440420
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 515ecf4395cb4152bb780b2cacfda0a89eb6dbee.
+Merged into master as 2952f71e377d6b64a27a7ed7608fc52c80c88414.
