@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild-ng: do not parse the path part from Flake as a Path
-Date: Tue, 23 Sep 2025 18:27:25 +0000
-Message-ID: <445188.merged.1758652045@nixpkgs.nixlore.dev>
-In-Reply-To: <445188@nixpkgs.nixlore.dev>
-References: <445188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revert "discord: remove libunity dependency"
+Date: Tue, 23 Sep 2025 18:54:15 +0000
+Message-ID: <445254.merged.1758653655@nixpkgs.nixlore.dev>
+In-Reply-To: <445254@nixpkgs.nixlore.dev>
+References: <445254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445188
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445254
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 738ff237df998813cafaeade0368fb1ee722ddad.
+Merged into master as ce8d6b262549263eba64aa56d4c20701757ee329.
