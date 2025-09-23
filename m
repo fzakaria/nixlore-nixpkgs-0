@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 79/99] magic-vlsi: 8.3.541 -> 8.3.551
-Date: Tue, 23 Sep 2025 10:23:21 +0000
-Message-ID: <445493.patch.cca37dc21db9@nixpkgs.nixlore.dev>
+Subject: [PATCH 80/99] deark: 1.7.0 -> 1.7.1
+Date: Tue, 23 Sep 2025 10:23:22 +0000
+Message-ID: <445493.patch.9a1d4fc35619@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/cca37dc21db9f4005b14ae9552e606ad968f85fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/9a1d4fc3561933422cf732d564110ed4bf71ca97
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/magic-vlsi/package.nix | 4 ++--
+ pkgs/by-name/de/deark/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
-index f2cb943c65e6..643a7298560d 100644
---- a/pkgs/by-name/ma/magic-vlsi/package.nix
-+++ b/pkgs/by-name/ma/magic-vlsi/package.nix
-@@ -18,13 +18,13 @@
- 
+diff --git a/pkgs/by-name/de/deark/package.nix b/pkgs/by-name/de/deark/package.nix
+index 4660cac2e313..45d82df96be5 100644
+--- a/pkgs/by-name/de/deark/package.nix
++++ b/pkgs/by-name/de/deark/package.nix
+@@ -7,13 +7,13 @@
+ }:
  stdenv.mkDerivation rec {
-   pname = "magic-vlsi";
--  version = "8.3.541";
-+  version = "8.3.551";
+   pname = "deark";
+-  version = "1.7.0";
++  version = "1.7.1";
  
    src = fetchFromGitHub {
-     owner = "RTimothyEdwards";
-     repo = "magic";
-     tag = "${version}";
--    sha256 = "sha256-mv2fEbzYZc+DWKidhNb2U9s1LomrwM8qZHiQpJv9WMI=";
-+    sha256 = "sha256-Yq2U3nU199CWnzdTRsqasgwU+tsGhc8KkQfbu/fgXFI=";
-     leaveDotGit = true;
+     owner = "jsummers";
+     repo = "deark";
+     tag = "v${version}";
+-    hash = "sha256-dyX41gWZnZ/07Vyxo1x4Y8neGHS5ev+YyBJ0cUH+gKY=";
++    hash = "sha256-EnolN4uSHDm1sIkbwCmZUe70DdHyXP3Si4QwGaMtN0A=";
    };
  
+   nativeBuildInputs = [
