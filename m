@@ -1,30 +1,43 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vscode/extensions/update_installed_exts.sh: remove -X GET, which is entirely superfluous, as far as I can tell
-Date: Tue, 23 Sep 2025 09:15:46 +0000
-Message-ID: <445468.patch.90087b17d37d@nixpkgs.nixlore.dev>
-In-Reply-To: <445468@nixpkgs.nixlore.dev>
-References: <445468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop y0no
+Date: Tue, 23 Sep 2025 09:16:05 +0000
+Message-ID: <445469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445468/commits/90087b17d37d3f8549be20b6c1ae6583acc705d5
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445469
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/update_installed_exts.sh           | 1 -
- 1 file changed, 1 deletion(-)
+Inactive since 2018.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh b/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
-index 6401fd12296f..32043e9ff429 100755
---- a/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
-+++ b/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
-@@ -44,7 +44,6 @@ function get_vsixpkg() {
-     curl \
-         --silent --show-error \
-         --fail \
--        -X GET \
-         -o "$EXTTMP/$N.zip" "$URL" \
-     || {
-         if (($? > 128))
+Dropping according to guidelines: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#losing-maintainer-status
+
+@y0no, if you'd like to stay a maintainer, please respond within a week.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445469
+base-commit: e4a4f599cd6bb7385197f7eb7b58628ee47173a2
