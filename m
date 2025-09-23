@@ -1,38 +1,28 @@
-From: "polyfloyd" <floyd@polyfloyd.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commitizen: Fix hash to match mutated source
-Date: Tue, 23 Sep 2025 07:51:02 +0000
-Message-ID: <445443.patch.1b6e2c8dfc71@nixpkgs.nixlore.dev>
-In-Reply-To: <445443@nixpkgs.nixlore.dev>
-References: <445443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forbidden: 13.2 -> 13.4
+Date: Tue, 23 Sep 2025 07:51:45 +0000
+Message-ID: <445435.c3322822074@nixpkgs.nixlore.dev>
+In-Reply-To: <445435@nixpkgs.nixlore.dev>
+References: <445435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445443/commits/1b6e2c8dfc71f8ed8d3e919b1c0730be6fd72570
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445435#issuecomment-3322822074
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commitizen/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/commitizen/package.nix b/pkgs/by-name/co/commitizen/package.nix
-index 6d323466d044..4bd8b43e288c 100644
---- a/pkgs/by-name/co/commitizen/package.nix
-+++ b/pkgs/by-name/co/commitizen/package.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  commitizen,
-   fetchFromGitHub,
-   gitMinimal,
-   stdenv,
-@@ -20,7 +19,7 @@ python3Packages.buildPythonPackage rec {
-     owner = "commitizen-tools";
-     repo = "commitizen";
-     tag = "v${version}";
--    hash = "sha256-vHA+TvKs9TOu/0/FpxLHHbDgshQFhP9Dwe6ZMnUOBKc=";
-+    hash = "sha256-4hsKCBJHeRjc519h7KO/X8BJhGuw0N6XmC6u+QEiAnc=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445435`
+Commit: `6d86e38bf55ad78b7cc1dd42df47795658fefd67`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- forbidden
+- forbidden.dist
