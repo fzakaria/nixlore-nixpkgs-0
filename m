@@ -1,36 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 92/99] flix: 0.60.0 -> 0.62.0
-Date: Tue, 23 Sep 2025 10:23:34 +0000
-Message-ID: <445493.patch.b14fcfc4eb4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 93/99] python3Packages.setuptools-odoo: 3.3 -> 3.3.1
+Date: Tue, 23 Sep 2025 10:23:35 +0000
+Message-ID: <445493.patch.da98f8314577@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/b14fcfc4eb4ac07bda8a76cfd9104d27e553ac79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/da98f8314577fa00f3f106eb2d67af6a034d344f
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flix/package.nix | 4 ++--
+ pkgs/development/python-modules/setuptools-odoo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flix/package.nix b/pkgs/by-name/fl/flix/package.nix
-index 22db5a4ab256..0b85a7f7a726 100644
---- a/pkgs/by-name/fl/flix/package.nix
-+++ b/pkgs/by-name/fl/flix/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/setuptools-odoo/default.nix b/pkgs/development/python-modules/setuptools-odoo/default.nix
+index 710b70625005..eea6e2bc4d39 100644
+--- a/pkgs/development/python-modules/setuptools-odoo/default.nix
++++ b/pkgs/development/python-modules/setuptools-odoo/default.nix
+@@ -12,7 +12,7 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "flix";
--  version = "0.60.0";
-+  version = "0.62.0";
+ buildPythonPackage rec {
+   pname = "setuptools-odoo";
+-  version = "3.3";
++  version = "3.3.1";
+   format = "setuptools";
  
-   src = fetchurl {
-     url = "https://github.com/flix/flix/releases/download/v${version}/flix.jar";
--    sha256 = "sha256-mSCxB8m060K/F8b1VhQbTMjtv//feS3pobxShFBc08U=";
-+    sha256 = "sha256-YUFeEeDpgRQ9nciOMtyoFjEJ81D8ATQFBgb1H707FtM=";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "acsone";
+     repo = "setuptools-odoo";
+     tag = version;
+-    hash = "sha256-38YlkDH/PuJ1yvQ43OYmdnRd1SGJULv6fC/+fitLDJ8=";
++    hash = "sha256-fTXc3ICJ1VKno1PYBVMhXr5u7awhahLdOuDJ/8czPtA=";
    };
  
-   dontUnpack = true;
+   nativeBuildInputs = [ distutils ];
