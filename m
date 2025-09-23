@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/99] httm: 0.48.4 -> 0.48.5
-Date: Tue, 23 Sep 2025 10:22:54 +0000
-Message-ID: <445493.patch.7158d384261f@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/99] hcdiag: 0.5.8 -> 0.5.9
+Date: Tue, 23 Sep 2025 10:22:55 +0000
+Message-ID: <445493.patch.5daa5aeaf386@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/7158d384261f291ee0197bab144c5bab60485769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/5daa5aeaf38643e88f71d0fa0505de1f40d34fa5
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ht/httm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/hc/hcdiag/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ht/httm/package.nix b/pkgs/by-name/ht/httm/package.nix
-index 34760679c093..40eb54d392bd 100644
---- a/pkgs/by-name/ht/httm/package.nix
-+++ b/pkgs/by-name/ht/httm/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/hc/hcdiag/package.nix b/pkgs/by-name/hc/hcdiag/package.nix
+index a5b376f52ac2..9f6fde89862e 100644
+--- a/pkgs/by-name/hc/hcdiag/package.nix
++++ b/pkgs/by-name/hc/hcdiag/package.nix
+@@ -8,13 +8,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "httm";
--  version = "0.48.4";
-+  version = "0.48.5";
+ buildGoModule rec {
+   pname = "hcdiag";
+-  version = "0.5.8";
++  version = "0.5.9";
  
    src = fetchFromGitHub {
-     owner = "kimono-koans";
-     repo = "httm";
-     rev = version;
--    hash = "sha256-636Two3kGtzpx6gQfvBKhhz5BQflP8joYpw0CY5UnoA=";
-+    hash = "sha256-d/yARvzoNkepI4nR22Z0UVBwqRymrmh9oY7ff9g3Lio=";
+     owner = "hashicorp";
+     repo = "hcdiag";
+     tag = "v${version}";
+-    hash = "sha256-6qsp74wp8LCBgeQTn4Edms8kzpKx9O4soGRwIFUVIk4=";
++    hash = "sha256-OLL7yrlVacw51NyroW6kalqXDrw3YKwBTPThiCYUjuw=";
    };
  
--  cargoHash = "sha256-95xqzwFcTusL50Ue6dsM2BhD6J2Fi/qsrGQYniFVVd4=";
-+  cargoHash = "sha256-ZUQ4Q7W6rB17U5mrZWI6UwyfuYLzRk+zm4MpuYU/oAE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   vendorHash = "sha256-ZuG++2bItCdnTcSaeBumIS2DqF+U6ZP7UTYM2DC+YGw=";
