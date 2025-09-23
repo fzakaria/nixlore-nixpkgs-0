@@ -1,38 +1,23 @@
-From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
+From: "jaen" <jaen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soundsource: 5.8.5 -> 5.8.7
-Date: Tue, 23 Sep 2025 11:07:45 +0000
-Message-ID: <445512.patch.772ed96743a9@nixpkgs.nixlore.dev>
-In-Reply-To: <445512@nixpkgs.nixlore.dev>
-References: <445512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.5.11 -> 1.6.42
+Date: Tue, 23 Sep 2025 11:10:26 +0000
+Message-ID: <445315.c3323540729@nixpkgs.nixlore.dev>
+In-Reply-To: <445315@nixpkgs.nixlore.dev>
+References: <445315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445512/commits/772ed96743a959d4ce152244a2540a0e25f078d3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445315#issuecomment-3323540729
+X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c59febc1fa772b2e763f5b1560754027f51ca89c)
----
- pkgs/by-name/so/soundsource/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/so/soundsource/package.nix b/pkgs/by-name/so/soundsource/package.nix
-index 1435fa9db3df..8f7f4cfa72d0 100644
---- a/pkgs/by-name/so/soundsource/package.nix
-+++ b/pkgs/by-name/so/soundsource/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "soundsource";
--  version = "5.8.5";
-+  version = "5.8.7";
- 
-   src = fetchurl {
--    url = "https://web.archive.org/web/20250814234406/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
--    hash = "sha256-dsnDyQgS72MMQ9SMBar4kEE2PjFxiZYk1dJ2nIE0Y4o=";
-+    url = "https://web.archive.org/web/20250920134707/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
-+    hash = "sha256-amcHFv8aKahruqSr5cmGzDQJ80bwyrymQRZ+uY0hTXY=";
-   };
- 
-   dontUnpack = true;
+FWIW I tried this on NixOS just now, but updated to `1.6.35` and it is unable to start:
+```
+╰─$ cursor
+Could not start dynamically linked executable: /home/jaen/.local/share/cursor-agent/versions/2025.09.18-7ae6800/node
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
+```
+Just using the AppImage directly has no such problems. If this version works properly on NixOS then I don't think that should block this PR, it's more of a FYI about a potential problem in future.
