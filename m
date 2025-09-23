@@ -1,15 +1,44 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: fix build on case-insensitive filesystems; add install check
-Date: Tue, 23 Sep 2025 22:44:31 +0000
-Message-ID: <445168.c3325788344@nixpkgs.nixlore.dev>
-In-Reply-To: <445168@nixpkgs.nixlore.dev>
-References: <445168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: allow adding new ACME certificates without nginx restart
+Date: Tue, 23 Sep 2025 22:53:43 +0000
+Message-ID: <445544.rc2373629565@nixpkgs.nixlore.dev>
+In-Reply-To: <445544.patch.b3a76d495ec7@nixpkgs.nixlore.dev>
+References: <445544@nixpkgs.nixlore.dev> <445544.patch.b3a76d495ec7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445168#issuecomment-3325788344
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445544#discussion_r2373629565
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, you can set `leaveDotGit` on the fetcher, and then `postFetch` can check out the appropriate files; you just have to make sure to `rm -r .git` at the end to ensure reproducibility.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -1491,164 +1491,194 @@ in
+> [...]
+> +          name:
+> +          lib.nameValuePair name {
+> +            before = [ "nginx.service" ];
+> +            wantedBy = [ "nginx.service" ];
+> +          }
+> +        ) (builtins.map (name: "acme-${name}") vhostCertNames)
+> +      )
+> +    );
+
+Style nits.
+
+We can inline the name formatting for simplicity:
+```suggestion
+    # When reload is enabled, add the systemd dependency to the acme unit to prevent restarts
+    # of the nginx.service unit.
+    // lib.optionalAttrs cfg.enableReload (
+      lib.listToAttrs (
+        map (
+          name:
+          lib.nameValuePair "acme-${name}" {
+            before = [ "nginx.service" ];
+            wantedBy = [ "nginx.service" ];
+          }
+        ) vhostCertNames
+      )
+    );
+```
