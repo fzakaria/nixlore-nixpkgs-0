@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blackmagic-desktop-video: 15.0 -> 15.1
-Date: Tue, 23 Sep 2025 10:05:39 +0000
-Message-ID: <445486.patch.139fadcfa380@nixpkgs.nixlore.dev>
-In-Reply-To: <445486@nixpkgs.nixlore.dev>
-References: <445486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-pinyin-completion-rs: 0.3.1 -> 0.3.2
+Date: Tue, 23 Sep 2025 10:06:40 +0000
+Message-ID: <445360.merged.1758622000@nixpkgs.nixlore.dev>
+In-Reply-To: <445360@nixpkgs.nixlore.dev>
+References: <445360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445486/commits/139fadcfa380dccb49769b366348b7741fdcc700
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445360
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blackmagic-desktop-video/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-index 6efcde582213..9a57031ac34a 100644
---- a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-+++ b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-@@ -14,7 +14,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blackmagic-desktop-video";
--  version = "15.0";
-+  version = "15.1";
- 
-   buildInputs = [
-     autoPatchelfHook
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         outputHashMode = "recursive";
-         outputHashAlgo = "sha256";
--        outputHash = "sha256-+89enkB+Lxuzpkwwfy0y1NajNqx6QQfeVVrak4LgawQ=";
-+        outputHash = "sha256-nZXfUbUyk9PDhBeXUHGt6T95hfMMDEH1oOgcm1wwi3E=";
- 
-         impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
+Merged into master as c8bd8b273b3051608788e4376006abe896918c41.
