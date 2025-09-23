@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reviewdog: 0.20.3 -> 0.21.0
-Date: Tue, 23 Sep 2025 08:55:59 +0000
-Message-ID: <442947.merged.1758617759@nixpkgs.nixlore.dev>
-In-Reply-To: <442947@nixpkgs.nixlore.dev>
-References: <442947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go: build PIE by default
+Date: Tue, 23 Sep 2025 13:40:21 +0000
+Message-ID: <442965.r3258095774@nixpkgs.nixlore.dev>
+In-Reply-To: <442965@nixpkgs.nixlore.dev>
+References: <442965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442947
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442965#pullrequestreview-3258095774
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c6b7ecbaa93ce43dcc8d633a93f2a92835c107a.
+Approved.
+
+I don't really feel qualified to comment on the Go patching, but I know that you and emily (IIRC?) were discussing the approach for this in the staging room awhile ago, so I *assume* it's fine. Doesn't seem to break POWER cross at least. :)
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
