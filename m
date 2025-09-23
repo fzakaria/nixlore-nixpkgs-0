@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credhub-cli: 2.9.49 -> 2.9.50
+Subject: Re: [PATCH 0/1] python3Packages.scooby: 0.10.1 -> 0.10.2
 Date: Tue, 23 Sep 2025 20:12:10 +0000
-Message-ID: <445338.merged.1758658330@nixpkgs.nixlore.dev>
-In-Reply-To: <445338@nixpkgs.nixlore.dev>
-References: <445338@nixpkgs.nixlore.dev>
+Message-ID: <445345.merged.1758658330@nixpkgs.nixlore.dev>
+In-Reply-To: <445345@nixpkgs.nixlore.dev>
+References: <445345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445345
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 514fadce0ac66adea7decd8fc25693ba552647cf.
+Merged into master as d6cf13d76c55b07236ba42b3dac9d083fa468958.
