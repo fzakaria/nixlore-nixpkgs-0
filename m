@@ -1,15 +1,20 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove bmanuel
-Date: Tue, 23 Sep 2025 19:23:30 +0000
-Message-ID: <445609.merged.1758655410@nixpkgs.nixlore.dev>
-In-Reply-To: <445609@nixpkgs.nixlore.dev>
-References: <445609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] maintainers: remove bmanuel
+Date: Tue, 23 Sep 2025 19:24:31 +0000
+Message-ID: <445622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445609
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e6dd569f2777e552640d3089854cb35f46193c2.
+Bot-based backport to `release-25.05`, triggered by a label in #445609.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445622
+base-commit: a4ec67a917a6f19aaaa92385503a80a5c09aa037
