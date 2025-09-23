@@ -1,17 +1,17 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: 3.11.0 -> 3.11.3
-Date: Mon, 22 Sep 2025 22:50:43 +0000
-Message-ID: <436151.r3255429373@nixpkgs.nixlore.dev>
-In-Reply-To: <436151@nixpkgs.nixlore.dev>
-References: <436151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libx{composite,font_{1,2},damage,ft,i}: refactor, move to pkgs/by-name and rename from xorg namespace
+Date: Tue, 23 Sep 2025 07:30:58 +0000
+Message-ID: <436179.r3256642832@nixpkgs.nixlore.dev>
+In-Reply-To: <436179@nixpkgs.nixlore.dev>
+References: <436179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436151#pullrequestreview-3255429373
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436179#pullrequestreview-3256642832
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: autra <autra@users.noreply.github.com>
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
