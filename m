@@ -1,15 +1,21 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mvnd with graalvm-ce 25
-Date: Tue, 23 Sep 2025 06:31:50 +0000
-Message-ID: <444069.closed.1758609110@nixpkgs.nixlore.dev>
-In-Reply-To: <444069@nixpkgs.nixlore.dev>
-References: <444069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
+Date: Tue, 23 Sep 2025 06:41:58 +0000
+Message-ID: <444428.r3256474591@nixpkgs.nixlore.dev>
+In-Reply-To: <444428@nixpkgs.nixlore.dev>
+References: <444428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444069
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#pullrequestreview-3256474591
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM.
+
+Our tests use 6.12 I believe, so that needs to be updated to use the latest kernel.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
