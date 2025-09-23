@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.mypy-boto3-batch: 1.40.19 -> 1.40.36
-Date: Tue, 23 Sep 2025 19:09:38 +0000
-Message-ID: <445618.patch.794a32a55d12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.mypy-boto3-eks: 1.40.19 -> 1.40.36
+Date: Tue, 23 Sep 2025 19:09:39 +0000
+Message-ID: <445618.patch.6b1f65cac3e8@nixpkgs.nixlore.dev>
 In-Reply-To: <445618@nixpkgs.nixlore.dev>
 References: <445618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445618/commits/794a32a55d128eb260f500e670948555b6614099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445618/commits/6b1f65cac3e838ca8439af18d027dcee1fa53b2d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 5ce4db96fbc2..1a2946a65f36 100644
+index 1a2946a65f36..e7ff46daf513 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -166,8 +166,8 @@ rec {
-       "sha256-BZXrWhqf5gFrTW0fAsiyiydzc0cTv2lPj5DTRLrv+pI=";
+@@ -470,8 +470,8 @@ rec {
+       "sha256-DQZUI72cnRt4YwHMQivMdL4y9B9EN2H7dIMmybcX/Uk=";
  
-   mypy-boto3-batch =
--    buildMypyBoto3Package "batch" "1.40.19"
--      "sha256-PZ3AtPJ1RultJXvzdRyGAfBMKTTMtQShCfWuDGrK+M8=";
-+    buildMypyBoto3Package "batch" "1.40.36"
-+      "sha256-pi8VVxFJ9z5+4yRP9Tug6nJI5Kj441juIsOKgjT0EQ4=";
+   mypy-boto3-eks =
+-    buildMypyBoto3Package "eks" "1.40.19"
+-      "sha256-2LwmEEYeKrx5Ee/1ETxaQz29/dT+CPd88jJpPqBBcng=";
++    buildMypyBoto3Package "eks" "1.40.36"
++      "sha256-xlT0PW+10gO1jpddeCR82y+4+A9e1SNK756ph8/1Iik=";
  
-   mypy-boto3-billingconductor =
-     buildMypyBoto3Package "billingconductor" "1.40.0"
+   mypy-boto3-elastic-inference =
+     buildMypyBoto3Package "elastic-inference" "1.36.0"
