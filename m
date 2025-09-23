@@ -1,85 +1,79 @@
 From: "Ivy Pierlot" <ivyp@outlook.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] karabiner-dk: init at 6.3.0
-Date: Tue, 23 Sep 2025 04:35:28 +0000
-Message-ID: <445407.patch.4a883e81805c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] karabiner-elements: fix notarization for driver
+Date: Tue, 23 Sep 2025 04:35:29 +0000
+Message-ID: <445407.patch.704930cc5754@nixpkgs.nixlore.dev>
 In-Reply-To: <445407@nixpkgs.nixlore.dev>
 References: <445407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407/commits/4a883e81805c5471681781ccbf10a85ae5ed42e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407/commits/704930cc5754ff6d7c63b484a4933d5c3aad9576
 X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/ka/karabiner-dk/package.nix | 59 ++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/ka/karabiner-dk/package.nix
+ pkgs/by-name/ka/karabiner-elements/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ka/karabiner-dk/package.nix b/pkgs/by-name/ka/karabiner-dk/package.nix
-new file mode 100644
-index 000000000000..1b2deda61d05
---- /dev/null
-+++ b/pkgs/by-name/ka/karabiner-dk/package.nix
-@@ -0,0 +1,59 @@
-+{
+diff --git a/pkgs/by-name/ka/karabiner-elements/package.nix b/pkgs/by-name/ka/karabiner-elements/package.nix
+index 1377ccd15a08..19b9727940e4 100644
+--- a/pkgs/by-name/ka/karabiner-elements/package.nix
++++ b/pkgs/by-name/ka/karabiner-elements/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  cpio,
 +  libarchive,
-+  xar,
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  common-updater-scripts,
-+  writeShellScript,
-+  curl,
-+  jq,
-+  driver-version ? null,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "karabiner-dk";
-+  sourceVersion = "6.3.0";
-+  version = lib.defaultTo finalAttrs.sourceVersion driver-version;
-+
-+  src = fetchFromGitHub {
-+    owner = "pqrs-org";
-+    repo = "Karabiner-DriverKit-VirtualHIDDevice";
-+    tag = "v${finalAttrs.sourceVersion}";
-+    hash = "sha256-nLu//qG3RzrEDWvNmSJH7YmgVgiTiYTg5FaliiEtdpo=";
-+  };
-+
-+  nativeBuildInputs = [
+   xar,
+   undmg,
+   nix-update-script,
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   nativeBuildInputs = [
+-    cpio
 +    libarchive
-+    xar
-+  ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+    xar -xf $src/dist/Karabiner-DriverKit-VirtualHIDDevice-${finalAttrs.version}.pkg
+     xar
+     undmg
+   ];
+@@ -32,9 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
+     undmg $src
+     xar -xf Karabiner-Elements.pkg
+     cd Installer.pkg
+-    zcat Payload | cpio -i
 +    zcat Payload | bsdcpio -i
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
+     cd ../Karabiner-DriverKit-VirtualHIDDevice.pkg
+-    zcat Payload | cpio -i
++    zcat Payload | bsdcpio -i
+     cd ..
+   '';
+ 
+@@ -49,13 +49,17 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   installPhase = ''
 +    runHook preInstall
-+    mkdir -p $out
-+    cp -R ./Applications ./Library $out
+     mkdir -p $out $driver
+     cp -R Installer.pkg/Applications Installer.pkg/Library $out
+     cp -R Karabiner-DriverKit-VirtualHIDDevice.pkg/Applications Karabiner-DriverKit-VirtualHIDDevice.pkg/Library $driver
+ 
+     cp "$out/Library/Application Support/org.pqrs/Karabiner-Elements/package-version" "$out/Library/Application Support/org.pqrs/Karabiner-Elements/version"
 +    runHook postInstall
-+  '';
-+  dontFixup = true;
+   '';
+ 
++  dontFixup = true; # notarization breaks if fixup is enabled
 +
-+  passthru.updateScript = writeShellScript "karabiner-dk" ''
-+    NEW_VERSION=$(${lib.getExe curl} --silent https://api.github.com/repos/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/latest $${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} | ${lib.getExe jq} '.tag_name | ltrimstr("v")' --raw-output)
-+    ${lib.getExe' common-updater-scripts "update-source-version"} "karabiner-dk" "$NEW_VERSION" --ignore-same-version --version-key="sourceVersion";
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/tag/${finalAttrs.src.tag}";
-+    description = "Virtual keyboard and virtual mouse using DriverKit on macOS";
-+    homepage = "https://karabiner-elements.pqrs.org/";
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+@@ -63,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Powerful utility for keyboard customization on macOS Ventura (13) or later";
+     homepage = "https://karabiner-elements.pqrs.org/";
+     license = lib.licenses.unlicense;
+-    maintainers = [ ];
 +    maintainers = with lib.maintainers; [ auscyber ];
-+    license = lib.licenses.unlicense;
-+    platforms = lib.platforms.darwin;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+})
+     platforms = lib.platforms.darwin;
+   };
+ })
