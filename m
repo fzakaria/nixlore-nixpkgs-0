@@ -1,18 +1,30 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: Fix build by updating hash of patch
-Date: Tue, 23 Sep 2025 20:15:27 +0000
-Message-ID: <441875.c3325396427@nixpkgs.nixlore.dev>
-In-Reply-To: <441875@nixpkgs.nixlore.dev>
-References: <441875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/readline: init
+Date: Tue, 23 Sep 2025 20:16:18 +0000
+Message-ID: <441801.rc2373352354@nixpkgs.nixlore.dev>
+In-Reply-To: <441801.patch.0fd47af093d5@nixpkgs.nixlore.dev>
+References: <441801@nixpkgs.nixlore.dev> <441801.patch.0fd47af093d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441875#issuecomment-3325396427
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441801#discussion_r2373352354
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### `x86_64-linux`
-> ❌ 1 package failed to build:
+> diff --git a/nixos/modules/programs/readline.nix b/nixos/modules/programs/readline.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +    "\e[F": end-of-line
+> +    $endif
+> +  '';
+> +in
+> +{
+> +  options.programs.readline = {
+> +    enable = lib.mkEnableOption "readline" // {
+> +      default = true;
 
-The `x86_64-linux` failure is unrelated to this PR, it's a broken test but should be fixed by https://github.com/NixOS/nixpkgs/pull/445632.
+```suggestion
+      # defaults to one to preserve backwards compatibility 
+      default = true;
+```
