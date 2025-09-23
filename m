@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-ptb: 0.0.160 -> 0.0.161
-Date: Tue, 23 Sep 2025 17:52:51 +0000
-Message-ID: <445596.patch.c948901ab9c9@nixpkgs.nixlore.dev>
-In-Reply-To: <445596@nixpkgs.nixlore.dev>
-References: <445596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] add: nightdiamond cursor
+Date: Tue, 23 Sep 2025 17:55:38 +0000
+Message-ID: <445590.c3325010504@nixpkgs.nixlore.dev>
+In-Reply-To: <445590@nixpkgs.nixlore.dev>
+References: <445590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445596/commits/c948901ab9c9d89b6a4a330c4bb840d18c18b1ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445590#issuecomment-3325010504
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+first things first:
+- we have title conventions here, for both commits and PRs (see the contributing docs in the last checklist item). the correct format should be `PACKAGE: init at VERSION` for package addition and `maintainers: add USERNAME` for maintainer addition (substitute as necessary)
+- each commit should be a) self-sustaining (shouldn't depend on its children) and b) only containing one part of the content. regroup your edits into two commits: first the maintainer one, then the package one 
+- and **do not** merge inside PR branches, they must remain linear. if you really need fresh `master`, just rebase your branch
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index c5987aabec27..d37077f52d5c 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -10,7 +10,7 @@ let
-     if stdenv.hostPlatform.isLinux then
-       {
-         stable = "0.0.110";
--        ptb = "0.0.160";
-+        ptb = "0.0.161";
-         canary = "0.0.756";
-         development = "0.0.85";
-       }
-@@ -30,7 +30,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-6Oxy1EYhc7iEXJVjtkOCzfb3deSCdGa5U1UrLLyd6rM=";
-+        hash = "sha256-pDWOnj8tQK9runi/QzcvEFbNGCwAb/gISM9LrLoTzxM=";
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+may `git rebase -i`, `git commit --amend` and `git push --force-with-lease` be with you
