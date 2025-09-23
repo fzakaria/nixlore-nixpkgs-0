@@ -1,58 +1,35 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] scalapack: use cmakeFlagsArray
-Date: Tue, 23 Sep 2025 07:18:24 +0000
-Message-ID: <445431.patch.98df2bcf18a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] scalapack: remove cmakeFlag BUILD_STATIC_LIBS
+Date: Tue, 23 Sep 2025 07:18:25 +0000
+Message-ID: <445431.patch.9daf298676d1@nixpkgs.nixlore.dev>
 In-Reply-To: <445431@nixpkgs.nixlore.dev>
 References: <445431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445431/commits/98df2bcf18a2254ecda0a07df3d7f8ce0deafed7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445431/commits/9daf298676d17e43784bf6f365f189525106031d
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+BUILD_SHARED_LIBS and BUILD_STATIC_LIBS are mutually exclusive.
+Only one needs to be specified.
+
+See:
+https://github.com/Reference-ScaLAPACK/scalapack/blob/25935e1a7e022ede9fd71bd86dcbaa7a3f1846b7/CMakeLists.txt#L113
 ---
- pkgs/by-name/sc/scalapack/package.nix | 29 +++++++++++++--------------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ pkgs/by-name/sc/scalapack/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/sc/scalapack/package.nix b/pkgs/by-name/sc/scalapack/package.nix
-index 08ea9fbaac7f..d8ccfedb3bdd 100644
+index d8ccfedb3bdd..d5305f78703e 100644
 --- a/pkgs/by-name/sc/scalapack/package.nix
 +++ b/pkgs/by-name/sc/scalapack/package.nix
-@@ -65,21 +65,20 @@ stdenv.mkDerivation (finalAttrs: {
-   # this line is left so those who force installation on x86_64-darwin can still build
-   doCheck = !(stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform.isDarwin);
+@@ -67,7 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
  
--  preConfigure = ''
--    cmakeFlagsArray+=(
--      -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_LIBS=OFF
--      -DLAPACK_LIBRARIES="-llapack"
--      -DBLAS_LIBRARIES="-lblas"
--      -DCMAKE_Fortran_COMPILER=${lib.getDev mpi}/bin/mpif90
--      -DCMAKE_C_FLAGS="${
--        lib.concatStringsSep " " [
--          "-Wno-implicit-function-declaration"
--          (lib.optionalString finalAttrs.passthru.isILP64 "-DInt=long")
--        ]
--      }"
--      ${lib.optionalString finalAttrs.passthru.isILP64 ''-DCMAKE_Fortran_FLAGS="-fdefault-integer-8"''}
--      )
--  '';
-+  cmakeFlagsArray = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "BUILD_STATIC_LIBS" stdenv.hostPlatform.isStatic)
-+    (lib.cmakeFeature "LAPACK_LIBRARIES" "-llapack")
-+    (lib.cmakeFeature "BLAS_LIBRARIES" "-lblas")
-+    (lib.cmakeFeature "CMAKE_Fortran_COMPILER" "${lib.getDev mpi}/bin/mpif90")
-+    (lib.cmakeFeature "CMAKE_C_FLAGS" "${lib.concatStringsSep " " [
-+      "-Wno-implicit-function-declaration"
-+      (lib.optionalString finalAttrs.passthru.isILP64 "-DInt=long")
-+    ]}")
-+  ]
-+  ++ lib.optionals finalAttrs.passthru.isILP64 [
-+    (lib.cmakeFeature "CMAKE_Fortran_FLAGS" "-fdefault-integer-8")
-+  ];
- 
-   # Increase individual test timeout from 1500s to 10000s because hydra's builds
-   # sometimes fail due to this
+   cmakeFlagsArray = [
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+-    (lib.cmakeBool "BUILD_STATIC_LIBS" stdenv.hostPlatform.isStatic)
+     (lib.cmakeFeature "LAPACK_LIBRARIES" "-llapack")
+     (lib.cmakeFeature "BLAS_LIBRARIES" "-lblas")
+     (lib.cmakeFeature "CMAKE_Fortran_COMPILER" "${lib.getDev mpi}/bin/mpif90")
