@@ -1,50 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] workflows/pr: add required job
-Date: Tue, 23 Sep 2025 04:07:38 +0000
-Message-ID: <445404.patch.41c9482e5ec6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_018/100]_[Backport_release-24.11]_workflows/pr:_preparat?= =?utf-8?q?ion_for_required_statu=E2=80=A6?=
+Date: Tue, 23 Sep 2025 04:07:39 +0000
+Message-ID: <445404.patch.81ac1f785123@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/41c9482e5ec676ff7968591cc5c430d0ed8df1be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/81ac1f78512385cd74d3dfe8ad2ee71d594ecb83
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This job serves as a target for the "Required Status Checks" branch
-protection rule.
-
-(cherry picked from commit caf4ced100486e2058921c537089289d77fd5315)
----
- .github/workflows/pr.yml | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
-
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index 667a130287af..8e92b5aed816 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -92,3 +92,23 @@ jobs:
-       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-     with:
-       mergedSha: ${{ needs.prepare.outputs.mergedSha }}
-+
-+  # This job's only purpose is to serve as a target for the "Required Status Checks" branch ruleset.
-+  # It "needs" all the jobs that should block merging a PR.
-+  # If they pass, it is skipped — which counts as "success" for purposes of the branch ruleset.
-+  # However, if any of them fail, this job will also fail — thus blocking the branch ruleset.
-+  no-pr-failures:
-+    # Modify this list to add or remove jobs from required status checks.
-+    needs:
-+      - check
-+      - lint
-+      - eval
-+      - build
-+    # WARNING:
-+    # Do NOT change the name of this job, otherwise the rule will not catch it anymore.
-+    # This would prevent all PRs from merging.
-+    name: no PR failures
-+    if: ${{ failure() }}
-+    runs-on: ubuntu-24.04-arm
-+    steps:
-+      - run: exit 1
+[nixlore: commit 81ac1f78512385cd74d3dfe8ad2ee71d594ecb83 is a merge and has no patch of its own.]
