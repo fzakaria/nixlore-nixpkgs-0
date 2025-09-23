@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hpccm: 23.11.0 -> 25.9.0
-Date: Tue, 23 Sep 2025 13:15:31 +0000
-Message-ID: <445540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hpccm: 23.11.0 -> 25.9.0
+Date: Tue, 23 Sep 2025 13:15:32 +0000
+Message-ID: <445540.patch.51bc4688ff70@nixpkgs.nixlore.dev>
+In-Reply-To: <445540@nixpkgs.nixlore.dev>
+References: <445540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445540/commits/51bc4688ff7073e08ce8768e10ca942ac1bcd523
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,67 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/NVIDIA/hpc-container-maker/compare/v23.11.0...v25.9.0
 
 Changelog: https://github.com/NVIDIA/hpc-container-maker/blob/v25.9.0/CHANGELOG.md
-
-closes https://github.com/NixOS/nixpkgs/pull/439923
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/hpccm/default.nix          | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445540
-base-commit: 6d5f75c9f199f2ca7f290b3504bee2b65ab73914
+diff --git a/pkgs/development/python-modules/hpccm/default.nix b/pkgs/development/python-modules/hpccm/default.nix
+index 3e51d6e57573..2970e654c3f3 100644
+--- a/pkgs/development/python-modules/hpccm/default.nix
++++ b/pkgs/development/python-modules/hpccm/default.nix
+@@ -3,25 +3,23 @@
+   archspec,
+   buildPythonPackage,
+   fetchFromGitHub,
++  packaging,
+   pytest-xdist,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+   six,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hpccm";
+-  version = "23.11.0";
++  version = "25.9.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "hpc-container-maker";
+     tag = "v${version}";
+-    hash = "sha256-uB2+1Nc+SgPzB5hJI1L6yD8gn0hGOkIZF6rejq4rYg8=";
++    hash = "sha256-/R1GieioesZmVt2Dh5WmOZn8Vv4qgin2WsPI3jpZYtA=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -29,6 +27,7 @@ buildPythonPackage rec {
+   dependencies = [
+     six
+     archspec
++    packaging
+   ];
+ 
+   nativeCheckInputs = [
+@@ -44,13 +43,13 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "hpccm" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "HPC Container Maker";
+     homepage = "https://github.com/NVIDIA/hpc-container-maker";
+-    changelog = "https://github.com/NVIDIA/hpc-container-maker/blob/v${version}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ atila ];
++    changelog = "https://github.com/NVIDIA/hpc-container-maker/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ atila ];
+     mainProgram = "hpccm";
+-    platforms = platforms.x86;
++    platforms = lib.platforms.x86;
+   };
+ }
