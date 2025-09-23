@@ -1,31 +1,19 @@
-From: "fmbearmf" <77757734+fmbearmf@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nzportable: fix dependencies
-Date: Tue, 23 Sep 2025 02:32:43 +0000
-Message-ID: <445386.patch.d36b1912e7fb@nixpkgs.nixlore.dev>
-In-Reply-To: <445386@nixpkgs.nixlore.dev>
-References: <445386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.reditorsupport.r-syntax: init at 0.1.3
+Date: Tue, 23 Sep 2025 02:32:59 +0000
+Message-ID: <445246.r3255842614@nixpkgs.nixlore.dev>
+In-Reply-To: <445246@nixpkgs.nixlore.dev>
+References: <445246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445386/commits/d36b1912e7fb08dfb10dbf27bca37eda1d65e667
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445246#pullrequestreview-3255842614
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds xorg.libxcb to buildInputs
----
- pkgs/by-name/nz/nzportable/fteqw.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/nz/nzportable/fteqw.nix b/pkgs/by-name/nz/nzportable/fteqw.nix
-index be8173db02b2..89ba5709e9d4 100644
---- a/pkgs/by-name/nz/nzportable/fteqw.nix
-+++ b/pkgs/by-name/nz/nzportable/fteqw.nix
-@@ -61,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     libGL
-+    xorg.libxcb
-     xorg.libX11
-     xorg.libXrandr
-     xorg.libXcursor
+The two changes for the two packages should be two separate commits. Also, a `with lib.maintainers;` is probably correct (there's no reason not to use `with X;` if everything underneath it is an element of `X`!)
+
+Code-wise everything still LGTM
