@@ -1,15 +1,17 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/networking.firewall: trustedInterfaces not fully working with filterForward and checkReversePath
-Date: Tue, 23 Sep 2025 09:19:38 +0000
-Message-ID: <437920.c3323103418@nixpkgs.nixlore.dev>
-In-Reply-To: <437920@nixpkgs.nixlore.dev>
-References: <437920@nixpkgs.nixlore.dev>
+Subject: Re: aider-chat: ImportError: cannot import name '_imaging' from 'PIL'
+Date: Tue, 23 Sep 2025 10:03:54 +0000
+Message-ID: <437839.c3323264136@nixpkgs.nixlore.dev>
+In-Reply-To: <437839@nixpkgs.nixlore.dev>
+References: <437839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437920#issuecomment-3323103418
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437839#issuecomment-3323264136
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think having it as default makes sense; I use libvirt with a normal bridge and need no firewall changes.
+I think there are two solutions
+- if you know where the python calls are being made, a susbstituteAll or whatever its called could be enough
+- otherwise when making the final binary when making a wrapper , you could set the pythonpath with the correct python.
