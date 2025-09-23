@@ -1,96 +1,55 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia: System no longer boots after update, missing kernel modules
-Date: Tue, 23 Sep 2025 03:06:12 +0000
-Message-ID: <445092.c3322205396@nixpkgs.nixlore.dev>
-In-Reply-To: <445092@nixpkgs.nixlore.dev>
-References: <445092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harmonoid: init at 0.3.10
+Date: Tue, 23 Sep 2025 03:13:01 +0000
+Message-ID: <445392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445092#issuecomment-3322205396
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445392
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a minimal config of the nvidia options I'm using
+[Harmonoid](https://harmonoid.com/) music player, is partially source available but not free
 
-```
+## Things done
 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-let
-  enableCuda =
-    packages:
-    (
-      final: prev:
-      builtins.listToAttrs (
-        map (pkgName: {
-          name = pkgName;
-          value = prev.${pkgName}.override {
-            cudaSupport = true;
-          };
-        }) packages
-      )
-    );
-in
-{
-  # Enable proper Nvidia support for various packages
-  nixpkgs.overlays = lib.singleton (enableCuda [
-    "btop"
-    "wivrn"
-    "digikam"
-    "obs-studio"
-    "sunshine"
-  ]);
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  # Enable proper Nvidia support for various packages
-  #nixpkgs.config.cudaSupport = lib.mkForce true;
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-  hardware.nvidia = {
-    modesetting.enable = true;
-    powerManagement.enable = true;
-    open = false;
-    nvidiaSettings = false;
-    package = config.boot.kernelPackages.nvidiaPackages.beta;
-  };
+---
 
-  programs.nix-ld.libraries = [
-    config.hardware.nvidia.package
-  ]
-  ++ (with pkgs; [
-    nvidia-vaapi-driver
-  ]);
+Add a :+1: [reaction] to [pull requests you find important].
 
-  environment = {
-    systemPackages = with pkgs; [ nvtopPackages.full ];
-    sessionVariables = {
-      # Necessary to make Minecraft Wayland GLFW work with Wayland+Nvidia
-      __GL_THREADED_OPTIMIZATIONS = "0";
-      #PROTON_ENABLE_NVAPI = 1;
-      #DXVK_ENABLE_NVAPI = 1;
-    };
-  };
-}
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-boot.kernelPackages = pkgs.linuxPackages_latest;
-
-  services.displayManager.sddm = {
-    enable = true;
-    autoNumlock = true;
-    enableHidpi = true;
-    wayland.enable = true;
-  };
-
-  # Enable Desktop Environment
-  services.desktopManager.plasma6 = {
-    enable = true;
-    enableQt5Integration = true;
-  };
-```
-
-Along with my [disko config](https://github.com/NovaViper/NixConfig/blob/59eb42bf317c8cc8fed3e6adb9b72f9003e416aa/hosts/ryzennova/config/disko.nix) and [hardware-configuration](https://github.com/NovaViper/NixConfig/blob/fe2800388f82f199f348af8d094d18ac3d9900a7/hosts/ryzennova/hardware-configuration.nix#L22)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445392
+base-commit: 890f8f0b158a727eb3fc046d7533173ea7447127
