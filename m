@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/99] ocamlPackages.unionFind: 20220122 -> 20250818
-Date: Tue, 23 Sep 2025 10:22:49 +0000
-Message-ID: <445493.patch.02163d660cf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/99] python3Packages.types-docutils: 0.21.0.20250809 -> 0.22.1.20250923
+Date: Tue, 23 Sep 2025 10:22:50 +0000
+Message-ID: <445493.patch.becb154bb485@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/02163d660cf698fd27b8e3dfa00d302eb1ef3606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/becb154bb485172cb73239d454f58325bc03cdab
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/unionFind/default.nix | 4 ++--
+ pkgs/development/python-modules/types-docutils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/unionFind/default.nix b/pkgs/development/ocaml-modules/unionFind/default.nix
-index 3e374acfe6c2..9bb7fcb95cdf 100644
---- a/pkgs/development/ocaml-modules/unionFind/default.nix
-+++ b/pkgs/development/ocaml-modules/unionFind/default.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/development/python-modules/types-docutils/default.nix b/pkgs/development/python-modules/types-docutils/default.nix
+index 052de2aac69a..9e2245b243d3 100644
+--- a/pkgs/development/python-modules/types-docutils/default.nix
++++ b/pkgs/development/python-modules/types-docutils/default.nix
+@@ -7,13 +7,13 @@
  
- buildDunePackage rec {
-   pname = "unionFind";
--  version = "20220122";
-+  version = "20250818";
+ buildPythonPackage rec {
+   pname = "types-docutils";
+-  version = "0.21.0.20250809";
++  version = "0.22.1.20250923";
+   pyproject = true;
  
-   useDune2 = true;
-   minimalOCamlVersion = "4.05";
-@@ -16,7 +16,7 @@ buildDunePackage rec {
-     owner = "fpottier";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256:0hdh56rbg8vfjd61q09cbmh8l5wmry5ykivg7gsm0v5ckkb3531r";
-+    sha256 = "sha256-q/3Wx2/JvFO3m51OvMwO6bz+s7+4Vjs4pFgy5+OinNo=";
+   src = fetchPypi {
+     pname = "types_docutils";
+     inherit version;
+-    hash = "sha256-zCRTyH3HKbWq5JlZdJbk9ptEql/MsnBR7Yu1WwvV4xs=";
++    hash = "sha256-93VMfuq0QUQJXih7s6/LltaTbcP6Myz/Tl71UzuqGY8=";
    };
  
-   meta = {
+   build-system = [ setuptools ];
