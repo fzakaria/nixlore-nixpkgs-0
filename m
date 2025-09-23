@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gofman" <gofman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-rich-presence-plex: init at version 2.16.0
-Date: Mon, 22 Sep 2025 23:14:59 +0000
-Message-ID: <444191.rc2370583856@nixpkgs.nixlore.dev>
-In-Reply-To: <444191.patch.03ffc669d2d0@nixpkgs.nixlore.dev>
-References: <444191@nixpkgs.nixlore.dev> <444191.patch.03ffc669d2d0@nixpkgs.nixlore.dev>
+Subject: Re: wine: `nix store optimise` breaks wine
+Date: Tue, 23 Sep 2025 01:48:54 +0000
+Message-ID: <444543.c3322089652@nixpkgs.nixlore.dev>
+In-Reply-To: <444543@nixpkgs.nixlore.dev>
+References: <444543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444191#discussion_r2370583856
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444543#issuecomment-3322089652
+X-GitHub-Login: gofman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/discord-rich-presence-plex/package.nix b/pkgs/by-name/di/discord-rich-presence-plex/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +  doCheck = false;
-> +  meta = {
-> +    homepage = "https://github.com/phin05/discord-rich-presence-plex";
-> +    license = lib.licenses.gpl3Only;
-> +    description = "Displays your Plex status on Discord using Rich Presence";
-> +    maintainers = with lib.maintainers; [ hogcycle ];
+Not sure why is it considered Wine bug? See https://man7.org/linux/man-pages/man7/inode.7.html: "Each file in a filesystem has a unique inode number". The file with different names, if not hard linked, are different files, even if happen to have identical contents at the moment (which can change anytime if file is modified, that is different from linked files, while the system probably also shouldn't hard link files on app's behalf).
 
-No `meta.mainProgram`?
+The observed issue is only a particular case, the things may be broken in others (while not that frequently, depends on what Windows app is doing) if the file identification is broken.
+
+Wine behaviour WRT loading modules here is not arbitrary, it has to identify if the file is the same, if a file is renamed and then another file was put under same name, with the same contents or not, it is considered a different module: that is Windows behaviour which Wine implements.
