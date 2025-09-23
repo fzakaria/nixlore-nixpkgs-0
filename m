@@ -1,37 +1,55 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_intelli-shell:_0.2.7_=E2=86=92_3.1.0?=
-Date: Tue, 23 Sep 2025 13:39:32 +0000
-Message-ID: <445490.rc2372381903@nixpkgs.nixlore.dev>
-In-Reply-To: <445490.patch.6cd8b9babc59@nixpkgs.nixlore.dev>
-References: <445490@nixpkgs.nixlore.dev> <445490.patch.6cd8b9babc59@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/nginx: allow adding new ACME certificates without nginx restart
+Date: Tue, 23 Sep 2025 13:41:14 +0000
+Message-ID: <445544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445490#discussion_r2372381903
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445544
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intelli-shell/package.nix b/pkgs/by-name/in/intelli-shell/package.nix
-> @@ -11,21 +11,36 @@
-> [...]
-> +  # Run tests in debug mode because some structs/enums only derive Debug + PartialEq under debug_assertions.
-> +  # Skip a few completion tests that are known to fail in the Nix build environment due to missing fixtures
-> +  # or environment differences, while the rest of the tests pass reliably.
-> +  checkPhase = ''
-> +    cargo test --tests -- --skip utils::completion::tests::test_resolve_completions_returns_all_results_including_duplicates \
-> +                       --skip utils::completion::tests::test_resolve_completions_with_mixed_success_and_failure \
-> +                       --skip utils::completion::tests::test_resolve_completions_with_multiple_errors
-> +  '';
+Currently, nginx gets restarted when adding a new ACME certificate, even when `services.nginx.enableReload = true` because of changes in the Wants/After/Before sections of `nginx.service`. This change moves these dependencies to `nginx-config-reload.service` and the respective ACME systemd units.
 
-I think this overrides the entire hook. How about
+## Things done
 
-```suggestion
-  # Skip a few completion tests that are known to fail in the Nix build environment due to missing fixtures
-  # or environment differences, while the rest of the tests pass reliably.
-  checkFlags = [
-    "--skip=utils::completion::tests::test_resolve_completions_returns_all_results_including_duplicates"
-    "--skip=utils::completion::tests::test_resolve_completions_with_mixed_success_and_failure"
-    "--skip=utils::completion::tests::test_resolve_completions_with_multiple_errors"
-  ];
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445544
+base-commit: 36597c340ac2b77a6187de34c508f59df7ec0e44
