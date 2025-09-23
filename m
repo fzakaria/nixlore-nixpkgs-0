@@ -1,59 +1,57 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.dissect: 3.19 -> 3.20.1
-Date: Tue, 23 Sep 2025 15:18:15 +0000
-Message-ID: <445562.patch.bcb4de35b09e@nixpkgs.nixlore.dev>
-In-Reply-To: <445562@nixpkgs.nixlore.dev>
-References: <445562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] panotools: add cmake4 patch from upstream
+Date: Tue, 23 Sep 2025 15:20:50 +0000
+Message-ID: <445563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445562/commits/bcb4de35b09e4a0f1a73d72eaf1b131d86b1d35c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445563
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: fox-it/dissect@3.19...3.20.1
+From:
+- https://sourceforge.net/p/panotools/libpano13/ci/698e20b4d296c1dbde9d010c3fb8d54050e56ddb/
+- https://sourceforge.net/p/panotools/libpano13/ci/6b0f2a5ef7a0490866fb224158d1dfbb8bf5896f/
 
-Changelog: https://github.com/fox-it/dissect/releases/tag/3.20.1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/dissect/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
-index 22d017e2bb1c..0015349fb296 100644
---- a/pkgs/development/python-modules/dissect/default.nix
-+++ b/pkgs/development/python-modules/dissect/default.nix
-@@ -5,6 +5,7 @@
-   dissect-btrfs,
-   dissect-cim,
-   dissect-clfs,
-+  dissect-cramfs,
-   dissect-cstruct,
-   dissect-esedb,
-   dissect-etl,
-@@ -37,7 +38,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect";
--  version = "3.19";
-+  version = "3.20.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -46,7 +47,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect";
-     tag = version;
--    hash = "sha256-eEiWKblhJPkZuxJvwJnHtxwvJ9uhXIkS56CeRtmEfkU=";
-+    hash = "sha256-Zc9NBrRDbSP5Yk3gJoMG+6nAGFxBHiPKvvfQLMcu+tk=";
-   };
- 
-   pythonRelaxDeps = true;
-@@ -61,6 +62,7 @@ buildPythonPackage rec {
-     dissect-btrfs
-     dissect-cim
-     dissect-clfs
-+    dissect-cramfs
-     dissect-cstruct
-     dissect-esedb
-     dissect-etl
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445563
+base-commit: f61a6c8bb2375a710f6d9b0a5cd489f41bce679c
