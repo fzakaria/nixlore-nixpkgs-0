@@ -1,15 +1,66 @@
-From: "lesbiannix" <lesbiannix@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_012/100]_[Backport_release-24.11]_workflows/labels:_fix_?= =?utf-8?q?pull=5Frequest_event_tri=E2=80=A6?=
-Date: Tue, 23 Sep 2025 04:07:33 +0000
-Message-ID: <445404.patch.da4640c92b11@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] workflows/eval: small improvements
+Date: Tue, 23 Sep 2025 04:07:34 +0000
+Message-ID: <445404.patch.7ded16425191@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/da4640c92b11c8aab1587588734fcd76037d71fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/7ded164251910019359fed31566a1af259c21d57
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit da4640c92b11c8aab1587588734fcd76037d71fe is a merge and has no patch of its own.]
+Some naming improvements after we introduced the PR / Push workflows and
+small refactors.
+
+(cherry picked from commit 69ab2f4347f82e3d28932e71ed5ef8630a41a19c)
+---
+ .github/workflows/eval.yml | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index f7ce71e4dde1..c17b1304deca 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -92,14 +92,13 @@ jobs:
+             let run_id
+             try {
+               run_id = (await github.rest.actions.listWorkflowRuns({
+-                owner: context.repo.owner,
+-                repo: context.repo.repo,
++                ...context.repo,
+                 workflow_id: 'push.yml',
+                 event: 'push',
+                 head_sha: targetSha
+               })).data.workflow_runs[0].id
+             } catch {
+-              throw new Error(`Could not find an push.yml workflow run for ${targetSha}.`)
++              throw new Error(`Could not find a push.yml workflow run for ${targetSha}.`)
+             }
+ 
+             core.setOutput('targetRunId', run_id)
+@@ -108,8 +107,7 @@ jobs:
+             // Eval takes max 5-6 minutes, normally.
+             for (let i = 0; i < 120; i++) {
+               const result = await github.rest.actions.listWorkflowRunArtifacts({
+-                owner: context.repo.owner,
+-                repo: context.repo.repo,
++                ...context.repo,
+                 run_id,
+                 name: `merged-${system}`
+               })
+@@ -224,10 +222,9 @@ jobs:
+               `${serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${runId}?pr=${payload.pull_request.number}`
+ 
+             await github.rest.repos.createCommitStatus({
+-              owner: repo.owner,
+-              repo: repo.repo,
++              ...repo,
+               sha: payload.pull_request.head.sha,
+-              context: 'Eval / Summary',
++              context: 'Eval Summary',
+               state: 'success',
+               description,
+               target_url
