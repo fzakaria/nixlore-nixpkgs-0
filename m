@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gate: 0.52.0 -> 0.53.0
-Date: Tue, 23 Sep 2025 15:50:26 +0000
-Message-ID: <439588.c3324602378@nixpkgs.nixlore.dev>
-In-Reply-To: <439588@nixpkgs.nixlore.dev>
-References: <439588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langfuse: 3.2.1 -> 3.3.4
+Date: Tue, 23 Sep 2025 15:52:01 +0000
+Message-ID: <439612.c3324607662@nixpkgs.nixlore.dev>
+In-Reply-To: <439612@nixpkgs.nixlore.dev>
+References: <439612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439588#issuecomment-3324602378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439612#issuecomment-3324607662
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 439588`
-Commit: `bfe339a1ed564dd144dee3299946ec8398c96b87`
+Command: `nixpkgs-review pr 439612`
+Commit: `6191822d5133206d2a7a7164b28a95c9d749bbe6`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- gate
+- open-webui
+- open-webui.dist
+- python312Packages.langfuse
+- python312Packages.langfuse.dist
+- python313Packages.langfuse
+- python313Packages.langfuse.dist
