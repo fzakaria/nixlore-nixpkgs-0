@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/99] python3Packages.pyslim: 1.0.4 -> 1.1.0
-Date: Tue, 23 Sep 2025 10:22:35 +0000
-Message-ID: <445493.patch.e2b7a8a02ce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/99] dotenvx: 1.48.4 -> 1.50.1
+Date: Tue, 23 Sep 2025 10:22:36 +0000
+Message-ID: <445493.patch.3e32627588de@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/e2b7a8a02ce2142356781836092d5930dbb13911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/3e32627588def2661abd28da3ef252a618669a86
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyslim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/do/dotenvx/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyslim/default.nix b/pkgs/development/python-modules/pyslim/default.nix
-index ae0755440694..250f4e5b8a32 100644
---- a/pkgs/development/python-modules/pyslim/default.nix
-+++ b/pkgs/development/python-modules/pyslim/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/do/dotenvx/package.nix b/pkgs/by-name/do/dotenvx/package.nix
+index cb2ba10c41ae..0674bd40a886 100644
+--- a/pkgs/by-name/do/dotenvx/package.nix
++++ b/pkgs/by-name/do/dotenvx/package.nix
+@@ -8,16 +8,16 @@
  
- buildPythonPackage rec {
-   pname = "pyslim";
--  version = "1.0.4";
-+  version = "1.1.0";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+ buildNpmPackage rec {
+   pname = "dotenvx";
+-  version = "1.48.4";
++  version = "1.50.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-valAhPEVZNv/IYe85a88SGE+2/9O1omvBywz/HeeRco=";
-+    hash = "sha256-T0ES0a7B4yTIUMXQgDEiIjxFJfZNmA7euTpa7JmryQU=";
+   src = fetchFromGitHub {
+     owner = "dotenvx";
+     repo = "dotenvx";
+     tag = "v${version}";
+-    hash = "sha256-reWOFI17YSaCTFriCpJELdDj9K2MintKt9OBy/2aXE4=";
++    hash = "sha256-fh819FxXugCUF9TMxCAIog0SP52YnPHL6gvVtoS6fN8=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+-  npmDepsHash = "sha256-XPkqJVkShCzft4LEobCUgbsyl5W/vHXRPNPKltFO5hc=";
++  npmDepsHash = "sha256-P7BSVGoHBJrR5AUT70a10BqKNJxG+GW8FpkaKTEUA/c=";
+ 
+   dontNpmBuild = true;
+ 
