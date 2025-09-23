@@ -1,24 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.locust: fix locust and locust.webui builds
-Date: Tue, 23 Sep 2025 20:07:12 +0000
-Message-ID: <441374.rc2373335255@nixpkgs.nixlore.dev>
-In-Reply-To: <441374.rc2373223231@nixpkgs.nixlore.dev>
-References: <441374@nixpkgs.nixlore.dev> <441374.rc2373223231@nixpkgs.nixlore.dev>
+Date: Tue, 23 Sep 2025 22:12:00 +0000
+Message-ID: <441374.merged.1758665520@nixpkgs.nixlore.dev>
+In-Reply-To: <441374@nixpkgs.nixlore.dev>
+References: <441374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441374#discussion_r2373335255
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441374
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/locust/default.nix b/pkgs/development/python-modules/locust/default.nix
-> @@ -49,6 +50,11 @@ buildPythonPackage rec {
->      src = "${src}/locust/webui";
->    };
->  
-> +  preBuild = ''
-> +    mkdir -p $out/${python.sitePackages}/${pname}/webui/dist
-> +    ln -sf ${webui}/dist/* $out/${python.sitePackages}/${pname}/webui/dist
-
-Actioned.
+Merged into master as a4cfb9ab954cba1a2875cfd37c90e309c91bcc7f.
