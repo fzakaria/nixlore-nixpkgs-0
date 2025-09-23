@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "njdom24" <njdom24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyecotrend-ista: 3.3.3 -> 3.4.0
-Date: Tue, 23 Sep 2025 18:33:24 +0000
-Message-ID: <445606.patch.c25f839bac79@nixpkgs.nixlore.dev>
-In-Reply-To: <445606@nixpkgs.nixlore.dev>
-References: <445606@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_sunshine_2025.628.4510_=E2=86=92_2025.924.15413?= =?utf-8?q?8?=
+Date: Tue, 23 Sep 2025 18:35:20 +0000
+Message-ID: <445607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445606/commits/c25f839bac79c3ac42c05352ea2b60b0bd5a62f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445607
+X-GitHub-Login: njdom24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyecotrend-ista/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/pyecotrend-ista/default.nix b/pkgs/development/python-modules/pyecotrend-ista/default.nix
-index ee6d123f446a..5193e555b812 100644
---- a/pkgs/development/python-modules/pyecotrend-ista/default.nix
-+++ b/pkgs/development/python-modules/pyecotrend-ista/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyecotrend-ista";
--  version = "3.3.3";
-+  version = "3.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "Ludy87";
-     repo = "pyecotrend-ista";
-     tag = version;
--    hash = "sha256-x9teLjIJPLYi/mE6vy4KBUl7NI4aAwWPYSEwYZQ+4I4=";
-+    hash = "sha256-GPbRlvdXLxCNuhuELg2OQT5NB8qX+bcbZSRdQimqGtQ=";
-   };
- 
-   postPatch = ''
+- Unstable (25.11)
+
+### Package name
+
+sunshine
+
+### Upstream version
+
+2025.924.154138
+
+### Nixpkgs version
+
+2025.628.4510
+
+### Changelog
+
+https://github.com/LizardByte/Sunshine/compare/v2025.628.4510...v2025.924.154138
+
+### Additional context
+
+Fixes vulnerability: https://github.com/LizardByte/Sunshine/security/advisories/GHSA-6p7j-5v8v-w45h
+
+### Notify maintainers
+
+@devusb 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/445607
