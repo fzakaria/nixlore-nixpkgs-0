@@ -1,76 +1,51 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/veilid: remove old defaults
-Date: Tue, 23 Sep 2025 18:03:53 +0000
-Message-ID: <445600.patch.0141e79663db@nixpkgs.nixlore.dev>
-In-Reply-To: <445600@nixpkgs.nixlore.dev>
-References: <445600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: fix login permission validation
+Date: Tue, 23 Sep 2025 18:04:04 +0000
+Message-ID: <445595.c3325034225@nixpkgs.nixlore.dev>
+In-Reply-To: <445595@nixpkgs.nixlore.dev>
+References: <445595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445600/commits/0141e79663db435152a245f390ab8168c13ac6ad
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445595#issuecomment-3325034225
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/veilid.nix | 23 ++++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/networking/veilid.nix b/nixos/modules/services/networking/veilid.nix
-index 3540e9abd849..e270fe7c076c 100644
---- a/nixos/modules/services/networking/veilid.nix
-+++ b/nixos/modules/services/networking/veilid.nix
-@@ -10,7 +10,12 @@ let
-   dataDir = "/var/db/veilid-server";
- 
-   settingsFormat = pkgs.formats.yaml { };
--  configFile = settingsFormat.generate "veilid-server.conf" cfg.settings;
-+
-+  configFile = settingsFormat.generate "veilid-server.conf" (
-+    lib.converge (lib.filterAttrsRecursive (
-+      _: v: v != null && v != { } && v != "" && v != [ ]
-+    )) cfg.settings
-+  );
- in
- {
-   config = mkIf cfg.enable {
-@@ -157,13 +162,13 @@ in
-             };
-             protected_store = {
-               allow_insecure_fallback = mkOption {
--                type = types.bool;
--                default = true;
-+                type = lib.types.nullOr types.bool;
-+                default = null;
-                 description = "If we can't use system-provided secure storage, should we proceed anyway?";
-               };
-               always_use_insecure_storage = mkOption {
--                type = types.bool;
--                default = true;
-+                type = lib.types.nullOr types.bool;
-+                default = null;
-                 description = "Should we bypass any attempt to use system-provided secure storage?";
-               };
-               directory = mkOption {
-@@ -189,8 +194,8 @@ in
-             network = {
-               routing_table = {
-                 bootstrap = mkOption {
--                  type = types.listOf types.str;
--                  default = [ "bootstrap.veilid.net" ];
-+                  type = lib.types.nullOr (types.listOf types.str);
-+                  default = null;
-                   description = "Host name of existing well-known Veilid bootstrap servers for the network to connect to.";
-                 };
-                 public_keys = lib.mkOption {
-@@ -201,8 +206,8 @@ in
-               };
-               dht = {
-                 min_peer_count = mkOption {
--                  type = types.number;
--                  default = 20;
-+                  type = lib.types.nullOr types.number;
-+                  default = null;
-                   description = "Minimum number of nodes to keep in the peer table.";
-                 };
-               };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445595`
+Commit: [`8c1e41fc4cc9ef63e7f9bb4f4f6c762ed7650351`](https://github.com/NixOS/nixpkgs/commit/8c1e41fc4cc9ef63e7f9bb4f4f6c762ed7650351) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c1e41fc4cc9ef63e7f9bb4f4f6c762ed7650351..pull/445595/head))
+Merge: [`7c55c2b06fb69ad8fd7f32a9c89a8b95ee4cc1c3`](https://github.com/NixOS/nixpkgs/commit/7c55c2b06fb69ad8fd7f32a9c89a8b95ee4cc1c3)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/17954600706
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
