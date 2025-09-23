@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/99] tektoncd-cli: 0.41.1 -> 0.42.0
-Date: Tue, 23 Sep 2025 10:23:07 +0000
-Message-ID: <445493.patch.dc338c1541df@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/99] soundsource: 5.8.5 -> 5.8.7
+Date: Tue, 23 Sep 2025 10:23:08 +0000
+Message-ID: <445493.patch.937ab46bbf91@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/dc338c1541df7f51a6494f0f06eed5c49bd72e03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/937ab46bbf91977045ba936ee9af775018293480
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/tektoncd-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/so/soundsource/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/te/tektoncd-cli/package.nix b/pkgs/by-name/te/tektoncd-cli/package.nix
-index 2916735697b1..082b85a549ff 100644
---- a/pkgs/by-name/te/tektoncd-cli/package.nix
-+++ b/pkgs/by-name/te/tektoncd-cli/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/so/soundsource/package.nix b/pkgs/by-name/so/soundsource/package.nix
+index 1435fa9db3df..8f7f4cfa72d0 100644
+--- a/pkgs/by-name/so/soundsource/package.nix
++++ b/pkgs/by-name/so/soundsource/package.nix
+@@ -6,11 +6,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "soundsource";
+-  version = "5.8.5";
++  version = "5.8.7";
  
- buildGoModule rec {
-   pname = "tektoncd-cli";
--  version = "0.41.1";
-+  version = "0.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "tektoncd";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-AxE7Dom40xL+f2VXz9zlAZYFfW/iCbR9EdHfuCu8z7M=";
-+    sha256 = "sha256-WB3XsXT8bXo2GpHC6hGKilRwloy31y18JD09cQklsV0=";
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20250814234406/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
+-    hash = "sha256-dsnDyQgS72MMQ9SMBar4kEE2PjFxiZYk1dJ2nIE0Y4o=";
++    url = "https://web.archive.org/web/20250920134707/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
++    hash = "sha256-amcHFv8aKahruqSr5cmGzDQJ80bwyrymQRZ+uY0hTXY=";
    };
  
-   vendorHash = null;
+   dontUnpack = true;
