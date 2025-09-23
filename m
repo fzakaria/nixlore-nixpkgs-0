@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.hostapd: add assertions and warnings to detect conflict with `networking.wireless.iwd` or `networking.wireless`
-Date: Tue, 23 Sep 2025 14:17:59 +0000
-Message-ID: <440932.c3324221359@nixpkgs.nixlore.dev>
-In-Reply-To: <440932@nixpkgs.nixlore.dev>
-References: <440932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidd: 1.34.3 -> 1.34.4
+Date: Tue, 23 Sep 2025 16:38:48 +0000
+Message-ID: <440763.merged.1758645528@nixpkgs.nixlore.dev>
+In-Reply-To: <440763@nixpkgs.nixlore.dev>
+References: <440763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440932#issuecomment-3324221359
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440763
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I think yours is a valid use case: the iwd assertion should also be made a warning. @6543 can you do a PR?
+Merged into master as befa7625ebd16952034e058f9484231a42615434.
