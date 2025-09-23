@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.approvaltests: 15.0.0 -> 15.3.2
-Date: Tue, 23 Sep 2025 16:12:43 +0000
-Message-ID: <445571.c3324689248@nixpkgs.nixlore.dev>
-In-Reply-To: <445571@nixpkgs.nixlore.dev>
-References: <445571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.acquire: 3.19 -> 3.20, python313Packages.dissect: 3.19 -> 3.20.1
+Date: Tue, 23 Sep 2025 16:14:55 +0000
+Message-ID: <445562.c3324698063@nixpkgs.nixlore.dev>
+In-Reply-To: <445562@nixpkgs.nixlore.dev>
+References: <445562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445571#issuecomment-3324689248
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445562#issuecomment-3324698063
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,43 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 445571`
-Commit: `2fce023e4aa005aa61c2ef9e8d26e90426c4ce0d`
+Command: `nixpkgs-review pr 445562`
+Commit: `bcb4de35b09e4a0f1a73d72eaf1b131d86b1d35c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 32 packages built:
+  :white_check_mark: 8 packages built:
 
-- python312Packages.approval-utilities
-- python312Packages.approval-utilities.dist
-- python312Packages.approvaltests
-- python312Packages.approvaltests.dist
-- python312Packages.robotframework-assertion-engine
-- python312Packages.robotframework-assertion-engine.dist
-- python312Packages.robotframework-databaselibrary
-- python312Packages.robotframework-databaselibrary.dist
-- python312Packages.robotframework-pythonlibcore
-- python312Packages.robotframework-pythonlibcore.dist
-- python312Packages.robotframework-selenium2library
-- python312Packages.robotframework-selenium2library.dist
-- python312Packages.robotframework-seleniumlibrary
-- python312Packages.robotframework-seleniumlibrary.dist
-- python312Packages.robotstatuschecker
-- python312Packages.robotstatuschecker.dist
-- python313Packages.approval-utilities
-- python313Packages.approval-utilities.dist
-- python313Packages.approvaltests
-- python313Packages.approvaltests.dist
-- python313Packages.robotframework-assertion-engine
-- python313Packages.robotframework-assertion-engine.dist
-- python313Packages.robotframework-databaselibrary
-- python313Packages.robotframework-databaselibrary.dist
-- python313Packages.robotframework-pythonlibcore
-- python313Packages.robotframework-pythonlibcore.dist
-- python313Packages.robotframework-selenium2library
-- python313Packages.robotframework-selenium2library.dist
-- python313Packages.robotframework-seleniumlibrary
-- python313Packages.robotframework-seleniumlibrary.dist
-- python313Packages.robotstatuschecker
-- python313Packages.robotstatuschecker.dist
+- acquire (python313Packages.acquire)
+- acquire.dist (python313Packages.acquire.dist)
+- python312Packages.dissect-cramfs
+- python312Packages.dissect-cramfs.dist
+- python313Packages.dissect
+- python313Packages.dissect-cramfs
+- python313Packages.dissect-cramfs.dist
+- python313Packages.dissect.dist
