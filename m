@@ -1,27 +1,24 @@
-From: "priyaananthasankar" <priyaananthasankar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aks-mcp-server: init at v0.0.08
-Date: Tue, 23 Sep 2025 20:32:15 +0000
-Message-ID: <443662.rc2373383762@nixpkgs.nixlore.dev>
-In-Reply-To: <443662.rc2371240926@nixpkgs.nixlore.dev>
-References: <443662@nixpkgs.nixlore.dev> <443662.rc2371240926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.8.1 -> 1.9.2
+Date: Tue, 23 Sep 2025 20:59:11 +0000
+Message-ID: <443695.rc2373436915@nixpkgs.nixlore.dev>
+In-Reply-To: <443695.patch.792b5709782b@nixpkgs.nixlore.dev>
+References: <443695@nixpkgs.nixlore.dev> <443695.patch.792b5709782b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443662#discussion_r2373383762
-X-GitHub-Login: priyaananthasankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443695#discussion_r2373436915
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ak/aks-mcp-server/package.nix b/pkgs/by-name/ak/aks-mcp-server/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  pname = "aks-mcp-server";
-> +  version = "0.0.8";
+> diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
+> @@ -98,6 +98,9 @@ buildGoModule {
+>      export HOME=$(pwd)
+>    '';
+>  
+> +  # panic due to /etc/protocols on darwin
+> +  doCheck = !stdenv.isDarwin;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "Azure";
-> +    repo = "aks-mcp";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-pwwMyPRpyc89BQ9c1B8dxWyI06QX0iHNiH79xvilMlQ=";
 
-Fixed.
+Can you try adding `__darwinAllowLocalNetworking = true` instead?
