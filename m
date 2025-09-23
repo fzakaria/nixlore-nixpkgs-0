@@ -1,27 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bbedit: init at 15.5.3
-Date: Tue, 23 Sep 2025 09:41:43 +0000
-Message-ID: <445197.rc2371740006@nixpkgs.nixlore.dev>
-In-Reply-To: <445197.rc2371260488@nixpkgs.nixlore.dev>
-References: <445197@nixpkgs.nixlore.dev> <445197.rc2371260488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] beetsPackages.alternatives: 0.13.3 -> 0.13.4
+Date: Tue, 23 Sep 2025 09:43:34 +0000
+Message-ID: <445208.r3257104633@nixpkgs.nixlore.dev>
+In-Reply-To: <445208@nixpkgs.nixlore.dev>
+References: <445208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445197#discussion_r2371740006
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445208#pullrequestreview-3257104633
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bb/bbedit/package.nix b/pkgs/by-name/bb/bbedit/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    mkdir -p "$out/Applications"
-> +    cp -r *.app "$out/Applications"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "A powerful and full-featured professional HTML and text editor for macOS";
+Approved.
 
-Done, thank you!
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
