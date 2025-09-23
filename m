@@ -1,55 +1,28 @@
-From: "albertlarsan68" <albertlarsan68@users.noreply.github.com>
+From: "Albert Larsan" <albertlarsan@albertlarsan.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ionic-cli: init at 7.2.1
-Date: Tue, 23 Sep 2025 08:52:49 +0000
-Message-ID: <445463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ionic-cli: init at 7.2.1
+Date: Tue, 23 Sep 2025 08:52:50 +0000
+Message-ID: <445463.patch.93a611e793d6@nixpkgs.nixlore.dev>
+In-Reply-To: <445463@nixpkgs.nixlore.dev>
+References: <445463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445463/commits/93a611e793d606f9f2bb74a06f1cd39fc4b9f505
 X-GitHub-Login: albertlarsan68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was dropped in #250282, but not replaced
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+It was dropped in #250282, but not replaced.
 ---
+ pkgs/by-name/io/ionic-cli/package-lock.json | 8268 +++++++++++++++++++
+ pkgs/by-name/io/ionic-cli/package.nix       |   32 +
+ 2 files changed, 8300 insertions(+)
+ create mode 100644 pkgs/by-name/io/ionic-cli/package-lock.json
+ create mode 100644 pkgs/by-name/io/ionic-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 310693 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/by-name/io/ionic-cli/package-lock.json b/pkgs/by-name/io/ionic-cli/package-lock.json
+diff --git a/pkgs/by-name/io/ionic-cli/package.nix b/pkgs/by-name/io/ionic-cli/package.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445463
-base-commit: afd64ceb0a6525bebcffec8c3e1b969d43cb7063
+The whole patch: https://github.com/NixOS/nixpkgs/commit/93a611e793d606f9f2bb74a06f1cd39fc4b9f505.patch
