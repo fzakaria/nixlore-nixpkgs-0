@@ -1,20 +1,17 @@
-From: "djds" <djds@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: Replace rec with finalAttrs; add djds@ to maintainers
-Date: Tue, 23 Sep 2025 04:31:48 +0000
-Message-ID: <445402.c3322377132@nixpkgs.nixlore.dev>
-In-Reply-To: <445402@nixpkgs.nixlore.dev>
-References: <445402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.52.0 -> 2.53.0
+Date: Tue, 23 Sep 2025 04:34:09 +0000
+Message-ID: <445388.r3256169186@nixpkgs.nixlore.dev>
+In-Reply-To: <445388@nixpkgs.nixlore.dev>
+References: <445388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445402#issuecomment-3322377132
-X-GitHub-Login: djds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445388#pullrequestreview-3256169186
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445402`
-Commit: `003ccb5827aa438de264bfbec7cc57e03ffde51c`
+Reviewed-by: qweered <qweered@users.noreply.github.com>
