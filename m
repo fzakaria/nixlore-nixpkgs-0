@@ -1,40 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 89/99] python3Packages.microsoft-kiota-serialization-text: 1.9.5 -> 1.9.7
-Date: Tue, 23 Sep 2025 10:23:31 +0000
-Message-ID: <445493.patch.711283abb2d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 90/99] groovy: 4.0.28 -> 5.0.1
+Date: Tue, 23 Sep 2025 10:23:32 +0000
+Message-ID: <445493.patch.600b5e04d103@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/711283abb2d9460a7c64f152d4d029b8a426e04e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/600b5e04d103483f6020e6f28d79c9c62ac68011
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../microsoft-kiota-serialization-text/default.nix            | 4 ++--
+ pkgs/by-name/gr/groovy/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-index 6525d8b231f7..033ea8db3e05 100644
---- a/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/gr/groovy/package.nix b/pkgs/by-name/gr/groovy/package.nix
+index a4725d196b61..f42e3044250e 100644
+--- a/pkgs/by-name/gr/groovy/package.nix
++++ b/pkgs/by-name/gr/groovy/package.nix
+@@ -15,11 +15,11 @@
  
- buildPythonPackage rec {
-   pname = "microsoft-kiota-serialization-text";
--  version = "1.9.5";
-+  version = "1.9.7";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "groovy";
+-  version = "4.0.28";
++  version = "5.0.1";
  
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "microsoft";
-     repo = "kiota-python";
-     tag = "microsoft-kiota-serialization-text-v${version}";
--    hash = "sha256-h0sZhBIGZyhzYtCvLHRAn73HspgyOAKU3p4xSn+uXFU=";
-+    hash = "sha256-ovmGka0YxhjPQYodHAMpcrqLMpXEqSTeky3n/rC7Ohs=";
+   src = fetchurl {
+     url = "mirror://apache/groovy/${version}/distribution/apache-groovy-binary-${version}.zip";
+-    sha256 = "sha256-agUr/SynfVfg2zBKMT3ZpymUXFoxQg5tSFBb5IQL/FQ=";
++    sha256 = "sha256-vmahfzT2n0c7I5WOvuB3Doiq9zXXm6liRUN1w40oVKU=";
    };
  
-   sourceRoot = "${src.name}/packages/serialization/text/";
+   nativeBuildInputs = [
