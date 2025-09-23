@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psautohint: 2.4.0 -> 2.4.1a0
-Date: Tue, 23 Sep 2025 13:33:27 +0000
-Message-ID: <440809.c3324046367@nixpkgs.nixlore.dev>
-In-Reply-To: <440809@nixpkgs.nixlore.dev>
-References: <440809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: init at 4.91.0
+Date: Tue, 23 Sep 2025 13:39:11 +0000
+Message-ID: <440997.merged.1758634751@nixpkgs.nixlore.dev>
+In-Reply-To: <440997@nixpkgs.nixlore.dev>
+References: <440997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440809#issuecomment-3324046367
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440997
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nototools lists it in requirements.txt still (though I'm not quite sure if it's actually used), cantarell-fonts also depends on it.
+Merged into master as b9bb417ee807bc25df9ee5ec12b5f1ec855403e3.
