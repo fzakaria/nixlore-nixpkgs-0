@@ -1,15 +1,39 @@
-From: "lesbiannix" <lesbiannix@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] [24.11] Revert "linux-firmware: 20250509 -> 20250613" (#418938)
-Date: Tue, 23 Sep 2025 04:08:21 +0000
-Message-ID: <445404.patch.e41aa02a7af1@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] sudo: 1.9.16p2 -> 1.9.17
+Date: Tue, 23 Sep 2025 04:08:22 +0000
+Message-ID: <445404.patch.8ae2ffe8872b@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/e41aa02a7af15f83e4ab8f9a37923b39536ede28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/8ae2ffe8872b06722afdf1f5e3412e0a004f9f8c
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e41aa02a7af15f83e4ab8f9a37923b39536ede28 is a merge and has no patch of its own.]
+(cherry picked from commit e80dd5608e093823d0a8e1be4c1bb83f59fe1242)
+---
+ pkgs/by-name/su/sudo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/su/sudo/package.nix b/pkgs/by-name/su/sudo/package.nix
+index a4b35cf890f1..21582c43bbf7 100644
+--- a/pkgs/by-name/su/sudo/package.nix
++++ b/pkgs/by-name/su/sudo/package.nix
+@@ -17,13 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "sudo";
+   # be sure to check if nixos/modules/security/sudo.nix needs updating when bumping
+   # e.g. links to man pages, value constraints etc.
+-  version = "1.9.16p2";
++  version = "1.9.17";
+ 
+   __structuredAttrs = true;
+ 
+   src = fetchurl {
+     url = "https://www.sudo.ws/dist/sudo-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-l2qlbT47KnVZMweGQoit23SMnBNuJdlanMaZqvp3I5w=";
++    hash = "sha256-PyEsadU01YIrSS0JmrsCpZP5HKmfWv3ly5vT4dza0Gk=";
+   };
+ 
+   prePatch = ''
