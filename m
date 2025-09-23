@@ -1,27 +1,15 @@
-From: "rennsax" <rennsax@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmake: 3.0.2 -> 3.0.3
-Date: Tue, 23 Sep 2025 11:51:26 +0000
-Message-ID: <445502.c3323675888@nixpkgs.nixlore.dev>
-In-Reply-To: <445502@nixpkgs.nixlore.dev>
-References: <445502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] bird3: 3.1.2 -> 3.1.4
+Date: Tue, 23 Sep 2025 11:51:36 +0000
+Message-ID: <445451.merged.1758628296@nixpkgs.nixlore.dev>
+In-Reply-To: <445451@nixpkgs.nixlore.dev>
+References: <445451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445502#issuecomment-3323675888
-X-GitHub-Login: rennsax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445451
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445502`
-Commit: `8b4dbc1fd31027ed1ba0f04b71126cb69a073b56`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- xmake
+Merged into release-25.05 as 154ce231888266f3f677b76fb5b8a2a7aafc06b2.
