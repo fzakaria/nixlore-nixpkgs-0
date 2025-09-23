@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: set X-Forwarded-Server proxy header to hostname
-Date: Tue, 23 Sep 2025 20:23:23 +0000
-Message-ID: <445633.c3325422845@nixpkgs.nixlore.dev>
-In-Reply-To: <445633@nixpkgs.nixlore.dev>
-References: <445633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tkinter: fix build with python 3.11
+Date: Tue, 23 Sep 2025 20:25:37 +0000
+Message-ID: <445605.c3325429852@nixpkgs.nixlore.dev>
+In-Reply-To: <445605@nixpkgs.nixlore.dev>
+References: <445605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445633#issuecomment-3325422845
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445605#issuecomment-3325429852
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After re-reading multiple sources, I decided that `$hostname` is what we probably want. Sorry for the confusing PR :(
+FWIW:
+* https://github.com/NixOS/nixpkgs/pull/442184
+* https://github.com/NixOS/nixpkgs/pull/445166
+
+Don’t know what the right approach is here, I’d lean towards the first PR?
