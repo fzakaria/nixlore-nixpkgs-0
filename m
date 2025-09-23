@@ -1,12 +1,12 @@
 From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nginx: allow adding new ACME certificates without nginx restart
-Date: Tue, 23 Sep 2025 22:53:43 +0000
-Message-ID: <445544.rc2373629565@nixpkgs.nixlore.dev>
-In-Reply-To: <445544.patch.b3a76d495ec7@nixpkgs.nixlore.dev>
-References: <445544@nixpkgs.nixlore.dev> <445544.patch.b3a76d495ec7@nixpkgs.nixlore.dev>
+Date: Tue, 23 Sep 2025 22:55:34 +0000
+Message-ID: <445544.rc2373631507@nixpkgs.nixlore.dev>
+In-Reply-To: <445544.rc2373629565@nixpkgs.nixlore.dev>
+References: <445544@nixpkgs.nixlore.dev> <445544.rc2373629565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445544#discussion_r2373629565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445544#discussion_r2373631507
 X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,21 +24,21 @@ Content-Transfer-Encoding: 8bit
 > +      )
 > +    );
 
-Style nits.
-
-We can inline the name formatting for simplicity:
+Also I like `lib.forEach` when the function is longer than a single line, but that subjective, so up to you!
 ```suggestion
     # When reload is enabled, add the systemd dependency to the acme unit to prevent restarts
     # of the nginx.service unit.
     // lib.optionalAttrs cfg.enableReload (
       lib.listToAttrs (
-        map (
+        lib.forEach vhostCertNames (
           name:
           lib.nameValuePair "acme-${name}" {
             before = [ "nginx.service" ];
             wantedBy = [ "nginx.service" ];
           }
-        ) vhostCertNames
+        )
       )
     );
 ```
+
+(And locally I have a `forEachToAttrs` cause this pattern is pretty common :))
