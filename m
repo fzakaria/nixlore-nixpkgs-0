@@ -1,15 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dcmstack: 0.9-unstable-2024-12-05 -> 0.9
-Date: Tue, 23 Sep 2025 17:57:34 +0000
-Message-ID: <445483.closed.1758650254@nixpkgs.nixlore.dev>
-In-Reply-To: <445483@nixpkgs.nixlore.dev>
-References: <445483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzportable: fix dependencies
+Date: Tue, 23 Sep 2025 18:02:06 +0000
+Message-ID: <445386.r3259090920@nixpkgs.nixlore.dev>
+In-Reply-To: <445386@nixpkgs.nixlore.dev>
+References: <445386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445483
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445386#pullrequestreview-3259090920
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I need to update the game anyways, but let's fix the build first before I get to doing that
+
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
