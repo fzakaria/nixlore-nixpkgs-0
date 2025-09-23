@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acquire: 3.19 -> 3.20
-Date: Tue, 23 Sep 2025 20:03:01 +0000
-Message-ID: <445304.merged.1758657781@nixpkgs.nixlore.dev>
-In-Reply-To: <445304@nixpkgs.nixlore.dev>
-References: <445304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird2: 2.17.1 -> 2.17.2
+Date: Tue, 23 Sep 2025 20:03:44 +0000
+Message-ID: <445309.c3325365451@nixpkgs.nixlore.dev>
+In-Reply-To: <445309@nixpkgs.nixlore.dev>
+References: <445309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445304
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445309#issuecomment-3325365451
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6aea5e99223fcd8daf250de338d99c4cf7a19870.
+Successfully created backport PR for `release-25.05`:
+- #445630
