@@ -1,27 +1,48 @@
-From: "Marv963" <Marv963@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ldapdomaindump: add pycryptodome runtime dep (fix NTLM on py3.13)
-Date: Tue, 23 Sep 2025 17:31:11 +0000
-Message-ID: <445275.rc2373017294@nixpkgs.nixlore.dev>
-In-Reply-To: <445275.rc2372851694@nixpkgs.nixlore.dev>
-References: <445275@nixpkgs.nixlore.dev> <445275.rc2372851694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openapi-generator-cli: build from source
+Date: Tue, 23 Sep 2025 17:36:03 +0000
+Message-ID: <445369.c3324953083@nixpkgs.nixlore.dev>
+In-Reply-To: <445369@nixpkgs.nixlore.dev>
+References: <445369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445275#discussion_r2373017294
-X-GitHub-Login: Marv963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445369#issuecomment-3324953083
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ldapdomaindump/default.nix b/pkgs/development/python-modules/ldapdomaindump/default.nix
-> @@ -4,9 +4,9 @@
->    fetchFromGitHub,
->    dnspython,
->    ldap3,
-> +  pycryptodome,
->    setuptools,
->  }:
-> -
+## `nixpkgs-review` result
 
-Thanks a lot for the review!
-You meant the whitespace change, right?
-I’ve fixed it, thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445369`
+Commit: `feac224098628308d64b89e3326ca33ba6be8196`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openapi-generator-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openapi-generator-cli
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- openapi-generator-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- openapi-generator-cli
