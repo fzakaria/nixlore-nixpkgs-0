@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
-Date: Tue, 23 Sep 2025 08:02:40 +0000
-Message-ID: <445407.r3256746402@nixpkgs.nixlore.dev>
-In-Reply-To: <445407@nixpkgs.nixlore.dev>
-References: <445407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apache-beam: 2.67.0 -> 2.68.0
+Date: Tue, 23 Sep 2025 08:03:58 +0000
+Message-ID: <445349.r3256753617@nixpkgs.nixlore.dev>
+In-Reply-To: <445349@nixpkgs.nixlore.dev>
+References: <445349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#pullrequestreview-3256746402
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445349#pullrequestreview-3256753617
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
