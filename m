@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/99] python3Packages.pyfiglet: 1.0.3 -> 1.0.4
-Date: Tue, 23 Sep 2025 10:22:32 +0000
-Message-ID: <445493.patch.aec849f6c667@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/99] spicy-parser-generator: 1.13.2 -> 1.14.0
+Date: Tue, 23 Sep 2025 10:22:33 +0000
+Message-ID: <445493.patch.12cd26e03100@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/aec849f6c6678ec7b977aca2772701de9f6737af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/12cd26e03100b57ce77d0bf1b1b205ba70119588
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyfiglet/default.nix | 4 ++--
+ pkgs/by-name/sp/spicy-parser-generator/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfiglet/default.nix b/pkgs/development/python-modules/pyfiglet/default.nix
-index 388628925c34..02dcc63c901d 100644
---- a/pkgs/development/python-modules/pyfiglet/default.nix
-+++ b/pkgs/development/python-modules/pyfiglet/default.nix
-@@ -5,13 +5,13 @@
- }:
+diff --git a/pkgs/by-name/sp/spicy-parser-generator/package.nix b/pkgs/by-name/sp/spicy-parser-generator/package.nix
+index 4b9299282981..f1282a3542fc 100644
+--- a/pkgs/by-name/sp/spicy-parser-generator/package.nix
++++ b/pkgs/by-name/sp/spicy-parser-generator/package.nix
+@@ -12,7 +12,7 @@
  
- buildPythonPackage rec {
--  version = "1.0.3";
-+  version = "1.0.4";
-   format = "setuptools";
-   pname = "pyfiglet";
+ stdenv.mkDerivation rec {
+   pname = "spicy";
+-  version = "1.13.2";
++  version = "1.14.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-utO1XS7Msw1Gk8z9lFc8KjR33XX4ag5UZc6lG9v+KHU=";
-+    hash = "sha256-25yZQO0b8wSN7/U07VL/La+7ws12ELF7teyh321CeO8=";
+   strictDeps = true;
+ 
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+     owner = "zeek";
+     repo = "spicy";
+     tag = "v${version}";
+-    hash = "sha256-+F7P8D70vN85pYyTOSMXgf1yWgPJHPpvP38rOyKTJ/A=";
++    hash = "sha256-Pc4BqQiaifB/kAbcaHYyTUeUE/HLlvg0qDSPdC/gMko=";
+     fetchSubmodules = true;
    };
  
-   doCheck = false;
