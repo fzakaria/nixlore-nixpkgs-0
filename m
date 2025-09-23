@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/99] python3Packages.django-ninja: 1.4.3 -> 1.4.3t
-Date: Tue, 23 Sep 2025 10:22:47 +0000
-Message-ID: <445493.patch.847be49e7835@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/99] python3Packages.checksumdir: 1.2.0 -> 1.3.0
+Date: Tue, 23 Sep 2025 10:22:48 +0000
+Message-ID: <445493.patch.4847dc94821c@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/847be49e7835c03e55e50f0a84a7e84c7bf8bca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/4847dc94821ce15c199cb67b45a1f5110479ac02
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-ninja/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/checksumdir/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-ninja/default.nix b/pkgs/development/python-modules/django-ninja/default.nix
-index 664a9ab7f143..4d23f1c52602 100644
---- a/pkgs/development/python-modules/django-ninja/default.nix
-+++ b/pkgs/development/python-modules/django-ninja/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/checksumdir/default.nix b/pkgs/development/python-modules/checksumdir/default.nix
+index ae54695e8a54..669f536d16c6 100644
+--- a/pkgs/development/python-modules/checksumdir/default.nix
++++ b/pkgs/development/python-modules/checksumdir/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "django-ninja";
--  version = "1.4.3";
-+  version = "1.4.3t";
+   pname = "checksumdir";
+-  version = "1.2.0";
++  version = "1.3.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "vitalik";
-     repo = "django-ninja";
-     tag = "v${version}";
--    hash = "sha256-6uef+e1o7XTp5MRi/NpsJGCFT28bh2UnKdS2IfzzmAY=";
-+    hash = "sha256-IiOj2fBuClHyIdn/r3XxKwO+DyrgahagUKrxp+YKZ4E=";
+   disabled = pythonOlder "3.6";
+@@ -16,8 +16,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "to-mc";
+     repo = "checksumdir";
+-    rev = version;
+-    hash = "sha256-PO8sRGFQ1Dt/UYJuFH6Y3EaQVaS+4DJlOQtvF8ZmBWQ=";
++    tag = version;
++    hash = "sha256-rOHRJAK+Or8bwAtzpbINdnEjK3WQcU+4sEZI91tMvAk=";
    };
  
-   build-system = [ flit-core ];
+   nativeBuildInputs = [ setuptools ];
