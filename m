@@ -1,27 +1,15 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzmenu: 0.2.1 -> 0.3.0
-Date: Tue, 23 Sep 2025 04:49:36 +0000
-Message-ID: <445341.c3322402800@nixpkgs.nixlore.dev>
-In-Reply-To: <445341@nixpkgs.nixlore.dev>
-References: <445341@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_python3Packages.gradio_5.38.2_=E2=86=92_5.4?= =?utf-8?q?6.1?=
+Date: Tue, 23 Sep 2025 04:50:44 +0000
+Message-ID: <445159.c3322404319@nixpkgs.nixlore.dev>
+In-Reply-To: <445159@nixpkgs.nixlore.dev>
+References: <445159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445341#issuecomment-3322402800
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445159#issuecomment-3322404319
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445341`
-Commit: `8acf3c0933df006de006659622dc376e264d2c44`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bzmenu
+5.46.1 is even better actually. I was dealing with this for a couple of days, i didnt think that there would be a newer version released in the meantime. My bad.
