@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustnet: init at 1.2.0
-Date: Tue, 23 Sep 2025 08:48:01 +0000
-Message-ID: <445289.rc2371609571@nixpkgs.nixlore.dev>
-In-Reply-To: <445289.rc2371282757@nixpkgs.nixlore.dev>
-References: <445289@nixpkgs.nixlore.dev> <445289.rc2371282757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perses: install shell completions for percli program
+Date: Tue, 23 Sep 2025 08:49:48 +0000
+Message-ID: <445292.c3323003108@nixpkgs.nixlore.dev>
+In-Reply-To: <445292@nixpkgs.nixlore.dev>
+References: <445292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445289#discussion_r2371609571
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445292#issuecomment-3323003108
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustnet/package.nix b/pkgs/by-name/ru/rustnet/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "domcyrus";
-> +    repo = "rustnet";
-> +    tag = "v${version}";
-> +    hash = "sha256-x+B9YvxVOGqwdGSCDfnp2uCgDugSEMCGk4sCckhrWr8=";
-> +  };
-> +
-> +  cargoLock = {
-
-nixpkgs disable ifd: https://nix.dev/manual/nix/2.26/language/import-from-derivation
+@fooker merge not permitted (#305350): 
+CommitterPR: pr author is not committer
+R-Ryantm Maintainer merge: pr author is not r-ryantm
