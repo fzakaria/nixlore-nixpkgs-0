@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brunsli: fix build with cmake v4
-Date: Tue, 23 Sep 2025 12:39:37 +0000
-Message-ID: <445497.closed.1758631177@nixpkgs.nixlore.dev>
+Date: Tue, 23 Sep 2025 12:39:38 +0000
+Message-ID: <445497.reopened.1758631178@nixpkgs.nixlore.dev>
 In-Reply-To: <445497@nixpkgs.nixlore.dev>
 References: <445497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
