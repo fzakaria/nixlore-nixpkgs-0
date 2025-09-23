@@ -1,44 +1,49 @@
-From: "ArctixTheFox" <135454469+ArctixTheFox@users.noreply.github.com>
+From: "YodaDaCoda" <YodaDaCoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitnuro: 1.4.2 -> 1.5.0
-Date: Tue, 23 Sep 2025 12:15:58 +0000
-Message-ID: <445522.patch.87682514713c@nixpkgs.nixlore.dev>
-In-Reply-To: <445522@nixpkgs.nixlore.dev>
-References: <445522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 7.2.0 -> 7.2.2
+Date: Tue, 23 Sep 2025 12:16:06 +0000
+Message-ID: <445421.c3323761262@nixpkgs.nixlore.dev>
+In-Reply-To: <445421@nixpkgs.nixlore.dev>
+References: <445421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445522/commits/87682514713ca45e6f22a1fca5a5455d7e5c99e8
-X-GitHub-Login: ArctixTheFox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445421#issuecomment-3323761262
+X-GitHub-Login: YodaDaCoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitnuro/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/gitnuro/package.nix b/pkgs/by-name/gi/gitnuro/package.nix
-index b57d50a74af0..f07b58723a7a 100644
---- a/pkgs/by-name/gi/gitnuro/package.nix
-+++ b/pkgs/by-name/gi/gitnuro/package.nix
-@@ -11,18 +11,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gitnuro";
--  version = "1.4.2";
-+  version = "1.5.0";
- 
-   src = fetchurl (
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       {
-         url = "https://github.com/JetpackDuba/Gitnuro/releases/download/v${version}/Gitnuro-linux-x86_64-${version}.jar";
--        hash = "sha256-1lwuLPR6b1+I2SWaYaVrZkMcYVRAf1R7j/AwjQf03UM=";
-+        hash = "sha256-EoBjw98O5gO2wTO34KMiFeteryYapZC83MUfIqxtbmQ=";
-       }
-     else if stdenv.hostPlatform.system == "aarch64-linux" then
-       {
-         url = "https://github.com/JetpackDuba/Gitnuro/releases/download/v${version}/Gitnuro-linux-arm_aarch64-${version}.jar";
--        hash = "sha256-wnHW1YK4FKi5EDF/E0S+yr0tugtv3qVlCbT3+x9bM8s=";
-+        hash = "sha256-oAmCapu9xFS1LMasj21q39Q/4yjLh6MZx79tC8Yjlec=";
-       }
-     else
-       throw "Unsupported architecture: ${stdenv.hostPlatform.system}"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445421`
+Commit: `b6eb3fc6bd935c3b80f0d0f56be6880662c385e4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- linuxKernel.packages.linux_5_10.virtualbox
+- linuxKernel.packages.linux_5_15.virtualbox
+- linuxKernel.packages.linux_5_4.virtualbox
+- linuxKernel.packages.linux_6_1.virtualbox
+- linuxPackages.virtualbox (linuxKernel.packages.linux_6_12.virtualbox)
+- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_6_12_hardened.virtualbox)
+- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_6_16.virtualbox)
+- linuxKernel.packages.linux_6_6.virtualbox
+- linuxPackages_latest-libre.virtualbox (linuxKernel.packages.linux_latest_libre.virtualbox)
+- linuxPackages-libre.virtualbox (linuxKernel.packages.linux_libre.virtualbox)
+- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
+- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
+- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox, linuxPackages_xanmod_stable.virtualbox)
+- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
+- virtualbox
+- virtualbox.modsrc
+- virtualboxHardened
+- virtualboxHardened.modsrc
+- virtualboxHeadless
+- virtualboxHeadless.modsrc
+- virtualboxKvm
+- virtualboxWithExtpack
+- virtualboxWithExtpack.modsrc
