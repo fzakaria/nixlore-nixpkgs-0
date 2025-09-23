@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nuitka: 2.6.9 -> 2.7.15
-Date: Tue, 23 Sep 2025 09:10:41 +0000
-Message-ID: <436900.c3323073690@nixpkgs.nixlore.dev>
-In-Reply-To: <436900@nixpkgs.nixlore.dev>
-References: <436900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno-chainsaw: 0.2.12 -> 0.2.13
+Date: Tue, 23 Sep 2025 09:11:57 +0000
+Message-ID: <437006.merged.1758618717@nixpkgs.nixlore.dev>
+In-Reply-To: <437006@nixpkgs.nixlore.dev>
+References: <437006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436900#issuecomment-3323073690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437006
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as ad9ab5f6e1a3379573ef0a67032082d5be5f9f3e.
