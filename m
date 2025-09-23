@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squawk: 2.24.0 -> 2.26.0
-Date: Tue, 23 Sep 2025 08:56:49 +0000
-Message-ID: <441619.merged.1758617809@nixpkgs.nixlore.dev>
-In-Reply-To: <441619@nixpkgs.nixlore.dev>
-References: <441619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbstack: init at 2.0.3-19876
+Date: Tue, 23 Sep 2025 11:26:16 +0000
+Message-ID: <441982.c3323589814@nixpkgs.nixlore.dev>
+In-Reply-To: <441982@nixpkgs.nixlore.dev>
+References: <441982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441619
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441982#issuecomment-3323589814
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dfcadd7b4f7599ed2fb525886846fc3d918dc57.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5886
