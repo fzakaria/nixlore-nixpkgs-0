@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] sudo: 1.9.16p2 -> 1.9.17
-Date: Tue, 23 Sep 2025 04:08:22 +0000
-Message-ID: <445404.patch.8ae2ffe8872b@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] linuxPackages.shufflecake: 0.5.1 -> 0.5.2
+Date: Tue, 23 Sep 2025 04:08:23 +0000
+Message-ID: <445404.patch.488acc9d5ddf@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/8ae2ffe8872b06722afdf1f5e3412e0a004f9f8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/488acc9d5ddfe6df33e17935bf43eb513373df0d
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e80dd5608e093823d0a8e1be4c1bb83f59fe1242)
+(cherry picked from commit b6df7be47c992d301ca8b2ea0a0a03eae98abd6a)
 ---
- pkgs/by-name/su/sudo/package.nix | 4 ++--
+ pkgs/os-specific/linux/shufflecake/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/su/sudo/package.nix b/pkgs/by-name/su/sudo/package.nix
-index a4b35cf890f1..21582c43bbf7 100644
---- a/pkgs/by-name/su/sudo/package.nix
-+++ b/pkgs/by-name/su/sudo/package.nix
-@@ -17,13 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "sudo";
-   # be sure to check if nixos/modules/security/sudo.nix needs updating when bumping
-   # e.g. links to man pages, value constraints etc.
--  version = "1.9.16p2";
-+  version = "1.9.17";
- 
-   __structuredAttrs = true;
- 
-   src = fetchurl {
-     url = "https://www.sudo.ws/dist/sudo-${finalAttrs.version}.tar.gz";
--    hash = "sha256-l2qlbT47KnVZMweGQoit23SMnBNuJdlanMaZqvp3I5w=";
-+    hash = "sha256-PyEsadU01YIrSS0JmrsCpZP5HKmfWv3ly5vT4dza0Gk=";
+diff --git a/pkgs/os-specific/linux/shufflecake/default.nix b/pkgs/os-specific/linux/shufflecake/default.nix
+index acc7ab0b340a..6a62f901f677 100644
+--- a/pkgs/os-specific/linux/shufflecake/default.nix
++++ b/pkgs/os-specific/linux/shufflecake/default.nix
+@@ -9,13 +9,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   name = "shufflecake";
+-  version = "0.5.1";
++  version = "0.5.2";
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "shufflecake";
+     repo = "shufflecake-c";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ULRx+WEz7uQ1C0JDaXORo6lmiwBAwD20j/XP92YE/K0=";
++    hash = "sha256-EF9VKaqcNJt3hd/CUT+QeW17tc5ByStDanGGwi4uL4s=";
    };
  
-   prePatch = ''
+   nativeBuildInputs = kernel.moduleBuildDependencies;
