@@ -1,27 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wanderer: init at 0.21.0, nixos/wanderer: init
-Date: Tue, 23 Sep 2025 08:11:45 +0000
-Message-ID: <445238.rc2371524209@nixpkgs.nixlore.dev>
-In-Reply-To: <445238.patch.a806564331be@nixpkgs.nixlore.dev>
-References: <445238@nixpkgs.nixlore.dev> <445238.patch.a806564331be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird3: 3.1.2 -> 3.1.4
+Date: Tue, 23 Sep 2025 08:12:15 +0000
+Message-ID: <445303.merged.1758615135@nixpkgs.nixlore.dev>
+In-Reply-To: <445303@nixpkgs.nixlore.dev>
+References: <445303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445238#discussion_r2371524209
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445303
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/wanderer.nix b/nixos/modules/services/web-apps/wanderer.nix
-> @@ -0,0 +1,293 @@
-> [...]
-> +        ++ attrValues (mapAttrs (name: value: name + "=" + builtins.toString value) cfg.extraConfig);
-> +        EnvironmentFile = cfg.secretsFile;
-> +        ExecStartPre =
-> +          pkgs.writeShellScript "wanderer-web-start-pre" # bash
-> +            ''
-> +              ln -sfn ${cfg.package}/share/web ${stateDir}/web
-> +            '';
-> +        ExecStart = "${pkgs.nodejs}/bin/node build";
-
-Does `node build` not have problems with operating in a read-only directory?
+Merged into master as 0f774598a4ec7eaf51ab3de8c9fecb3475d7cab6.
