@@ -1,33 +1,63 @@
-From: "K900" <me@0upti.me>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hostapd: fix type of channel option
-Date: Tue, 23 Sep 2025 08:38:41 +0000
-Message-ID: <445457.patch.79838f3591a6@nixpkgs.nixlore.dev>
-In-Reply-To: <445457@nixpkgs.nixlore.dev>
-References: <445457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: incremental nixfmt for untouched files
+Date: Tue, 23 Sep 2025 08:39:12 +0000
+Message-ID: <445458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445457/commits/79838f3591a66a54d3af181e529be3316d011e4d
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445458
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0 is a valid value, and in fact the default.
-Fixes #445244.
----
- nixos/modules/services/networking/hostapd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This PR continues the previous treewide formatting effort by applying
+`nixpkgs-fmt` to .nix files that were not modified recently.
 
-diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-index a9c686763ca9..bdd016ef63cf 100644
---- a/nixos/modules/services/networking/hostapd.nix
-+++ b/nixos/modules/services/networking/hostapd.nix
-@@ -274,7 +274,7 @@ in
-               channel = mkOption {
-                 default = 0;
-                 example = 11;
--                type = types.ints.positive;
-+                type = types.ints.unsigned;
-                 description = ''
-                   The channel to operate on. Use 0 to enable ACS (Automatic Channel Selection).
-                   Beware that not every device supports ACS in which case {command}`hostapd`
+- Only “stable” files are affected to avoid conflicts with active PRs.
+- No functional changes are introduced.
+- CI formatting checks should pass for all modified files.
+
+This incremental PR helps maintain consistent formatting across the
+repository while minimizing disruption to ongoing work.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445458
+base-commit: 7ea43b194fff615fe75741cf258988d6571623e0
