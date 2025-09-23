@@ -1,41 +1,39 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] tio: fix Bash completion
-Date: Tue, 23 Sep 2025 04:08:02 +0000
-Message-ID: <445404.patch.17a44de02511@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] rubyPackages.rack: 3.0.10 -> 3.0.18
+Date: Tue, 23 Sep 2025 04:08:03 +0000
+Message-ID: <445404.patch.fb8569cee38a@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/17a44de0251157ef4682e5bd00f6d020ae83de15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/fb8569cee38ac179a248a1ff4510aff65cc0e5f8
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`bash-completion` is a runtime dependency, so it needs to be in buildInputs,
-not nativeBuildInputs.
+Fixes CVE-2025-46727, CVE-2025-27610, CVE-2025-27111 and CVE-2025-25184.
 
-(cherry picked from commit 7afd638334b1a8dd9e16d9404abf63e30fe32a8b)
+Changes:
+https://github.com/rack/rack/blob/v3.0.18/CHANGELOG.md
 ---
- pkgs/by-name/ti/tio/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/ruby-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tio/package.nix b/pkgs/by-name/ti/tio/package.nix
-index b0c19c703665..f37ffdfb3248 100644
---- a/pkgs/by-name/ti/tio/package.nix
-+++ b/pkgs/by-name/ti/tio/package.nix
-@@ -29,13 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
-     inih
-     lua
-     glib
-+    bash-completion
-   ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ darwin.apple_sdk.frameworks.IOKit ];
- 
-   nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
--    bash-completion
-   ];
- 
-   meta = with lib; {
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index b6e56fb3299e..f2f5a638f2d6 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -3216,10 +3216,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0x3mijjklsrlzfmwqp7x58fla7sk8pfwijhk988nmba787r8rf9g";
++      sha256 = "sha256-jvf8FQWxB3oUmjkGK8oDRvPDTmy9/oLVF3M/nZxAyHc=";
+       type = "gem";
+     };
+-    version = "3.0.10";
++    version = "3.0.18";
+   };
+   rack-protection = {
+     dependencies = [
