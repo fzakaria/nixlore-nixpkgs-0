@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: 17.3.4 -> 17.4.1
-Date: Tue, 23 Sep 2025 11:49:48 +0000
-Message-ID: <438863.merged.1758628188@nixpkgs.nixlore.dev>
-In-Reply-To: <438863@nixpkgs.nixlore.dev>
-References: <438863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lzallright: 0.2.5 -> 0.2.6
+Date: Tue, 23 Sep 2025 11:50:27 +0000
+Message-ID: <438628.merged.1758628227@nixpkgs.nixlore.dev>
+In-Reply-To: <438628@nixpkgs.nixlore.dev>
+References: <438628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438628
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4817e8642d795652ea27646056e57f1770e989ab.
+Merged into master as ef4f2b5b42a9aeb840e0acb2a962c68fd8f03777.
