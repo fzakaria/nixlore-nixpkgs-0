@@ -1,45 +1,38 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] udisks2: Fix CVE-2025-6019
-Date: Tue, 23 Sep 2025 04:08:14 +0000
-Message-ID: <445404.patch.ef1625b32960@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] Revert "linux-firmware: 20250509 -> 20250613"
+Date: Tue, 23 Sep 2025 04:08:15 +0000
+Message-ID: <445404.patch.43a5ad1e10a5@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/ef1625b32960cdec13fbef2e3c67282c8c24470e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/43a5ad1e10a54524cbd4a177949c546dc3e10423
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce1de3051ede8300e51ad75893f899183b275bfa)
+This reverts commit 1bf9fd2b5b80cb4838b63a2f208fc3f576d49b54.
 ---
- pkgs/os-specific/linux/udisks/2-default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/os-specific/linux/firmware/linux-firmware/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-index 9672e7761542..6fc5c26fa011 100644
---- a/pkgs/os-specific/linux/udisks/2-default.nix
-+++ b/pkgs/os-specific/linux/udisks/2-default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   substituteAll,
-   pkg-config,
-   gnused,
-@@ -83,6 +84,13 @@ stdenv.mkDerivation rec {
-         util-linux
-       ];
-     })
-+
-+    # CVE-2025-6019: https://www.openwall.com/lists/oss-security/2025/06/17/5
-+    (fetchpatch {
-+      name = "CVE-2025-6019-2.patch";
-+      url = "https://www.openwall.com/lists/oss-security/2025/06/17/5/2";
-+      hash = "sha256-pgTA6yxQ1o9OU3qBeV1lh2O6mBkaUcc9md4uwFwz+AM=";
-+    })
-   ];
+diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
+index e1a6f4e9fade..e5f97ebebdb2 100644
+--- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
+@@ -22,11 +22,11 @@ let
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "linux-firmware";
+-  version = "20250613";
++  version = "20250509";
  
-   strictDeps = true;
+   src = fetchzip {
+-    url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-${version}.tar.xz";
+-    hash = "sha256-qygwQNl99oeHiCksaPqxxeH+H7hqRjbqN++Hf9X+gzs=";
++    url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-${version}.tar.xz ";
++    hash = "sha256-0FrhgJQyCeRCa3s0vu8UOoN0ZgVCahTQsSH0o6G6hhY=";
+   };
+ 
+   postUnpack = ''
