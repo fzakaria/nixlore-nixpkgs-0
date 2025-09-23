@@ -1,70 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] workflows/{check,reviewers}: don't run on PRs from secondary development branches
-Date: Tue, 23 Sep 2025 04:08:47 +0000
-Message-ID: <445404.patch.93161c20dce5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_087/100]_[Backport_release-24.11]_workflows/{check,revie?= =?utf-8?q?wers}:_don't_run_on_st=E2=80=A6?=
+Date: Tue, 23 Sep 2025 04:08:48 +0000
+Message-ID: <445404.patch.b1aebbf4e1d3@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/93161c20dce5c0d1c0635a3721a599aebb89c5b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/b1aebbf4e1d34a549e73c43e9e85c71979e69c19
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It makes no sense to check cherry picks or request reviewers on PRs from
-staging-next to master, the same on backbranches or for haskell-updates
-into staging.
-
-(cherry picked from commit a3ce5970e073eba9afcdd0ff4174d383ee3fe64e)
----
- .github/workflows/check.yml | 5 ++++-
- .github/workflows/pr.yml    | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index b2d304411bb5..d77bbceb07f1 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -6,6 +6,9 @@ on:
-       baseBranch:
-         required: true
-         type: string
-+      headBranch:
-+        required: true
-+        type: string
- 
- permissions: {}
- 
-@@ -31,7 +34,7 @@ jobs:
-   cherry-pick:
-     if: |
-       github.event_name == 'pull_request' ||
--      fromJSON(inputs.baseBranch).stable
-+      (fromJSON(inputs.baseBranch).stable && !contains(fromJSON(inputs.headBranch).type, 'development'))
-     permissions:
-       pull-requests: write
-     runs-on: ubuntu-24.04-arm
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index 45d7c1121108..4837ae5f1fc5 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -72,6 +72,7 @@ jobs:
-       pull-requests: write
-     with:
-       baseBranch: ${{ needs.prepare.outputs.baseBranch }}
-+      headBranch: ${{ needs.prepare.outputs.headBranch }}
- 
-   lint:
-     name: Lint
-@@ -108,7 +109,9 @@ jobs:
-   reviewers:
-     name: Reviewers
-     needs: [prepare, eval]
--    if: needs.prepare.outputs.targetSha
-+    if: |
-+      needs.prepare.outputs.targetSha &&
-+      !contains(fromJSON(needs.prepare.outputs.headBranch).type, 'development')
-     uses: ./.github/workflows/reviewers.yml
-     secrets:
-       OWNER_APP_PRIVATE_KEY: ${{ secrets.OWNER_APP_PRIVATE_KEY }}
+[nixlore: commit b1aebbf4e1d34a549e73c43e9e85c71979e69c19 is a merge and has no patch of its own.]
