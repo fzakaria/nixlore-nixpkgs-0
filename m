@@ -1,51 +1,59 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] igraph: 0.10.17 -> 1.0.0
-Date: Tue, 23 Sep 2025 09:58:04 +0000
-Message-ID: <445482.patch.ee9c2d543bc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] libleidenalg: 0.11.1 -> 0.12.0
+Date: Tue, 23 Sep 2025 09:58:05 +0000
+Message-ID: <445482.patch.6226de268933@nixpkgs.nixlore.dev>
 In-Reply-To: <445482@nixpkgs.nixlore.dev>
 References: <445482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445482/commits/ee9c2d543bc744584120e412e5dbd01a0cbb5edc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445482/commits/6226de268933d103e8adfec4639f5284c1281749
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/igraph/igraph/compare/0.10.17...1.0.0
+Diff: https://github.com/vtraag/libleidenalg/compare/0.11.1...0.12.0
 
-Changelog: https://github.com/igraph/igraph/blob/1.0.0/CHANGELOG.md
+Changelog: https://github.com/vtraag/libleidenalg/releases/tag/0.12.0
 ---
- pkgs/by-name/ig/igraph/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/libleidenalg/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ig/igraph/package.nix b/pkgs/by-name/ig/igraph/package.nix
-index 89400f253c05..0d9c5f99c6ba 100644
---- a/pkgs/by-name/ig/igraph/package.nix
-+++ b/pkgs/by-name/ig/igraph/package.nix
-@@ -25,13 +25,13 @@ assert (blas.isILP64 == lapack.isILP64 && blas.isILP64 == arpack.isILP64 && !bla
+diff --git a/pkgs/by-name/li/libleidenalg/package.nix b/pkgs/by-name/li/libleidenalg/package.nix
+index 748cc5982264..7c0dfd5e5c2a 100644
+--- a/pkgs/by-name/li/libleidenalg/package.nix
++++ b/pkgs/by-name/li/libleidenalg/package.nix
+@@ -6,15 +6,15 @@
+   igraph,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "igraph";
--  version = "0.10.17";
-+  version = "1.0.0";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libleidenalg";
+-  version = "0.11.1";
++  version = "0.12.0";
  
    src = fetchFromGitHub {
-     owner = "igraph";
-     repo = "igraph";
--    rev = finalAttrs.version;
--    hash = "sha256-NzLn2GXpMgwE8fY1vp5SU0Y7EfyVpQfphGdqU6sQGW4=";
+     owner = "vtraag";
+     repo = "libleidenalg";
+-    tag = version;
+-    hash = "sha256-hEES/OHvgN0yRDp5ZBZTCQfWr1j7s8NqE+Sp9WMHEEY=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-SwcihzISSmeVhpMrysOhWrUzVVuB4ZBVEjC0vHJwrdw=";
++    hash = "sha256-ptfX31/1cUHLluc+Y+g28s4BEoGC0LqC9HH0cpkJRJQ=";
    };
  
-   postPatch = ''
-@@ -107,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = with lib; {
-     description = "C library for complex network analysis and graph theory";
-     homepage = "https://igraph.org/";
--    changelog = "https://github.com/igraph/igraph/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/igraph/igraph/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = licenses.gpl2Plus;
-     platforms = platforms.all;
-     maintainers = with maintainers; [
+   nativeBuildInputs = [
+@@ -26,11 +26,11 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/vtraag/libleidenalg/blob/${version}/CHANGELOG";
++    changelog = "https://github.com/vtraag/libleidenalg/blob/${finalAttrs.src.tag}/CHANGELOG";
+     description = "C++ library of Leiden algorithm";
+     homepage = "https://github.com/vtraag/libleidenalg";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ dotlambda ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
