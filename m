@@ -1,17 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_session-desktop_1.15.2_=E2=86=92_1.16.10?=
-Date: Tue, 23 Sep 2025 07:03:53 +0000
-Message-ID: <445153.c3322687217@nixpkgs.nixlore.dev>
-In-Reply-To: <445153@nixpkgs.nixlore.dev>
-References: <445153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
+Date: Tue, 23 Sep 2025 07:04:22 +0000
+Message-ID: <445407.rc2371365530@nixpkgs.nixlore.dev>
+In-Reply-To: <445407.rc2371359102@nixpkgs.nixlore.dev>
+References: <445407@nixpkgs.nixlore.dev> <445407.rc2371359102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445153#issuecomment-3322687217
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#discussion_r2371365530
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to make it build from source, but it has become more difficult than I expected. If I cannot make it work by today, I will open a draft PR.
+> diff --git a/pkgs/by-name/ka/kanata/package.nix b/pkgs/by-name/ka/kanata/package.nix
+> @@ -47,6 +49,17 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +      karabiner-dk.override ({
+> +        driver-version = builtins.readFile "${
+> +          runCommand "darwin-driver-version" { } ''
+> +            DRIVER_FOLDER="$(find "${finalAttrs.cargoDeps}" -type d -name "karabiner-driverkit-*" )"
+> +            cat "$DRIVER_FOLDER/c_src/Karabiner-DriverKit-VirtualHIDDevice/version.json" | ${lib.getExe jq} --raw-output .package_version | tr -d '\n' > $out
+> +          ''
+> +
+> +        }";
 
-~~There is a very serious problem of version tagging in the upstream right now. Apparently session-desktop 1.16.10 depends on libsession-util-nodejs 0.5.6, **but the GitHub release assets of 0.5.6 does not match the source code tagged v0.5.6**. This makes me have to build based on some unstable commits, which makes an update script almost impossible for now.~~ Nevermind, it actually depends on libsession-util-nodejs 0.5.5.
+how do we work around this then?
