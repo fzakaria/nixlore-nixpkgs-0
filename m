@@ -1,19 +1,15 @@
 From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: fix wrapper
-Date: Tue, 23 Sep 2025 01:50:44 +0000
-Message-ID: <445277.r3255786491@nixpkgs.nixlore.dev>
-In-Reply-To: <445277@nixpkgs.nixlore.dev>
-References: <445277@nixpkgs.nixlore.dev>
+Subject: Re: nvidia: System no longer boots after update, missing kernel modules
+Date: Tue, 23 Sep 2025 01:52:24 +0000
+Message-ID: <445092.c3322095697@nixpkgs.nixlore.dev>
+In-Reply-To: <445092@nixpkgs.nixlore.dev>
+References: <445092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445277#pullrequestreview-3255786491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445092#issuecomment-3322095697
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Good catch, LGTM.
-
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+Could you provide a reproducer? Either your own configuration, or an alternate minimal configuration. We'd need to see what your configuration is like to know how to reproduce the issue.
