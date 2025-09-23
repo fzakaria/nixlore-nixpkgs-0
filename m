@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/99] xed: 2025.03.02 -> 2025.06.08
-Date: Tue, 23 Sep 2025 10:22:31 +0000
-Message-ID: <445493.patch.ad033c03c2b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/99] python3Packages.pyfiglet: 1.0.3 -> 1.0.4
+Date: Tue, 23 Sep 2025 10:22:32 +0000
+Message-ID: <445493.patch.aec849f6c667@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/ad033c03c2b9105f0cd0227bafbc1c3d7583207e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/aec849f6c6678ec7b977aca2772701de9f6737af
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xe/xed/package.nix | 4 ++--
+ pkgs/development/python-modules/pyfiglet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xe/xed/package.nix b/pkgs/by-name/xe/xed/package.nix
-index 33c20973596e..a6a46769f879 100644
---- a/pkgs/by-name/xe/xed/package.nix
-+++ b/pkgs/by-name/xe/xed/package.nix
-@@ -34,13 +34,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xed";
--  version = "2025.03.02";
-+  version = "2025.06.08";
+diff --git a/pkgs/development/python-modules/pyfiglet/default.nix b/pkgs/development/python-modules/pyfiglet/default.nix
+index 388628925c34..02dcc63c901d 100644
+--- a/pkgs/development/python-modules/pyfiglet/default.nix
++++ b/pkgs/development/python-modules/pyfiglet/default.nix
+@@ -5,13 +5,13 @@
+ }:
  
-   src = fetchFromGitHub {
-     owner = "intelxed";
-     repo = "xed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-shQYgbUC06+x+3TNdOJA6y6Wea/8lqexkgBWk3AOOMA=";
-+    hash = "sha256-FXVWCq7ykuSsVx8iB7WkFD7DDq6o/4bgsS0YJQWE+XM=";
+ buildPythonPackage rec {
+-  version = "1.0.3";
++  version = "1.0.4";
+   format = "setuptools";
+   pname = "pyfiglet";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-utO1XS7Msw1Gk8z9lFc8KjR33XX4ag5UZc6lG9v+KHU=";
++    hash = "sha256-25yZQO0b8wSN7/U07VL/La+7ws12ELF7teyh321CeO8=";
    };
  
-   postPatch = ''
+   doCheck = false;
