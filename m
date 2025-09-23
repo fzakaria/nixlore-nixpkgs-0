@@ -1,33 +1,34 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espanso: remove self from maintainers list
-Date: Tue, 23 Sep 2025 19:33:34 +0000
-Message-ID: <445626.patch.fb0d18407e83@nixpkgs.nixlore.dev>
-In-Reply-To: <445626@nixpkgs.nixlore.dev>
-References: <445626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.wakatime.vscode-wakatime: adopt
+Date: Tue, 23 Sep 2025 19:34:33 +0000
+Message-ID: <445624.c3325292414@nixpkgs.nixlore.dev>
+In-Reply-To: <445624@nixpkgs.nixlore.dev>
+References: <445624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445626/commits/fb0d18407e8332744e4a682763ba34f8da9ae993
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445624#issuecomment-3325292414
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use it and do not have the energy to fix bugs in the program
+Hello Gabriel, Yohann,
 
-(cherry picked from commit e7f6c1c150be406bf5dab61472d88fc179f16755)
----
- pkgs/by-name/es/espanso/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+I took the liberty to disable the auto-merge because I was writing a comment when you pressed the button.
 
-diff --git a/pkgs/by-name/es/espanso/package.nix b/pkgs/by-name/es/espanso/package.nix
-index a74345c38be3..bf1a55c21f21 100644
---- a/pkgs/by-name/es/espanso/package.nix
-+++ b/pkgs/by-name/es/espanso/package.nix
-@@ -138,7 +138,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [
-       kimat
--      pyrox0
-       n8henrie
-     ];
-     platforms = platforms.unix;
+So first of all, thank you for your request and your interest in Nix!
+
+Could you please provide some context or motivation behind your request to be added to the maintainer list? Understanding how this aligns with your intentions or contributions to the project would be helpful.
+
+In my opinion, it might be more effective to create a PR that demonstrates why being included in the maintainer list is relevant. For instance:
+
+- Are you planning to contribute to NixOS/nixpkgs?
+- Do you intend to adopt and maintain specific packages?
+
+**If your goal is to adopt/maintain packages, there's no need for a separate PR for this request. Instead, you can include a commit in a PR where it is clear which packages you would like to maintain.**
+
+This is not about discouraging new contributors, on the contrary! **We value new maintainers**, and some contextual information will help us streamline the process and support your contributions effectively.
+
+Since this request lacks sufficient context, I will close the PR for now. However, please feel free to open a new PR with more details or reach out if you need any guidance.
+
+Thank you!
