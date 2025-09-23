@@ -1,52 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.fastcore: 1.8.8 -> 1.8.11
-Date: Tue, 23 Sep 2025 07:47:48 +0000
-Message-ID: <445427.c3322811713@nixpkgs.nixlore.dev>
-In-Reply-To: <445427@nixpkgs.nixlore.dev>
-References: <445427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
+Date: Tue, 23 Sep 2025 07:47:53 +0000
+Message-ID: <445407.rc2371469527@nixpkgs.nixlore.dev>
+In-Reply-To: <445407.rc2371236275@nixpkgs.nixlore.dev>
+References: <445407@nixpkgs.nixlore.dev> <445407.rc2371236275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445427#issuecomment-3322811713
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#discussion_r2371469527
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ka/karabiner-dk/package.nix b/pkgs/by-name/ka/karabiner-dk/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "karabiner-dk";
+> +  version = if driver-version != null then driver-version else "6.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pqrs-org";
+> +    repo = "Karabiner-DriverKit-VirtualHIDDevice";
+> +    tag = "v6.2.0";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445427`
-Commit: `c626f5fa170f36b6a195504fc8b4635b28c1e9c7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- ghdorker
-- ghdorker.dist
-- python312Packages.execnb
-- python312Packages.execnb.dist
-- python312Packages.fastai
-- python312Packages.fastai.dist
-- python312Packages.fastcore
-- python312Packages.fastcore.dist
-- python312Packages.fastdownload
-- python312Packages.fastdownload.dist
-- python312Packages.ghapi
-- python312Packages.ghapi.dist
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
-- python313Packages.execnb
-- python313Packages.execnb.dist
-- python313Packages.fastai
-- python313Packages.fastai.dist
-- python313Packages.fastcore
-- python313Packages.fastcore.dist
-- python313Packages.fastdownload
-- python313Packages.fastdownload.dist
-- python313Packages.ghapi
-- python313Packages.ghapi.dist
-- python313Packages.nbdev
-- python313Packages.nbdev.dist
+i've fixed the updateScript and tested it
