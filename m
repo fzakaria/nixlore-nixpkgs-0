@@ -1,39 +1,49 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/99] python3Packages.injector: 0.21.0 -> 0.22.0
-Date: Tue, 23 Sep 2025 10:22:18 +0000
-Message-ID: <445493.patch.ae4a1d803948@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/99] python3Packages.widlparser: 1.1.5 -> 1.4.0
+Date: Tue, 23 Sep 2025 10:22:19 +0000
+Message-ID: <445493.patch.f40fb3c20c18@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/ae4a1d803948dcd68784ba3607846a8019b29e70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/f40fb3c20c18fa348a84ec0ea94a37986277b2b6
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/injector/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/widlparser/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/injector/default.nix b/pkgs/development/python-modules/injector/default.nix
-index 499c40918bad..f696c4e77a7f 100644
---- a/pkgs/development/python-modules/injector/default.nix
-+++ b/pkgs/development/python-modules/injector/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/widlparser/default.nix b/pkgs/development/python-modules/widlparser/default.nix
+index 9b961c89a9a9..4ac8b869b443 100644
+--- a/pkgs/development/python-modules/widlparser/default.nix
++++ b/pkgs/development/python-modules/widlparser/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "injector";
--  version = "0.21.0";
-+  version = "0.22.0";
-   format = "setuptools";
+   pname = "widlparser";
+-  version = "1.1.5";
++  version = "1.4.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "python-injector";
-     repo = "injector";
-     tag = version;
--    hash = "sha256-5O4vJSXfYNTrUzmv5XuT9pSUndNSvTZTxfVwiAd+0ck=";
-+    hash = "sha256-FRO/stQDTa4W1f6mLPDCJslYFfIvgS0EgoEhuh0rxwA=";
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "plinss";
+     repo = "widlparser";
+     rev = "v${version}";
+-    hash = "sha256-G5N29K0/ByfKwP1XfxZH9u/5x361JD/8qAD6eZaySnU=";
++    hash = "sha256-vYDldZH49GfNRjKh3x0DX05jYFOLQtA//7bw+B16O1M=";
    };
  
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.9") [ typing-extensions ];
+   build-system = [
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "widlparser" ];
+ 
+-  # https://github.com/plinss/widlparser/blob/v1.1.5/.github/workflows/test.yml
++  # https://github.com/plinss/widlparser/blob/v1.4.0/.github/workflows/test.yml
+   checkPhase = ''
+     runHook preCheck
+ 
