@@ -1,41 +1,20 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyssh: 20250201 -> 20250501
-Date: Tue, 23 Sep 2025 06:57:00 +0000
-Message-ID: <445422.patch.4504fa01a285@nixpkgs.nixlore.dev>
-In-Reply-To: <445422@nixpkgs.nixlore.dev>
-References: <445422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] jdk17: 17.0.15+6 -> 17.0.16+8
+Date: Tue, 23 Sep 2025 07:00:43 +0000
+Message-ID: <445423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445422/commits/4504fa01a28534bcc318fb749ced53ea2120a51d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445423
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/janmojzis/tinyssh/compare/20250201...20250501
+Bot-based backport to `release-25.05`, triggered by a label in #429349.
 
-Changelog: https://github.com/janmojzis/tinyssh/releases/tag/20250501
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/ti/tinyssh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ti/tinyssh/package.nix b/pkgs/by-name/ti/tinyssh/package.nix
-index 1599baf96d33..254afaa63513 100644
---- a/pkgs/by-name/ti/tinyssh/package.nix
-+++ b/pkgs/by-name/ti/tinyssh/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tinyssh";
--  version = "20250201";
-+  version = "20250501";
- 
-   src = fetchFromGitHub {
-     owner = "janmojzis";
-     repo = "tinyssh";
-     tag = finalAttrs.version;
--    hash = "sha256-HX531QjRrDG4dshqzR03naZptUYnoZLEdv/CGpKOaD0=";
-+    hash = "sha256-72UHCJ8XaJ2lwXAOnLlhDUQOEElFkyCVswgFtYEuxPA=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
+GitHub: https://github.com/NixOS/nixpkgs/pull/445423
+base-commit: d1d883129b193f0b495d75c148c2c3a7d95789a0
