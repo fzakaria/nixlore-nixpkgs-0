@@ -1,15 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amnezia-vpn-4.8.10.0: fails connection to AmneziaWG server
-Date: Tue, 23 Sep 2025 09:21:32 +0000
-Message-ID: <445442.closed.1758619292@nixpkgs.nixlore.dev>
-In-Reply-To: <445442@nixpkgs.nixlore.dev>
-References: <445442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitizen: Fix hash to match mutated source
+Date: Tue, 23 Sep 2025 09:23:08 +0000
+Message-ID: <445443.c3323116437@nixpkgs.nixlore.dev>
+In-Reply-To: <445443@nixpkgs.nixlore.dev>
+References: <445443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445442
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445443#issuecomment-3323116437
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Might have been force pushed to fix https://github.com/commitizen-tools/commitizen/issues/1602.
