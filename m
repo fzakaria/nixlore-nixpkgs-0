@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 3.15.1 -> 3.15.2
-Date: Tue, 23 Sep 2025 20:00:05 +0000
-Message-ID: <445314.merged.1758657605@nixpkgs.nixlore.dev>
-In-Reply-To: <445314@nixpkgs.nixlore.dev>
-References: <445314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acquire: 3.19 -> 3.20
+Date: Tue, 23 Sep 2025 20:00:07 +0000
+Message-ID: <445304.r3259414747@nixpkgs.nixlore.dev>
+In-Reply-To: <445304@nixpkgs.nixlore.dev>
+References: <445304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445304#pullrequestreview-3259414747
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcc332b04c6b7f4ef7ae723c4df535ea6008c024.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
