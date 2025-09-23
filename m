@@ -1,61 +1,61 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Build Failures with CMake 4
-Date: Tue, 23 Sep 2025 08:03:59 +0000
-Message-ID: <445447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tor: respect services.tor.settings.SOCKSPort even if client.enable = false (#445350)
+Date: Tue, 23 Sep 2025 08:06:03 +0000
+Message-ID: <445448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445448
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# What broke?
+> …ble = false
 
-- https://github.com/NixOS/nixpkgs/pull/394444
+Fixes #445350
 
-@biodranik and @emilazy did an amazing job updating our cmake. This update was long overdue, and it finally happened. But as is common with these updates on build systems, a lot of dependents broke. This tracking issue is intended to track current failures as well as ongoing fix PRs.
+Previously, the Tor module forcibly set SOCKSPort to [0] when services.tor.client.enable = false, ignoring user-defined settings.
 
-# How to find broken packages
+This commit replaces mkForce with mkDefault, preserving defaults but allowing users to configure SOCKSPort manually.
 
-I plan to grep through hydra logs. In the meantime, you can look at the current [staging-next](https://github.com/NixOS/nixpkgs/pull/444862) on https://malob.github.io/nix-review-tools-reports/ and find fails with `Compatibility with CMake < 3.5 has been removed from CMake.` (e.g. [`gl2ps`](https://hydra.nixos.org/build/307936072/nixlog/1), [`tlsh`](https://hydra.nixos.org/build/308142117/nixlog/24)). If anyone else already has a a tool to search through hydra logs for a specific string, help here would be appreciated.
+## Things done
 
-# How to fix broken packages
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-`CMakeLists.txt` should contain a minimum version definition:
-```
-cmake_minimum_required(VERSION 3.10)
-```
-Versions older than <3.5 are unsupported by cmake 4. Versions between 3.5<=version<3.10 are deprecated and will lose support in a bit. The goal is to bump cmake compat version to at least 3.10+ so we won't have the same issues in half a year again.
-If you are authoring patches, prefer bumping straight to 3.10.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-1) Check for updates. Upstream might already have published a version with the cmake version increased to 3.10+. In this case, just open a regular update pull request.
-2) Check for upstream commits. They may have added the cmake bump but not made a release. In this case, either update to an `-unstable` version, or `fetchpatch` the commit. Don't forget to add `?full_index=1` to github patch fetching. In case where upstream adjusted their github actions files, it may make sense to use `fetchpatch2 { url = ...; hash = ...; includes = [ "CMakeLists.txt" ];}` to avoid merge conflicts with ci files (such as gh actions, see e.g. https://github.com/NixOS/nixpkgs/pull/445295/files)
-3) Check upstream PRs. If these are not yet merged, download the patch and vendor it within nixpkgs. Add a comment where you got the patch from.
-4) If upstream is generally responsive and active, write a patch and open a PR upstream. Then go back to option 3.
-5) Check other package repositories. Gentoo already did the cmake 4 update before we did. They have a lot of cmake 4 compat patches which we can fetch instead of authoring them.
-6) Write your own patch (or `substituteInPlace`) within nixpkgs
-7) (Only if there is multiple package variants): If cmake 4 compat exists with some variants and not others, overriding by cmake flag may make sense, e.g.: https://github.com/NixOS/nixpkgs/blob/589e4d09200c1629ce69630818c75cb1b7c0bb91/pkgs/servers/sql/mariadb/default.nix#L313-L316 (though 3.10 would be preferable over 3.5)
-
-# Failures / Fixes
-
-- [x] avy #501689
-- [x] cmtk #488619 #506861
-- [x] eiskaltdcpp #471534
-- [x] emiluaPlugins.tdlib #502863
-- [x] gossip #522283
-- [x] keyleds #502864
-- [x] libdynd #502867
-- [x] multivnc #506445
-- [x] netifd #501833
-- [x] odyssey #502873
-- [x] pidginPackages.purple-lurch #502876
-- [x] pvsneslib #502877
-- [x] retrofe #502880
-- [x] retroshare #507625
-- [x] rx #506864
-- [x] soapysdr-sdrplay #446040
-- [x] zdoom #506420
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/445447
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445448
+base-commit: 1993fa4031a1e333745c85a29f2bf6dd6697efe8
