@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 33.2.9 -> 33.3.0
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-multi-modal-llms-openai: 0.6.0 -> 0.6.1
 Date: Tue, 23 Sep 2025 19:36:00 +0000
-Message-ID: <442651.merged.1758656160@nixpkgs.nixlore.dev>
-In-Reply-To: <442651@nixpkgs.nixlore.dev>
-References: <442651@nixpkgs.nixlore.dev>
+Message-ID: <442655.merged.1758656160@nixpkgs.nixlore.dev>
+In-Reply-To: <442655@nixpkgs.nixlore.dev>
+References: <442655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442655
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f364979d7a49bb0e91543fd4054a43745c1938d1.
+Merged into master as fd5e990680a236c29c7f78d8dff5b33cf4d2d3f2.
