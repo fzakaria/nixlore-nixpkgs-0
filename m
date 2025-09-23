@@ -1,109 +1,48 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] flclash: refactor
-Date: Tue, 23 Sep 2025 08:31:03 +0000
-Message-ID: <445455.patch.b3836bf54c9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] flclash: 0.8.88 -> 0.8.90
+Date: Tue, 23 Sep 2025 08:31:04 +0000
+Message-ID: <445455.patch.f0b3f5c365e3@nixpkgs.nixlore.dev>
 In-Reply-To: <445455@nixpkgs.nixlore.dev>
 References: <445455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445455/commits/b3836bf54c9c75708110f39e3762346fc0eb2d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445455/commits/f0b3f5c365e36f1b93bffb42d592a5d491128a36
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flclash/package.nix | 20 +++++++++-----------
- pkgs/by-name/fl/flclash/update.sh   | 12 ++++++------
- 2 files changed, 15 insertions(+), 17 deletions(-)
+ pkgs/by-name/fl/flclash/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
-index 32ba400d8a09..84add28784b9 100644
+index 84add28784b9..dfe911fd2de5 100644
 --- a/pkgs/by-name/fl/flclash/package.nix
 +++ b/pkgs/by-name/fl/flclash/package.nix
-@@ -28,16 +28,16 @@ let
-         GIT_CONFIG_VALUE_0 = "git@github.com:";
-       });
+@@ -12,14 +12,14 @@
  
--  metaCommon = {
--    description = "Multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free";
-+  meta = {
-+    description = "Proxy client based on ClashMeta, simple and easy to use";
-     homepage = "https://github.com/chen08209/FlClash";
-     license = with lib.licenses; [ gpl3Plus ];
-     maintainers = [ ];
-   };
+ let
+   pname = "flclash";
+-  version = "0.8.88";
++  version = "0.8.90";
  
--  libclash = buildGoModule {
--    inherit version src;
--    pname = "libclash";
-+  core = buildGoModule {
-+    pname = "core";
-+    inherit version src meta;
+   src =
+     (fetchFromGitHub {
+       owner = "chen08209";
+       repo = "FlClash";
+       tag = "v${version}";
+-      hash = "sha256-yhIaYIlAyc2+oHkMRA9ybBQ+14URBY2kUp9wqTgFrwI=";
++      hash = "sha256-wEgWjzdP7HeWgDacaP9fYNczG9BrTN790AQ5aj9scwM=";
+       fetchSubmodules = true;
+     }).overrideAttrs
+       (_: {
+@@ -41,7 +41,7 @@ let
  
      modRoot = "core";
  
-@@ -53,8 +53,6 @@ let
+-    vendorHash = "sha256-ekNuZ3Uv6TDfyZ4hVvXA3Wft4fetaXzddKIpis4ER1g=";
++    vendorHash = "sha256-5oYJMcyKh8CpMLOLch5/svwa148hY4rnSR5inTRNK4M=";
  
-       runHook postBuild
-     '';
--
--    meta = metaCommon;
-   };
- in
- flutter335.buildFlutterApplication {
-@@ -98,19 +96,19 @@ flutter335.buildFlutterApplication {
+     env.CGO_ENABLED = 0;
  
-   preBuild = ''
-     mkdir -p libclash/linux
--    cp ${libclash}/bin/FlClashCore libclash/linux/FlClashCore
-+    cp ${core}/bin/FlClashCore libclash/linux/FlClashCore
-   '';
- 
-   postInstall = ''
--    install -Dm644 assets/images/icon.png $out/share/pixmaps/flclash.png
-+    install -D --mode=0644 assets/images/icon.png $out/share/pixmaps/flclash.png
-   '';
- 
-   passthru = {
--    inherit libclash;
-+    inherit core;
-     updateScript = ./update.sh;
-   };
- 
--  meta = metaCommon // {
-+  meta = meta // {
-     mainProgram = "FlClash";
-     platforms = lib.platforms.linux;
-   };
-diff --git a/pkgs/by-name/fl/flclash/update.sh b/pkgs/by-name/fl/flclash/update.sh
-index b2fea37f8187..37627d5043b6 100755
---- a/pkgs/by-name/fl/flclash/update.sh
-+++ b/pkgs/by-name/fl/flclash/update.sh
-@@ -1,20 +1,20 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -I nixpkgs=./. -i bash -p curl gnused jq yq nix bash coreutils nix-update
-+#!nix-shell -i bash -p curl gnused jq yq-go nix bash nix-update
- 
- set -eou pipefail
- 
--ROOT="$(dirname "$(readlink -f "$0")")"
-+PACKAGE_DIR=$(realpath "$(dirname "$0")")
- 
--latestTag=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/chen08209/FlClash/releases/latest | jq --raw-output .tag_name)
-+latestTag=$(curl --fail --location --silent ${GITHUB_TOKEN:+--user ":$GITHUB_TOKEN"} https://api.github.com/repos/chen08209/FlClash/releases/latest | jq --raw-output .tag_name)
- latestVersion=$(echo "$latestTag" | sed 's/^v//')
- 
--currentVersion=$(nix-instantiate --eval -E "with import ./. {}; flclash.version or (lib.getVersion flclash)" | tr -d '"')
-+currentVersion=$(nix eval --file . --raw flclash.version)
- 
- if [[ "$currentVersion" == "$latestVersion" ]]; then
-     echo "package is up-to-date: $currentVersion"
-     exit 0
- fi
- 
--nix-update --subpackage libclash flclash
-+nix-update --subpackage core --use-github-releases flclash
- 
--curl https://raw.githubusercontent.com/chen08209/FlClash/${latestTag}/pubspec.lock | yq . >$ROOT/pubspec.lock.json
-+curl --fail --location --silent https://raw.githubusercontent.com/chen08209/FlClash/${latestTag}/pubspec.lock | yq eval --output-format=json --prettyPrint >$PACKAGE_DIR/pubspec.lock.json
