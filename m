@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: add baseline release
-Date: Tue, 23 Sep 2025 14:57:19 +0000
-Message-ID: <441599.rc2372616012@nixpkgs.nixlore.dev>
-In-Reply-To: <441599.patch.c5a44f568b26@nixpkgs.nixlore.dev>
-References: <441599@nixpkgs.nixlore.dev> <441599.patch.c5a44f568b26@nixpkgs.nixlore.dev>
+Date: Tue, 23 Sep 2025 16:42:53 +0000
+Message-ID: <441599.rc2372908059@nixpkgs.nixlore.dev>
+In-Reply-To: <441599.rc2372616012@nixpkgs.nixlore.dev>
+References: <441599@nixpkgs.nixlore.dev> <441599.rc2372616012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441599#discussion_r2372616012
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441599#discussion_r2372908059
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  bunBaseline = pkgs.bun.passthru.baseline;
 
-```suggestion
-  bun-baseline = pkgs.bun.passthru.baseline;
-```
-
-closer matches other alternative packages e.g. `cameractrls` below with `cameractrls-gtk4` `cameractrls-gtk3`
+Good catch, I agree with this also.
