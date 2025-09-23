@@ -1,36 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/99] spring-boot-cli: 3.5.4 -> 3.5.5
-Date: Tue, 23 Sep 2025 10:23:03 +0000
-Message-ID: <445493.patch.f3f490d88c1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/99] python3Packages.pydsdl: 1.22.0 -> 1.22.2
+Date: Tue, 23 Sep 2025 10:23:04 +0000
+Message-ID: <445493.patch.065ca8337fac@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/f3f490d88c1fef7233621564fbabeab326aab3d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/065ca8337fac73133de8af5e58122a936340eb7b
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spring-boot-cli/package.nix | 4 ++--
+ pkgs/development/python-modules/pydsdl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spring-boot-cli/package.nix b/pkgs/by-name/sp/spring-boot-cli/package.nix
-index e4f53271ba4c..94d7de3c4d0d 100644
---- a/pkgs/by-name/sp/spring-boot-cli/package.nix
-+++ b/pkgs/by-name/sp/spring-boot-cli/package.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/pydsdl/default.nix b/pkgs/development/python-modules/pydsdl/default.nix
+index 6e12ee548ea1..3c44802e1cf8 100644
+--- a/pkgs/development/python-modules/pydsdl/default.nix
++++ b/pkgs/development/python-modules/pydsdl/default.nix
+@@ -8,14 +8,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spring-boot-cli";
--  version = "3.5.4";
-+  version = "3.5.5";
+ buildPythonPackage rec {
+   pname = "pydsdl";
+-  version = "1.22.0";
++  version = "1.22.2";
+   pyproject = true;
  
-   src = fetchzip {
-     url = "mirror://maven/org/springframework/boot/spring-boot-cli/${finalAttrs.version}/spring-boot-cli-${finalAttrs.version}-bin.zip";
--    hash = "sha256-8/jp1TTLROs4f+tdBDF0NBP851lXqyxB4sDozi+YExs=";
-+    hash = "sha256-yjPVSd/xRvgyT9iZSWzZL2ecTuxiKpZZ0z0Ti8SvAmw=";
+   src = fetchFromGitHub {
+     owner = "OpenCyphal";
+     repo = "pydsdl";
+     tag = version;
+-    hash = "sha256-Q6Zt7qiFZvTK2pF4nWfHbjwQHZffzKOad6X/HQ94EUo=";
++    hash = "sha256-JQE7e735arclu7avLu0Nf/ecULd0wuPmxyO3DtDsxLs=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ setuptools ];
