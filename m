@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-09-11 -> 0-unstable-2025-09-17
-Date: Tue, 23 Sep 2025 00:38:22 +0000
-Message-ID: <445355.merged.1758587902@nixpkgs.nixlore.dev>
-In-Reply-To: <445355@nixpkgs.nixlore.dev>
-References: <445355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: Enable full LTO for release profile
+Date: Tue, 23 Sep 2025 00:38:56 +0000
+Message-ID: <445322.c3322001923@nixpkgs.nixlore.dev>
+In-Reply-To: <445322@nixpkgs.nixlore.dev>
+References: <445322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445355
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445322#issuecomment-3322001923
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c91f8f765371a33d8a9df8e9ad777b7f2c2e2db8.
+@ofborg test switchTest
