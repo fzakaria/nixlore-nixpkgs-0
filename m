@@ -1,55 +1,48 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] vscode/extensions/update_installed_exts.sh: log on download failure instead of early exit
-Date: Tue, 23 Sep 2025 09:15:41 +0000
-Message-ID: <445468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vscode/extensions/update_installed_exts.sh: log on download failure instead of early exit
+Date: Tue, 23 Sep 2025 09:15:42 +0000
+Message-ID: <445468.patch.de96bb264310@nixpkgs.nixlore.dev>
+In-Reply-To: <445468@nixpkgs.nixlore.dev>
+References: <445468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445468/commits/de96bb264310e26332a6336e4ccbc5a516fa1e0c
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the script not fail if you have local extensions that aren’t on the marketplace.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../vscode/extensions/update_installed_exts.sh       | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445468
-base-commit: 24810e2ac2b694f07d06c491a7810bab52f51bcb
+diff --git a/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh b/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
+index dd2e8ef24789..f45bc5c7f9b0 100755
+--- a/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
++++ b/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
+@@ -40,7 +40,15 @@ function get_vsixpkg() {
+     URL="https://$1.gallery.vsassets.io/_apis/public/gallery/publisher/$1/extension/$2/latest/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage"
+ 
+     # Quietly but delicately curl down the file, blowing up at the first sign of trouble.
+-    curl --silent --show-error --retry 3 --fail -X GET -o "$EXTTMP/$N.zip" "$URL"
++    curl --silent --show-error --retry 3 --fail -X GET -o "$EXTTMP/$N.zip" "$URL" || {
++        if (($? > 128))
++        then exit $?
++        fi
++        cat >&2 <<EOF
++unable to download $N
++EOF
++        return
++    }
+     # Unpack the file we need to stdout then pull out the version
+     VER=$(jq -r '.version' <(unzip -qc "$EXTTMP/$N.zip" "extension/package.json"))
+     # Calculate the hash
+@@ -73,7 +81,7 @@ if [ -z "$CODE" ]; then
+ fi
+ 
+ # Try to be a good citizen and clean up after ourselves if we're killed.
+-trap clean_up SIGINT
++trap clean_up EXIT
+ 
+ # Begin the printing of the nix expression that will house the list of extensions.
+ printf '{ extensions = [\n'
