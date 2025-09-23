@@ -1,8 +1,8 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vscode-extensions.wakatime.vscode-wakatime: adopt
-Date: Tue, 23 Sep 2025 20:01:09 +0000
-Message-ID: <445624.closed.1758657669@nixpkgs.nixlore.dev>
+Date: Tue, 23 Sep 2025 20:01:12 +0000
+Message-ID: <445624.reopened.1758657672@nixpkgs.nixlore.dev>
 In-Reply-To: <445624@nixpkgs.nixlore.dev>
 References: <445624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
