@@ -1,49 +1,40 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
-Date: Tue, 23 Sep 2025 11:29:04 +0000
-Message-ID: <444225.c3323599695@nixpkgs.nixlore.dev>
-In-Reply-To: <444225@nixpkgs.nixlore.dev>
-References: <444225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lely-core: init at 2.3.5
+Date: Tue, 23 Sep 2025 11:49:12 +0000
+Message-ID: <444393.rc2372045560@nixpkgs.nixlore.dev>
+In-Reply-To: <444393.patch.d2d20b91c809@nixpkgs.nixlore.dev>
+References: <444393@nixpkgs.nixlore.dev> <444393.patch.d2d20b91c809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#issuecomment-3323599695
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444393#discussion_r2372045560
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would suggest to cleanup a bit:
-```diff
-diff --git i/pkgs/by-name/du/duckdb/package.nix w/pkgs/by-name/du/duckdb/package.nix
-index 3cfd451a4681..8a5b6700476d 100644
---- i/pkgs/by-name/du/duckdb/package.nix
-+++ w/pkgs/by-name/du/duckdb/package.nix
-@@ -13,7 +13,6 @@
- }:
+> diff --git a/pkgs/by-name/le/lely-core/package.nix b/pkgs/by-name/le/lely-core/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  outputs = [
+> +    "out"
+> +    "dev"
+> +    "lib"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Lely core libraries";
 
- let
--  enableFeature = yes: if yes then "ON" else "OFF";
-   versions = lib.importJSON ./versions.json;
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -47,14 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals withOdbc [ unixODBC ];
+Nitpick: according to https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes we should not start (or end) `meta.description` with the package name, among other things. And more generally, should avoid including the package name in the description.
 
-   cmakeFlags = [
--    "-DDUCKDB_EXTENSION_CONFIGS=${finalAttrs.src}/.github/config/in_tree_extensions.cmake"
--    "-DBUILD_ODBC_DRIVER=${enableFeature withOdbc}"
--    "-DJDBC_DRIVER=${enableFeature withJdbc}"
--    "-DOVERRIDE_GIT_DESCRIBE=v${finalAttrs.version}-0-g${finalAttrs.rev}"
--  ]
--  ++ lib.optionals finalAttrs.doInstallCheck [
-+    (lib.cmakeFeature "DUCKDB_EXTENSION_CONFIGS" "${finalAttrs.src}/.github/config/in_tree_extensions.cmake")
-+    (lib.cmakeBool "BUILD_ODBC_DRIVER" withOdbc)
-+    (lib.cmakeBool "JDBC_DRIVER" withJdbc)
-+    (lib.cmakeFeature "OVERRIDE_GIT_DESCRIBE" "v${finalAttrs.version}-0-g${finalAttrs.rev}")
-     # development settings
--    "-DBUILD_UNITTESTS=ON"
-+    (lib.cmakeBool "BUILD_UNITTESTS" finalAttrs.doInstallCheck)
-   ];
+I guess here, the package name is actually "lely-core", so we can get away with a technicality, but to comply with the spirit of that guidance we should aim to describe what the library actually does.
 
-   doInstallCheck = true;
-```
+E.g. [CANOpen's FAQ](https://opensource.lely.com/canopen/faq/) says:
+
+> A high-quality, feature-rich, open-source implementation of the [CANopen](https://en.wikipedia.org/wiki/CANopen) protocol, including several tools to help develop and debug CANopen applications. The project is actively developed, with over 250 commits in 2019 and over 500 commits in the first three quarters of 2020.
+
+While the [lely-core repo](https://gitlab.com/lely_industries/lely-core) has a summary in its README:
+
+> The Lely core libraries are a collection of C and C++ libraries and tools,
+providing hih-performance I/O and sensor/actuator control for robotics and IoT
+applications. The libraries are cross-platform and have few dependencies. They
+can be even be used on bare-metal microcontrollers with as little as 32 kB RAM.
