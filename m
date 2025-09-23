@@ -1,48 +1,65 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] flclash: 0.8.88 -> 0.8.90
-Date: Tue, 23 Sep 2025 08:31:04 +0000
-Message-ID: <445455.patch.f0b3f5c365e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dart.hotkey_manager_linux: init
+Date: Tue, 23 Sep 2025 08:31:05 +0000
+Message-ID: <445455.patch.4349f1b9a90c@nixpkgs.nixlore.dev>
 In-Reply-To: <445455@nixpkgs.nixlore.dev>
 References: <445455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445455/commits/f0b3f5c365e36f1b93bffb42d592a5d491128a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445455/commits/4349f1b9a90c3f37f46f27494bec4f2988b24c6e
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flclash/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../dart/package-source-builders/default.nix  |  1 +
+ .../hotkey_manager_linux/default.nix          | 27 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/compilers/dart/package-source-builders/hotkey_manager_linux/default.nix
 
-diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
-index 84add28784b9..dfe911fd2de5 100644
---- a/pkgs/by-name/fl/flclash/package.nix
-+++ b/pkgs/by-name/fl/flclash/package.nix
-@@ -12,14 +12,14 @@
- 
- let
-   pname = "flclash";
--  version = "0.8.88";
-+  version = "0.8.90";
- 
-   src =
-     (fetchFromGitHub {
-       owner = "chen08209";
-       repo = "FlClash";
-       tag = "v${version}";
--      hash = "sha256-yhIaYIlAyc2+oHkMRA9ybBQ+14URBY2kUp9wqTgFrwI=";
-+      hash = "sha256-wEgWjzdP7HeWgDacaP9fYNczG9BrTN790AQ5aj9scwM=";
-       fetchSubmodules = true;
-     }).overrideAttrs
-       (_: {
-@@ -41,7 +41,7 @@ let
- 
-     modRoot = "core";
- 
--    vendorHash = "sha256-ekNuZ3Uv6TDfyZ4hVvXA3Wft4fetaXzddKIpis4ER1g=";
-+    vendorHash = "sha256-5oYJMcyKh8CpMLOLch5/svwa148hY4rnSR5inTRNK4M=";
- 
-     env.CGO_ENABLED = 0;
- 
+diff --git a/pkgs/development/compilers/dart/package-source-builders/default.nix b/pkgs/development/compilers/dart/package-source-builders/default.nix
+index c19832506b78..16e70b9ec0ba 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/default.nix
+@@ -7,6 +7,7 @@
+   flutter_vodozemac = callPackage ./flutter_vodozemac { };
+   flutter_volume_controller = callPackage ./flutter_volume_controller { };
+   handy_window = callPackage ./handy-window { };
++  hotkey_manager_linux = callPackage ./hotkey_manager_linux { };
+   matrix = callPackage ./matrix { };
+   media_kit_libs_linux = callPackage ./media_kit_libs_linux { };
+   olm = callPackage ./olm { };
+diff --git a/pkgs/development/compilers/dart/package-source-builders/hotkey_manager_linux/default.nix b/pkgs/development/compilers/dart/package-source-builders/hotkey_manager_linux/default.nix
+new file mode 100644
+index 000000000000..51b2d8d69847
+--- /dev/null
++++ b/pkgs/development/compilers/dart/package-source-builders/hotkey_manager_linux/default.nix
+@@ -0,0 +1,27 @@
++{
++  stdenv,
++}:
++
++{ version, src, ... }:
++
++stdenv.mkDerivation {
++  pname = "hotkey_manager_linux";
++  inherit version src;
++  inherit (src) passthru;
++
++  postPatch = ''
++    pushd ${src.passthru.packageRoot}
++    substituteInPlace linux/hotkey_manager_linux_plugin.cc \
++      --replace-fail "const char* identifier;" "const char* identifier = nullptr;" \
++      --replace-fail "const char* keystring;" "const char* keystring = nullptr;"
++    popd
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    cp --recursive . "$out"
++
++    runHook postInstall
++  '';
++}
