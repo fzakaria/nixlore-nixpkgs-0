@@ -1,15 +1,73 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rclone-ui_1.71_=E2=86=92_2.1.0?=
-Date: Tue, 23 Sep 2025 13:35:57 +0000
-Message-ID: <443495.closed.1758634557@nixpkgs.nixlore.dev>
-In-Reply-To: <443495@nixpkgs.nixlore.dev>
-References: <443495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.80 -> 0.81
+Date: Tue, 23 Sep 2025 17:51:20 +0000
+Message-ID: <443481.c3324996443@nixpkgs.nixlore.dev>
+In-Reply-To: <443481@nixpkgs.nixlore.dev>
+References: <443481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443495
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443481#issuecomment-3324996443
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443481`
+Commit: `de5a6242e8893fa6c4360e1657a9b2f7891cc3e7`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- python312Packages.arelle
+- python312Packages.arelle-headless
+- python312Packages.arelle-headless.dist
+- python312Packages.arelle-headless.doc
+- python312Packages.arelle.dist
+- python312Packages.arelle.doc
+
+  :white_check_mark: 12 packages built:
+
+- calcure
+- calcure.dist
+- home-assistant-component-tests.holiday
+- home-assistant-component-tests.workday
+- python312Packages.holidays
+- python312Packages.holidays.dist
+- python312Packages.prophet
+- python312Packages.prophet.dist
+- python313Packages.holidays
+- python313Packages.holidays.dist
+- python313Packages.prophet
+- python313Packages.prophet.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.arelle
+<pre>adding 'tests/unit_tests/arelle/conformance/test_csv_testcase_loader.py'
+adding 'tests/unit_tests/arelle/formula/test_fact_aspects_cache.py'
+adding 'tests/unit_tests/arelle/oim/test_load.py'
+adding 'tests/unit_tests/arelle/plugin/test_plugin_imports.py'
+adding 'tests/unit_tests/arelle/plugin/validate/ESEF/ESEF_Current/test_validate_css_url.py'
+adding 'tests/unit_tests/arelle/utils/validate/test_decorator.py'
+adding 'arelle_release-2.30.25.dist-info/METADATA'
+adding 'arelle_release-2.30.25.dist-info/WHEEL'
+adding 'arelle_release-2.30.25.dist-info/entry_points.txt'
+adding 'arelle_release-2.30.25.dist-info/top_level.txt'
+adding 'arelle_release-2.30.25.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built arelle_release-2.30.25-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for arelle_release-2.30.25-py3-none-any.whl
+  - lxml<6,>=4 not satisfied by version 6.0.0</pre>
