@@ -1,15 +1,17 @@
-From: "mochienya" <mochienya@users.noreply.github.com>
+From: "brightmeows" <brightmeows@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beammp-launcher: init at 2.7.0
-Date: Tue, 23 Sep 2025 05:02:54 +0000
-Message-ID: <439559.c3322421792@nixpkgs.nixlore.dev>
-In-Reply-To: <439559@nixpkgs.nixlore.dev>
-References: <439559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lampghost: init at 0.3.1
+Date: Tue, 23 Sep 2025 07:23:04 +0000
+Message-ID: <439591.c3322741897@nixpkgs.nixlore.dev>
+In-Reply-To: <439591@nixpkgs.nixlore.dev>
+References: <439591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439559#issuecomment-3322421792
-X-GitHub-Login: mochienya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439591#issuecomment-3322741897
+X-GitHub-Login: brightmeows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am willing to become a maintainer for this package, I wrote a nearly identical `package.nix` on my own before coming across this PR when googling SSL errors I got from the resulting build.
+I've tested from my `nur-packages` repo. This is fine with hyprland.
+Maybe the install method of `gsettings-desktop-schema`?
+I'll fix it later.
