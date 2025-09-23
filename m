@@ -1,21 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/config/lix: init
-Date: Tue, 23 Sep 2025 08:27:48 +0000
-Message-ID: <445223.c3322932445@nixpkgs.nixlore.dev>
-In-Reply-To: <445223@nixpkgs.nixlore.dev>
-References: <445223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overlayfs: ensure upperdir and workdir are only prefixed when set
+Date: Tue, 23 Sep 2025 08:28:07 +0000
+Message-ID: <445453.closed.1758616087@nixpkgs.nixlore.dev>
+In-Reply-To: <445453@nixpkgs.nixlore.dev>
+References: <445453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445223#issuecomment-3322932445
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445453
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With this approach we get to build those packages ourselves, right?
-
-As long as the overrides are identical then Hydra will still cache them when they're built as part of the Lix package set.
-
-> so they can serve as the backend for this NixOS overlay
-
-Agreed, would be nice to minimize the code duplication. It'd make future maintenance easier too.
+Closed without merging.
