@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilfs-utils: 2.2.11 -> 2.2.12
-Date: Tue, 23 Sep 2025 06:14:32 +0000
-Message-ID: <445259.c3322569910@nixpkgs.nixlore.dev>
-In-Reply-To: <445259@nixpkgs.nixlore.dev>
-References: <445259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
+Date: Tue, 23 Sep 2025 06:15:28 +0000
+Message-ID: <445407.rc2371267862@nixpkgs.nixlore.dev>
+In-Reply-To: <445407.rc2371236275@nixpkgs.nixlore.dev>
+References: <445407@nixpkgs.nixlore.dev> <445407.rc2371236275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445259#issuecomment-3322569910
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#discussion_r2371267862
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build lomiri.mediascanner2
+> diff --git a/pkgs/by-name/ka/karabiner-dk/package.nix b/pkgs/by-name/ka/karabiner-dk/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "karabiner-dk";
+> +  version = if driver-version != null then driver-version else "6.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pqrs-org";
+> +    repo = "Karabiner-DriverKit-VirtualHIDDevice";
+> +    tag = "v6.2.0";
+
+well we want update script to update it, but the repo actually contains all past versions
