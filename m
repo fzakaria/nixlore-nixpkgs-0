@@ -1,17 +1,15 @@
-From: "JesusValeraDev" <JesusValeraDev@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phel: 0.21.0 -> 0.22.2
-Date: Tue, 23 Sep 2025 14:54:53 +0000
-Message-ID: <445547.r3258420144@nixpkgs.nixlore.dev>
-In-Reply-To: <445547@nixpkgs.nixlore.dev>
-References: <445547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.12.13 -> 1.13.0
+Date: Tue, 23 Sep 2025 15:01:12 +0000
+Message-ID: <445383.merged.1758639672@nixpkgs.nixlore.dev>
+In-Reply-To: <445383@nixpkgs.nixlore.dev>
+References: <445383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445547#pullrequestreview-3258420144
-X-GitHub-Login: JesusValeraDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445383
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JesusValeraDev <JesusValeraDev@users.noreply.github.com>
+Merged into master as 545b70fb2f373872e31d27aaa523c7a4c13a6569.
