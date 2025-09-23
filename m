@@ -1,27 +1,30 @@
-From: "auscyber" <auscyber@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
-Date: Tue, 23 Sep 2025 06:15:28 +0000
-Message-ID: <445407.rc2371267862@nixpkgs.nixlore.dev>
-In-Reply-To: <445407.rc2371236275@nixpkgs.nixlore.dev>
-References: <445407@nixpkgs.nixlore.dev> <445407.rc2371236275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] witsy: init at 2.14.0
+Date: Tue, 23 Sep 2025 06:16:17 +0000
+Message-ID: <445258.rc2371269089@nixpkgs.nixlore.dev>
+In-Reply-To: <445258.patch.cafbb6ba8abe@nixpkgs.nixlore.dev>
+References: <445258@nixpkgs.nixlore.dev> <445258.patch.cafbb6ba8abe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#discussion_r2371267862
-X-GitHub-Login: auscyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445258#discussion_r2371269089
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/karabiner-dk/package.nix b/pkgs/by-name/ka/karabiner-dk/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/by-name/wi/witsy/package.nix b/pkgs/by-name/wi/witsy/package.nix
+> @@ -0,0 +1,123 @@
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "karabiner-dk";
-> +  version = if driver-version != null then driver-version else "6.2.0";
+> +  makeCacheWritable = true;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "pqrs-org";
-> +    repo = "Karabiner-DriverKit-VirtualHIDDevice";
-> +    tag = "v6.2.0";
+> +  npmFlags = [ "--ignore-scripts" ];
+> +
+> +  postPatch = ''
+> +    # Remove the problematic Git dependency @vue/test-utils which has install scripts requiring rollup
+> +    # This is a dev dependency used for testing and not needed for the build
+> +    ${jq}/bin/jq 'del(.devDependencies."@vue/test-utils")' package.json > package.json.tmp
 
-well we want update script to update it, but the repo actually contains all past versions
+```suggestion
+    ${lib.getExe jq} 'del(.devDependencies."@vue/test-utils")' package.json | ${lib.getExe' moreutils "sponge"} package.json
+```
+The same changes are made to other places
