@@ -1,83 +1,29 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_10: 10.17.0 -> 10.17.1
-Date: Tue, 23 Sep 2025 06:03:32 +0000
-Message-ID: <445323.c3322545515@nixpkgs.nixlore.dev>
-In-Reply-To: <445323@nixpkgs.nixlore.dev>
-References: <445323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warcit: init at unstable-2024-11-28
+Date: Tue, 23 Sep 2025 06:06:09 +0000
+Message-ID: <445398.rc2371252108@nixpkgs.nixlore.dev>
+In-Reply-To: <445398.patch.d7e5cf97c058@nixpkgs.nixlore.dev>
+References: <445398@nixpkgs.nixlore.dev> <445398.patch.d7e5cf97c058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445323#issuecomment-3322545515
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445398#discussion_r2371252108
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wa/warcit/package.nix b/pkgs/by-name/wa/warcit/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  lib,
+> +  python3,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "warcit";
+> +  version = "unstable-2024-11-28";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445323`
-Commit: `5e95027c1374a98ec5f18d63c22f5d5ac19f3432`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 57 packages built:
-
-- apache-answer
-- authelia
-- bash-language-server
-- bumpp
-- equibop
-- equicord
-- fedistar
-- folo
-- froide (python313Packages.froide)
-- froide-govplan
-- froide-govplan.dist
-- froide.dist (python313Packages.froide.dist)
-- gale
-- gitify
-- heroic
-- heroic-unwrapped
-- home-assistant-custom-lovelace-modules.custom-sidebar
-- homepage-dashboard
-- homer
-- immich
-- immich-cli
-- legcord
-- memos
-- moonlight
-- n8n
-- ni
-- openlist
-- paperless-ngx
-- paperless-ngx.dist
-- pnpm (pnpm_10)
-- pocket-id
-- podman-desktop
-- python312Packages.django-filingcabinet
-- python312Packages.django-filingcabinet.dist
-- python312Packages.froide
-- python312Packages.froide.dist
-- python313Packages.django-filingcabinet
-- python313Packages.django-filingcabinet.dist
-- renovate
-- sftool-gui
-- signal-desktop
-- splayer
-- teleport (teleport_17)
-- teleport.client (teleport_17.client)
-- teleport_16
-- teleport_16.client
-- teleport_18
-- teleport_18.client
-- typespec
-- umami
-- vencord
-- vencord-web-extension
-- vesktop
-- vue-language-server
-- webcord-vencord
-- youtube-music
-- zipline
+```suggestion
+  version = "0.4.0-unstable-2024-11-28";
+```
