@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.whitenoise: 6.9.0 -> 6.11.0
-Date: Tue, 23 Sep 2025 21:39:19 +0000
-Message-ID: <444966.merged.1758663559@nixpkgs.nixlore.dev>
-In-Reply-To: <444966@nixpkgs.nixlore.dev>
-References: <444966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: new workflow for kernel changes
+Date: Tue, 23 Sep 2025 22:37:19 +0000
+Message-ID: <444973.r3259795445@nixpkgs.nixlore.dev>
+In-Reply-To: <444973@nixpkgs.nixlore.dev>
+References: <444973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444966
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444973#pullrequestreview-3259795445
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2ec455a096a49b84239af33928c9a2972845c2b.
+Approved.
+
+Reviewed-by: kloenk <kloenk@users.noreply.github.com>
