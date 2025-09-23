@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
-Date: Tue, 23 Sep 2025 07:02:11 +0000
-Message-ID: <445407.r3256542921@nixpkgs.nixlore.dev>
-In-Reply-To: <445407@nixpkgs.nixlore.dev>
-References: <445407@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_session-desktop_1.15.2_=E2=86=92_1.16.10?=
+Date: Tue, 23 Sep 2025 07:03:53 +0000
+Message-ID: <445153.c3322687217@nixpkgs.nixlore.dev>
+In-Reply-To: <445153@nixpkgs.nixlore.dev>
+References: <445153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#pullrequestreview-3256542921
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445153#issuecomment-3322687217
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm trying to make it build from source, but it has become more difficult than I expected. If I cannot make it work by today, I will open a draft PR.
+
+~~There is a very serious problem of version tagging in the upstream right now. Apparently session-desktop 1.16.10 depends on libsession-util-nodejs 0.5.6, **but the GitHub release assets of 0.5.6 does not match the source code tagged v0.5.6**. This makes me have to build based on some unstable commits, which makes an update script almost impossible for now.~~ Nevermind, it actually depends on libsession-util-nodejs 0.5.5.
