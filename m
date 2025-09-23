@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.8.19 -> 0.8.20
-Date: Tue, 23 Sep 2025 07:13:45 +0000
-Message-ID: <445363.merged.1758611625@nixpkgs.nixlore.dev>
-In-Reply-To: <445363@nixpkgs.nixlore.dev>
-References: <445363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwmenu: init at 0.3.0
+Date: Tue, 23 Sep 2025 07:14:45 +0000
+Message-ID: <445414.c3322718828@nixpkgs.nixlore.dev>
+In-Reply-To: <445414@nixpkgs.nixlore.dev>
+References: <445414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445363
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445414#issuecomment-3322718828
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 624b60936c660dca99ef96232bdddd9556e30bbf.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445414`
+Commit: `766f0821a1844959e3a1e7b1de4ecac83f91cf51`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pwmenu
