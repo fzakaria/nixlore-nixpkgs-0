@@ -1,17 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsStatic.openssh ( libredirect is not available on static builds.)
-Date: Tue, 23 Sep 2025 18:57:54 +0000
-Message-ID: <445548.c3325189574@nixpkgs.nixlore.dev>
-In-Reply-To: <445548@nixpkgs.nixlore.dev>
-References: <445548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-auditable: 0.6.5 -> 0.7.1
+Date: Tue, 23 Sep 2025 18:59:21 +0000
+Message-ID: <445070.rc2373202237@nixpkgs.nixlore.dev>
+In-Reply-To: <445070.patch.b65c58337cc1@nixpkgs.nixlore.dev>
+References: <445070@nixpkgs.nixlore.dev> <445070.patch.b65c58337cc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445548#issuecomment-3325189574
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445070#discussion_r2373202237
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc also @numinit
+> diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
+> @@ -10,23 +10,25 @@
+> [...]
+> +      hash = "sha256-2dAlo+5rwzU2DxsbjBfri/lF6NFIvNeY7gx8we/5aQs=";
+>      };
+>  
+>      checkFlags = [
+>        # requires wasm32-unknown-unknown target
+>        "--skip=test_wasm"
+> +      "--skip=test_proc_macro"
+> +      "--skip=test_self_hosting"
 
-I'm pretty unaware of the static build infrastructure.
+Please add justification, like the previous disabled test.
