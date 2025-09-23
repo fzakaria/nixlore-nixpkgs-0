@@ -1,17 +1,36 @@
-From: "Erizur" <Erizur@users.noreply.github.com>
+From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckstation: revert removal and update to latest version
-Date: Tue, 23 Sep 2025 14:20:01 +0000
-Message-ID: <444821.r3258262302@nixpkgs.nixlore.dev>
-In-Reply-To: <444821@nixpkgs.nixlore.dev>
-References: <444821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2025.2.1 -> 2025.2.2
+Date: Tue, 23 Sep 2025 14:21:14 +0000
+Message-ID: <444615.c3324239943@nixpkgs.nixlore.dev>
+In-Reply-To: <444615@nixpkgs.nixlore.dev>
+References: <444615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444821#pullrequestreview-3258262302
-X-GitHub-Login: Erizur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444615#issuecomment-3324239943
+X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Erizur <Erizur@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 444615`
+Commit: `01f7b2792ee6d9a2c1c93df45684d623eace8136`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- jetbrains.clion
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.phpstorm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
