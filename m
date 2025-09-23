@@ -1,27 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] witsy: init at 2.14.0
-Date: Tue, 23 Sep 2025 06:22:33 +0000
-Message-ID: <445258.rc2371278510@nixpkgs.nixlore.dev>
-In-Reply-To: <445258.patch.cafbb6ba8abe@nixpkgs.nixlore.dev>
-References: <445258@nixpkgs.nixlore.dev> <445258.patch.cafbb6ba8abe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustnet: init at 1.2.0
+Date: Tue, 23 Sep 2025 06:23:11 +0000
+Message-ID: <445289.rc2371279512@nixpkgs.nixlore.dev>
+In-Reply-To: <445289.patch.44ad1666bc1e@nixpkgs.nixlore.dev>
+References: <445289@nixpkgs.nixlore.dev> <445289.patch.44ad1666bc1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445258#discussion_r2371278510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445289#discussion_r2371279512
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/witsy/package.nix b/pkgs/by-name/wi/witsy/package.nix
-> @@ -0,0 +1,123 @@
+> diff --git a/pkgs/by-name/ru/rustnet/package.nix b/pkgs/by-name/ru/rustnet/package.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +  env.electronDist = "${electron.dist}";
 > +
-> +  configurePhase = ''
-> +    export npm_config_offline="false"
-> +    export npm_config_ignore_scripts="true"
-> +  '';
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
 > +
-> +  buildInputs = [ electron ];
+> +  nativeBuildInputs = [
+> +  ];
+> +
+> +  RUST_BACKTRACE = "full";
 
-shoudle be no need
+```suggestion
+  env.RUST_BACKTRACE = "full";
+```
