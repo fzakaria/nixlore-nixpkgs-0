@@ -1,27 +1,19 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
-Date: Tue, 23 Sep 2025 08:40:35 +0000
-Message-ID: <444257.rc2371592757@nixpkgs.nixlore.dev>
-In-Reply-To: <444257.rc2367237724@nixpkgs.nixlore.dev>
-References: <444257@nixpkgs.nixlore.dev> <444257.rc2367237724@nixpkgs.nixlore.dev>
+Subject: Re: wine: `nix store optimise` breaks wine
+Date: Tue, 23 Sep 2025 09:19:03 +0000
+Message-ID: <444543.c3323101467@nixpkgs.nixlore.dev>
+In-Reply-To: <444543@nixpkgs.nixlore.dev>
+References: <444543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#discussion_r2371592757
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444543#issuecomment-3323101467
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/coq/with-packages.nix b/pkgs/applications/science/logic/coq/with-packages.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +  # Include stdlib by default unless it's already in the packages list
-> +  allPackages =
-> +    let
-> +      hasStdlib = builtins.elem stdlib packages;
-> +      stdlibToAdd = if (stdlib != null && !hasStdlib) then [ stdlib ] else [ ];
-> +    in
-> +    packages ++ stdlibToAdd;
+>  (which can change anytime if file is modified, that is different from linked files, while the system probably also shouldn't hard link files on app's behalf).
 
-stdlib is a dependency of bignums, so asking for bignums should get you stdlib, all dependencies are encoded as `propagatedBuildInputs`, maybe this is what should be taken into account?
+The Nix store is immutable, so it's perfectly safe to hardlink two identical files because they will never change.
+
+This is neither a NixOS nor wine bug, we just have to patch wine to avoid this issue. wine not loading again the same inode seems just some optimization, so just skip the test and it should be fine.
