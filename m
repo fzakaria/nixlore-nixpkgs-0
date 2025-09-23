@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] microsoft-edge: 137.0.3296.83 -> 137.0.3296.93
-Date: Tue, 23 Sep 2025 04:08:51 +0000
-Message-ID: <445404.patch.d84f805e7952@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_091/100]_[Backport_release-24.11]_microsoft-edge:_137.0.?= =?utf-8?q?3296.83_->_137.0.3296.=E2=80=A6?=
+Date: Tue, 23 Sep 2025 04:08:52 +0000
+Message-ID: <445404.patch.2e4f7e7d3376@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/d84f805e7952d4a0bc64b142b12343016486d967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/2e4f7e7d3376cdd7030c9456190339417567db03
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 75d0c240aca1d3634c941fe42ac9a2ebae3cbd3c)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 0a60180a2163..0eb9baa14774 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -174,11 +174,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "137.0.3296.68";
-+  version = "137.0.3296.93";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-dgmQF6zpd8dAYKoTSiidk8VU6dZ/ZWEDlYD91IPaDEE=";
-+    hash = "sha256-SC8h6UQ/ee5ZlQWAZsmC1Co5Ky4kaXuoMpvVZtTIMHQ=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+[nixlore: commit 2e4f7e7d3376cdd7030c9456190339417567db03 is a merge and has no patch of its own.]
