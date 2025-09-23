@@ -1,40 +1,50 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] scalapack: propagate blas and lapack
-Date: Tue, 23 Sep 2025 07:18:28 +0000
-Message-ID: <445431.patch.e6bb9a1e55ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] scalapack: add gfortran to nativeBuildInputs
+Date: Tue, 23 Sep 2025 07:18:29 +0000
+Message-ID: <445431.patch.e2861dce5913@nixpkgs.nixlore.dev>
 In-Reply-To: <445431@nixpkgs.nixlore.dev>
 References: <445431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445431/commits/e6bb9a1e55ceef1d987603cba73364a56220bc7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445431/commits/e2861dce59130b356171e6b85661e636afe69d24
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-propagation of blas and lapack is required by scalapack.pc.
 ---
- pkgs/by-name/sc/scalapack/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/sc/scalapack/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sc/scalapack/package.nix b/pkgs/by-name/sc/scalapack/package.nix
-index 8b1952822fb2..9954463fe830 100644
+index 9954463fe830..4842b78f734a 100644
 --- a/pkgs/by-name/sc/scalapack/package.nix
 +++ b/pkgs/by-name/sc/scalapack/package.nix
-@@ -57,12 +57,14 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   fetchpatch,
+   cmake,
++  gfortran,
+   mpiCheckPhaseHook,
+   mpi,
+   blas,
+@@ -56,7 +57,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
    ];
  
-   nativeBuildInputs = [ cmake ];
-+
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++    gfortran
++  ];
+ 
    nativeCheckInputs = [ mpiCheckPhaseHook ];
--  buildInputs = [
-+
-+  propagatedBuildInputs = [
-     blas
-     lapack
-+    mpi
-   ];
--  propagatedBuildInputs = [ mpi ];
  
-   # xslu and xsllt tests seem to time out on x86_64-darwin.
-   # this line is left so those who force installation on x86_64-darwin can still build
+@@ -74,7 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+     (lib.cmakeFeature "LAPACK_LIBRARIES" "-llapack")
+     (lib.cmakeFeature "BLAS_LIBRARIES" "-lblas")
+-    (lib.cmakeFeature "CMAKE_Fortran_COMPILER" "${lib.getDev mpi}/bin/mpif90")
+     (lib.cmakeFeature "CMAKE_C_FLAGS" "${lib.concatStringsSep " " [
+       "-Wno-implicit-function-declaration"
+       (lib.optionalString finalAttrs.passthru.isILP64 "-DInt=long")
