@@ -1,51 +1,22 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] thrift: get darwin disabledTests back
-Date: Tue, 23 Sep 2025 07:19:00 +0000
-Message-ID: <445433.patch.c9041aef41ff@nixpkgs.nixlore.dev>
-In-Reply-To: <445433@nixpkgs.nixlore.dev>
-References: <445433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.cvxpy: 1.7.2 -> 1.7.3
+Date: Tue, 23 Sep 2025 07:19:32 +0000
+Message-ID: <445310.rc2371399031@nixpkgs.nixlore.dev>
+In-Reply-To: <445310.rc2370660912@nixpkgs.nixlore.dev>
+References: <445310@nixpkgs.nixlore.dev> <445310.rc2370660912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445433/commits/c9041aef41ffabd11b3d7d0773da1a9aef0bafaa
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445310#discussion_r2371399031
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thrift/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+> diff --git a/pkgs/by-name/mi/mim-solvers/package.nix b/pkgs/by-name/mi/mim-solvers/package.nix
+> @@ -23,6 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-1Mqu9Hfy65HUIOVG/gJBpSMlOwDWVcH+LrR8CaWz0BE=";
+>    };
+>  
+> +  patches = lib.optionals pythonSupport [
 
-diff --git a/pkgs/by-name/th/thrift/package.nix b/pkgs/by-name/th/thrift/package.nix
-index a0812de681c6..ac0a73247061 100644
---- a/pkgs/by-name/th/thrift/package.nix
-+++ b/pkgs/by-name/th/thrift/package.nix
-@@ -80,7 +80,28 @@ stdenv.mkDerivation (finalAttrs: {
-   disabledTests = [
-     "UnitTests" # getaddrinfo() -> -3; Temporary failure in name resolution
-     "python_test" # many failures about python 2 or network things
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Tests that hang up in the Darwin sandbox
-+    "SecurityTest"
-+    "SecurityFromBufferTest"
-+    "python_test"
-+
-+    # fails on hydra, passes locally
-+    "concurrency_test"
-+
-+    # Tests that fail in the Darwin sandbox when trying to use network
-+    "UnitTests"
-+    "TInterruptTest"
-+    "TServerIntegrationTest"
-+    "processor"
-+    "TNonblockingServerTest"
-+    "TNonblockingSSLServerTest"
-+    "StressTest"
-+    "StressTestConcurrent"
-+    "StressTestNonBlocking"
-   ];
-+
-   doCheck = !static;
- 
-   enableParallelChecking = false;
+Much cleaner indeed!
