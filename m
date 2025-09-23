@@ -1,10 +1,12 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop PeteE
-Date: Tue, 23 Sep 2025 22:19:44 +0000
-Message-ID: <445653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop PeteE
+Date: Tue, 23 Sep 2025 22:19:45 +0000
+Message-ID: <445653.patch.bd735b64ea9c@nixpkgs.nixlore.dev>
+In-Reply-To: <445653@nixpkgs.nixlore.dev>
+References: <445653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445653/commits/bd735b64ea9cce0a753bd5d4906accf13228870a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,38 @@ Content-Transfer-Encoding: 8bit
 Inactive on nixpkgs since Oct 2024, and was requested on 6 PRs.
 
 Not an org member.
-
-Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/tree/99b4fe0118ad739cbd4f9d60d76c020317908135/maintainers#losing-maintainer-status)
-
-@PeteE: if you'd like to stay involved, please respond within a week and join the NixOS org (following the instructions in the "Tools for maintainers" section of maintainers/README.md).
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix                             | 6 ------
+ .../steampipe-packages/steampipe-plugin-azure/default.nix   | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445653
-base-commit: a4cfb9ab954cba1a2875cfd37c90e309c91bcc7f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 50f6211874b6..5a86422f6db4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19993,12 +19993,6 @@
+     githubId = 63069986;
+     name = "Per Stark";
+   };
+-  petee = {
+-    name = "Pete Erickson";
+-    email = "pete.perickson@gmail.com";
+-    github = "petee";
+-    githubId = 89916;
+-  };
+   Peter3579 = {
+     github = "Peter3579";
+     githubId = 170885528;
+diff --git a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix
+index 06ea9cf01606..5a0e397520ff 100644
+--- a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix
++++ b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix
+@@ -45,7 +45,7 @@ buildGoModule rec {
+     homepage = "https://github.com/turbot/steampipe-plugin-azure";
+     license = lib.licenses.apsl20;
+     longDescription = "Use SQL to instantly query Azure resources across regions and subscriptions.";
+-    maintainers = with lib.maintainers; [ petee ];
++    maintainers = with lib.maintainers; [ ];
+     platforms = steampipe.meta.platforms;
+   };
+ }
