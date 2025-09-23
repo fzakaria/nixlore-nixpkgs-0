@@ -1,60 +1,44 @@
-From: "ArctixTheFox" <ArctixTheFox@users.noreply.github.com>
+From: "ArctixTheFox" <135454469+ArctixTheFox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitnuro: 1.4.2 -> 1.5.0
-Date: Tue, 23 Sep 2025 12:15:57 +0000
-Message-ID: <445522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitnuro: 1.4.2 -> 1.5.0
+Date: Tue, 23 Sep 2025 12:15:58 +0000
+Message-ID: <445522.patch.87682514713c@nixpkgs.nixlore.dev>
+In-Reply-To: <445522@nixpkgs.nixlore.dev>
+References: <445522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445522/commits/87682514713ca45e6f22a1fca5a5455d7e5c99e8
 X-GitHub-Login: ArctixTheFox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update gitnuro from 1.4.2 to 1.5.0
-
-Changelogs:
-- [1.4.3](https://blog.gitnuro.com/post/14_version_143/)
-- [1.5.0](https://blog.gitnuro.com/post/15_version_150/)
-
-@zendo
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gi/gitnuro/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445522
-base-commit: b1c9ead94fb6bb092d836847ce7d7be90363cd40
+diff --git a/pkgs/by-name/gi/gitnuro/package.nix b/pkgs/by-name/gi/gitnuro/package.nix
+index b57d50a74af0..f07b58723a7a 100644
+--- a/pkgs/by-name/gi/gitnuro/package.nix
++++ b/pkgs/by-name/gi/gitnuro/package.nix
+@@ -11,18 +11,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gitnuro";
+-  version = "1.4.2";
++  version = "1.5.0";
+ 
+   src = fetchurl (
+     if stdenv.hostPlatform.system == "x86_64-linux" then
+       {
+         url = "https://github.com/JetpackDuba/Gitnuro/releases/download/v${version}/Gitnuro-linux-x86_64-${version}.jar";
+-        hash = "sha256-1lwuLPR6b1+I2SWaYaVrZkMcYVRAf1R7j/AwjQf03UM=";
++        hash = "sha256-EoBjw98O5gO2wTO34KMiFeteryYapZC83MUfIqxtbmQ=";
+       }
+     else if stdenv.hostPlatform.system == "aarch64-linux" then
+       {
+         url = "https://github.com/JetpackDuba/Gitnuro/releases/download/v${version}/Gitnuro-linux-arm_aarch64-${version}.jar";
+-        hash = "sha256-wnHW1YK4FKi5EDF/E0S+yr0tugtv3qVlCbT3+x9bM8s=";
++        hash = "sha256-oAmCapu9xFS1LMasj21q39Q/4yjLh6MZx79tC8Yjlec=";
+       }
+     else
+       throw "Unsupported architecture: ${stdenv.hostPlatform.system}"
