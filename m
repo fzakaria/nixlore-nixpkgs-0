@@ -1,37 +1,36 @@
-From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/99] soundsource: 5.8.5 -> 5.8.7
-Date: Tue, 23 Sep 2025 10:23:08 +0000
-Message-ID: <445493.patch.937ab46bbf91@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/99] ocamlPackages.mirage-crypto: 2.0.1 -> 2.0.2
+Date: Tue, 23 Sep 2025 10:23:09 +0000
+Message-ID: <445493.patch.44659cd91e92@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/937ab46bbf91977045ba936ee9af775018293480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/44659cd91e92795eb4638eacd1f8980e64b29597
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/soundsource/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/mirage-crypto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/so/soundsource/package.nix b/pkgs/by-name/so/soundsource/package.nix
-index 1435fa9db3df..8f7f4cfa72d0 100644
---- a/pkgs/by-name/so/soundsource/package.nix
-+++ b/pkgs/by-name/so/soundsource/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "soundsource";
--  version = "5.8.5";
-+  version = "5.8.7";
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+index 68e7abd3f49a..9a774afcedde 100644
+--- a/pkgs/development/ocaml-modules/mirage-crypto/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+@@ -14,11 +14,11 @@ buildDunePackage rec {
+   minimalOCamlVersion = "4.13";
+ 
+   pname = "mirage-crypto";
+-  version = "2.0.1";
++  version = "2.0.2";
  
    src = fetchurl {
--    url = "https://web.archive.org/web/20250814234406/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
--    hash = "sha256-dsnDyQgS72MMQ9SMBar4kEE2PjFxiZYk1dJ2nIE0Y4o=";
-+    url = "https://web.archive.org/web/20250920134707/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
-+    hash = "sha256-amcHFv8aKahruqSr5cmGzDQJ80bwyrymQRZ+uY0hTXY=";
+     url = "https://github.com/mirage/mirage-crypto/releases/download/v${version}/mirage-crypto-${version}.tbz";
+-    hash = "sha256-VDDOPD5AYn0tZ6jez1ZaH2EtOb2zP5t2fDvbYB/1oZY=";
++    hash = "sha256-c5qdOfNAJ/vJNVf4fFysQZClK92t/3LyEvqoA9YhWHQ=";
    };
  
-   dontUnpack = true;
+   doCheck = true;
