@@ -1,13 +1,13 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.12.13 -> 1.13.0
-Date: Tue, 23 Sep 2025 13:18:15 +0000
-Message-ID: <445383.c3323986445@nixpkgs.nixlore.dev>
-In-Reply-To: <445383@nixpkgs.nixlore.dev>
-References: <445383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kurve: 0.4.0 -> 2.0.0
+Date: Tue, 23 Sep 2025 13:20:32 +0000
+Message-ID: <445538.c3323995504@nixpkgs.nixlore.dev>
+In-Reply-To: <445538@nixpkgs.nixlore.dev>
+References: <445538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445383#issuecomment-3323986445
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445538#issuecomment-3323995504
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 445383`
-Commit: `991f71f60b9128e0f2a6c234b5e40d096639c7a9`
+Command: `nixpkgs-review pr 445538`
+Commit: `444af3db1c0837acbed7838dc031cc057fe32aae`
 
 ---
-### `x86_64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- vencord
-- vencord-web-extension
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vencord
-- vencord-web-extension
+- kurve
