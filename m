@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wgpu-py: 0.23.0 -> 0.24.0
-Date: Tue, 23 Sep 2025 13:27:36 +0000
-Message-ID: <444525.c3324024103@nixpkgs.nixlore.dev>
-In-Reply-To: <444525@nixpkgs.nixlore.dev>
-References: <444525@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk=5F6=5F0:_2.48.6_=E2=86=92_2.50.0?=
+Date: Tue, 23 Sep 2025 13:37:50 +0000
+Message-ID: <444350.c3324063155@nixpkgs.nixlore.dev>
+In-Reply-To: <444350@nixpkgs.nixlore.dev>
+References: <444350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444525#issuecomment-3324024103
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444350#issuecomment-3324063155
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Change looks good to me.
-
-Parts of wgpu-py were moved into [a separate package](https://rendercanvas.readthedocs.io/stable/index.html) in this release. We'll have to revert the update until that has been packaged.
+https://seclists.org/oss-sec/2025/q3/177
