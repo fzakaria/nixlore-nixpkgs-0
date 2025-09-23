@@ -1,12 +1,12 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
-Date: Tue, 23 Sep 2025 05:58:26 +0000
-Message-ID: <445407.rc2371241117@nixpkgs.nixlore.dev>
+Date: Tue, 23 Sep 2025 05:58:43 +0000
+Message-ID: <445407.rc2371241406@nixpkgs.nixlore.dev>
 In-Reply-To: <445407.patch.4a883e81805c@nixpkgs.nixlore.dev>
 References: <445407@nixpkgs.nixlore.dev> <445407.patch.4a883e81805c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#discussion_r2371241117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#discussion_r2371241406
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ka/karabiner-dk/package.nix b/pkgs/by-name/ka/karabiner-dk/package.nix
 > @@ -0,0 +1,48 @@
 > [...]
-> +    mkdir -p $out
 > +    cp -R ./Applications ./Library $out
 > +    find $out -name '._embedded.provisionprofile' | xargs rm
 > +    runHook postInstall
@@ -23,5 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  dontFixup = true;
 > +  passthru.updateScript = nix-update-script { };
 > +  meta = {
+> +    changelog = "https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/tag/v${finalAttrs.version}";
 
-Add blank lines between these parts.
+```suggestion
+    changelog = "https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/tag/${finalAttrs.src.tag}";
+```
