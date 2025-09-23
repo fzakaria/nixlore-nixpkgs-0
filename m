@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saber: 0.26.4 -> 0.26.7
-Date: Sun, 21 Sep 2025 16:35:15 +0000
-Message-ID: <441132.merged.1758472515@nixpkgs.nixlore.dev>
-In-Reply-To: <441132@nixpkgs.nixlore.dev>
-References: <441132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] afflib: 3.7.21 -> 3.7.22
+Date: Tue, 23 Sep 2025 11:03:27 +0000
+Message-ID: <441130.merged.1758625407@nixpkgs.nixlore.dev>
+In-Reply-To: <441130@nixpkgs.nixlore.dev>
+References: <441130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441132
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441130
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e9231fc27b7acc0095e61efdafa69ddfe0da9ec.
+Merged into master as a6af1d2603cc7e68ed853e3ab3a2f497a3c59e18.
