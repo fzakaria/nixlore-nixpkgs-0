@@ -1,17 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparrow: upgrade to zulu25
-Date: Mon, 22 Sep 2025 23:29:50 +0000
-Message-ID: <444844.c3321879925@nixpkgs.nixlore.dev>
-In-Reply-To: <444844@nixpkgs.nixlore.dev>
-References: <444844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-relevant-history: standardize version format; add updateScript
+Date: Tue, 23 Sep 2025 00:22:53 +0000
+Message-ID: <444752.c3321970167@nixpkgs.nixlore.dev>
+In-Reply-To: <444752@nixpkgs.nixlore.dev>
+References: <444752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444844#issuecomment-3321879925
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444752#issuecomment-3321970167
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sparrow is built with temurin 22, which isn't an LTS release. So, if JFX 23 and 24 get dropped that we'd be using JDK 25 with JFX 21. I have concerns about that.
-
-An approach which may work is to use the Temurin JDK which comes bundled with sparrow. Currently the sparrow package removes the bundled JDK, but since Nixpkgs has a package for Temurin, it suggests that it may be possible to get the bundled JDK to work.
+@bendlas That uses the default [nix-update](https://github.com/Mic92/nix-update) script, which defaults to stable versioning. If you want to invoke the passthru.updateScript (as r-ryantm will), you need to pass nix-update the `-u` option like so: `nix-shell -p nix-update --run "nix-update -u git-relevant-history"`
