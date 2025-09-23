@@ -1,17 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] github-desktop: 3.4.13 -> 3.5.7, package from source, add dtomvan as a maintainer
-Date: Tue, 23 Sep 2025 23:37:12 +0000
-Message-ID: <428742.c3325896866@nixpkgs.nixlore.dev>
-In-Reply-To: <428742@nixpkgs.nixlore.dev>
-References: <428742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egctl: init at 1.5.1
+Date: Tue, 23 Sep 2025 23:51:49 +0000
+Message-ID: <428636.rc2373702993@nixpkgs.nixlore.dev>
+In-Reply-To: <428636.rc2373105995@nixpkgs.nixlore.dev>
+References: <428636@nixpkgs.nixlore.dev> <428636.rc2373105995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#issuecomment-3325896866
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428636#discussion_r2373702993
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> "open with" and custom URI scheme functionality seems very finnicky...
+> diff --git a/pkgs/by-name/eg/egctl/package.nix b/pkgs/by-name/eg/egctl/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
+> +    $out/bin/egctl completion bash >egctl.bash
+> +    $out/bin/egctl completion fish >egctl.fish
+> +    $out/bin/egctl completion zsh >egctl.zsh
+> +    installShellCompletion egctl.{bash,fish,zsh}
+> +  '';
 
-I think you need to specify `mimeTypes` in `makeDesktopItem` and add `%u` to `exec`. Also for that actually to work, the software needs to parse `process.argv` somewhere in the code, otherwise it will never work on Linux. On macOS, "open" is handled in some way other than command line arguments.
+Thank you, ok to add `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)`, but `<(cmd)` is a bad pattern imo, it hides the command's return code, then the command can fail silently and the package will build without completions
