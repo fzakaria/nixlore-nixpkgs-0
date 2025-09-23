@@ -1,15 +1,46 @@
-From: "lesbiannix" <lesbiannix@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_051/100]_[Backport_release-24.11]_workflows/eval:_don't_?= =?utf-8?q?fail_without_artifact_=E2=80=A6?=
-Date: Tue, 23 Sep 2025 04:08:12 +0000
-Message-ID: <445404.patch.14d53cee08b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] libblockdev: Fix CVE-2025-6019
+Date: Tue, 23 Sep 2025 04:08:13 +0000
+Message-ID: <445404.patch.f4eb07b51217@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/14d53cee08b70ba3c5e207687ccab9f47635cc3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/f4eb07b512171f7c19c32ad7ce962bba30420b16
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 14d53cee08b70ba3c5e207687ccab9f47635cc3f is a merge and has no patch of its own.]
+(cherry picked from commit a108aa854828a9fbf1cd706da2b87fc8c8e7d025)
+---
+ pkgs/by-name/li/libblockdev/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/li/libblockdev/package.nix b/pkgs/by-name/li/libblockdev/package.nix
+index 4157e8e0645f..109ac91e23d9 100644
+--- a/pkgs/by-name/li/libblockdev/package.nix
++++ b/pkgs/by-name/li/libblockdev/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   autoreconfHook,
+   pkg-config,
+   gtk-doc,
+@@ -41,6 +42,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-WCMedMkaMMhZbB3iJu3c+CTT3AvOjzOSYP45J+NQEDQ=";
+   };
+ 
++  patches = [
++    # CVE-2025-6019: https://www.openwall.com/lists/oss-security/2025/06/17/5
++    (fetchpatch {
++      url = "https://github.com/storaged-project/libblockdev/commit/4e35eb93e4d2672686789b9705623cc4f9f85d02.patch";
++      hash = "sha256-3pQxvbFX6jmT5LCaePoVfvPTNPoTPPhT0GcLaGkVVso=";
++    })
++  ];
++
+   outputs = [
+     "out"
+     "dev"
