@@ -1,36 +1,40 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] electron{,-bin,-chromedriver}: 35 -> 37
-Date: Tue, 23 Sep 2025 09:29:15 +0000
-Message-ID: <445475.patch.d8b0c67b9248@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gfn-electron: pin electron_35
+Date: Tue, 23 Sep 2025 09:29:16 +0000
+Message-ID: <445475.patch.6b4d3921fde2@nixpkgs.nixlore.dev>
 In-Reply-To: <445475@nixpkgs.nixlore.dev>
 References: <445475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445475/commits/d8b0c67b9248ff811172311f01b5f75872e16891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445475/commits/6b4d3921fde278731ad96aa34178146df59d44e1
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 35a30439d4f8066321e668f3e4ba5a6a6092b458)
----
- pkgs/top-level/all-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It does not build with newer releases of electron yet.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b78306898ac..2244cb86dae7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7000,9 +7000,9 @@ with pkgs;
-       electron-source.electron_38
-     else
-       electron_38-bin;
--  electron = electron_35;
--  electron-bin = electron_35-bin;
--  electron-chromedriver = electron-chromedriver_35;
-+  electron = electron_37;
-+  electron-bin = electron_37-bin;
-+  electron-chromedriver = electron-chromedriver_37;
- 
-   autoconf = callPackage ../development/tools/misc/autoconf { };
-   autoconf213 = callPackage ../development/tools/misc/autoconf/2.13.nix { };
+(cherry picked from commit 2a7784da9782c91aab0049d0f38130d448df0df3)
+---
+ pkgs/by-name/gf/gfn-electron/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gf/gfn-electron/package.nix b/pkgs/by-name/gf/gfn-electron/package.nix
+index 576a87024575..ccddb1b12b05 100644
+--- a/pkgs/by-name/gf/gfn-electron/package.nix
++++ b/pkgs/by-name/gf/gfn-electron/package.nix
+@@ -2,12 +2,13 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
+-  electron,
++  electron_35,
+   nix-update-script,
+   makeBinaryWrapper,
+   python3,
+ }:
+ let
++  electron = electron_35;
+   version = "2.2.0";
+ in
+ buildNpmPackage {
