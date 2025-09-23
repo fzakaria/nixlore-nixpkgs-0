@@ -1,36 +1,31 @@
 From: "Ivy Pierlot" <ivyp@outlook.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] haskellPackages.kmonad: add darwinDriver
-Date: Tue, 23 Sep 2025 04:35:32 +0000
-Message-ID: <445407.patch.308a224f9c1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] haskellPackages.kmonad: add auscyber as maintainer
+Date: Tue, 23 Sep 2025 04:35:33 +0000
+Message-ID: <445407.patch.2db6f4e8a8cf@nixpkgs.nixlore.dev>
 In-Reply-To: <445407@nixpkgs.nixlore.dev>
 References: <445407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407/commits/308a224f9c1ec17d009bd36ae8e36235ea10fde9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407/commits/2db6f4e8a8cfe3e751c2744b749e723f9aa3aa9c
 X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index fef271f1fbea..07e1f2b1c04b 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1865,7 +1865,12 @@ builtins.intersectAttrs super {
-   kmonad = lib.pipe super.kmonad [
-     enableSeparateBinOutput
-     (overrideCabal (drv: {
--      passthru = lib.recursiveUpdate drv.passthru or { } { tests.nixos = pkgs.nixosTests.kmonad; };
-+      passthru = lib.recursiveUpdate drv.passthru or { } {
-+        darwinDriver = pkgs.karabiner-dk.override {
-+          driver-version = "5.0.0";
-+        };
-+        tests.nixos = pkgs.nixosTests.kmonad;
-+      };
-     }))
-   ];
- 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index a44decc86752..977e75c6aa59 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -196,6 +196,8 @@ package-maintainers:
+     - hevm
+   athas:
+     - futhark
++  auscyber:
++    - kmonad
+   bdesham:
+     - pinboard-notes-backup
+   berberman:
