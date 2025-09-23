@@ -1,15 +1,33 @@
-From: "lesbiannix" <lesbiannix@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] [Backport release-24.11] salt: 3007.1 -> 3007.4 (#416682)
-Date: Tue, 23 Sep 2025 04:07:52 +0000
-Message-ID: <445404.patch.bbf1161156e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] tomcat: 11.0.7 -> 11.0.8
+Date: Tue, 23 Sep 2025 04:07:53 +0000
+Message-ID: <445404.patch.34ec6bd608b7@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/bbf1161156e091be6526db42472523c7b49a707b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/34ec6bd608b76107a256e862b502491696f6ea87
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bbf1161156e091be6526db42472523c7b49a707b is a merge and has no patch of its own.]
+(cherry picked from commit 77cf08ad3effaef954da47f0aca5291cf6d111ff)
+---
+ pkgs/servers/http/tomcat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
+index 372301f863bd..d16f59b470c6 100644
+--- a/pkgs/servers/http/tomcat/default.nix
++++ b/pkgs/servers/http/tomcat/default.nix
+@@ -70,7 +70,7 @@ in
+   };
+ 
+   tomcat11 = common {
+-    version = "11.0.7";
+-    hash = "sha256-L87OZBxiuh8o4deyV0kxUfxE8WH7ORAV7mqV+nFjL7k=";
++    version = "11.0.8";
++    hash = "sha256-BGT3ORiCetG5hdhwpehW1ldfEJ0MrWEKSho9sPqadXI=";
+   };
+ }
