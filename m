@@ -1,38 +1,129 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] thunderbird-latest: 138.0.1 -> 139.0.2
-Date: Tue, 23 Sep 2025 04:08:55 +0000
-Message-ID: <445404.patch.2402431a7850@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] workflows/labels: run with app token
+Date: Tue, 23 Sep 2025 04:08:56 +0000
+Message-ID: <445404.patch.92b64b07410c@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/2402431a78501393c2d92ae1fda4a93b04efa4c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/92b64b07410ce206007b8149bfa9c2ea3f01cea7
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/138.0.2/releasenotes/
-https://www.thunderbird.net/en-US/thunderbird/139.0/releasenotes/
-https://www.thunderbird.net/en-US/thunderbird/139.0.1/releasenotes/
-https://www.thunderbird.net/en-US/thunderbird/139.0.2/releasenotes/
-(cherry picked from commit 9892cb764162d1c6d9a9685808d5e8b939ce8838)
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This gives us a much higher rate limit of 12.5k requests per hour. If
+the app is not available, we fallback to the regular `github.token`.
+This can happen when testing in forks without setting up an app.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index bbe3cc454518..52e4d7927a8d 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -88,8 +88,8 @@ rec {
-   thunderbird = thunderbird-esr;
+(cherry picked from commit acc1c0ae59106180ec63f11503d0f4bd090436c4)
+---
+ .github/workflows/labels.yml | 27 +++++++++++++++++++++------
+ .github/workflows/pr.yml     |  2 ++
+ 2 files changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index 262a050797b8..7578af452f76 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -13,6 +13,9 @@ on:
+       headBranch:
+         required: true
+         type: string
++    secrets:
++      NIXPKGS_CI_APP_PRIVATE_KEY:
++        required: true
+   workflow_dispatch:
+     inputs:
+       updatedWithin:
+@@ -28,6 +31,8 @@ concurrency:
+   # PR- and manually-triggered runs will be cancelled, but scheduled runs will be queued.
+   cancel-in-progress: ${{ github.event_name != 'schedule' }}
  
-   thunderbird-latest = common {
--    version = "138.0.1";
--    sha512 = "2e71ee537292ec1a49237e93c43ed4c1a9eae58becfc7fa9ca0daf1e982c38704cb6d44e92b1bf7b45c5b8c27b23eb3aa7f48b375580f49ee60884dadc5d85b5";
-+    version = "139.0.2";
-+    sha512 = "edb20c692674dc5c3ba70673f7dd03710bf7ac0ce2be614a7a4b3d2b40b20b4974aab2a621dd5b43720c412a590c08f8b78abeb9b61f288f3217c6a04cc1e8ff";
++# This is used as fallback without app only.
++# This happens when testing in forks without setting up that app.
+ permissions:
+   issues: write # needed to create *new* labels
+   pull-requests: write
+@@ -44,9 +49,18 @@ jobs:
+       - name: Install dependencies
+         run: npm install @actions/artifact bottleneck
  
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-latest";
++      # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
++      - uses: actions/create-github-app-token@df432ceedc7162793a195dd1713ff69aefc7379e # v2.0.6
++        if: vars.NIXPKGS_CI_APP_ID
++        id: app-token
++        with:
++          app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
++          private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
++          permission-pull-requests: write
++
+       - name: Log current API rate limits
+         env:
+-          GH_TOKEN: ${{ github.token }}
++          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+         run: gh api /rate_limit | jq
+ 
+       - name: Labels from API data and Eval results
+@@ -54,6 +68,7 @@ jobs:
+         env:
+           UPDATED_WITHIN: ${{ inputs.updatedWithin }}
+         with:
++          github-token: ${{ steps.app-token.outputs.token || github.token }}
+           script: |
+             const Bottleneck = require('bottleneck')
+             const path = require('node:path')
+@@ -272,7 +287,7 @@ jobs:
+ 
+       - name: Log current API rate limits
+         env:
+-          GH_TOKEN: ${{ github.token }}
++          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+         run: gh api /rate_limit | jq
+ 
+       - uses: actions/labeler@8558fd74291d67161a8a78ce36a881fa63b766a9 # v5.0.0
+@@ -281,7 +296,7 @@ jobs:
+           github.event_name == 'pull_request_target' &&
+           !contains(fromJSON(inputs.headBranch).type, 'development')
+         with:
+-          repo-token: ${{ secrets.GITHUB_TOKEN }}
++          repo-token: ${{ steps.app-token.outputs.token }}
+           configuration-path: .github/labeler.yml # default
+           sync-labels: true
+ 
+@@ -291,7 +306,7 @@ jobs:
+           github.event_name == 'pull_request_target' &&
+           !contains(fromJSON(inputs.headBranch).type, 'development')
+         with:
+-          repo-token: ${{ secrets.GITHUB_TOKEN }}
++          repo-token: ${{ steps.app-token.outputs.token }}
+           configuration-path: .github/labeler-no-sync.yml
+           sync-labels: false
+ 
+@@ -304,11 +319,11 @@ jobs:
+           github.event_name == 'pull_request_target' &&
+           contains(fromJSON(inputs.headBranch).type, 'development')
+         with:
+-          repo-token: ${{ secrets.GITHUB_TOKEN }}
++          repo-token: ${{ steps.app-token.outputs.token }}
+           configuration-path: .github/labeler-development-branches.yml
+           sync-labels: true
+ 
+       - name: Log current API rate limits
+         env:
+-          GH_TOKEN: ${{ github.token }}
++          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+         run: gh api /rate_limit | jq
+diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
+index 4837ae5f1fc5..d3a6d2a56a82 100644
+--- a/.github/workflows/pr.yml
++++ b/.github/workflows/pr.yml
+@@ -103,6 +103,8 @@ jobs:
+     permissions:
+       issues: write
+       pull-requests: write
++    secrets:
++      NIXPKGS_CI_APP_PRIVATE_KEY: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
+     with:
+       headBranch: ${{ needs.prepare.outputs.headBranch }}
+ 
