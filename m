@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isle-portable: 0-unstable-2025-09-12 -> 0-unstable-2025-09-13
-Date: Tue, 23 Sep 2025 22:14:53 +0000
-Message-ID: <445651.patch.5ce22d4fd488@nixpkgs.nixlore.dev>
-In-Reply-To: <445651@nixpkgs.nixlore.dev>
-References: <445651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop GuillaumeDesforges
+Date: Tue, 23 Sep 2025 22:15:31 +0000
+Message-ID: <445652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445651/commits/5ce22d4fd488b332e473884678e0da2238b9d60a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445652
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isle-portable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Inactive on nixpkgs since Dec 2024, and was requested on 10+ PRs.
 
-diff --git a/pkgs/by-name/is/isle-portable/package.nix b/pkgs/by-name/is/isle-portable/package.nix
-index 4e954f7018bf..ec4f768f4ad4 100644
---- a/pkgs/by-name/is/isle-portable/package.nix
-+++ b/pkgs/by-name/is/isle-portable/package.nix
-@@ -29,13 +29,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
-   name = "isle-portable";
--  version = "0-unstable-2025-09-12";
-+  version = "0-unstable-2025-09-13";
- 
-   src = fetchFromGitHub {
-     owner = "isledecomp";
-     repo = "isle-portable";
--    rev = "ec3c770c61a717e8da1006beeda384533e235f8c";
--    hash = "sha256-XzPHthUYSDj9gleq0Tnhe79xIU2X57ZqMzND53q8+sI=";
-+    rev = "7eb16922908f69af9ab4451e8037b9f5ef4c01d2";
-+    hash = "sha256-Z0CcUJCIvwioEpTOYRQFp5bYUBwlI9oKuj6/jxCMhw4=";
-     fetchSubmodules = true;
-   };
- 
+Not an org member.
+
+Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/tree/99b4fe0118ad739cbd4f9d60d76c020317908135/maintainers#losing-maintainer-status)
+
+@GuillaumeDesforges: if you'd like to stay involved, please respond within a week and join the NixOS org (following the instructions in the "Tools for maintainers" section of maintainers/README.md).
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445652
+base-commit: a4cfb9ab954cba1a2875cfd37c90e309c91bcc7f
