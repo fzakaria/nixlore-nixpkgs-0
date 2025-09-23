@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/99] afflib: 3.7.21 -> 3.7.22
-Date: Tue, 23 Sep 2025 10:22:59 +0000
-Message-ID: <445493.patch.4c56e082c223@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/99] afflib: use fuse3
+Date: Tue, 23 Sep 2025 10:23:00 +0000
+Message-ID: <445493.patch.2b0fdf4e995f@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/4c56e082c223dc37f3852607fbde8874eb38e058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/2b0fdf4e995fa9a22e665a3414a3a78c29410388
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/af/afflib/package.nix b/pkgs/by-name/af/afflib/package.nix
-index cee4a263a09c..ce56138d053c 100644
+index ce56138d053c..84229d987a1b 100644
 --- a/pkgs/by-name/af/afflib/package.nix
 +++ b/pkgs/by-name/af/afflib/package.nix
-@@ -13,14 +13,14 @@
- }:
+@@ -5,7 +5,7 @@
+   zlib,
+   curl,
+   expat,
+-  fuse,
++  fuse3,
+   openssl,
+   autoreconfHook,
+   python3,
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     openssl
+     python3
+   ]
+-  ++ lib.optionals (with stdenv; isLinux || isDarwin) [ fuse ]
++  ++ lib.optionals (with stdenv; isLinux || isDarwin) [ fuse3 ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
  
- stdenv.mkDerivation rec {
--  version = "3.7.21";
-+  version = "3.7.22";
-   pname = "afflib";
- 
-   src = fetchFromGitHub {
-     owner = "sshock";
-     repo = "AFFLIBv3";
-     tag = "v${version}";
--    sha256 = "sha256-CBDkeUzHnRBkLUYl0JuQcVnQWap0l7dAca1deZVoNDM=";
-+    sha256 = "sha256-pGInhJQBhFJhft/KfB3J3S9/BVp9D8TZ+uw2CUNVC+Q=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+   meta = {
