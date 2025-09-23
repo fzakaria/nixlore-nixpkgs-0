@@ -1,41 +1,37 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] perlPackages.CryptX: 0.080 -> 0.087
-Date: Tue, 23 Sep 2025 04:08:50 +0000
-Message-ID: <445404.patch.6c9ecb6b5e7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] microsoft-edge: 137.0.3296.83 -> 137.0.3296.93
+Date: Tue, 23 Sep 2025 04:08:51 +0000
+Message-ID: <445404.patch.d84f805e7952@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/6c9ecb6b5e7e22f55c841ba0ca381f7278b11805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/d84f805e7952d4a0bc64b142b12343016486d967
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-40914.
-
-Changes:
-https://metacpan.org/release/MIK/CryptX-0.087/source/Changes
-(cherry picked from commit 48f276fab4e3bf3e8ea100cc0ed143cf4a99283b)
+(cherry picked from commit 75d0c240aca1d3634c941fe42ac9a2ebae3cbd3c)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 36da89ac0647..b71162fc3337 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7904,10 +7904,10 @@ with self;
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index 0a60180a2163..0eb9baa14774 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -174,11 +174,11 @@ in
  
-   CryptX = buildPerlPackage {
-     pname = "CryptX";
--    version = "0.080";
-+    version = "0.087";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.080.tar.gz";
--      hash = "sha256-tFe3khlKbJwT8G/goLXqFYllwygvOFypPh8AorM+fok=";
-+      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.087.tar.gz";
-+      hash = "sha256-gHDsKVFg1I83bY/xssvwvxUtqfIDOTk4LwDxP3SM030=";
-     };
-     meta = {
-       description = "Cryptographic toolkit";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "microsoft-edge";
+-  version = "137.0.3296.68";
++  version = "137.0.3296.93";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
+-    hash = "sha256-dgmQF6zpd8dAYKoTSiidk8VU6dZ/ZWEDlYD91IPaDEE=";
++    hash = "sha256-SC8h6UQ/ee5ZlQWAZsmC1Co5Ky4kaXuoMpvVZtTIMHQ=";
+   };
+ 
+   # With strictDeps on, some shebangs were not being patched correctly
