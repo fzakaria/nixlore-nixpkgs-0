@@ -1,59 +1,39 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] element-desktop: fix missing app icon
-Date: Tue, 23 Sep 2025 18:16:37 +0000
-Message-ID: <445603.patch.683abeec2529@nixpkgs.nixlore.dev>
-In-Reply-To: <445603@nixpkgs.nixlore.dev>
-References: <445603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghc9103: fix eval with removal of llvmPackages_15
+Date: Tue, 23 Sep 2025 18:19:20 +0000
+Message-ID: <445604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445603/commits/683abeec2529b2ac7658778ff51fd2d4a3ef1cda
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445604
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Element Desktop switched to generation of icons
-with electron-builder, and no longer generates the
-icons with different resolutions. This commit simply
-copies the app icon into the outpath.
----
- pkgs/by-name/el/element-desktop/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+While LLVM 15 was removed on staging, GHC 9.10.3 was introducd on haskell-updates.
 
-diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
-index 5597133194ba..fdf71bcea553 100644
---- a/pkgs/by-name/el/element-desktop/package.nix
-+++ b/pkgs/by-name/el/element-desktop/package.nix
-@@ -7,7 +7,7 @@
-   yarn,
-   nodejs,
-   jq,
--  electron_37,
-+  electron_38,
-   element-web,
-   sqlcipher,
-   callPackage,
-@@ -22,7 +22,7 @@ let
-   pinData = import ./element-desktop-pin.nix;
-   inherit (pinData.hashes) desktopSrcHash desktopYarnHash;
-   executableName = "element-desktop";
--  electron = electron_37;
-+  electron = electron_38;
-   keytar = callPackage ./keytar {
-     inherit electron;
-   };
-@@ -111,11 +111,9 @@ stdenv.mkDerivation (
-       cp $out/share/element/electron/lib/i18n/strings/en_EN.json $out/share/element/electron/lib/i18n/strings/en-us.json
-       ln -s $out/share/element/electron/lib/i18n/strings/en{-us,}.json
- 
--      # icons
--      for icon in $out/share/element/electron/build/icons/*.png; do
--        mkdir -p "$out/share/icons/hicolor/$(basename $icon .png)/apps"
--        ln -s "$icon" "$out/share/icons/hicolor/$(basename $icon .png)/apps/element.png"
--      done
-+      # icon
-+      mkdir -p "$out/share/icons/hicolor/icon/apps"
-+      ln -s "$out/share/element/electron/build/icon.png" "$out/share/icons/hicolor/icon/apps/element.png"
- 
-       # desktop item
-       mkdir -p "$out/share"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445604
+base-commit: 83dfcbb30661dd7f8e5a56ead774a54ba81654a8
