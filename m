@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/99] nu_scripts: 0-unstable-2025-08-04 -> 0-unstable-2025-09-19
-Date: Tue, 23 Sep 2025 10:22:38 +0000
-Message-ID: <445493.patch.a6d7b161c206@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/99] hasura-cli: 2.48.3 -> 2.48.5
+Date: Tue, 23 Sep 2025 10:22:39 +0000
+Message-ID: <445493.patch.c0909df29fe4@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/a6d7b161c2066647c506a4afbe773d285dc75d06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/c0909df29fe496beb47938a2ba6b63cd2287ef05
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nu/nu_scripts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ha/hasura-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index 2f4c5361af39..85d54aacdf38 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/ha/hasura-cli/package.nix b/pkgs/by-name/ha/hasura-cli/package.nix
+index 2403cbcf9433..0410c9b6b207 100644
+--- a/pkgs/by-name/ha/hasura-cli/package.nix
++++ b/pkgs/by-name/ha/hasura-cli/package.nix
+@@ -6,13 +6,13 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2025-08-04";
-+  version = "0-unstable-2025-09-19";
+ buildGoModule rec {
+   pname = "hasura";
+-  version = "2.48.3";
++  version = "2.48.5";
  
    src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nu_scripts";
--    rev = "ec945380be3981522f9bb55e764a5254a908e652";
--    hash = "sha256-0fw0fJSlUnT5vbBHDubqLrk3F+OU7CE15vIeU295C4w=";
-+    rev = "7ea6780a4137bef1d683fb16989c19a945891b54";
-+    hash = "sha256-Bof9bsQZnjtc9MLcuTIjdtsX/lbWGKc1u9HgGZp8uD8=";
+     owner = "hasura";
+     repo = "graphql-engine";
+     rev = "v${version}";
+-    sha256 = "sha256-HFikSDueHqmfilyPKszQO9pfucGPkOqJ+rd/VbJecZQ=";
++    sha256 = "sha256-3mKwhRDmsI2fo5hd6DM3/+Nmf4eOswE2RUcOieOeSCE=";
    };
+   modRoot = "./cli";
  
-   installPhase = ''
