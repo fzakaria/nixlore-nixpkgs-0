@@ -1,53 +1,54 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.tkinter: fix build with python 3.11
-Date: Tue, 23 Sep 2025 18:19:34 +0000
-Message-ID: <445605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.tkinter: fix build with python 3.11
+Date: Tue, 23 Sep 2025 18:19:35 +0000
+Message-ID: <445605.patch.0685cee6278f@nixpkgs.nixlore.dev>
+In-Reply-To: <445605@nixpkgs.nixlore.dev>
+References: <445605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445605/commits/0685cee6278f7cb6f94e33bd98055af5ea0eba0c
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/tkinter/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445605
-base-commit: d912dd33080942b6df892d3030106fa290d7a356
+diff --git a/pkgs/development/python-modules/tkinter/default.nix b/pkgs/development/python-modules/tkinter/default.nix
+index afc6d765a498..770bee0cc5b3 100644
+--- a/pkgs/development/python-modules/tkinter/default.nix
++++ b/pkgs/development/python-modules/tkinter/default.nix
+@@ -10,6 +10,7 @@
+   tk,
+   tkinter,
+   xvfb-run,
++  libtommath,
+ }:
+ 
+ buildPythonPackage {
+@@ -49,6 +50,9 @@ buildPythonPackage {
+   buildInputs = [
+     tcl
+     tk
++  ]
++  ++ lib.optionals (pythonOlder "3.12") [
++    libtommath
+   ];
+ 
+   env = {
+@@ -62,6 +66,13 @@ buildPythonPackage {
+       "-I${lib.getDev tcl}/include"
+       "-I${lib.getDev tk}/include"
+     ];
++  }
++  // lib.optionalAttrs (pythonOlder "3.12") {
++    NIX_CFLAGS_COMPILE = (
++      toString [
++        "-Wno-error=incompatible-pointer-types"
++      ]
++    );
+   };
+ 
+   doCheck = false;
