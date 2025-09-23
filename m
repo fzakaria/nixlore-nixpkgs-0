@@ -1,34 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.36.0 -> 0.37.0
-Date: Tue, 23 Sep 2025 21:20:59 +0000
-Message-ID: <445634.c3325594270@nixpkgs.nixlore.dev>
-In-Reply-To: <445634@nixpkgs.nixlore.dev>
-References: <445634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crispy-doom: 7.0 -> 7.1
+Date: Tue, 23 Sep 2025 21:24:25 +0000
+Message-ID: <445558.r3259642489@nixpkgs.nixlore.dev>
+In-Reply-To: <445558@nixpkgs.nixlore.dev>
+References: <445558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445634#issuecomment-3325594270
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445558#pullrequestreview-3259642489
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM. Tested doom, heretic, and hexen.
 
-Command: `nixpkgs-review pr 445634`
-Commit: `7e3a473552b570d9e61b571b472382345ce408a0`
+## `nixpkgs-review` result for [#445558](https://github.com/NixOS/nixpkgs/pull/445558)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445558`
+Commit: [`1054f236232d23932843efc1d0427061b4f54e2b`](https://github.com/NixOS/nixpkgs/commit/1054f236232d23932843efc1d0427061b4f54e2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1054f236232d23932843efc1d0427061b4f54e2b..pull/445558/head))
+Merge: [`17cc4b0c64e7d4954d1493cacfb0c220ed176fb3`](https://github.com/NixOS/nixpkgs/commit/17cc4b0c64e7d4954d1493cacfb0c220ed176fb3)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/17951640313
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
+- crispy-doom
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crispy-doom
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crispy-doom
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crispy-doom
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
