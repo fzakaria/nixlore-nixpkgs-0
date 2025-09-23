@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatter: 0-unstable-2025-08-12 -> 0-unstable-2025-08-25
-Date: Tue, 23 Sep 2025 13:06:47 +0000
-Message-ID: <440276.merged.1758632807@nixpkgs.nixlore.dev>
-In-Reply-To: <440276@nixpkgs.nixlore.dev>
-References: <440276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 28.3.3 -> 28.4.0
+Date: Tue, 23 Sep 2025 13:35:57 +0000
+Message-ID: <440156.closed.1758634557@nixpkgs.nixlore.dev>
+In-Reply-To: <440156@nixpkgs.nixlore.dev>
+References: <440156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440276
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2745d15dcd1c38d2c460a66ba8f833b8d161356.
+Closed without merging.
