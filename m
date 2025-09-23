@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pip-audit: override cyclonedx-python-lib
-Date: Tue, 23 Sep 2025 12:58:40 +0000
-Message-ID: <445524.rc2372247192@nixpkgs.nixlore.dev>
-In-Reply-To: <445524.patch.159f75fe6d82@nixpkgs.nixlore.dev>
-References: <445524@nixpkgs.nixlore.dev> <445524.patch.159f75fe6d82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.09.10.08.11.stable_01 -> 0.2025.09.17.08.11.stable_02
+Date: Tue, 23 Sep 2025 12:58:51 +0000
+Message-ID: <445515.merged.1758632331@nixpkgs.nixlore.dev>
+In-Reply-To: <445515@nixpkgs.nixlore.dev>
+References: <445515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445524#discussion_r2372247192
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445515
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pip-audit/package.nix b/pkgs/by-name/pi/pip-audit/package.nix
-> @@ -4,7 +4,25 @@
-> [...]
-> 
-> -python3.pkgs.buildPythonApplication rec {
-> +let
-> +  py = python3.override {
-> +    packageOverrides = self: super: {
-> +
-> +      # Requires cyclonedx-python-lib <10.0.0
-> +      cyclonedx-python-lib = super.cyclonedx-python-lib.overridePythonAttrs (oldAttrs: rec {
-
-```suggestion
-      cyclonedx-python-lib = super.cyclonedx-python-lib.overridePythonAttrs rec {
-```
+Merged into master as 2ec626430060b39d28ef5dcde111d815c5b9e8c6.
