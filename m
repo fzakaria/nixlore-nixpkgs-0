@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 3.15.1 -> 3.15.2
-Date: Tue, 23 Sep 2025 19:57:29 +0000
-Message-ID: <445314.r3259408278@nixpkgs.nixlore.dev>
-In-Reply-To: <445314@nixpkgs.nixlore.dev>
-References: <445314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.10.1 -> 1.10.2
+Date: Tue, 23 Sep 2025 19:58:40 +0000
+Message-ID: <445242.merged.1758657520@nixpkgs.nixlore.dev>
+In-Reply-To: <445242@nixpkgs.nixlore.dev>
+References: <445242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445314#pullrequestreview-3259408278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445242
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 640c164a7f149e565e8f9241f138421a3532d6f0.
