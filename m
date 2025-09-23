@@ -1,43 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/99] codebook: 0.3.9 -> 0.3.10
-Date: Tue, 23 Sep 2025 10:22:46 +0000
-Message-ID: <445493.patch.ad9fbd728e53@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/99] python3Packages.django-ninja: 1.4.3 -> 1.4.3t
+Date: Tue, 23 Sep 2025 10:22:47 +0000
+Message-ID: <445493.patch.847be49e7835@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/ad9fbd728e539bae139668552f25f258b9b7c2fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/847be49e7835c03e55e50f0a84a7e84c7bf8bca9
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/codebook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/django-ninja/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/codebook/package.nix b/pkgs/by-name/co/codebook/package.nix
-index ecdf34bd537c..0e3c6f168164 100644
---- a/pkgs/by-name/co/codebook/package.nix
-+++ b/pkgs/by-name/co/codebook/package.nix
-@@ -7,17 +7,17 @@
+diff --git a/pkgs/development/python-modules/django-ninja/default.nix b/pkgs/development/python-modules/django-ninja/default.nix
+index 664a9ab7f143..4d23f1c52602 100644
+--- a/pkgs/development/python-modules/django-ninja/default.nix
++++ b/pkgs/development/python-modules/django-ninja/default.nix
+@@ -14,7 +14,7 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codebook";
--  version = "0.3.9";
-+  version = "0.3.10";
+ buildPythonPackage rec {
+   pname = "django-ninja";
+-  version = "1.4.3";
++  version = "1.4.3t";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "blopker";
-     repo = "codebook";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yt7eQIQvufqPO8NIs7MMUyPGSSE7Vazou7MWZ5yinHk=";
-+    hash = "sha256-MBhPVCnNXIFqwhWEY9ZDFVEQf7DRq2ZY6mamaMfneCc=";
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "vitalik";
+     repo = "django-ninja";
+     tag = "v${version}";
+-    hash = "sha256-6uef+e1o7XTp5MRi/NpsJGCFT28bh2UnKdS2IfzzmAY=";
++    hash = "sha256-IiOj2fBuClHyIdn/r3XxKwO+DyrgahagUKrxp+YKZ4E=";
    };
  
-   buildAndTestSubdir = "crates/codebook-lsp";
--  cargoHash = "sha256-3KCE+OK4hw/CsczY52OgLp+RBsySO5tNlwbmtHD05qs=";
-+  cargoHash = "sha256-LiVveJ27R6Joz3hpCn2sSiikMlerusSjD/eLfn+gaEw=";
- 
-   # Integration tests require internet access for dictionaries
-   doCheck = false;
+   build-system = [ flit-core ];
