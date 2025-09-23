@@ -1,19 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: 0.5.0-rc.7 -> 0.5.0-rc.8
-Date: Tue, 23 Sep 2025 21:24:14 +0000
-Message-ID: <445125.r3259641758@nixpkgs.nixlore.dev>
-In-Reply-To: <445125@nixpkgs.nixlore.dev>
-References: <445125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpkg: fix build on case-insensitive filesystems; add install check
+Date: Tue, 23 Sep 2025 21:38:15 +0000
+Message-ID: <445168.c3325635703@nixpkgs.nixlore.dev>
+In-Reply-To: <445168@nixpkgs.nixlore.dev>
+References: <445168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445125#pullrequestreview-3259641758
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445168#issuecomment-3325635703
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Running for days with no issues, LGTM!
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+Anyway, how to fix this on Darwin without downgrading? I am not aware that one can download a file from a Launchpad repo without cloning.
