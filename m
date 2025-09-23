@@ -1,43 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.bleak: 1.0.1 -> 1.1.1
-Date: Tue, 23 Sep 2025 12:16:25 +0000
-Message-ID: <445523.patch.3bf7ce06147c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.bluetooth-adapters: 2.1.0 -> 2.1.1
+Date: Tue, 23 Sep 2025 12:16:26 +0000
+Message-ID: <445523.patch.6ed1c9c510c2@nixpkgs.nixlore.dev>
 In-Reply-To: <445523@nixpkgs.nixlore.dev>
 References: <445523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445523/commits/3bf7ce06147c2f906e7e1a3826ff87c9be041c0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445523/commits/6ed1c9c510c2e1760a1ddf9e670b9ff0afc3da31
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hbldh/bleak/compare/v1.0.1...v1.1.1
+Diff: https://github.com/Bluetooth-Devices/bluetooth-adapters/compare/v2.1.0...v2.1.1
 
-Changelog: https://github.com/hbldh/bleak/blob/v1.1.1/CHANGELOG.rst
+Changelog: https://github.com/Bluetooth-Devices/bluetooth-adapters/releases/tag/v2.1.1
 ---
- pkgs/development/python-modules/bleak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bluetooth-adapters/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
-index 6ac36b12b90c..8fd97203fc4e 100644
---- a/pkgs/development/python-modules/bleak/default.nix
-+++ b/pkgs/development/python-modules/bleak/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+index b0d0e9d2cf5e..8a6f6c7e983a 100644
+--- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
++++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "bleak";
--  version = "1.0.1";
-+  version = "1.1.1";
+   pname = "bluetooth-adapters";
+-  version = "2.1.0";
++  version = "2.1.1";
    pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "hbldh";
-     repo = "bleak";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "bluetooth-adapters";
      tag = "v${version}";
--    hash = "sha256-JHTyTHMMZDD75baQK3nf4R+8eW0Tt62CMTXb8eRKp94=";
-+    hash = "sha256-z0Mxr1pUQWNEK01PKMV/CzpW+GeCRcv/+9BADts1FuU=";
+-    hash = "sha256-euAyVSBmlMsPMUnxn8L7p0n939TQe4id+JTtUk4pHIY=";
++    hash = "sha256-M9Me+fTaw//wGVd9Ss9iYB7RMgfkxJZz2lT60lHe3Vg=";
    };
  
-   postPatch = ''
+   outputs = [
+@@ -71,7 +71,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Tools to enumerate and find Bluetooth Adapters";
+     homepage = "https://github.com/Bluetooth-Devices/bluetooth-adapters";
+-    changelog = "https://github.com/bluetooth-devices/bluetooth-adapters/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/Bluetooth-Devices/bluetooth-adapters/releases/tag/${src.tag}";
+     license = lib.licenses.asl20;
+     teams = [ lib.teams.home-assistant ];
+   };
