@@ -1,27 +1,20 @@
-From: "auscyber" <auscyber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
-Date: Tue, 23 Sep 2025 07:04:22 +0000
-Message-ID: <445407.rc2371365530@nixpkgs.nixlore.dev>
-In-Reply-To: <445407.rc2371359102@nixpkgs.nixlore.dev>
-References: <445407@nixpkgs.nixlore.dev> <445407.rc2371359102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] jdk11: 11.0.27+6 -> 11.0.28+6
+Date: Tue, 23 Sep 2025 07:04:30 +0000
+Message-ID: <445424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#discussion_r2371365530
-X-GitHub-Login: auscyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445424
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kanata/package.nix b/pkgs/by-name/ka/kanata/package.nix
-> @@ -47,6 +49,17 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +      karabiner-dk.override ({
-> +        driver-version = builtins.readFile "${
-> +          runCommand "darwin-driver-version" { } ''
-> +            DRIVER_FOLDER="$(find "${finalAttrs.cargoDeps}" -type d -name "karabiner-driverkit-*" )"
-> +            cat "$DRIVER_FOLDER/c_src/Karabiner-DriverKit-VirtualHIDDevice/version.json" | ${lib.getExe jq} --raw-output .package_version | tr -d '\n' > $out
-> +          ''
-> +
-> +        }";
+Bot-based backport to `release-25.05`, triggered by a label in #427252.
 
-how do we work around this then?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445424
+base-commit: d1d883129b193f0b495d75c148c2c3a7d95789a0
