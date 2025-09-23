@@ -1,15 +1,15 @@
-From: "sigmonsays" <sigmonsays@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sncli: init at 0.4.4
-Date: Tue, 23 Sep 2025 03:40:15 +0000
-Message-ID: <427228.closed.1758598815@nixpkgs.nixlore.dev>
-In-Reply-To: <427228@nixpkgs.nixlore.dev>
-References: <427228@nixpkgs.nixlore.dev>
+Subject: Re: buildFlutterApplication equivilent that works like buildNpmPackage
+Date: Tue, 23 Sep 2025 05:30:26 +0000
+Message-ID: <427325.c3322481253@nixpkgs.nixlore.dev>
+In-Reply-To: <427325@nixpkgs.nixlore.dev>
+References: <427325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427228
-X-GitHub-Login: sigmonsays
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427325#issuecomment-3322481253
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue can be closed; there's nothing to improve at this time.
