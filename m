@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/99] surrealdb: 2.3.8 -> 2.3.10
-Date: Tue, 23 Sep 2025 10:22:30 +0000
-Message-ID: <445493.patch.f40a27f64716@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/99] xed: 2025.03.02 -> 2025.06.08
+Date: Tue, 23 Sep 2025 10:22:31 +0000
+Message-ID: <445493.patch.ad033c03c2b9@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/f40a27f647167ee40364b11e823bc471ed0e6fe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/ad033c03c2b9105f0cd0227bafbc1c3d7583207e
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/surrealdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/xe/xed/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
-index 1934e39325ea..affd7a93ed0a 100644
---- a/pkgs/by-name/su/surrealdb/package.nix
-+++ b/pkgs/by-name/su/surrealdb/package.nix
-@@ -10,16 +10,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "surrealdb";
--  version = "2.3.8";
-+  version = "2.3.10";
+diff --git a/pkgs/by-name/xe/xed/package.nix b/pkgs/by-name/xe/xed/package.nix
+index 33c20973596e..a6a46769f879 100644
+--- a/pkgs/by-name/xe/xed/package.nix
++++ b/pkgs/by-name/xe/xed/package.nix
+@@ -34,13 +34,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xed";
+-  version = "2025.03.02";
++  version = "2025.06.08";
  
    src = fetchFromGitHub {
-     owner = "surrealdb";
-     repo = "surrealdb";
+     owner = "intelxed";
+     repo = "xed";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-PiX08u2MsSLIujQg57P6ofTOHCmbZhjVUot0zrQGOKQ=";
-+    hash = "sha256-0j1AzdSbeIyyHtK7zFL1JWDat8cry0z+VD5toCX0RmY=";
+-    hash = "sha256-shQYgbUC06+x+3TNdOJA6y6Wea/8lqexkgBWk3AOOMA=";
++    hash = "sha256-FXVWCq7ykuSsVx8iB7WkFD7DDq6o/4bgsS0YJQWE+XM=";
    };
  
--  cargoHash = "sha256-mS2/38pSPp6f3OXze+nYhFlcHGslCai6dPnPOQMWqxM=";
-+  cargoHash = "sha256-ep04Nt3pIQVnFPuauzuk0YMQGMJOqlT0rWFOEmBVkPY=";
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
    postPatch = ''
