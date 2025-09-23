@@ -1,37 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 86/99] python3Packages.ipynbname: 2024.1.0.0 -> 2025.8.0.0
-Date: Tue, 23 Sep 2025 10:23:28 +0000
-Message-ID: <445493.patch.5513626ad81a@nixpkgs.nixlore.dev>
+Subject: [PATCH 87/99] python3Packages.imgdiff: 1.7.1 -> 1.8.0
+Date: Tue, 23 Sep 2025 10:23:29 +0000
+Message-ID: <445493.patch.8581062e3fff@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/5513626ad81a0b5a3fb2653f28455186c021d8d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/8581062e3fffcb48b67b74d32dade3d7e6ddd692
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipynbname/default.nix | 4 ++--
+ pkgs/development/python-modules/imgdiff/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipynbname/default.nix b/pkgs/development/python-modules/ipynbname/default.nix
-index 24e8f7393098..88022b4e5622 100644
---- a/pkgs/development/python-modules/ipynbname/default.nix
-+++ b/pkgs/development/python-modules/ipynbname/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/imgdiff/default.nix b/pkgs/development/python-modules/imgdiff/default.nix
+index 6a168c965d67..f9fbafb80535 100644
+--- a/pkgs/development/python-modules/imgdiff/default.nix
++++ b/pkgs/development/python-modules/imgdiff/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "ipynbname";
--  version = "2024.1.0.0";
-+  version = "2025.8.0.0";
-   pyproject = true;
+   pname = "imgdiff";
+-  version = "1.7.1";
++  version = "1.8.0";
+   format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HTxpze6Kl4FPRWpyBOnMGVtLu0ueRcvnV3lrFiST9gY=";
-+    hash = "sha256-3Mg2fGTEqfC6pqzqPlCf1mlr9dgcmrzrOG4q1u/KyTU=";
+   src = fetchFromGitHub {
+     owner = "mgedmin";
+     repo = "imgdiff";
+     rev = version;
+-    hash = "sha256-Y5nUnjihRpVVehhP1LUgfuJN5nCxEJu6P1w99Igpxjs=";
++    hash = "sha256-Ko2m6rLKUmRveHIeIylGWFXyDwlf3E7mkNHKxk7HBbA=";
    };
  
-   build-system = [ setuptools ];
+   propagatedBuildInputs = [ pillow ];
