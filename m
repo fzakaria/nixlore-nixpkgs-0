@@ -1,15 +1,43 @@
-From: "lesbiannix" <lesbiannix@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] [24.11] teams/ci: init (#418427)
-Date: Tue, 23 Sep 2025 04:07:42 +0000
-Message-ID: <445404.patch.668d0b83fc90@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] matrix-synapse: 1.131.0 -> 1.132.0
+Date: Tue, 23 Sep 2025 04:07:43 +0000
+Message-ID: <445404.patch.f1f28bbfc833@nixpkgs.nixlore.dev>
 In-Reply-To: <445404@nixpkgs.nixlore.dev>
 References: <445404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/668d0b83fc9058badef96ad3bece66307c048bbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445404/commits/f1f28bbfc833b49009479d05cc53835866d0ca97
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 668d0b83fc9058badef96ad3bece66307c048bbd is a merge and has no patch of its own.]
+Diff: https://github.com/element-hq/synapse/compare/v1.131.0...v1.132.0
+
+Changelog: https://github.com/element-hq/synapse/releases/tag/v1.132.0
+(cherry picked from commit 83ef4fc3871086eb93bebd10adcf2a7cdd3c3f97)
+---
+ pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+index 866797f9e63f..9ca1a24d1764 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -17,14 +17,14 @@ let
+ in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.131.0";
++  version = "1.132.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-nXDVkuV5GCk0Lp4LfyiModKdO30PJ40B5mXdm5tMHQo=";
++    hash = "sha256-yKoBYwd2djHAawBJRcbdrJH16+MHpYQnU7h39SvWqYE=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
