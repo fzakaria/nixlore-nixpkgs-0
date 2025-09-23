@@ -1,15 +1,17 @@
-From: "vimlinuz" <vimlinuz@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] add: nightdiamond cursor
-Date: Tue, 23 Sep 2025 17:34:42 +0000
-Message-ID: <445590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxfont_2: add xorgproto to propagatedBuildInputs
+Date: Tue, 23 Sep 2025 17:38:57 +0000
+Message-ID: <445591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445590
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445591
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+had this change locally for #436179 but i seemingly forgot to push it
+it is in the `Requires` of `xfont2.pc`
 
 ## Things done
 
@@ -50,5 +52,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/445590
-base-commit: 336d69562c3a0c9a041fbeea88c944367efbed84
+GitHub: https://github.com/NixOS/nixpkgs/pull/445591
+base-commit: 82b0c16445266ea543f99a911e61f143b74709c5
