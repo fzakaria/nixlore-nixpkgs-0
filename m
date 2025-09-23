@@ -1,35 +1,20 @@
-From: "Daniel Baker" <daniel.n.baker@gmail.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/team-list: update marketing team to current standing
-Date: Tue, 23 Sep 2025 04:28:37 +0000
-Message-ID: <445406.patch.15c6fc06c68f@nixpkgs.nixlore.dev>
-In-Reply-To: <445406@nixpkgs.nixlore.dev>
-References: <445406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: Replace rec with finalAttrs; add djds@ to maintainers
+Date: Tue, 23 Sep 2025 04:31:48 +0000
+Message-ID: <445402.c3322377132@nixpkgs.nixlore.dev>
+In-Reply-To: <445402@nixpkgs.nixlore.dev>
+References: <445402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445406/commits/15c6fc06c68fb32e9d3f41fb44d52f874f2ce08d
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445402#issuecomment-3322377132
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 1446a3a372ea..4046a3f3e3cd 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -843,8 +843,12 @@ with lib.maintainers;
- 
-   marketing = {
-     members = [
-+      djacu
-+      flyfloh
-+      thilobillerbeck
-       tomberek
-     ];
-+    githubTeams = [ "marketing-team" ];
-     scope = "Marketing of Nix/NixOS/nixpkgs.";
-     shortName = "Marketing";
-     enableFeatureFreezePing = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445402`
+Commit: `003ccb5827aa438de264bfbec7cc57e03ffde51c`
