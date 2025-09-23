@@ -1,17 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/autoUpgrade: add runGarbageCollection option
-Date: Tue, 23 Sep 2025 07:48:53 +0000
-Message-ID: <441565.r3256702374@nixpkgs.nixlore.dev>
-In-Reply-To: <441565@nixpkgs.nixlore.dev>
-References: <441565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squawk: 2.24.0 -> 2.26.0
+Date: Tue, 23 Sep 2025 08:56:49 +0000
+Message-ID: <441619.merged.1758617809@nixpkgs.nixlore.dev>
+In-Reply-To: <441619@nixpkgs.nixlore.dev>
+References: <441619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441565#pullrequestreview-3256702374
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441619
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Merged into master as 6dfcadd7b4f7599ed2fb525886846fc3d918dc57.
