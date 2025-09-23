@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: Move shell completions to package
-Date: Tue, 23 Sep 2025 19:11:55 +0000
-Message-ID: <444067.merged.1758654715@nixpkgs.nixlore.dev>
-In-Reply-To: <444067@nixpkgs.nixlore.dev>
-References: <444067@nixpkgs.nixlore.dev>
+Subject: Re: ruby/ruby gems: ongoing governance dispute
+Date: Tue, 23 Sep 2025 19:49:13 +0000
+Message-ID: <444341.c3325329761@nixpkgs.nixlore.dev>
+In-Reply-To: <444341@nixpkgs.nixlore.dev>
+References: <444341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444067
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444341#issuecomment-3325329761
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9be5a32fd06e5fbb12fb67fb9c0931e7c0388d5.
+This [post](https://joel.drapper.me/p/rubygems-takeover/) contains a summary and a longer version of what's known so far of this situation.
