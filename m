@@ -1,28 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typr: init at 1.0.1.20
-Date: Tue, 23 Sep 2025 21:25:30 +0000
-Message-ID: <444295.rc2373494153@nixpkgs.nixlore.dev>
-In-Reply-To: <444295.patch.1981a619ae76@nixpkgs.nixlore.dev>
-References: <444295@nixpkgs.nixlore.dev> <444295.patch.1981a619ae76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
+Date: Tue, 23 Sep 2025 21:52:40 +0000
+Message-ID: <444470.c3325666512@nixpkgs.nixlore.dev>
+In-Reply-To: <444470@nixpkgs.nixlore.dev>
+References: <444470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444295#discussion_r2373494153
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#issuecomment-3325666512
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typr/package.nix b/pkgs/by-name/ty/typr/package.nix
-> @@ -0,0 +1,33 @@
-> +{
-> +  lib,
-> +  python3,
-> +  python3Packages,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +python3.pkgs.buildPythonPackage rec {
+I think I've addressed everything that's been mentioned, but I've been incrementally cleaning up, so more review wouldn't hurt.
 
-```suggestion
-python3Packages.buildPythonApplication rec {
-```
+I've run treefmt on each commit and made sure the new packages all build on their initial commits.
