@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rennsax" <rennsax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nheko: apply patch to fix rendering of replies with QT 6.9.2
-Date: Tue, 23 Sep 2025 11:51:17 +0000
-Message-ID: <445501.merged.1758628277@nixpkgs.nixlore.dev>
-In-Reply-To: <445501@nixpkgs.nixlore.dev>
-References: <445501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmake: 3.0.2 -> 3.0.3
+Date: Tue, 23 Sep 2025 11:51:26 +0000
+Message-ID: <445502.c3323675888@nixpkgs.nixlore.dev>
+In-Reply-To: <445502@nixpkgs.nixlore.dev>
+References: <445502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445501
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445502#issuecomment-3323675888
+X-GitHub-Login: rennsax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b1cab68a3f940c211001f3cdfa9eebaa39607f33.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445502`
+Commit: `8b4dbc1fd31027ed1ba0f04b71126cb69a073b56`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- xmake
