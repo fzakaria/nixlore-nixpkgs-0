@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/99] python3Packages.types-docutils: 0.21.0.20250809 -> 0.22.1.20250923
-Date: Tue, 23 Sep 2025 10:22:50 +0000
-Message-ID: <445493.patch.becb154bb485@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/99] jailer: 16.7.1 -> 16.9.1
+Date: Tue, 23 Sep 2025 10:22:51 +0000
+Message-ID: <445493.patch.ade3339d8500@nixpkgs.nixlore.dev>
 In-Reply-To: <445493@nixpkgs.nixlore.dev>
 References: <445493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/becb154bb485172cb73239d454f58325bc03cdab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445493/commits/ade3339d8500df131d5d40e131390edc23066810
 X-GitHub-Login: edejong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-docutils/default.nix | 4 ++--
+ pkgs/by-name/ja/jailer/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-docutils/default.nix b/pkgs/development/python-modules/types-docutils/default.nix
-index 052de2aac69a..9e2245b243d3 100644
---- a/pkgs/development/python-modules/types-docutils/default.nix
-+++ b/pkgs/development/python-modules/types-docutils/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/ja/jailer/package.nix b/pkgs/by-name/ja/jailer/package.nix
+index de40f0bbe8ec..a3d1f9a108ae 100644
+--- a/pkgs/by-name/ja/jailer/package.nix
++++ b/pkgs/by-name/ja/jailer/package.nix
+@@ -14,13 +14,13 @@
  
- buildPythonPackage rec {
-   pname = "types-docutils";
--  version = "0.21.0.20250809";
-+  version = "0.22.1.20250923";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jailer";
+-  version = "16.7.1";
++  version = "16.9.1";
  
-   src = fetchPypi {
-     pname = "types_docutils";
-     inherit version;
--    hash = "sha256-zCRTyH3HKbWq5JlZdJbk9ptEql/MsnBR7Yu1WwvV4xs=";
-+    hash = "sha256-93VMfuq0QUQJXih7s6/LltaTbcP6Myz/Tl71UzuqGY8=";
+   src = fetchFromGitHub {
+     owner = "Wisser";
+     repo = "Jailer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-76l8f8CKUxbpR3xeWtbcUt67c44W/2Kv9tKDfvHBCLo=";
++    hash = "sha256-6lyPWzC3nE4wFYzcfXRIl8sr8rtCQ1wX5wZuMrQQHhI=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [
