@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knxd: 0.14.71 -> 0.14.73
-Date: Tue, 23 Sep 2025 12:47:01 +0000
-Message-ID: <444590.merged.1758631621@nixpkgs.nixlore.dev>
-In-Reply-To: <444590@nixpkgs.nixlore.dev>
-References: <444590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/beszel: init module (server monitoring app)
+Date: Tue, 23 Sep 2025 12:51:04 +0000
+Message-ID: <444936.c3323884499@nixpkgs.nixlore.dev>
+In-Reply-To: <444936@nixpkgs.nixlore.dev>
+References: <444936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444590
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444936#issuecomment-3323884499
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 958326b9c1b282c65ed7fe9ff4be9bfee75ff1a2.
+Thanks for the PR! Have you taken a look at #380731? Could you highlight where the differences are?
