@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] electron: fix LLVM 21+ build by backporting patch
-Date: Tue, 23 Sep 2025 01:59:01 +0000
-Message-ID: <445370.r3255785569@nixpkgs.nixlore.dev>
-In-Reply-To: <445370@nixpkgs.nixlore.dev>
-References: <445370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots: 0.19.0 -> 0.19.1
+Date: Tue, 23 Sep 2025 02:04:40 +0000
+Message-ID: <445317.r3255803866@nixpkgs.nixlore.dev>
+In-Reply-To: <445317@nixpkgs.nixlore.dev>
+References: <445317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445370#pullrequestreview-3255785569
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445317#pullrequestreview-3255803866
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>
