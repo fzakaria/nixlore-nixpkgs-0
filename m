@@ -1,27 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shh: 2025.7.13 -> 2025.9.22
-Date: Tue, 23 Sep 2025 10:42:03 +0000
-Message-ID: <445216.rc2371881844@nixpkgs.nixlore.dev>
-In-Reply-To: <445216.rc2371572174@nixpkgs.nixlore.dev>
-References: <445216@nixpkgs.nixlore.dev> <445216.rc2371572174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.13 -> 2.0.14
+Date: Tue, 23 Sep 2025 10:42:40 +0000
+Message-ID: <445330.r3257324798@nixpkgs.nixlore.dev>
+In-Reply-To: <445330@nixpkgs.nixlore.dev>
+References: <445330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445216#discussion_r2371881844
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445330#pullrequestreview-3257324798
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shh/vm-test.nix b/pkgs/by-name/sh/shh/vm-test.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    start_all()
-> +    machine.wait_for_unit("multi-user.target")
-> +
-> +    result = machine.succeed("shh run --mode aggressive --filesystem-whitelisting --network-firewalling -- hello")
-> +
-> +    assert "Hello, world!" in result
-> +    assert "Start of suggested service options" in result
-> +    assert "ProtectSystem=strict" in result
+Approved.
 
-matching @kuflierl's input I'll drop the VM test and raise it in a separate PR :)
+Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>
