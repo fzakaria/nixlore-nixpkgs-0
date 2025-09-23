@@ -1,57 +1,57 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] thrift: 0.21.0 -> 0.22.0
-Date: Tue, 23 Sep 2025 07:18:57 +0000
-Message-ID: <445433.patch.6745d72d7fb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] thrift: fix CMake flags
+Date: Tue, 23 Sep 2025 07:18:58 +0000
+Message-ID: <445433.patch.920d6e9acf45@nixpkgs.nixlore.dev>
 In-Reply-To: <445433@nixpkgs.nixlore.dev>
 References: <445433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445433/commits/6745d72d7fb53623ceccbcd7703e8e2bb4d68229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445433/commits/920d6e9acf4580c0181059071c9ba947c6abd36f
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/apache/thrift/compare/v0.21.0...v0.21.0
+logs did contain
+```
+thrift> --     Build shared libraries:                   OFF
+```
+
+And upstream README in lib/cpp says:
+```
+THRIFT-4732:
+The CMake build options WITH_SHARED_LIBS and WITH_STATIC_LIBS are deprecated.
+The project no longer performs a side-by-side static and shared build; you
+tell CMake through BUILD_SHARED_LIBS whether to make shared or static
+libraries now.  This is CMake standard behavior.
+```
 ---
- pkgs/by-name/th/thrift/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/th/thrift/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/th/thrift/package.nix b/pkgs/by-name/th/thrift/package.nix
-index 785acd45774c..829cf5c8a2eb 100644
+index 829cf5c8a2eb..eed8dc883783 100644
 --- a/pkgs/by-name/th/thrift/package.nix
 +++ b/pkgs/by-name/th/thrift/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenv,
--  fetchpatch,
-   fetchFromGitHub,
-   boost,
-   zlib,
-@@ -15,15 +14,15 @@
-   static ? stdenv.hostPlatform.isStatic,
- }:
+@@ -64,16 +64,14 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "thrift";
--  version = "0.21.0";
-+  version = "0.22.0";
+   cmakeFlags = [
+-    "-DBUILD_JAVASCRIPT:BOOL=OFF"
+-    "-DBUILD_NODEJS:BOOL=OFF"
++    (lib.cmakeBool "BUILD_JAVASCRIPT" false)
++    (lib.cmakeBool "BUILD_NODEJS" false)
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!static))
++    (lib.cmakeBool "OPENSSL_USE_STATIC_LIBS" static)
  
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "thrift";
--    tag = "v0.21.0";
--    hash = "sha256-OF/pFG8OXROsyYGf6jgfVTYTrTc8UB5QJh4gbostFfU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-gGAO+D0A/hEoHMm6OvRBc1Mks9y52kfd0q/Sg96pdW4=";
-   };
+     # FIXME: Fails to link in static mode with undefined reference to
+     # `boost::unit_test::unit_test_main(bool (*)(), int, char**)'
+-    "-DBUILD_TESTING:BOOL=${if static then "OFF" else "ON"}"
+-  ]
+-  ++ lib.optionals static [
+-    "-DWITH_STATIC_LIB:BOOL=ON"
+-    "-DOPENSSL_USE_STATIC_LIBS=ON"
++    (lib.cmakeBool "BUILD_TESTING" (!static))
+   ];
  
-   # Workaround to make the Python wrapper not drop this package:
-@@ -97,4 +96,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ bjornfor ];
-   };
--}
-+})
+   doCheck = !static;
