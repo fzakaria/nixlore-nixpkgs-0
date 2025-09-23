@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.reditorsupport.r-syntax: init at 0.1.3
-Date: Tue, 23 Sep 2025 06:12:58 +0000
-Message-ID: <445246.merged.1758607978@nixpkgs.nixlore.dev>
-In-Reply-To: <445246@nixpkgs.nixlore.dev>
-References: <445246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilfs-utils: 2.2.11 -> 2.2.12
+Date: Tue, 23 Sep 2025 06:14:32 +0000
+Message-ID: <445259.c3322569910@nixpkgs.nixlore.dev>
+In-Reply-To: <445259@nixpkgs.nixlore.dev>
+References: <445259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445246
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445259#issuecomment-3322569910
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 890f8f0b158a727eb3fc046d7533173ea7447127.
+@ofborg build lomiri.mediascanner2
