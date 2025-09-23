@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Package.dashscope: init at 1.24.4
-Date: Tue, 23 Sep 2025 03:58:49 +0000
-Message-ID: <444975.c3322323118@nixpkgs.nixlore.dev>
-In-Reply-To: <444975@nixpkgs.nixlore.dev>
-References: <444975@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Tue, 23 Sep 2025 04:05:25 +0000
+Message-ID: <444721.c3322336390@nixpkgs.nixlore.dev>
+In-Reply-To: <444721@nixpkgs.nixlore.dev>
+References: <444721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444975#issuecomment-3322323118
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444721#issuecomment-3322336390
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+On the CUDA front, I’d like to have CUDA 13.0 included: #437723.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5885
+Although that’s in no way release blocking since it’s not built by Hydra 🤷‍♂️
