@@ -1,12 +1,12 @@
 From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pixelmatch: init at 0.3.0 and fix folium
-Date: Wed, 24 Sep 2025 09:33:14 +0000
-Message-ID: <439528.c3327441321@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 10:56:36 +0000
+Message-ID: <439528.c3327762201@nixpkgs.nixlore.dev>
 In-Reply-To: <439528@nixpkgs.nixlore.dev>
 References: <439528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528#issuecomment-3327441321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528#issuecomment-3327762201
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,18 +22,14 @@ Commit: `adbd73d8e6d0b54414d9a351e26135a848fd64c2`
 ---
 ### `x86_64-linux`
 
-  :x: 16 packages failed to build:
+  :x: 12 packages failed to build:
 
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
 - python312Packages.geoarrow-pandas
 - python312Packages.geoarrow-pandas.dist
 - python312Packages.geoarrow-pyarrow
 - python312Packages.geoarrow-pyarrow.dist
 - python312Packages.msticpy
 - python312Packages.msticpy.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
 - python313Packages.geoarrow-pandas
 - python313Packages.geoarrow-pandas.dist
 - python313Packages.geoarrow-pyarrow
@@ -41,8 +37,10 @@ Commit: `adbd73d8e6d0b54414d9a351e26135a848fd64c2`
 - python313Packages.msticpy
 - python313Packages.msticpy.dist
 
-  :white_check_mark: 71 packages built:
+  :white_check_mark: 75 packages built:
 
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
 - python312Packages.folium
 - python312Packages.folium.dist
 - python312Packages.geodatasets
@@ -75,6 +73,8 @@ Commit: `adbd73d8e6d0b54414d9a351e26135a848fd64c2`
 - python312Packages.pixelmatch.dist
 - python312Packages.plotnine
 - python312Packages.plotnine.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
 - python312Packages.wktutils
 - python312Packages.wktutils.dist
 - python313Packages.bsuite
