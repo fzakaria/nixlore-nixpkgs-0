@@ -1,50 +1,56 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libpq: 17.6 -> 18.0
-Date: Wed, 24 Sep 2025 10:36:24 +0000
-Message-ID: <445761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] krb5: fix build on FreeBSD
+Date: Wed, 24 Sep 2025 10:36:25 +0000
+Message-ID: <445761.patch.45a1cbb1256e@nixpkgs.nixlore.dev>
+In-Reply-To: <445761@nixpkgs.nixlore.dev>
+References: <445761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445761/commits/45a1cbb1256e02f48c1fc0f82585da90d0b6a582
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PostgreSQL 18 will be released tomorrow, so no release notes, yet.
+Failed with:
 
-The new `libpq` version now has OAuth support via `curl`, thus I copied the respective flags and deps from `generic.nix`.
+```
+packet.c:481:16: error: use of undeclared identifier 'ENODATA'
+  481 |         return ENODATA;
+      |                ^
+1 error generated.
+```
 
-While testing, I noticed that `libkrb5` was broken on FreeBSD, so fixed that as well.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (pkgs + pkgsStatic)
-  - [x] aarch64-linux (pkgs + pkgsStatic)
-  - [x] x86_64-darwin (pkgs + pkgsStatic)
-  - [x] aarch64-darwin (pkgs + pkgsStatic)
-  - [x] x86_64-freebsd (pkgsCross)
-- [x] Build PostgREST as an exemplary consumer on x86_64-linux (pkgs + pkgsStatic)
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixed by applying a patch from FreeBSD ports.
 ---
+ pkgs/development/libraries/kerberos/krb5.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445761
-base-commit: 385b5fff463d7437de68b1b7295a5fc4fe99cdd8
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index 514fe0155826..ef1eeeeec289 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   bootstrap_cmds,
+   byacc, # can also use bison, but byacc has fewer dependencies
+   keyutils,
+@@ -42,6 +43,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-GogyuMrZI+u/E5T2fi789B46SfRgKFpm41reyPoAU68=";
+   };
+ 
++  patches = lib.optionals stdenv.hostPlatform.isFreeBSD [
++    (fetchpatch {
++      name = "fix-missing-ENODATA.patch";
++      url = "https://cgit.freebsd.org/ports/plain/security/krb5-122/files/patch-lib_krad_packet.c?id=0501f716c4aff7880fde56e42d641ef504593b7d";
++      extraPrefix = "";
++      hash = "sha256-l8ev+WrDKbTqwgBRYhfJGELkCCE8mJTqVHFBvvCPvgE=";
++    })
++  ];
++
+   outputs = [
+     "out"
+     "lib"
