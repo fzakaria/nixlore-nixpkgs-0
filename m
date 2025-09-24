@@ -1,15 +1,21 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "w-andre" <w-andre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factoriolab: 3.17.2 -> 3.17.5
-Date: Wed, 24 Sep 2025 15:10:29 +0000
-Message-ID: <445403.merged.1758726629@nixpkgs.nixlore.dev>
-In-Reply-To: <445403@nixpkgs.nixlore.dev>
-References: <445403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
+Date: Wed, 24 Sep 2025 15:14:55 +0000
+Message-ID: <445407.c3329252353@nixpkgs.nixlore.dev>
+In-Reply-To: <445407@nixpkgs.nixlore.dev>
+References: <445407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445403
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#issuecomment-3329252353
+X-GitHub-Login: w-andre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c954d97c52242a84e64d76a0fe925411cb30cf39.
+Hi @auscyber,
+
+Thanks for working on this! I was curious why the files (e.g. `._embedded.provisionprofile`) need to be removed, so I tried unpacking the payload locally on macOS. The system default cpio there is actually bsdcpio (from libarchive, not GNU cpio), and with that tool the extra files are not created in the first place.
+
+This suggests that explicitly using bsdcpio might avoid the need for manual cleanup.
+
+What do you think?
