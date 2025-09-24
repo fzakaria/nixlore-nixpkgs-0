@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.bluetooth-adapters: 2.1.0 -> 2.1.1
-Date: Wed, 24 Sep 2025 10:59:46 +0000
-Message-ID: <445523.merged.1758711586@nixpkgs.nixlore.dev>
-In-Reply-To: <445523@nixpkgs.nixlore.dev>
-References: <445523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2025.09.05 -> 2025.09.23
+Date: Wed, 24 Sep 2025 11:44:34 +0000
+Message-ID: <445452.c3328009865@nixpkgs.nixlore.dev>
+In-Reply-To: <445452@nixpkgs.nixlore.dev>
+References: <445452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445523
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445452#issuecomment-3328009865
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9745d4f265456fa0a70f802c371ef6eb5d4f7d51.
+Successfully created backport PR for `release-25.05`:
+- #445770
