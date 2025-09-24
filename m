@@ -1,17 +1,28 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-init: init at 0.1.0
-Date: Tue, 23 Sep 2025 12:52:09 +0000
-Message-ID: <433154.c3323888274@nixpkgs.nixlore.dev>
-In-Reply-To: <433154@nixpkgs.nixlore.dev>
-References: <433154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlink: fix build on darwin
+Date: Wed, 24 Sep 2025 12:43:58 +0000
+Message-ID: <433166.rc2375670532@nixpkgs.nixlore.dev>
+In-Reply-To: <433166.patch.2efb4f73f15b@nixpkgs.nixlore.dev>
+References: <433166@nixpkgs.nixlore.dev> <433166.patch.2efb4f73f15b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433154#issuecomment-3323888274
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433166#discussion_r2375670532
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can press "merge when ready", which adds it to the merge queue. It won't wait on ofborg, it just will never say anything different than "merge when ready" since enabling merge queues.
+> diff --git a/pkgs/by-name/wl/wlink/package.nix b/pkgs/by-name/wl/wlink/package.nix
+> @@ -43,8 +47,8 @@ rustPlatform.buildRustPackage rec {
+>        mit # or
+>        asl20
+>      ];
+> -    platforms = with lib.platforms; linux ++ darwin ++ windows;
+> -    broken = !stdenv.hostPlatform.isLinux;
+> +    platforms = with lib.platforms; linux ++ lib.platforms.darwin ++ windows;
 
-Ah Ok, I didn't know that thank you!
+The `with lib.platforms;` here allows you to drop `lib.platforms`, so you can just do:
+
+```suggestion
+    platforms = with lib.platforms; linux ++ darwin ++ windows;
+```
