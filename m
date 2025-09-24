@@ -1,19 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] laszip_2: build with autoreconfHook
-Date: Wed, 24 Sep 2025 08:00:47 +0000
-Message-ID: <445081.c3327095257@nixpkgs.nixlore.dev>
-In-Reply-To: <445081@nixpkgs.nixlore.dev>
-References: <445081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitnuro: 1.4.2 -> 1.5.0
+Date: Wed, 24 Sep 2025 08:18:24 +0000
+Message-ID: <445522.c3327155528@nixpkgs.nixlore.dev>
+In-Reply-To: <445522@nixpkgs.nixlore.dev>
+References: <445522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445081#issuecomment-3327095257
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445522#issuecomment-3327155528
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-laszip iirc also goes into vtk.
+## `nixpkgs-review` result
 
-> Does cmake v4 has long term backward compatilbilty with version 3.10
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Yes, this is the plan.
+Command: `nixpkgs-review pr 445522`
+Commit: `87682514713ca45e6f22a1fca5a5455d7e5c99e8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitnuro
