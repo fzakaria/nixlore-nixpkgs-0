@@ -1,17 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.hostapd: convert iwd assertion ito an warning
+Subject: [PATCH 4/4] nixosTests.postgresql.anonymizer: silence warning
 Date: Wed, 24 Sep 2025 12:35:10 +0000
-Message-ID: <445760.r3262686367@nixpkgs.nixlore.dev>
-In-Reply-To: <445760@nixpkgs.nixlore.dev>
-References: <445760@nixpkgs.nixlore.dev>
+Message-ID: <445784.patch.df837de00a6c@nixpkgs.nixlore.dev>
+In-Reply-To: <445784@nixpkgs.nixlore.dev>
+References: <445784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445760#pullrequestreview-3262686367
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445784/commits/df837de00a6cfcc9ef5124d808f5fbd025f2aadf
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ nixos/tests/postgresql/anonymizer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+diff --git a/nixos/tests/postgresql/anonymizer.nix b/nixos/tests/postgresql/anonymizer.nix
+index be533d718c4e..1e80fd6e629b 100644
+--- a/nixos/tests/postgresql/anonymizer.nix
++++ b/nixos/tests/postgresql/anonymizer.nix
+@@ -61,7 +61,7 @@ let
+                 COPY public.player ...
+                 1,Shields,
+                 2,Salazar,
+-                \.
++                \\.
+ 
+             in the given dump (the commas are tabs in case of pg_dump).
+                   Extract the CSV lines and split by `sep`.
