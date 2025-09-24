@@ -1,27 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
-Date: Wed, 24 Sep 2025 14:31:10 +0000
-Message-ID: <445583.rc2376012266@nixpkgs.nixlore.dev>
-In-Reply-To: <445583.rc2375873722@nixpkgs.nixlore.dev>
-References: <445583@nixpkgs.nixlore.dev> <445583.rc2375873722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.osmnx: adopt it by the geospatial team
+Date: Wed, 24 Sep 2025 14:33:53 +0000
+Message-ID: <445744.r3263243764@nixpkgs.nixlore.dev>
+In-Reply-To: <445744@nixpkgs.nixlore.dev>
+References: <445744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2376012266
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445744#pullrequestreview-3263243764
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    xorg.libXi
-> +    xorg.libX11
-> +  ];
-> +
-> +  buildPhase = ''
-> +     runHook preBuild
-> +
-> +    local flagsArray=("-j $NIX_BUILD_CORES --target x86_64-unknown-linux-gnu --offline --release");
+Approved.
 
-I think there might also be `stdenv.hostPlatform.rust.rustcTarget` or something similar
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
