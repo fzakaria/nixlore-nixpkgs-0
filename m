@@ -1,28 +1,27 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: support template-haskell and test suites when cross compiling
-Date: Wed, 24 Sep 2025 00:44:28 +0000
-Message-ID: <445672.rc2373772883@nixpkgs.nixlore.dev>
-In-Reply-To: <445672@nixpkgs.nixlore.dev>
-References: <445672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.49.0 -> 0.50.0
+Date: Wed, 24 Sep 2025 00:46:12 +0000
+Message-ID: <445623.rc2373775522@nixpkgs.nixlore.dev>
+In-Reply-To: <445623.patch.71f7c864d5e0@nixpkgs.nixlore.dev>
+References: <445623@nixpkgs.nixlore.dev> <445623.patch.71f7c864d5e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445672#discussion_r2373772883
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445623#discussion_r2373775522
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/haskell/iserv-proxy/default.nix b/pkgs/development/tools/haskell/iserv-proxy/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
+> @@ -64,14 +61,6 @@ rustPlatform.buildRustPackage {
 > [...]
-> +  libiserv,
-> +  network,
-> +}:
-> +mkDerivation {
-> +  pname = "iserv-proxy";
-> +  version = "9.3";
-> +
-> +  # https://github.com/stable-haskell/iserv-proxy/pull/1
+> -    (fetchpatch {
+> -      name = "1.89-mismatched-lifetime-syntaxes.patch";
+> -      url = "https://patch-diff.githubusercontent.com/raw/vectordotdev/vector/pull/23645.patch";
+> -      hash = "sha256-2ADlF4/Z1uR3LR6608lA4tseh+MnHb097PACD/Nq6/0=";
+> -    })
+> -  ];
+> -
+>    # Rust 1.80.0 introduced the unexepcted_cfgs lint, which requires crates to allowlist custom cfg options that they inspect.
 
-The official looking one is still on 9.3?
-https://gitlab.haskell.org/ghc/iserv-proxy/-/blob/123190b28ec4b4c7c0b0a7e5ecd1d083f0b57830/iserv-proxy.cabal#L83-L84
+We should be able to remove the comment and the first rust flag (the dead code one, not sure)
