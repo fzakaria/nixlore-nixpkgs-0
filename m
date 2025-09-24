@@ -1,15 +1,15 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2025.09.05 -> 2025.09.23
-Date: Wed, 24 Sep 2025 19:05:58 +0000
-Message-ID: <445850.r3264294212@nixpkgs.nixlore.dev>
-In-Reply-To: <445850@nixpkgs.nixlore.dev>
-References: <445850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.model-checker: 1.2.3 -> 1.2.4
+Date: Wed, 24 Sep 2025 19:06:41 +0000
+Message-ID: <445722.merged.1758740801@nixpkgs.nixlore.dev>
+In-Reply-To: <445722@nixpkgs.nixlore.dev>
+References: <445722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445850#pullrequestreview-3264294212
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445722
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded-by: https://github.com/NixOS/nixpkgs/commit/c3ffe46c059e3a830d9af6fad7d2b51cf4e15026
+Merged into master as 730447259c652bf4daf95bfdb3ddf261391adebc.
