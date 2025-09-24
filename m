@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc963Binary: drop
-Date: Wed, 24 Sep 2025 12:49:27 +0000
-Message-ID: <444249.rc2375685001@nixpkgs.nixlore.dev>
-In-Reply-To: <444249.rc2362460446@nixpkgs.nixlore.dev>
-References: <444249@nixpkgs.nixlore.dev> <444249.rc2362460446@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware regression: MediaTek mt7921e WiFi broken
+Date: Wed, 24 Sep 2025 13:00:00 +0000
+Message-ID: <444538.c3328303074@nixpkgs.nixlore.dev>
+In-Reply-To: <444538@nixpkgs.nixlore.dev>
+References: <444538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444249#discussion_r2375685001
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444538#issuecomment-3328303074
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -108,11 +105,7 @@ in
-> [...]
->        ghc96 = compiler.ghc967;
->        ghc984 = callPackage ../development/compilers/ghc/9.8.4.nix {
-> -        bootPkgs =
-> -          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
-> -            bb.packages.ghc984Binary
-> -          else
-> -            bb.packages.ghc963Binary;
-> +        bootPkgs = if stdenv.buildPlatform.isi686 then bb.packages.ghc948 else bb.packages.ghc984Binary;
-
-@sternenseemann what's your opinion on GHC for i686-linux?
+Same error on Lenovo Thinkpad Z13 Gen 2… overlaying an old `linux-firmware` does work (at least on the LTS kernel)
