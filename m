@@ -1,79 +1,79 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python313Packages.iamdata: init at 0.1.202509241
-Date: Wed, 24 Sep 2025 18:43:21 +0000
-Message-ID: <445863.patch.3e5cde76e5e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python313Packages.py-iam-expand: init at 0.2.0
+Date: Wed, 24 Sep 2025 18:43:22 +0000
+Message-ID: <445863.patch.73e69a99b9a3@nixpkgs.nixlore.dev>
 In-Reply-To: <445863@nixpkgs.nixlore.dev>
 References: <445863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445863/commits/3e5cde76e5e4f9763d400a1d01f09cc070920856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445863/commits/73e69a99b9a396f79c9b3e2d3ac27dafabfcb6d7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module for utilizing AWS IAM data for Services, Actions, Resources,
-and Condition Keys
+Module to expand and deobfuscate AWS IAM actions
 
-https://github.com/cloud-copilot/iam-data-python
+https://github.com/prowler-cloud/py-iam-expand
 ---
- .../python-modules/iamdata/default.nix        | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/iamdata/default.nix
+ .../python-modules/py-iam-expand/default.nix  | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-iam-expand/default.nix
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+diff --git a/pkgs/development/python-modules/py-iam-expand/default.nix b/pkgs/development/python-modules/py-iam-expand/default.nix
 new file mode 100644
-index 000000000000..00ee59189ce9
+index 000000000000..4b0ee718f0d3
 --- /dev/null
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/py-iam-expand/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatchling,
++  iamdata,
++  poetry-core,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "iamdata";
-+  version = "0.1.202509241";
++  pname = "py-iam-expand";
++  version = "0.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "cloud-copilot";
-+    repo = "iam-data-python";
-+    tag = "v${version}";
-+    hash = "sha256-bZkU+9wrFqokw8/6FzjoCu2vNUWcJRNj8f6b+XCFKlc=";
++    owner = "prowler-cloud";
++    repo = "py-iam-expand";
++    tag = version;
++    hash = "sha256-P6PWf7qkc/8/BeRycYgvFApIaUrbhKq4h718Nrs817U=";
 +  };
 +
-+  build-system = [ hatchling ];
++  build-system = [ poetry-core ];
++
++  dependencies = [ iamdata ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "iamdata" ];
-+
-+  enabledTestPaths = [ "iamdata/tests/*.py" ];
++  pythonImportsCheck = [ "py_iam_expand" ];
 +
 +  meta = {
-+    description = "Module for utilizing AWS IAM data for Services, Actions, Resources, and Condition Keys";
-+    homepage = "https://github.com/cloud-copilot/iam-data-python";
-+    changelog = "https://github.com/cloud-copilot/iam-data-python/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
++    description = "Module to expand and deobfuscate AWS IAM actions";
++    homepage = "https://github.com/prowler-cloud/py-iam-expand";
++    changelog = "https://github.com/prowler-cloud/py-iam-expand/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eac9919589a9..dd68f0bbe029 100644
+index dd68f0bbe029..e6528c889bf3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6894,6 +6894,8 @@ self: super: with self; {
+@@ -12432,6 +12432,8 @@ self: super: with self; {
  
-   i3ipc = callPackage ../development/python-modules/i3ipc { };
+   py-expression-eval = callPackage ../development/python-modules/py-expression-eval { };
  
-+  iamdata = callPackage ../development/python-modules/iamdata { };
++  py-iam-expand = callPackage ../development/python-modules/py-iam-expand { };
 +
-   iammeter = callPackage ../development/python-modules/iammeter { };
+   py-improv-ble-client = callPackage ../development/python-modules/py-improv-ble-client { };
  
-   iapws = callPackage ../development/python-modules/iapws { };
+   py-libnuma = callPackage ../development/python-modules/py-libnuma { };
