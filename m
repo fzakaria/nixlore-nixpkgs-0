@@ -1,15 +1,206 @@
-From: "non-bin" <non-bin@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/beszel: init module (server monitoring app)
-Date: Wed, 24 Sep 2025 00:53:50 +0000
-Message-ID: <444936.closed.1758675230@nixpkgs.nixlore.dev>
-In-Reply-To: <444936@nixpkgs.nixlore.dev>
-References: <444936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [testing] duckdb: 1.3.2 -> 1.4.0
+Date: Wed, 24 Sep 2025 01:31:13 +0000
+Message-ID: <444982.c3326114966@nixpkgs.nixlore.dev>
+In-Reply-To: <444982@nixpkgs.nixlore.dev>
+References: <444982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444936
-X-GitHub-Login: non-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444982#issuecomment-3326114966
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 444982 -p duckdb -p python312Packages.duckdb -p python313Packages.duckdb`
+Commit: [`d33b7284bdf042fa02ce8db63359a6adec85a9bb`](https://github.com/NixOS/nixpkgs/commit/d33b7284bdf042fa02ce8db63359a6adec85a9bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d33b7284bdf042fa02ce8db63359a6adec85a9bb..pull/444982/head))
+Merge: [`e74ed71db15fecc9650b2b56739020442f85898d`](https://github.com/NixOS/nixpkgs/commit/e74ed71db15fecc9650b2b56739020442f85898d)
+
+Logs: https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/17961598372
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.duckdb
+- python312Packages.duckdb.dist (python312Packages.duckdb.dist.dist)
+- python313Packages.duckdb
+- python313Packages.duckdb.dist (python313Packages.duckdb.dist.dist)
+
+  :white_check_mark: 3 packages built:
+
+- duckdb
+- duckdb.dev (duckdb.dev.dev, duckdb.dev.lib)
+- duckdb.lib (duckdb.lib.dev, duckdb.lib.lib)
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.duckdb
+<pre>ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q2] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaaf27aa0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q3] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaaf27aa0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaaf27aa0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q5] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaaf27aa0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q6] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaaf27aa0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q7] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaaf27aa0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q8] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaaf27aa0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q9] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaaf27aa0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q10] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaaf27aa0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q1-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaa1555b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q1-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaa1555b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q2-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaa1555b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q2-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaa1555b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q3-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaa1555b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q3-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaa1555b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q4-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaa1555b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q4-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaa1555b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q5-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaa1555b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q5-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffaa1555b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+= 3021 passed, 35 skipped, 9 deselected, 3 xfailed, 30 errors in 262.68s (0:04:22) =</pre>
+
+python313Packages.duckdb
+<pre>ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q2] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d35e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q3] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d35e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d35e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q5] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d35e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q6] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d35e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q7] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d35e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q8] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d35e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q9] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d35e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q10] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d35e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q1-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d34550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q1-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d34550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q2-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d34550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q2-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d34550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q3-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d34550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q3-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d34550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q4-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d34550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q4-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d34550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q5-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d34550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q5-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0x7fffb2d34550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+= 3021 passed, 35 skipped, 9 deselected, 3 xfailed, 30 errors in 258.72s (0:04:18) =</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.duckdb
+- python312Packages.duckdb.dist (python312Packages.duckdb.dist.dist)
+- python313Packages.duckdb
+- python313Packages.duckdb.dist (python313Packages.duckdb.dist.dist)
+
+  :white_check_mark: 3 packages built:
+
+- duckdb
+- duckdb.dev (duckdb.dev.dev, duckdb.dev.lib)
+- duckdb.lib (duckdb.lib.dev, duckdb.lib.lib)
+
+---
+
+Error logs: `aarch64-linux`
+
+python312Packages.duckdb
+<pre>ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q2] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6f58b30&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q3] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6f58b30&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6f58b30&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q5] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6f58b30&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q6] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6f58b30&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q7] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6f58b30&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q8] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6f58b30&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q9] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6f58b30&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q10] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6f58b30&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q1-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6ab79b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q1-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6ab79b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q2-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6ab79b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q2-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6ab79b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q3-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6ab79b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q3-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6ab79b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q4-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6ab79b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q4-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6ab79b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q5-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6ab79b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q5-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffc6ab79b0&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+= 3021 passed, 35 skipped, 9 deselected, 3 xfailed, 30 errors in 244.66s (0:04:04) =</pre>
+
+python313Packages.duckdb
+<pre>ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q2] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb5e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q3] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb5e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb5e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q5] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb5e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q6] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb5e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q7] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb5e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q8] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb5e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q9] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb5e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_group_by[4-group_by_q10] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb5e50&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q1-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb4550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q1-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb4550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q2-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb4550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q2-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb4550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q3-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb4550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q3-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb4550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q4-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb4550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q4-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb4550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q5-1] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb4550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+ERROR tests/slow/test_h2oai_arrow.py::TestH2OAIArrow::test_join[join_by_q5-4] - requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz (Caused by NameResolutionError(&quot;&lt;urllib3.connection.HTTPSConnection object at 0xffffd3cb4550&gt;: Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
+= 3021 passed, 35 skipped, 9 deselected, 3 xfailed, 30 errors in 246.88s (0:04:06) =</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 7 packages built:
+
+- duckdb
+- duckdb.dev (duckdb.dev.dev, duckdb.dev.lib)
+- duckdb.lib (duckdb.lib.dev, duckdb.lib.lib)
+- python312Packages.duckdb
+- python312Packages.duckdb.dist (python312Packages.duckdb.dist.dist)
+- python313Packages.duckdb
+- python313Packages.duckdb.dist (python313Packages.duckdb.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- python313Packages.duckdb
+- python313Packages.duckdb.dist (python313Packages.duckdb.dist.dist)
+
+  :white_check_mark: 5 packages built:
+
+- duckdb
+- duckdb.dev (duckdb.dev.dev, duckdb.dev.lib)
+- duckdb.lib (duckdb.lib.dev, duckdb.lib.lib)
+- python312Packages.duckdb
+- python312Packages.duckdb.dist (python312Packages.duckdb.dist.dist)
+
+---
+
+Error logs: `aarch64-darwin`
+
+python313Packages.duckdb
+<pre>tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_lists_basic PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_list_types[False] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_list_types[True] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_lists_roundtrip[False] SKIPPED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_lists_roundtrip[True] SKIPPED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_struct_roundtrip[False] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_struct_roundtrip[True] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_map_roundtrip[False] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_map_roundtrip[True] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_map_arrow_to_duckdb[False] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_map_arrow_to_duckdb[True] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_null_map_arrow_to_duckdb PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_map_arrow_to_pandas[False] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_map_arrow_to_pandas[True] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_frankstein_nested[False] PASSED [ 26%]
+tests/fast/arrow/test_nested_arrow.py::TestArrowNested::test_frankstein_nested[True] PASSED [ 26%]
+tests/fast/arrow/test_parallel.py::TestArrowParallel::test_parallel_run PASSED [ 26%]
+tests/fast/arrow/test_parallel.py::TestArrowParallel::test_parallel_types_and_different_batches PASSED [ 26%]
+tests/fast/arrow/test_parallel.py::TestArrowParallel::test_parallel_fewer_batches_than_threads PASSED [ 26%]
+tests/fast/arrow/test_progress.py::TestProgressBarArrow::test_progress_arrow /nix/store/fsxlyz34q3h6q2i8kf3bjq5h66mpip20-pytest-check-hook/nix-support/setup-hook: line 23: 46751 Illegal instruction: 4     /nix/store/i8r431v9g2hwh9g0kkp2lrgd426szgnq-python3-3.13.7/bin/python3.13 &quot;${flagsArray[@]}&quot;</pre>
