@@ -1,13 +1,13 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] github-desktop: 3.4.13 -> 3.5.7, package from source, add dtomvan as a maintainer
-Date: Wed, 24 Sep 2025 15:06:32 +0000
-Message-ID: <428742.rc2376119860@nixpkgs.nixlore.dev>
-In-Reply-To: <428742.rc2373646647@nixpkgs.nixlore.dev>
-References: <428742@nixpkgs.nixlore.dev> <428742.rc2373646647@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 17:08:56 +0000
+Message-ID: <428742.rc2376465014@nixpkgs.nixlore.dev>
+In-Reply-To: <428742.rc2373635207@nixpkgs.nixlore.dev>
+References: <428742@nixpkgs.nixlore.dev> <428742.rc2373635207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#discussion_r2376119860
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#discussion_r2376465014
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
 > @@ -1,107 +1,200 @@
 > [...]
-> +    popd
 > +
-> +    # This is insanely hacky, I don't even really understand why this has to be
-> +    # the way it is...
-> +    pushd app/node_modules/desktop-notifications
-> +    yarnOfflineCache="$cacheDesktopNotifications" yarnConfigHook
-> +    npm_config_nodedir="${nodejs}" yarn --offline install
-> +    popd
+> +  env = {
+> +    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+> +    # HACK: .git isn't available, so we provide a fake SHA through an
+> +    # environment variable that's usually used by CircleCI to override the
+> +    # commit hash in the build info
+> +    # Source: https://github.com/desktop/desktop/blob/d4443aad6a5880a505222bccdb955cfeb6cec97a/app/git-info.ts#L82
+> +    CIRCLE_SHA1 = "Nixpkgs";
 
-Yean that may also work.
+Wow, sorry for my ignorance....
