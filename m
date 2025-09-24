@@ -1,22 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: discourage style reviews not based on written rules
-Date: Wed, 24 Sep 2025 22:25:00 +0000
-Message-ID: <445898.r3264918089@nixpkgs.nixlore.dev>
-In-Reply-To: <445898@nixpkgs.nixlore.dev>
-References: <445898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tofu-ls: 0.1.0 -> 0.1.1
+Date: Wed, 24 Sep 2025 22:25:20 +0000
+Message-ID: <445868.merged.1758752720@nixpkgs.nixlore.dev>
+In-Reply-To: <445868@nixpkgs.nixlore.dev>
+References: <445868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445898#pullrequestreview-3264918089
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445868
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sounds like a great case for the [new](https://discourse.nixos.org/t/establishing-the-nixpkgs-core-team/69743) @NixOS/nixpkgs-core team to approve and merge. This has my full support and it's also in line with what [C4](https://rfc.zeromq.org/spec/42/) says:
-> 2.4.14: Maintainers SHALL NOT make value judgments on correct patches.
-
-Very related is also https://github.com/NixOS/nixpkgs/issues/387072
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Merged into master as cd3d5049a63c3a584be4a1a920fbc6c99be0a54b.
