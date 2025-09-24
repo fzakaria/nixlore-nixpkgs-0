@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "notjiatan" <notjiatan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peertube: 7.2.3 -> 7.3.0
-Date: Wed, 24 Sep 2025 18:54:23 +0000
-Message-ID: <443185.c3330243733@nixpkgs.nixlore.dev>
-In-Reply-To: <443185@nixpkgs.nixlore.dev>
-References: <443185@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kclock: outdated: stuck on Qt5 though Qt6 package exists
+Date: Wed, 24 Sep 2025 20:34:14 +0000
+Message-ID: <443182.c3330622435@nixpkgs.nixlore.dev>
+In-Reply-To: <443182@nixpkgs.nixlore.dev>
+References: <443182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443185#issuecomment-3330243733
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443182#issuecomment-3330622435
+X-GitHub-Login: notjiatan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+@ilya-fedin @K900 @LunNova @mjm @NickCao @SuperSandro2000 @ttuegel 
+Hey guys, thank you for maintaing this package & option
+The [programs.kclock.enable](https://search.nixos.org/options?channel=unstable&query=kclock) option is broken, I would appreciate if it could be fixed
+```fish
+ 
+┃        error: attribute 'kclock' missing
+┃        at /nix/store/yw0wijix50n0y2ii15sk8kvnwgalpq6f-source/nixos/modules/programs/kclock.nix:9:15:
+┃             8|   cfg = config.programs.kclock;
+┃             9|   kclockPkg = pkgs.libsForQt5.kclock;
+┃              |               ^
+┃            10| in
+┣━━━                                                            
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-443185-to-release-25.05 origin/release-25.05
-cd .worktree/backport-443185-to-release-25.05
-git switch --create backport-443185-to-release-25.05
-git cherry-pick -x 9654acae0e32d642aa796e95519c95fa496aaf6d dcfd03a94f35d8949c8d8e3476f8b830e01d8b71
 ```
+I get this error when enabling the option
+
+_FYI, your meant to notify the maintainers_
