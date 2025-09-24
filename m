@@ -1,23 +1,23 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tinycc, cdimgtools, docutils and other packages using fetchFromRepoOrCz cannot download sources from the UK
-Date: Wed, 24 Sep 2025 02:42:46 +0000
-Message-ID: <444342.c3326232627@nixpkgs.nixlore.dev>
-In-Reply-To: <444342@nixpkgs.nixlore.dev>
-References: <444342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
+Date: Wed, 24 Sep 2025 04:12:35 +0000
+Message-ID: <444225.c3326391601@nixpkgs.nixlore.dev>
+In-Reply-To: <444225@nixpkgs.nixlore.dev>
+References: <444225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444342#issuecomment-3326232627
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#issuecomment-3326391601
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As `docutils` is a Python package, its source is available on PyPI (https://pypi.org/project/docutils/0.21.2/#files). The official website for `docutils` uses `svn` and only lists `repo.or.cz` as a mirror for git access (https://docutils.sourceforge.io/docs/dev/repository.html).
+@onnimonni if you review and merge (fast-forward only via git cli to avoid clobbering the commits and their hashes) https://github.com/onnimonni/nixpkgs/pull/1 (that PR is directly targeted into the source branch of this PR on your fork and a restricted nixpkgs-review build succeeded on all supported platforms for `duckdb` and `python3Packages.duckdb` from its HEAD in https://github.com/NixOS/nixpkgs/pull/444982#issuecomment-3326436769) it will then bring this PR up-to-date with 
+- @sikmir's suggestions from https://github.com/NixOS/nixpkgs/pull/444225#issuecomment-3323599695 
+- my updated draft of the python3Packages.duckdb derivation from #445695. 
 
-Sourceforge also has the code (https://sourceforge.net/projects/docutils/files/docutils/).
+Then, I think we would have what we need here to continue the discussion.
 
-The derivation for `docutils` in `nixpkgs` (https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/development/python-modules/docutils/default.nix#L11) has some comments about not being able to use `fetchgit`.
+If you don't want to do that for any reason, we could consider migrating the discussion to #445695, which contains the same set of changes that would arrive here after merging https://github.com/onnimonni/nixpkgs/pull/1, but it's up to you.
 
-> Note: this package is used to build LLVM’s documentation, which is part of the Darwin stdenv. It cannot use `fetchgit` because that would pull curl into the bootstrap, which is disallowed.
-
-Maybe another source could be used, maybe not; it all depends on if the source fetcher affects the comment above.
+https://github.com/NixOS/nixpkgs/pull/445695#issuecomment-3326683779 contains instructions for downloading the `duckdb` and `python3Packages.duckdb` build outputs from my cachix cache across the four common platform-system pairs if anyone would like to experiment locally with the build outputs.
