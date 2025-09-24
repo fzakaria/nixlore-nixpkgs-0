@@ -1,48 +1,46 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] {pg-dump-anon,postgresql.pkgs.anonymizer}: 1.3.2 -> 2.4.1
-Date: Wed, 24 Sep 2025 12:35:06 +0000
-Message-ID: <445784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pg-dump-anon: modernize
+Date: Wed, 24 Sep 2025 12:35:07 +0000
+Message-ID: <445784.patch.2cfe2d18ab60@nixpkgs.nixlore.dev>
+In-Reply-To: <445784@nixpkgs.nixlore.dev>
+References: <445784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445784/commits/2cfe2d18ab60e1343dfde4e3fa9631ff17288595
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream switched to a PGRX based extension in 2.0.0, so rewriting the expression a bit.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pg/pg-dump-anon/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445784
-base-commit: c65a2a6cd2b3c99440c64e58346c19b16eaa0c5b
+diff --git a/pkgs/by-name/pg/pg-dump-anon/package.nix b/pkgs/by-name/pg/pg-dump-anon/package.nix
+index 506a2e84ef17..8745812d4592 100644
+--- a/pkgs/by-name/pg/pg-dump-anon/package.nix
++++ b/pkgs/by-name/pg/pg-dump-anon/package.nix
+@@ -13,7 +13,7 @@ buildGoModule rec {
+   src = fetchFromGitLab {
+     owner = "dalibo";
+     repo = "postgresql_anonymizer";
+-    rev = version;
++    tag = version;
+     hash = "sha256-MGdGvd4P1fFKdd6wnS2V5Tdly6hJlAmSA4TspnO/6Tk=";
+   };
+ 
+@@ -29,11 +29,11 @@ buildGoModule rec {
+       --prefix PATH : ${lib.makeBinPath [ postgresql ]}
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Export databases with data being anonymized with the anonymizer extension";
+     homepage = "https://postgresql-anonymizer.readthedocs.io/en/stable/";
+-    teams = [ teams.flyingcircus ];
+-    license = licenses.postgresql;
++    teams = [ lib.teams.flyingcircus ];
++    license = lib.licenses.postgresql;
+     mainProgram = "pg_dump_anon";
+   };
+ }
