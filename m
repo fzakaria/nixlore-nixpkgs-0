@@ -1,58 +1,35 @@
-From: "ojsef39" <ojsef39@users.noreply.github.com>
+From: "Josef Hofer" <me@jhofer.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mist: add mist and mist-cli packages
-Date: Wed, 24 Sep 2025 10:51:37 +0000
-Message-ID: <445764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add ojsef39
+Date: Wed, 24 Sep 2025 10:51:38 +0000
+Message-ID: <445764.patch.16d4a6d1bdfb@nixpkgs.nixlore.dev>
+In-Reply-To: <445764@nixpkgs.nixlore.dev>
+References: <445764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445764/commits/16d4a6d1bdfb35363e8de8255d48291e3c1b2d0e
 X-GitHub-Login: ojsef39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A little helper to get IPSWs, firmware and InstallAssistants for macOS from apples CDNs.
-For more see:
-https://github.com/ninxsoft/Mist
-https://github.com/ninxsoft/mist-cli
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445764
-base-commit: 463eae3ddb357756b558bf9fa58befd2ba3aadd3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1c3f745e0065..b0f307bdcd22 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20204,6 +20204,12 @@
+     githubId = 31112680;
+     name = "oidro";
+   };
++  ojsef39 = {
++    name = "Josef Hofer";
++    github = "ojsef39";
++    email = "me+github@jhofer.de";
++    githubId = 43563019;
++  };
+   ok-nick = {
+     email = "nick.libraries@gmail.com";
+     github = "ok-nick";
