@@ -1,15 +1,15 @@
-From: "Marv963" <Marv963@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ldapdomaindump: add pycryptodome runtime dep (fix NTLM on py3.13)
-Date: Wed, 24 Sep 2025 14:08:54 +0000
-Message-ID: <445275.reopened.1758722934@nixpkgs.nixlore.dev>
-In-Reply-To: <445275@nixpkgs.nixlore.dev>
-References: <445275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pysim: update; python3Packages.{pyosmocom,smpp-twisted3}: init
+Date: Wed, 24 Sep 2025 14:25:44 +0000
+Message-ID: <445219.c3328813685@nixpkgs.nixlore.dev>
+In-Reply-To: <445219@nixpkgs.nixlore.dev>
+References: <445219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445275
-X-GitHub-Login: Marv963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445219#issuecomment-3328813685
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+mmh, I packaged this a while ago after I got introduced to it. @Janik-Haag would you be willing to take over maintainership of this?
