@@ -1,16 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] x{11perf,calc,compmgr,eyes}: refactor and move to pkgs/by-name from xorg namespace
-Date: Wed, 24 Sep 2025 16:32:20 +0000
-Message-ID: <442325.c3329790531@nixpkgs.nixlore.dev>
-In-Reply-To: <442325@nixpkgs.nixlore.dev>
-References: <442325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/modules: add suggestions to invalid option name errors
+Date: Wed, 24 Sep 2025 16:51:21 +0000
+Message-ID: <442263.r3263796270@nixpkgs.nixlore.dev>
+In-Reply-To: <442263@nixpkgs.nixlore.dev>
+References: <442263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442325#issuecomment-3329790531
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442263#pullrequestreview-3263796270
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x11perfcomp from contains a `#! /bin/sh` shebang, but i couldn't get patchShebangs to fix it
-i tried every sensible combination of removing the extra space in different phases and manually calling patchShebangs
+@winterqt i think the only unresolved thing is changing the suggestions to  `(filter (levenshteinAtMost 2 arg)) ` as @roberth already requested to avoid possible slowdowns on large names.
+
+This would also make it consistent with `callPackageWith`
