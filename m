@@ -1,13 +1,13 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
-Date: Wed, 24 Sep 2025 08:07:06 +0000
-Message-ID: <444428.rc2374876474@nixpkgs.nixlore.dev>
-In-Reply-To: <444428.patch.89e781582830@nixpkgs.nixlore.dev>
-References: <444428@nixpkgs.nixlore.dev> <444428.patch.89e781582830@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 08:11:23 +0000
+Message-ID: <444428.rc2374888669@nixpkgs.nixlore.dev>
+In-Reply-To: <444428.rc2374876474@nixpkgs.nixlore.dev>
+References: <444428@nixpkgs.nixlore.dev> <444428.rc2374876474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2374876474
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2374888669
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,9 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +          config.boot.kernelPackages.bcachefs
 > +        ];
 
-a small nit
-```suggestion
-        boot.extraModulePackages = lib.optional (
-          !config.boot.kernelPackages.bcachefs.meta.broken
-        ) config.boot.kernelPackages.bcachefs;
-```
+Why is that better?
