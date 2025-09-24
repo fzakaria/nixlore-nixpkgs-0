@@ -1,53 +1,44 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "Dominic Wrege" <dominic.wrege001@stud.fh-dortmund.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf-bin-unwrapped: 142.0.1-1 -> 143.0-1
-Date: Wed, 24 Sep 2025 20:15:17 +0000
-Message-ID: <445874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-bin-unwrapped: 142.0.1-1 -> 143.0-1
+Date: Wed, 24 Sep 2025 20:15:18 +0000
+Message-ID: <445874.patch.305617c96ddf@nixpkgs.nixlore.dev>
+In-Reply-To: <445874@nixpkgs.nixlore.dev>
+References: <445874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445874/commits/305617c96ddf206db3e7876ba38e9f69b28c6c9a
 X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445874
-base-commit: 333add93dbfea789e04fc97990eeb2c96da650e9
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+index a429b0fd8adb..10852a04033f 100644
+--- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+@@ -37,7 +37,7 @@ let
+ 
+   pname = "librewolf-bin-unwrapped";
+ 
+-  version = "142.0.1-1";
++  version = "143.0-1";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -47,9 +47,9 @@ stdenv.mkDerivation {
+     url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
+     hash =
+       {
+-        i686-linux = "sha256-hDB1bo5TCiahFGAOzWLRMxy6hc7whsGbfiJsNxhnXok=";
+-        x86_64-linux = "sha256-ijfsxA9XUZanPUXvOysouJNv7tUoclE1E4PoFOZP/EY=";
+-        aarch64-linux = "sha256-pB+AQropvNw7kCUqeDHPMkDVht4Dl/98tcaszlw3Qj8=";
++        i686-linux = "sha256-ZDsPexyrK8FgMKAP3TzHnBTvDXLnW50SW6tOTGqWVaI=";
++        x86_64-linux = "sha256-jP6PBvh+RNDpgv5OGX7HSR1Lo//vDSVjUFUsayMONTM=";
++        aarch64-linux = "sha256-DuCQMjL7ZsHAtu2ppX/46QRL/Dt3acOJaTzGoYGfQuM=";
+       }
+       .${stdenv.hostPlatform.system} or throwSystem;
+   };
