@@ -1,38 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 140.0.7339.185-1 -> 140.0.7339.207-1
-Date: Wed, 24 Sep 2025 21:20:27 +0000
-Message-ID: <445883.r3264775156@nixpkgs.nixlore.dev>
-In-Reply-To: <445883@nixpkgs.nixlore.dev>
-References: <445883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: move sshBackdoor to run.nix
+Date: Wed, 24 Sep 2025 21:21:52 +0000
+Message-ID: <445762.c3330758844@nixpkgs.nixlore.dev>
+In-Reply-To: <445762@nixpkgs.nixlore.dev>
+References: <445762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445883#pullrequestreview-3264775156
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445762#issuecomment-3330758844
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Did you consider a completely separate file? I don't see much connection with run.nix either.
 
-~~~bash
-# nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/wl5sxqnb3snjpi1rgwcldw485sbq6099-vm-test-run-chromium-ungoogled
-~~~
+it's implemented by
 
-## `nixpkgs-review` result
+```
+   extraDriverArgs = mkIf config.sshBackdoor.enable [
+      "--dump-vsocks=${toString config.sshBackdoor.vsockOffset}"
+    ];
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+which is defined in `run.nix`
 
-Command: `nixpkgs-review pr 445883`
-Commit: `a654cf8deadefd14137eae9698cab608471bf231`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+I can do a separate file though
