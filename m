@@ -1,19 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/testing: move sshBackdoor to run.nix
-Date: Wed, 24 Sep 2025 20:59:18 +0000
-Message-ID: <445762.c3330695453@nixpkgs.nixlore.dev>
-In-Reply-To: <445762@nixpkgs.nixlore.dev>
-References: <445762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.15.4 -> 1.15.5
+Date: Wed, 24 Sep 2025 20:59:40 +0000
+Message-ID: <445832.r3264720697@nixpkgs.nixlore.dev>
+In-Reply-To: <445832@nixpkgs.nixlore.dev>
+References: <445832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445762#issuecomment-3330695453
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445832#pullrequestreview-3264720697
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you consider a completely separate file? I don't see much connection with `run.nix` either.
+Approved.
 
-> alternate test drivers
-
-Interesting, have any plans?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
