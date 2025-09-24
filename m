@@ -1,15 +1,23 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: fix build on case-insensitive filesystems; add install check
-Date: Wed, 24 Sep 2025 15:42:24 +0000
-Message-ID: <445168.c3329534904@nixpkgs.nixlore.dev>
-In-Reply-To: <445168@nixpkgs.nixlore.dev>
-References: <445168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
+Date: Wed, 24 Sep 2025 15:43:11 +0000
+Message-ID: <445407.c3329539398@nixpkgs.nixlore.dev>
+In-Reply-To: <445407@nixpkgs.nixlore.dev>
+References: <445407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445168#issuecomment-3329534904
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#issuecomment-3329539398
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, it seems that the "true upstream" https://deb.debian.org/debian/pool/main/d/dpkg/dpkg_1.21.22.tar.xz does not have this `scripts/t/DpkgBuildTree.t` file? Just found that out when I was just about to send an email.
+> Hi @auscyber,
+> 
+> Thanks for working on this! I was curious why the files (e.g. `._embedded.provisionprofile`) need to be removed, so I tried unpacking the payload locally on macOS. The system default cpio there is actually bsdcpio (from libarchive, not GNU cpio), and with that tool the extra files are not created in the first place.
+> 
+> This suggests that explicitly using bsdcpio might avoid the need for manual cleanup.
+> 
+> What do you think?
+
+i think that's really great, i changed it to use bsdcpio and it seems to work perfectly without having to rremmmove thee  weird files
