@@ -1,15 +1,25 @@
-From: "poly2it" <poly2it@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.xformers with cudaSupport
-Date: Wed, 24 Sep 2025 08:37:58 +0000
-Message-ID: <445513.c3327228159@nixpkgs.nixlore.dev>
-In-Reply-To: <445513@nixpkgs.nixlore.dev>
-References: <445513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 3.11.0 -> 3.11.4
+Date: Wed, 24 Sep 2025 08:40:45 +0000
+Message-ID: <445492.c3327237734@nixpkgs.nixlore.dev>
+In-Reply-To: <445492@nixpkgs.nixlore.dev>
+References: <445492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445513#issuecomment-3327228159
-X-GitHub-Login: poly2it
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445492#issuecomment-3327237734
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that reverting fixes the issue, however, I also had to remove `openmp` from the package inputs.
+> Sorry, would you please resolve the conflict caused by merging #436151 ?
+
+@imincik No problem, done :-)
+
+
+
+> ❌ 20 packages failed to build:
+
+Folium has PR opened already to fix it, osmnx and msticpy are broken by folium. The geoarrow packages are broken on master IIRC (I didn't check).
+
+So I think this can be merged right now :-)
