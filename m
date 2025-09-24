@@ -1,13 +1,13 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd-boot: atomically update copied destination files
-Date: Wed, 24 Sep 2025 11:55:08 +0000
-Message-ID: <444960.rc2375536371@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 12:33:01 +0000
+Message-ID: <444960.rc2375636351@nixpkgs.nixlore.dev>
 In-Reply-To: <444960.rc2374991842@nixpkgs.nixlore.dev>
 References: <444960@nixpkgs.nixlore.dev> <444960.rc2374991842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444960#discussion_r2375536371
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444960#discussion_r2375636351
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        os.fsync(tmpfd)
 > +        shutil.move(tmppath, dest)
 
-IMHO, that's obscure enough (especially with the locking behaviour that `switch-to-configuration` has nowadays) that it doesn't need special handling.
-
-Maybe this should (sorry for only coming up with this now) use `os.replace` rather than `shutil.move` though, so we actually have "atomicity or bust" rather than having it fall back to copying after all.
+Honestly I kinda regret nitpicking this. I don't want to hold this PR up — the error behavior has been breaking real users' systems out there for long enough. Even though it's recoverable if you *know* what went wrong, it's quite unintuitive what went wrong and what would fix it.
