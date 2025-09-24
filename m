@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tea" <tea@teatwig.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nixos/mosquitto: add `retain_expiry_interval` freeform key
-Date: Wed, 24 Sep 2025 07:48:54 +0000
-Message-ID: <445734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mosquitto: add `retain_expiry_interval` freeform key
+Date: Wed, 24 Sep 2025 07:48:55 +0000
+Message-ID: <445734.patch.3d245bfb83f1@nixpkgs.nixlore.dev>
+In-Reply-To: <445734@nixpkgs.nixlore.dev>
+References: <445734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445734/commits/3d245bfb83f171b637c2368d1cab6b68fdcee829
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #445313.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6adbfa11c581e0da909e70ab96bd10e824f28694)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/445734
-base-commit: ceebc4885b721417377c49648605ef55c71c3df5
+ nixos/modules/services/networking/mosquitto.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+index c9e0a2738fa5..9ac643706d40 100644
+--- a/nixos/modules/services/networking/mosquitto.nix
++++ b/nixos/modules/services/networking/mosquitto.nix
+@@ -518,6 +518,7 @@ let
+     pid_file = 1;
+     queue_qos0_messages = 1;
+     retain_available = 1;
++    retain_expiry_interval = 1;
+     set_tcp_nodelay = 1;
+     sys_interval = 1;
+     upgrade_outgoing_qos = 1;
