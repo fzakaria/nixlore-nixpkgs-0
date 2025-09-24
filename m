@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.51.0 -> 1.51.1
-Date: Wed, 24 Sep 2025 20:42:33 +0000
-Message-ID: <445763.r3264675075@nixpkgs.nixlore.dev>
-In-Reply-To: <445763@nixpkgs.nixlore.dev>
-References: <445763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.21.8 -> 2.21.9
+Date: Wed, 24 Sep 2025 20:43:20 +0000
+Message-ID: <445758.r3264677760@nixpkgs.nixlore.dev>
+In-Reply-To: <445758@nixpkgs.nixlore.dev>
+References: <445758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445763#pullrequestreview-3264675075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445758#pullrequestreview-3264677760
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
