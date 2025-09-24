@@ -1,82 +1,79 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Pacakges.azure-mgmt-databricks: init at 2.0.0
-Date: Wed, 24 Sep 2025 18:43:20 +0000
-Message-ID: <445863.patch.34ece94d2b67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python313Packages.iamdata: init at 0.1.202509241
+Date: Wed, 24 Sep 2025 18:43:21 +0000
+Message-ID: <445863.patch.3e5cde76e5e4@nixpkgs.nixlore.dev>
 In-Reply-To: <445863@nixpkgs.nixlore.dev>
 References: <445863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445863/commits/34ece94d2b67d3d1166c186495e49546f6a63587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445863/commits/3e5cde76e5e4f9763d400a1d01f09cc070920856
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Microsoft Azure Data Bricks Management Client Library
+Module for utilizing AWS IAM data for Services, Actions, Resources,
+and Condition Keys
 
-https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/databricks/azure-mgmt-databricks
+https://github.com/cloud-copilot/iam-data-python
 ---
- .../azure-mgmt-databricks/default.nix         | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-mgmt-databricks/default.nix
+ .../python-modules/iamdata/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iamdata/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-databricks/default.nix b/pkgs/development/python-modules/azure-mgmt-databricks/default.nix
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
 new file mode 100644
-index 000000000000..b1d7a2a87d87
+index 000000000000..00ee59189ce9
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-mgmt-databricks/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
-+  azure-common,
-+  azure-mgmt-core,
 +  buildPythonPackage,
-+  fetchPypi,
-+  isodate,
-+  setuptools,
++  fetchFromGitHub,
++  hatchling,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "azure-mgmt-databricks";
-+  version = "2.0.0";
++  pname = "iamdata";
++  version = "0.1.202509241";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    hash = "sha256-cNETYtwtF/X7HbDP5lwa9VuPE28aDbmltR56z3YM9bk=";
++  src = fetchFromGitHub {
++    owner = "cloud-copilot";
++    repo = "iam-data-python";
++    tag = "v${version}";
++    hash = "sha256-bZkU+9wrFqokw8/6FzjoCu2vNUWcJRNj8f6b+XCFKlc=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ hatchling ];
 +
-+  dependencies = [
-+    isodate
-+    azure-common
-+    azure-mgmt-core
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  # Module has no tests
-+  doCheck = false;
++  pythonImportsCheck = [ "iamdata" ];
 +
-+  meta = with lib; {
-+    description = "Microsoft Azure Data Bricks Management Client Library";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/databricks/azure-mgmt-databricks";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-databricks_${version}/sdk/databricks/azure-mgmt-databricks/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
++  enabledTestPaths = [ "iamdata/tests/*.py" ];
++
++  meta = {
++    description = "Module for utilizing AWS IAM data for Services, Actions, Resources, and Condition Keys";
++    homepage = "https://github.com/cloud-copilot/iam-data-python";
++    changelog = "https://github.com/cloud-copilot/iam-data-python/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f0135c1ca6d..eac9919589a9 100644
+index eac9919589a9..dd68f0bbe029 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1404,6 +1404,8 @@ self: super: with self; {
+@@ -6894,6 +6894,8 @@ self: super: with self; {
  
-   azure-mgmt-databoxedge = callPackage ../development/python-modules/azure-mgmt-databoxedge { };
+   i3ipc = callPackage ../development/python-modules/i3ipc { };
  
-+  azure-mgmt-databricks = callPackage ../development/python-modules/azure-mgmt-databricks { };
++  iamdata = callPackage ../development/python-modules/iamdata { };
 +
-   azure-mgmt-datafactory = callPackage ../development/python-modules/azure-mgmt-datafactory { };
+   iammeter = callPackage ../development/python-modules/iammeter { };
  
-   azure-mgmt-datalake-analytics =
+   iapws = callPackage ../development/python-modules/iapws { };
