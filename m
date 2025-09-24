@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjph: 0.23.0 -> 0.24.1
-Date: Wed, 24 Sep 2025 15:58:39 +0000
-Message-ID: <445827.patch.c117c1ab075d@nixpkgs.nixlore.dev>
-In-Reply-To: <445827@nixpkgs.nixlore.dev>
-References: <445827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuna-profiler: init at 0.5.11
+Date: Wed, 24 Sep 2025 16:00:30 +0000
+Message-ID: <445755.rc2376294867@nixpkgs.nixlore.dev>
+In-Reply-To: <445755.patch.7db88df84f01@nixpkgs.nixlore.dev>
+References: <445755@nixpkgs.nixlore.dev> <445755.patch.7db88df84f01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445827/commits/c117c1ab075ded2d8cdd056235db16bde73038e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445755#discussion_r2376294867
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openjph/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tu/tuna-profiler/package.nix b/pkgs/by-name/tu/tuna-profiler/package.nix
+> @@ -0,0 +1,60 @@
+> +{
+> +  lib,
+> +  python3,
+> +  fetchFromGitHub,
+> +  fetchurl,
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
 
-diff --git a/pkgs/by-name/op/openjph/package.nix b/pkgs/by-name/op/openjph/package.nix
-index af7a36d221c7..88abb2b9f791 100644
---- a/pkgs/by-name/op/openjph/package.nix
-+++ b/pkgs/by-name/op/openjph/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openjph";
--  version = "0.23.0";
-+  version = "0.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "aous72";
-     repo = "openjph";
-     rev = finalAttrs.version;
--    hash = "sha256-NczLQ8vOxFCYAuOLzeFDuPhxeJ4p46kJjvvzGeXLuUA=";
-+    hash = "sha256-4TodVzVK86UCrD1Q6EzIjsJhyOFQUryQHZmQ2DrXVTg=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+python3Packages.buildPythonApplication rec {
+```
+because `python3.pkgs` doesn't work when cross-compiling
