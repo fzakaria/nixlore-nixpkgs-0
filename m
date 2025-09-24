@@ -1,15 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numpy: use fetchFromGitHub
-Date: Wed, 24 Sep 2025 19:35:49 +0000
-Message-ID: <445837.merged.1758742549@nixpkgs.nixlore.dev>
-In-Reply-To: <445837@nixpkgs.nixlore.dev>
-References: <445837@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.jax (with CUDA)
+Date: Wed, 24 Sep 2025 19:36:27 +0000
+Message-ID: <445824.c3330385846@nixpkgs.nixlore.dev>
+In-Reply-To: <445824@nixpkgs.nixlore.dev>
+References: <445824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445837
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445824#issuecomment-3330385846
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 842db5bae8f647472b5e77a6c985685da603426f.
+it looks like nixbuild.net is also running out of memory:
+```
+LLVM compilation error: Cannot allocate memory
+```
