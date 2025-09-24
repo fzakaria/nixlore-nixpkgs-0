@@ -1,17 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evil-helix: 20250823 -> 20250915
+Subject: [PATCH 0/3] [Backport release-25.05] Firefox: 143.0 -> 143.0.1; 140.3.0esr -> 140.3.1esr
 Date: Wed, 24 Sep 2025 14:51:20 +0000
-Message-ID: <445807.r3263314942@nixpkgs.nixlore.dev>
-In-Reply-To: <445807@nixpkgs.nixlore.dev>
-References: <445807@nixpkgs.nixlore.dev>
+Message-ID: <445810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445807#pullrequestreview-3263314942
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445810
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #445684.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445810
+base-commit: 06e7971f053d0dc64ad74148c29364e031a8e78d
