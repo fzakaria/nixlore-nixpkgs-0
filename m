@@ -1,84 +1,55 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libpq: 17.6 -> 18.0
-Date: Wed, 24 Sep 2025 10:36:26 +0000
-Message-ID: <445761.patch.dcb41fbcee18@nixpkgs.nixlore.dev>
-In-Reply-To: <445761@nixpkgs.nixlore.dev>
-References: <445761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/testing: move sshBackdoor to run.nix
+Date: Wed, 24 Sep 2025 10:37:08 +0000
+Message-ID: <445762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445761/commits/dcb41fbcee185223ba2bb8c0135b75994a6494c8
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445762
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/libpq.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+Better seperation of concerns. nodes.nix so far didn't have any knowledge about the test driver. This way we can reuse nodes.nix in alternative test drivers.
 
-diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
-index f71d254ae7b6..3048e467397b 100644
---- a/pkgs/servers/sql/postgresql/libpq.nix
-+++ b/pkgs/servers/sql/postgresql/libpq.nix
-@@ -20,6 +20,15 @@
-   postgresql,
-   buildPackages,
- 
-+  # Curl
-+  curlSupport ?
-+    lib.meta.availableOn stdenv.hostPlatform curl
-+    # Building statically fails with:
-+    # configure: error: library 'curl' does not provide curl_multi_init
-+    # https://www.postgresql.org/message-id/487dacec-6d8d-46c0-a36f-d5b8c81a56f1%40technowledgy.de
-+    && !stdenv.hostPlatform.isStatic,
-+  curl,
-+
-   # GSSAPI
-   gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic,
-   libkrb5,
-@@ -31,14 +40,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libpq";
--  version = "17.6";
-+  version = "18.0";
- 
-   src = fetchFromGitHub {
-     owner = "postgres";
-     repo = "postgres";
-     # rev, not tag, on purpose: see generic.nix.
--    rev = "refs/tags/REL_17_6";
--    hash = "sha256-/7C+bjmiJ0/CvoAc8vzTC50vP7OsrM6o0w+lmmHvKvU=";
-+    rev = "refs/tags/REL_18_0";
-+    hash = "sha256-xA6gbJe4tIV9bYRFrdI4Rfy20ZwTkvyyjt7ZxvCFEec=";
-   };
- 
-   __structuredAttrs = true;
-@@ -61,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-     openssl
-   ]
-+  ++ lib.optionals curlSupport [ curl ]
-   ++ lib.optionals gssSupport [ libkrb5 ]
-   ++ lib.optionals nlsSupport [ gettext ];
- 
-@@ -109,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--without-perl"
-     "--without-readline"
-   ]
-+  ++ lib.optionals curlSupport [ "--with-libcurl" ]
-   ++ lib.optionals gssSupport [ "--with-gssapi" ]
-   ++ lib.optionals nlsSupport [ "--enable-nls" ];
- 
-@@ -134,6 +145,11 @@ stdenv.mkDerivation (finalAttrs: {
-     make -C src/common install pg_config.env
-     make -C src/include install
-     make -C src/interfaces/libpq install
-+  ''
-+  + lib.optionalString curlSupport ''
-+    make -C src/interfaces/libpq-oauth install
-+  ''
-+  + ''
-     make -C src/port install
- 
-     substituteInPlace src/common/pg_config.env \
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445762
+base-commit: 2b5a672e85a46ff121f0579394f120bbf77b3bf0
