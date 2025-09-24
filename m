@@ -1,29 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc963Binary: drop
-Date: Wed, 24 Sep 2025 13:16:09 +0000
-Message-ID: <444249.rc2375763658@nixpkgs.nixlore.dev>
-In-Reply-To: <444249.rc2362460446@nixpkgs.nixlore.dev>
-References: <444249@nixpkgs.nixlore.dev> <444249.rc2362460446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
+Date: Wed, 24 Sep 2025 13:46:20 +0000
+Message-ID: <444470.c3328551969@nixpkgs.nixlore.dev>
+In-Reply-To: <444470@nixpkgs.nixlore.dev>
+References: <444470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444249#discussion_r2375763658
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#issuecomment-3328551969
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -108,11 +105,7 @@ in
-> [...]
->        ghc96 = compiler.ghc967;
->        ghc984 = callPackage ../development/compilers/ghc/9.8.4.nix {
-> -        bootPkgs =
-> -          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
-> -            bb.packages.ghc984Binary
-> -          else
-> -            bb.packages.ghc963Binary;
-> +        bootPkgs = if stdenv.buildPlatform.isi686 then bb.packages.ghc948 else bb.packages.ghc984Binary;
+I just finally wrapped my head around `lib.systems` a bit, and the difference between `system` and `config`...
 
-FWIW it turns out we do actually build it and I guess I was checking wrong. OTOH it seems maybe better to get Pandoc and ShellCheck out of those closures - every extra thing in the dependency tree seems to have a good chance of causing problems on i686 and there aren't any docs or shell scripts that were not already getting from the corresponding 64-bit builds on the host system, so as long as everything is checking for availability and we don't regress any of the builds we directly use it might be an improvement all around.
+Currently building `pkgsCross.x86_64-cygwin.hello` works, but `--argstr crossSystem x86_64-cygwin hello` doesn't, nor does `--argstr crossSystem x86_64-pc-cygwin hello`.
 
-That said I have no strong opinion and am also fine with the PR as-is.
+By using `pkgsCross` I think I avoiding dealing with the whole kernel/abi thing.  I think the only sane way to deal with this is to add cygwin as a kernel, since the usual system triple for cygwin is `x86_64-pc-cygwin`.
+
+Q: should `isWindows` return true for cygwin?  Last time I attempted to do this I made it false.
