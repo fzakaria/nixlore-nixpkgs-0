@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_k9s:_0.50.9_=E2=86=92_0.50.12?=
-Date: Wed, 24 Sep 2025 20:18:16 +0000
-Message-ID: <445454.merged.1758745096@nixpkgs.nixlore.dev>
-In-Reply-To: <445454@nixpkgs.nixlore.dev>
-References: <445454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refurb: 2.1.0 -> 2.2.0
+Date: Wed, 24 Sep 2025 20:18:35 +0000
+Message-ID: <445521.r3264577426@nixpkgs.nixlore.dev>
+In-Reply-To: <445521@nixpkgs.nixlore.dev>
+References: <445521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445521#pullrequestreview-3264577426
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4a956b6519182f142cd8d550a513521fee2f28e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
