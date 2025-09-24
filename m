@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nb: 7.21.1 -> 7.21.3
-Date: Wed, 24 Sep 2025 21:40:27 +0000
-Message-ID: <445890.patch.292b63e44fb8@nixpkgs.nixlore.dev>
-In-Reply-To: <445890@nixpkgs.nixlore.dev>
-References: <445890@nixpkgs.nixlore.dev>
+Subject: Re: chromium: no way to apply local patches
+Date: Wed, 24 Sep 2025 21:42:43 +0000
+Message-ID: <445717.c3330805774@nixpkgs.nixlore.dev>
+In-Reply-To: <445717@nixpkgs.nixlore.dev>
+References: <445717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445890/commits/292b63e44fb85ad4fed35f7803db2bf9dd41a6e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445717#issuecomment-3330805774
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nb/nb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I see. I did not manage `applyPatches` to get to work with `nixpkgs` as a flake input.
 
-diff --git a/pkgs/by-name/nb/nb/package.nix b/pkgs/by-name/nb/nb/package.nix
-index 579fadc8912a..e61fbc94b9e5 100644
---- a/pkgs/by-name/nb/nb/package.nix
-+++ b/pkgs/by-name/nb/nb/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nb";
--  version = "7.21.1";
-+  version = "7.21.3";
- 
-   src = fetchFromGitHub {
-     owner = "xwmx";
-     repo = "nb";
-     rev = version;
--    hash = "sha256-d9QhJBRdfTMIDHFOX4/fMmZnqCMeGqQhJTr60Ea7ucw=";
-+    hash = "sha256-jvjAxXynLo19D5GdnEXtmcrxjXQRYQYOiZ6I1Wl47xA=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+AFAIU `applyPatches` returns a derivation and `builtins.getFlake` can't re-import it as a flake to match original interface. Looks like the best one can do is to `import` the `applyPatch` result (and carefully apply all existing overlays) and use individual packages from it.
