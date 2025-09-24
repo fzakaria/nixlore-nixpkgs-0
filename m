@@ -1,60 +1,57 @@
-From: "santoshxshrestha" <santoshxshrestha@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nightdiamond: init at 0-unstable-2025-09-23
-Date: Wed, 24 Sep 2025 07:14:22 +0000
-Message-ID: <445728.patch.d20b0897def4@nixpkgs.nixlore.dev>
-In-Reply-To: <445728@nixpkgs.nixlore.dev>
-References: <445728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.xmltodict: 0.14.2 -> 1.0.2
+Date: Wed, 24 Sep 2025 07:15:37 +0000
+Message-ID: <445729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445728/commits/d20b0897def4ab2c5a48c0839ccaac8efa391a08
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445729
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nightdiamond-cursors: fix maintainer attribute
+Diff: https://github.com/martinblech/xmltodict/compare/v0.14.2...v1.0.2
 
-nightdiamond-cursors: fix the location and renamed the file
+Changelog: https://github.com/martinblech/xmltodict/blob/v1.0.2/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../ni/nightdiamond-cursors/package.nix       | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ni/nightdiamond-cursors/package.nix
 
-diff --git a/pkgs/by-name/ni/nightdiamond-cursors/package.nix b/pkgs/by-name/ni/nightdiamond-cursors/package.nix
-new file mode 100644
-index 000000000000..4ef2eef09e1d
---- /dev/null
-+++ b/pkgs/by-name/ni/nightdiamond-cursors/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "nightdiamond-cursors";
-+  version = "0-unstable-2025-09-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "santoshxshrestha";
-+    repo = "NightDiamond-cursors";
-+    rev = "3ff3c0486430a4901b4d5cbbee87a370aa2b8ce9";
-+    hash = "sha256-huruHo5w7Qrte1+nIiz+P1xPNDGrv5/eByHwaSlZYwQ=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/icons
-+    cp -r NightDiamond-* $out/share/icons/
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/santoshxshrestha/NightDiamond-cursors";
-+    description = "NightDiamond cursor themes";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ santosh ];
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445729
+base-commit: 0a07ae8da21f441ac7958c80c18694c7e8f3c607
