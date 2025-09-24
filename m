@@ -1,247 +1,354 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rocmPackages.llvm: rebuild avoidance jank using new overrideScope
-Date: Wed, 24 Sep 2025 03:35:54 +0000
-Message-ID: <445694.patch.915459beab26@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] (squash me) HACK: propagate wrong llvmPackages.override
+Date: Wed, 24 Sep 2025 03:35:55 +0000
+Message-ID: <445694.patch.c9a1329f04cf@nixpkgs.nixlore.dev>
 In-Reply-To: <445694@nixpkgs.nixlore.dev>
 References: <445694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445694/commits/915459beab263fbfa4d6e06df1eb1bbe870366bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445694/commits/c9a1329f04cf9be21366dceea0e20956b5e597a9
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses new overrideScope feature to override base LLVM packages
-without risking leaking incorrect non-overridden packages
-from the base LLVM version.
-
-To achieve no rebuilds or new attrs:
-- Explicit list of packages to expose in an inherit instead
-  of the entire scope
-- Noting where workarounds for lack of overrideScope should
-  be removed in a followup such as re-attaching a
-  replaceVars patch or disabling separate tblgen package,
-  but are kept for now to avoid a rebuild
-- Override compiler-rt to continue incorrectly using
-  the base LLVM's libllvm. This was an accident in
-  the prior version, overrideScope tries to help us
-  by correcting this mistake.
-
-To avoid a large formatting diff a small helper has
-been introduced that allows an overrideScope call with a single
-arg, convincing nixfmt not to indent the scope body further.
+there's probably a less-reformat-causing way to do this
 ---
- .../rocm-modules/6/llvm/default.nix           | 110 ++++++++++--------
- 1 file changed, 63 insertions(+), 47 deletions(-)
+ pkgs/stdenv/darwin/default.nix | 277 ++++++++++++++++++---------------
+ 1 file changed, 149 insertions(+), 128 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/6/llvm/default.nix b/pkgs/development/rocm-modules/6/llvm/default.nix
-index 086e934bea5f..906552a64823 100644
---- a/pkgs/development/rocm-modules/6/llvm/default.nix
-+++ b/pkgs/development/rocm-modules/6/llvm/default.nix
-@@ -141,6 +141,31 @@ let
-     monorepoSrc = llvmSrc;
-     doCheck = false;
-   });
-+  origLlvm = llvmPackages_base.libllvm;
-+  # Hacky way to avoid nixfmt indenting the entire scope body suggested by @emilazy
-+  overrideLlvmPackagesRocm =
-+    f:
-+    let
-+      overridenScope = llvmPackagesRocm.overrideScope (final: prev: f { inherit final prev; });
-+    in
-+    {
-+      inherit (overridenScope)
-+        # Expose only a limited set of packages that we care about for ROCm
-+        bintools
-+        compiler-rt
-+        compiler-rt-libc
-+        clang
-+        clang-tools
-+        clang-unwrapped
-+        libcxx
-+        lld
-+        llvm
-+        rocm-merged-llvm
-+        rocmcxx
-+        rocmClangStdenv
-+        openmp
-+        ;
-+    };
-   sysrootCompiler =
-     cc: name: paths:
-     let
-@@ -243,13 +268,8 @@ let
-     ]
-   );
- in
--rec {
--  inherit (llvmPackagesRocm) libcxx;
--  inherit args;
--  # Pass through original attrs for debugging where non-overridden llvm/clang is getting used
--  # llvm-orig = llvmPackagesRocm.llvm; # nix why-depends --derivation .#rocmPackages.clr .#rocmPackages.llvm.llvm-orig
--  # clang-orig = llvmPackagesRocm.clang; # nix why-depends --derivation .#rocmPackages.clr .#rocmPackages.llvm.clang-orig
--  llvm = llvmPackagesRocm.llvm.overrideAttrs (old: {
-+overrideLlvmPackagesRocm (s: {
-+  libllvm = (s.prev.libllvm.override { }).overrideAttrs (old: {
-     patches = old.patches ++ [
-       (fetchpatch {
-         # fix compile error in tools/gold/gold-plugin.cpp
-@@ -293,8 +313,7 @@ rec {
-     meta = old.meta // llvmMeta;
-   });
-   lld =
--    (llvmPackagesRocm.lld.override {
--      libllvm = llvm;
-+    (s.prev.lld.override {
-     }).overrideAttrs
-       (old: {
-         dontStrip = profilableStdenv;
-@@ -321,8 +340,7 @@ rec {
-       });
-   clang-unwrapped =
-     (
--      (llvmPackagesRocm.clang-unwrapped.override {
--        libllvm = llvm;
-+      (s.prev.clang-unwrapped.override {
-       }).overrideAttrs
-       (
-         old:
-@@ -357,10 +375,10 @@ rec {
-               url = "https://github.com/GZGavinZhao/rocm-llvm-project/commit/6d296f879b0fed830c54b2a9d26240da86c8bb3a.patch";
-               relative = "clang";
-             })
--            # FIXME: Needed due to https://github.com/NixOS/nixpkgs/issues/375431
--            # Once we can switch to overrideScope this can be removed
-+            # FIXME: Temporarily kept for rebuild avoidance
-+            # Should be dropped in followup and we no longer need to filter out the original application
-             (replaceVars ./../../../compilers/llvm/common/clang/clang-at-least-16-LLVMgold-path.patch {
--              libllvmLibdir = "${llvm.lib}/lib";
-+              libllvmLibdir = "${s.final.libllvm.lib}/lib";
-             })
-           ];
-           hardeningDisable = [ "all" ];
-@@ -381,6 +399,7 @@ rec {
-           __structuredAttrs = true;
-           # https://github.com/llvm/llvm-project/blob/6976deebafa8e7de993ce159aa6b82c0e7089313/clang/cmake/caches/DistributionExample-stage2.cmake#L9-L11
-           cmakeFlags =
-+            # TODO: Remove in followup, tblgen now works correctly but would rebuild
-             (builtins.filter tablegenUsage old.cmakeFlags)
-             ++ commonCmakeFlags
-             ++ lib.optionals (!withLibcxx) [
-@@ -402,13 +421,14 @@ rec {
-       )
-     )
-     // {
--      libllvm = llvm;
-+      libllvm = s.final.libllvm;
-     };
-   # A clang that understands standard include searching in a GNU sysroot and will put GPU libs in include path
-   # in the right order
-   # and expects its libc to be in the sysroot
-   rocmcxx =
--    (sysrootCompiler clang-unwrapped "rocmcxx" (
-+    with s.final;
-+    (sysrootCompiler s.final.clang-unwrapped "rocmcxx" (
-       listUsefulOutputs (
-         [
-           clang-unwrapped
-@@ -433,10 +453,7 @@ rec {
-       isClang = true;
-       isGNU = false;
-     };
--  clang-tools = llvmPackagesRocm.clang-tools.override {
--    inherit clang-unwrapped clang;
--  };
--  compiler-rt-libc = llvmPackagesRocm.compiler-rt-libc.overrideAttrs (old: {
-+  compiler-rt-libc = (s.prev.compiler-rt-libc.override { libllvm = origLlvm; }).overrideAttrs (old: {
-     patches = old.patches ++ [
-       (fetchpatch {
-         name = "Fix-missing-main-function-in-float16-bfloat16-support-checks.patch";
-@@ -453,34 +470,31 @@ rec {
-     ];
-     meta = old.meta // llvmMeta;
-   });
--  compiler-rt = compiler-rt-libc;
--  bintools = wrapBintoolsWith {
--    bintools = llvmPackagesRocm.bintools-unwrapped.override {
--      inherit lld llvm;
--    };
--  };
-+  compiler-rt = s.final.compiler-rt-libc;
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 56d26e0c5ab0..de340af16f02 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -466,87 +466,91 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+           }
+         );
  
--  clang = rocmcxx;
-+  clang = s.final.rocmcxx;
+-        llvmPackages = super.llvmPackages.overrideScope (
+-          selfLlvmPackages: _: {
+-            libclang = self.stdenv.mkDerivation {
+-              name = "bootstrap-stage0-clang";
+-              version = "boot";
+-              outputs = [
+-                "out"
+-                "lib"
+-              ];
+-              buildCommand = ''
+-                mkdir -p $out/lib
+-                ln -s $out $lib
+-                ln -s ${bootstrapTools}/bin       $out/bin
+-                ln -s ${bootstrapTools}/lib/clang $out/lib
+-                ln -s ${bootstrapTools}/include   $out
+-              '';
+-              passthru = {
+-                isFromBootstrapFiles = true;
+-                hardeningUnsupportedFlags = [
+-                  "fortify3"
+-                  "pacret"
+-                  "shadowstack"
+-                  "stackclashprotection"
+-                  "zerocallusedregs"
++        llvmPackages =
++          (super.llvmPackages.overrideScope (
++            selfLlvmPackages: _: {
++              libclang = self.stdenv.mkDerivation {
++                name = "bootstrap-stage0-clang";
++                version = "boot";
++                outputs = [
++                  "out"
++                  "lib"
+                 ];
++                buildCommand = ''
++                  mkdir -p $out/lib
++                  ln -s $out $lib
++                  ln -s ${bootstrapTools}/bin       $out/bin
++                  ln -s ${bootstrapTools}/lib/clang $out/lib
++                  ln -s ${bootstrapTools}/include   $out
++                '';
++                passthru = {
++                  isFromBootstrapFiles = true;
++                  hardeningUnsupportedFlags = [
++                    "fortify3"
++                    "pacret"
++                    "shadowstack"
++                    "stackclashprotection"
++                    "zerocallusedregs"
++                  ];
++                };
+               };
+-            };
+-            libllvm = self.stdenv.mkDerivation {
+-              name = "bootstrap-stage0-llvm";
+-              outputs = [
+-                "out"
+-                "lib"
+-              ];
+-              buildCommand = ''
+-                mkdir -p $out/bin $out/lib
+-                ln -s $out $lib
+-                for tool in ${toString super.darwin.binutils-unwrapped.llvm_cmds}; do
+-                  cctoolsTool=''${tool//-/_}
+-                  toolsrc="${bootstrapTools}/bin/$cctoolsTool"
+-                  if [ -e "$toolsrc" ]; then
+-                    ln -s "$toolsrc" $out/bin/llvm-$tool
+-                  fi
+-                done
+-                ln -s ${bootstrapTools}/bin/dsymutil $out/bin/dsymutil
+-                ln -s ${bootstrapTools}/bin/llvm-readtapi $out/bin/llvm-readtapi
+-                ln -s ${bootstrapTools}/lib/libLLVM* $out/lib
+-              '';
+-              passthru.isFromBootstrapFiles = true;
+-            };
+-            llvm-manpages = self.llvmPackages.libllvm;
+-            lld = self.stdenv.mkDerivation {
+-              name = "bootstrap-stage0-lld";
+-              buildCommand = "";
+-              passthru = {
+-                isLLVM = true;
+-                isFromBootstrapFiles = true;
++              libllvm = self.stdenv.mkDerivation {
++                name = "bootstrap-stage0-llvm";
++                outputs = [
++                  "out"
++                  "lib"
++                ];
++                buildCommand = ''
++                  mkdir -p $out/bin $out/lib
++                  ln -s $out $lib
++                  for tool in ${toString super.darwin.binutils-unwrapped.llvm_cmds}; do
++                    cctoolsTool=''${tool//-/_}
++                    toolsrc="${bootstrapTools}/bin/$cctoolsTool"
++                    if [ -e "$toolsrc" ]; then
++                      ln -s "$toolsrc" $out/bin/llvm-$tool
++                    fi
++                  done
++                  ln -s ${bootstrapTools}/bin/dsymutil $out/bin/dsymutil
++                  ln -s ${bootstrapTools}/bin/llvm-readtapi $out/bin/llvm-readtapi
++                  ln -s ${bootstrapTools}/lib/libLLVM* $out/lib
++                '';
++                passthru.isFromBootstrapFiles = true;
+               };
+-            };
+-            compiler-rt = self.stdenv.mkDerivation {
+-              name = "bootstrap-stage0-compiler-rt";
+-              buildCommand = ''
+-                mkdir -p $out/lib $out/share
+-                ln -s ${bootstrapTools}/lib/libclang_rt* $out/lib
+-                ln -s ${bootstrapTools}/lib/darwin       $out/lib
+-              '';
+-              passthru.isFromBootstrapFiles = true;
+-            };
+-            libcxx = self.stdenv.mkDerivation {
+-              name = "bootstrap-stage0-libcxx";
+-              buildCommand = ''
+-                mkdir -p $out/lib $out/include
+-                ln -s ${bootstrapTools}/lib/libc++.dylib $out/lib
+-                ln -s ${bootstrapTools}/include/c++      $out/include
+-              '';
+-              passthru = {
+-                isLLVM = true;
+-                isFromBootstrapFiles = true;
++              llvm-manpages = self.llvmPackages.libllvm;
++              lld = self.stdenv.mkDerivation {
++                name = "bootstrap-stage0-lld";
++                buildCommand = "";
++                passthru = {
++                  isLLVM = true;
++                  isFromBootstrapFiles = true;
++                };
+               };
+-            };
+-          }
+-        );
++              compiler-rt = self.stdenv.mkDerivation {
++                name = "bootstrap-stage0-compiler-rt";
++                buildCommand = ''
++                  mkdir -p $out/lib $out/share
++                  ln -s ${bootstrapTools}/lib/libclang_rt* $out/lib
++                  ln -s ${bootstrapTools}/lib/darwin       $out/lib
++                '';
++                passthru.isFromBootstrapFiles = true;
++              };
++              libcxx = self.stdenv.mkDerivation {
++                name = "bootstrap-stage0-libcxx";
++                buildCommand = ''
++                  mkdir -p $out/lib $out/include
++                  ln -s ${bootstrapTools}/lib/libc++.dylib $out/lib
++                  ln -s ${bootstrapTools}/include/c++      $out/include
++                '';
++                passthru = {
++                  isLLVM = true;
++                  isFromBootstrapFiles = true;
++                };
++              };
++            }
++          ))
++          // {
++            inherit (super.llvmPackages) override;
++          };
+       };
  
-   # Emulate a monolithic ROCm LLVM build to support building ROCm's in-tree LLVM projects
-   # TODO(@LunNova): destroy this
-   rocm-merged-llvm = symlinkJoin {
-     name = "rocm-llvm-merge";
--    paths = [
--      llvm
--      llvm.dev
--      lld
--      lld.lib
--      lld.dev
--      compiler-rt
--      compiler-rt.dev
--      rocmcxx
--    ]
--    ++ lib.optionals withLibcxx [
--      libcxx
--      libcxx.out
--      libcxx.dev
--    ];
-+    paths =
-+      with s.final;
-+      [
-+        llvm
-+        llvm.dev
-+        lld
-+        lld.lib
-+        lld.dev
-+        compiler-rt
-+        compiler-rt.dev
-+        rocmcxx
-+      ]
-+      ++ lib.optionals withLibcxx [
-+        libcxx
-+        libcxx.out
-+        libcxx.dev
-+      ];
-     postBuild = builtins.unsafeDiscardStringContext ''
-       found_files=$(find $out -name '*.cmake')
-       if [ -z "$found_files" ]; then
-@@ -488,7 +502,7 @@ rec {
-           exit 1
-       fi
+       extraPreHook = ''
+@@ -671,9 +675,13 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+           }
+         );
  
--      for target in ${clang-unwrapped.out} ${clang-unwrapped.lib} ${clang-unwrapped.dev}; do
-+      for target in ${s.final.clang-unwrapped.out} ${s.final.clang-unwrapped.lib} ${s.final.clang-unwrapped.dev}; do
-         if grep "$target" $found_files; then
-             >&2 echo "Unexpected ref to $target (clang-unwrapped) found"
-             # exit 1
-@@ -500,12 +514,11 @@ rec {
-     llvm-src = llvmSrc;
-   };
+-        llvmPackages = super.llvmPackages.overrideScope (
+-          _: _: llvmToolsPackages prevStage // llvmLibrariesPackages prevStage
+-        );
++        llvmPackages =
++          (super.llvmPackages.overrideScope (
++            _: _: llvmToolsPackages prevStage // llvmLibrariesPackages prevStage
++          ))
++          // {
++            inherit (super.llvmPackages) override;
++          };
+       };
  
--  rocmClangStdenv = overrideCC (
--    if withLibcxx then llvmPackagesRocm.libcxxStdenv else llvmPackagesRocm.stdenv
--  ) clang;
-+  rocmClangStdenv = with s.final; overrideCC (if withLibcxx then libcxxStdenv else stdenv) clang;
+       extraNativeBuildInputs = lib.optionals localSystem.isAarch64 [
+@@ -819,14 +827,18 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               }
+             );
  
-   # Projects
-   openmp =
-+    with s.final;
-     (llvmPackagesRocm.openmp.override {
-       llvm = llvm;
-       targetLlvm = llvm;
-@@ -533,4 +546,7 @@ rec {
-           libffi
+-            llvmPackages = super.llvmPackages.overrideScope (
+-              _: _:
+-              llvmToolsPackages prevStage
+-              // llvmLibrariesPackages prevStage
++            llvmPackages =
++              (super.llvmPackages.overrideScope (
++                _: _:
++                llvmToolsPackages prevStage
++                // llvmLibrariesPackages prevStage
++                // {
++                  inherit (prevStage.llvmPackages) clangNoCompilerRtWithLibc;
++                }
++              ))
+               // {
+-                inherit (prevStage.llvmPackages) clangNoCompilerRtWithLibc;
+-              }
+-            );
++                inherit (super.llvmPackages) override;
++              };
+           }
          ];
-       });
--}
-+  # AMD has a separate MLIR impl which we package under rocmPackages.rocmlir
-+  # It would be an error to rely on the original mlir package from this scope
-+  mlir = null;
-+})
+ 
+@@ -901,7 +913,9 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               }
+             );
+ 
+-            llvmPackages = super.llvmPackages.overrideScope (_: _: llvmLibrariesPackages prevStage);
++            llvmPackages = (super.llvmPackages.overrideScope (_: _: llvmLibrariesPackages prevStage)) // {
++              inherit (super.llvmPackages) override;
++            };
+           }
+         ];
+ 
+@@ -971,45 +985,49 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               }
+             );
+ 
+-            llvmPackages = super.llvmPackages.overrideScope (
+-              _: _:
+-              llvmToolsPackages prevStage
+-              // llvmLibrariesPackages prevStage
++            llvmPackages =
++              (super.llvmPackages.overrideScope (
++                _: _:
++                llvmToolsPackages prevStage
++                // llvmLibrariesPackages prevStage
++                // {
++                  systemLibcxxClang = super.wrapCCWith rec {
++                    nativeTools = false;
++                    nativeLibc = false;
++
++                    inherit (prevStage) expand-response-params;
++
++                    extraPackages = [ self.llvmPackages.compiler-rt ];
++
++                    extraBuildCommands = ''
++                      rsrc="$out/resource-root"
++                      mkdir "$rsrc"
++                      ln -s "${lib.getLib cc}/lib/clang/${lib.versions.major (lib.getVersion cc)}/include" "$rsrc"
++                      echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
++                      ln -s "${prevStage.llvmPackages.compiler-rt.out}/lib" "$rsrc/lib"
++                      ln -s "${prevStage.llvmPackages.compiler-rt.out}/share" "$rsrc/share"
++                    '';
++
++                    cc = self.llvmPackages.clang-unwrapped;
++                    bintools = self.darwin.binutils;
++
++                    isClang = true;
++                    libc = self.darwin.libSystem;
++                    inherit (self.darwin) libcxx;
++
++                    inherit lib;
++                    inherit (self)
++                      stdenvNoCC
++                      coreutils
++                      gnugrep
++                      runtimeShell
++                      ;
++                  };
++                }
++              ))
+               // {
+-                systemLibcxxClang = super.wrapCCWith rec {
+-                  nativeTools = false;
+-                  nativeLibc = false;
+-
+-                  inherit (prevStage) expand-response-params;
+-
+-                  extraPackages = [ self.llvmPackages.compiler-rt ];
+-
+-                  extraBuildCommands = ''
+-                    rsrc="$out/resource-root"
+-                    mkdir "$rsrc"
+-                    ln -s "${lib.getLib cc}/lib/clang/${lib.versions.major (lib.getVersion cc)}/include" "$rsrc"
+-                    echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
+-                    ln -s "${prevStage.llvmPackages.compiler-rt.out}/lib" "$rsrc/lib"
+-                    ln -s "${prevStage.llvmPackages.compiler-rt.out}/share" "$rsrc/share"
+-                  '';
+-
+-                  cc = self.llvmPackages.clang-unwrapped;
+-                  bintools = self.darwin.binutils;
+-
+-                  isClang = true;
+-                  libc = self.darwin.libSystem;
+-                  inherit (self.darwin) libcxx;
+-
+-                  inherit lib;
+-                  inherit (self)
+-                    stdenvNoCC
+-                    coreutils
+-                    gnugrep
+-                    runtimeShell
+-                    ;
+-                };
+-              }
+-            );
++                inherit (super.llvmPackages) override;
++              };
+           }
+         ];
+ 
+@@ -1219,14 +1237,17 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+                 let
+                   llvmVersion = lib.versions.major prevStage.llvmPackages.release_version;
+                 in
+-                super."llvmPackages_${llvmVersion}".overrideScope (
++                (super."llvmPackages_${llvmVersion}".overrideScope (
+                   _: _:
+                   llvmToolsPackages prevStage
+                   // llvmLibrariesPackages prevStage
+                   // {
+                     inherit (super."llvmPackages_${llvmVersion}") llvm-manpages;
+                   }
+-                );
++                ))
++                // {
++                  inherit (super."llvmPackages_${llvmVersion}") override;
++                };
+             }
+           ];
+       };
