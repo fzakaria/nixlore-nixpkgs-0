@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sketchybar-app-font: 2.0.42 -> 2.0.43
-Date: Wed, 24 Sep 2025 20:19:12 +0000
-Message-ID: <445511.r3264580090@nixpkgs.nixlore.dev>
-In-Reply-To: <445511@nixpkgs.nixlore.dev>
-References: <445511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refurb: 2.1.0 -> 2.2.0
+Date: Wed, 24 Sep 2025 20:21:13 +0000
+Message-ID: <445521.merged.1758745273@nixpkgs.nixlore.dev>
+In-Reply-To: <445521@nixpkgs.nixlore.dev>
+References: <445521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445511#pullrequestreview-3264580090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445521
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ae2b5d17ff406645719aaa300f9759e58043f9e3.
