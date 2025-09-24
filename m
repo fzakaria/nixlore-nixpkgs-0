@@ -1,17 +1,29 @@
-From: "hlad" <hlad@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gajim: 2.3.4 -> 2.3.5
-Date: Wed, 24 Sep 2025 11:10:31 +0000
-Message-ID: <445568.r3262358782@nixpkgs.nixlore.dev>
-In-Reply-To: <445568@nixpkgs.nixlore.dev>
-References: <445568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuna-profiler: init at 0.5.11
+Date: Wed, 24 Sep 2025 11:12:10 +0000
+Message-ID: <445755.rc2375415573@nixpkgs.nixlore.dev>
+In-Reply-To: <445755.r3262363674@nixpkgs.nixlore.dev>
+References: <445755@nixpkgs.nixlore.dev> <445755.r3262363674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445568#pullrequestreview-3262358782
-X-GitHub-Login: hlad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445755#discussion_r2375415573
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/tuna/default.nix b/pkgs/development/python-modules/tuna/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  };
+> +
+> +  d3-js = fetchurl {
+> +    url = "https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js";
+> +    sha256 = "sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=";
+> +  };
+> +
+> +  preBuild = ''
 
-Reviewed-by: hlad <hlad@users.noreply.github.com>
+```suggestion
+  postPatch = ''
+```
