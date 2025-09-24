@@ -1,17 +1,30 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: go-swagger
-Date: Wed, 24 Sep 2025 16:54:41 +0000
-Message-ID: <445800.c3329860393@nixpkgs.nixlore.dev>
-In-Reply-To: <445800@nixpkgs.nixlore.dev>
-References: <445800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbsd.compat: fix LLVM builds
+Date: Wed, 24 Sep 2025 16:55:17 +0000
+Message-ID: <445833.rc2376431036@nixpkgs.nixlore.dev>
+In-Reply-To: <445833.rc2376407685@nixpkgs.nixlore.dev>
+References: <445833@nixpkgs.nixlore.dev> <445833.rc2376407685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445800#issuecomment-3329860393
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445833#discussion_r2376431036
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I remember seeing this with one of my own applications. I think it is related to that golang.org/x/tools dependency that has an incompatibility with Go 1.25.
+> diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/compat/package.nix b/pkgs/os-specific/bsd/netbsd/pkgs/compat/package.nix
+> @@ -78,6 +79,9 @@ mkDerivation (
+>          # GNU objcopy produces broken .a libs which won't link into dependers.
+>          # Makefiles only invoke `$OBJCOPY -x/-X`, so cctools strip works here.
+>          "OBJCOPY=${cctools}/bin/strip"
+> +      ]
+> +      ++ lib.optionals stdenv.hostPlatform.useLLVM [
+> +        "OBJCOPY=${buildPackages.binutils}/bin/${stdenv.cc.bintools.targetPrefix}strip"
 
-Upstream has a PR for this already: https://github.com/go-swagger/go-swagger/pull/3228
+buildPackages.bintools doesn't work and produces the following:
+
+```
+--- md2.o ---
+/nix/store/bpf1nk00iz2dbam5x5gzhad3c9zql4m7-llvm-binutils-19.1.7/bin/aarch64-unknown-linux-musl-strip: error: 'md2.o': not stripping symbol '.L.str.1' because it is named in a relocation
+*** [md2.o] Error code 1
+```
