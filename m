@@ -1,17 +1,27 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: espeak-ng
-Date: Wed, 24 Sep 2025 21:32:03 +0000
-Message-ID: <445853.c3330782871@nixpkgs.nixlore.dev>
-In-Reply-To: <445853@nixpkgs.nixlore.dev>
-References: <445853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.40.0 -> 0.41.0
+Date: Wed, 24 Sep 2025 21:32:57 +0000
+Message-ID: <445889.c3330784681@nixpkgs.nixlore.dev>
+In-Reply-To: <445889@nixpkgs.nixlore.dev>
+References: <445889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445853#issuecomment-3330782871
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445889#issuecomment-3330784681
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried to build the package on a system that has binfmt enabled and it builds. Reinforcing the idea that something in the build system has changed that the ` /build/source/build/src/espeak-ng` is now being run as part of the build. Tests or similar
+## `nixpkgs-review` result
 
-[edit] - Looking at the CMake file, https://github.com/espeak-ng/espeak-ng/blob/master/CMakeLists.txt#L28, it looks like it needs to build both the native and cross compiled versions, if I am reading that correctly?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445889`
+Commit: `a0b0df93018aa7d5852fb9cebd36bb0a161961b9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
