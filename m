@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] Firefox: 143.0 -> 143.0.1; 140.3.0esr -> 140.3.1esr
-Date: Wed, 24 Sep 2025 20:18:31 +0000
-Message-ID: <445810.merged.1758745111@nixpkgs.nixlore.dev>
-In-Reply-To: <445810@nixpkgs.nixlore.dev>
-References: <445810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.42.0 -> 2.43.0
+Date: Wed, 24 Sep 2025 20:21:17 +0000
+Message-ID: <445594.r3264589506@nixpkgs.nixlore.dev>
+In-Reply-To: <445594@nixpkgs.nixlore.dev>
+References: <445594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445810
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445594#pullrequestreview-3264589506
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4be0c1ba30d68fb02a0efacbe81beccb9347e899.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
