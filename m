@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] curlFull: fix CVE-2025-10148 patch
-Date: Wed, 24 Sep 2025 06:26:33 +0000
-Message-ID: <444299.c3326728390@nixpkgs.nixlore.dev>
-In-Reply-To: <444299@nixpkgs.nixlore.dev>
-References: <444299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 9.9.1 -> 9.9.2
+Date: Wed, 24 Sep 2025 07:07:02 +0000
+Message-ID: <444340.r3261375858@nixpkgs.nixlore.dev>
+In-Reply-To: <444340@nixpkgs.nixlore.dev>
+References: <444340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444299#issuecomment-3326728390
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444340#pullrequestreview-3261375858
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't change `curlFull` build anymore; we got that in nixos-25.05 already (conditionally, via ea701775c36640715).  And for other curl variants the affected part of code isn't compiled, which is why it passed.
+Approved.
+
+Looks good.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
