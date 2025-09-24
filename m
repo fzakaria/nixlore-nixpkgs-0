@@ -1,36 +1,97 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwpe: 1.16.2 -> 1.16.3
-Date: Wed, 24 Sep 2025 01:35:25 +0000
-Message-ID: <445681.patch.e3c200c57f11@nixpkgs.nixlore.dev>
-In-Reply-To: <445681@nixpkgs.nixlore.dev>
-References: <445681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.auth0-python: 4.11.0 -> 4.13.0
+Date: Wed, 24 Sep 2025 01:37:36 +0000
+Message-ID: <445647.c3326132032@nixpkgs.nixlore.dev>
+In-Reply-To: <445647@nixpkgs.nixlore.dev>
+References: <445647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445681/commits/e3c200c57f11d0f7c2bc3d3c75a78573aba216f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445647#issuecomment-3326132032
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwpe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/libwpe/default.nix b/pkgs/development/libraries/libwpe/default.nix
-index c17c804731d3..f346a8f714fa 100644
---- a/pkgs/development/libraries/libwpe/default.nix
-+++ b/pkgs/development/libraries/libwpe/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libwpe";
--  version = "1.16.2";
-+  version = "1.16.3";
- 
-   src = fetchurl {
-     url = "https://wpewebkit.org/releases/libwpe-${version}.tar.xz";
--    sha256 = "sha256-lgvdEcPyz1vZFWlgPtbSqkL9QADtfKyTCoBOrDZ4iNc=";
-+    sha256 = "sha256-yID6jWB7Kqbq3efW1jArE5brw4No/iMy+iDhk8fuFCA=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445647`
+Commit: [`c5789af474ffdbb09ef3809dc2905100b688f98d`](https://github.com/NixOS/nixpkgs/commit/c5789af474ffdbb09ef3809dc2905100b688f98d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5789af474ffdbb09ef3809dc2905100b688f98d..pull/445647/head))
+Merge: [`50e11a7bfd023f8c487b3f062c3710514ed2c845`](https://github.com/NixOS/nixpkgs/commit/50e11a7bfd023f8c487b3f062c3710514ed2c845)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17963583110
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- home-assistant-component-tests.sharkiq
+- python312Packages.aiobiketrax
+- python312Packages.aiobiketrax.dist
+- python312Packages.auth0-python
+- python312Packages.auth0-python.dist
+- python312Packages.sharkiq
+- python312Packages.sharkiq.dist
+- python313Packages.aiobiketrax
+- python313Packages.aiobiketrax.dist
+- python313Packages.auth0-python
+- python313Packages.auth0-python.dist
+- python313Packages.sharkiq
+- python313Packages.sharkiq.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- home-assistant-component-tests.sharkiq
+- python312Packages.aiobiketrax
+- python312Packages.aiobiketrax.dist
+- python312Packages.auth0-python
+- python312Packages.auth0-python.dist
+- python312Packages.sharkiq
+- python312Packages.sharkiq.dist
+- python313Packages.aiobiketrax
+- python313Packages.aiobiketrax.dist
+- python313Packages.auth0-python
+- python313Packages.auth0-python.dist
+- python313Packages.sharkiq
+- python313Packages.sharkiq.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.aiobiketrax
+- python312Packages.aiobiketrax.dist
+- python312Packages.auth0-python
+- python312Packages.auth0-python.dist
+- python312Packages.sharkiq
+- python312Packages.sharkiq.dist
+- python313Packages.aiobiketrax
+- python313Packages.aiobiketrax.dist
+- python313Packages.auth0-python
+- python313Packages.auth0-python.dist
+- python313Packages.sharkiq
+- python313Packages.sharkiq.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.aiobiketrax
+- python312Packages.aiobiketrax.dist
+- python312Packages.auth0-python
+- python312Packages.auth0-python.dist
+- python312Packages.sharkiq
+- python312Packages.sharkiq.dist
+- python313Packages.aiobiketrax
+- python313Packages.aiobiketrax.dist
+- python313Packages.auth0-python
+- python313Packages.auth0-python.dist
+- python313Packages.sharkiq
+- python313Packages.sharkiq.dist
