@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.msgraph-sdk: 1.44.0 -> 1.45.0
-Date: Wed, 24 Sep 2025 22:25:48 +0000
-Message-ID: <445899.patch.ecc48d2bdd93@nixpkgs.nixlore.dev>
-In-Reply-To: <445899@nixpkgs.nixlore.dev>
-References: <445899@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_yt-dlp_2025.09.05_=E2=86=92_2025.09.23?=
+Date: Wed, 24 Sep 2025 22:28:23 +0000
+Message-ID: <445900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445899/commits/ecc48d2bdd93bd872efb0a9f3be103540ce7106f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445900
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index 7704cc1be8c9..2699a75c721c 100644
---- a/pkgs/development/python-modules/msgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "msgraph-sdk";
--  version = "1.44.0";
-+  version = "1.45.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python";
-     tag = "v${version}";
--    hash = "sha256-KRB3knoNXN6l38CekzbFhHzwuMI92udzfHLTfTQn6v4=";
-+    hash = "sha256-F/XjBg0dWE3iBEcgBvI9PTjVMuReUSDNwEB9j6we3SY=";
-   };
- 
-   build-system = [ flit-core ];
+- Unstable (25.11)
+
+### Package name
+
+yt-dlp
+
+### Upstream version
+
+2025.09.23
+
+### Nixpkgs version
+
+2025.09.05
+
+### Changelog
+
+https://github.com/yt-dlp/yt-dlp/releases/tag/2025.09.23
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@SuperSandro2000
+@FlameFlag
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/445900
