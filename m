@@ -1,89 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yapsy: 1.12.2-unstable-2023-03-29 -> 1.12.2-unstable-2023-03-28 (not a downgrade)
-Date: Wed, 24 Sep 2025 01:43:21 +0000
-Message-ID: <445673.c3326144362@nixpkgs.nixlore.dev>
-In-Reply-To: <445673@nixpkgs.nixlore.dev>
-References: <445673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/development/compilers/llvm: use makeScopeWithSplicing
+Date: Wed, 24 Sep 2025 01:45:40 +0000
+Message-ID: <445668.c3326150125@nixpkgs.nixlore.dev>
+In-Reply-To: <445668@nixpkgs.nixlore.dev>
+References: <445668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445673#issuecomment-3326144362
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668#issuecomment-3326150125
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Ran into a problem. darwin's `llvmPackages` ends up not having a `.override`, causing an eval failure if that's ever used. darwin applies an `overrideScope` in `pkgs/stdenv/darwin/default.nix` which ends up removing that attr.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This happens on this rebased version, it also was happening on the original. No eval error must be because in that version nothing was calling .override on the default version of `llvmPackages`.
 
-Command: `nixpkgs-review pr 445673`
-Commit: [`6010a7a6a92dbd15004b4c39ffad869f4295d2ee`](https://github.com/NixOS/nixpkgs/commit/6010a7a6a92dbd15004b4c39ffad869f4295d2ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6010a7a6a92dbd15004b4c39ffad869f4295d2ee..pull/445673/head))
-Merge: [`4728efc1f65a48865f8c12fd60ef061a7502a578`](https://github.com/NixOS/nixpkgs/commit/4728efc1f65a48865f8c12fd60ef061a7502a578)
+```shell
+# PR 436350's override missing for darwin
+$ nix eval github:nixos/nixpkgs/acd183d2efb23f3877c448feec7d76bf6125b5dd#legacyPackages.aarch64-darwin.llvmPackages.override
+# but it's present for the other versions
+$ nix eval github:nixos/nixpkgs/acd183d2efb23f3877c448feec7d76bf6125b5dd#legacyPackages.aarch64-darwin.llvmPackages_20.override
+{ __functionArgs = { bootBintools = true; bootBintoolsNoLibc = true; buildPackages = false; callPackage = false; generateSplicesForMkScope = false; lib = false; llvmVersions = true; patchesFn = true; pkgs = false; recurseIntoAttrs = false; stdenv = false; stdenvAdapters = false; targetPackages = false; }; __functor = «lambda __functor @ /nix/store/ny1zr85wfp3yishpwfpqhh3dpnslrl6g-source/lib/trivial.nix:989:17»; }
+```
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17963613110
+For 0 rebuilds we probably need to make darwin stdenv's `llvmPackages` immediately `// { inherit (super.llvmPackages) override; }` since that's what it ends up as in `master`, but that wouldn't be a good permanent fix.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- gradience
-- python312Packages.nikola
-- python312Packages.nikola.dist
-- python312Packages.yapsy
-- python312Packages.yapsy.dist
-- python313Packages.nikola
-- python313Packages.nikola.dist
-- python313Packages.yapsy
-- python313Packages.yapsy.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- gradience
-- python312Packages.nikola
-- python312Packages.nikola.dist
-- python312Packages.yapsy
-- python312Packages.yapsy.dist
-- python313Packages.nikola
-- python313Packages.nikola.dist
-- python313Packages.yapsy
-- python313Packages.yapsy.dist
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :x: 3 packages failed to build:
-
-- gradience
-- python313Packages.nikola
-- python313Packages.nikola.dist
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.nikola
-- python312Packages.nikola.dist
-- python312Packages.yapsy
-- python312Packages.yapsy.dist
-- python313Packages.yapsy
-- python313Packages.yapsy.dist
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :x: 3 packages failed to build:
-
-- gradience
-- python313Packages.nikola
-- python313Packages.nikola.dist
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.nikola
-- python312Packages.nikola.dist
-- python312Packages.yapsy
-- python312Packages.yapsy.dist
-- python313Packages.yapsy
-- python313Packages.yapsy.dist
+There must be some mechanism that allows this to work for `(something.overrideAttrs{}).override{}`, which I'll try to find. cc @ShamrockLee since I vaguely recall you touching related override machinery for a similar problem when you were teaching python packages to compose overrides well.
