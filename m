@@ -1,27 +1,35 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] idris2: Move to by-name, clean-up, add `withPackages` helper, make unwrapped compiler
-Date: Wed, 24 Sep 2025 14:01:32 +0000
-Message-ID: <445120.rc2375913973@nixpkgs.nixlore.dev>
-In-Reply-To: <445120.rc2374046391@nixpkgs.nixlore.dev>
-References: <445120@nixpkgs.nixlore.dev> <445120.rc2374046391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] {python3packages.py,}meshlab: 2023.12 -> 2025.07 + use system dependencies , and update dependencies
+Date: Wed, 24 Sep 2025 14:03:45 +0000
+Message-ID: <445078.rc2375920635@nixpkgs.nixlore.dev>
+In-Reply-To: <445078.patch.1376ce754f6f@nixpkgs.nixlore.dev>
+References: <445078@nixpkgs.nixlore.dev> <445078.patch.1376ce754f6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445120#discussion_r2375913973
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445078#discussion_r2375920635
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/id/idris2/unwrapped.nix b/pkgs/by-name/id/idris2/unwrapped.nix
-> @@ -0,0 +1,144 @@
+> diff --git a/pkgs/by-name/me/meshlab/package.nix b/pkgs/by-name/me/meshlab/package.nix
+> @@ -91,52 +86,46 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  ];
+> +    '';
 > +
-> +  postInstall = ''
-> +    # Remove existing idris2 wrapper that sets incorrect LD_LIBRARY_PATH
-> +    rm $out/bin/idris2
-> +
-> +    # The only thing we need from idris2_app is the actual binary
-> +    mv $out/bin/idris2_app/idris2${extensions.sharedLibrary} $out/bin/idris2
+> +  cmakeFlags = cmakeFlagsDisallowDownload;
+>  
+>    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+>      mkdir -p $out/{Applications,bin,lib}
+>      mv $out/meshlab.app $out/Applications/
+>      ln $out/Applications/meshlab.app/Contents/Frameworks/libmeshlab-common.dylib $out/lib/
 
-interesting
+```suggestion
+    ln $out/Applications/meshlab.app/Contents/Frameworks/libmeshlab-common{,-gui}.dylib $out/lib/
+```
+```sh
+dyld[35858]: Library not loaded: /nix/store/qwf40rx85ig2b1ynzpfn8npbqhzmslg0-meshlab-2025.07/lib/libmeshlab-common-gui.dylib
+  Referenced from: <0995B26B-3F8F-37DC-98A1-BCD13B340300> /nix/store/qwf40rx85ig2b1ynzpfn8npbqhzmslg0-meshlab-2025.07/Applications/meshlab.app/Contents/MacOS/.meshlab-wrapped
+  Reason: tried: '/nix/store/qwf40rx85ig2b1ynzpfn8npbqhzmslg0-meshlab-2025.07/lib/libmeshlab-common-gui.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/nix/store/qwf40rx85ig2b1ynzpfn8npbqhzmslg0-meshlab-2025.07/lib/libmeshlab-common-gui.dylib' (no such file), '/nix/store/qwf40rx85ig2b1ynzpfn8npbqhzmslg0-meshlab-2025.07/lib/libmeshlab-common-gui.dylib' (no such file), '/usr/local/lib/libmeshlab-common-gui.dylib' (no such file), '/usr/lib/libmeshlab-common-gui.dylib' (no such file, not in dyld cache)
+zsh: abort      ./result/bin/meshlab
+```
