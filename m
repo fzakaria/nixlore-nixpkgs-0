@@ -1,15 +1,19 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: fix build on case-insensitive filesystems; add install check
-Date: Wed, 24 Sep 2025 15:30:45 +0000
-Message-ID: <445168.c3329441969@nixpkgs.nixlore.dev>
-In-Reply-To: <445168@nixpkgs.nixlore.dev>
-References: <445168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcagent: init at 0.1.0
+Date: Wed, 24 Sep 2025 15:36:19 +0000
+Message-ID: <445102.r3263509335@nixpkgs.nixlore.dev>
+In-Reply-To: <445102@nixpkgs.nixlore.dev>
+References: <445102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445168#issuecomment-3329441969
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445102#pullrequestreview-3263509335
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However I just found that my darwin environment also has case sensitive file system. We need someone else with case insensitive file system to test.
+Approved.
+
+anyway, GG
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
