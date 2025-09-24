@@ -1,22 +1,27 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/i2pd: tunnel improvements
-Date: Wed, 24 Sep 2025 17:26:01 +0000
-Message-ID: <445820.rc2376511419@nixpkgs.nixlore.dev>
-In-Reply-To: <445820.rc2376478667@nixpkgs.nixlore.dev>
-References: <445820@nixpkgs.nixlore.dev> <445820.rc2376478667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyguard: 1.14.1 -> 1.15.0
+Date: Wed, 24 Sep 2025 17:26:37 +0000
+Message-ID: <445775.c3329959383@nixpkgs.nixlore.dev>
+In-Reply-To: <445775@nixpkgs.nixlore.dev>
+References: <445775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445820#discussion_r2376511419
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445775#issuecomment-3329959383
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-> @@ -106,10 +106,6 @@ let
->          description = "Number of ElGamal/AES tags to send.";
->          default = 40;
->        };
-> -      destination = mkOption {
+## `nixpkgs-review` result
 
-tbh, I don't know why it was added in the common in the first place. Looking at the docs it shouldn't be used anyhow by i2pd, so defining it for incoming tunnels should do nothing. So just removing it will result in build error if somebody defined it, but it should be just removed from the user config as well, so should be fine?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445775`
+Commit: `8ae27512510a350da8b16adb2ddd18e1ef5f260b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keyguard
