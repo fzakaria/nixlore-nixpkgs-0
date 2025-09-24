@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supercronic: 0.2.34 -> 0.2.35
-Date: Wed, 24 Sep 2025 20:48:09 +0000
-Message-ID: <445792.merged.1758746889@nixpkgs.nixlore.dev>
-In-Reply-To: <445792@nixpkgs.nixlore.dev>
-References: <445792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] alt-tab-macos: 7.29.0 -> 7.30.0
+Date: Wed, 24 Sep 2025 20:48:50 +0000
+Message-ID: <445879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445792
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445879
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71d861fe0c0466a3ea4ecb18ff9036e6a4743312.
+Bot-based backport to `release-25.05`, triggered by a label in #445782.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445879
+base-commit: 4be0c1ba30d68fb02a0efacbe81beccb9347e899
