@@ -1,19 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pychess: 1.0.6 -> 1.1.0
-Date: Wed, 24 Sep 2025 16:46:45 +0000
-Message-ID: <445829.r3263781047@nixpkgs.nixlore.dev>
-In-Reply-To: <445829@nixpkgs.nixlore.dev>
-References: <445829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbsd.compat: fix LLVM builds
+Date: Wed, 24 Sep 2025 16:47:06 +0000
+Message-ID: <445833.rc2376407685@nixpkgs.nixlore.dev>
+In-Reply-To: <445833.patch.5395707f5e06@nixpkgs.nixlore.dev>
+References: <445833@nixpkgs.nixlore.dev> <445833.patch.5395707f5e06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445829#pullrequestreview-3263781047
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445833#discussion_r2376407685
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/compat/package.nix b/pkgs/os-specific/bsd/netbsd/pkgs/compat/package.nix
+> @@ -78,6 +79,9 @@ mkDerivation (
+>          # GNU objcopy produces broken .a libs which won't link into dependers.
+>          # Makefiles only invoke `$OBJCOPY -x/-X`, so cctools strip works here.
+>          "OBJCOPY=${cctools}/bin/strip"
+> +      ]
+> +      ++ lib.optionals stdenv.hostPlatform.useLLVM [
+> +        "OBJCOPY=${buildPackages.binutils}/bin/${stdenv.cc.bintools.targetPrefix}strip"
 
-LGTM
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+I think it would be better to do this for buildPackages.bintools and avoid the conditionals.
