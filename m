@@ -1,74 +1,38 @@
 From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/i2pd: dehardcode tunnel types
-Date: Wed, 24 Sep 2025 15:35:28 +0000
-Message-ID: <445820.patch.26cf7e6656dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/i2pd: add missing common parameters to incoming tunnels
+Date: Wed, 24 Sep 2025 15:35:29 +0000
+Message-ID: <445820.patch.97eec826d5c0@nixpkgs.nixlore.dev>
 In-Reply-To: <445820@nixpkgs.nixlore.dev>
 References: <445820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445820/commits/26cf7e6656dd941484c9a1553d655b612e0b0e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445820/commits/97eec826d5c0098dd34cc6c2c8b87d2aa702a656
 X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Different types might have different behaviors, e.g irc tunnel
-replaces IP address to user's .b32 I2P address.
 ---
- nixos/modules/services/networking/i2pd.nix | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/i2pd.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-index 05148b469384..07950676cbad 100644
+index 07950676cbad..ac6c367e754c 100644
 --- a/nixos/modules/services/networking/i2pd.nix
 +++ b/nixos/modules/services/networking/i2pd.nix
-@@ -224,7 +224,7 @@ let
-         let
-           outTunOpts = [
-             (sec tun.name)
--            "type = client"
-+            (intOpt "type" tun.type)
-             (intOpt "port" tun.port)
-             (strOpt "destination" tun.destination)
+@@ -252,7 +252,14 @@ let
            ]
-@@ -246,7 +246,7 @@ let
-         let
-           inTunOpts = [
-             (sec tun.name)
--            "type = server"
-+            (intOpt "type" tun.type)
-             (intOpt "port" tun.port)
-             (strOpt "host" tun.address)
-           ]
-@@ -680,6 +680,14 @@ in
-             { name, ... }:
-             {
-               options = {
-+                type = mkOption {
-+                  type = types.enum [
-+                    "client"
-+                    "udpclient"
-+                  ];
-+                  default = "client";
-+                  description = "Tunnel type.";
-+                };
-                 destination = mkOption {
-                   type = types.str;
-                   description = "Remote endpoint, I2P hostname or b32.i2p address.";
-@@ -709,6 +717,16 @@ in
-             { name, ... }:
-             {
-               options = {
-+                type = mkOption {
-+                  type = types.enum [
-+                    "server"
-+                    "http"
-+                    "irc"
-+                    "udpserver"
-+                  ];
-+                  default = "server";
-+                  description = "Tunnel type.";
-+                };
-                 inPort = mkOption {
-                   type = types.port;
-                   default = 0;
+           ++ (optionals (tun ? keys) (optionalNullString "keys" tun.keys))
+           ++ (optionals (tun ? inPort) (optionalNullInt "inport" tun.inPort))
+-          ++ (optionals (tun ? accessList) (optionalEmptyList "accesslist" tun.accessList));
++          ++ (optionals (tun ? accessList) (optionalEmptyList "accesslist" tun.accessList))
++          ++ (optionals (tun ? inbound.length) (optionalNullInt "inbound.length" tun.inbound.length))
++          ++ (optionals (tun ? inbound.quantity) (optionalNullInt "inbound.quantity" tun.inbound.quantity))
++          ++ (optionals (tun ? outbound.length) (optionalNullInt "outbound.length" tun.outbound.length))
++          ++ (optionals (tun ? outbound.quantity) (optionalNullInt "outbound.quantity" tun.outbound.quantity))
++          ++ (optionals (tun ? crypto.tagsToSend) (
++            optionalNullInt "crypto.tagstosend" tun.crypto.tagsToSend
++          ));
+         in
+         lib.concatStringsSep "\n" inTunOpts;
+ 
