@@ -1,83 +1,73 @@
 From: "kqr" <a@xkqr.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nceplibs-g2c: init at 2.2.0
-Date: Wed, 24 Sep 2025 14:16:22 +0000
-Message-ID: <445805.patch.d161b19ace07@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] wgrib2: init at 3.7.0
+Date: Wed, 24 Sep 2025 14:16:23 +0000
+Message-ID: <445805.patch.110ee522bd65@nixpkgs.nixlore.dev>
 In-Reply-To: <445805@nixpkgs.nixlore.dev>
 References: <445805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445805/commits/d161b19ace07005b6b5f5cb53d937b10bf5f8324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445805/commits/110ee522bd65771c11105e96cfaa4183457c736b
 X-GitHub-Login: kqr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nc/nceplibs-g2c/package.nix | 58 ++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/nc/nceplibs-g2c/package.nix
+ pkgs/by-name/wg/wgrib2/package.nix | 48 ++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/wg/wgrib2/package.nix
 
-diff --git a/pkgs/by-name/nc/nceplibs-g2c/package.nix b/pkgs/by-name/nc/nceplibs-g2c/package.nix
+diff --git a/pkgs/by-name/wg/wgrib2/package.nix b/pkgs/by-name/wg/wgrib2/package.nix
 new file mode 100644
-index 000000000000..e2e725beba1c
+index 000000000000..b0b555f255bd
 --- /dev/null
-+++ b/pkgs/by-name/nc/nceplibs-g2c/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/wg/wgrib2/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  stdenv,
 +  nix-update-script,
 +  fetchFromGitHub,
 +  cmake,
-+  pkg-config,
-+  libjpeg,
-+  jasper,
-+  libpng,
-+  libz,
-+  openjpeg,
++  nceplibs-g2c,
 +  libaec,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "nceplibs-g2c";
-+  version = "2.2.0";
++  pname = "wgrib2";
++  version = "3.7.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "NOAA-EMC";
-+    repo = "NCEPLIBS-g2c";
++    repo = "wgrib2";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sIijCmmSy9SXvN31mbX5pJA6mNX3PrLbQWFC5ar5IUg=";
++    hash = "sha256-zr+aAtZ4VzFQxjTCJqWg/ZIp1p8r9mSzeS0VSB3u2TM=";
 +  };
 +
 +  passthru.updateScript = nix-update-script { };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
++  nativeBuildInputs = [ cmake ];
 +  buildInputs = [
-+    libjpeg
-+    jasper
-+    libpng
-+    libz
++    nceplibs-g2c
 +    libaec
++  ];
++  cmakeFlags = [
++    # Enable support for JPEG2000 and PNG compression.
++    "-DUSE_G2CLIB_LOW=ON"
++    # Enable support for AEC compression.
++    "-DUSE_AEC=ON"
 +  ];
 +
 +  meta = {
-+    description = "C decoder/encoder routines for GRIB edition 2";
-+    homepage = "https://github.com/NOAA-EMC/NCEPLIBS-g2c";
++    description = "Provides functionality for interacting with, reading, writing, and manipulating GRIB2 files";
++    homepage = "https://github.com/NOAA-EMC/wgrib2";
 +    longDescription = ''
-+      This library contains C decoder/encoder routines for GRIB edition 2.
-+
-+      GRIdded Binary or General Regularly-distributed Information in Binary form
-+      (GRIB) is a data format for meteorological and forecast data, standardized
-+      by the World Meteorological Organization (WMO). GRIB edition 2 (GRIB2) was
-+      approved by the WMO is 2003.
-+
-+      The NCEPLIBS-g2c library is used by wgrib2, grib2io, GRaDS, and Model
-+      Evaluation Tools (MET) projects, among others.
++      Wgrib2 is a processor for grib2 files. It is a utility and library for
++      manipulating grib files, The utility was designed to be used to reduce the
++      need for custom Fortran programs to read, write and manipulate grib files.
 +    '';
 +    platforms = lib.platforms.unix;
++    mainProgram = "wgrib2";
 +    maintainers = [ lib.maintainers.kqr ];
 +  };
 +})
