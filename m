@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] github-desktop: 3.4.13 -> 3.5.7, package from source, add dtomvan as a maintainer
-Date: Wed, 24 Sep 2025 07:28:21 +0000
-Message-ID: <428742.rc2374747712@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 08:42:08 +0000
+Message-ID: <428742.rc2375010064@nixpkgs.nixlore.dev>
 In-Reply-To: <428742.rc2373662102@nixpkgs.nixlore.dev>
 References: <428742@nixpkgs.nixlore.dev> <428742.rc2373662102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#discussion_r2374747712
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428742#discussion_r2375010064
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix PATH : "${lib.makeBinPath finalAttrs.buildInputs}" \
 > +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" \
 
-Please only provide the ones that are really required.
+IIRC I used the `buildInputs` as a list of stuff needed at runtime. But I'll investigate.
