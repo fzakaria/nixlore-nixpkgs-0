@@ -1,15 +1,15 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctags-lsp: 0.7.0 -> 0.8.1
-Date: Tue, 23 Sep 2025 14:17:46 +0000
-Message-ID: <435864.c3324220542@nixpkgs.nixlore.dev>
-In-Reply-To: <435864@nixpkgs.nixlore.dev>
-References: <435864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: add configureNginx option
+Date: Wed, 24 Sep 2025 01:27:18 +0000
+Message-ID: <435960.c3326105145@nixpkgs.nixlore.dev>
+In-Reply-To: <435960@nixpkgs.nixlore.dev>
+References: <435960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435864#issuecomment-3324220542
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435960#issuecomment-3326105145
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I somehow missed the email. Thanks for merging!
+@mweinelt well, maybe. But I can't run nginx configuration from nixpkgs too because I have my own wrappers which enforce auth. This is the reason I want a way to disable it
