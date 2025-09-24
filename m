@@ -1,26 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: atomically update copied destination files
-Date: Wed, 24 Sep 2025 13:56:58 +0000
-Message-ID: <444960.rc2375897595@nixpkgs.nixlore.dev>
-In-Reply-To: <444960.rc2374991842@nixpkgs.nixlore.dev>
-References: <444960@nixpkgs.nixlore.dev> <444960.rc2374991842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [testing] duckdb: 1.3.2 -> 1.4.0
+Date: Wed, 24 Sep 2025 14:07:03 +0000
+Message-ID: <444982.reopened.1758722823@nixpkgs.nixlore.dev>
+In-Reply-To: <444982@nixpkgs.nixlore.dev>
+References: <444982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444960#discussion_r2375897595
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444982
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -64,7 +65,10 @@ class SystemIdentifier(NamedTuple):
->  
->  def copy_if_not_exists(source: Path, dest: Path) -> None:
->      if not dest.exists():
-> -        shutil.copyfile(source, dest)
-> +        tmpfd, tmppath = tempfile.mkstemp(dir=dest.parent, prefix=dest.name, suffix='.tmp.')
-> +        shutil.copyfile(source, tmppath)
-> +        os.fsync(tmpfd)
-> +        shutil.move(tmppath, dest)
-
-Yeah I'm in favour of merging this as is, we can further improve things later.
+Reopened.
