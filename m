@@ -1,35 +1,68 @@
-From: "Josef Hofer" <me@jhofer.de>
+From: "Josef Hofer" <josef.hofer@1und1.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add ojsef39
-Date: Wed, 24 Sep 2025 10:51:38 +0000
-Message-ID: <445764.patch.16d4a6d1bdfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mist: init at version 0.30
+Date: Wed, 24 Sep 2025 10:51:39 +0000
+Message-ID: <445764.patch.a838fe309219@nixpkgs.nixlore.dev>
 In-Reply-To: <445764@nixpkgs.nixlore.dev>
 References: <445764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445764/commits/16d4a6d1bdfb35363e8de8255d48291e3c1b2d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445764/commits/a838fe3092194ef36327caafcbb09c0d12f8aa05
 X-GitHub-Login: ojsef39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/mi/mist/package.nix | 43 ++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/mi/mist/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1c3f745e0065..b0f307bdcd22 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20204,6 +20204,12 @@
-     githubId = 31112680;
-     name = "oidro";
-   };
-+  ojsef39 = {
-+    name = "Josef Hofer";
-+    github = "ojsef39";
-+    email = "me+github@jhofer.de";
-+    githubId = 43563019;
+diff --git a/pkgs/by-name/mi/mist/package.nix b/pkgs/by-name/mi/mist/package.nix
+new file mode 100644
+index 000000000000..e35008d124ee
+--- /dev/null
++++ b/pkgs/by-name/mi/mist/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  undmg,
++  nix-update-script,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "mist";
++  version = "0.30";
++
++  src = fetchurl {
++    url = "https://github.com/ninxsoft/Mist/releases/download/v${finalAttrs.version}/Mist.${finalAttrs.version}.dmg";
++    hash = "sha256-J3Oxtw+yFV2Mpzqc6NqPPJR76r0DwywJdAU1FSvbYKE=";
 +  };
-   ok-nick = {
-     email = "nick.libraries@gmail.com";
-     github = "ok-nick";
++
++  sourceRoot = ".";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [ undmg ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/Applications"
++    cp -r *.app "$out/Applications"
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Utility that automatically downloads macOS firmwares and installers";
++    homepage = "https://github.com/ninxsoft/Mist";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ojsef39 ];
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})
