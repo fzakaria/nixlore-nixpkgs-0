@@ -1,21 +1,109 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: fix build on case-insensitive filesystems; add install check
-Date: Wed, 24 Sep 2025 14:51:41 +0000
-Message-ID: <445168.r3263316221@nixpkgs.nixlore.dev>
-In-Reply-To: <445168@nixpkgs.nixlore.dev>
-References: <445168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ldapdomaindump: add pycryptodome runtime dep (fix NTLM on py3.13)
+Date: Wed, 24 Sep 2025 14:56:01 +0000
+Message-ID: <445275.c3329087080@nixpkgs.nixlore.dev>
+In-Reply-To: <445275@nixpkgs.nixlore.dev>
+References: <445275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445168#pullrequestreview-3263316221
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445275#issuecomment-3329087080
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks great, thank you! I have confirmed the build on `aarch64-darwin` with a case‐sensitive store (only with sandbox off – but that’s a separate matter), and `aarch64-linux`, so this should be good across all platforms.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Could you report this upstream? If we could link a bug report here so we know when it’s safe to remove it that would be excellent – otherwise we might just get an odd failure if the colliding file is renamed upstream – but I will be happy to merge this for now regardless. I will try to do so in a day or two, but you can ping me if I forget.
+Command: `nixpkgs-review pr 445275`
+Commit: `d5cf02a3b2ca7e59349ef134436ddb647e031945`
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 83 packages built:
+
+- acltoolkit
+- acltoolkit.dist
+- adcskiller
+- adenum
+- adidnsdump
+- adidnsdump.dist
+- bloodhound-py (python313Packages.bloodhound-py)
+- bloodhound-py.dist (python313Packages.bloodhound-py.dist)
+- breads-ad
+- breads-ad.dist
+- certi
+- certi.dist
+- certipy (python313Packages.certipy-ad)
+- certipy.dist (python313Packages.certipy-ad.dist)
+- certsync
+- certsync.dist
+- coercer
+- coercer.dist
+- conpass
+- conpass.dist
+- donpapi
+- donpapi.dist
+- enum4linux-ng
+- enum4linux-ng.dist
+- erosmb
+- erosmb.dist
+- hekatomb
+- hekatomb.dist
+- keepwn
+- keepwn.dist
+- kerbrute
+- kerbrute.dist
+- knowsmore
+- knowsmore.dist
+- krbjack
+- krbjack.dist
+- ldapdomaindump (python313Packages.ldapdomaindump)
+- ldapdomaindump.dist (python313Packages.ldapdomaindump.dist)
+- ldapmonitor
+- netexec
+- netexec.dist
+- ntlm-challenger
+- polenum
+- powerview
+- powerview.dist
+- pre2k
+- pre2k.dist
+- pysqlrecon
+- pysqlrecon.dist
+- python312Packages.bloodhound-py
+- python312Packages.bloodhound-py.dist
+- python312Packages.certipy-ad
+- python312Packages.certipy-ad.dist
+- python312Packages.dploot
+- python312Packages.dploot.dist
+- python312Packages.impacket
+- python312Packages.impacket.dist
+- python312Packages.ldapdomaindump
+- python312Packages.ldapdomaindump.dist
+- python312Packages.lsassy
+- python312Packages.lsassy.dist
+- python312Packages.masky
+- python312Packages.masky.dist
+- python312Packages.pywerview
+- python312Packages.pywerview.dist
+- python313Packages.dploot
+- python313Packages.dploot.dist
+- python313Packages.impacket
+- python313Packages.impacket.dist
+- python313Packages.lsassy
+- python313Packages.lsassy.dist
+- python313Packages.masky
+- python313Packages.masky.dist
+- python313Packages.pywerview
+- python313Packages.pywerview.dist
+- sccmhunter
+- sccmhunter.dist
+- smbclient-ng
+- smbclient-ng.dist
+- smbmap
+- smbmap.dist
+- smbscan
+- social-engineer-toolkit
