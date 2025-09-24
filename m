@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.51.0 -> 0.51.1
-Date: Wed, 24 Sep 2025 20:23:36 +0000
-Message-ID: <445845.merged.1758745416@nixpkgs.nixlore.dev>
-In-Reply-To: <445845@nixpkgs.nixlore.dev>
-References: <445845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oci: 2.160.0 -> 2.160.2
+Date: Wed, 24 Sep 2025 20:24:32 +0000
+Message-ID: <445586.r3264602788@nixpkgs.nixlore.dev>
+In-Reply-To: <445586@nixpkgs.nixlore.dev>
+References: <445586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445845
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445586#pullrequestreview-3264602788
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b39d961483e8b797e67e8c5afa4ddf4fbd1682a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
