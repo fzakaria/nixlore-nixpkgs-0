@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Firefox: 143.0 -> 143.0.1; 140.3.0esr -> 140.3.1esr
-Date: Wed, 24 Sep 2025 14:50:38 +0000
-Message-ID: <445684.merged.1758725438@nixpkgs.nixlore.dev>
-In-Reply-To: <445684@nixpkgs.nixlore.dev>
-References: <445684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evil-helix: 20250823 -> 20250915
+Date: Wed, 24 Sep 2025 14:51:20 +0000
+Message-ID: <445807.r3263314942@nixpkgs.nixlore.dev>
+In-Reply-To: <445807@nixpkgs.nixlore.dev>
+References: <445807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445684
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445807#pullrequestreview-3263314942
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afa7894eab431f26e03af6415bd768b261d4dc15.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
