@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cherrytree: 1.6.0 -> 1.6.2
-Date: Wed, 24 Sep 2025 18:40:37 +0000
-Message-ID: <445862.patch.0d807f9663ae@nixpkgs.nixlore.dev>
-In-Reply-To: <445862@nixpkgs.nixlore.dev>
-References: <445862@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: espeak-ng
+Date: Wed, 24 Sep 2025 18:40:51 +0000
+Message-ID: <445853.c3330205487@nixpkgs.nixlore.dev>
+In-Reply-To: <445853@nixpkgs.nixlore.dev>
+References: <445853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445862/commits/0d807f9663ae4ddbc9b9ddbf605d6d114ab13e6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445853#issuecomment-3330205487
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/cherrytree/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+After reverting, the following PR:
 
-diff --git a/pkgs/by-name/ch/cherrytree/package.nix b/pkgs/by-name/ch/cherrytree/package.nix
-index ff0ded1923bb..5b2ddf22f79a 100644
---- a/pkgs/by-name/ch/cherrytree/package.nix
-+++ b/pkgs/by-name/ch/cherrytree/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cherrytree";
--  version = "1.6.0";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "giuspen";
-     repo = "cherrytree";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VzY91ZyHL1gNj5liTzisA6iL74294CPLLa8duJy0m8A=";
-+    hash = "sha256-YsxhjATadOielthdPyfNrPCL9nhFny00WugDHmRk03k=";
-   };
- 
-   nativeBuildInputs = [
+`git revert -m 1 c90d266b5d6feda0f0c6929e21c6d39566bf0a46`
+
+`nix build .#pkgsCross.aarch64-multiplatform.espeak-ng` - Passes
+
+https://github.com/NixOS/nixpkgs/commit/c90d266b5d6feda0f0c6929e21c6d39566bf0a46 from this PR https://github.com/NixOS/nixpkgs/pull/439761.
+
+`> /build/source/build/src/espeak-ng: line 1: syntax error: unexpected ")"`
+
+Would seem to suggest that it is trying to run the aarch64 binary on a x86_64 development machine, which is cross-compiling the package.
+.
+@mweinelt would you have any ideas.
