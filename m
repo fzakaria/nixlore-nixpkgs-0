@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowler: 5.7.5 -> 5.12.2
-Date: Wed, 24 Sep 2025 18:48:27 +0000
-Message-ID: <445863.c3330226921@nixpkgs.nixlore.dev>
-In-Reply-To: <445863@nixpkgs.nixlore.dev>
-References: <445863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
+Date: Wed, 24 Sep 2025 18:50:11 +0000
+Message-ID: <445819.c3330231772@nixpkgs.nixlore.dev>
+In-Reply-To: <445819@nixpkgs.nixlore.dev>
+References: <445819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445863#issuecomment-3330226921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445819#issuecomment-3330231772
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,41 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 445863`
-Commit: `b44541d22c7ee04f99b923e7ad88484fb33c7f8e`
+Command: `nixpkgs-review pr 445819`
+Commit: `4d74ef14fab51258cfcc85999391ff88162bea77`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 30 packages built:
 
-- prowler
-- prowler.dist
-- python312Packages.azure-mgmt-databricks
-- python312Packages.azure-mgmt-databricks.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.azure-mgmt-databricks
-- python313Packages.azure-mgmt-databricks.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.mypy-boto3-cleanrooms
+- python312Packages.mypy-boto3-cleanrooms.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-entityresolution
+- python312Packages.mypy-boto3-entityresolution.dist
+- python312Packages.mypy-boto3-ssm
+- python312Packages.mypy-boto3-ssm.dist
+- python312Packages.mypy-boto3-sso-admin
+- python312Packages.mypy-boto3-sso-admin.dist
+- python312Packages.mypy-boto3-sso-oidc
+- python312Packages.mypy-boto3-sso-oidc.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.mypy-boto3-cleanrooms
+- python313Packages.mypy-boto3-cleanrooms.dist
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-ec2.dist
+- python313Packages.mypy-boto3-entityresolution
+- python313Packages.mypy-boto3-entityresolution.dist
+- python313Packages.mypy-boto3-ssm
+- python313Packages.mypy-boto3-ssm.dist
+- python313Packages.mypy-boto3-sso-admin
+- python313Packages.mypy-boto3-sso-admin.dist
+- python313Packages.mypy-boto3-sso-oidc
+- python313Packages.mypy-boto3-sso-oidc.dist
