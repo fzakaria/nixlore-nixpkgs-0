@@ -1,27 +1,40 @@
-From: "koffydrop" <koffydrop@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aseprite: 1.3.13 -> 1.3.15.3
-Date: Wed, 24 Sep 2025 18:45:23 +0000
-Message-ID: <445859.rc2376741014@nixpkgs.nixlore.dev>
-In-Reply-To: <445859@nixpkgs.nixlore.dev>
-References: <445859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prowler: 5.7.5 -> 5.12.2
+Date: Wed, 24 Sep 2025 18:48:27 +0000
+Message-ID: <445863.c3330226921@nixpkgs.nixlore.dev>
+In-Reply-To: <445863@nixpkgs.nixlore.dev>
+References: <445863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445859#discussion_r2376741014
-X-GitHub-Login: koffydrop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445863#issuecomment-3330226921
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sk/skia-aseprite/package.nix b/pkgs/by-name/sk/skia-aseprite/package.nix
-> @@ -45,21 +44,21 @@ clangStdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    ln -s ${sfntly} third_party/externals/sfntly
-> +    ln -s ${wuffs} third_party/externals/wuffs
->    '';
->  
->    configurePhase = ''
->      runHook preConfigure
-> -    gn gen lib --args="is_debug=false is_official_build=true extra_cflags=[\"-I${harfbuzzFull.dev}/include/harfbuzz\"]"
-> +    gn gen lib --args="is_debug=false is_official_build=true skia_use_system_icu=false extra_cflags=[\"-I${harfbuzzFull.dev}/include/harfbuzz\"]"
+## `nixpkgs-review` result
 
-I couldn't get aseprite to build without `skia_use_system_icu=false`, not sure if it's alright to keep this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445863`
+Commit: `b44541d22c7ee04f99b923e7ad88484fb33c7f8e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.azure-mgmt-databricks
+- python312Packages.azure-mgmt-databricks.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.azure-mgmt-databricks
+- python313Packages.azure-mgmt-databricks.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
