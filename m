@@ -1,17 +1,17 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: 2.40 -> 2.41
-Date: Wed, 24 Sep 2025 17:21:58 +0000
-Message-ID: <445554.r3263910366@nixpkgs.nixlore.dev>
-In-Reply-To: <445554@nixpkgs.nixlore.dev>
-References: <445554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] thrift: 0.18.1 -> 0.22.0 + clean
+Date: Wed, 24 Sep 2025 17:27:02 +0000
+Message-ID: <445433.r3263926582@nixpkgs.nixlore.dev>
+In-Reply-To: <445433@nixpkgs.nixlore.dev>
+References: <445433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445554#pullrequestreview-3263910366
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445433#pullrequestreview-3263926582
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
