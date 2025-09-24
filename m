@@ -1,13 +1,13 @@
-From: "boomshroom" <boomshroom@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
-Date: Wed, 24 Sep 2025 21:11:47 +0000
-Message-ID: <444428.rc2377091114@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 21:35:49 +0000
+Message-ID: <444428.rc2377133418@nixpkgs.nixlore.dev>
 In-Reply-To: <444428.rc2374876474@nixpkgs.nixlore.dev>
 References: <444428@nixpkgs.nixlore.dev> <444428.rc2374876474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2377091114
-X-GitHub-Login: boomshroom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2377133418
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +          config.boot.kernelPackages.bcachefs
 > +        ];
 
-I would say `lib.optional` better fits the usecase, but `lib.optionals` formats nicer.
+https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2377044213
