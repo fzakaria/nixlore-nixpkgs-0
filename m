@@ -1,46 +1,47 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pg-dump-anon: modernize
-Date: Wed, 24 Sep 2025 12:35:07 +0000
-Message-ID: <445784.patch.2cfe2d18ab60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] cargo-pgrx_0_16_0: init
+Date: Wed, 24 Sep 2025 12:35:08 +0000
+Message-ID: <445784.patch.415e523ebe8f@nixpkgs.nixlore.dev>
 In-Reply-To: <445784@nixpkgs.nixlore.dev>
 References: <445784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445784/commits/2cfe2d18ab60e1343dfde4e3fa9631ff17288595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445784/commits/415e523ebe8fb26635aa5b09dddf70f699f022fa
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Needed for postgresql.pkgs.anonymizer.
 ---
- pkgs/by-name/pg/pg-dump-anon/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/rust/cargo-pgrx/pinned.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix                   | 1 +
+ 2 files changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/pg/pg-dump-anon/package.nix b/pkgs/by-name/pg/pg-dump-anon/package.nix
-index 506a2e84ef17..8745812d4592 100644
---- a/pkgs/by-name/pg/pg-dump-anon/package.nix
-+++ b/pkgs/by-name/pg/pg-dump-anon/package.nix
-@@ -13,7 +13,7 @@ buildGoModule rec {
-   src = fetchFromGitLab {
-     owner = "dalibo";
-     repo = "postgresql_anonymizer";
--    rev = version;
-+    tag = version;
-     hash = "sha256-MGdGvd4P1fFKdd6wnS2V5Tdly6hJlAmSA4TspnO/6Tk=";
+diff --git a/pkgs/development/tools/rust/cargo-pgrx/pinned.nix b/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
+index 6a73795ad2f2..4277e2835aa7 100644
+--- a/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
++++ b/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
+@@ -17,4 +17,10 @@
+     hash = "sha256-oMToAhKkRiCyC8JYS0gmo/XX3QVcVtF5mUV0aQjd+p8=";
+     cargoHash = "sha256-RawGAQGtG2QVDCMbwjmUEaH6rDeRiBvvJsGCY8wySw0=";
    };
- 
-@@ -29,11 +29,11 @@ buildGoModule rec {
-       --prefix PATH : ${lib.makeBinPath [ postgresql ]}
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Export databases with data being anonymized with the anonymizer extension";
-     homepage = "https://postgresql-anonymizer.readthedocs.io/en/stable/";
--    teams = [ teams.flyingcircus ];
--    license = licenses.postgresql;
-+    teams = [ lib.teams.flyingcircus ];
-+    license = lib.licenses.postgresql;
-     mainProgram = "pg_dump_anon";
-   };
++
++  cargo-pgrx_0_16_0 = {
++    version = "0.16.0";
++    hash = "sha256-emNR7fXNVD9sY/Mdno7mwpH6l/7AD28cBUsFRn9je50=";
++    cargoHash = "sha256-3eyBDWDoCzSU0tbab8qbjSnBkkN0oOgd7YbuyHLEHYw=";
++  };
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0aa6e787e188..c7b4d79ba669 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5585,6 +5585,7 @@ with pkgs;
+     cargo-pgrx_0_12_0_alpha_1
+     cargo-pgrx_0_12_6
+     cargo-pgrx_0_14_1
++    cargo-pgrx_0_16_0
+     cargo-pgrx
+     ;
+ 
