@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.64.0 -> 0.65.0
-Date: Wed, 24 Sep 2025 07:32:37 +0000
-Message-ID: <445711.merged.1758699157@nixpkgs.nixlore.dev>
-In-Reply-To: <445711@nixpkgs.nixlore.dev>
-References: <445711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] difftastic: 0.64.0 -> 0.65.0
+Date: Wed, 24 Sep 2025 07:33:30 +0000
+Message-ID: <445732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445711
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445732
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3166f8c856fdee83bf375fb07310a367cfc79c29.
+Bot-based backport to `release-25.05`, triggered by a label in #445711.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445732
+base-commit: ceebc4885b721417377c49648605ef55c71c3df5
