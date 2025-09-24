@@ -1,21 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
-Date: Wed, 24 Sep 2025 13:46:20 +0000
-Message-ID: <444470.c3328551969@nixpkgs.nixlore.dev>
-In-Reply-To: <444470@nixpkgs.nixlore.dev>
-References: <444470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typr: init at 1.0.1.20
+Date: Wed, 24 Sep 2025 14:02:55 +0000
+Message-ID: <444295.rc2375918188@nixpkgs.nixlore.dev>
+In-Reply-To: <444295.rc2375729979@nixpkgs.nixlore.dev>
+References: <444295@nixpkgs.nixlore.dev> <444295.rc2375729979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#issuecomment-3328551969
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444295#discussion_r2375918188
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just finally wrapped my head around `lib.systems` a bit, and the difference between `system` and `config`...
+> diff --git a/pkgs/by-name/ty/typr/package.nix b/pkgs/by-name/ty/typr/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  python3,
+> +  python3Packages,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "typr";
+> +  version = "1.0.1.20";
 
-Currently building `pkgsCross.x86_64-cygwin.hello` works, but `--argstr crossSystem x86_64-cygwin hello` doesn't, nor does `--argstr crossSystem x86_64-pc-cygwin hello`.
-
-By using `pkgsCross` I think I avoiding dealing with the whole kernel/abi thing.  I think the only sane way to deal with this is to add cygwin as a kernel, since the usual system triple for cygwin is `x86_64-pc-cygwin`.
-
-Q: should `isWindows` return true for cygwin?  Last time I attempted to do this I made it false.
+Or even better, get them to tag a new release.
