@@ -1,28 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nchat: 5.9.15 -> 5.10.15
-Date: Wed, 24 Sep 2025 08:49:55 +0000
-Message-ID: <445063.r3261846621@nixpkgs.nixlore.dev>
-In-Reply-To: <445063@nixpkgs.nixlore.dev>
-References: <445063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: allow adding new ACME certificates without nginx restart
+Date: Wed, 24 Sep 2025 08:51:20 +0000
+Message-ID: <445544.rc2375049945@nixpkgs.nixlore.dev>
+In-Reply-To: <445544.rc2373629565@nixpkgs.nixlore.dev>
+References: <445544@nixpkgs.nixlore.dev> <445544.rc2373629565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445063#pullrequestreview-3261846621
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445544#discussion_r2375049945
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -1491,164 +1491,194 @@ in
+> [...]
+> +          name:
+> +          lib.nameValuePair name {
+> +            before = [ "nginx.service" ];
+> +            wantedBy = [ "nginx.service" ];
+> +          }
+> +        ) (builtins.map (name: "acme-${name}") vhostCertNames)
+> +      )
+> +    );
 
-On darwin:
-```
-nchat> [ 21%] Building CXX object lib/tgchat/ext/td/tdutils/CMakeFiles/tdutils.dir/td/utils/check.cpp.o
-nchat> Undefined symbols for architecture x86_64:
-nchat>   "_SecTrustCopyCertificateChain", referenced from:
-nchat>       _crypto/x509/internal/macos.x509_SecTrustCopyCertificateChain_trampoline.abi0 in libcgowm.a(go.o)
-nchat> ld: symbol(s) not found for architecture x86_64
-nchat> clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-nchat> make[2]: *** [lib/wmchat/CMakeFiles/wmchat.dir/build.make:106: lib/libwmchat.dylib] Error 1
-nchat> make[1]: *** [CMakeFiles/Makefile2:2666: lib/wmchat/CMakeFiles/wmchat.dir/all] Error 2
-nchat> make[1]: *** Waiting for unfinished jobs....
-```
+I personally, see more `map` uses, I like this more. I changed the inline name formatting
