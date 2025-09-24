@@ -1,15 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tevent: 0.17.0 -> 0.17.1
-Date: Tue, 23 Sep 2025 12:28:50 +0000
-Message-ID: <431917.merged.1758630530@nixpkgs.nixlore.dev>
-In-Reply-To: <431917@nixpkgs.nixlore.dev>
-References: <431917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stargz-snapshotter: init at 0.17.0
+Date: Wed, 24 Sep 2025 22:04:22 +0000
+Message-ID: <432055.rc2377186341@nixpkgs.nixlore.dev>
+In-Reply-To: <432055.patch.53ffab1718a2@nixpkgs.nixlore.dev>
+References: <432055@nixpkgs.nixlore.dev> <432055.patch.53ffab1718a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431917
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432055#discussion_r2377186341
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b74b0d62c72a2dc91c0273d4ffed667065bb77d.
+> diff --git a/pkgs/by-name/st/stargz-snapshotter/package.nix b/pkgs/by-name/st/stargz-snapshotter/package.nix
+> @@ -0,0 +1,55 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
+
+```suggestion
+buildGoModule (finalAttrs: {
+```
+`finalAttrs` is generally prefered over `rec`, reasons here: https://github.com/NixOS/nixpkgs/issues/315337
