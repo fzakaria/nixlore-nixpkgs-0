@@ -1,60 +1,53 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {pg-dump-anon,postgresql.pkgs.anonymizer}: 1.3.2 -> 2.4.1
-Date: Wed, 24 Sep 2025 12:47:11 +0000
-Message-ID: <445784.c3328251887@nixpkgs.nixlore.dev>
-In-Reply-To: <445784@nixpkgs.nixlore.dev>
-References: <445784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mediamate: init at 3.8.2-316
+Date: Wed, 24 Sep 2025 12:47:39 +0000
+Message-ID: <445785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445784#issuecomment-3328251887
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445785
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 445784`
-Commit: `df837de00a6cfcc9ef5124d808f5fbd025f2aadf`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- pg-dump-anon
-- postgresql13Packages.anonymizer
-- postgresql14Packages.anonymizer
-- postgresql15Packages.anonymizer
-- postgresql16Packages.anonymizer
-- postgresqlPackages.anonymizer (postgresql17Packages.anonymizer)
-- postgresql18Packages.anonymizer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- pg-dump-anon
-- postgresql13Packages.anonymizer
-- postgresql14Packages.anonymizer
-- postgresql15Packages.anonymizer
-- postgresql16Packages.anonymizer
-- postgresqlPackages.anonymizer (postgresql17Packages.anonymizer)
-- postgresql18Packages.anonymizer
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- pg-dump-anon
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pg-dump-anon
+GitHub: https://github.com/NixOS/nixpkgs/pull/445785
+base-commit: c65a2a6cd2b3c99440c64e58346c19b16eaa0c5b
