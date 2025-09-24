@@ -1,90 +1,55 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openorbitaloptimizer: 0.1.0 -> 0.2.0
-Date: Wed, 24 Sep 2025 12:15:00 +0000
-Message-ID: <445777.patch.aa44fc1b08f7@nixpkgs.nixlore.dev>
-In-Reply-To: <445777@nixpkgs.nixlore.dev>
-References: <445777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] move-mount-beneath: unstable-2023-11-26 -> 0-unstable-2025-09-24
+Date: Wed, 24 Sep 2025 12:19:24 +0000
+Message-ID: <445778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445777/commits/aa44fc1b08f78fe21b38db1adcd28b976161b9e7
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445778
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../op/openorbitaloptimizer/package.nix       | 38 +++++++++----------
- 1 file changed, 17 insertions(+), 21 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/op/openorbitaloptimizer/package.nix b/pkgs/by-name/op/openorbitaloptimizer/package.nix
-index a99733eb02e9..21fd126ec5ea 100644
---- a/pkgs/by-name/op/openorbitaloptimizer/package.nix
-+++ b/pkgs/by-name/op/openorbitaloptimizer/package.nix
-@@ -2,50 +2,46 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  gfortran,
-   cmake,
-   pkg-config,
-   armadillo,
--  blas,
--  lapack,
-+  libxc,
-+  integratorxx,
-+  nlohmann_json,
- }:
- 
- stdenv.mkDerivation rec {
--  pname = "OpenOrbitalOptimizer";
--  version = "0.1.0";
-+  pname = "openorbitaloptimizer";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
--    owner = "susilethola";
-+    owner = "susilehtola";
-     repo = "openorbitaloptimizer";
--    rev = "v${version}";
--    hash = "sha256-otIs2Y79KoEL4ut8YQe7Y27LpmpId8h/X8B6GIg8l+E=";
-+    tag = "v${version}";
-+    hash = "sha256-naZwe56c1wsng4L/Q1waPiACeEiEAMhvzr5XMwC1uoY=";
-   };
- 
-   nativeBuildInputs = [
-     pkg-config
-     cmake
--    gfortran
-   ];
- 
-   buildInputs = [
-     armadillo
--    blas
--    lapack
-+    libxc
-   ];
- 
--  outputs = [
--    "out"
--    "dev"
-+  checkInputs = [
-+    integratorxx
-+    nlohmann_json
-   ];
-+  doCheck = true;
- 
--  # Uses a hacky python setup run by cmake, which is hard to get running
--  doCheck = false;
--
--  meta = with lib; {
-+  meta = {
-     description = "Common orbital optimisation algorithms for quantum chemistry";
--    license = [ licenses.mpl20 ];
-+    license = [ lib.licenses.mpl20 ];
-     homepage = "https://github.com/susilehtola/OpenOrbitalOptimizer";
--    platforms = platforms.linux;
--    maintainers = [ maintainers.sheepforce ];
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.sheepforce ];
-   };
- }
+Incidentally this also fixes musl builds https://github.com/brauner/move-mount-beneath/pull/3
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445778
+base-commit: c65a2a6cd2b3c99440c64e58346c19b16eaa0c5b
