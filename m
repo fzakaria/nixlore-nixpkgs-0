@@ -1,47 +1,25 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [25.05] docker_28: 28.3.3 -> 28.4.0, docker_25: 25.0.12 -> 25.0.13
-Date: Wed, 24 Sep 2025 18:09:47 +0000
-Message-ID: <445546.c3330102232@nixpkgs.nixlore.dev>
-In-Reply-To: <445546@nixpkgs.nixlore.dev>
-References: <445546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: allow adding new ACME certificates without nginx restart
+Date: Wed, 24 Sep 2025 19:29:54 +0000
+Message-ID: <445544.r3264388456@nixpkgs.nixlore.dev>
+In-Reply-To: <445544@nixpkgs.nixlore.dev>
+References: <445544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445546#issuecomment-3330102232
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445544#pullrequestreview-3264388456
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The changes to systemd unit dependencies made me quite anxious, as I spent a lot of time tweaking them to resolve https://github.com/NixOS/nixpkgs/issues/374792#issuecomment-2601075090 . However, what you have done to move the dependency to the acme unit makes a lot of sense and should mean it continues to be race free :)
 
-Command: `nixpkgs-review pr 445546`
-Commit: `56bdf11e035edaef15630f54eeece69274fe5d14`
+I imagine that httpd is also suffering from the exact same issue. In terms of ACME module config, httpd and nginx are largely identical. Not sure about caddy.
 
----
-### `aarch64-linux`
+I do agree we should remove the enableReload option, but it can be in a follow-up change. httpd has no such option, and it is adding a lot of complexity to the module and to this PR in particular.
 
-  :white_check_mark: 21 packages built:
+Also, thank you for adding a test!
 
-- airlift
-- airlift.dist
-- charliecloud
-- devcontainer
-- docker (docker_27)
-- docker-client
-- docker-gc
-- docker-language-server
-- docker-sbom
-- docker-vackup
-- docker_25
-- docker_26
-- docker_28
-- fn-cli
-- pipework
-- python312Packages.jupyter-repo2docker
-- python312Packages.jupyter-repo2docker.dist
-- python313Packages.jupyter-repo2docker
-- python313Packages.jupyter-repo2docker.dist
-- tests.devShellTools.nixos
-- wrkflw
+Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
