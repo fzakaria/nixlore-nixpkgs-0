@@ -1,40 +1,73 @@
 From: "Oleksii Filonenko" <12615679+Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.truststore: 0.10.1 -> 0.10.4
-Date: Wed, 24 Sep 2025 09:45:14 +0000
-Message-ID: <445754.patch.1a9902513d4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] specify-cli: init at 0.0.52
+Date: Wed, 24 Sep 2025 09:45:15 +0000
+Message-ID: <445754.patch.077439dcc119@nixpkgs.nixlore.dev>
 In-Reply-To: <445754@nixpkgs.nixlore.dev>
 References: <445754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445754/commits/1a9902513d4c72110c78a5f19b3a00f7297285b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445754/commits/077439dcc1192cac611c826a6b87d71be73f9a65
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/truststore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Apply suggestions from @dotlambda
 
-diff --git a/pkgs/development/python-modules/truststore/default.nix b/pkgs/development/python-modules/truststore/default.nix
-index ca3a254d3d37..76c07a99dd1b 100644
---- a/pkgs/development/python-modules/truststore/default.nix
-+++ b/pkgs/development/python-modules/truststore/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "truststore";
--  version = "0.10.1";
-+  version = "0.10.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "sethmlarson";
-     repo = "truststore";
-     tag = "v${version}";
--    hash = "sha256-oVFNR8qxEmCZdTGqzb9Gj3XIUwPy6YWV3YJPkIDA8Cw=";
-+    hash = "sha256-EbwD2YyVA9W9cWEjYvypBJxs6Hbkb/tF2qU/sUNCt5g=";
-   };
- 
-   build-system = [ flit-core ];
+Co-Authored-By: dotlambda <dotlambda@users.noreply.github.com>
+---
+ pkgs/by-name/sp/specify-cli/package.nix | 45 +++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/sp/specify-cli/package.nix
+
+diff --git a/pkgs/by-name/sp/specify-cli/package.nix b/pkgs/by-name/sp/specify-cli/package.nix
+new file mode 100644
+index 000000000000..5d07a0bbdc6b
+--- /dev/null
++++ b/pkgs/by-name/sp/specify-cli/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "specify-cli";
++  version = "0.0.52";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "github";
++    repo = "spec-kit";
++    tag = "v${version}";
++    hash = "sha256-Z940x+CuJWTYFrvaCvdOazRstfLFUhcCnipiE3dlvR4=";
++  };
++
++  build-system = [
++    python3Packages.hatchling
++  ];
++
++  dependencies = with python3Packages; [
++    httpx
++    httpx.optional-dependencies.socks
++    platformdirs
++    readchar
++    rich
++    truststore
++    typer
++  ];
++
++  pythonImportsCheck = [
++    "specify_cli"
++  ];
++
++  meta = {
++    description = "Tool to bootstrap your projects for Spec-Driven Development (SDD)";
++    homepage = "https://github.com/github/spec-kit";
++    changelog = "https://github.com/github/spec-kit/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ Br1ght0ne ];
++    mainProgram = "specify";
++  };
++}
