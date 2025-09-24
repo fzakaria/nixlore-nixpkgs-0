@@ -1,37 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.49.0 -> 0.50.0
-Date: Wed, 24 Sep 2025 18:51:48 +0000
-Message-ID: <445623.c3330236546@nixpkgs.nixlore.dev>
-In-Reply-To: <445623@nixpkgs.nixlore.dev>
-References: <445623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
+Date: Wed, 24 Sep 2025 18:55:59 +0000
+Message-ID: <445819.merged.1758740159@nixpkgs.nixlore.dev>
+In-Reply-To: <445819@nixpkgs.nixlore.dev>
+References: <445819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445623#issuecomment-3330236546
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445819
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445623 --additional-package vector.tests`
-Commit: `71f7c864d5e0dd88f7b0a83b6b7778b18cf3a48d`
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- vector.tests.vector.syslog-quickwit
-
-  :white_check_mark: 7 packages built:
-
-- vector
-- vector.tests.vector.api
-- vector.tests.vector.caddy-clickhouse
-- vector.tests.vector.dnstap
-- vector.tests.vector.file-sink
-- vector.tests.vector.journald-clickhouse
-- vector.tests.vector.nginx-clickhouse
+Merged into master as 5ec0cbc2b022a4577d8098c3802acf1eea90360d.
