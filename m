@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
-Date: Wed, 24 Sep 2025 13:14:41 +0000
-Message-ID: <445583.c3328369888@nixpkgs.nixlore.dev>
-In-Reply-To: <445583@nixpkgs.nixlore.dev>
-References: <445583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuna-profiler: init at 0.5.11
+Date: Wed, 24 Sep 2025 13:17:27 +0000
+Message-ID: <445755.c3328387542@nixpkgs.nixlore.dev>
+In-Reply-To: <445755@nixpkgs.nixlore.dev>
+References: <445755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#issuecomment-3328369888
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445755#issuecomment-3328387542
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 Nice catch!
+Many thanks, I’ve implemented your changes and put it under `pkgs/by-name/`
