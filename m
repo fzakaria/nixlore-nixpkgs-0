@@ -1,53 +1,48 @@
 From: "Cameron Smith" <cameron.ray.smith@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.narwhals: disable tests failing with duckdb 1.4.x
-Date: Wed, 24 Sep 2025 03:38:37 +0000
-Message-ID: <445695.patch.139c1713f265@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.sqlfmt: disable tests failing with Click 8.2.1
+Date: Wed, 24 Sep 2025 03:38:38 +0000
+Message-ID: <445695.patch.34abbcf067b2@nixpkgs.nixlore.dev>
 In-Reply-To: <445695@nixpkgs.nixlore.dev>
 References: <445695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445695/commits/139c1713f265c0d6d1955bc3fb8f2c5363fcaf31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445695/commits/34abbcf067b296dcf8f3e550eb3f420645cedf24
 X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DuckDB 1.4.x introduces breaking changes in how empty results are
-converted to PyArrow tables, causing test failures in narwhals.
+sqlfmt tests use CliRunner(mix_stderr=False) which was removed in newer
+Click versions. The mix_stderr parameter is no longer supported.
 
-Disabled tests:
-- test_skew_expr: PyArrow conversion fails with empty DuckDB results
-  Error: ValueError: Must pass schema, or at least one RecordBatch
+Disable the affected test paths:
+- tests/functional_tests/test_end_to_end.py (60 tests)
+- tests/unit_tests/test_cli.py (60 tests)
 
-- test_empty_scalar_reduction_with_columns: XPASS(strict) failure
-  Test expected to fail with ibis now passes due to ibis improvements
+All other 1140 tests pass successfully. The package functionality is
+not affected - this is purely a test infrastructure issue.
 
-- test_collect_empty: XPASS(strict) failure
-  Test expected to fail with ibis now passes due to ibis improvements
-
-These are known compatibility issues that should be addressed upstream
-in narwhals for DuckDB 1.4.x support. The failures don't affect actual
-functionality, only test compatibility.
-
-This unblocks 42 dependent packages that were failing due to narwhals
-build failure.
+This fix unblocks harlequin which depends on sqlfmt.
 ---
- pkgs/development/python-modules/narwhals/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/sqlfmt/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/narwhals/default.nix b/pkgs/development/python-modules/narwhals/default.nix
-index 9c7c61b74527..abb7a87dac64 100644
---- a/pkgs/development/python-modules/narwhals/default.nix
-+++ b/pkgs/development/python-modules/narwhals/default.nix
-@@ -75,6 +75,11 @@ buildPythonPackage rec {
-     "test_lazy"
-     # Incompatible with ibis 11
-     "test_unique_3069"
-+    # DuckDB 1.4.x compatibility - empty result schema handling with PyArrow
-+    "test_skew_expr"
-+    # ibis improvements cause strict XPASS failures (tests expected to fail now pass)
-+    "test_empty_scalar_reduction_with_columns"
-+    "test_collect_empty"
-   ];
+diff --git a/pkgs/development/python-modules/sqlfmt/default.nix b/pkgs/development/python-modules/sqlfmt/default.nix
+index 2f1dff47901a..d7daa8678bbd 100644
+--- a/pkgs/development/python-modules/sqlfmt/default.nix
++++ b/pkgs/development/python-modules/sqlfmt/default.nix
+@@ -54,6 +54,14 @@ buildPythonPackage rec {
+     export PATH="$PATH:$out/bin";
+   '';
  
-   pytestFlags = [
++  disabledTestPaths = [
++    # Tests fail due to Click API incompatibility with CliRunner(mix_stderr=False)
++    # TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
++    # The mix_stderr parameter was removed in newer Click versions
++    "tests/functional_tests/test_end_to_end.py"
++    "tests/unit_tests/test_cli.py"
++  ];
++
+   pythonImportsCheck = [ "sqlfmt" ];
+ 
+   meta = {
