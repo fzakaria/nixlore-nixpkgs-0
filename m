@@ -1,15 +1,47 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.poetry-core: 2.2.0 -> 2.2.1
-Date: Wed, 24 Sep 2025 17:37:57 +0000
-Message-ID: <445487.merged.1758735477@nixpkgs.nixlore.dev>
-In-Reply-To: <445487@nixpkgs.nixlore.dev>
-References: <445487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [25.05] docker_28: 28.3.3 -> 28.4.0, docker_25: 25.0.12 -> 25.0.13
+Date: Wed, 24 Sep 2025 18:09:47 +0000
+Message-ID: <445546.c3330102232@nixpkgs.nixlore.dev>
+In-Reply-To: <445546@nixpkgs.nixlore.dev>
+References: <445546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445487
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445546#issuecomment-3330102232
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dda6efbb89b00545bd0bcf6d563aba8938c5c18b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445546`
+Commit: `56bdf11e035edaef15630f54eeece69274fe5d14`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- airlift
+- airlift.dist
+- charliecloud
+- devcontainer
+- docker (docker_27)
+- docker-client
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- docker_26
+- docker_28
+- fn-cli
+- pipework
+- python312Packages.jupyter-repo2docker
+- python312Packages.jupyter-repo2docker.dist
+- python313Packages.jupyter-repo2docker
+- python313Packages.jupyter-repo2docker.dist
+- tests.devShellTools.nixos
+- wrkflw
