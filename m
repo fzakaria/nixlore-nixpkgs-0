@@ -1,32 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gitlab: 18.3.2 -> 18.4.0
-Date: Wed, 24 Sep 2025 16:26:10 +0000
-Message-ID: <445416.c3329771118@nixpkgs.nixlore.dev>
-In-Reply-To: <445416@nixpkgs.nixlore.dev>
-References: <445416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/75] various: lib usage improvements
+Date: Wed, 24 Sep 2025 16:27:56 +0000
+Message-ID: <445357.r3263697047@nixpkgs.nixlore.dev>
+In-Reply-To: <445357@nixpkgs.nixlore.dev>
+References: <445357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445416#issuecomment-3329771118
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445357#pullrequestreview-3263697047
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for all the fixes. I needed to pause the review at some point now.
 
-Command: `nixpkgs-review pr 445416`
-Commit: `6c1efec3571160974a45415bc02235b25b2e18ce`
+Do you think you could split the commits into smaller badges?
 
----
-### `x86_64-linux`
+For example group all the `removeAttrs` commits in a PR.
 
-  :white_check_mark: 6 packages built:
-
-- gitaly
-- gitlab
-- gitlab-ee
-- gitlab-elasticsearch-indexer
-- gitlab-pages
-- gitlab-workhorse
+Makes it easier to review and causes less mental shift between the different changes.
+I am checking each commit and if the change is looking right. Not sure if we need to run some tests too.
