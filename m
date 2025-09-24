@@ -1,44 +1,53 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "theeasternfurry" <theeasternfurry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.primp: fix boringssl
-Date: Wed, 24 Sep 2025 14:58:33 +0000
-Message-ID: <445812.patch.09ee233a751b@nixpkgs.nixlore.dev>
-In-Reply-To: <445812@nixpkgs.nixlore.dev>
-References: <445812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unciv: 4.17.6 -> 4.18.4
+Date: Wed, 24 Sep 2025 14:59:12 +0000
+Message-ID: <445813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445812/commits/09ee233a751b27b370771f67f2aab2dd771275b1
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445813
+X-GitHub-Login: theeasternfurry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/primp/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/primp/default.nix b/pkgs/development/python-modules/primp/default.nix
-index 4a38ff8c6951..0140719e10a3 100644
---- a/pkgs/development/python-modules/primp/default.nix
-+++ b/pkgs/development/python-modules/primp/default.nix
-@@ -55,6 +55,21 @@ let
-       );
- 
-     vendorHash = "sha256-06MkjXl0DKFzIH/H+uT9kXsQdPq7qdZh2dlLW/YhJuk=";
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $bin/bin $dev $out/lib
-+
-+      install -Dm755 tool/bssl -t $bin/bin
-+      install -Dm644 ssl/libssl.a -t $out/lib
-+      install -Dm644 crypto/libcrypto.a -t $out/lib
-+      install -Dm644 decrepit/libdecrepit.a -t $out/lib
-+
-+      cp -r ../include $dev
-+
-+      runHook postInstall
-+    '';
-   });
-   # boring-sys expects the static libraries in build/ instead of lib/
-   boringssl-wrapper = runCommand "boringssl-wrapper" { } ''
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445813
+base-commit: 82154aeb1e460ddc0bbc5ced4d3295dc1b57190e
