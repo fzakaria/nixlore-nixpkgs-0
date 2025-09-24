@@ -1,33 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.vscjava.vscode-java-dependency: 0.24.1 -> 0.25.2025092303
-Date: Wed, 24 Sep 2025 12:52:52 +0000
-Message-ID: <445786.patch.9308b4cfb109@nixpkgs.nixlore.dev>
-In-Reply-To: <445786@nixpkgs.nixlore.dev>
-References: <445786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tree-sitter-language-pack: 0.9.0 -> 0.9.1
+Date: Wed, 24 Sep 2025 12:53:56 +0000
+Message-ID: <445773.rc2375698588@nixpkgs.nixlore.dev>
+In-Reply-To: <445773.patch.84bfb39f28ec@nixpkgs.nixlore.dev>
+References: <445773@nixpkgs.nixlore.dev> <445773.patch.84bfb39f28ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445786/commits/9308b4cfb10935dd8aad36e8070c5261f006e271
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445773#discussion_r2375698588
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
+> @@ -28,18 +29,23 @@ buildPythonPackage rec {
+> [...]
+> -      --replace-fail "setuptools>=80.9.0" "setuptools>=78.1.0" \
+> -      --replace-fail "typing-extensions>=4.14.0" "typing-extensions>=4.13.2"
+> +      --replace-fail "typing-extensions>=4.15.0" "typing-extensions>=4.14.1"
+>    '';
+>  
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pythonRelaxDepsHook
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 81b4d85e5052..8b1095e9d0a4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5064,8 +5064,8 @@ let
-         mktplcRef = {
-           publisher = "vscjava";
-           name = "vscode-java-dependency";
--          version = "0.24.1";
--          hash = "sha256-M0y6/9EPkcXTMxArqLpfSeVKpVF2SvjLtTWvLMIvauY=";
-+          version = "0.25.2025092303";
-+          hash = "sha256-GU33NuhgNZdTFGkRQ6aJHs9nbvoOuJlf323mYf6TPOs=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+```suggestion
+```
+It's always provided by `buildPythonPackage`.
