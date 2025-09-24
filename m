@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refurb: 2.1.0 -> 2.2.0
-Date: Wed, 24 Sep 2025 20:18:35 +0000
-Message-ID: <445521.r3264577426@nixpkgs.nixlore.dev>
-In-Reply-To: <445521@nixpkgs.nixlore.dev>
-References: <445521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: 2.0.42 -> 2.0.43
+Date: Wed, 24 Sep 2025 20:19:12 +0000
+Message-ID: <445511.r3264580090@nixpkgs.nixlore.dev>
+In-Reply-To: <445511@nixpkgs.nixlore.dev>
+References: <445511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445521#pullrequestreview-3264577426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445511#pullrequestreview-3264580090
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
