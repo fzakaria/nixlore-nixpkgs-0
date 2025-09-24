@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
-Date: Wed, 24 Sep 2025 18:50:11 +0000
-Message-ID: <445819.c3330231772@nixpkgs.nixlore.dev>
-In-Reply-To: <445819@nixpkgs.nixlore.dev>
-References: <445819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.49.0 -> 0.50.0
+Date: Wed, 24 Sep 2025 18:51:48 +0000
+Message-ID: <445623.c3330236546@nixpkgs.nixlore.dev>
+In-Reply-To: <445623@nixpkgs.nixlore.dev>
+References: <445623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445819#issuecomment-3330231772
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445623#issuecomment-3330236546
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,41 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 445819`
-Commit: `4d74ef14fab51258cfcc85999391ff88162bea77`
+Command: `nixpkgs-review pr 445623 --additional-package vector.tests`
+Commit: `71f7c864d5e0dd88f7b0a83b6b7778b18cf3a48d`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :white_check_mark: 30 packages built:
+  :x: 1 package failed to build:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.mypy-boto3-cleanrooms
-- python312Packages.mypy-boto3-cleanrooms.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-entityresolution
-- python312Packages.mypy-boto3-entityresolution.dist
-- python312Packages.mypy-boto3-ssm
-- python312Packages.mypy-boto3-ssm.dist
-- python312Packages.mypy-boto3-sso-admin
-- python312Packages.mypy-boto3-sso-admin.dist
-- python312Packages.mypy-boto3-sso-oidc
-- python312Packages.mypy-boto3-sso-oidc.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-cleanrooms
-- python313Packages.mypy-boto3-cleanrooms.dist
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-ec2.dist
-- python313Packages.mypy-boto3-entityresolution
-- python313Packages.mypy-boto3-entityresolution.dist
-- python313Packages.mypy-boto3-ssm
-- python313Packages.mypy-boto3-ssm.dist
-- python313Packages.mypy-boto3-sso-admin
-- python313Packages.mypy-boto3-sso-admin.dist
-- python313Packages.mypy-boto3-sso-oidc
-- python313Packages.mypy-boto3-sso-oidc.dist
+- vector.tests.vector.syslog-quickwit
+
+  :white_check_mark: 7 packages built:
+
+- vector
+- vector.tests.vector.api
+- vector.tests.vector.caddy-clickhouse
+- vector.tests.vector.dnstap
+- vector.tests.vector.file-sink
+- vector.tests.vector.journald-clickhouse
+- vector.tests.vector.nginx-clickhouse
