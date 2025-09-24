@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanosvg: 0-unstable-2024-12-19 -> 0-unstable-2025-09-20
-Date: Wed, 24 Sep 2025 20:41:35 +0000
-Message-ID: <445720.merged.1758746495@nixpkgs.nixlore.dev>
-In-Reply-To: <445720@nixpkgs.nixlore.dev>
-References: <445720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.21.8 -> 2.21.9
+Date: Wed, 24 Sep 2025 20:42:07 +0000
+Message-ID: <445758.r3264673776@nixpkgs.nixlore.dev>
+In-Reply-To: <445758@nixpkgs.nixlore.dev>
+References: <445758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445720
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445758#pullrequestreview-3264673776
+X-GitHub-Login: wangxiaoerYah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41284f8cfddf34806156103c1d6a351e82f53c69.
+Approved.
+
+Reviewed-by: wangxiaoerYah <wangxiaoerYah@users.noreply.github.com>
