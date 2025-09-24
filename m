@@ -1,17 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak-builder: 1.4.4 -> 1.4.6
-Date: Wed, 24 Sep 2025 02:04:42 +0000
-Message-ID: <445311.c3326178220@nixpkgs.nixlore.dev>
-In-Reply-To: <445311@nixpkgs.nixlore.dev>
-References: <445311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] matrix-authentication-service: 1.0.0 -> 1.1.0
+Date: Wed, 24 Sep 2025 03:03:10 +0000
+Message-ID: <445537.merged.1758682990@nixpkgs.nixlore.dev>
+In-Reply-To: <445537@nixpkgs.nixlore.dev>
+References: <445537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445311#issuecomment-3326178220
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445537
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What changed about patching the binary paths? 
-
-Idk, the paths are not there anymore so I removed the patching. It works just fine and the tests pass, so I think there's no problem.
+Merged into release-25.05 as 732d8400d395edcbedb3f9480a2c0042c03919b1.
