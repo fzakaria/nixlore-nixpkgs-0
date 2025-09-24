@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refurb: 2.1.0 -> 2.2.0
+Subject: Re: [PATCH 0/1] k6: 1.2.3 -> 1.3.0
 Date: Wed, 24 Sep 2025 20:21:13 +0000
-Message-ID: <445521.merged.1758745273@nixpkgs.nixlore.dev>
-In-Reply-To: <445521@nixpkgs.nixlore.dev>
-References: <445521@nixpkgs.nixlore.dev>
+Message-ID: <445551.merged.1758745273@nixpkgs.nixlore.dev>
+In-Reply-To: <445551@nixpkgs.nixlore.dev>
+References: <445551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445551
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae2b5d17ff406645719aaa300f9759e58043f9e3.
+Merged into master as b31a38fa241412963cbd8072b21a0298224fe990.
