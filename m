@@ -1,28 +1,21 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temurin-bin-25: init at 25.0.0
-Date: Wed, 24 Sep 2025 16:08:19 +0000
-Message-ID: <443894.c3329701946@nixpkgs.nixlore.dev>
-In-Reply-To: <443894@nixpkgs.nixlore.dev>
-References: <443894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thorium-reader: init at 3.2.2
+Date: Wed, 24 Sep 2025 18:07:35 +0000
+Message-ID: <443639.r3264105399@nixpkgs.nixlore.dev>
+In-Reply-To: <443639@nixpkgs.nixlore.dev>
+References: <443639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443894#issuecomment-3329701946
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443639#pullrequestreview-3264105399
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I can use it to open an EPUB though I'm not sure how to actually read the book... It seems to only allow me to browse the chapters?
 
-Command: `nixpkgs-review pr 443894`
-Commit: `af6a907bfb39c5695676bdaf472e45b113e430b3`
+Also there are a lot of errors about connecting to some `httpsr2://` url.
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- temurin-bin-25
-- temurin-jre-bin-25
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
