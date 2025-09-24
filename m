@@ -1,27 +1,29 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evil-helix: 20250823 -> 20250915
-Date: Wed, 24 Sep 2025 14:34:47 +0000
-Message-ID: <445807.c3328867961@nixpkgs.nixlore.dev>
-In-Reply-To: <445807@nixpkgs.nixlore.dev>
-References: <445807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wgrib2: init at 3.7.0
+Date: Wed, 24 Sep 2025 14:36:18 +0000
+Message-ID: <445805.rc2376029188@nixpkgs.nixlore.dev>
+In-Reply-To: <445805.patch.110ee522bd65@nixpkgs.nixlore.dev>
+References: <445805@nixpkgs.nixlore.dev> <445805.patch.110ee522bd65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445807#issuecomment-3328867961
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445805#discussion_r2376029188
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wg/wgrib2/package.nix b/pkgs/by-name/wg/wgrib2/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "wgrib2";
+> +  version = "3.7.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "NOAA-EMC";
+> +    repo = "wgrib2";
+> +    rev = "v${finalAttrs.version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445807`
-Commit: `d3c65eca95dbf50ea8f100e5dffc122c26ce9620`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- evil-helix
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
