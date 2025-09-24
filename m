@@ -1,38 +1,35 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] laszip_2: remove with lib;
-Date: Wed, 24 Sep 2025 16:31:39 +0000
-Message-ID: <445831.patch.9cf0dfd9bae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] laszip_2: fix build with cmake v4
+Date: Wed, 24 Sep 2025 16:31:40 +0000
+Message-ID: <445831.patch.224b861f4f27@nixpkgs.nixlore.dev>
 In-Reply-To: <445831@nixpkgs.nixlore.dev>
 References: <445831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445831/commits/9cf0dfd9bae7bbd2bae469f04ca5f391b2ca76a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445831/commits/224b861f4f2712d8565510fe05454b2b49022d4e
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/laszip_2/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/la/laszip_2/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/la/laszip_2/package.nix b/pkgs/by-name/la/laszip_2/package.nix
-index 735e3e9c3836..d8b7915f23c4 100644
+index d8b7915f23c4..9217909f878f 100644
 --- a/pkgs/by-name/la/laszip_2/package.nix
 +++ b/pkgs/by-name/la/laszip_2/package.nix
-@@ -18,11 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -16,6 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-TXzse4oLjNX5R2xDR721iV+gW/rP5z3Zciv4OgxfeqA=";
+   };
  
++  # fix build with cmake v4
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'cmake_minimum_required(VERSION 2.6.0)' 'cmake_minimum_required(VERSION 3.10)'
++  '';
++
    nativeBuildInputs = [ cmake ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Turn quickly bulky LAS files into compact LAZ files without information loss";
-     homepage = "https://laszip.org";
--    license = licenses.lgpl2;
--    maintainers = [ maintainers.michelk ];
--    platforms = platforms.unix;
-+    license = lib.licenses.lgpl2;
-+    maintainers = with lib.maintainers; [ michelk ];
-+    platforms = lib.platforms.unix;
-   };
- })
+   meta = {
