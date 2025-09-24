@@ -1,29 +1,15 @@
-From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linphonePackages: update & refactor
-Date: Wed, 24 Sep 2025 09:08:26 +0000
-Message-ID: <444603.rc2375117271@nixpkgs.nixlore.dev>
-In-Reply-To: <444603.patch.4259a9ca28d2@nixpkgs.nixlore.dev>
-References: <444603@nixpkgs.nixlore.dev> <444603.patch.4259a9ca28d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stirling-pdf: 1.2.0 -> 1.3.2
+Date: Wed, 24 Sep 2025 09:10:15 +0000
+Message-ID: <445032.c3327346461@nixpkgs.nixlore.dev>
+In-Reply-To: <445032@nixpkgs.nixlore.dev>
+References: <445032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444603#discussion_r2375117271
-X-GitHub-Login: ThibaultLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445032#issuecomment-3327346461
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/linphone/bc-decaf/default.nix b/pkgs/applications/networking/instant-messengers/linphone/bc-decaf/default.nix
-> @@ -20,21 +19,25 @@ stdenv.mkDerivation {
-> [...]
-> -    license = licenses.mit;
-> -    maintainers = with maintainers; [ thibaultlemaire ];
-> -    platforms = platforms.linux;
-> +    homepage = "https://gitlab.linphone.org/BC/public/external/decaf";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [
-> +      naxdy
-> +      thibaultlemaire
-
-I am soon to leave Belledonne Communications, and I do not wish to maintain the linphone derivations any longer. (Not that I did a very good job of that)
-
-I will remain available to provide insights into how the company organizes(ed) its projects and such, but you can remove me from that list.
+@msgilligan Updated the PR to fetch the patch from `main`.
