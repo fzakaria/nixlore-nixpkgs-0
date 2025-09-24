@@ -1,27 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.40.0 -> 0.41.0
-Date: Wed, 24 Sep 2025 21:32:57 +0000
-Message-ID: <445889.c3330784681@nixpkgs.nixlore.dev>
-In-Reply-To: <445889@nixpkgs.nixlore.dev>
-References: <445889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.49.0 -> 0.50.0
+Date: Wed, 24 Sep 2025 21:33:27 +0000
+Message-ID: <445623.c3330786100@nixpkgs.nixlore.dev>
+In-Reply-To: <445623@nixpkgs.nixlore.dev>
+References: <445623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445889#issuecomment-3330784681
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445623#issuecomment-3330786100
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445889`
-Commit: `a0b0df93018aa7d5852fb9cebd36bb0a161961b9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- codex
+I want to fix it in the future, but my laptop died, and im not getting a new one before another couple of months. I think its fine to make as broken for now.
