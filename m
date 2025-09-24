@@ -1,55 +1,104 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "Hendrik Sokolowski" <hensoko@gssws.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyperion-ng: 2.0.16 -> 2.1.1
-Date: Wed, 24 Sep 2025 23:14:43 +0000
-Message-ID: <445903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyperion-ng: 2.0.16 -> 2.1.1
+Date: Wed, 24 Sep 2025 23:14:44 +0000
+Message-ID: <445903.patch.db4f22badaaf@nixpkgs.nixlore.dev>
+In-Reply-To: <445903@nixpkgs.nixlore.dev>
+References: <445903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445903/commits/db4f22badaaff57ad49cb8657aebedc5f75e9565
 X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hyperion-ng: 2.0.16 -> 2.1.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../applications/video/hyperion-ng/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445903
-base-commit: ec4d63deb222b65b475150097da36822ea573b62
+diff --git a/pkgs/applications/video/hyperion-ng/default.nix b/pkgs/applications/video/hyperion-ng/default.nix
+index 0ba323dc5ef7..2d93d676e374 100644
+--- a/pkgs/applications/video/hyperion-ng/default.nix
++++ b/pkgs/applications/video/hyperion-ng/default.nix
+@@ -3,6 +3,7 @@
+   lib,
+   fetchFromGitHub,
+   cmake,
++  gitMinimal,
+   wrapQtAppsHook,
+   perl,
+   flatbuffers,
+@@ -11,6 +12,7 @@
+   alsa-lib,
+   hidapi,
+   libcec,
++  libftdi1,
+   libusb1,
+   libX11,
+   libxcb,
+@@ -20,19 +22,20 @@
+   qtserialport,
+   qtsvg,
+   qtx11extras,
++  qtwebsockets,
+   withRPiDispmanx ? false,
+   libraspberrypi,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "hyperion.ng";
+-  version = "2.0.16";
++  version = "2.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hyperion-project";
+     repo = "hyperion.ng";
+     rev = version;
+-    hash = "sha256-nQPtJw9DOKMPGI5trxZxpP+z2PYsbRKqOQEyaGzvmmA=";
++    hash = "sha256-lKLXgOrXp8DLmlpQe/33A30l4K9VX8P0q2LUA+lLYws=";
+     # needed for `dependencies/external/`:
+     # * rpi_ws281x` - not possible to use as a "system" lib
+     # * qmdnsengine - not in nixpkgs yet
+@@ -42,6 +45,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     alsa-lib
+     hidapi
++    libftdi1
+     libusb1
+     libX11
+     libxcb
+@@ -53,6 +57,7 @@ stdenv.mkDerivation rec {
+     qtbase
+     qtserialport
+     qtsvg
++    qtwebsockets
+     qtx11extras
+   ]
+   ++ lib.optional stdenv.hostPlatform.isLinux libcec
+@@ -60,6 +65,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     cmake
++    gitMinimal
+     wrapQtAppsHook
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin perl; # for macos bundle
+@@ -72,12 +78,16 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DENABLE_DEPLOY_DEPENDENCIES=OFF"
+     "-DUSE_SYSTEM_FLATBUFFERS_LIBS=ON"
+-    "-DUSE_SYSTEM_PROTO_LIBS=ON"
++    "-DUSE_SYSTEM_LIBFTDI_LIBS=ON"
+     "-DUSE_SYSTEM_MBEDTLS_LIBS=ON"
++    "-DUSE_SYSTEM_PROTO_LIBS=ON"
+     # "-DUSE_SYSTEM_QMDNS_LIBS=ON"  # qmdnsengine not in nixpkgs yet
+     "-DENABLE_TESTS=ON"
+   ]
+-  ++ lib.optional (withRPiDispmanx == false) "-DENABLE_DISPMANX=OFF";
++  ++ lib.optional (withRPiDispmanx == false) "-DENABLE_DISPMANX=OFF"
++  ++ lib.optional (
++    stdenv.hostPlatform.system == "aarch64-linux"
++  ) "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"; # required to build dependencies/external/rpi_ws281x
+ 
+   doCheck = true;
+   checkPhase = ''
