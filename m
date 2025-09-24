@@ -1,25 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: fix build on case-insensitive filesystems; add install check
-Date: Wed, 24 Sep 2025 16:47:17 +0000
-Message-ID: <445168.c3329833659@nixpkgs.nixlore.dev>
-In-Reply-To: <445168@nixpkgs.nixlore.dev>
-References: <445168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
+Date: Wed, 24 Sep 2025 16:47:48 +0000
+Message-ID: <445516.c3329835152@nixpkgs.nixlore.dev>
+In-Reply-To: <445516@nixpkgs.nixlore.dev>
+References: <445516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445168#issuecomment-3329833659
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445516#issuecomment-3329835152
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can see it on the webpage, but when I do this:
-
-```shell
-git clone https://git.dpkg.org/cgit/dpkg/dpkg.git dpkg-deb-git
-cd dpkg-deb-git
-git checkout 1.21.22
-ls scripts/t | grep -i buildtree
-git ls-files | grep -i buildtree
-```
-
-There is nothing?
+Built `electron_36`, `electron_37` and `electron_38` with success on `aarch64-linux`.
