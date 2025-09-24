@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: Don't add python dependency by default
-Date: Wed, 24 Sep 2025 15:16:33 +0000
-Message-ID: <445799.reopened.1758726993@nixpkgs.nixlore.dev>
-In-Reply-To: <445799@nixpkgs.nixlore.dev>
-References: <445799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copacetic: 0.10.0 -> 0.11.1
+Date: Wed, 24 Sep 2025 15:18:51 +0000
+Message-ID: <445643.c3329301810@nixpkgs.nixlore.dev>
+In-Reply-To: <445643@nixpkgs.nixlore.dev>
+References: <445643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445799
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445643#issuecomment-3329301810
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445643`
+Commit: `42675df683ed613e5d54874c9a73fa55d64ea9c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- copacetic
