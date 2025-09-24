@@ -1,96 +1,59 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: espeak-ng
-Date: Wed, 24 Sep 2025 18:19:37 +0000
-Message-ID: <445853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.eheimdigital: 1.3.0 -> 1.3.2
+Date: Wed, 24 Sep 2025 18:20:15 +0000
+Message-ID: <445854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445853
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445854
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Diff: https://codeberg.org/autinerd/eheimdigital/compare/1.3.0...1.3.2
 
-- Unstable (25.11)
+Changelog:
+https://codeberg.org/autinerd/eheimdigital/releases/tag/1.3.1
+https://codeberg.org/autinerd/eheimdigital/releases/tag/1.3.2
 
-### Steps to reproduce
+## Things done
 
-`nix build .#pkgsCross.aarch64-multiplatform.espeak-ng`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Can Hydra reproduce this build failure?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Please select the Hydra Status.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-Last 25 log lines:
-       >       |                                   ~~~~~~~~~~~~~~~~~
-       > /build/source/src/libespeak-ng/compiledata.c: In function 'espeak_ng_CompilePhonemeDataPath':
-       > /build/source/src/libespeak-ng/compiledata.c:2276:42: warning: '%s' directive writing up to 255 bytes into a region of size between 80 and 279 [-Wformat-overflow=]
-       >  2276 |                         sprintf(buf, "%s/%s", ctx->phsrc, ctx->item_string);
-       >       |                                          ^~
-       > In function 'sprintf',
-       >     inlined from 'CompilePhonemeFiles' at /build/source/src/libespeak-ng/compiledata.c:2276:4,
-       >     inlined from 'espeak_ng_CompilePhonemeDataPath' at /build/source/src/libespeak-ng/compiledata.c:2443:2:
-       > /nix/store/p7yvkb6bcn5p0nxyscaq9b0899szkazk-aarch64-unknown-linux-gnu-gcc-14.3.0/aarch64-unknown-linux-gnu/sys-include/bits/stdio2.h:30:10: note: '__builtin___sprintf_chk' output between 2 and 456 bytes into a destination of size 280
-       >    30 |   return __builtin___sprintf_chk (__s, __USE_FORTIFY_LEVEL - 1,
-       >       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-       >    31 |                                   __glibc_objsize (__s), __fmt,
-       >       |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-       >    32 |                                   __va_arg_pack ());
-       >       |                                   ~~~~~~~~~~~~~~~~~
-       > [47/175] Building C object src/libespeak-ng/CMakeFiles/espeak-ng.dir/dictionary.c.o
-       > [48/175] Linking CXX shared library src/libespeak-ng/libespeak-ng.so.1.52.0
-       > [49/175] Creating library symlink src/libespeak-ng/libespeak-ng.so.1 src/libespeak-ng/libespeak-ng.so
-       > [50/175] Linking C executable src/espeak-ng
-       > [51/175] Compile intonations
-       > FAILED: [code=2] espeak-ng-data/intonations /build/source/build/espeak-ng-data/intonations
-       > cd /build/source/phsource && /nix/store/a94d5zmalqava26y3hqsnj5l11l5kl5y-cmake-3.31.7/bin/cmake -E env ESPEAK_DATA_PATH=/build/source/build /build/source/build/src/espeak-ng --compile-intonations
-       > /build/source/build/src/espeak-ng: line 1: syntax error: unexpected ")"
-       > [52/175] Link espeak-ng to compat names
-       > ninja: build stopped: subcommand failed.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.7, NixOS, 25.11 (Xantusia), 25.11.20250921.554be64`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - nixpkgs: `/nix/store/081zspnjiwbq85jqhx89gkk2nbyrfg3y-source`
-
-### Notify maintainers
-
-
-@aske 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/445853
+GitHub: https://github.com/NixOS/nixpkgs/pull/445854
+base-commit: 2cd3cac16691a933e94276f0a810453f17775c28
