@@ -1,39 +1,38 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_the-foundation:_1.10.0_=E2=86=92_1.10.1?=
-Date: Wed, 24 Sep 2025 14:55:34 +0000
-Message-ID: <445811.patch.d60a5f0f188e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_lagrange:_1.19.1_=E2=86=92_1.19.2?=
+Date: Wed, 24 Sep 2025 14:55:35 +0000
+Message-ID: <445811.patch.7d4a1a80e6a5@nixpkgs.nixlore.dev>
 In-Reply-To: <445811@nixpkgs.nixlore.dev>
 References: <445811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445811/commits/d60a5f0f188e36a32d3a20ef2945c983a18fcb1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445811/commits/7d4a1a80e6a5638d7c7ed62b9c8cae775c62e217
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/the-foundation/package.nix | 4 ++--
+ pkgs/by-name/la/lagrange/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/th/the-foundation/package.nix b/pkgs/by-name/th/the-foundation/package.nix
-index 6c53c95a195c..544fa5237751 100644
---- a/pkgs/by-name/th/the-foundation/package.nix
-+++ b/pkgs/by-name/th/the-foundation/package.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/la/lagrange/package.nix b/pkgs/by-name/la/lagrange/package.nix
+index 6fb409512768..2ca49e4dbcbc 100644
+--- a/pkgs/by-name/la/lagrange/package.nix
++++ b/pkgs/by-name/la/lagrange/package.nix
+@@ -22,13 +22,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "the-foundation";
--  version = "1.10.0";
-+  version = "1.10.1";
+   pname = "lagrange";
+-  version = "1.19.1";
++  version = "1.19.2";
  
-   src = fetchFromGitea {
-     domain = "git.skyjake.fi";
+   src = fetchFromGitHub {
      owner = "skyjake";
-     repo = "the_Foundation";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+z5vw6TIs+5RyS3CLSLIdflJqnDu8NL+yFHpSxwG2fM=";
-+    hash = "sha256-EGltSimFdgojbXt97TbH7+a3iwuuI/jj14u9fkw4NnA=";
+     repo = "lagrange";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OsyWedXer1xFnPCYRpFeBQfUjpFhGViqx2FTOeZV4PI=";
++    hash = "sha256-T0xc7y5t359y/jvpekQAD1wmpMl6/lW+LzqlrSwfYv0=";
    };
  
    nativeBuildInputs = [
