@@ -1,27 +1,33 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] OpenOrbitalOptimizer: 0.1.0 -> 0.2.0
-Date: Wed, 24 Sep 2025 13:07:43 +0000
-Message-ID: <445777.rc2375739264@nixpkgs.nixlore.dev>
-In-Reply-To: <445777.rc2375722475@nixpkgs.nixlore.dev>
-References: <445777@nixpkgs.nixlore.dev> <445777.rc2375722475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
+Date: Wed, 24 Sep 2025 13:08:04 +0000
+Message-ID: <445583.rc2375740174@nixpkgs.nixlore.dev>
+In-Reply-To: <445583.patch.d1a084e77792@nixpkgs.nixlore.dev>
+References: <445583@nixpkgs.nixlore.dev> <445583.patch.d1a084e77792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445777#discussion_r2375739264
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2375740174
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/integratorxx/package.nix b/pkgs/by-name/in/integratorxx/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/nixos/modules/services/misc/ringboard.nix b/nixos/modules/services/misc/ringboard.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +
-> +  doCheck = true;
-> +
-> +  meta = {
-> +    description = "Reusable DFT Grids for the Masses";
-> +    homepage = "https://github.com/wavefunction91/IntegratorXX";
-> +    license = lib.licenses.bsd3;
-> +    platforms = [ "x86_64-linux" ];
+> +      script = ''
+> +        if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
+> +          exec '${cfg.package}'/bin/ringboard-wayland
+> +        else
+> +          exec '${cfg.package}'/bin/ringboard-x11
+> +        fi
+> +      '';
+> +      Environment = "RUST_LOG=trace";
 
-Honestly convenience at the moment. I don't want to be dealing with Darwin builds and the chances that anyone is doing HPC quantum chemistry on anything else than x86_64 are minuscle. But yeah, it could work on other systems.
+This one is probably broken atm
+
+```suggestion
+      environment = "RUST_LOG=trace";
+```
+
+See https://nixos.org/manual/nixos/stable/options#opt-systemd.services._name_.environment
