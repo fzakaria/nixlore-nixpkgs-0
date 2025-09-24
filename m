@@ -1,57 +1,88 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.stringzilla: 3.12.6 -> 4.0.14
-Date: Wed, 24 Sep 2025 08:13:21 +0000
-Message-ID: <445741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.affine-gaps: init at 0.2.3
+Date: Wed, 24 Sep 2025 08:13:22 +0000
+Message-ID: <445741.patch.e52b1e1085ca@nixpkgs.nixlore.dev>
+In-Reply-To: <445741@nixpkgs.nixlore.dev>
+References: <445741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445741/commits/e52b1e1085cab96c59504d8387e5952629bbc3cd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ashvardanian/StringZilla/compare/v3.12.6...v4.0.14
-
-Changelog: https://github.com/ashvardanian/StringZilla/releases/tag/v4.0.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/affine-gaps/default.nix    | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/affine-gaps/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445741
-base-commit: 414226f659ef118a2035776dcb38b3899af82788
+diff --git a/pkgs/development/python-modules/affine-gaps/default.nix b/pkgs/development/python-modules/affine-gaps/default.nix
+new file mode 100644
+index 000000000000..ac5bce042918
+--- /dev/null
++++ b/pkgs/development/python-modules/affine-gaps/default.nix
+@@ -0,0 +1,49 @@
++{
++  biopython,
++  buildPythonPackage,
++  colorama,
++  fetchFromGitHub,
++  hatchling,
++  lib,
++  numpy,
++  pytest-repeat,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "affine-gaps";
++  version = "0.2.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "gata-bio";
++    repo = "affine-gaps";
++    tag = "v${version}";
++    hash = "sha256-GP6Ahp1LQYnKp9V7jDEeFsntMC9Qav5kWm+5bSldtyM=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    colorama
++    numpy
++  ];
++
++  pythonImportsCheck = [ "affine_gaps" ];
++
++  nativeCheckInputs = [
++    biopython
++    pytest-repeat
++    pytestCheckHook
++  ];
++
++  enabledTestPaths = [ "test.py" ];
++
++  meta = {
++    changelog = "https://github.com/gata-bio/affine-gaps/releases/tag/${src.tag}";
++    homepage = "https://github.com/gata-bio/affine-gaps";
++    license = lib.licenses.asl20;
++    mainProgram = "affine-gaps";
++    maintainers = [ lib.maintainers.dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4f0135c1ca6d..5f28d4f932eb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -122,6 +122,8 @@ self: super: with self; {
+ 
+   affine = callPackage ../development/python-modules/affine { };
+ 
++  affine-gaps = callPackage ../development/python-modules/affine-gaps { };
++
+   afsapi = callPackage ../development/python-modules/afsapi { };
+ 
+   agate = callPackage ../development/python-modules/agate { };
