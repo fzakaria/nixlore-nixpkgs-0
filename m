@@ -1,8 +1,8 @@
 From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [testing] duckdb: 1.3.2 -> 1.4.0
-Date: Wed, 24 Sep 2025 14:07:03 +0000
-Message-ID: <444982.reopened.1758722823@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 14:08:03 +0000
+Message-ID: <444982.closed.1758722883@nixpkgs.nixlore.dev>
 In-Reply-To: <444982@nixpkgs.nixlore.dev>
 References: <444982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
