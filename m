@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arkade: 0.11.46 -> 0.11.47
-Date: Wed, 24 Sep 2025 20:37:49 +0000
-Message-ID: <445735.r3264659225@nixpkgs.nixlore.dev>
-In-Reply-To: <445735@nixpkgs.nixlore.dev>
-References: <445735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanosvg: 0-unstable-2024-12-19 -> 0-unstable-2025-09-20
+Date: Wed, 24 Sep 2025 20:38:50 +0000
+Message-ID: <445720.r3264662553@nixpkgs.nixlore.dev>
+In-Reply-To: <445720@nixpkgs.nixlore.dev>
+References: <445720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445735#pullrequestreview-3264659225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445720#pullrequestreview-3264662553
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
