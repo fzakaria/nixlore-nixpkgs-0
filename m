@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2025.09.05 -> 2025.09.23
-Date: Wed, 24 Sep 2025 11:44:34 +0000
-Message-ID: <445452.c3328009865@nixpkgs.nixlore.dev>
-In-Reply-To: <445452@nixpkgs.nixlore.dev>
-References: <445452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/newt: declarative resource management
+Date: Wed, 24 Sep 2025 12:03:50 +0000
+Message-ID: <445279.c3328080898@nixpkgs.nixlore.dev>
+In-Reply-To: <445279@nixpkgs.nixlore.dev>
+References: <445279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445452#issuecomment-3328009865
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445279#issuecomment-3328080898
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #445770
+@SigmaSquadron, ready for review :) ~~Newt needs to be 1.5 for the blueprint command to work btw~~ (looks like that just hit unstable)
