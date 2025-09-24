@@ -1,44 +1,58 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/btrfs: use sha256 instead of sha256_generic
-Date: Wed, 24 Sep 2025 04:12:06 +0000
-Message-ID: <445698.patch.4f059bc264a4@nixpkgs.nixlore.dev>
-In-Reply-To: <445698@nixpkgs.nixlore.dev>
-References: <445698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nlohmann_json: fix musl build
+Date: Wed, 24 Sep 2025 04:27:54 +0000
+Message-ID: <445699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445698/commits/4f059bc264a483cae231b7fdc24214fc3276699d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445699
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream dropped `sha256_generic` in https://github.com/torvalds/linux/commit/e96cb9507f2d8ba150d417dcd283204564945831
+Musl does not support LC_NUMERIC [1], so the relevant test introduced in nlohmann_json 3.12 fails. To restore compatibility, the error has been turned into a warning upstream [2]. Pick the patch.
 
-Quoting from upstream:
+[1] https://wiki.musl-libc.org/open-issues.html
+[2] https://github.com/nlohmann/json/pull/4770
 
-> sha256_blocks_generic() is moved from lib/crypto/sha256-generic.c into
-  lib/crypto/sha256.c.  It's now a static function marked with
-  __maybe_unused, so the compiler automatically eliminates it in any
-  cases where it's not used.
+## Things done
 
-Co-authored-by: dramforever <dramforever@live.com>
-(cherry picked from commit 7faeef0e92efbc69b613f7a1584286de07f37555)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/tasks/filesystems/btrfs.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
-index 1c14b03a0a30..92d5ffd00d6f 100644
---- a/nixos/modules/tasks/filesystems/btrfs.nix
-+++ b/nixos/modules/tasks/filesystems/btrfs.nix
-@@ -82,7 +82,9 @@ in
-         # Needed for mounting filesystems with new checksums
-         "xxhash_generic"
-         "blake2b_generic"
--        "sha256_generic" # Should be baked into our kernel, just to be sure
-+
-+        # `sha256` is always available, whereas `sha256_generic` is not available from 6.17 onwards
-+        "sha256" # Should be baked into our kernel, just to be sure
-       ];
- 
-       boot.initrd.extraUtilsCommands = mkIf (!config.boot.initrd.systemd.enable) ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445699
+base-commit: 82b9e372e6d3c71428ce2b67b8e2eaf556cb22a7
