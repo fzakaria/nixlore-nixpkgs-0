@@ -1,21 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.13-optuna-4.5.0: Build tests fail
-Date: Wed, 24 Sep 2025 11:48:21 +0000
-Message-ID: <444092.c3328025325@nixpkgs.nixlore.dev>
-In-Reply-To: <444092@nixpkgs.nixlore.dev>
-References: <444092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler.ghc963Binary: drop
+Date: Wed, 24 Sep 2025 12:49:27 +0000
+Message-ID: <444249.rc2375685001@nixpkgs.nixlore.dev>
+In-Reply-To: <444249.rc2362460446@nixpkgs.nixlore.dev>
+References: <444249@nixpkgs.nixlore.dev> <444249.rc2362460446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444092#issuecomment-3328025325
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444249#discussion_r2375685001
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On commit 8d4ddb1 I get
-```
-$ nix-instantiate -A python313.pkgs.optuna               
-/nix/store/vbc0kzhz1n60zap0hgbriz67j6l1c06d-python3.13-optuna-4.5.0.drv
-```
-which doesn't correspond to what's in your build log and this package also builds fine.
-Please specify how to reproduce this. For example, is this somehow related to CUDA?
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -108,11 +105,7 @@ in
+> [...]
+>        ghc96 = compiler.ghc967;
+>        ghc984 = callPackage ../development/compilers/ghc/9.8.4.nix {
+> -        bootPkgs =
+> -          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
+> -            bb.packages.ghc984Binary
+> -          else
+> -            bb.packages.ghc963Binary;
+> +        bootPkgs = if stdenv.buildPlatform.isi686 then bb.packages.ghc948 else bb.packages.ghc984Binary;
+
+@sternenseemann what's your opinion on GHC for i686-linux?
