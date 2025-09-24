@@ -1,28 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
-Date: Wed, 24 Sep 2025 21:44:54 +0000
-Message-ID: <444428.rc2377146977@nixpkgs.nixlore.dev>
-In-Reply-To: <444428.rc2374876474@nixpkgs.nixlore.dev>
-References: <444428@nixpkgs.nixlore.dev> <444428.rc2374876474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
+Date: Wed, 24 Sep 2025 21:51:31 +0000
+Message-ID: <444470.rc2377160101@nixpkgs.nixlore.dev>
+In-Reply-To: <444470.rc2376137853@nixpkgs.nixlore.dev>
+References: <444470@nixpkgs.nixlore.dev> <444470.rc2376137853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#discussion_r2377146977
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#discussion_r2377160101
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -239,6 +245,10 @@ in
->          system.fsPackages = [ cfg.package ];
->          services.udev.packages = [ cfg.package ];
->  
-> +        boot.extraModulePackages = lib.optionals (!config.boot.kernelPackages.bcachefs.meta.broken) [
-> +          config.boot.kernelPackages.bcachefs
-> +        ];
+> diff --git a/pkgs/os-specific/cygwin/newlib-cygwin/default.nix b/pkgs/os-specific/cygwin/newlib-cygwin/default.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +    newlib-cygwin-headers.patches
+> +    ++ [
+> +      # https://cygwin.com/pipermail/cygwin-developers/2020-September/011970.html
+> +      # This is required for boost coroutines to work. After we get to the point
+> +      # where nix runs on cygwin, we can attempt to upstream this again.
+> +      ./store-tls-pointer-in-win32-tls.patch
+> +    ]
+> +    ++ lib.optional (stdenvNoLibc.hostPlatform != stdenvNoLibc.buildPlatform) ./fix-cross.patch;
 
-@vladexa, @boomshroom, please **do not** make any style suggestions that are not either (a) in line with a documented policy (though feel free to work on introducing policies if you feel strongly about particular style decisions!) or (b) improve _egregiously_ unreadable code in really weird specific cases.
-
-See also https://discourse.nixos.org/t/lib-optional-considered-harmful/7081
-
-These reviews waste established contributors' time, discourage newbies by showing them that there are "rules" that they have to follow but can't just read up on, and worsen everyone's experience by drowning out valuable commentary.
+Sounds good.
