@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] softhsm: switch backend to openssl
-Date: Wed, 24 Sep 2025 21:09:09 +0000
-Message-ID: <445878.closed.1758748149@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 21:09:11 +0000
+Message-ID: <445878.reopened.1758748151@nixpkgs.nixlore.dev>
 In-Reply-To: <445878@nixpkgs.nixlore.dev>
 References: <445878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
