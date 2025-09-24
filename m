@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dashscope: 1.24.4 -> 1.24.6
-Date: Wed, 24 Sep 2025 12:57:40 +0000
-Message-ID: <445788.patch.074b41862ab9@nixpkgs.nixlore.dev>
-In-Reply-To: <445788@nixpkgs.nixlore.dev>
-References: <445788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visual-paradigm-ce: init at 17.3.20250906
+Date: Wed, 24 Sep 2025 12:58:03 +0000
+Message-ID: <445766.c3328292008@nixpkgs.nixlore.dev>
+In-Reply-To: <445766@nixpkgs.nixlore.dev>
+References: <445766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445788/commits/074b41862ab93409c3ceee3beb0f6402a8837029
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445766#issuecomment-3328292008
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dashscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/dashscope/default.nix b/pkgs/development/python-modules/dashscope/default.nix
-index e5b7c8cf5661..97a7ae8a5085 100644
---- a/pkgs/development/python-modules/dashscope/default.nix
-+++ b/pkgs/development/python-modules/dashscope/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "dashscope";
--  version = "1.24.4";
-+  version = "1.24.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dashscope";
-     repo = "dashscope-sdk-python";
-     tag = "v${version}";
--    hash = "sha256-PX7RoL4EGMU62G64+T6tjgDgO+SAOZNysl199kvAWME=";
-+    hash = "sha256-kHvNg8yPlZyAr7Qgncv+axgG9sOKTjvxYnRojO5ih1g=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445766`
+Commit: `13f74e8e50fb67ab91109570f3ce67de10f351cd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- visual-paradigm-ce
