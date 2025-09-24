@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evil-helix: 20250823 -> 20250915
-Date: Wed, 24 Sep 2025 16:00:30 +0000
-Message-ID: <445807.merged.1758729630@nixpkgs.nixlore.dev>
-In-Reply-To: <445807@nixpkgs.nixlore.dev>
-References: <445807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oelint-adv: 8.2.1 -> 8.2.2
+Date: Wed, 24 Sep 2025 16:01:14 +0000
+Message-ID: <445814.c3329659230@nixpkgs.nixlore.dev>
+In-Reply-To: <445814@nixpkgs.nixlore.dev>
+References: <445814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445807
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445814#issuecomment-3329659230
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 570dbe5474630841b574ecba3fa4331ce0659685.
+@NixOS/nixpkgs-merge-bot merge
