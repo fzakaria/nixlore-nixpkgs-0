@@ -1,30 +1,69 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/irqbalance: add nixos test
-Date: Wed, 24 Sep 2025 20:53:46 +0000
-Message-ID: <440903.rc2377055639@nixpkgs.nixlore.dev>
-In-Reply-To: <440903.rc2366274486@nixpkgs.nixlore.dev>
-References: <440903@nixpkgs.nixlore.dev> <440903.rc2366274486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/63] COSMIC Beta
+Date: Wed, 24 Sep 2025 23:48:46 +0000
+Message-ID: <440950.c3331074137@nixpkgs.nixlore.dev>
+In-Reply-To: <440950@nixpkgs.nixlore.dev>
+References: <440950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440903#discussion_r2377055639
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440950#issuecomment-3331074137
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/irqbalance.nix b/nixos/tests/irqbalance.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  testScript = ''
-> +    machine.wait_for_unit("irqbalance.service")
-> +
-> +    machine.wait_until_succeeds("journalctl -u irqbalance.service --grep='Package 0'")
-> +
-> +    machine.sleep(5)
-> +
-> +    unmanaged_irq_count = machine.succeed("journalctl -u irqbalance.service -o cat --grep 'affinity is now unmanaged' | sort -u | wc -l")
+## `nixpkgs-review` result
 
->  I suppose I could remove the sleep maybe, since we're already waiting for Package 0 beforehand
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If it's stable without the sleep, then go for it.
-But `sleep` + `machine.succeed()` after that is always a red flag (and usually an indication that you want `wait_until_succeeds`).
+Command: `nixpkgs-review pr 440950`
+Commit: `64325a4db47a4a1e99838e1eaa8b9564a82971c4`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 38 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
