@@ -1,33 +1,46 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "Augustin Trancart" <augustin.trancart@oslandia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.shapely: remove already applied patch
-Date: Wed, 24 Sep 2025 13:57:06 +0000
-Message-ID: <445802.patch.9386ff26ad67@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.geopandas: fix tests for geos 3.14
+Date: Wed, 24 Sep 2025 13:57:07 +0000
+Message-ID: <445802.patch.723c21585be7@nixpkgs.nixlore.dev>
 In-Reply-To: <445802@nixpkgs.nixlore.dev>
 References: <445802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445802/commits/9386ff26ad67bbe477a4d4b44a00455d0558f4fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445802/commits/723c21585be774432e8accaf3e23fb269fa8d7b4
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/shapely/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/python-modules/geopandas/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
-index 09b8911c172f..ecfe86b2e352 100644
---- a/pkgs/development/python-modules/shapely/default.nix
-+++ b/pkgs/development/python-modules/shapely/default.nix
-@@ -38,10 +38,6 @@ buildPythonPackage rec {
-       url = "https://github.com/shapely/shapely/commit/56e16e6eb27c54c6c24b9a251c12414e289fb7d0.patch";
-       hash = "sha256-JyjPVcJswEozF4C73QotKsPou55H41Ct9oVgkxhDhbk=";
-     })
--    (fetchpatch {
--      url = "https://github.com/shapely/shapely/commit/19f807961da0a14ac707e4540c91b8d60d52dd08.patch";
--      hash = "sha256-3NHNiIOf9tbhFS/RAsRw1Yp/Bxy957WpsT+R5Vwp8uU=";
--    })
-   ];
+diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
+index 3c9c36b0311b..a7f5a5012ac7 100644
+--- a/pkgs/development/python-modules/geopandas/default.nix
++++ b/pkgs/development/python-modules/geopandas/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pytestCheckHook,
+   setuptools,
  
-   nativeBuildInputs = [
+@@ -38,6 +39,15 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
++  patches = [
++    # fix tests for geos 3.14
++    # see https://github.com/geopandas/geopandas/pull/3645
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/geopandas/geopandas/pull/3645.patch";
++      hash = "sha256-TLJixFRR+g739PLgwhTGuwYTVJ4SRr2BMGD14CLgmcY=";
++    })
++  ];
++
+   dependencies = [
+     packaging
+     pandas
