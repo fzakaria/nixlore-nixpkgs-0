@@ -1,40 +1,57 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] emacsPackages.cask: improve patch substitution
-Date: Wed, 24 Sep 2025 00:57:44 +0000
-Message-ID: <445674.patch.be406552d6d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] emacsPackages.cask: let cask use its own native compiled results
+Date: Wed, 24 Sep 2025 00:57:45 +0000
+Message-ID: <445674.patch.d9734a731a16@nixpkgs.nixlore.dev>
 In-Reply-To: <445674@nixpkgs.nixlore.dev>
 References: <445674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445674/commits/be406552d6d46b5619eefe6f006b3647747e1a3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445674/commits/d9734a731a16f59f44877de378008e4f17ea7f98
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use --replace-fail to fail fast
-- use shell variable melpaVersion to avoid a string interperation
-- use shell variable ename to be consistent with other code and to
-  avoid hardcoding
 ---
- .../emacs/elisp-packages/manual-packages/cask/package.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../manual-packages/cask/package.nix               | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
-index 5cc1b63a38ba..27a93c3fb898 100644
+index 27a93c3fb898..17b3cabb837d 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
-@@ -74,10 +74,10 @@ melpaBuild (
-       shut-up
+@@ -31,7 +31,9 @@ melpaBuild (
+   let
+     nixpkgDependencies = getAllDependenciesOfPkg finalAttrs.finalPackage;
+     loadPaths = builtins.concatStringsSep " " (map formatLoadPath nixpkgDependencies);
+-    nativeLoadPaths = builtins.concatStringsSep " " (map formatNativeLoadPath nixpkgDependencies);
++    nativeLoadPaths = builtins.concatStringsSep " " (
++      map formatNativeLoadPath (nixpkgDependencies ++ [ (placeholder "out") ])
++    );
+     emacsBuiltinDeps = [
+       "cl-lib"
+       "eieio"
+@@ -56,9 +58,7 @@ melpaBuild (
+       # Uses LISPDIR substitution var
+       ./0000-cask-lispdir.diff
+       # Use Nix provided dependencies instead of letting Cask bootstrap itself
+-      (replaceVars ./0001-cask-bootstrap.diff {
+-        inherit depsMod loadPaths nativeLoadPaths;
+-      })
++      ./0001-cask-bootstrap.diff
      ];
  
--    # use melpaVersion so that it works for unstable releases too
-     postPatch = ''
--      lispdir=$out/share/emacs/site-lisp/elpa/cask-${finalAttrs.melpaVersion} \
--        substituteAllInPlace bin/cask
-+      # use melpaVersion so that it works for unstable releases too
-+      substituteInPlace bin/cask \
-+        --replace-fail @lispdir@ $out/share/emacs/site-lisp/elpa/$ename-$melpaVersion
+     packageRequires = [
+@@ -78,6 +78,12 @@ melpaBuild (
+       # use melpaVersion so that it works for unstable releases too
+       substituteInPlace bin/cask \
+         --replace-fail @lispdir@ $out/share/emacs/site-lisp/elpa/$ename-$melpaVersion
++
++      # using `replaceVars` results in wrong result of `placeholder "out"`
++      substituteInPlace cask-bootstrap.el \
++        --replace-fail @depsMod@ '${depsMod}' \
++        --replace-fail @loadPaths@ '${loadPaths}' \
++        --replace-fail @nativeLoadPaths@ '${nativeLoadPaths}'
      '';
  
      postInstall = ''
