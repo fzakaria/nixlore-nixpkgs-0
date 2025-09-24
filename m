@@ -1,27 +1,51 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "itwasonlyabug" <itwasonlyabug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Introduce NVIDIA(Mellanox) firmware and infiniband management tooling
-Date: Wed, 24 Sep 2025 07:35:19 +0000
-Message-ID: <440834.rc2374767865@nixpkgs.nixlore.dev>
-In-Reply-To: <440834.patch.b20f0f81815d@nixpkgs.nixlore.dev>
-References: <440834@nixpkgs.nixlore.dev> <440834.patch.b20f0f81815d@nixpkgs.nixlore.dev>
+Subject: Re: bambu-studio: crash when login to bambu lab cloud
+Date: Wed, 24 Sep 2025 08:47:11 +0000
+Message-ID: <440951.c3327261732@nixpkgs.nixlore.dev>
+In-Reply-To: <440951@nixpkgs.nixlore.dev>
+References: <440951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440834#discussion_r2374767865
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440951#issuecomment-3327261732
+X-GitHub-Login: itwasonlyabug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mf/mft/package.nix b/pkgs/by-name/mf/mft/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir $out
-> +    for deb in DEBS/*.deb;do
-> +      ar x $deb
-> +      tar xvf data.tar.xz
-> +      [ -d etc ] && rsync -avz etc $out
-> +      rsync -avz usr/ $out
+Hey folks, I managed to solve this for myself. I made an Overlay with the AppImage build, but I am certain that there is a better approach - e.g. to patch the base package :) After some debugging I saw that every networking-related thing made it crash - login to the cloud, LAN mode connection to the printer and etc. After some more debugging, I found dout that the `webkitgtk_4.1` is necessary and also `glib-networking`.  I am not sure about the GST packages (got them from some forum), but they did decrease the amount of errors in the console.
 
-Why did you use rsync here?
+So now I can login in Bambu Studio + Makerworld, and also LAN connectivity to my printer works.  
+
+If someone can test further which of these packages is needed to make the base package work, that would be great!
+
+```
+/etc/nixos/overlays/bambu.nix
+self: super: {
+  bambu-studio = super.appimageTools.wrapType2 rec {
+    name = "BambuStudio";
+    pname = "bambu-studio";
+    version = "02.02.02.56";
+    ubuntu_version = "24.04_PR-8184";
+    
+    src = super.fetchurl {
+      url = "https://github.com/bambulab/BambuStudio/releases/download/v${version}/Bambu_Studio_ubuntu-${ubuntu_version}.AppImage";
+      sha256 = "sha256-ziipEMz58lG/+uxubCd53c6BjJ9W3doJ9/Z8VJp+Za4=";
+    };
+  
+    profile = ''
+      export SSL_CERT_FILE="${super.cacert}/etc/ssl/certs/ca-bundle.crt"
+      export GIO_MODULE_DIR="${super.glib-networking}/lib/gio/modules/"
+    '';
+    
+    extraPkgs = pkgs: with pkgs; [
+      cacert
+      glib
+      glib-networking
+      gst_all_1.gst-plugins-bad
+      gst_all_1.gst-plugins-base
+      gst_all_1.gst-plugins-good
+      webkitgtk_4_1
+    ];
+  };
+}
+```
