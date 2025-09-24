@@ -1,17 +1,29 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "SUPERCILEX" <SUPERCILEX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-protocols: 0-unstable-2025-09-01 -> 0-unstable-2025-09-17
-Date: Wed, 24 Sep 2025 23:51:18 +0000
-Message-ID: <445887.r3265044701@nixpkgs.nixlore.dev>
-In-Reply-To: <445887@nixpkgs.nixlore.dev>
-References: <445887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
+Date: Wed, 24 Sep 2025 23:53:06 +0000
+Message-ID: <445583.rc2377313712@nixpkgs.nixlore.dev>
+In-Reply-To: <445583.patch.d1a084e77792@nixpkgs.nixlore.dev>
+References: <445583@nixpkgs.nixlore.dev> <445583.patch.d1a084e77792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445887#pullrequestreview-3265044701
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2377313712
+X-GitHub-Login: SUPERCILEX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/ringboard.nix b/nixos/modules/services/misc/ringboard.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    systemd.user.services.ringboard-server = {
+> +      description = "Ringboard server";
+> +      documentation = [ "https://github.com/SUPERCILEX/clipboard-history" ];
+> +      after = [ "multi-user.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        Type = "notify";
+> +        Environment = "RUST_LOG=trace";
 
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+```suggestion
+        environment.RUST_LOG = "trace";
+```
