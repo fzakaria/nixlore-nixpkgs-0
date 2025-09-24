@@ -1,108 +1,87 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] visual-paradigm-ce: init at 17.3.20250906
-Date: Wed, 24 Sep 2025 11:24:08 +0000
-Message-ID: <445766.patch.80f7cf46cc75@nixpkgs.nixlore.dev>
-In-Reply-To: <445766@nixpkgs.nixlore.dev>
-References: <445766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bbox: init at 0.6.2; t-rex: drop
+Date: Wed, 24 Sep 2025 11:25:18 +0000
+Message-ID: <445739.c3327934286@nixpkgs.nixlore.dev>
+In-Reply-To: <445739@nixpkgs.nixlore.dev>
+References: <445739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445766/commits/80f7cf46cc757475403522e96e55b087cd5e2eea
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445739#issuecomment-3327934286
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/vi/visual-paradigm-ce/package.nix | 83 +++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/vi/visual-paradigm-ce/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/visual-paradigm-ce/package.nix b/pkgs/by-name/vi/visual-paradigm-ce/package.nix
-new file mode 100644
-index 000000000000..2a6ac7bf101d
---- /dev/null
-+++ b/pkgs/by-name/vi/visual-paradigm-ce/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  openjdk,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "visual-paradigm-ce";
-+  version = "17.3.20250906";
-+
-+  src =
-+    let
-+      splitted = lib.versions.splitVersion finalAttrs.version;
-+      majorMinor = builtins.concatStringsSep "." (lib.dropEnd 1 splitted);
-+      suffix = lib.last splitted;
-+    in
-+    fetchurl {
-+      url = "https://eu8.dl.visual-paradigm.com/visual-paradigm/vpce${majorMinor}/${suffix}/Visual_Paradigm_CE_${
-+        builtins.replaceStrings [ "." ] [ "_" ] majorMinor
-+      }_${suffix}_Linux64_InstallFree.tar.gz";
-+      hash = "sha256-9BaAJKzK8jjQ1W+eSyJFI2NfizNCwY7PpSZoje2Zd38=";
-+    };
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "visualparadigm";
-+      desktopName = "Visual Paradigm";
-+      exec = "Visual_Paradigm %f";
-+      icon = "vpuml";
-+    })
-+    (makeDesktopItem {
-+      name = "visualparadigmproductselector";
-+      desktopName = "Visual Paradigm Product Selector";
-+      exec = "Visual_Paradigm_Product_Selector";
-+      icon = "ProductSelector";
-+    })
-+    (makeDesktopItem {
-+      name = "visualparadigmshapeeditor";
-+      desktopName = "Visual Paradigm Shape Editor";
-+      exec = "Visual_Paradigm_Shape_Editor";
-+      icon = "vpuml";
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D Application/resources/vpuml.png $out/share/icons/hicolor/512x512/apps/vpuml.png
-+    install -D Application/resources/ProductSelector.png $out/share/icons/hicolor/512x512/apps/ProductSelector.png
-+
-+    mkdir -p $out/{bin,share/visual-paradigm-ce}
-+    mv {Application,.install4j} $out/share/visual-paradigm-ce/
-+
-+    for bin in Visual_Paradigm Visual_Paradigm_Product_Selector Visual_Paradigm_Shape_Editor; do
-+      substituteInPlace $out/share/visual-paradigm-ce/Application/bin/$bin \
-+        --replace-fail '# INSTALL4J_JAVA_HOME_OVERRIDE=' "INSTALL4J_JAVA_HOME_OVERRIDE=${openjdk}" \
-+        --replace-fail 'app_home=../../' "app_home=${placeholder "out"}/share/visual-paradigm-ce"
-+      ln -s $out/share/visual-paradigm-ce/Application/bin/$bin $out/bin/
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "All-in-one UML CASE tool for software development";
-+    homepage = "https://www.visual-paradigm.com/";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    platforms = lib.platforms.linux;
-+    sourceProvenance = with lib.sourceTypes; [
-+      binaryBytecode
-+      binaryNativeCode
-+    ];
-+    mainProgram = "Visual_Paradigm";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445739`
+Commit: [`5f8147d26e32644aa91188201d9ba596dfad5c16`](https://github.com/NixOS/nixpkgs/commit/5f8147d26e32644aa91188201d9ba596dfad5c16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f8147d26e32644aa91188201d9ba596dfad5c16..pull/445739/head))
+Merge: [`ed6db216e2b68ecd0a4ac75525c403439b1290e3`](https://github.com/NixOS/nixpkgs/commit/ed6db216e2b68ecd0a4ac75525c403439b1290e3)
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/17974422195
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 8 packages built:
+
+- bbox
+- bbox.asset
+- bbox.feature
+- bbox.map
+- bbox.processes
+- bbox.routing
+- bbox.tile
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 8 packages built:
+
+- bbox
+- bbox.asset
+- bbox.feature
+- bbox.map
+- bbox.processes
+- bbox.routing
+- bbox.tile
+- nixpkgs-manual
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- bbox
+- bbox.asset
+- bbox.feature
+- bbox.map
+- bbox.processes
+- bbox.routing
+- bbox.tile
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- bbox
+- bbox.asset
+- bbox.feature
+- bbox.map
+- bbox.processes
+- bbox.routing
+- bbox.tile
+- nixpkgs-manual
