@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] jdk17: 17.0.15+6 -> 17.0.16+8
-Date: Wed, 24 Sep 2025 06:33:20 +0000
-Message-ID: <445423.merged.1758695600@nixpkgs.nixlore.dev>
-In-Reply-To: <445423@nixpkgs.nixlore.dev>
-References: <445423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] crow: 1.2 -> 1.2.1.2
+Date: Wed, 24 Sep 2025 06:53:22 +0000
+Message-ID: <445268.r3261320072@nixpkgs.nixlore.dev>
+In-Reply-To: <445268@nixpkgs.nixlore.dev>
+References: <445268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445423
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445268#pullrequestreview-3261320072
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ceebc4885b721417377c49648605ef55c71c3df5.
+Approved.
+
+this should be fine as far as i understand the back port policy
+
+Reviewed-by: fliiiix <fliiiix@users.noreply.github.com>
