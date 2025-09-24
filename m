@@ -1,30 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] OpenOrbitalOptimizer: 0.1.0 -> 0.2.0
-Date: Wed, 24 Sep 2025 12:34:16 +0000
-Message-ID: <445777.rc2375641372@nixpkgs.nixlore.dev>
-In-Reply-To: <445777.patch.81951e6dd6b5@nixpkgs.nixlore.dev>
-References: <445777@nixpkgs.nixlore.dev> <445777.patch.81951e6dd6b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] {pg-dump-anon,postgresql.pkgs.anonymizer}: 1.3.2 -> 2.4.1
+Date: Wed, 24 Sep 2025 12:35:06 +0000
+Message-ID: <445784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445777#discussion_r2375641372
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445784
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/integratorxx/package.nix b/pkgs/by-name/in/integratorxx/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    (cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-> +  ];
-> +
-> +  checkInputs = [ catch2_3 ];
-> +
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
+Upstream switched to a PGRX based extension in 2.0.0, so rewriting the expression a bit.
 
-```suggestion
-  meta = {
-```
-https://github.com/NixOS/nixpkgs/issues/208242
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445784
+base-commit: c65a2a6cd2b3c99440c64e58346c19b16eaa0c5b
