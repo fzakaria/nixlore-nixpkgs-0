@@ -1,17 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/mosquitto: add `retain_expiry_interval` freeform key
-Date: Wed, 24 Sep 2025 16:13:06 +0000
-Message-ID: <445734.r3263675881@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 16:14:06 +0000
+Message-ID: <445734.merged.1758730446@nixpkgs.nixlore.dev>
 In-Reply-To: <445734@nixpkgs.nixlore.dev>
 References: <445734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445734#pullrequestreview-3263675881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445734
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into release-25.05 as b5d84e5b26d74be4bd806161af0878251342c65a.
