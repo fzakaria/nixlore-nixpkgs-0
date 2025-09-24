@@ -1,53 +1,47 @@
-From: "caramel3032" <caramel3032@users.noreply.github.com>
+From: "caramel3032" <caramel3032@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] basicswap: 0.14.4 -> 0.14.6
-Date: Wed, 24 Sep 2025 17:20:19 +0000
-Message-ID: <445842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] basicswap: 0.14.4 -> 0.14.6
+Date: Wed, 24 Sep 2025 17:20:20 +0000
+Message-ID: <445842.patch.90dc59ba2b88@nixpkgs.nixlore.dev>
+In-Reply-To: <445842@nixpkgs.nixlore.dev>
+References: <445842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445842/commits/90dc59ba2b88162cb04fc0d1a109288829f383ec
 X-GitHub-Login: caramel3032
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ba/basicswap/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445842
-base-commit: 2cd3cac16691a933e94276f0a810453f17775c28
+diff --git a/pkgs/by-name/ba/basicswap/package.nix b/pkgs/by-name/ba/basicswap/package.nix
+index b075824140ad..5f40c3ab5ba0 100644
+--- a/pkgs/by-name/ba/basicswap/package.nix
++++ b/pkgs/by-name/ba/basicswap/package.nix
+@@ -58,14 +58,14 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   pname = "basicswap";
+-  version = "0.14.4";
++  version = "0.14.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "basicswap";
+     repo = "basicswap";
+     tag = "v${version}";
+-    hash = "sha256-UhuBTbGULImqRSsbg0QNb3yvnN7rnSzycweDLbqrW+8=";
++    hash = "sha256-ynqwbWDdqBSXf3RKVAQwiHNxltkeMhbzdfNGvAemD6U=";
+   };
+ 
+   postPatch = ''
+@@ -90,6 +90,7 @@ python3Packages.buildPythonApplication rec {
+     pycryptodome
+     pysocks
+     mnemonic
++    websocket-client
+   ];
+ 
+   postInstall = ''
