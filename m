@@ -1,27 +1,19 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nginx: allow adding new ACME certificates without nginx restart
-Date: Wed, 24 Sep 2025 08:51:20 +0000
-Message-ID: <445544.rc2375049945@nixpkgs.nixlore.dev>
-In-Reply-To: <445544.rc2373629565@nixpkgs.nixlore.dev>
-References: <445544@nixpkgs.nixlore.dev> <445544.rc2373629565@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 08:58:41 +0000
+Message-ID: <445544.c3327303923@nixpkgs.nixlore.dev>
+In-Reply-To: <445544@nixpkgs.nixlore.dev>
+References: <445544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445544#discussion_r2375049945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445544#issuecomment-3327303923
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -1491,164 +1491,194 @@ in
-> [...]
-> +          name:
-> +          lib.nameValuePair name {
-> +            before = [ "nginx.service" ];
-> +            wantedBy = [ "nginx.service" ];
-> +          }
-> +        ) (builtins.map (name: "acme-${name}") vhostCertNames)
-> +      )
-> +    );
+Thank you for your review. I agree that we could remove `enableReload`, but I'm not a nginx module maintainer. I think we should not do this here, but in a separate change because of complexity and ease of review.
 
-I personally, see more `map` uses, I like this more. I changed the inline name formatting
+Reviewing this is also possible in the GitHub UI with these settings:
+
+https://github.com/user-attachments/assets/f9e98f73-5486-43f0-84ac-4651695fa22a
