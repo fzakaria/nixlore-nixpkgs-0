@@ -1,140 +1,91 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] autoPatchelectronHook: init at 1.0.0
-Date: Wed, 24 Sep 2025 17:10:44 +0000
-Message-ID: <445839.patch.e7b94eba6056@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] docker-desktop: init at 4.46.0
+Date: Wed, 24 Sep 2025 17:10:45 +0000
+Message-ID: <445839.patch.2512828c3eba@nixpkgs.nixlore.dev>
 In-Reply-To: <445839@nixpkgs.nixlore.dev>
 References: <445839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445839/commits/e7b94eba60563d54b79116ef730fc5f573249cef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445839/commits/2512828c3eba825bf5cf7ebf57304a154e97dbb2
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../auto-wrap-electron.sh                     | 83 +++++++++++++++++++
- .../au/autoWrapElectronHook/package.nix       | 24 ++++++
- 2 files changed, 107 insertions(+)
- create mode 100644 pkgs/by-name/au/autoWrapElectronHook/auto-wrap-electron.sh
- create mode 100644 pkgs/by-name/au/autoWrapElectronHook/package.nix
+ pkgs/by-name/do/docker-desktop/package.nix | 66 ++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/do/docker-desktop/package.nix
 
-diff --git a/pkgs/by-name/au/autoWrapElectronHook/auto-wrap-electron.sh b/pkgs/by-name/au/autoWrapElectronHook/auto-wrap-electron.sh
+diff --git a/pkgs/by-name/do/docker-desktop/package.nix b/pkgs/by-name/do/docker-desktop/package.nix
 new file mode 100644
-index 000000000000..dac629810519
+index 000000000000..6bf834fa5091
 --- /dev/null
-+++ b/pkgs/by-name/au/autoWrapElectronHook/auto-wrap-electron.sh
-@@ -0,0 +1,83 @@
-+# shellcheck shell=bash
-+set -eEuo pipefail
-+
-+pruneElectronFiles() {
-+    local ignoreArray ignoreString
-+    concatTo ignoreArray autoWrapElectronIgnore
-+
-+    # Concat the ignore array to a string for
-+    # easier formatting
-+    if [[ "${#ignoreArray[@]}" -gt 0 ]]; then
-+      ignoreString="--ignore ${ignoreArray[*]}"
-+    fi
-+
-+    # The rust program
-+    prune-electron                      \
-+        --electron "@ELECTRON_PACKAGE@" \
-+        ${symlinkElectron:+--symlink}   \
-+        ${ignoreString-}                \
-+        "$@"
-+}
-+
-+electronWrap() {
-+  local electronWrapperArgsArray asarToWrap findResult cmdProgram
-+
-+  concatTo electronWrapperArgsArray electronWrapperArgs
-+
-+  if [[ -n "${electronAppAsar-}" ]]; then
-+    # Use the user input
-+    asarToWrap="$electronAppAsar"
-+  else
-+    # Look for files named "app.asar", output results as null-terminated string, and store each string to an array
-+    mapfile -t -d $'\0' findResult < <(find "${!outputBin:?}" -type f -a -name "app.asar" -print0)
-+
-+    # Ensure only one is found
-+    if [[ ${#findResult[@]} -eq 0 ]]; then
-+      echo "Did not find 'app.asar' in the bin output. Please supply the path to it with 'electronAppAsar'"
-+      exit 2
-+    elif [[ ${#findResult[@]} -gt 1 ]]; then
-+      printf "Found multiple 'app.asar' files:\n%s\nPlease supply the path to wrap with 'electronAppAsar'" "${findResult[*]}"
-+      exit 2
-+    else
-+      asarToWrap="${findResult[0]}"
-+    fi
-+  fi
-+
-+  # Check that mainProgram is set
-+  if [[ -n "${autoWrapElectronOutput-}" ]]; then
-+    # User input
-+    cmdProgram="${autoWrapElectronOutput-}"
-+  elif [[ -n "${NIX_MAIN_PROGRAM-}" ]]; then
-+    # meta.mainProgram
-+    cmdProgram="${NIX_MAIN_PROGRAM-}"
-+  else
-+    echo "autoWrapElectronHook: \$mainProgram is not set so we don't know how to set the binary name." \
-+         "  To fix this set \`mainProgram\` or \`autoWrapElectronOutput\`"
-+    exit 2
-+  fi
-+
-+  mkdir -p "${!outputBin}/bin"
-+  makeWrapper "@ELECTRON_PACKAGE@/bin/electron" "${!outputBin}/bin/${cmdProgram}" \
-+    --add-flags "$asarToWrap"                  \
-+    "${electronWrapperArgsArray[@]}"
-+
-+  echo "autoWrapElectronHook: Electron wrapper running '$asarToWrap' placed in '${!outputBin}/bin/$cmdProgram'"
-+}
-+
-+autoWrapElectronFixup() {
-+    echo "autoWrapElectronHook: Starting..."
-+
-+    if [[ -z "${dontPruneElectronFiles-}" ]]; then
-+        pruneElectronFiles -- "$(for output in $(getAllOutputNames); do
-+            [ -e "${!output}" ] || continue
-+            [ "${output}" = debug ] && continue
-+            echo "${!output}"
-+        done)"
-+    fi
-+
-+    electronWrap
-+
-+    echo "autoWrapElectronHook: Done"
-+}
-+
-+fixupOutputHooks+=(autoWrapElectronFixup)
-diff --git a/pkgs/by-name/au/autoWrapElectronHook/package.nix b/pkgs/by-name/au/autoWrapElectronHook/package.nix
-new file mode 100644
-index 000000000000..3be831e7480c
---- /dev/null
-+++ b/pkgs/by-name/au/autoWrapElectronHook/package.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/by-name/do/docker-desktop/package.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
-+  stdenv,
-+  makeSetupHook,
-+  replaceVars,
-+  targetPackages,
-+  prune-electron,
-+  makeBinaryWrapper,
++  stdenvNoCC,
++  fetchurl,
++  dpkg,
++  autoWrapElectronHook,
 +}:
-+assert (lib.assertMsg (!targetPackages ? raw) "autoWrapElectronHook must be in nativeBuildInputs");
-+makeSetupHook
-+  {
-+    name = "auto-wrap-electron-hook";
-+    propagatedBuildInputs = [
-+      prune-electron
-+      makeBinaryWrapper
-+    ];
-+  }
-+  (
-+    replaceVars ./auto-wrap-electron.sh {
-+      ELECTRON_PACKAGE =
-+        if stdenv.hostPlatform.isLinux then targetPackages.electron else targetPackages.electron-bin;
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "docker-desktop";
++  version = "4.46.0";
++  buildNumber = "204649";
++
++  src = fetchurl (
++    {
++      # https://desktop.docker.com/linux/main/amd64/appcast.xml
++      x86_64-linux = {
++        url = "https://desktop.docker.com/linux/main/amd64/${finalAttrs.buildNumber}/docker-desktop-amd64.deb";
++        hash = "sha256-C3OSnN+SuF5hTCFBQY+M3mwZv1bL1GXrbqWiYmxoPNE=";
++      };
 +    }
-+  )
++    .${stdenvNoCC.hostPlatform.system}
++  );
++
++  postPatch = ''
++    substituteInPlace "usr/lib/systemd/user/docker-desktop.service" \
++      --replace-fail "/opt/docker-desktop/bin/com.docker.backend" "$out/lib/docker-desktop/bin/com.docker.backend"
++
++    rm opt/docker-desktop/*.so*
++  '';
++
++  strictDeps = true;
++  nativeBuildInputs = [ autoWrapElectronHook ] ++
++    lib.optionals stdenvNoCC.hostPlatform.isLinux [
++      # autoPatchelfHook
++      dpkg
++    ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/lib"
++
++    mv usr/share "$out/share"
++
++    mv opt/docker-desktop "$out/lib/docker-desktop"
++    mv usr/lib/docker "$out/lib/docker"
++    mv usr/lib/systemd "$out/lib/systemd"
++
++    mkdir -p "$out/bin"
++    ln -s "$out/lib/docker-desktop/bin/docker-desktop" "$out/bin/docker-desktop"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "a straightforward Graphical User Interface that lets you manage your containers, applications, and images";
++    license = {
++      fullName = "Docker Subscription Service Agreement";
++      url = "https://www.docker.com/legal/docker-subscription-service-agreement/";
++      free = true;
++    };
++    mainProgram = "docker-desktop";
++    maintainers = [ lib.maintainers.RossSmyth ];
++    platforms = lib.platforms.linux;
++  };
++})
