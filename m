@@ -1,21 +1,51 @@
 From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] thorium-reader: init at 3.2.2
-Date: Wed, 24 Sep 2025 18:07:35 +0000
-Message-ID: <443639.r3264105399@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 18:17:40 +0000
+Message-ID: <443639.c3330128608@nixpkgs.nixlore.dev>
 In-Reply-To: <443639@nixpkgs.nixlore.dev>
 References: <443639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443639#pullrequestreview-3264105399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443639#issuecomment-3330128608
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I can use it to open an EPUB though I'm not sure how to actually read the book... It seems to only allow me to browse the chapters?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Also there are a lot of errors about connecting to some `httpsr2://` url.
+Command: `nixpkgs-review pr 443639`
+Commit: [`639cede29296912499f5cab2942ab8abf60773c9`](https://github.com/NixOS/nixpkgs/commit/639cede29296912499f5cab2942ab8abf60773c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/639cede29296912499f5cab2942ab8abf60773c9..pull/443639/head))
+Merge: [`6cd79ffb3864763824564b77d0b7dd931f6aaf3d`](https://github.com/NixOS/nixpkgs/commit/6cd79ffb3864763824564b77d0b7dd931f6aaf3d)
 
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+Logs: https://github.com/UlyssesZh/nixpkgs-review-gha/actions/runs/17985489953
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thorium-reader
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thorium-reader
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- thorium-reader
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- thorium-reader
