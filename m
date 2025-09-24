@@ -1,22 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/i2pd: tunnel improvements
-Date: Wed, 24 Sep 2025 17:34:11 +0000
-Message-ID: <445820.c3329983293@nixpkgs.nixlore.dev>
-In-Reply-To: <445820@nixpkgs.nixlore.dev>
-References: <445820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyguard: 1.14.1 -> 1.15.0
+Date: Wed, 24 Sep 2025 17:35:25 +0000
+Message-ID: <445775.merged.1758735325@nixpkgs.nixlore.dev>
+In-Reply-To: <445775@nixpkgs.nixlore.dev>
+References: <445775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445820#issuecomment-3329983293
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445775
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Please fix the commit message.
-> > 
-> > 
-> > Fix how?
-> 
-> Add `nixos/` prefix, just like I did for the PR title. There's also a typo: "i.g"
-
-Thanks, fixed.
+Merged into master as 52ad1ce3576c04d7673338d77c7eae4ff896258d.
