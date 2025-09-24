@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.django-i18nfield: 1.10.2 -> 1.11.0
-Date: Tue, 23 Sep 2025 23:37:13 +0000
-Message-ID: <440363.c3325896887@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 06:18:51 +0000
+Message-ID: <440363.c3326703290@nixpkgs.nixlore.dev>
 In-Reply-To: <440363@nixpkgs.nixlore.dev>
 References: <440363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440363#issuecomment-3325896887
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440363#issuecomment-3326703290
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime (20 minutes after I fixed up this PR) you merged another package bump arguing it was broken on master, but I see no indiciation of that. What is happening?
+I think I was accidentally looking at staging-next, where it is still broken, sorry. https://github.com/NixOS/nixpkgs/pull/441166#issuecomment-3326700508
