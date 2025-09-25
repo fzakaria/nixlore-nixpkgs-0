@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatbox: 1.15.4 -> 1.16.3
-Date: Thu, 25 Sep 2025 00:13:10 +0000
-Message-ID: <445910.patch.f14bc9ff1ff3@nixpkgs.nixlore.dev>
-In-Reply-To: <445910@nixpkgs.nixlore.dev>
-References: <445910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
+Date: Thu, 25 Sep 2025 00:13:56 +0000
+Message-ID: <445583.rc2377337352@nixpkgs.nixlore.dev>
+In-Reply-To: <445583.rc2377313712@nixpkgs.nixlore.dev>
+References: <445583@nixpkgs.nixlore.dev> <445583.rc2377313712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445910/commits/f14bc9ff1ff3f1a902c24e916daeea7b0fcae931
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2377337352
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chatbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/ringboard.nix b/nixos/modules/services/misc/ringboard.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    systemd.user.services.ringboard-server = {
+> +      description = "Ringboard server";
+> +      documentation = [ "https://github.com/SUPERCILEX/clipboard-history" ];
+> +      after = [ "multi-user.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        Type = "notify";
+> +        Environment = "RUST_LOG=trace";
 
-diff --git a/pkgs/by-name/ch/chatbox/package.nix b/pkgs/by-name/ch/chatbox/package.nix
-index 75d9a8577dea..3b6e1c3ce330 100644
---- a/pkgs/by-name/ch/chatbox/package.nix
-+++ b/pkgs/by-name/ch/chatbox/package.nix
-@@ -6,11 +6,11 @@
- }:
- let
-   pname = "chatbox";
--  version = "1.15.4";
-+  version = "1.16.3";
- 
-   src = fetchurl {
-     url = "https://download.chatboxai.app/releases/Chatbox-${version}-x86_64.AppImage";
--    hash = "sha256-plKibAg1tv0Togt+Jlwm8qrTp7UbBmuEM20xKLi7bb4=";
-+    hash = "sha256-Vits1RCDAsaTglbFo1y2YeiNBGou9m6BScV+rMGp3Rw=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+Needs to be placed outside of `serviceConfig` if applied
