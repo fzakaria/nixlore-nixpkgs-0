@@ -1,36 +1,53 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "LowYieldFire" <LowYieldFire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud30: 30.0.15 -> 30.0.16
-Date: Thu, 25 Sep 2025 20:41:55 +0000
-Message-ID: <446065.rc2380281411@nixpkgs.nixlore.dev>
-In-Reply-To: <446065.rc2380167503@nixpkgs.nixlore.dev>
-References: <446065@nixpkgs.nixlore.dev> <446065.rc2380167503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unison-ucm: 0.5.48 -> 0.5.49
+Date: Thu, 25 Sep 2025 20:45:56 +0000
+Message-ID: <446153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446065#discussion_r2380281411
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446153
+X-GitHub-Login: LowYieldFire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-> @@ -59,9 +59,10 @@ let
-> [...]
->  {
->    nextcloud30 = generic {
-> -    version = "30.0.15";
-> -    hash = "sha256-8zVS0xhel60aX+V6Sf4rVaNh3I5Pkl+xK1kgR9Hw5qU=";
-> +    version = "30.0.16";
-> +    hash = "sha256-YjbUrna8REq7U0lLN4AxWheqxUrxtC4+/gzGvRnf8zA=";
->      packages = nextcloud30Packages;
-> +    eol = true;
+## Things done
 
-> I don't see a benefit in delaying this, as it's literally the same version in the next batch and it will be just as much EOL then as now.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Right now it's the latest patch-level though, so not vulnerable, right?
-With that reasoning you could also spare the last release I'd say.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> When done later, this version might already have some unpatched vulnerabilities. So it makes everyone upgrade earlier to a safe or at least upgradable version.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-The problem here is that this is an all-or-nothing switch.
+---
 
-This would be yet another case for where the problems/rfc127-infrastructure would be nice. But there's a major difference between "still on a supported patch-level" and "EOL" or even "vulnerable".
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446153
+base-commit: 08daa34e95c11e1420a827d7eb04a9fbf830309f
