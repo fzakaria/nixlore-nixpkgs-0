@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp: 3.17.1 -> 3.17.2
-Date: Thu, 25 Sep 2025 01:48:33 +0000
-Message-ID: <445925.patch.ef9f3abca92d@nixpkgs.nixlore.dev>
-In-Reply-To: <445925@nixpkgs.nixlore.dev>
-References: <445925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
+Date: Thu, 25 Sep 2025 01:53:11 +0000
+Message-ID: <445583.rc2377462049@nixpkgs.nixlore.dev>
+In-Reply-To: <445583.rc2377320312@nixpkgs.nixlore.dev>
+References: <445583@nixpkgs.nixlore.dev> <445583.rc2377320312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445925/commits/ef9f3abca92d6e5c56a58e009649cc421beda87c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2377462049
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freerdp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    echo "Building package: clipboard-history-wayland"
+> +    cargo build $flagsArray --package clipboard-history-wayland --no-default-features
+> +    echo "Building package: clipboard-history"
+> +    cargo build $flagsArray --package clipboard-history
+> +    echo "Building package: clipboard-history-tui"
+> +    cargo build $flagsArray --package clipboard-history-tui
+> +    echo "Building package: clipboard-history-egui"
+> +    cargo build $flagsArray --package clipboard-history-egui
 
-diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index cf914d822b30..07633d76f71b 100644
---- a/pkgs/by-name/fr/freerdp/package.nix
-+++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -63,13 +63,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.17.1";
-+  version = "3.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     rev = finalAttrs.version;
--    hash = "sha256-KAlxpoGOqvHTqKkb/yMrquSckFfMXgbEfxr2IuLPZFQ=";
-+    hash = "sha256-r9a+tQ3QIBfF4Vtyo4F4dwqLloxJTTFUQFV8J53ITZ4=";
-   };
- 
-   postPatch = ''
+Yes. See for example https://github.com/NixOS/nixpkgs/blob/e57b3b16ad8758fd681511a078f35c416a8cc939/pkgs/tools/security/pass/rofi-pass.nix
+
+Here they have an argument named `backend` which should be either `"x11"` or `"wayland"`, and use it further down in the package to conditionally include `buildInputs` or run stuff in the phases.
+
+After adding this argument, you can declare named variants of the package in `pkgs/top-level/all-packages.nix`, something like
+
+```nix
+ringboard-wayland = callPackage ../by-name/ri/ringboard.nix { backend = "wayland"; };
+ringboard-x11 = callPackage ../by-name/ri/ringboard.nix { backend = "x11"; };
+```
+
+Not sure if `backend` is a good name for the argument, but hopefully you get the idea.
