@@ -1,95 +1,105 @@
 From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.fbs: init at 1.2.7
-Date: Thu, 25 Sep 2025 09:21:08 +0000
-Message-ID: <445989.patch.68a3878b11bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vial: build from source
+Date: Thu, 25 Sep 2025 09:21:09 +0000
+Message-ID: <445989.patch.126449b7446b@nixpkgs.nixlore.dev>
 In-Reply-To: <445989@nixpkgs.nixlore.dev>
 References: <445989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445989/commits/68a3878b11bbfcfd83884708ec3dd9ee9dcdf5ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445989/commits/126449b7446b3a4ca6f13e5cca52925ecc28ede8
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fbs/default.nix            | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/fbs/default.nix
+ pkgs/by-name/vi/vial/package.nix | 59 +++++++++++++++++++++++++-------
+ 1 file changed, 46 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fbs/default.nix b/pkgs/development/python-modules/fbs/default.nix
-new file mode 100644
-index 000000000000..c976c4f4fb74
---- /dev/null
-+++ b/pkgs/development/python-modules/fbs/default.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  python,
-+  buildPythonPackage,
-+  setuptools,
+diff --git a/pkgs/by-name/vi/vial/package.nix b/pkgs/by-name/vi/vial/package.nix
+index a1e6c450d136..3b0859700aa8 100644
+--- a/pkgs/by-name/vi/vial/package.nix
++++ b/pkgs/by-name/vi/vial/package.nix
+@@ -1,28 +1,62 @@
+ {
+   lib,
+-  fetchurl,
+-  appimageTools,
 +  fetchFromGitHub,
-+  unittestCheckHook,
-+  rsa,
-+}:
++  python3Packages,
++  qt6,
+ }:
 +
-+buildPythonPackage rec {
-+  pname = "fbs";
-+  version = "1.2.7";
-+
-+  pyproject = true;
-+
+ let
+   version = "0.7.5";
+   pname = "Vial";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/vial-kb/vial-gui/releases/download/v${version}/${pname}-v${version}-x86_64.AppImage";
+-    hash = "sha256-sN8i/MOPhaLZ4iJNKz/MdpRIGTZVV/G5qD7o+ID8dAM=";
 +  src = fetchFromGitHub {
-+    owner = "mherrmann";
-+    repo = "fbs";
++    owner = "vial-kb";
++    repo = "vial-gui";
 +    tag = "v${version}";
-+    hash = "sha256-m7q0sW6/vo9JxnMGwlg3v2NzzV6wLnagYwpf+9SQa6w=";
-+  };
-+
-+  pythonRemoveDeps = [ "pyinstaller" ];
-+
-+  optional-dependencies = {
-+    licensing = [
-+      rsa
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    setuptools
-+    unittestCheckHook
-+  ]
-+  ++ lib.flatten (builtins.attrValues optional-dependencies);
-+
-+  # For now, only the runtime package is actually working, because the `fbs`
-+  # project tooling is intentionally limited to python <= 3.6:
-+  # https://github.com/mherrmann/fbs/blob/dbd3854106de6c17e052b627fb3be5fc35989b0a/fbs/__init__.py#L24
-+  unittestFlagsArray = [ "tests/test_fbs_runtime" ];
-+  pythonImportsCheck = [ "fbs_runtime" ];
-+
-+  # Not appropriate since we are not expecting to fulfill all dependencies of `fbs`, only `fbs_runtime`.
-+  # Also pythonRemoveDeps is not working properly.
-+  dontCheckRuntimeDeps = true;
-+
-+  meta = {
-+    description = "Framework for creating cross-platform desktop applications with Python and Qt";
-+    homepage = "https://build-system.fman.io";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = python.meta.platforms;
-+    changelog = "https://github.com/mherrmann/fbs/releases/tag/${src.tag}";
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e6528c889bf3..754de53fbc5b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5115,6 +5115,8 @@ self: super: with self; {
++    hash = "sha256-TWcm+UgROpd5pX/EV0SMx52C9i9Ip9vT61OQhsTiRi8=";
+   };
+-
+-  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+ in
+-appimageTools.wrapType2 {
++python3Packages.buildPythonApplication {
+   inherit pname version src;
  
-   fb-re2 = callPackage ../development/python-modules/fb-re2 { };
- 
-+  fbs = callPackage ../development/python-modules/fbs { };
+-  extraInstallCommands = ''
+-    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+-    cp -r ${appimageContents}/usr/share/icons $out/share
++  pyproject = false;
 +
-   fe25519 = callPackage ../development/python-modules/fe25519 { };
++  nativeBuildInputs = [
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++  ];
++
++  dependencies = with python3Packages; [
++    fbs
++    certifi
++    pyqt5
++    simpleeval
++    hidapi
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/libexec
++    cp -r . $out/libexec/vial
++
++    sed -i '1i#!/usr/bin/env python' $out/libexec/vial/src/main/python/main.py
++    chmod u+x $out/libexec/vial/src/main/python/main.py
++    ln -s $out/libexec/vial/src/main/python/main.py $out/bin/Vial
  
-   feather-format = callPackage ../development/python-modules/feather-format { };
+     mkdir -p $out/etc/udev/rules.d/ # https://get.vial.today/getting-started/linux-udev.html
+     echo 'KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0666", TAG+="uaccess", TAG+="udev-acl"' > $out/etc/udev/rules.d/92-viia.rules
++
++    runHook postInstall
++  '';
++
++  makeWrapperArgs = [ "--chdir $out/libexec/vial" ];
++
++  postFixup = ''
++    wrapPythonProgramsIn "$out/libexec/vial/src/main/python" "$out $pythonPath"
+   '';
+ 
+   meta = {
+@@ -31,7 +65,6 @@ appimageTools.wrapType2 {
+     license = lib.licenses.gpl2Plus;
+     mainProgram = "Vial";
+     maintainers = with lib.maintainers; [ kranzes ];
+-    platforms = [ "x86_64-linux" ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    platforms = lib.platforms.linux;
+   };
+ }
