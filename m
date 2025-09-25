@@ -1,65 +1,107 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.dash-ag-grid: switch src to pypi
-Date: Thu, 25 Sep 2025 08:49:52 +0000
-Message-ID: <445979.patch.f6b28dbe8bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.findus: init at 1.14.1
+Date: Thu, 25 Sep 2025 08:49:53 +0000
+Message-ID: <445979.patch.4ec5d07aa334@nixpkgs.nixlore.dev>
 In-Reply-To: <445979@nixpkgs.nixlore.dev>
 References: <445979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445979/commits/f6b28dbe8bba57c43ab07f328f93dc5e171cc2f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445979/commits/4ec5d07aa334cce71f9ba8b6b56d81c04e4ccd86
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dash-ag-grid/default.nix    | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/fi/findus/package.nix            |  3 +
+ .../python-modules/findus/default.nix         | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/fi/findus/package.nix
+ create mode 100644 pkgs/development/python-modules/findus/default.nix
 
-diff --git a/pkgs/development/python-modules/dash-ag-grid/default.nix b/pkgs/development/python-modules/dash-ag-grid/default.nix
-index a736557774d2..59735a6b5dc3 100644
---- a/pkgs/development/python-modules/dash-ag-grid/default.nix
-+++ b/pkgs/development/python-modules/dash-ag-grid/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
-+  fetchPypi,
-   setuptools,
-   dash,
-   pytestCheckHook,
-@@ -13,25 +13,25 @@ buildPythonPackage (finalAttrs: {
-   pyproject = true;
-   __structuredAttrs = true;
- 
--  src = fetchFromGitHub {
--    owner = "plotly";
--    repo = "dash-ag-grid";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-vSvWcqzrM92m8Yvv/Ehmzh5zkFUX2dR+L0ZE5CM/WBw=";
-+  src = fetchPypi {
-+    pname = "dash_ag_grid";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-UH9dzPcjW/G5ryxZ1M0PEiBdsDw0ifYFlI8TxyvOzk8=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [ dash ];
- 
--  # TODO
--  # ModuleNotFoundError: No module named 'dash_ag_grid._imports_'
-   pythonImportsCheck = [ "dash_ag_grid" ];
- 
-+  # TODO
-+  # ImportError: attempted relative import with no known parent package
-+  nativeCheckInputs = [ pytestCheckHook ];
+diff --git a/pkgs/by-name/fi/findus/package.nix b/pkgs/by-name/fi/findus/package.nix
+new file mode 100644
+index 000000000000..6e2b951648b1
+--- /dev/null
++++ b/pkgs/by-name/fi/findus/package.nix
+@@ -0,0 +1,3 @@
++{ python3Packages }:
 +
-   meta = {
-     description = "High-performance and highly customizable component that wraps AG Grid, designed for creating rich datagrids";
-     homepage = "https://github.com/plotly/dash-ag-grid";
--    changelog = "https://github.com/plotly/dash-ag-grid/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ felbinger ];
-   };
++python3Packages.toPythonApplication python3Packages.findus
+diff --git a/pkgs/development/python-modules/findus/default.nix b/pkgs/development/python-modules/findus/default.nix
+new file mode 100644
+index 000000000000..ca7fbe7ddeb8
+--- /dev/null
++++ b/pkgs/development/python-modules/findus/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++
++  adafruit-ampy,
++  pyserial,
++  plotly,
++  pandas,
++  dash,
++  dash-bootstrap-components,
++  dash-ag-grid,
++  matplotlib,
++  scipy,
++  twine,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "findus";
++  version = "1.14.1";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "MKesenheimer";
++    repo = "fault-injection-library";
++    tag = finalAttrs.version;
++    hash = "sha256-9jhTzC6XBxmYR8yjwRb/uUARgjmB4WM6WoWmy2aNRbI=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    adafruit-ampy
++    pyserial
++    plotly
++    pandas
++    dash
++    dash-bootstrap-components
++    dash-ag-grid
++    matplotlib
++    scipy
++    twine
++  ];
++
++  pythonImportsCheck = [ "findus" ];
++
++  meta = {
++    description = "Python library to perform fault-injection attacks on microcontrollers";
++    homepage = "https://github.com/MKesenheimer/fault-injection-library";
++    changelog = "https://github.com/MKesenheimer/fault-injection-library/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ felbinger ];
++    mainProgram = "analyzer";
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d310091bf19d..5e7b12fa5453 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5624,6 +5624,8 @@ self: super: with self; {
+ 
+   findspark = callPackage ../development/python-modules/findspark { };
+ 
++  findus = callPackage ../development/python-modules/findus { };
++
+   finetuning-scheduler = callPackage ../development/python-modules/finetuning-scheduler { };
+ 
+   fing-agent-api = callPackage ../development/python-modules/fing-agent-api { };
