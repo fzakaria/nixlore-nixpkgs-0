@@ -1,27 +1,17 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/docker-rootless: add option to autoprune on schedule
-Date: Thu, 25 Sep 2025 07:34:01 +0000
-Message-ID: <445757.rc2378041811@nixpkgs.nixlore.dev>
-In-Reply-To: <445757.patch.a9bc073dc592@nixpkgs.nixlore.dev>
-References: <445757@nixpkgs.nixlore.dev> <445757.patch.a9bc073dc592@nixpkgs.nixlore.dev>
+Date: Thu, 25 Sep 2025 07:35:06 +0000
+Message-ID: <445757.c3332582414@nixpkgs.nixlore.dev>
+In-Reply-To: <445757@nixpkgs.nixlore.dev>
+References: <445757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445757#discussion_r2378041811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445757#issuecomment-3332582414
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker-rootless.nix b/nixos/modules/virtualisation/docker-rootless.nix
-> @@ -101,6 +160,37 @@ in
-> [...]
-> +      description = "Prune docker resources";
-> +
-> +      restartIfChanged = false;
-> +      unitConfig.X-StopOnRemoval = false;
-> +
-> +      serviceConfig = {
-> +        Type = "oneshot";
-> +        ExecStart = utils.escapeSystemdExecArgs (
+> I am relying on the CI Jobs
 
-add `utils` to the top args
+these errors are still detectable with a language server (nil, nixd) or a linter
