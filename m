@@ -1,15 +1,15 @@
-From: "moinakb001" <moinakb001@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-tools: add python tools like clang-format-diff to clang-tools
-Date: Thu, 25 Sep 2025 17:58:00 +0000
-Message-ID: <444818.c3335271638@nixpkgs.nixlore.dev>
-In-Reply-To: <444818@nixpkgs.nixlore.dev>
-References: <444818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Some CMake v4 fixes
+Date: Thu, 25 Sep 2025 18:08:58 +0000
+Message-ID: <444660.c3335305770@nixpkgs.nixlore.dev>
+In-Reply-To: <444660@nixpkgs.nixlore.dev>
+References: <444660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444818#issuecomment-3335271638
-X-GitHub-Login: moinakb001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444660#issuecomment-3335305770
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased commit and now am using wrapPythonPrograms.
+Okay, everything does build
