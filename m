@@ -1,54 +1,68 @@
 From: "pinage404" <pinage404@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] zellij: test service localy
-Date: Thu, 25 Sep 2025 18:33:58 +0000
-Message-ID: <446117.patch.93efed6c0a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] zellij: test service remotely
+Date: Thu, 25 Sep 2025 18:33:59 +0000
+Message-ID: <446117.patch.43cdc4540c93@nixpkgs.nixlore.dev>
 In-Reply-To: <446117@nixpkgs.nixlore.dev>
 References: <446117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446117/commits/93efed6c0a6bd2d68c1f30971814500aa2f03c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446117/commits/43cdc4540c93fc5ad3a0b0aa487b7caae1186def
 X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+with local hardcoded self-signed certificate
 ---
- nixos/tests/all-tests.nix      |  1 +
- nixos/tests/zellij/default.nix | 50 ++++++++++++++++++++++++++++++++++
- 2 files changed, 51 insertions(+)
- create mode 100644 nixos/tests/zellij/default.nix
+ nixos/modules/services/misc/zellij.nix |  7 ++++
+ nixos/tests/zellij/default.nix         | 46 ++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 647f548ba3d3..954b302773c7 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1936,6 +1936,7 @@ in
-   your_spotify = runTest ./your_spotify.nix;
-   zammad = runTest ./zammad.nix;
-   zapret2 = runTest ./zapret2.nix;
-+  zellij = runTest ./zellij/default.nix;
-   zenohd = runTest ./zenohd.nix;
-   zeronet-conservancy = runTest ./zeronet-conservancy.nix;
-   zfs = import ./zfs.nix { inherit system pkgs runTest; };
+diff --git a/nixos/modules/services/misc/zellij.nix b/nixos/modules/services/misc/zellij.nix
+index a999197c3aa1..5197e5c1ccbe 100644
+--- a/nixos/modules/services/misc/zellij.nix
++++ b/nixos/modules/services/misc/zellij.nix
+@@ -82,6 +82,13 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = cfg.web.ip != "127.0.0.1" -> (cfg.web.certificate != null && cfg.web.key != null);
++        message = "Cannot bind to non-loopback IP: 0.0.0.0 without an SSL certificate, please set `services.zellij.web.certificate` and `services.zellij.web.key`. See https://github.com/zellij-org/zellij/issues/4347#issuecomment-3160010870";
++      }
++    ];
++
+     programs.bash.interactiveShellInit = lib.mkIf cfg.enableBashIntegration ''
+       eval "$(${lib.getExe cfg.package} setup --generate-auto-start bash)"
+     '';
 diff --git a/nixos/tests/zellij/default.nix b/nixos/tests/zellij/default.nix
-new file mode 100644
-index 000000000000..899c837e7e49
---- /dev/null
+index 899c837e7e49..005bffa3f302 100644
+--- a/nixos/tests/zellij/default.nix
 +++ b/nixos/tests/zellij/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  pkgs,
-+  ...
-+}:
+@@ -5,6 +5,8 @@
+ 
+ let
+   port = 8085;
++  remote_hostname = "acme.test";
++  remote_ip = "192.168.1.100";
+ in
+ {
+   name = "zellij";
+@@ -25,6 +27,44 @@ in
+       };
+ 
+       environment.etc."zellij/config.kdl".text = ""; # without this, the server seems to not start in the test, but it seems to work in real world
 +
-+let
-+  port = 8085;
-+in
-+{
-+  name = "zellij";
++      security.pki.certificateFiles = [
++        ../common/acme/server/ca.cert.pem
++      ];
++      networking.extraHosts = ''
++        ${remote_ip} ${remote_hostname}
++      '';
++    };
 +
-+  nodes = {
-+    local = {
++    remote = {
 +      imports = [
 +        ../common/user-account.nix
 +      ];
@@ -59,30 +73,46 @@ index 000000000000..899c837e7e49
 +        web = {
 +          enable = true;
 +          port = port;
++          openFirewall = true;
++          ip = "0.0.0.0";
++          certificate = ../common/acme/server/acme.test.cert.pem;
++          key = ../common/acme/server/acme.test.key.pem;
 +        };
 +      };
 +
 +      environment.etc."zellij/config.kdl".text = ""; # without this, the server seems to not start in the test, but it seems to work in real world
-+    };
-+  };
 +
-+  testScript =
-+    { nodes, ... }:
-+    ''
-+      user_name = "alice"
++      networking = {
++        useDHCP = false;
++        interfaces.eth1.ipv4.addresses = [
++          {
++            address = remote_ip;
++            prefixLength = 24;
++          }
++        ];
++      };
+     };
+   };
+ 
+@@ -36,9 +76,11 @@ in
+       start_all()
+ 
+       local.succeed(f"loginctl enable-linger {user_name}")
++      remote.succeed(f"loginctl enable-linger {user_name}")
+ 
+       with subtest("Wait all VMs to be ready"):
+           local.wait_for_unit("default.target")
++          remote.wait_for_unit("default.target")
+ 
+       with subtest("Package is installed"):
+           local.succeed(f"su - {user_name} --command 'command -v zellij'")
+@@ -46,5 +88,9 @@ in
+       with subtest("Server works localy"):
+           local.wait_for_unit("zellij-web.service", user_name)
+           local.succeed("curl --silent --show-error http://localhost:${toString port}/")
 +
-+      start_all()
-+
-+      local.succeed(f"loginctl enable-linger {user_name}")
-+
-+      with subtest("Wait all VMs to be ready"):
-+          local.wait_for_unit("default.target")
-+
-+      with subtest("Package is installed"):
-+          local.succeed(f"su - {user_name} --command 'command -v zellij'")
-+
-+      with subtest("Server works localy"):
-+          local.wait_for_unit("zellij-web.service", user_name)
-+          local.succeed("curl --silent --show-error http://localhost:${toString port}/")
-+    '';
-+}
++      with subtest("Server works remotely"):
++          remote.wait_for_unit("zellij-web.service", user_name)
++          local.succeed("curl --silent --show-error https://${remote_hostname}:${toString port}/")
+     '';
+ }
