@@ -1,15 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yapsy: 1.12.2-unstable-2023-03-29 -> 1.12.2-unstable-2023-03-28 (not a downgrade)
-Date: Thu, 25 Sep 2025 10:01:09 +0000
-Message-ID: <445673.merged.1758794469@nixpkgs.nixlore.dev>
-In-Reply-To: <445673@nixpkgs.nixlore.dev>
-References: <445673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boringssl: unstable-2024-09-20 -> 0.20250818.0
+Date: Thu, 25 Sep 2025 10:02:16 +0000
+Message-ID: <445812.c3333212930@nixpkgs.nixlore.dev>
+In-Reply-To: <445812@nixpkgs.nixlore.dev>
+References: <445812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445673
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445812#issuecomment-3333212930
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b1e6d9569b30ea17340a103bae2a919635992e1.
+**Information :** 
+Here's some information you should know.
+If you're updating this package, be careful.
+1. `libsignal-ffi` has a `SECP224R1` dependency, which is currently considered weak.
+2. `python3xPackages.primp` has an override of `borringssl`, which affects several Python packages. (Normally, you shouldn't have any problems afterward.)
+3. The structure of boringssl may change, so be aware of this as well.
+Ex: *.a or bssl path
+4. https://github.com/NixOS/nixpkgs/pull/447300
+5. If you're updating this package, please pay attention to these points.
