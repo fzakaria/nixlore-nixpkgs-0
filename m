@@ -1,23 +1,15 @@
 From: "nyxar77" <nyxar77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update package.nix
-Date: Thu, 25 Sep 2025 14:06:37 +0000
-Message-ID: <445939.rc2379262065@nixpkgs.nixlore.dev>
-In-Reply-To: <445939.rc2377763111@nixpkgs.nixlore.dev>
-References: <445939@nixpkgs.nixlore.dev> <445939.rc2377763111@nixpkgs.nixlore.dev>
+Date: Thu, 25 Sep 2025 14:06:39 +0000
+Message-ID: <445939.closed.1758809199@nixpkgs.nixlore.dev>
+In-Reply-To: <445939@nixpkgs.nixlore.dev>
+References: <445939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445939#discussion_r2379262065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445939
 X-GitHub-Login: nyxar77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/base16-schemes/package.nix b/pkgs/by-name/ba/base16-schemes/package.nix
-> @@ -5,13 +5,13 @@
->  }:
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "base16-schemes";
-> -  version = "0-unstable-2025-06-04";
-> +  version = "unstable-2025-9-25";
-
-yeah i'll read the docs and try again, thanks guys
+Closed without merging.
