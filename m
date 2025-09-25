@@ -1,27 +1,27 @@
-From: "jorritvanderheide" <jorritvanderheide@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] irmago: init at 0.19.0
-Date: Thu, 25 Sep 2025 14:01:39 +0000
-Message-ID: <445965.rc2379242151@nixpkgs.nixlore.dev>
-In-Reply-To: <445965.rc2378880515@nixpkgs.nixlore.dev>
-References: <445965@nixpkgs.nixlore.dev> <445965.rc2378880515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer: 0.3.2308 -> 0.3.2593
+Date: Thu, 25 Sep 2025 14:01:47 +0000
+Message-ID: <446008.rc2379242619@nixpkgs.nixlore.dev>
+In-Reply-To: <446008.patch.02faac37a06b@nixpkgs.nixlore.dev>
+References: <446008@nixpkgs.nixlore.dev> <446008.patch.02faac37a06b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445965#discussion_r2379242151
-X-GitHub-Login: jorritvanderheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446008#discussion_r2379242619
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ir/irmago/package.nix b/pkgs/by-name/ir/irmago/package.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
+> @@ -20,13 +20,13 @@ let
 > [...]
-> +        "TestVerifyInValidSig"
-> +        "TestVerifyValidSig"
-> +      ];
-> +    in
-> +    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/privacybydesign/irmago/releases/tag/v${src.tag}";
+>  
+> -  releaseTag = "2025-02-17";
+> +  releaseTag = "2025-08-25";
+>  
+>    src = fetchFromGitHub {
+>      owner = "rust-lang";
+>      repo = "rust-analyzer";
+>      rev = releaseTag;
 
-PrivacyByDesign appends a v to their version numbers, so https://github.com/privacybydesign/irmago/releases/tag/0.18.1 doesnt work but https://github.com/privacybydesign/irmago/releases/tag/v0.18.1 does.
+You can replace rev with tag here
