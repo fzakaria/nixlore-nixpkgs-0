@@ -1,19 +1,28 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waveterm: 0.11.5 -> 0.11.6
-Date: Thu, 25 Sep 2025 08:30:59 +0000
-Message-ID: <445746.r3266458934@nixpkgs.nixlore.dev>
-In-Reply-To: <445746@nixpkgs.nixlore.dev>
-References: <445746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atop: 2.12.0 -> 2.12.1
+Date: Thu, 25 Sep 2025 08:31:28 +0000
+Message-ID: <445683.c3332836501@nixpkgs.nixlore.dev>
+In-Reply-To: <445683@nixpkgs.nixlore.dev>
+References: <445683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445746#pullrequestreview-3266458934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445683#issuecomment-3332836501
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 445683`
+Commit: `86b004ea68d99a47193ff9847419ba83306963a6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- atop
+- hollywood
