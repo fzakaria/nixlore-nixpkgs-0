@@ -1,13 +1,13 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nchat: 5.9.15 -> 5.10.15
-Date: Thu, 25 Sep 2025 10:47:00 +0000
-Message-ID: <445525.c3333368735@nixpkgs.nixlore.dev>
-In-Reply-To: <445525@nixpkgs.nixlore.dev>
-References: <445525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-swap: 156 -> 165
+Date: Thu, 25 Sep 2025 11:08:50 +0000
+Message-ID: <445207.c3333437876@nixpkgs.nixlore.dev>
+In-Reply-To: <445207@nixpkgs.nixlore.dev>
+References: <445207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445525#issuecomment-3333368735
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445207#issuecomment-3333437876
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,88 +16,62 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 445525`
-Commit: [`1334d619e7c117ff2d75315e7325a32c2cfff27c`](https://github.com/NixOS/nixpkgs/commit/1334d619e7c117ff2d75315e7325a32c2cfff27c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1334d619e7c117ff2d75315e7325a32c2cfff27c..pull/445525/head))
-Merge: [`f65ef35a13dbf2afc896588dcfe82a1ff4289ec9`](https://github.com/NixOS/nixpkgs/commit/f65ef35a13dbf2afc896588dcfe82a1ff4289ec9)
+Command: `nixpkgs-review pr 445207`
+Commit: [`41950148756801c97f5f4978026bb38a18eeec3a`](https://github.com/NixOS/nixpkgs/commit/41950148756801c97f5f4978026bb38a18eeec3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41950148756801c97f5f4978026bb38a18eeec3a..pull/445207/head))
+Merge: [`6770fc8a8effefdf3ebf85b10b922f6f417119eb`](https://github.com/NixOS/nixpkgs/commit/6770fc8a8effefdf3ebf85b10b922f6f417119eb)
 
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/18004478404
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/18005273249
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- nchat
+- llama-swap
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- nchat
+- llama-swap
 
 ---
-### `x86_64-darwin` (sandbox = true)
+### `x86_64-darwin` (sandbox = relaxed)
 
   :x: 1 package failed to build:
 
-- nchat
+- llama-swap
 
 ---
 
 Error logs: `x86_64-darwin`
 
-nchat
-<pre>[ 31%] Built target duchat
-[ 31%] Building CXX object lib/tgchat/ext/td/tdactor/CMakeFiles/tdactor.dir/td/actor/ConcurrentScheduler.cpp.o
-2 warnings generated.
-[ 32%] Linking CXX shared library ../libwmchat.dylib
-Undefined symbols for architecture x86_64:
-  &quot;_SecTrustCopyCertificateChain&quot;, referenced from:
-      _crypto/x509/internal/macos.x509_SecTrustCopyCertificateChain_trampoline.abi0 in libcgowm.a(go.o)
-ld: symbol(s) not found for architecture x86_64
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-make[2]: *** [lib/wmchat/CMakeFiles/wmchat.dir/build.make:106: lib/libwmchat.dylib] Error 1
-make[1]: *** [CMakeFiles/Makefile2:2701: lib/wmchat/CMakeFiles/wmchat.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-[ 32%] Building CXX object lib/tgchat/ext/td/tdactor/CMakeFiles/tdactor.dir/td/actor/impl/Scheduler.cpp.o
-[ 32%] Building CXX object lib/tgchat/ext/td/tdactor/CMakeFiles/tdactor.dir/td/actor/MultiPromise.cpp.o
-[ 33%] Building CXX object lib/tgchat/ext/td/tdactor/CMakeFiles/tdactor.dir/td/actor/MultiTimeout.cpp.o
-[ 33%] Linking CXX static library ../../../../libtdactor.a
-[ 33%] Built target tdactor
-[ 33%] Linking CXX static library ../../../libtdapi.a
-[ 33%] Built target tdapi
-make: *** [Makefile:136: all] Error 2</pre>
+llama-swap
+<pre>        	            	+++ Actual
+        	            	@@ -1,2 +1,2 @@
+        	            	-(proxy.ProcessState) (len=5) &quot;ready&quot;
+        	            	+(proxy.ProcessState) (len=7) &quot;stopped&quot;
+
+        	Test:       	TestProcess_AutomaticallyStartsUpstream
+    process_test.go:46:
+        	Error Trace:	/nix/build/nix-11885-2924961534/source/proxy/process_test.go:46
+        	Error:      	Not equal:
+        	            	expected: 200
+        	            	actual  : 502
+        	Test:       	TestProcess_AutomaticallyStartsUpstream
+        	Messages:   	Expected status code 200, got 502
+    process_test.go:47:
+        	Error Trace:	/nix/build/nix-11885-2924961534/source/proxy/process_test.go:47
+        	Error:      	&quot;unable to start process: health check timed out after 5s\n&quot; does not contain &quot;testing91931&quot;
+        	Test:       	TestProcess_AutomaticallyStartsUpstream
+FAIL
+FAIL	github.com/mostlygeek/llama-swap/proxy	41.752s
+FAIL</pre>
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- nchat
-
----
-
-Error logs: `aarch64-darwin`
-
-nchat
-<pre>clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-make[2]: *** [lib/wmchat/CMakeFiles/wmchat.dir/build.make:106: lib/libwmchat.dylib] Error 1
-make[1]: *** [CMakeFiles/Makefile2:2701: lib/wmchat/CMakeFiles/wmchat.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-[ 33%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/td/e2e/CheckSharedSecret.cpp.o
-[ 34%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/td/e2e/DecryptedKey.cpp.o
-[ 34%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/td/e2e/e2e_api.cpp.o
-[ 34%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/td/e2e/EncryptedKey.cpp.o
-[ 34%] Linking CXX static library ../../../libtdapi.a
-[ 34%] Built target tdapi
-[ 34%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/td/e2e/EncryptedStorage.cpp.o
-[ 34%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/td/e2e/Keys.cpp.o
-[ 34%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/td/e2e/MessageEncryption.cpp.o
-[ 35%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/td/e2e/Mnemonic.cpp.o
-[ 35%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/td/e2e/QRHandshake.cpp.o
-[ 35%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/td/e2e/Trie.cpp.o
-[ 35%] Building CXX object lib/tgchat/ext/td/tde2e/CMakeFiles/tde2e.dir/__/td/generate/auto/td/telegram/e2e_api.cpp.o
-[ 35%] Linking CXX static library ../../../../libtde2e.a
-[ 35%] Built target tde2e
-make: *** [Makefile:136: all] Error 2</pre>
+- llama-swap
