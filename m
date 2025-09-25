@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.evaluate: 0.4.5 -> 0.4.6
-Date: Thu, 25 Sep 2025 17:18:45 +0000
-Message-ID: <446101.patch.4f30a6134746@nixpkgs.nixlore.dev>
-In-Reply-To: <446101@nixpkgs.nixlore.dev>
-References: <446101@nixpkgs.nixlore.dev>
+Subject: Re: incus: missing incus-agent.exe
+Date: Thu, 25 Sep 2025 17:20:56 +0000
+Message-ID: <446091.c3335159599@nixpkgs.nixlore.dev>
+In-Reply-To: <446091@nixpkgs.nixlore.dev>
+References: <446091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446101/commits/4f30a613474604b6afca3afaa82411b46032960a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446091#issuecomment-3335159599
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/evaluate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/evaluate/default.nix b/pkgs/development/python-modules/evaluate/default.nix
-index 9a6337915fc3..c57d7449f9f7 100644
---- a/pkgs/development/python-modules/evaluate/default.nix
-+++ b/pkgs/development/python-modules/evaluate/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "evaluate";
--  version = "0.4.5";
-+  version = "0.4.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "evaluate";
-     tag = "v${version}";
--    hash = "sha256-YcKlGun9zZdr8l2Oz49J8OYV9/VUHyyGyaJk/7PGS0o=";
-+    hash = "sha256-wK50bPJSwCNFJO0l6+15+GrbaFQNfAr/djn9JTOlwpw=";
-   };
- 
-   build-system = [ setuptools ];
+Based on [this line](https://github.com/NixOS/nixpkgs/blob/e643668fd71b949c53f8626614b21ff71a07379d/pkgs/by-name/in/incus/generic.nix#L118) and [this line](https://github.com/lxc/incus/blob/1e88aa51e27d222bf1a61649c3684624530978c8/Makefile#L49), I think simply replacing `make incus-agent` with the build command from the action you provided should be reasonable. My only concern is whether this might introduce compatibility issues or if I may have overlooked some details in the `incus` build process. That said, I’m willing to give it a try and run some tests.
