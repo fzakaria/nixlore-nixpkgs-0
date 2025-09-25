@@ -1,32 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "onnimonni" <onnimonni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
-Date: Thu, 25 Sep 2025 04:52:35 +0000
-Message-ID: <444428.c3332138653@nixpkgs.nixlore.dev>
-In-Reply-To: <444428@nixpkgs.nixlore.dev>
-References: <444428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
+Date: Thu, 25 Sep 2025 07:43:20 +0000
+Message-ID: <444225.c3332624434@nixpkgs.nixlore.dev>
+In-Reply-To: <444225@nixpkgs.nixlore.dev>
+References: <444225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#issuecomment-3332138653
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#issuecomment-3332624434
+X-GitHub-Login: onnimonni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hey @cameronraysmith I did merge the changes recommended by @sikmir above and added him as co-author for the commit.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+We can definitely continue in the draft PR you opened instead of using this one.
 
-Command: `nixpkgs-review pr 444428`
+I'm not sure if I understood everything you mentioned in the comment above:
 
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/17996611631
+Should I still merge the changes from your PR to here?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- linuxPackages_latest.bcachefs.passthru.tests.bcachefsEncrypted
-- linuxPackages_latest.bcachefs.passthru.tests.bcachefsMulti
-- linuxPackages_latest.bcachefs.passthru.tests.bcachefsSimple
-- linuxPackages_latest.bcachefs.passthru.tests.smoke-test
-- linuxPackages_latest.bcachefs.passthru.tests.version
+Also: Can I somehow give you edit access to this PR?
