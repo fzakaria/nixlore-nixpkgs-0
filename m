@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.typing-booster-unwrapped: 2.27.74 -> 2.28.1
-Date: Thu, 25 Sep 2025 07:41:47 +0000
-Message-ID: <445969.patch.bb74cb9d6d07@nixpkgs.nixlore.dev>
-In-Reply-To: <445969@nixpkgs.nixlore.dev>
-References: <445969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-notification-http: init at 1.7.0
+Date: Thu, 25 Sep 2025 07:45:08 +0000
+Message-ID: <445639.rc2378078960@nixpkgs.nixlore.dev>
+In-Reply-To: <445639.patch.4ec337ab0204@nixpkgs.nixlore.dev>
+References: <445639@nixpkgs.nixlore.dev> <445639.patch.4ec337ab0204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445969/commits/bb74cb9d6d077e9cb7d47dc39ea209708d73b515
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445639#discussion_r2378078960
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../inputmethods/ibus-engines/ibus-typing-booster/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cr/crowdsec-notification-http/package.nix b/pkgs/by-name/cr/crowdsec-notification-http/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    repo = "crowdsec";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-/NTlj0kYCOMxShfoKdmouJTiookDjccUj5HFHLPn5HI=";
+> +  };
+> +
+> +  vendorHash = "sha256-7587ezh/9C69UzzQGq3DVGBzNEvTzho/zhRlG6g6tkk=";
+> +
+> +  buildPhase = ''
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix
-index 1302ad7b7476..85ef39776850 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix
-@@ -25,13 +25,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "ibus-typing-booster";
--  version = "2.27.74";
-+  version = "2.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "mike-fabian";
-     repo = "ibus-typing-booster";
-     rev = version;
--    hash = "sha256-yAa/U1pL7KnJAuxaQkzbtOvdVhIgQiYCMlPnjHmoFEM=";
-+    hash = "sha256-2gt3cEn+THr2hYv6XpEBcetMZmiBQlMEa9X64UglaQo=";
-   };
- 
-   nativeBuildInputs = [
+add pre/postBuild
