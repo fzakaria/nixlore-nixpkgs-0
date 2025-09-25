@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junicode: 2.218 -> 2.220
-Date: Thu, 25 Sep 2025 08:25:59 +0000
-Message-ID: <445866.r3266437501@nixpkgs.nixlore.dev>
-In-Reply-To: <445866@nixpkgs.nixlore.dev>
-References: <445866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {pg-dump-anon,postgresql.pkgs.anonymizer}: 1.3.2 -> 2.4.1
+Date: Thu, 25 Sep 2025 08:26:33 +0000
+Message-ID: <445784.r3266439747@nixpkgs.nixlore.dev>
+In-Reply-To: <445784@nixpkgs.nixlore.dev>
+References: <445784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445866#pullrequestreview-3266437501
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445784#pullrequestreview-3266439747
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Thank you very much for the work.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
