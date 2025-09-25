@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.752 -> 0.0.756
-Date: Thu, 25 Sep 2025 05:23:00 +0000
-Message-ID: <443110.c3332193742@nixpkgs.nixlore.dev>
-In-Reply-To: <443110@nixpkgs.nixlore.dev>
-References: <443110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] nixos/lomiri: Exclude Morph Browser by default
+Date: Thu, 25 Sep 2025 09:00:05 +0000
+Message-ID: <443158.c3332981753@nixpkgs.nixlore.dev>
+In-Reply-To: <443158@nixpkgs.nixlore.dev>
+References: <443158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443110#issuecomment-3332193742
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443158#issuecomment-3332981753
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #445948
+I guess let's send this - Qt6 Morph Browser is still abit away, and vulnerabilities are exploitable…
