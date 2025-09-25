@@ -1,60 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyvesync: 2.1.18 -> 3.0.0
-Date: Thu, 25 Sep 2025 18:11:49 +0000
-Message-ID: <446096.c3335314092@nixpkgs.nixlore.dev>
-In-Reply-To: <446096@nixpkgs.nixlore.dev>
-References: <446096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 2048-c: init at 1.0.3
+Date: Thu, 25 Sep 2025 18:13:35 +0000
+Message-ID: <446111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446096#issuecomment-3335314092
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446111
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Packaging for https://github.com/mevdschee/2048.c
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I enjoy simple linux games and I also wanted to get better at packaging software. With Repology I figured out this package is popular among other distros but is missing in nixpkgs.
 
-Command: `nixpkgs-review pr 446096`
-Commit: `cd2f84efa86e646ffb496b275554dda0152cc0dd`
+https://github.com/user-attachments/assets/b3dc3144-4acf-4d01-a42e-3cdb63a8ad74
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- home-assistant-component-tests.vesync
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pyvesync
-- python312Packages.pyvesync.dist
-- python313Packages.pyvesync
-- python313Packages.pyvesync.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-home-assistant-component-tests.vesync
-<pre>Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-@nix { "action": "setPhase", "phase": "installCheckPhase" }
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-@nix { "action": "setPhase", "phase": "pythonCatchConflictsPhase" }
-Running phase: pythonRemoveBinBytecodePhase
-@nix { "action": "setPhase", "phase": "pythonRemoveBinBytecodePhase" }
-Running phase: pythonImportsCheckPhase
-@nix { "action": "setPhase", "phase": "pythonImportsCheckPhase" }
-Executing pythonImportsCheckPhase
-Running phase: pytestCheckPhase
-@nix { "action": "setPhase", "phase": "pytestCheckPhase" }
-Executing pytestCheckPhase
-pytest flags: -m pytest tests/components/vesync --ignore-glob=tests/hassfest --ignore-glob=tests/pylint --ignore-glob=tests/test_circular_imports.py --ignore-glob=tests/components --deselect=tests/test_config.py::test_merge --deselect=tests/util/test_package.py::test_check_package_fragment --deselect=tests/test_bootstrap.py::test_setup_hass_takes_longer_than_log_slow_startup --deselect=tests/test_test_fixtures.py::test_evict_faked_translations --deselect=tests/helpers/test_backup.py::test_async_get_manager --deselect=tests/scripts/test_check_config.py::test_config_platform_valid --deselect=tests/test_data_entry_flow.py::test_section_in_serializer --deselect=tests/test_config_entries.py::test_async_update_entry_unique_id_collision --dist=loadfile --showlocals
-ImportError while loading conftest '/build/source/tests/components/vesync/conftest.py'.
-tests/components/vesync/conftest.py:9: in <module>
-    from pyvesync.vesyncbulb import VeSyncBulb
-E   ModuleNotFoundError: No module named 'pyvesync.vesyncbulb'</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/446111
+base-commit: 5afaa3672f4edfdb415e3b0df6d906591c67911a
