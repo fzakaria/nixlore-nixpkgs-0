@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubase: init at 0-unstable-2024-03-07
-Date: Thu, 25 Sep 2025 10:17:08 +0000
-Message-ID: <445994.rc2378561437@nixpkgs.nixlore.dev>
-In-Reply-To: <445994.patch.81dde829f603@nixpkgs.nixlore.dev>
-References: <445994@nixpkgs.nixlore.dev> <445994.patch.81dde829f603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tun2proxy: 0.7.15 -> 0.7.16
+Date: Thu, 25 Sep 2025 10:19:19 +0000
+Message-ID: <445982.merged.1758795559@nixpkgs.nixlore.dev>
+In-Reply-To: <445982@nixpkgs.nixlore.dev>
+References: <445982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445994#discussion_r2378561437
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445982
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ub/ubase/package.nix b/pkgs/by-name/ub/ubase/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  };
-> +
-> +  strictDeps = true;
-> +  enableParallelBuilding = true;
-> +
-> +  buildInputs = [ libxcrypt ];
-> +
-> +  makeFlags = [ "PREFIX=$(out)" ];
-
-```suggestion
-    makeFlags = [ "PREFIX=${placeholder "out"}" ];
-```
+Merged into master as 459c804e7a90337317ecf6b87ae9ce780eef813a.
