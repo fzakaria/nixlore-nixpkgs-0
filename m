@@ -1,33 +1,62 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "iljod" <iljod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: add missing `itsdangerous` dependency
-Date: Thu, 25 Sep 2025 11:39:46 +0000
-Message-ID: <446013.patch.9da386d53c42@nixpkgs.nixlore.dev>
-In-Reply-To: <446013@nixpkgs.nixlore.dev>
-References: <446013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vagrant: 2.4.8 -> 2.4.9
+Date: Thu, 25 Sep 2025 11:40:17 +0000
+Message-ID: <446014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446013/commits/9da386d53c42c622a1bd836205e5bf4ab9d8ba9d
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446014
+X-GitHub-Login: iljod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Context:
- - https://github.com/open-webui/open-webui/discussions/17572
- - https://github.com/NixOS/nixpkgs/issues/445959
----
- pkgs/by-name/op/open-webui/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Minimal changes to upgrade to vagrant 2.4.9 as 2.4.8 has compatibility issues with VirtualBox 7.2.x
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 903aeba2c55b..c39ee38a5062 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -127,6 +127,7 @@ python3Packages.buildPythonApplication rec {
-       googleapis-common-protos
-       httpx
-       iso-639
-+      itsdangerous
-       langchain
-       langchain-community
-       langdetect
+Resolves https://github.com/NixOS/nixpkgs/issues/443778
+
+## Things done
+
+Updated gemset.nix with the new dependencies 
+Updated the package.nix version and package hash
+
+
+### Tests
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446014
+base-commit: f4ac3ac7e49e3a2096855a56943111441541c16c
