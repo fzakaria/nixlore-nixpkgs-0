@@ -1,61 +1,30 @@
-From: "ghpzin" <ghpzin@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] unifdef: cleanup
-Date: Thu, 25 Sep 2025 10:19:53 +0000
-Message-ID: <445998.patch.ff9b3771b3d2@nixpkgs.nixlore.dev>
-In-Reply-To: <445998@nixpkgs.nixlore.dev>
-References: <445998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irmago: init at 0.19.0
+Date: Thu, 25 Sep 2025 10:20:22 +0000
+Message-ID: <445965.rc2378568867@nixpkgs.nixlore.dev>
+In-Reply-To: <445965.patch.58a1559ccd17@nixpkgs.nixlore.dev>
+References: <445965@nixpkgs.nixlore.dev> <445965.patch.58a1559ccd17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445998/commits/ff9b3771b3d27596a3917e4a3d6654728707a24a
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445965#discussion_r2378568867
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- replace `rec` with `finalAttrs`
-- remove `with lib;` from `meta`
-- replace `sha256` with `hash`
-nix hash to-sri --type sha256 "00647bp3m9n01ck6ilw6r24fk4mivmimamvm4hxp5p6wxh10zkj3"
-sha256-Q84PAuzc3HI7JHVXVWPdsZLpiMiG02gmC8CmOu46xAA=
----
- pkgs/by-name/un/unifdef/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/ir/irmago/package.nix b/pkgs/by-name/ir/irmago/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    description = "IRMA implementation in Go";
+> +    homepage = "https://docs.yivi.app/irma-cli";
+> +    license = lib.licenses.asl20;
+> +    mainProgram = "irmago";
+> +    maintainers = with lib.maintainers; [
+> +      jorritvanderheide
+> +    ];
+> +    platforms = lib.platforms.linux;
 
-diff --git a/pkgs/by-name/un/unifdef/package.nix b/pkgs/by-name/un/unifdef/package.nix
-index 025fcc3bc356..ac4c84e882fe 100644
---- a/pkgs/by-name/un/unifdef/package.nix
-+++ b/pkgs/by-name/un/unifdef/package.nix
-@@ -4,13 +4,13 @@
-   fetchurl,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "unifdef";
-   version = "2.12";
- 
-   src = fetchurl {
--    url = "https://dotat.at/prog/unifdef/unifdef-${version}.tar.xz";
--    sha256 = "00647bp3m9n01ck6ilw6r24fk4mivmimamvm4hxp5p6wxh10zkj3";
-+    url = "https://dotat.at/prog/unifdef/unifdef-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Q84PAuzc3HI7JHVXVWPdsZLpiMiG02gmC8CmOu46xAA=";
-   };
- 
-   patches = [
-@@ -24,11 +24,11 @@ stdenv.mkDerivation rec {
-     "DESTDIR="
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://dotat.at/prog/unifdef/";
-     description = "Selectively remove C preprocessor conditionals";
--    license = licenses.bsd2;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ orivej ];
-+    license = lib.licenses.bsd2;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ orivej ];
-   };
--}
-+})
+the upstream builds the program not only for Linux, so you can delete this line
+```suggestion
+```
+(Go builder sets it to whatever platforms Golang is capable to build for)
