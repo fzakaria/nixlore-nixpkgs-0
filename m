@@ -1,78 +1,49 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "Lin Yinfeng" <lin.yinfeng@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] angrr: 0.1.1 -> 0.1.3
-Date: Thu, 25 Sep 2025 11:08:07 +0000
-Message-ID: <446006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] angrr: 0.1.1 -> 0.1.3
+Date: Thu, 25 Sep 2025 11:08:08 +0000
+Message-ID: <446006.patch.fe7138e8a89f@nixpkgs.nixlore.dev>
+In-Reply-To: <446006@nixpkgs.nixlore.dev>
+References: <446006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446006/commits/fe7138e8a89fc0dad3185f81fcac327a6e41302f
 X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In angrr `0.1.2` a new direnv integration feature has been introduced (<https://github.com/linyinfeng/angrr/tree/direnv?tab=readme-ov-file#direnv-integration>). `0.1.3` is a minor fix to direnv integration.
-
-This PR:
-1. Upgrade angrr to `0.1.3`.
-2. Add nixos options and configurations for angrr direnv integration.
-3. Add nixos tests for direnv integration.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package nixosTests.angrr --package angrr`
-Commit: `beb4ff86fd6252cc2b6c74f8d5a41c4e7acc66fb`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/an/angrr/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-  :white_check_mark: 1 test built:
-
-- nixosTests.angrr
-
-  :white_check_mark: 1 package built:
-
-- angrr
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446006
-base-commit: fafe4b8d9ffdee81b1fbeccff1ab6549eb3211dd
+diff --git a/pkgs/by-name/an/angrr/package.nix b/pkgs/by-name/an/angrr/package.nix
+index 5cc2aa6540b9..48e150b19463 100644
+--- a/pkgs/by-name/an/angrr/package.nix
++++ b/pkgs/by-name/an/angrr/package.nix
+@@ -11,19 +11,22 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "angrr";
+-  version = "0.1.1";
++  version = "0.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "linyinfeng";
+     repo = "angrr";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SL4UBDoD0pvpCKokQvKLAcS9cQJaFiA+IjswFARswdM=";
++    hash = "sha256-pBVbzrTy/IWIo6WlhM1qgowfxSU31awyHcRDHNArBMo=";
+   };
+ 
+-  cargoHash = "sha256-lo9JpsHkvyrEqFnIiGlU2o4rREeQeqWpe9WMwisvw+4=";
++  cargoHash = "sha256-DoQIJCs36ZmTxdsDCzquKAeOSIUBbo2V+DTx68FZiu4=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++  postInstall = ''
++    install -m400 -D ./direnv/angrr.sh $out/share/direnv/lib/angrr.sh
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd angrr \
+       --bash <($out/bin/angrr completion bash) \
+       --fish <($out/bin/angrr completion fish) \
