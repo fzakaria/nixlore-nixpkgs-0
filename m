@@ -1,40 +1,31 @@
 From: "Yash Garg" <me@yashgarg.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] immich: 1.142.1 -> 1.143.1
-Date: Thu, 25 Sep 2025 01:07:02 +0000
-Message-ID: <445919.patch.c6228881d536@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] immich-cli: 2.2.90 -> 2.2.92
+Date: Thu, 25 Sep 2025 01:07:03 +0000
+Message-ID: <445919.patch.69579c598aaf@nixpkgs.nixlore.dev>
 In-Reply-To: <445919@nixpkgs.nixlore.dev>
 References: <445919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445919/commits/c6228881d536075cca951d140e52288cd8044f22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445919/commits/69579c598aaf50ffc302f1111d46d4a8d1328af9
 X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/im/immich/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/im/immich-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index 6c53bddbd54d..6e8289c73112 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -34,7 +34,7 @@
- }:
- let
-   pnpm = pnpm_10;
--  version = "1.142.1";
-+  version = "1.143.1";
+diff --git a/pkgs/by-name/im/immich-cli/package.nix b/pkgs/by-name/im/immich-cli/package.nix
+index 4f38aec01161..d812dab74b90 100644
+--- a/pkgs/by-name/im/immich-cli/package.nix
++++ b/pkgs/by-name/im/immich-cli/package.nix
+@@ -12,7 +12,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "immich-cli";
+-  version = "2.2.90";
++  version = "2.2.92";
+   inherit (immich) src pnpmDeps;
  
-   esbuild' = buildPackages.esbuild.override {
-     buildGoModule =
-@@ -47,7 +47,7 @@ let
-             owner = "evanw";
-             repo = "esbuild";
-             tag = "v${version}";
--            hash = "sha256-jemGZkWmN1x2+ZzJ5cLp3MoXO0oDKjtZTmZS9Be/TDw=";
-+            hash = "sha256-lP/IrKV2B1Gq43jqVa1hIpx4HOJoiYBDUOvyTJB0t7k=";
-           };
-           vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
-         }
+   postPatch = ''
