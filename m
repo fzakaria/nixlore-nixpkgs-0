@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Zen-browser
-Date: Thu, 25 Sep 2025 12:24:48 +0000
-Message-ID: <446017.c3333692687@nixpkgs.nixlore.dev>
-In-Reply-To: <446017@nixpkgs.nixlore.dev>
-References: <446017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel updates for 2025-09-25
+Date: Thu, 25 Sep 2025 12:25:16 +0000
+Message-ID: <446020.merged.1758803116@nixpkgs.nixlore.dev>
+In-Reply-To: <446020@nixpkgs.nixlore.dev>
+References: <446020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446017#issuecomment-3333692687
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446020
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok sure.
+Merged into master as 035651de27150c69dbaaa1942382e0fa9631a8f0.
