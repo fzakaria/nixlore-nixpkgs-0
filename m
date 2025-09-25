@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nchat: 5.9.15 -> 5.10.15
-Date: Thu, 25 Sep 2025 12:55:46 +0000
-Message-ID: <445525.closed.1758804946@nixpkgs.nixlore.dev>
-In-Reply-To: <445525@nixpkgs.nixlore.dev>
-References: <445525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: fix wrapper
+Date: Thu, 25 Sep 2025 13:35:10 +0000
+Message-ID: <445277.c3334101674@nixpkgs.nixlore.dev>
+In-Reply-To: <445277@nixpkgs.nixlore.dev>
+References: <445277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445525
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445277#issuecomment-3334101674
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@JohnRTitor @Synthetica9  would you review this?
