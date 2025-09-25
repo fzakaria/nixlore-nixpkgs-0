@@ -1,41 +1,31 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdncheck: 1.2.0 -> 1.2.2
-Date: Thu, 25 Sep 2025 16:33:14 +0000
-Message-ID: <446087.patch.5c04b68bf83b@nixpkgs.nixlore.dev>
-In-Reply-To: <446087@nixpkgs.nixlore.dev>
-References: <446087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: fix build with gcc15
+Date: Thu, 25 Sep 2025 16:41:27 +0000
+Message-ID: <446085.c3335030329@nixpkgs.nixlore.dev>
+In-Reply-To: <446085@nixpkgs.nixlore.dev>
+References: <446085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446087/commits/5c04b68bf83b7a039c1a77d1db7a7b4b89866153
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446085#issuecomment-3335030329
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/cdncheck/compare/v1.2.0...v1.2.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/projectdiscovery/cdncheck/releases/tag/v1.2.2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446085`
+Commit: `86f6c8c08cc8c5a5484ddcfc5011d2eab741b5a9`
+
 ---
- pkgs/by-name/cd/cdncheck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
-index c3e46fb0e8b6..588efb2944af 100644
---- a/pkgs/by-name/cd/cdncheck/package.nix
-+++ b/pkgs/by-name/cd/cdncheck/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "cdncheck";
--  version = "1.2.0";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "cdncheck";
-     tag = "v${version}";
--    hash = "sha256-2+o2CIR8zcoOxdg8Cp+E1U3mjrxQhLUGuMTep0bXnMo=";
-+    hash = "sha256-Nu0u/lTl6qpzvHq8gEOxBqzL6kyFt+ZaQitLEbgpAfk=";
-   };
- 
-   vendorHash = "sha256-21giZLgfNgDouU+T/8N28BEbJP2u44A3glZOwDBaiHY=";
+  :white_check_mark: 5 packages built:
+
+- mailman (mailmanPackages.mailman)
+- mailman-hyperkitty (mailmanPackages.mailman-hyperkitty)
+- mailman-hyperkitty.dist (mailmanPackages.mailman-hyperkitty.dist)
+- mailman.dist (mailmanPackages.mailman.dist)
+- postfix
