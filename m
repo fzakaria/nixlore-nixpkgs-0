@@ -1,25 +1,15 @@
-From: "iljod" <iljod@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vagrant: 2.4.8 -> 2.4.9
-Date: Thu, 25 Sep 2025 09:48:33 +0000
-Message-ID: <445249.rc2378478552@nixpkgs.nixlore.dev>
-In-Reply-To: <445249.rc2378113994@nixpkgs.nixlore.dev>
-References: <445249@nixpkgs.nixlore.dev> <445249.rc2378113994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zc-buildout: 3.3 -> 4.1.12
+Date: Thu, 25 Sep 2025 10:01:09 +0000
+Message-ID: <445093.merged.1758794469@nixpkgs.nixlore.dev>
+In-Reply-To: <445093@nixpkgs.nixlore.dev>
+References: <445093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445249#discussion_r2378478552
-X-GitHub-Login: iljod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445093
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vagrant/package.nix b/pkgs/by-name/va/vagrant/package.nix
-> @@ -16,9 +16,9 @@
->  let
->    # NOTE: bumping the version and updating the hash is insufficient;
->    # you must use bundix to generate a new gemset.nix in the Vagrant source.
-> -  version = "2.4.8";
-> +  version = "2.4.9";
->    url = "https://github.com/hashicorp/vagrant/archive/v${version}.tar.gz";
-
-valid, resolved!
-Working on squashing right now
+Merged into master as a9880100ef45c07147214cc3004407c8b83370ee.
