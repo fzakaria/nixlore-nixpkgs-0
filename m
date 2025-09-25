@@ -1,15 +1,15 @@
-From: "Shringe" <Shringe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sioyek: Couldn't load pipewire
-Date: Mon, 22 Sep 2025 14:29:26 +0000
-Message-ID: <432137.c3319407132@nixpkgs.nixlore.dev>
-In-Reply-To: <432137@nixpkgs.nixlore.dev>
-References: <432137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] level-zero: Fix NixOS GPU driver lookup
+Date: Thu, 25 Sep 2025 14:04:31 +0000
+Message-ID: <432446.c3334307244@nixpkgs.nixlore.dev>
+In-Reply-To: <432446@nixpkgs.nixlore.dev>
+References: <432446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432137#issuecomment-3319407132
-X-GitHub-Login: Shringe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432446#issuecomment-3334307244
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to this issue I can't screen share to nheko. I'm guessing screen sharing is broken for all qt apps until this is fixed.
+@izelnakri can you incoperate the review feedback?
