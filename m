@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commonsLang: 3.18.0 -> 3.19.0
-Date: Thu, 25 Sep 2025 01:17:41 +0000
-Message-ID: <445920.patch.73fd18de0fea@nixpkgs.nixlore.dev>
-In-Reply-To: <445920@nixpkgs.nixlore.dev>
-References: <445920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
+Date: Thu, 25 Sep 2025 01:18:14 +0000
+Message-ID: <445583.rc2377415448@nixpkgs.nixlore.dev>
+In-Reply-To: <445583.rc2377320312@nixpkgs.nixlore.dev>
+References: <445583@nixpkgs.nixlore.dev> <445583.rc2377320312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445920/commits/73fd18de0feac98286662f73e00a294cfdfd2467
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2377415448
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commonsLang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    echo "Building package: clipboard-history-wayland"
+> +    cargo build $flagsArray --package clipboard-history-wayland --no-default-features
+> +    echo "Building package: clipboard-history"
+> +    cargo build $flagsArray --package clipboard-history
+> +    echo "Building package: clipboard-history-tui"
+> +    cargo build $flagsArray --package clipboard-history-tui
+> +    echo "Building package: clipboard-history-egui"
+> +    cargo build $flagsArray --package clipboard-history-egui
 
-diff --git a/pkgs/by-name/co/commonsLang/package.nix b/pkgs/by-name/co/commonsLang/package.nix
-index baded0fb551b..86cd8a10029f 100644
---- a/pkgs/by-name/co/commonsLang/package.nix
-+++ b/pkgs/by-name/co/commonsLang/package.nix
-@@ -5,12 +5,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "3.18.0";
-+  version = "3.19.0";
-   pname = "commons-lang";
- 
-   src = fetchurl {
-     url = "mirror://apache/commons/lang/binaries/commons-lang3-${finalAttrs.version}-bin.tar.gz";
--    hash = "sha256-rdX5zWVkN1FdGcivRgWDIvm7wzdZGoEQJ/cG34TuWxQ=";
-+    hash = "sha256-BipGZH6z6s2GKPSdgU4UCjBhIM+o0cB9/QyXRJLIADo=";
-   };
- 
-   installPhase = ''
+@h7x4 Could you explain how I should do this a bit more, or point me at an example?
