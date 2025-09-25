@@ -1,53 +1,45 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/redmine: Set ProtectSystem to `strict`
-Date: Thu, 25 Sep 2025 12:24:22 +0000
-Message-ID: <446023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/redmine: Set up runtime directory by using RuntimeDirectory option
+Date: Thu, 25 Sep 2025 12:24:23 +0000
+Message-ID: <446023.patch.31f095fa1a25@nixpkgs.nixlore.dev>
+In-Reply-To: <446023@nixpkgs.nixlore.dev>
+References: <446023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446023/commits/31f095fa1a25c7f1ef27ebb95fdb15ae8288e847
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Instead of letting systemd tmpfiles set up the runtime directory, use
+the option `RuntimeDirectory` from the systemd service config since the
+configured path stays read-writable when ProtectSystem is set to
+`strict`. This is equal to adding the path to ReadWritePaths.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
+ nixos/modules/services/misc/redmine.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446023
-base-commit: 169adc0d68c13265e162d70a48620fbb57da54b3
+diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
+index 5771c766d285..6f0269d402bd 100644
+--- a/nixos/modules/services/misc/redmine.nix
++++ b/nixos/modules/services/misc/redmine.nix
+@@ -357,7 +357,6 @@ in
+       "d '${cfg.stateDir}/themes' 0750 ${cfg.user} ${cfg.group} - -"
+       "d '${cfg.stateDir}/tmp' 0750 ${cfg.user} ${cfg.group} - -"
+ 
+-      "d /run/redmine - - - - -"
+       "d /run/redmine/public - - - - -"
+       "L+ /run/redmine/config - - - - ${cfg.stateDir}/config"
+       "L+ /run/redmine/files - - - - ${cfg.stateDir}/files"
+@@ -456,6 +455,8 @@ in
+         TimeoutSec = "300";
+         WorkingDirectory = "${cfg.package}/share/redmine";
+         ExecStart = "${bundle} exec rails server -u webrick -e production -b ${toString cfg.address} -p ${toString cfg.port} -P '${cfg.stateDir}/redmine.pid'";
++        RuntimeDirectory = "redmine";
++        RuntimeDirectoryMode = "0750";
+         AmbientCapabilities = "";
+         CapabilityBoundingSet = "";
+         LockPersonality = true;
