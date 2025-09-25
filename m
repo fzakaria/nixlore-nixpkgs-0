@@ -1,42 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.baize: 0.22.2 -> 0.23.1
-Date: Thu, 25 Sep 2025 12:16:40 +0000
-Message-ID: <445851.c3333664334@nixpkgs.nixlore.dev>
-In-Reply-To: <445851@nixpkgs.nixlore.dev>
-References: <445851@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: Zen-browser
+Date: Thu, 25 Sep 2025 12:17:47 +0000
+Message-ID: <446017.c3333667988@nixpkgs.nixlore.dev>
+In-Reply-To: <446017@nixpkgs.nixlore.dev>
+References: <446017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445851#issuecomment-3333664334
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446017#issuecomment-3333667988
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Right. So the result will be _a single PR to Nixpkgs_, which means _the PR is the right place to track_.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445851`
-Commit: `aeb2277a0fc13cc99c0b0de4b9601619cbc1fbea`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.a2wsgi
-- python312Packages.a2wsgi.dist
-- python312Packages.baize
-- python312Packages.baize.dist
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-- python312Packages.connexion
-- python312Packages.connexion.dist
-- python313Packages.a2wsgi
-- python313Packages.a2wsgi.dist
-- python313Packages.baize
-- python313Packages.baize.dist
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
-- python313Packages.connexion
-- python313Packages.connexion.dist
+I am kinda confused, because I created an issue way before this in my repo. The pr is hard to track and can be hard for people to find actually things that matter.
