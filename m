@@ -1,47 +1,59 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "Panky-codes" <Panky-codes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.redmine: Drop 3rdparty plugins and themes
-Date: Thu, 25 Sep 2025 19:54:23 +0000
-Message-ID: <446137.patch.b93160990df0@nixpkgs.nixlore.dev>
-In-Reply-To: <446137@nixpkgs.nixlore.dev>
-References: <446137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] drgn: init at v0.0.32
+Date: Thu, 25 Sep 2025 19:54:30 +0000
+Message-ID: <446138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446137/commits/b93160990df0078a8d5f8b546c9ff6b1a81d8af7
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446138
+X-GitHub-Login: Panky-codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests are supposed to test Redmine and not if specific 3rdparty
-plugins and themes work. These can be tested too, but then they should
-be separated out and not be included in the main test. However, just
-remove them as these weren't updated since quite a while.
+## Summary
+drgn (pronounced “dragon”) is a debugger with an emphasis on programmability. drgn exposes the types and variables in a program for easy, expressive scripting in Python.
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
+It was created by meta to debug complicated kernel issues [1]. drgn depends on libkdumpfile for some functionalities, hence, this PR also adds libkdumpfile package before adding drgn.
+
+[1] https://www.youtube.com/watch?v=ukxH_55BiQE
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/redmine.nix | 12 ------------
- 1 file changed, 12 deletions(-)
 
-diff --git a/nixos/tests/redmine.nix b/nixos/tests/redmine.nix
-index 1a002abfbfff..dd1af128b386 100644
---- a/nixos/tests/redmine.nix
-+++ b/nixos/tests/redmine.nix
-@@ -19,18 +19,6 @@ let
-             enable = true;
-             package = pkgs.redmine;
-             database.type = type;
--            plugins = {
--              redmine_env_auth = pkgs.fetchurl {
--                url = "https://github.com/Intera/redmine_env_auth/archive/0.7.zip";
--                sha256 = "1xb8lyarc7mpi86yflnlgyllh9hfwb9z304f19dx409gqpia99sc";
--              };
--            };
--            themes = {
--              dkuk-redmine_alex_skin = pkgs.fetchurl {
--                url = "https://bitbucket.org/dkuk/redmine_alex_skin/get/1842ef675ef3.zip";
--                sha256 = "0hrin9lzyi50k4w2bd2b30vrf1i4fi1c0gyas5801wn8i7kpm9yl";
--              };
--            };
-           };
-         };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446138
+base-commit: 82e86cb610f51a3af608966dce80d2573feadd5b
