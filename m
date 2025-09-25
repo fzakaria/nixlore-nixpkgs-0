@@ -1,25 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: discourage style reviews not based on written rules
-Date: Thu, 25 Sep 2025 09:31:58 +0000
-Message-ID: <445898.rc2378431662@nixpkgs.nixlore.dev>
-In-Reply-To: <445898.rc2377858898@nixpkgs.nixlore.dev>
-References: <445898@nixpkgs.nixlore.dev> <445898.rc2377858898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vial: build from source
+Date: Thu, 25 Sep 2025 09:34:14 +0000
+Message-ID: <445989.c3333106920@nixpkgs.nixlore.dev>
+In-Reply-To: <445989@nixpkgs.nixlore.dev>
+References: <445989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445898#discussion_r2378431662
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445989#issuecomment-3333106920
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -661,6 +661,11 @@ If you have any problems with formatting, please ping the [formatting team](http
->    As an exception, an explicit conditional expression with null can be used when fixing a important bug without triggering a mass rebuild.
->    If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
->  
-> +- Any style choices not covered here should be left at the discretion of the authors of changes and _not_ commented in reviews.
-> +  This is to avoid churn as contributors with different styles undo each other's changes,
-> +  ensure that style rules are written down and consistent (and can thus be followed when authoring changes, reducing review cycles),
-> +  and to encourage reviews to focus on more impactful considerations.
-
-Made the lines into sub-bullets instead, since I positioned the line breaks with thought but that structure should ideally be reflected in the rendered document as well.
+shouldnt we just seperate this packages between `-bin` and source version? I dont know how big this package is
