@@ -1,17 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty: limit the amount of build cores
-Date: Thu, 25 Sep 2025 22:15:45 +0000
-Message-ID: <446056.c3336103275@nixpkgs.nixlore.dev>
-In-Reply-To: <446056@nixpkgs.nixlore.dev>
-References: <446056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lk-jwt-service: 0.2.3 -> 0.3.0
+Date: Thu, 25 Sep 2025 22:18:40 +0000
+Message-ID: <446177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446056#issuecomment-3336103275
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446177
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was the only that made it work for me: https://github.com/Mic92/nixpkgs/commit/3d4eec1f255db98bbca05a8b4b02924631d4da77
+Bot-based backport to `release-25.05`, triggered by a label in #429450.
 
-It seems that `-j` wasn't enough. I tested this on a 384 threads (2 socket) AMD EPYC and 192 threads ampere machine.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446177
+base-commit: 3ec9a89ffce04a327036ea0126c2df80351d4e6f
