@@ -1,36 +1,88 @@
 From: "Adam Thompson-Sharpe" <adamthompsonsharpe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add MysteryBlokHed
-Date: Thu, 25 Sep 2025 03:04:29 +0000
-Message-ID: <445933.patch.d9d6b3533ccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freetxl: init at 10.8b
+Date: Thu, 25 Sep 2025 03:04:30 +0000
+Message-ID: <445933.patch.aec2a0ea36f2@nixpkgs.nixlore.dev>
 In-Reply-To: <445933@nixpkgs.nixlore.dev>
 References: <445933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445933/commits/d9d6b3533ccc3477accb2218a74089830611fcc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445933/commits/aec2a0ea36f22777ccb4327d86329ad1d6c4dc18
 X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/fr/freetxl/package.nix | 63 +++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/fr/freetxl/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f72df1c17bcf..94eb921589d5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17747,6 +17747,13 @@
-     githubId = 9636071;
-     name = "Myrl Hex";
-   };
-+  MysteryBlokHed = {
-+    name = "Adam Thompson-Sharpe";
-+    email = "hi@adamts.me";
-+    github = "MysteryBlokHed";
-+    githubId = 13910387;
-+    keys = [ { fingerprint = "086E EF20 D54E D348 E5BA  6263 16E9 43E6 596F FB4E"; } ];
+diff --git a/pkgs/by-name/fr/freetxl/package.nix b/pkgs/by-name/fr/freetxl/package.nix
+new file mode 100644
+index 000000000000..ce888ca91476
+--- /dev/null
++++ b/pkgs/by-name/fr/freetxl/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++}:
++stdenv.mkDerivation {
++  pname = "freetxl";
++  version = "10.8b";
++
++  src = fetchurl {
++    url =
++      if stdenv.hostPlatform.isDarwin then
++        "https://txl.ca/download/378-txl10.8b.macosx64.tar.gz"
++      else
++        "https://txl.ca/download/319-txl10.8b.linux64.tar.gz";
++
++    sha256 =
++      if stdenv.hostPlatform.isDarwin then
++        "sha256-i1iUx65Le6JRLkn/Y2kD0u+4/gDBJxt36pdR1fE4zNs="
++      else
++        "sha256-xEPuxEuliMhn6DkSle13OjMP4ResM4RYjnmVoDpxHNk=";
 +  };
-   myypo = {
-     email = "nikirsmcgl@gmail.com";
-     github = "myypo";
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/{bin,lib,share/man}
++    cp ./bin/* $out/bin
++    cp ./lib/* $out/lib
++    cp -r ./man/* $out/share/man
++  '';
++
++  meta = {
++    description = "Rule-based language for structural analysis, source transformation, and programming language prototyping";
++    longDescription = ''
++      Txl is a unique programming language specifically designed to support computer software analysis and source transformation tasks. It is the evolving result of more than fifteen years of concentrated research on rule-based structural transformation as a paradigm for the rapid solution of complex computing problems.
++
++      The Txl programming language is a hybrid functional / rule-based language with unification, implied iteration and deep pattern match.
++
++      Each Txl program has two components:
++
++      - A Description of the Structures to be Transformed\
++        Specified as a directly interpreted BNF grammar, in context-free ambiguous form.
++
++      - A Set of Structural Transformation Rules\
++        Specified as pattern/replacement pairs, combined using functional programming.
++
++      Txl is unique in that it is has a pure functional superstructure that provides scoping, abstraction, parameterization and recursion, over Prolog-like structural rewriting rules providing pattern search, unification and implicit iteration.
++
++      The formal semantics and implementation of Txl are based on formal tree rewriting, but the trees are largely hidden from the user due to the by-example style of rule specification.
++    '';
++    homepage = "https://txl.ca/";
++    downloadPage = "https://txl.ca/txl-download.html";
++    license = lib.licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    mainProgram = "txl";
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++    ];
++    maintainers = with lib.maintainers; [ MysteryBlokHed ];
++  };
++}
