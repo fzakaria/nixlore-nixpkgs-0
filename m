@@ -1,15 +1,15 @@
-From: "dot-file" <dot-file@users.noreply.github.com>
+From: "fractal-l" <fractal-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ly: allow null in settings option
-Date: Thu, 25 Sep 2025 18:27:09 +0000
-Message-ID: <446062.closed.1758824829@nixpkgs.nixlore.dev>
-In-Reply-To: <446062@nixpkgs.nixlore.dev>
-References: <446062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: fix webkit render and crash
+Date: Thu, 25 Sep 2025 18:27:46 +0000
+Message-ID: <446114.c3335418732@nixpkgs.nixlore.dev>
+In-Reply-To: <446114@nixpkgs.nixlore.dev>
+References: <446114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446062
-X-GitHub-Login: dot-file
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446114#issuecomment-3335418732
+X-GitHub-Login: fractal-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+add other reviewers if needed
