@@ -1,38 +1,41 @@
-From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iina: 1.4.0 -> 1.4.1
-Date: Thu, 25 Sep 2025 17:01:07 +0000
-Message-ID: <446097.patch.146b5cfc87e0@nixpkgs.nixlore.dev>
-In-Reply-To: <446097@nixpkgs.nixlore.dev>
-References: <446097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250923 -> 1.0.2.20250925
+Date: Thu, 25 Sep 2025 17:01:28 +0000
+Message-ID: <446084.c3335097094@nixpkgs.nixlore.dev>
+In-Reply-To: <446084@nixpkgs.nixlore.dev>
+References: <446084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446097/commits/146b5cfc87e0786b168fa2349a9406c1d71b86f9
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446084#issuecomment-3335097094
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iina/iina/releases/tag/v1.4.1
-Diff: https://github.com/iina/iina/compare/v1.4.0...v1.4.1
----
- pkgs/by-name/ii/iina/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ii/iina/package.nix b/pkgs/by-name/ii/iina/package.nix
-index 5f52bc09b9fb..25c002a44172 100644
---- a/pkgs/by-name/ii/iina/package.nix
-+++ b/pkgs/by-name/ii/iina/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "iina";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchurl {
-     url = "https://github.com/iina/iina/releases/download/v${finalAttrs.version}/IINA.v${finalAttrs.version}.dmg";
--    hash = "sha256-S5gHyI1dQcqmNfCkCDI649gKMwVHZpisLaRyYTakgbg=";
-+    hash = "sha256-F3rUaeoSm+2VqCrFm1+1jQoGw1NC/KejfbohSogh+Eg=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446084`
+Commit: `16fe6c5584507a7c147d12b85444d44bb2a6381c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
