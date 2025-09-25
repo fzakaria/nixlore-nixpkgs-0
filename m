@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarkus: 3.26.3 -> 3.28.1
-Date: Thu, 25 Sep 2025 15:24:27 +0000
-Message-ID: <446061.patch.b894a50dc793@nixpkgs.nixlore.dev>
-In-Reply-To: <446061@nixpkgs.nixlore.dev>
-References: <446061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: limit the amount of build cores
+Date: Thu, 25 Sep 2025 15:25:52 +0000
+Message-ID: <446056.c3334718913@nixpkgs.nixlore.dev>
+In-Reply-To: <446056@nixpkgs.nixlore.dev>
+References: <446056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446061/commits/b894a50dc793fa11378a535207815cc77b52a649
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446056#issuecomment-3334718913
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quarkus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This is again because Zig's hook does not correctly (or even really try to...) [handle](https://github.com/NixOS/nixpkgs/blob/7e0bcb51b14269ba0963182c8666aa3cb645568e/pkgs/development/compilers/zig/setup-hook.sh#L14-L19) regular controls of build parallelism [like other hooks](https://github.com/NixOS/nixpkgs/blob/858310f86722b2dc0ed6b11819264e59046925ff/pkgs/by-name/ni/ninja/setup-hook.sh#L6-L15) 🫠
 
-diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
-index ace9be702345..6880637e3bf7 100644
---- a/pkgs/by-name/qu/quarkus/package.nix
-+++ b/pkgs/by-name/qu/quarkus/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quarkus-cli";
--  version = "3.26.3";
-+  version = "3.28.1";
- 
-   src = fetchurl {
-     url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
--    hash = "sha256-iFJJ1l1EloP3ChDaVF1ipJA54ia/THYl+0kMvfJn5a4=";
-+    hash = "sha256-cJpAm4OOYHtWctY9JVHNz9Nh/YCWv9TaA2fU5QYFOTQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I'm actually working on a PR to add that in
+
+> I'm honestly surprised that it even worked for other Zig-based software like TigerBeetle and Bun then... Maybe we were all just collectively really lucky that we never ran into any parallelism-based bugs yet
+
+I've tried building Bun and oddly enough, I don't think I've seen this problem on my Ampere hardware which is Arm. Last time I touched Bun, I had 64 cores. I have 128 cores and I remember updating zig and running a nixpkgs-review on it to build everything and Ghostty passing. It's possible this is only a problem on x86. I'm running some builds right now to verify this.
