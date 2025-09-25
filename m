@@ -1,19 +1,17 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holos: 0.104.3 -> 0.105.0
-Date: Thu, 25 Sep 2025 14:57:59 +0000
-Message-ID: <445968.r3268219526@nixpkgs.nixlore.dev>
-In-Reply-To: <445968@nixpkgs.nixlore.dev>
-References: <445968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pudb: 2025.1 -> 2025.1.1
+Date: Thu, 25 Sep 2025 15:01:01 +0000
+Message-ID: <446039.r3268233021@nixpkgs.nixlore.dev>
+In-Reply-To: <446039@nixpkgs.nixlore.dev>
+References: <446039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445968#pullrequestreview-3268219526
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446039#pullrequestreview-3268233021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: cameronraysmith <cameronraysmith@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
