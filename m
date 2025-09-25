@@ -1,39 +1,40 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] git-recent: remove `with lib;` from `meta`
-Date: Thu, 25 Sep 2025 19:41:18 +0000
-Message-ID: <446131.patch.f31e7282f880@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] git-recent: replace `makeWrapper` with `makeBinaryWrapper`
+Date: Thu, 25 Sep 2025 19:41:19 +0000
+Message-ID: <446131.patch.21e3d56b2736@nixpkgs.nixlore.dev>
 In-Reply-To: <446131@nixpkgs.nixlore.dev>
 References: <446131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446131/commits/f31e7282f880140d7db5a2f613b6739f5f7bdae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446131/commits/21e3d56b2736a2d0f6e21a2e1cebe2fff5e3da76
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-recent/default.nix             | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/version-management/git-recent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/git-recent/default.nix b/pkgs/applications/version-management/git-recent/default.nix
-index ca8e18ebd5d8..8c62e83a33b7 100644
+index 8c62e83a33b7..d5f8abea15e9 100644
 --- a/pkgs/applications/version-management/git-recent/default.nix
 +++ b/pkgs/applications/version-management/git-recent/default.nix
-@@ -37,12 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
-       }"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/paulirish/git-recent";
-     description = "See your latest local git branches, formatted real fancy";
--    license = licenses.mit;
--    platforms = platforms.all;
--    maintainers = [ maintainers.jlesquembre ];
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    maintainers = [ lib.maintainers.jlesquembre ];
-     mainProgram = "git-recent";
+@@ -4,7 +4,7 @@
+   git,
+   less,
+   fetchFromGitHub,
+-  makeWrapper,
++  makeBinaryWrapper,
+   # util-linuxMinimal is included because we need the column command
+   util-linux,
+ }:
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-b6AWLEXCOza+lIHlvyYs3M6yHGr2StYXzl7OsA9gv/k=";
    };
- })
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+   buildPhase = null;
+ 
