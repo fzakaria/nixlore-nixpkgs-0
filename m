@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vagrant: 2.4.8 -> 2.4.9
-Date: Thu, 25 Sep 2025 07:55:49 +0000
-Message-ID: <445249.rc2378113994@nixpkgs.nixlore.dev>
-In-Reply-To: <445249.patch.1f3fbb15ff08@nixpkgs.nixlore.dev>
-References: <445249@nixpkgs.nixlore.dev> <445249.patch.1f3fbb15ff08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: allow adding new ACME certificates without nginx restart
+Date: Thu, 25 Sep 2025 08:37:03 +0000
+Message-ID: <445544.rc2378256765@nixpkgs.nixlore.dev>
+In-Reply-To: <445544.rc2373678375@nixpkgs.nixlore.dev>
+References: <445544@nixpkgs.nixlore.dev> <445544.rc2373678375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445249#discussion_r2378113994
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445544#discussion_r2378256765
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vagrant/package.nix b/pkgs/by-name/va/vagrant/package.nix
-> @@ -16,9 +16,9 @@
->  let
->    # NOTE: bumping the version and updating the hash is insufficient;
->    # you must use bundix to generate a new gemset.nix in the Vagrant source.
-> -  version = "2.4.8";
-> +  version = "2.4.9";
->    url = "https://github.com/hashicorp/vagrant/archive/v${version}.tar.gz";
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -1491,164 +1491,194 @@ in
+> [...]
+> +    # of the nginx.service unit.
+> +    // lib.optionalAttrs cfg.enableReload (
+> +      lib.listToAttrs (
+> +        map (
+> +          name:
+> +          lib.nameValuePair name {
+> +            before = [ "nginx.service" ];
+> +            wantedBy = [ "nginx.service" ];
 
-Shouldn't this use fetchFromGitHub?
+Added it!
