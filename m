@@ -1,36 +1,55 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update HeitorAugustoLN
-Date: Thu, 25 Sep 2025 21:42:52 +0000
-Message-ID: <446166.patch.a6ad2357408e@nixpkgs.nixlore.dev>
-In-Reply-To: <446166@nixpkgs.nixlore.dev>
-References: <446166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 18.4.0 -> 18.4.1
+Date: Thu, 25 Sep 2025 21:44:08 +0000
+Message-ID: <446167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446166/commits/a6ad2357408e04c53773f45c32f278cf8c58e412
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446167
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c9991cad444590b1435aa6950b0668308a6dd52a)
----
- maintainers/maintainer-list.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+https://about.gitlab.com/releases/2025/09/25/patch-release-gitlab-18-4-1-released/
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b7a3eb462be1..cef025323156 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9769,10 +9769,11 @@
-     name = "Heisfer";
-   };
-   HeitorAugustoLN = {
--    email = "IAm.HeitorALN@proton.me";
-+    email = "nixpkgs.woven713@passmail.net";
-     github = "HeitorAugustoLN";
-     githubId = 44377258;
-     name = "Heitor Augusto";
-+    matrix = "@heitoraugusto:matrix.org";
-   };
-   hekazu = {
-     name = "Henri Peurasaari";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.[
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446167
+base-commit: e8831cfd008d18f040d4abac14e04f8a9e77047a
