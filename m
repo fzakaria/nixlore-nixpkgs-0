@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kivikakk" <kivikakk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.islpy: use isl_0_27; remove unused imath
-Date: Thu, 25 Sep 2025 12:15:33 +0000
-Message-ID: <445932.reopened.1758802533@nixpkgs.nixlore.dev>
-In-Reply-To: <445932@nixpkgs.nixlore.dev>
-References: <445932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 0.41.1 -> 0.42.0
+Date: Thu, 25 Sep 2025 12:15:34 +0000
+Message-ID: <446015.c3333660609@nixpkgs.nixlore.dev>
+In-Reply-To: <446015@nixpkgs.nixlore.dev>
+References: <446015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445932
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446015#issuecomment-3333660609
+X-GitHub-Login: kivikakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
