@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.bluemsx: 0-unstable-2025-04-15 -> 0-unstable-2025-09-19
-Date: Thu, 25 Sep 2025 16:06:16 +0000
-Message-ID: <445881.r3268510594@nixpkgs.nixlore.dev>
-In-Reply-To: <445881@nixpkgs.nixlore.dev>
-References: <445881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.buildDunePackage: support fixed point args with `lib.extendMkDerivation`
+Date: Thu, 25 Sep 2025 16:08:47 +0000
+Message-ID: <446007.merged.1758816527@nixpkgs.nixlore.dev>
+In-Reply-To: <446007@nixpkgs.nixlore.dev>
+References: <446007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445881#pullrequestreview-3268510594
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446007
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as 69d2b0d7ef5a8cc37684a8a6c81d9277edc9bd5a.
