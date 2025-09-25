@@ -1,17 +1,27 @@
-From: "augustomelo" <augustomelo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix(podman): add mandatory runtime dependencies
-Date: Thu, 25 Sep 2025 10:34:32 +0000
-Message-ID: <444116.c3333328634@nixpkgs.nixlore.dev>
-In-Reply-To: <444116@nixpkgs.nixlore.dev>
-References: <444116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
+Date: Thu, 25 Sep 2025 11:26:41 +0000
+Message-ID: <444470.rc2378769049@nixpkgs.nixlore.dev>
+In-Reply-To: <444470.patch.a91a232d1077@nixpkgs.nixlore.dev>
+References: <444470@nixpkgs.nixlore.dev> <444470.patch.a91a232d1077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444116#issuecomment-3333328634
-X-GitHub-Login: augustomelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#discussion_r2378769049
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok got it @SuperSandro2000 . If am saying something that doesn't make sense feel free to correct me, because I am a newbie on Nix.
+> diff --git a/pkgs/by-name/co/cocom-tool-set/package.nix b/pkgs/by-name/co/cocom-tool-set/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    bison
+> +  ];
+> +
+> +  hardeningDisable = [ "format" ];
+> +
+> +  meta = {
+> +    description = "Tool set oriented towards the creation of compilers";
+> +    homepage = "https://cocom.sourceforge.net/";
 
-From what I understand the package was broken because it was missing some mandatory [runtime dependencies](https://podman.io/docs/installation#building-from-source) (you can see that on the list it contains iptables and netavark). Podman as package should include all its mandatory dependencies, so it can run properly without requiring users to manually add them as `extraPackages`.
+When I open this I get "The development of COCOM and the programming language DINO has been moved to https://github.com/dino-lang/dino.".  The last commit in the new repo was six years ago.  This makes me a bit concerned about its future.  Is using something else on the horizon?
