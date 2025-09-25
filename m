@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: incus: missing incus-agent.exe
-Date: Thu, 25 Sep 2025 17:12:38 +0000
-Message-ID: <446091.c3335130267@nixpkgs.nixlore.dev>
-In-Reply-To: <446091@nixpkgs.nixlore.dev>
-References: <446091@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.86.5_=E2=86=92_1.88.3?=
+Date: Thu, 25 Sep 2025 17:13:57 +0000
+Message-ID: <446099.c3335133993@nixpkgs.nixlore.dev>
+In-Reply-To: <446099@nixpkgs.nixlore.dev>
+References: <446099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446091#issuecomment-3335130267
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446099#issuecomment-3335133993
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a Windows user, and while I can probably figure out how to build the agent I'd prefer someone who has a vested interest in doing so make the contribution. Would you be willing to have an attempt at this?
-
-https://github.com/zabbly/incus/blob/68a8b54cc7a0683930f890000978e51e691c1e7b/.github/workflows/builds.yml#L324-L332
+Yeah, it's [making its way through staging](https://github.com/NixOS/nixpkgs/pull/442245) for reasons explained in that PR. I'll toss the 1.88.3 update released today into `staging-next`.
