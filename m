@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunatask: 2.1.7 -> 2.1.10
-Date: Thu, 25 Sep 2025 11:31:22 +0000
-Message-ID: <446010.patch.136b2bd830d2@nixpkgs.nixlore.dev>
-In-Reply-To: <446010@nixpkgs.nixlore.dev>
-References: <446010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dash-ag-grid: init at 35.2.0, python3Packages.findus: init at 1.14.1
+Date: Thu, 25 Sep 2025 11:32:19 +0000
+Message-ID: <445979.rc2378782911@nixpkgs.nixlore.dev>
+In-Reply-To: <445979.rc2378678959@nixpkgs.nixlore.dev>
+References: <445979@nixpkgs.nixlore.dev> <445979.rc2378678959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446010/commits/136b2bd830d2b49e4a757874dcd2f33efb55e660
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445979#discussion_r2378782911
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6d6d870e0674120b757cab179fe40ca93fe36dc7)
----
- pkgs/by-name/lu/lunatask/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/dash-ag-grid/default.nix b/pkgs/development/python-modules/dash-ag-grid/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  ];
+> +
+> +  dependencies = [
+> +    dash
+> +  ];
+> +
+> +  # TODO not working
+> +  #pythonImportsCheck = [ "dash_ag_grid" ];
 
-diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
-index e538e2077e4e..c01739f59cca 100644
---- a/pkgs/by-name/lu/lunatask/package.nix
-+++ b/pkgs/by-name/lu/lunatask/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- let
--  version = "2.1.7";
-+  version = "2.1.10";
-   pname = "lunatask";
- 
-   src = fetchurl {
-     url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
--    hash = "sha256-Nj3CTy0qVSYMFyuUKmSkfwwqZVLh//Zqnh+tJVaVAIM=";
-+    hash = "sha256-8lnMg3mkdfXqimOdyujk/DE8CU6lzj9RDM8Nb2cEUms=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Will investigate this later, thanks for the feedback
