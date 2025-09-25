@@ -1,20 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] maintainers: update HeitorAugustoLN
-Date: Thu, 25 Sep 2025 21:42:51 +0000
-Message-ID: <446166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: limit the amount of build cores
+Date: Thu, 25 Sep 2025 21:42:52 +0000
+Message-ID: <446056.c3336036632@nixpkgs.nixlore.dev>
+In-Reply-To: <446056@nixpkgs.nixlore.dev>
+References: <446056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446166
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446056#issuecomment-3336036632
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #446162.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446166
-base-commit: 3ec9a89ffce04a327036ea0126c2df80351d4e6f
+You can consider applying for access to the [community builders](https://nix-community.org/community-builders/), which include an 80‐core AArch64 machine and a 24‐core x86‐64 machine.
