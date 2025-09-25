@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] azure-cli-extensions: add acrcssc, aksarc, alias, aosm, arcappliance, arcdata, attestation, cloud-service, connectedk8s, and more
-Date: Thu, 25 Sep 2025 10:15:38 +0000
-Message-ID: <443796.c3333261604@nixpkgs.nixlore.dev>
-In-Reply-To: <443796@nixpkgs.nixlore.dev>
-References: <443796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fermyon-spin: 3.0.0 -> 3.5.0
+Date: Thu, 25 Sep 2025 10:22:33 +0000
+Message-ID: <443625.c3333289147@nixpkgs.nixlore.dev>
+In-Reply-To: <443625@nixpkgs.nixlore.dev>
+References: <443625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443796#issuecomment-3333261604
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443625#issuecomment-3333289147
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, code looks good. The only thing I'm worried about is adding those extensions without a maintainer.
+I wonder what we should do to prevent more incomplete automated updates to appear.
+
+I guess we need an update script to update all hashes? Or we just disable automated updates?
