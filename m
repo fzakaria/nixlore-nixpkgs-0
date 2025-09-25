@@ -1,57 +1,57 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] theLoungePlugins: drop
-Date: Thu, 25 Sep 2025 19:14:40 +0000
-Message-ID: <446123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] theLoungePlugins: drop
+Date: Thu, 25 Sep 2025 19:14:41 +0000
+Message-ID: <446123.patch.b61a4df9d78d@nixpkgs.nixlore.dev>
+In-Reply-To: <446123@nixpkgs.nixlore.dev>
+References: <446123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446123/commits/b61a4df9d78d8c83452783914eac212c537bcf2e
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was just an attrset full of throws.
-
-Asked the maintainers of `thelounge` package for a review.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+was just an attrset full of throws
 ---
+ pkgs/top-level/aliases.nix      |  1 +
+ pkgs/top-level/all-packages.nix | 14 --------------
+ 2 files changed, 1 insertion(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446123
-base-commit: ae775c4ab697e5310799034c9114efdbb4174a3d
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1708110efbc2..b129a9f8d43a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2473,6 +2473,7 @@ mapAliases {
+   texinfo4 = throw "'texinfo4' has been removed in favor of the latest version"; # Added 2025-06-08
+   tezos-rust-libs = ligo; # Added 2025-06-03
+   tfplugindocs = terraform-plugin-docs; # Added 2023-11-01
++  theLoungePlugins = throw "'theLoungePlugins' has been removed due to only containing throws"; # Added 2025-09-25
+   thiefmd = throw "'thiefmd' has been removed due to lack of maintenance upstream and incompatible with newer Pandoc. Please use 'apostrophe' or 'folio' instead"; # Added 2025-02-20
+   thefuck = throw "'thefuck' has been removed due to lack of maintenance upstream and incompatible with python 3.12+. Consider using 'pay-respects' instead"; # Added 2025-05-30
+   invalidateFetcherByDrvHash = testers.invalidateFetcherByDrvHash; # Added 2022-05-05
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 43851adceefb..d977dd65b5d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4235,20 +4235,6 @@ with pkgs;
+ 
+   texworks = qt6Packages.callPackage ../applications/editors/texworks { };
+ 
+-  theLoungePlugins =
+-    let
+-      pkgs = lib.filterAttrs (name: _: lib.hasPrefix "thelounge-" name) nodePackages;
+-      getPackagesWithPrefix =
+-        prefix:
+-        lib.mapAttrs' (
+-          name: pkg: lib.nameValuePair (lib.removePrefix ("thelounge-" + prefix + "-") name) pkg
+-        ) (lib.filterAttrs (name: _: lib.hasPrefix ("thelounge-" + prefix + "-") name) pkgs);
+-    in
+-    lib.recurseIntoAttrs {
+-      plugins = lib.recurseIntoAttrs (getPackagesWithPrefix "plugin");
+-      themes = lib.recurseIntoAttrs (getPackagesWithPrefix "theme");
+-    };
+-
+   thinkpad-scripts = python3.pkgs.callPackage ../tools/misc/thinkpad-scripts { };
+ 
+   tiled = libsForQt5.callPackage ../applications/editors/tiled { };
