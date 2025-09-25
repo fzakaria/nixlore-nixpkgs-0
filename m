@@ -1,47 +1,20 @@
-From: "Kaeeraa" <kaeeraa@nebula-nook.ru>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: fix webkit render and crash
-Date: Thu, 25 Sep 2025 18:24:13 +0000
-Message-ID: <446114.patch.272e6584df51@nixpkgs.nixlore.dev>
-In-Reply-To: <446114@nixpkgs.nixlore.dev>
-References: <446114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] crates-lsp: init at 0.4.2
+Date: Thu, 25 Sep 2025 18:24:16 +0000
+Message-ID: <446115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446114/commits/272e6584df5175549d9f9dae884d14cbd7a525f7
-X-GitHub-Login: fractal-l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit wraps binary with `WEBKIT_DISABLE_DMABUF_RENDERER=1` environment variable
----
- .../instant-messengers/telegram/telegram-desktop/default.nix   | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #442055.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 96b84b979a89..30e9ce7232e3 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -14,6 +14,7 @@
-   libjxl,
-   wrapGAppsHook3,
-   wrapQtAppsHook,
-+  makeBinaryWrapper,
-   glib-networking,
-   webkitgtk_4_1,
-   withWebkit ? true,
-@@ -29,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals withWebkit [
-     wrapGAppsHook3
-+    makeBinaryWrapper
-   ];
- 
-   buildInputs = [
-@@ -75,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-       wrapQtApp "$out/Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS/${finalAttrs.meta.mainProgram}"
-     ''
-     + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      wrapProgram $out/bin/AyuGram --set WEBKIT_DISABLE_DMABUF_RENDERER enable
-       substituteInPlace $out/share/dbus-1/services/* \
-         --replace-fail "$unwrapped" "$out"
-     '';
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446115
+base-commit: 08c2ce1f777d8792ccc56f473869f106694fdb80
