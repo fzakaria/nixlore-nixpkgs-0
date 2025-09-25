@@ -1,17 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] immich: 1.140.1 -> 1.142.0
-Date: Thu, 25 Sep 2025 10:38:15 +0000
-Message-ID: <445660.c3333340655@nixpkgs.nixlore.dev>
-In-Reply-To: <445660@nixpkgs.nixlore.dev>
-References: <445660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubase: init at 0-unstable-2024-03-07
+Date: Thu, 25 Sep 2025 10:39:07 +0000
+Message-ID: <445994.rc2378624893@nixpkgs.nixlore.dev>
+In-Reply-To: <445994.rc2378561437@nixpkgs.nixlore.dev>
+References: <445994@nixpkgs.nixlore.dev> <445994.rc2378561437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445660#issuecomment-3333340655
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445994#discussion_r2378624893
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is it failing on the backup?
+> diff --git a/pkgs/by-name/ub/ubase/package.nix b/pkgs/by-name/ub/ubase/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  };
+> +
+> +  strictDeps = true;
+> +  enableParallelBuilding = true;
+> +
+> +  buildInputs = [ libxcrypt ];
+> +
+> +  makeFlags = [ "PREFIX=$(out)" ];
 
-No, Postgres is failing to start. See https://logs.ofborg.org/?key=nixos/nixpkgs.445660&attempt_id=24e0bc4c-144b-4823-ad95-12eb8dedb95b.
+The reason why I did not use placeholder is
+https://discourse.nixos.org/t/what-is-the-difference-between-placeholder-out-and-out/4862/2
+
+> $out should always be preferred when possible
+
+So now idk.
+
+EDIT: Wait, I just realized here out is a command, not a variable.
