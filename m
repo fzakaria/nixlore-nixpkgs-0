@@ -1,31 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gdb-pt-dump: 0-unstable-2024-04-01 -> test_binary_images_v1
-Date: Thu, 25 Sep 2025 11:07:58 +0000
-Message-ID: <446005.patch.ae475e63e65c@nixpkgs.nixlore.dev>
-In-Reply-To: <446005@nixpkgs.nixlore.dev>
-References: <446005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] angrr: 0.1.1 -> 0.1.3
+Date: Thu, 25 Sep 2025 11:08:07 +0000
+Message-ID: <446006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446005/commits/ae475e63e65ca8d012b14dff53cdac3e71796e54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446006
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gdb-pt-dump/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+In angrr `0.1.2` a new direnv integration feature has been introduced (<https://github.com/linyinfeng/angrr/tree/direnv?tab=readme-ov-file#direnv-integration>). `0.1.3` is a minor fix to direnv integration.
 
-diff --git a/pkgs/development/python-modules/gdb-pt-dump/default.nix b/pkgs/development/python-modules/gdb-pt-dump/default.nix
-index 26bcc50a1c9f..04a6a4bf60f6 100644
---- a/pkgs/development/python-modules/gdb-pt-dump/default.nix
-+++ b/pkgs/development/python-modules/gdb-pt-dump/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage {
-   pname = "gdb-pt-dump";
--  version = "0-unstable-2024-04-01";
-+  version = "test_binary_images_v1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+This PR:
+1. Upgrade angrr to `0.1.3`.
+2. Add nixos options and configurations for angrr direnv integration.
+3. Add nixos tests for direnv integration.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package nixosTests.angrr --package angrr`
+Commit: `beb4ff86fd6252cc2b6c74f8d5a41c4e7acc66fb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.angrr
+
+  :white_check_mark: 1 package built:
+
+- angrr
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446006
+base-commit: fafe4b8d9ffdee81b1fbeccff1ab6549eb3211dd
