@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pbs-installer: 2025.09.02 -> 2025.09.18
-Date: Thu, 25 Sep 2025 20:03:05 +0000
-Message-ID: <446142.patch.7b330e6ac776@nixpkgs.nixlore.dev>
-In-Reply-To: <446142@nixpkgs.nixlore.dev>
-References: <446142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud30: 30.0.15 -> 30.0.16
+Date: Thu, 25 Sep 2025 20:04:06 +0000
+Message-ID: <446065.rc2380205706@nixpkgs.nixlore.dev>
+In-Reply-To: <446065.rc2380167503@nixpkgs.nixlore.dev>
+References: <446065@nixpkgs.nixlore.dev> <446065.rc2380167503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446142/commits/7b330e6ac776bb0aa0204f465b549193e26af92a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446065#discussion_r2380205706
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pbs-installer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+> @@ -59,9 +59,10 @@ let
+> [...]
+>  {
+>    nextcloud30 = generic {
+> -    version = "30.0.15";
+> -    hash = "sha256-8zVS0xhel60aX+V6Sf4rVaNh3I5Pkl+xK1kgR9Hw5qU=";
+> +    version = "30.0.16";
+> +    hash = "sha256-YjbUrna8REq7U0lLN4AxWheqxUrxtC4+/gzGvRnf8zA=";
+>      packages = nextcloud30Packages;
+> +    eol = true;
 
-diff --git a/pkgs/development/python-modules/pbs-installer/default.nix b/pkgs/development/python-modules/pbs-installer/default.nix
-index 95111031cd9e..d8eadc452538 100644
---- a/pkgs/development/python-modules/pbs-installer/default.nix
-+++ b/pkgs/development/python-modules/pbs-installer/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pbs-installer";
--  version = "2025.09.02";
-+  version = "2025.09.18";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "frostming";
-     repo = "pbs-installer";
-     tag = version;
--    hash = "sha256-a7YDDyS0Y/xFo025RQ6+LvzbpTR+59HA6BrxFQQkDQ4=";
-+    hash = "sha256-bkqQa7wqNBkeDVTG4HIj8im4wljrPTG3IS2c20m+rzg=";
-   };
- 
-   build-system = [ pdm-backend ];
+Well there will be no further releases for 30, so while this version is currently safe, anyone using it should upgrade. I don't see a benefit in delaying this, as it's literally the same version in the next batch and it will be just as much EOL then as now.
+Thinking about this, it seems even better to mark it EOL early, so people are aware that they should upgrade. When done later, this version might already have some unpatched vulnerabilities. So it makes everyone upgrade earlier to a safe or at least upgradable version.
