@@ -1,52 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.13.0 -> 4.13.1
-Date: Thu, 25 Sep 2025 00:01:30 +0000
-Message-ID: <445904.c3331106764@nixpkgs.nixlore.dev>
-In-Reply-To: <445904@nixpkgs.nixlore.dev>
-References: <445904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.locust-cloud: 1.26.3 -> 1.27.0
+Date: Thu, 25 Sep 2025 00:03:03 +0000
+Message-ID: <445789.r3265058462@nixpkgs.nixlore.dev>
+In-Reply-To: <445789@nixpkgs.nixlore.dev>
+References: <445789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445904#issuecomment-3331106764
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445789#pullrequestreview-3265058462
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+##### Reviewed points
 
-Command: `nixpkgs-review pr 445904 --package python3Packages.testcontainers`
-Commit: `2444a0279a4add0543ec8ebb02beead951510013`
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on `x86_64-linux`
+- [x] all depending packages build
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.testcontainers
-- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.testcontainers
-- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.testcontainers
-- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.testcontainers
-- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
+Reviewed-by: magicquark <magicquark@users.noreply.github.com>
