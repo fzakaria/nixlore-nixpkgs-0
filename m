@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hal-hardware-analyzer: 4.4.1 -> 4.5.0
-Date: Thu, 25 Sep 2025 22:47:33 +0000
-Message-ID: <445765.c3336161317@nixpkgs.nixlore.dev>
-In-Reply-To: <445765@nixpkgs.nixlore.dev>
-References: <445765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-09-11 -> 0.4.0-unstable-2025-09-22
+Date: Thu, 25 Sep 2025 23:18:19 +0000
+Message-ID: <445931.r3269699567@nixpkgs.nixlore.dev>
+In-Reply-To: <445931@nixpkgs.nixlore.dev>
+References: <445931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445765#issuecomment-3336161317
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445931#pullrequestreview-3269699567
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WFM on macos 12 x86_64 if the `verilator` fix from https://github.com/NixOS/nixpkgs/pull/441650#issuecomment-3336032856 is applied.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
