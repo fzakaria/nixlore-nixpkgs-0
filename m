@@ -1,17 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rewaita: 1.0.5 -> 1.0.8
-Date: Thu, 25 Sep 2025 15:24:43 +0000
-Message-ID: <446021.r3268327987@nixpkgs.nixlore.dev>
-In-Reply-To: <446021@nixpkgs.nixlore.dev>
-References: <446021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-mcp-server: 0.2.3 -> 0.3.0
+Date: Thu, 25 Sep 2025 15:29:33 +0000
+Message-ID: <445977.closed.1758814173@nixpkgs.nixlore.dev>
+In-Reply-To: <445977@nixpkgs.nixlore.dev>
+References: <445977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446021#pullrequestreview-3268327987
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445977
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+Closed without merging.
