@@ -1,15 +1,23 @@
-From: "u2x1" <u2x1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8852cu: init at `15788c8`
-Date: Thu, 25 Sep 2025 11:20:44 +0000
-Message-ID: <439899.closed.1758799244@nixpkgs.nixlore.dev>
-In-Reply-To: <439899@nixpkgs.nixlore.dev>
-References: <439899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] treewide: remove stringy licenses
+Date: Thu, 25 Sep 2025 12:03:56 +0000
+Message-ID: <439982.rc2378858105@nixpkgs.nixlore.dev>
+In-Reply-To: <439982.rc2362799925@nixpkgs.nixlore.dev>
+References: <439982@nixpkgs.nixlore.dev> <439982.rc2362799925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439899
-X-GitHub-Login: u2x1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439982#discussion_r2378858105
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/wo/wooting-udev-rules/package.nix b/pkgs/by-name/wo/wooting-udev-rules/package.nix
+> @@ -27,7 +27,7 @@ stdenv.mkDerivation {
+>      homepage = "https://help.wooting.io/article/147-configuring-device-access-for-wootility-under-linux-udev-rules";
+>      description = "udev rules that give NixOS permission to communicate with Wooting keyboards";
+>      platforms = platforms.linux;
+> -    license = "unknown";
+> +    license = lib.licenses.publicDomain;
+
+Update commit message and added comment
