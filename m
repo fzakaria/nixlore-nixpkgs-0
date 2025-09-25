@@ -1,59 +1,122 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mrxvt: drop
-Date: Thu, 25 Sep 2025 06:05:58 +0000
-Message-ID: <445953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mrxvt: drop
+Date: Thu, 25 Sep 2025 06:05:59 +0000
+Message-ID: <445953.patch.cfd5ccac7a41@nixpkgs.nixlore.dev>
+In-Reply-To: <445953@nixpkgs.nixlore.dev>
+References: <445953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445953/commits/cfd5ccac7a41cc1cd3c20cdb716a57805f76a5b2
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Unmaintained upstream since 2012 and marked insecure in nixpkgs since 2021.
-
 ---
+ nixos/tests/terminal-emulators.nix |  2 -
+ pkgs/by-name/mr/mrxvt/package.nix  | 69 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 3 files changed, 1 insertion(+), 71 deletions(-)
+ delete mode 100644 pkgs/by-name/mr/mrxvt/package.nix
 
-Will stop building with gcc15 update.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445953
-base-commit: 18dcbe9f90472f135df411aece95df457392ce92
+diff --git a/nixos/tests/terminal-emulators.nix b/nixos/tests/terminal-emulators.nix
+index fa8ab05fd5ea..145708c1f2f7 100644
+--- a/nixos/tests/terminal-emulators.nix
++++ b/nixos/tests/terminal-emulators.nix
+@@ -70,8 +70,6 @@ let
+ 
+     mlterm.pkg = p: p.mlterm;
+ 
+-    mrxvt.pkg = p: p.mrxvt;
+-
+     qterminal.pkg = p: p.lxqt.qterminal;
+     qterminal.kill = true;
+ 
+diff --git a/pkgs/by-name/mr/mrxvt/package.nix b/pkgs/by-name/mr/mrxvt/package.nix
+deleted file mode 100644
+index 39ee43c80f9c..000000000000
+--- a/pkgs/by-name/mr/mrxvt/package.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  libX11,
+-  libXft,
+-  libXi,
+-  xorgproto,
+-  libSM,
+-  libICE,
+-  freetype,
+-  pkg-config,
+-  which,
+-  nixosTests,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "mrxvt";
+-  version = "0.5.4";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/materm/mrxvt-${version}.tar.gz";
+-    sha256 = "1mqhmnlz32lvld9rc6c1hyz7gjw4anwf39yhbsjkikcgj1das0zl";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [
+-    libX11
+-    libXft
+-    libXi
+-    xorgproto
+-    libSM
+-    libICE
+-    freetype
+-    which
+-  ];
+-
+-  configureFlags = [
+-    "--with-x"
+-    "--enable-frills"
+-    "--enable-xft"
+-    "--enable-xim"
+-    # "--with-term=xterm"
+-    "--with-max-profiles=100"
+-    "--with-max-term=100"
+-    "--with-save-lines=10000"
+-  ];
+-
+-  preConfigure = ''
+-    NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${freetype.dev}/include/freetype2";
+-  '';
+-
+-  passthru.tests.test = nixosTests.terminal-emulators.mrxvt;
+-
+-  meta = with lib; {
+-    description = "Lightweight multitabbed feature-rich X11 terminal emulator";
+-    longDescription = "
+-      Multitabbed lightweight terminal emulator based on rxvt.
+-      Supports transparency, backgroundimages, freetype fonts, ...
+-    ";
+-    homepage = "https://sourceforge.net/projects/materm";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = [ ];
+-    knownVulnerabilities = [
+-      "Usage of ANSI escape sequences causes unexpected newline-termination, leading to unexpected command execution (https://www.openwall.com/lists/oss-security/2021/05/17/1)"
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9d490d8f84d4..18d20d5986ac 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1718,6 +1718,7 @@ mapAliases {
+   mpris-discord-rpc = throw "'mpris-discord-rpc' has been renamed to 'music-discord-rpc'."; # Added 2025-09-14
+   mq-cli = throw "'mq-cli' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   mrkd = throw "'mrkd' has been removed as it is unmaintained since 2021"; # Added 2024-12-21
++  mrxvt = throw "'mrxvt' has been removed due to lack of maintainence upstream"; # Added 2025-09-25
+   msp430NewlibCross = msp430Newlib; # Added 2024-09-06
+   mumps_par = lib.warnOnInstantiate "mumps_par has been renamed to mumps-mpi" mumps-mpi; # Added 2025-05-07
+   mupdf_1_17 = throw "'mupdf_1_17' has been removed due to being outdated and insecure. Consider using 'mupdf' instead."; # Added 2024-08-22
