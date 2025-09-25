@@ -1,19 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/homebox: update module
-Date: Wed, 24 Sep 2025 15:02:26 +0000
-Message-ID: <436651.r3263360447@nixpkgs.nixlore.dev>
+Date: Thu, 25 Sep 2025 08:17:51 +0000
+Message-ID: <436651.c3332766952@nixpkgs.nixlore.dev>
 In-Reply-To: <436651@nixpkgs.nixlore.dev>
 References: <436651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436651#pullrequestreview-3263360447
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436651#issuecomment-3332766952
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. The update however has already been merged. You should probably rebase your PR to the latest master and remove the update commit.
-
-Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>
+Ah yeah, I had forgotten about that; thanks! Done now
