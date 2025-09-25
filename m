@@ -1,56 +1,58 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "fe2-Nyxar" <153492661+fe2-Nyxar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Create package.nix for base24-schemes
-Date: Thu, 25 Sep 2025 04:25:28 +0000
-Message-ID: <445942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Create package.nix
+Date: Thu, 25 Sep 2025 04:25:29 +0000
+Message-ID: <445942.patch.db10d6c508f0@nixpkgs.nixlore.dev>
+In-Reply-To: <445942@nixpkgs.nixlore.dev>
+References: <445942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445942/commits/db10d6c508f0a5c22d3d7c9a536b66927aa5c8d8
 X-GitHub-Login: nyxar77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 base24 schemes
-
- All the color schemes for use in base24 packages
-homepage: https://github.com/tinted-theming/schemes
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ba/base24-schemes/package.nix | 32 ++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ba/base24-schemes/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445942
-base-commit: 9065f12169d257765a22b427ac1b4b0407500c11
+diff --git a/pkgs/by-name/ba/base24-schemes/package.nix b/pkgs/by-name/ba/base24-schemes/package.nix
+new file mode 100644
+index 000000000000..ec5db63f625d
+--- /dev/null
++++ b/pkgs/by-name/ba/base24-schemes/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "base24-schemes";
++  version = "unstable-2025-9-25";
++
++  src = fetchFromGitHub {
++    owner = "tinted-theming";
++    repo = "schemes";
++    rev = "317a5e10c35825a6c905d912e480dfe8e71c7559";
++    hash = "sha256-d4km8W7w2zCUEmPAPUoLk1NlYrGODuVa3P7St+UrqkM=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/themes/
++    install base24/*.yaml $out/share/themes/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "All the color schemes for use in base24 packages";
++    homepage = "https://github.com/tinted-theming/schemes";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [fe2-Nyxar];
++  };
++})
