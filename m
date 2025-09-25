@@ -1,57 +1,80 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] symphony: 5.7.2 -> 5.7.3
-Date: Thu, 25 Sep 2025 15:40:31 +0000
-Message-ID: <446066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] symphony: 5.7.2 -> 5.7.3
+Date: Thu, 25 Sep 2025 15:40:32 +0000
+Message-ID: <446066.patch.b0b62fc1564d@nixpkgs.nixlore.dev>
+In-Reply-To: <446066@nixpkgs.nixlore.dev>
+References: <446066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446066/commits/b0b62fc1564dca78b2055ca336ce1e6042e6b905
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor update.
-
-diff: https://github.com/coin-or/SYMPHONY/compare/releases/5.7.2...releases/5.7.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sy/symphony/package.nix | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446066
-base-commit: 647e5c14cbd5067f44ac86b74f014962df460840
+diff --git a/pkgs/by-name/sy/symphony/package.nix b/pkgs/by-name/sy/symphony/package.nix
+index e7a840ba1e06..8dbe496aa554 100644
+--- a/pkgs/by-name/sy/symphony/package.nix
++++ b/pkgs/by-name/sy/symphony/package.nix
+@@ -4,42 +4,45 @@
+   fetchFromGitHub,
+   coin-utils,
+   coinmp,
+-  gfortran,
+-  libtool,
+   glpk,
+   osi,
++  gfortran,
++  libtool,
+   pkg-config,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "symphony";
+-  version = "5.7.2";
++  version = "5.7.3";
+ 
+   outputs = [ "out" ];
+ 
+   src = fetchFromGitHub {
+     owner = "coin-or";
+     repo = "SYMPHONY";
+-    rev = "releases/${version}";
+-    hash = "sha256-OdTUMG3iVhjhw5uKtUnsLCZ4DfMjYHm8+/ozfmw7J6c=";
++    tag = "releases/${finalAttrs.version}";
++    hash = "sha256-f97LICRykxhiZiSsSBE9IJBLL/ApWV+utvlHuUhx1PI=";
+   };
+ 
+   nativeBuildInputs = [
++    gfortran
+     libtool
+     pkg-config
+-    glpk
+-    gfortran
++  ];
++
++  buildInputs = [
++    coin-utils
+     coinmp
++    glpk
+     osi
+-    coin-utils
+   ];
+ 
+   meta = {
+     description = "Open-source solver, callable library, and development framework for mixed-integer linear programs (MILPs)";
+     homepage = "https://www.coin-or.org/SYMPHONY/index.htm";
+-    changelog = "https://github.com/coin-or/SYMPHONY/blob/${version}/CHANGELOG.md";
+-    platforms = [ "x86_64-linux" ];
++    changelog = "https://github.com/coin-or/SYMPHONY/blob/${finalAttrs.version}/CHANGELOG.md";
++    platforms = lib.platforms.linux;
+     license = lib.licenses.epl20;
+     maintainers = with lib.maintainers; [ b-rodrigues ];
+   };
+-}
++})
