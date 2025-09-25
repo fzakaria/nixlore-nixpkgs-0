@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sonarlint-nvim: 0-unstable-2025-08-02 -> 0-unstable-2025-09-18
-Date: Thu, 25 Sep 2025 19:32:13 +0000
-Message-ID: <446037.merged.1758828733@nixpkgs.nixlore.dev>
-In-Reply-To: <446037@nixpkgs.nixlore.dev>
-References: <446037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.57 -> 0.16.59
+Date: Thu, 25 Sep 2025 19:49:50 +0000
+Message-ID: <445961.r3269253271@nixpkgs.nixlore.dev>
+In-Reply-To: <445961@nixpkgs.nixlore.dev>
+References: <445961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446037
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445961#pullrequestreview-3269253271
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 166abfedb414ad4e8095b29475c7c6f0d5c8614a.
+Approved.
+
+Reviewed-by: DanielSidhion <DanielSidhion@users.noreply.github.com>
