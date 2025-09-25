@@ -1,109 +1,57 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "squarepear" <squarepear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
-Date: Thu, 25 Sep 2025 03:38:50 +0000
-Message-ID: <445583.rc2377609617@nixpkgs.nixlore.dev>
-In-Reply-To: <445583.rc2377320312@nixpkgs.nixlore.dev>
-References: <445583@nixpkgs.nixlore.dev> <445583.rc2377320312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdscript-formatter: init at 0.14.0
+Date: Thu, 25 Sep 2025 03:45:05 +0000
+Message-ID: <445935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2377609617
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445935
+X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +    echo "Building package: clipboard-history-wayland"
-> +    cargo build $flagsArray --package clipboard-history-wayland --no-default-features
-> +    echo "Building package: clipboard-history"
-> +    cargo build $flagsArray --package clipboard-history
-> +    echo "Building package: clipboard-history-tui"
-> +    cargo build $flagsArray --package clipboard-history-tui
-> +    echo "Building package: clipboard-history-egui"
-> +    cargo build $flagsArray --package clipboard-history-egui
+A fast code formatter for GDScript and Godot 4, written in Rust
 
-Does this code, that claude came up with, look reasonable?
-```nix
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-let
-  cfg = config.services.ringboard;
-in
-{
-  options.services.ringboard = {
-    enable = lib.mkEnableOption "Ringboard clipboard manager";
-    package = lib.mkPackageOption pkgs "ringboard" { };
-  };
+[gdscript-formatter](https://github.com/GDQuest/GDScript-formatter): init at 0.14.0
 
-  config = lib.mkIf cfg.enable {
-    systemd.user.services.ringboard-server = {
-      description = "Ringboard server";
-      documentation = [ "https://github.com/SUPERCILEX/clipboard-history" ];
-      after = [ "multi-user.target" ];
-      wantedBy = [ "multi-user.target" ];
-      environment.RUST_LOG = "trace";
-      serviceConfig = {
-        Type = "notify";
-        ExecStart = "${cfg.package}/bin/ringboard-server";
-        Restart = "on-failure";
-        Slice = "session-ringboard.slice";
-      };
-    };
+## Things done
 
-    systemd.user.services.ringboard-x11 = {
-      description = "Ringboard clipboard listener (X11)";
-      documentation = [ "https://github.com/SUPERCILEX/clipboard-history" ];
-      requires = [ "ringboard-server.service" ];
-      after = [
-        "ringboard-server.service"
-        "graphical-session.target"
-      ];
-      bindsTo = [ "graphical-session.target" ];
-      # Only enable if X11 session
-      wantedBy = lib.mkIf (config.services.xserver.enable) [ "graphical-session.target" ];
-      unitConfig.ConditionEnvironment = "XDG_SESSION_TYPE=x11";
-      environment.RUST_LOG = "trace";
-      serviceConfig = {
-        Type = "exec";
-        ExecStart = "${cfg.package}/bin/ringboard-x11";
-        Restart = "on-failure";
-        Slice = "session-ringboard.slice";
-      };
-    };
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-    systemd.user.services.ringboard-wayland = {
-      description = "Ringboard clipboard listener (Wayland)";
-      documentation = [ "https://github.com/SUPERCILEX/clipboard-history" ];
-      requires = [ "ringboard-server.service" ];
-      after = [
-        "ringboard-server.service"
-        "graphical-session.target"
-      ];
-      bindsTo = [ "graphical-session.target" ];
-      # Only enable if Wayland is configured
-      wantedBy = lib.mkIf (config.programs.wayland.enable or false) [ "graphical-session.target" ];
-      unitConfig.ConditionEnvironment = "XDG_SESSION_TYPE=wayland";
-      environment.RUST_LOG = "trace";
-      serviceConfig = {
-        Type = "exec";
-        ExecStart = "${cfg.package}/bin/ringboard-wayland";
-        Restart = "on-failure";
-        Slice = "session-ringboard.slice";
-      };
-    };
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-    systemd.user.slices.session-ringboard = {
-      description = "Ringboard clipboard services";
-    };
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-    environment.systemPackages = [ cfg.package ];
-  };
-}
+---
 
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445935
+base-commit: 3c5b297e07efa4acf0b6cfda82496063d0a70e8b
