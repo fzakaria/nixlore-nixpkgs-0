@@ -1,24 +1,19 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.islpy: use isl_0_27; remove unused imath
-Date: Thu, 25 Sep 2025 12:06:49 +0000
-Message-ID: <445932.c3333631690@nixpkgs.nixlore.dev>
-In-Reply-To: <445932@nixpkgs.nixlore.dev>
-References: <445932@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: Zen-browser
+Date: Thu, 25 Sep 2025 12:07:08 +0000
+Message-ID: <446017.c3333632761@nixpkgs.nixlore.dev>
+In-Reply-To: <446017@nixpkgs.nixlore.dev>
+References: <446017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445932#issuecomment-3333631690
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446017#issuecomment-3333632761
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was some limitation using semicolon-seperated SKBUILD_CMAKE_ARGS. It will not support cmakeFlags containing ";" typically for cmake list string seperated with semicolon.
-see https://github.com/scikit-build/scikit-build-core/issues/927
+> I don't understand why adding a single package needs a tracking issue. Tracking issues are to track work across _multiple_ things. AFAIK, there is already a PR open, which is the perfect place to track progress.
+> 
+> What am I missing?
 
-So i switched back to space-seperated CMAKE_ARGS, we should not worry about the space in cmakeFlags.
-see https://github.com/scikit-build/scikit-build-core/pull/727. if we do need to pass some cmakeFlags containging space, we can use 
-```
-cmakeFlags = [
-  "-DFeatureA='a b c'"
-]; 
-```
+It's a big rework of packaging this browser including not "relying on surfer" and countless maintainers said it's "not ready for nixpkgs" because of the countless security issues. I made this tracking issue for people who wanted to keep track on my pr https://github.com/NixOS/nixpkgs/pull/363992 when it will look like releasing and what work needs to be done for those who want to contribute.
