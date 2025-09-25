@@ -1,79 +1,56 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pyvesync: 2.1.18 -> 3.0.0
-Date: Thu, 25 Sep 2025 17:00:23 +0000
-Message-ID: <446096.patch.4646b299d68e@nixpkgs.nixlore.dev>
-In-Reply-To: <446096@nixpkgs.nixlore.dev>
-References: <446096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iina: 1.4.0 -> 1.4.1
+Date: Thu, 25 Sep 2025 17:01:06 +0000
+Message-ID: <446097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446096/commits/4646b299d68e0d6340f6a389c01bdbd3229cce9a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446097
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/webdjoe/pyvesync/releases/tag/3.0.0
----
- .../python-modules/pyvesync/default.nix       | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+Changelog: https://github.com/iina/iina/releases/tag/v1.4.1
+Diff: https://github.com/iina/iina/compare/v1.4.0...v1.4.1
 
-diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
-index fbc5ae395b98..c20d832a3e2c 100644
---- a/pkgs/development/python-modules/pyvesync/default.nix
-+++ b/pkgs/development/python-modules/pyvesync/default.nix
-@@ -1,35 +1,39 @@
- {
-   lib,
-+  aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
--  requests,
-+  mashumaro,
-   pytestCheckHook,
--  pythonOlder,
-   pyyaml,
-+  requests,
-   setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyvesync";
--  version = "2.1.18";
-+  version = "3.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6";
--
-   src = fetchFromGitHub {
-     owner = "webdjoe";
-     repo = "pyvesync";
-     tag = version;
--    hash = "sha256-p46QVjJ8MzvsAu9JAQo4XN+z96arWLoJakdT81ITasU=";
-+    hash = "sha256-P5zIdc+lUmiBfibRiWIcwyoKqjw8F7XBj85Nwvawreo=";
-   };
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [ requests ];
-+  dependencies = [
-+    aiohttp
-+    mashumaro
-+  ]
-+  ++ mashumaro.optional-dependencies.orjson;
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-     pyyaml
-+    requests
-   ];
- 
-   pythonImportsCheck = [ "pyvesync" ];
-@@ -38,7 +42,7 @@ buildPythonPackage rec {
-     description = "Python library to manage Etekcity Devices and Levoit Air Purifier";
-     homepage = "https://github.com/webdjoe/pyvesync";
-     changelog = "https://github.com/webdjoe/pyvesync/releases/tag/${src.tag}";
--    license = with licenses; [ mit ];
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446097
+base-commit: c48249e0801c5cc14d250c803318d43d5ea358dd
