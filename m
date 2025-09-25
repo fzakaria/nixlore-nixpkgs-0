@@ -1,19 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] element-{web-unwrapped,desktop}: 1.11.112 -> 1.12.0
-Date: Thu, 25 Sep 2025 09:56:13 +0000
-Message-ID: <445603.c3333188975@nixpkgs.nixlore.dev>
-In-Reply-To: <445603@nixpkgs.nixlore.dev>
-References: <445603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] immich: 1.140.1 -> 1.142.0
+Date: Thu, 25 Sep 2025 09:57:40 +0000
+Message-ID: <445660.c3333194536@nixpkgs.nixlore.dev>
+In-Reply-To: <445660@nixpkgs.nixlore.dev>
+References: <445660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445603#issuecomment-3333188975
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445660#issuecomment-3333194536
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the error I see in the waybar logs when starting element-desktop 1.12.0 with `electron_38`:
-
-```
-waybar[2973]: [2025-09-25 11:54:42.023] [error] Item 'chrome_status_icon_1': No icon name or pixmap given.
-```
+Any idea why the NixOS test fails?
