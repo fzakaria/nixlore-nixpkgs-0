@@ -1,10 +1,12 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] botan2: fix build with gcc15
-Date: Thu, 25 Sep 2025 17:12:35 +0000
-Message-ID: <446100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] botan2: fix build with gcc15
+Date: Thu, 25 Sep 2025 17:12:36 +0000
+Message-ID: <446100.patch.ab31528a5c2d@nixpkgs.nixlore.dev>
+In-Reply-To: <446100@nixpkgs.nixlore.dev>
+References: <446100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446100/commits/ab31528a5c2dfd91daa05eb70b13ea1be0c9ca19
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,56 +27,32 @@ this is probably fixable by adding '#include <cstdint>'
    18 |
 ```
 ---
+ pkgs/development/libraries/botan/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Tested build with:
-```bash
-nix-build --expr 'with import ./. {}; botan2.override { stdenv = gcc15Stdenv; }'
-```
-Part of fixes for gcc15 update:
-https://github.com/NixOS/nixpkgs/pull/440456
-
-Temporary solution in case:
-https://github.com/NixOS/nixpkgs/issues/445861
-is not solved before gcc15 update.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446100
-base-commit: 268241137619b15b91f77e0fa853ff56579c9b73
+diff --git a/pkgs/development/libraries/botan/default.nix b/pkgs/development/libraries/botan/default.nix
+index acf68d135c38..9cfa9570b7f9 100644
+--- a/pkgs/development/libraries/botan/default.nix
++++ b/pkgs/development/libraries/botan/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  fetchpatch,
+   fetchurl,
+   pkgsStatic,
+   python3,
+@@ -172,5 +173,13 @@ in
+   botan2 = common {
+     version = "2.19.5";
+     hash = "sha256-3+6g4KbybWckxK8B2pp7iEh62y2Bunxy/K9S21IsmtQ=";
++    patches = [
++      # Fix build with gcc15
++      (fetchpatch {
++        name = "botan2-add-include-cstdint-gcc15.patch";
++        url = "https://src.fedoraproject.org/rpms/botan2/raw/c3fb7a3800df117e7ef8a7617ac8eacb31a4464a/f/f765f0b312f2998498f629d93369babfb2c975b4.patch";
++        hash = "sha256-8Yhxd5TCgxUMtRiv3iq5sQaVjDF+b9slppm38/6l6lw=";
++      })
++    ];
+   };
+ }
