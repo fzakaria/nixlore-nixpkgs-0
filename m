@@ -1,36 +1,25 @@
-From: =?utf-8?q?Tom_H=C3=BCttmann?= <tom.huettmann@icloud.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiftlint: 0.59.0 -> 0.61.0
-Date: Thu, 25 Sep 2025 14:20:30 +0000
-Message-ID: <446048.patch.66ca1e6af8a3@nixpkgs.nixlore.dev>
-In-Reply-To: <446048@nixpkgs.nixlore.dev>
-References: <446048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.40.0 -> 0.41.0
+Date: Thu, 25 Sep 2025 14:20:51 +0000
+Message-ID: <445889.rc2379330575@nixpkgs.nixlore.dev>
+In-Reply-To: <445889.rc2379289980@nixpkgs.nixlore.dev>
+References: <445889@nixpkgs.nixlore.dev> <445889.rc2379289980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446048/commits/66ca1e6af8a3b70efb9ecc5f310c262bf16cfc4b
-X-GitHub-Login: tomhuettmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445889#discussion_r2379330575
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swiftlint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+> @@ -47,6 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        --zsh <($out/bin/codex completion zsh)
+>    '';
+> 
+> +  postFixup = ''
+> +    wrapProgram $out/bin/codex --prefix PATH : ${lib.makeBinPath [ ripgrep ]}
+> +  '';
+> +
 
-diff --git a/pkgs/by-name/sw/swiftlint/package.nix b/pkgs/by-name/sw/swiftlint/package.nix
-index 9a891c95aa53..99c0f63474ae 100644
---- a/pkgs/by-name/sw/swiftlint/package.nix
-+++ b/pkgs/by-name/sw/swiftlint/package.nix
-@@ -8,11 +8,11 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "swiftlint";
--  version = "0.59.0";
-+  version = "0.61.0";
- 
-   src = fetchurl {
-     url = "https://github.com/realm/SwiftLint/releases/download/${version}/portable_swiftlint.zip";
--    hash = "sha256-rsGt9hy2EklZEA7eQ/Tp9eztVLVlVn9LMPTeZz9fQYA=";
-+    hash = "sha256-I0LzeEMHoCEX4Y90X801DGrMbKsOUhwMDgHDKlOjsnQ=";
-   };
- 
-   dontPatch = true;
+I saw [this example](https://nixos.org/manual/nixpkgs/stable/#ssec-stdenv-dependencies-overview-example) on the nixpkgs reference manual. However, I don't understand what qualifies a runtime dependency to be in `buildInputs` vs in `PATH` with `makeBinaryWrapper`.
