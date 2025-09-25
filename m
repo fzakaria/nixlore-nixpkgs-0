@@ -1,29 +1,52 @@
-From: "SUPERCILEX" <SUPERCILEX@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
-Date: Wed, 24 Sep 2025 23:59:35 +0000
-Message-ID: <445583.rc2377320312@nixpkgs.nixlore.dev>
-In-Reply-To: <445583.patch.07850aa99344@nixpkgs.nixlore.dev>
-References: <445583@nixpkgs.nixlore.dev> <445583.patch.07850aa99344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.13.0 -> 4.13.1
+Date: Thu, 25 Sep 2025 00:01:30 +0000
+Message-ID: <445904.c3331106764@nixpkgs.nixlore.dev>
+In-Reply-To: <445904@nixpkgs.nixlore.dev>
+References: <445904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2377320312
-X-GitHub-Login: SUPERCILEX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445904#issuecomment-3331106764
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +    echo "Building package: clipboard-history-wayland"
-> +    cargo build $flagsArray --package clipboard-history-wayland --no-default-features
-> +    echo "Building package: clipboard-history"
-> +    cargo build $flagsArray --package clipboard-history
-> +    echo "Building package: clipboard-history-tui"
-> +    cargo build $flagsArray --package clipboard-history-tui
-> +    echo "Building package: clipboard-history-egui"
-> +    cargo build $flagsArray --package clipboard-history-egui
+## `nixpkgs-review` result
 
-This should have ` --no-default-features --features $XDG_SESSION_TYPE`. But maybe you can't do that in nix? The persistent background window only works with `--no-default-features --features x11`, so you need to pass in x11 or wayland depending on what you're running on.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also it's a little sad that everybody needs to install both wayland and x11 deps. So how hard would it be to split this up into two packages? One for x11 people and one for wayland people.
+Command: `nixpkgs-review pr 445904 --package python3Packages.testcontainers`
+Commit: `2444a0279a4add0543ec8ebb02beead951510013`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.testcontainers
+- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.testcontainers
+- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.testcontainers
+- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.testcontainers
+- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
