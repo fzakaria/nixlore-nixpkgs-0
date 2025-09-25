@@ -1,25 +1,30 @@
-From: "squarepear" <squarepear@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdscript-formatter: init at 0.14.0
-Date: Thu, 25 Sep 2025 03:51:44 +0000
-Message-ID: <445935.c3332000900@nixpkgs.nixlore.dev>
-In-Reply-To: <445935@nixpkgs.nixlore.dev>
-References: <445935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
+Date: Thu, 25 Sep 2025 03:58:01 +0000
+Message-ID: <445583.rc2377638405@nixpkgs.nixlore.dev>
+In-Reply-To: <445583.rc2377320312@nixpkgs.nixlore.dev>
+References: <445583@nixpkgs.nixlore.dev> <445583.rc2377320312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445935#issuecomment-3332000900
-X-GitHub-Login: squarepear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2377638405
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, when I run this on x86_64-darwin, I get the following error:
+> diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    echo "Building package: clipboard-history-wayland"
+> +    cargo build $flagsArray --package clipboard-history-wayland --no-default-features
+> +    echo "Building package: clipboard-history"
+> +    cargo build $flagsArray --package clipboard-history
+> +    echo "Building package: clipboard-history-tui"
+> +    cargo build $flagsArray --package clipboard-history-tui
+> +    echo "Building package: clipboard-history-egui"
+> +    cargo build $flagsArray --package clipboard-history-egui
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/vw8am0kvf2iqnfhfsgjw4srrhlshk4y3-gdscript-formatter-0.8.1-vendor-staging.drv':
-         specified: sha256-0W3R5xM9cc/f28w9vGeIJNDd0MnKQXO5S1AKyFUHKKc=
-            got:    sha256-coZ2dzFg2Ej+wpLRmMU1DyIKp5usdqXawFnmZ47Aoss=
-error: 1 dependencies of derivation '/nix/store/lnrihwy8v15yb695x51ci06bbqrxzyga-gdscript-formatter-0.8.1-vendor.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/b4m4a2mnc8w354g4y211569bs7c4i9kd-gdscript-formatter-0.8.1.drv' failed to build
-```
+Oh, duh, I should have checked that, sorry!
 
-It seems like one of the dependencies might be different on macOS, causing the hash to be different? I'll look into it, but if anyone has run into this issue before/know how to fix it, any assistance would be appreciated!
+I'm not sure if a module can use the same trick as the package.
+It's bed-time for me, hopefully @h7x4 will have outlined a strategy when I wake up.
