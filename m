@@ -1,15 +1,19 @@
-From: "Vortriz" <Vortriz@users.noreply.github.com>
+From: "SebastianStork" <SebastianStork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia: packages precompile even after build stage when using `withPackages`
-Date: Thu, 25 Sep 2025 12:28:35 +0000
-Message-ID: <445298.closed.1758803315@nixpkgs.nixlore.dev>
-In-Reply-To: <445298@nixpkgs.nixlore.dev>
-References: <445298@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crowdsec: Use sensible defaults so that the module does not fail when simply enabling it
+Date: Thu, 25 Sep 2025 12:29:17 +0000
+Message-ID: <445342.c3333707435@nixpkgs.nixlore.dev>
+In-Reply-To: <445342@nixpkgs.nixlore.dev>
+References: <445342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445298
-X-GitHub-Login: Vortriz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445342#issuecomment-3333707435
+X-GitHub-Login: SebastianStork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+First of all, thanks for your effort! 
+
+I currently still use https://codeberg.org/kampka/nix-flake-crowdsec but am not very happy with it and have some ideas on how to make it better. I might try to contribute those ideas to this new (and from the looks of it) better module.
+
+Are pull requests welcome for improved defaults and features?
