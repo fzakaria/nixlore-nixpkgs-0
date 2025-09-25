@@ -1,15 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.msmart-ng: 2025.9.0 -> 2025.9.2
-Date: Thu, 25 Sep 2025 19:16:43 +0000
-Message-ID: <446093.merged.1758827803@nixpkgs.nixlore.dev>
-In-Reply-To: <446093@nixpkgs.nixlore.dev>
-References: <446093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] paretosecurity: 0.3.6 -> 0.3.8
+Date: Thu, 25 Sep 2025 19:16:48 +0000
+Message-ID: <446124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446093
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446124
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e4efc7dfa8040b24ddb1422e35335041ba35129.
+Bot-based backport to `release-25.05`, triggered by a label in #445601.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446124
+base-commit: 08c2ce1f777d8792ccc56f473869f106694fdb80
