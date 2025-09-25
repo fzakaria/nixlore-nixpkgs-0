@@ -1,27 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages: add coqWithPackages/coqWithPackages' functions
-Date: Wed, 24 Sep 2025 23:20:04 +0000
-Message-ID: <444257.rc2377277596@nixpkgs.nixlore.dev>
-In-Reply-To: <444257.rc2365699970@nixpkgs.nixlore.dev>
-References: <444257@nixpkgs.nixlore.dev> <444257.rc2365699970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bcachefs-tools: 1.31.0 -> 1.31.3, nixos/bcachefs: Use out-of-tree module.
+Date: Thu, 25 Sep 2025 01:16:40 +0000
+Message-ID: <444428.c3331341171@nixpkgs.nixlore.dev>
+In-Reply-To: <444428@nixpkgs.nixlore.dev>
+References: <444428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444257#discussion_r2377277596
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444428#issuecomment-3331341171
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -42,6 +47,13 @@ let
-> [...]
->        mkCoqDerivation = lib.makeOverridable (callPackage ../build-support/coq { });
->  
-> +      coq = coq.overrideAttrs (oldAttrs: {
-> +        passthru = (oldAttrs.passthru or { }) // {
-> +          pkgs = coqPackages;
-> +          inherit withPackages withPackages';
-> +        };
-> +      });
-
-Okay, on reflection I think I'd favor just landing this as-is rather than getting into a larger refactor. I think the  method of sticking `withPackages` on in `coq-packages.nix` fits best with the existing design. What do you think @RossSmyth ?
+1.31.3 fixed cross compilation.
