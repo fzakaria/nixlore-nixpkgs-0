@@ -1,19 +1,33 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustlings: 6.4.0 -> 6.5.0
-Date: Thu, 25 Sep 2025 08:29:55 +0000
-Message-ID: <445797.r3266454261@nixpkgs.nixlore.dev>
-In-Reply-To: <445797@nixpkgs.nixlore.dev>
-References: <445797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bspwm: 0.9.10 -> 0.9.11
+Date: Thu, 25 Sep 2025 08:30:24 +0000
+Message-ID: <445794.c3332831551@nixpkgs.nixlore.dev>
+In-Reply-To: <445794@nixpkgs.nixlore.dev>
+References: <445794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445797#pullrequestreview-3266454261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445794#issuecomment-3332831551
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 445794`
+Commit: `02c0a715209612a88882f94f9c6722e3f2fd68f5`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- bsp-layout
+- bspwm
