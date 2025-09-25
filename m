@@ -1,51 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auth0-cli: 1.20.0 -> 1.20.1
-Date: Thu, 25 Sep 2025 15:14:29 +0000
-Message-ID: <446059.patch.8c271b5715ce@nixpkgs.nixlore.dev>
-In-Reply-To: <446059@nixpkgs.nixlore.dev>
-References: <446059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: limit the amount of build cores
+Date: Thu, 25 Sep 2025 15:17:28 +0000
+Message-ID: <446056.c3334685937@nixpkgs.nixlore.dev>
+In-Reply-To: <446056@nixpkgs.nixlore.dev>
+References: <446056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446059/commits/8c271b5715ce43d9243e0c661654a3156cebb4c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446056#issuecomment-3334685937
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/auth0-cli/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> scratch that, doesn't seem to work?)
 
-diff --git a/pkgs/by-name/au/auth0-cli/package.nix b/pkgs/by-name/au/auth0-cli/package.nix
-index 05d4208fbb3b..f401e9664214 100644
---- a/pkgs/by-name/au/auth0-cli/package.nix
-+++ b/pkgs/by-name/au/auth0-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "auth0-cli";
--  version = "1.20.0";
-+  version = "1.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "auth0";
-     repo = "auth0-cli";
-     tag = "v${version}";
--    hash = "sha256-j8NAm7HodnQBLSCenIzxsr6iYnS3H4c95vzUmpCADxg=";
-+    hash = "sha256-puRrqghNyzui4wnvCPcTRvFrdzLQWtkIds9xvAjkvMQ=";
-   };
- 
--  vendorHash = "sha256-3shr7IaiNKP3TZCETb1oYYINzeN+uENS0JLr3SOYWhs=";
-+  vendorHash = "sha256-VTHdtcSw2yHsNNx+4zR62i0c8iDOTPumb2l+HqI1GLI=";
- 
-   ldflags = [
-     "-s"
-@@ -47,6 +47,8 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/auth0" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Supercharge your developer workflow";
-     homepage = "https://auth0.github.io/auth0-cli";
+This is again because Zig's hook does not correctly (or even really try to...) [handle](https://github.com/NixOS/nixpkgs/blob/7e0bcb51b14269ba0963182c8666aa3cb645568e/pkgs/development/compilers/zig/setup-hook.sh#L14-L19) regular controls of build parallelism [like other hooks](https://github.com/NixOS/nixpkgs/blob/858310f86722b2dc0ed6b11819264e59046925ff/pkgs/by-name/ni/ninja/setup-hook.sh#L6-L15) 🫠
