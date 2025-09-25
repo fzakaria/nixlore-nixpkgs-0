@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unifdef: fix build with gcc15, cleanup
-Date: Thu, 25 Sep 2025 22:08:51 +0000
-Message-ID: <445998.c3336090928@nixpkgs.nixlore.dev>
-In-Reply-To: <445998@nixpkgs.nixlore.dev>
-References: <445998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: fix build with gcc15
+Date: Thu, 25 Sep 2025 22:30:00 +0000
+Message-ID: <446055.c3336128972@nixpkgs.nixlore.dev>
+In-Reply-To: <446055@nixpkgs.nixlore.dev>
+References: <446055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445998#issuecomment-3336090928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446055#issuecomment-3336128972
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,119 +16,255 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 445998`
-Commit: `ff9b3771b3d27596a3917e4a3d6654728707a24a`
+Command: `nixpkgs-review pr 446055`
+Commit: `b95b6d641ef6f188fc0bcf8f114fa7f6805e491d`
 
 ---
 ### `aarch64-darwin`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :fast_forward: 11 packages marked as broken and skipped:
 
-- tests.pkg-config.defaultPkgConfigPackages.tests-combined
+- apache-airflow
+- apache-airflow.dist
+- gridtracker2
+- mkchromecast
+- mkchromecast.dist
+- python2
+- python27
+- python27Full
+- python2Full
+- resholve
+- resholve.dist
 
-  :x: 49 packages failed to build:
+  :x: 230 packages failed to build:
 
-- acme-sh
-- age-plugin-tpm
-- cvsq
-- facter
-- gitolite
-- gp-saml-gui
-- gp-saml-gui.dist
-- homepage-dashboard
-- htb-toolkit
-- isabelle
-- isabelle-components.isabelle-linter
-- mullvad
-- munin
-- openconnect
-- openconnect.dev
-- openconnect_openssl
-- openconnect_openssl.dev
-- openvpn
-- php81Extensions.snmp
-- php81Extensions.snmp.dev
-- php82Extensions.snmp
-- php82Extensions.snmp.dev
-- php83Extensions.snmp
-- php83Extensions.snmp.dev
-- php84Extensions.snmp
-- php84Extensions.snmp.dev
-- python312Packages.django-cacheops
-- python312Packages.django-cacheops.dist
-- python312Packages.jaraco-abode
-- python312Packages.jaraco-abode.dist
-- python312Packages.jaraco-net
-- python312Packages.jaraco-net.dist
-- python313Packages.django-cacheops
-- python313Packages.django-cacheops.dist
-- python313Packages.jaraco-abode
-- python313Packages.jaraco-abode.dist
-- python313Packages.jaraco-net
-- python313Packages.jaraco-net.dist
-- swtpm
-- swtpm.man
-- tailscale
-- tailscale.derper
-- testssl
-- tinystatus
-- tlaps
-- trayscale
-- unixbench
-- vpn-slice
-- vpn-slice.dist
-
-  :white_check_mark: 26 packages built:
-
-- amazon-ssm-agent
-- darwin.AvailabilityVersions
-- darwin.libpcap
-- darwin.network_cmds
-- darwin.network_cmds.man
-- iodine
-- iproute2mac
-- lldpd
-- lldpd.dev
-- lldpd.doc
-- lldpd.man
-- nagiosPlugins.check_interfaces
-- net-snmp
-- net-snmp.bin
-- net-snmp.dev
-- net-snmp.lib
-- net-tools (unixtools.net-tools)
-- prometheus-snmp-exporter
-- tests.pkg-config.defaultPkgConfigPackages.netsnmp
-- unifdef
-- unixtools.arp
-- unixtools.ifconfig
-- unixtools.netstat
-- unixtools.ping
-- unixtools.route
-- vpnc-scripts
-
----
-
-Error logs: `aarch64-darwin`
-
-tailscale
-<pre>ok  	tailscale.com/log/filelogger	0.178s
-ok  	tailscale.com/log/sockstatlog	0.254s
-ok  	tailscale.com/logpolicy	0.255s
-ok  	tailscale.com/logtail	0.248s
-ok  	tailscale.com/logtail/filch	0.209s
-ok  	tailscale.com/maths	0.190s
-ok  	tailscale.com/metrics	0.217s
-ok  	tailscale.com/net/art	4.024s
-ok  	tailscale.com/net/bakedroots	0.206s
-?   	tailscale.com/net/batching	[no test files]
---- FAIL: TestDetectCaptivePortalReturnsFalse (0.66s)
-    endpoints.go:86: captivedetection: current DERPMap is empty, using map from dnsfallback
-    captivedetection.go:106: [v2] attempting to do captive portal detection on interface en0
-    captivedetection.go:150: [v2] 5 available captive portal detection endpoints; trying 5
-    endpoints.go:142: [v1] unexpected status code in captive portal response: want=204, got=302
-    captivedetection.go:109: DetectCaptivePortal(found=true,ifName=en0)
-    captivedetection_test.go:44: DetectCaptivePortal returned true, expected false.
-FAIL
-FAIL	tailscale.com/net/captivedetection	1.134s
-FAIL</pre>
+- aaxtomp3
+- alpaca
+- anarchism
+- anup
+- apkleaks
+- apkleaks.dist
+- arelle (python313Packages.arelle)
+- arelle.dist (python313Packages.arelle.dist)
+- arelle.doc (python313Packages.arelle.doc)
+- ariang
+- av1an
+- aws-sso-cli
+- aws-sso-creds
+- bash-preexec
+- bashup-events32
+- bashup-events44
+- bats
+- beets (beetsPackages.beets, beetsPackages.beets-stable, python313Packages.beets)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist, python313Packages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc, python313Packages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man, python313Packages.beets.man)
+- calcure
+- calcure.dist
+- crypt4gh (python313Packages.crypt4gh)
+- crypt4gh.dist (python313Packages.crypt4gh.dist)
+- diagrams-as-code
+- diagrams-as-code.dist
+- far2l
+- faust2firefox
+- fzf-git-sh
+- git-ftp
+- git-open
+- gnomeExtensions.taskwhisperer
+- gpodder
+- granted
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- irpf
+- jadx
+- lab
+- lesspipe
+- lixPackageSets.git.nix-direnv
+- lixPackageSets.latest.nix-direnv (lixPackageSets.lix_2_93.nix-direnv, lixPackageSets.stable.nix-direnv)
+- locate-dominating-file
+- mkvtoolnix
+- mkvtoolnix-cli
+- mons
+- mpris-scrobbler
+- mpvScripts.autosub
+- msmtp
+- napalm
+- napalm.dist
+- nbutools
+- nbutools.dist
+- nix-direnv
+- offpunk
+- offpunk.dist
+- packcc
+- pdf2odt
+- pdfmm
+- prefect
+- prefect.dist
+- python312Packages.amqtt
+- python312Packages.amqtt.dist
+- python312Packages.arelle
+- python312Packages.arelle-headless
+- python312Packages.arelle-headless.dist
+- python312Packages.arelle-headless.doc
+- python312Packages.arelle.dist
+- python312Packages.arelle.doc
+- python312Packages.beetcamp
+- python312Packages.beetcamp.dist
+- python312Packages.beets
+- python312Packages.beets.dist
+- python312Packages.beets.doc
+- python312Packages.beets.man
+- python312Packages.bugwarrior
+- python312Packages.bugwarrior.dist
+- python312Packages.consonance
+- python312Packages.consonance.dist
+- python312Packages.crypt4gh
+- python312Packages.crypt4gh.dist
+- python312Packages.diagrams
+- python312Packages.diagrams.dist
+- python312Packages.dissononce
+- python312Packages.dissononce.dist
+- python312Packages.gdsfactory
+- python312Packages.gdsfactory.dist
+- python312Packages.graphviz
+- python312Packages.graphviz.dist
+- python312Packages.junos-eznc
+- python312Packages.junos-eznc.dist
+- python312Packages.knowit
+- python312Packages.knowit.dist
+- python312Packages.mkdocs-graphviz
+- python312Packages.mkdocs-graphviz.dist
+- python312Packages.napalm
+- python312Packages.napalm-hp-procurve
+- python312Packages.napalm-hp-procurve.dist
+- python312Packages.napalm.dist
+- python312Packages.osc-diagram
+- python312Packages.osc-diagram.dist
+- python312Packages.pipdeptree
+- python312Packages.pipdeptree.dist
+- python312Packages.pyhepmc
+- python312Packages.pyhepmc.dist
+- python312Packages.pytm
+- python312Packages.pytm.dist
+- python312Packages.pytorchviz
+- python312Packages.pytorchviz.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex-hosting-cli
+- python312Packages.reflex-hosting-cli.dist
+- python312Packages.reflex.dist
+- python312Packages.roombapy
+- python312Packages.roombapy.dist
+- python312Packages.skidl
+- python312Packages.skidl.dist
+- python312Packages.soco
+- python312Packages.soco.dist
+- python312Packages.subliminal
+- python312Packages.subliminal.dist
+- python312Packages.tasklib
+- python312Packages.tasklib.dist
+- python312Packages.taskw
+- python312Packages.taskw-ng
+- python312Packages.taskw-ng.dist
+- python312Packages.taskw.dist
+- python312Packages.transitions
+- python312Packages.transitions.dist
+- python312Packages.volvooncall
+- python312Packages.volvooncall.dist
+- python312Packages.yowsup
+- python312Packages.yowsup.dist
+- python313Packages.amqtt
+- python313Packages.amqtt.dist
+- python313Packages.arelle-headless
+- python313Packages.arelle-headless.dist
+- python313Packages.arelle-headless.doc
+- python313Packages.beetcamp
+- python313Packages.beetcamp.dist
+- python313Packages.consonance
+- python313Packages.consonance.dist
+- python313Packages.diagrams
+- python313Packages.diagrams.dist
+- python313Packages.dissononce
+- python313Packages.dissononce.dist
+- python313Packages.gdsfactory
+- python313Packages.gdsfactory.dist
+- python313Packages.graphviz
+- python313Packages.graphviz.dist
+- python313Packages.junos-eznc
+- python313Packages.junos-eznc.dist
+- python313Packages.knowit
+- python313Packages.knowit.dist
+- python313Packages.mkdocs-graphviz
+- python313Packages.mkdocs-graphviz.dist
+- python313Packages.napalm
+- python313Packages.napalm-hp-procurve
+- python313Packages.napalm-hp-procurve.dist
+- python313Packages.napalm.dist
+- python313Packages.osc-diagram
+- python313Packages.osc-diagram.dist
+- python313Packages.pipdeptree
+- python313Packages.pipdeptree.dist
+- python313Packages.pyhepmc
+- python313Packages.pyhepmc.dist
+- python313Packages.pytm
+- python313Packages.pytm.dist
+- python313Packages.pytorchviz
+- python313Packages.pytorchviz.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist
+- python313Packages.roombapy
+- python313Packages.roombapy.dist
+- python313Packages.soco
+- python313Packages.soco.dist
+- python313Packages.subliminal
+- python313Packages.subliminal.dist
+- python313Packages.tasklib
+- python313Packages.tasklib.dist
+- python313Packages.taskw
+- python313Packages.taskw-ng
+- python313Packages.taskw-ng.dist
+- python313Packages.taskw.dist
+- python313Packages.transitions
+- python313Packages.transitions.dist
+- python313Packages.volvooncall
+- python313Packages.volvooncall.dist
+- python313Packages.yowsup
+- python313Packages.yowsup.dist
+- quark-engine
+- quark-engine.dist
+- radicle-httpd
+- radicle-job
+- radicle-node
+- radicle-tui
+- sbomnix
+- sbomnix.dist
+- shunit2
+- soco-cli
+- soco-cli.dist
+- sourcegit
+- stackit-cli
+- syncthingtray
+- syncthingtray-minimal
+- taskwarrior2
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
+- teleport_18
+- teleport_18.client
+- texmacs
+- vit
+- vit.dist
+- wireviz
+- wireviz.dist
+- xdg-utils
+- yadm
