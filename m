@@ -1,23 +1,22 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty: limit the amount of build cores
-Date: Thu, 25 Sep 2025 21:38:47 +0000
-Message-ID: <446056.c3336028540@nixpkgs.nixlore.dev>
-In-Reply-To: <446056@nixpkgs.nixlore.dev>
-References: <446056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liblqr1: fix build with gcc15, cleanup
+Date: Thu, 25 Sep 2025 21:38:56 +0000
+Message-ID: <446163.r3269543720@nixpkgs.nixlore.dev>
+In-Reply-To: <446163@nixpkgs.nixlore.dev>
+References: <446163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446056#issuecomment-3336028540
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446163#pullrequestreview-3269543720
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well RIP that idea I suppose. Then we essentially have three options:
-
-- Refactor Ghostty to not use `embedFile` too extensively (very hard and would require major surgery)
-
-- Somehow fix the root issue (doesn't seem likely either since the bug lies in the core of Zig's intern pool)
-
-- Somehow forcibly patch the compiler to not fragment the build into so many pieces so that we get the same effect as compiling in a machine with fewer physical cores
-
-I have to be honest, all three options suck. I'll have to ask around in both the Ghostty team and potentially upstream Zig maintainers, and see if we can get a solution that actually works. Part of what makes this really annoying is that I don't have access to any build machines that have more than 16 cores, so it would be nearly impossible for me to debug this and make sure it would still work.
+The PR's base branch is set to `staging`, but 17 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 5afaa3672f4edfdb415e3b0df6d906591c67911a a96787cf89ad7c930961e06d04ef19fdc1b35681
+  git push --force-with-lease
+  ```
