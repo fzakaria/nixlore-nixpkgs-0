@@ -1,15 +1,15 @@
-From: "me-it-is" <me-it-is@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFlutterApplication equivilent that works like buildNpmPackage
-Date: Tue, 23 Sep 2025 21:30:54 +0000
-Message-ID: <427325.closed.1758663054@nixpkgs.nixlore.dev>
-In-Reply-To: <427325@nixpkgs.nixlore.dev>
-References: <427325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libheif: use absolute binary path in thumbnailer file
+Date: Thu, 25 Sep 2025 20:17:03 +0000
+Message-ID: <427112.merged.1758831423@nixpkgs.nixlore.dev>
+In-Reply-To: <427112@nixpkgs.nixlore.dev>
+References: <427112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427325
-X-GitHub-Login: me-it-is
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427112
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 60963dd28f9b58691d347604cccd3c1aec8ad831.
