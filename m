@@ -1,19 +1,29 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: 21.5.0 -> 22.0.0
-Date: Thu, 25 Sep 2025 08:38:47 +0000
-Message-ID: <445555.r3266494381@nixpkgs.nixlore.dev>
-In-Reply-To: <445555@nixpkgs.nixlore.dev>
-References: <445555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butterfly: 2.3.4 -> 2.4.0
+Date: Thu, 25 Sep 2025 08:42:26 +0000
+Message-ID: <445381.c3332891539@nixpkgs.nixlore.dev>
+In-Reply-To: <445381@nixpkgs.nixlore.dev>
+References: <445381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445555#pullrequestreview-3266494381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445381#issuecomment-3332891539
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 445381`
+Commit: `0a5a96279aeb33ae57efff7ef165462d2c7c3cc6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- butterfly
+- butterfly.debug
+- butterfly.pubcache
