@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: rename bin/gitea -> bin/forgejo
-Date: Thu, 25 Sep 2025 13:57:45 +0000
-Message-ID: <446031.merged.1758808665@nixpkgs.nixlore.dev>
-In-Reply-To: <446031@nixpkgs.nixlore.dev>
-References: <446031@nixpkgs.nixlore.dev>
+Subject: Re: Request: Deprecate botan2
+Date: Thu, 25 Sep 2025 13:58:01 +0000
+Message-ID: <445861.c3334260418@nixpkgs.nixlore.dev>
+In-Reply-To: <445861@nixpkgs.nixlore.dev>
+References: <445861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446031
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445861#issuecomment-3334260418
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 169adc0d68c13265e162d70a48620fbb57da54b3.
+> chickenPackages_5
+
+This is `chickenPackages_5.chickenEggs.botan`, which a bindings package for botan 2.  It's here because we batch convert the whole chicken package repository to nix, so I think it's fine to mark it broken.
