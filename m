@@ -1,19 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "aleks-sidorenko" <aleks-sidorenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atop: 2.12.0 -> 2.12.1
-Date: Thu, 25 Sep 2025 08:56:38 +0000
-Message-ID: <445683.r3266585551@nixpkgs.nixlore.dev>
-In-Reply-To: <445683@nixpkgs.nixlore.dev>
-References: <445683@nixpkgs.nixlore.dev>
+Subject: services.prowlarr doesn't use dataDir option
+Date: Thu, 25 Sep 2025 08:57:30 +0000
+Message-ID: <445983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445683#pullrequestreview-3266585551
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445983
+X-GitHub-Login: aleks-sidorenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The option is defined as [option.services.prowlarr.dataDir](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/servarr/prowlarr.nix#L17)
+but is not used during service [start](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/servarr/prowlarr.nix#L57)
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/445983
