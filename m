@@ -1,38 +1,53 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
-Date: Thu, 25 Sep 2025 01:53:11 +0000
-Message-ID: <445583.rc2377462049@nixpkgs.nixlore.dev>
-In-Reply-To: <445583.rc2377320312@nixpkgs.nixlore.dev>
-References: <445583@nixpkgs.nixlore.dev> <445583.rc2377320312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feishin: 0.12.6 -> 0.20.1
+Date: Thu, 25 Sep 2025 01:53:59 +0000
+Message-ID: <445926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2377462049
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445926
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +    echo "Building package: clipboard-history-wayland"
-> +    cargo build $flagsArray --package clipboard-history-wayland --no-default-features
-> +    echo "Building package: clipboard-history"
-> +    cargo build $flagsArray --package clipboard-history
-> +    echo "Building package: clipboard-history-tui"
-> +    cargo build $flagsArray --package clipboard-history-tui
-> +    echo "Building package: clipboard-history-egui"
-> +    cargo build $flagsArray --package clipboard-history-egui
+## Things done
 
-Yes. See for example https://github.com/NixOS/nixpkgs/blob/e57b3b16ad8758fd681511a078f35c416a8cc939/pkgs/tools/security/pass/rofi-pass.nix
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Here they have an argument named `backend` which should be either `"x11"` or `"wayland"`, and use it further down in the package to conditionally include `buildInputs` or run stuff in the phases.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-After adding this argument, you can declare named variants of the package in `pkgs/top-level/all-packages.nix`, something like
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-```nix
-ringboard-wayland = callPackage ../by-name/ri/ringboard.nix { backend = "wayland"; };
-ringboard-x11 = callPackage ../by-name/ri/ringboard.nix { backend = "x11"; };
-```
+---
 
-Not sure if `backend` is a good name for the argument, but hopefully you get the idea.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445926
+base-commit: 8802ade1fb9f5b1f253b4fd8b073cf6af4b309a4
