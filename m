@@ -1,17 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport 25.05] outline: 0.87.3 -> 0.87.4
-Date: Thu, 25 Sep 2025 14:37:21 +0000
-Message-ID: <445980.r3268111445@nixpkgs.nixlore.dev>
-In-Reply-To: <445980@nixpkgs.nixlore.dev>
-References: <445980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {xorg-server,xvfb}: refactor, move to pkgs/by-name, and rename from xorg.xorgserver
+Date: Thu, 25 Sep 2025 14:37:53 +0000
+Message-ID: <446052.c3334492669@nixpkgs.nixlore.dev>
+In-Reply-To: <446052@nixpkgs.nixlore.dev>
+References: <446052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445980#pullrequestreview-3268111445
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446052#issuecomment-3334492669
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cab404 <cab404@users.noreply.github.com>
+darwin need multiple stages of xorg-server builds, so idk if the way i did it is how it is supposed to be done
