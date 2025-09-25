@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcloud: 1.52.0 -> 1.53.0
-Date: Thu, 25 Sep 2025 14:22:48 +0000
-Message-ID: <446049.patch.26750a9229d0@nixpkgs.nixlore.dev>
-In-Reply-To: <446049@nixpkgs.nixlore.dev>
-References: <446049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.40.0 -> 0.41.0
+Date: Thu, 25 Sep 2025 14:22:55 +0000
+Message-ID: <445889.c3334427010@nixpkgs.nixlore.dev>
+In-Reply-To: <445889@nixpkgs.nixlore.dev>
+References: <445889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446049/commits/26750a9229d035fb7def5d01ac5a095fedac0f43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445889#issuecomment-3334427010
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hc/hcloud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hc/hcloud/package.nix b/pkgs/by-name/hc/hcloud/package.nix
-index f3e7df8b3177..3ccfe9d337b5 100644
---- a/pkgs/by-name/hc/hcloud/package.nix
-+++ b/pkgs/by-name/hc/hcloud/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "hcloud";
--  version = "1.52.0";
-+  version = "1.53.0";
- 
-   src = fetchFromGitHub {
-     owner = "hetznercloud";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-YL8CM67zdhXjiPihsQHl3I211Y3NmRFOPGd2gLhoQZM=";
-+    hash = "sha256-jeiiBnid+s4y6h9Q9NdsbqYQpSrEzHysDq0wcNX50XY=";
-   };
- 
--  vendorHash = "sha256-We6Y+m+GS4bADW94TQ5zv+y++nT/I34mYzoYHAQU7lU=";
-+  vendorHash = "sha256-sqqzFFgLdVsQMOaJEwX2ixLVFj3YpuJSG5r7xc+NgvI=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445889`
+Commit: `a0b0df93018aa7d5852fb9cebd36bb0a161961b9`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
