@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comrak: 0.41.1 -> 0.42.0
-Date: Thu, 25 Sep 2025 12:18:44 +0000
-Message-ID: <446015.merged.1758802724@nixpkgs.nixlore.dev>
-In-Reply-To: <446015@nixpkgs.nixlore.dev>
-References: <446015@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: Zen-browser
+Date: Thu, 25 Sep 2025 12:21:41 +0000
+Message-ID: <446017.c3333681897@nixpkgs.nixlore.dev>
+In-Reply-To: <446017@nixpkgs.nixlore.dev>
+References: <446017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446015
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446017#issuecomment-3333681897
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43fbacd0e62377fcac5190d0036a977f1a2b2b11.
+> The pr is hard to track
+
+I don't understand that part. Just copy the same TODO list you have in this issue, into the PR description - done.
