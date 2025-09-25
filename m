@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Vortriz" <Vortriz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-ci-linter: init at 2.4.0
-Date: Thu, 25 Sep 2025 07:24:51 +0000
-Message-ID: <445230.r3266164145@nixpkgs.nixlore.dev>
-In-Reply-To: <445230@nixpkgs.nixlore.dev>
-References: <445230@nixpkgs.nixlore.dev>
+Subject: Re: julia: packages precompile even after build stage when using `withPackages`
+Date: Thu, 25 Sep 2025 07:24:55 +0000
+Message-ID: <445298.c3332532847@nixpkgs.nixlore.dev>
+In-Reply-To: <445298@nixpkgs.nixlore.dev>
+References: <445298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445230#pullrequestreview-3266164145
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445298#issuecomment-3332532847
+X-GitHub-Login: Vortriz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+@thomasjm
