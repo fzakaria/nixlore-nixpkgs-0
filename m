@@ -1,27 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: allow adding new ACME certificates without nginx restart
-Date: Thu, 25 Sep 2025 08:37:03 +0000
-Message-ID: <445544.rc2378256765@nixpkgs.nixlore.dev>
-In-Reply-To: <445544.rc2373678375@nixpkgs.nixlore.dev>
-References: <445544@nixpkgs.nixlore.dev> <445544.rc2373678375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 21.5.0 -> 22.0.0
+Date: Thu, 25 Sep 2025 08:38:46 +0000
+Message-ID: <445555.c3332873800@nixpkgs.nixlore.dev>
+In-Reply-To: <445555@nixpkgs.nixlore.dev>
+References: <445555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445544#discussion_r2378256765
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445555#issuecomment-3332873800
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -1491,164 +1491,194 @@ in
-> [...]
-> +    # of the nginx.service unit.
-> +    // lib.optionalAttrs cfg.enableReload (
-> +      lib.listToAttrs (
-> +        map (
-> +          name:
-> +          lib.nameValuePair name {
-> +            before = [ "nginx.service" ];
-> +            wantedBy = [ "nginx.service" ];
+## `nixpkgs-review` result
 
-Added it!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445555`
+Commit: `2fe4cbec36a5762b8bd1f83273d98b8ca4c65f95`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-town
