@@ -1,31 +1,57 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: fix build with gcc15
-Date: Thu, 25 Sep 2025 16:41:27 +0000
-Message-ID: <446085.c3335030329@nixpkgs.nixlore.dev>
-In-Reply-To: <446085@nixpkgs.nixlore.dev>
-References: <446085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-desktop: fix icon
+Date: Thu, 25 Sep 2025 16:41:38 +0000
+Message-ID: <446088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446085#issuecomment-3335030329
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446088
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+see https://github.com/element-hq/element-desktop/commit/954e11947e7dc7292c5ebaccc3d22892ea23d02b
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Now I have an icon in my KDE taskbar back 😄
 
-Command: `nixpkgs-review pr 446085`
-Commit: `86f6c8c08cc8c5a5484ddcfc5011d2eab741b5a9`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- mailman (mailmanPackages.mailman)
-- mailman-hyperkitty (mailmanPackages.mailman-hyperkitty)
-- mailman-hyperkitty.dist (mailmanPackages.mailman-hyperkitty.dist)
-- mailman.dist (mailmanPackages.mailman.dist)
-- postfix
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446088
+base-commit: 7ed73e49a8bd797a26c6a2bd884bb2bce09fa38e
