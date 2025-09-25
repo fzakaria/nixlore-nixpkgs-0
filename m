@@ -1,15 +1,19 @@
-From: "danielgafni" <danielgafni@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slack: broken DPI scaling on wayland
-Date: Thu, 25 Sep 2025 12:02:13 +0000
-Message-ID: <445220.c3333614397@nixpkgs.nixlore.dev>
-In-Reply-To: <445220@nixpkgs.nixlore.dev>
-References: <445220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proj: 9.6.1 -> 9.7.0
+Date: Thu, 25 Sep 2025 12:02:41 +0000
+Message-ID: <445278.r3267321386@nixpkgs.nixlore.dev>
+In-Reply-To: <445278@nixpkgs.nixlore.dev>
+References: <445278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445220#issuecomment-3333614397
-X-GitHub-Login: danielgafni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445278#pullrequestreview-3267321386
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it stopped respecting the environment variables since like @dingiso noted `slack --ozone-platform=wayland` indeed does launch it in native wayland mode (no scaling issues)
+Approved.
+
+Looks good now. Thank you @autra !
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
