@@ -1,18 +1,15 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Deprecate botan2
-Date: Thu, 25 Sep 2025 23:20:14 +0000
-Message-ID: <445861.c3336217376@nixpkgs.nixlore.dev>
-In-Reply-To: <445861@nixpkgs.nixlore.dev>
-References: <445861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-09-11 -> 0.4.0-unstable-2025-09-22
+Date: Thu, 25 Sep 2025 23:21:14 +0000
+Message-ID: <445931.merged.1758842474@nixpkgs.nixlore.dev>
+In-Reply-To: <445931@nixpkgs.nixlore.dev>
+References: <445931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445861#issuecomment-3336217376
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445931
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is `chickenPackages_5.chickenEggs.botan`, which a bindings package for botan 2. It's here because we batch convert the whole chicken package repository to nix, so I think it's fine to mark it broken.
-
-Thank you, sounds good.
-I will mark it as broken in the eventual pull-request to remove botan2 then
+Merged into master as 1925c58e9e40c184b499bf6d902e152710d1581e.
