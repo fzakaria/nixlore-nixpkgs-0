@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.dash-ag-grid: init at 35.2.0, python3Packages.findus: init at 1.14.1
-Date: Thu, 25 Sep 2025 11:01:00 +0000
-Message-ID: <445979.r3267071906@nixpkgs.nixlore.dev>
-In-Reply-To: <445979@nixpkgs.nixlore.dev>
-References: <445979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubase: init at 0-unstable-2024-03-07
+Date: Thu, 25 Sep 2025 11:01:31 +0000
+Message-ID: <445994.rc2378683000@nixpkgs.nixlore.dev>
+In-Reply-To: <445994.rc2378560943@nixpkgs.nixlore.dev>
+References: <445994@nixpkgs.nixlore.dev> <445994.rc2378560943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445979#pullrequestreview-3267071906
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445994#discussion_r2378683000
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ub/ubase/package.nix b/pkgs/by-name/ub/ubase/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  enableParallelBuilding = true;
+> +
+> +  buildInputs = [ libxcrypt ];
+> +
+> +  makeFlags = [ "PREFIX=$(out)" ];
+> +  buildFlags = [ "ubase-box" ];
+> +  installTargets = [ "ubase-box-install" ];
+> +
+
+Alright, my mistake.
