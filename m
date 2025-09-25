@@ -1,27 +1,15 @@
-From: "SUPERCILEX" <SUPERCILEX@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
-Date: Thu, 25 Sep 2025 02:21:31 +0000
-Message-ID: <445583.rc2377499810@nixpkgs.nixlore.dev>
-In-Reply-To: <445583.rc2377320312@nixpkgs.nixlore.dev>
-References: <445583@nixpkgs.nixlore.dev> <445583.rc2377320312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.esp-idf-size: 1.7.1 -> 2.0.0
+Date: Thu, 25 Sep 2025 02:22:07 +0000
+Message-ID: <445913.merged.1758766927@nixpkgs.nixlore.dev>
+In-Reply-To: <445913@nixpkgs.nixlore.dev>
+References: <445913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2377499810
-X-GitHub-Login: SUPERCILEX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445913
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +    echo "Building package: clipboard-history-wayland"
-> +    cargo build $flagsArray --package clipboard-history-wayland --no-default-features
-> +    echo "Building package: clipboard-history"
-> +    cargo build $flagsArray --package clipboard-history
-> +    echo "Building package: clipboard-history-tui"
-> +    cargo build $flagsArray --package clipboard-history-tui
-> +    echo "Building package: clipboard-history-egui"
-> +    cargo build $flagsArray --package clipboard-history-egui
-
-Maybe call it `displayServer`? But `backend` seems reasonable too.
+Merged into master as 97038487a077efccbc2157c59d0b3758328d89a3.
