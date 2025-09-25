@@ -1,36 +1,23 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 140.0.3485.81 -> 140.0.3485.94
-Date: Thu, 25 Sep 2025 21:11:17 +0000
-Message-ID: <446158.patch.6c07eeefb003@nixpkgs.nixlore.dev>
-In-Reply-To: <446158@nixpkgs.nixlore.dev>
-References: <446158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: openssh required for machine subcommand
+Date: Thu, 25 Sep 2025 21:12:32 +0000
+Message-ID: <446151.c3335960786@nixpkgs.nixlore.dev>
+In-Reply-To: <446151@nixpkgs.nixlore.dev>
+References: <446151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446158/commits/6c07eeefb003eeec92f941eca4153b11136f2d38
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446151#issuecomment-3335960786
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If testing this on linux you'll need to also set `TZDIR`:
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 45adeea815cd..1335eeada7e7 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -162,11 +162,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "140.0.3485.81";
-+  version = "140.0.3485.94";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-8GX70RKXRyhaPVhfg2bB0JDLkmpcwvZDUtlyKusBTN8=";
-+    hash = "sha256-UvnAT87X9YMlyF1i9z7bBCWpz3CU2ZWe9hoABgGSXY8=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+```
+$ nix shell --ignore-environment nixpkgs#podman  --command $SHELL --norc
+bash-5.2$ export TZDIR=/etc/zoneinfo/
+bash-5.2$ podman machine init
+Error: exec: "ssh-keygen": executable file not found in $PATH
+```
+> Assumes no existing podman machine
