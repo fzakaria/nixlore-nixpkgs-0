@@ -1,15 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update package.nix
-Date: Thu, 25 Sep 2025 05:22:32 +0000
-Message-ID: <445939.r3265752765@nixpkgs.nixlore.dev>
-In-Reply-To: <445939@nixpkgs.nixlore.dev>
-References: <445939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] discord-canary: 0.0.752 -> 0.0.756
+Date: Thu, 25 Sep 2025 05:22:59 +0000
+Message-ID: <445948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445939#pullrequestreview-3265752765
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-25.05`, triggered by a label in #443110.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/445948
+base-commit: 411893ed350425b73e0d32bfd03d0f0e52a432e5
