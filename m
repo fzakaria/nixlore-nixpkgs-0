@@ -1,36 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pudb: 2025.1 -> 2025.1.1
-Date: Thu, 25 Sep 2025 14:05:32 +0000
-Message-ID: <446039.c3334313668@nixpkgs.nixlore.dev>
-In-Reply-To: <446039@nixpkgs.nixlore.dev>
-References: <446039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: 2.4.8 -> 2.4.9
+Date: Thu, 25 Sep 2025 14:05:39 +0000
+Message-ID: <446014.c3334314473@nixpkgs.nixlore.dev>
+In-Reply-To: <446014@nixpkgs.nixlore.dev>
+References: <446014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446039#issuecomment-3334313668
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446014#issuecomment-3334314473
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 446039`
-Commit: `f5e1fa98df1ae83abcb49cc503436caf9357728f`
+Command: `nixpkgs-review pr 446014`
+Commit: [`4e6d362b548f092f3038af2bde78ec913e72ba95`](https://github.com/NixOS/nixpkgs/commit/4e6d362b548f092f3038af2bde78ec913e72ba95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e6d362b548f092f3038af2bde78ec913e72ba95..pull/446014/head))
+Merge: [`f692fffb8639219aa7b0b09920d76d19be998f17`](https://github.com/NixOS/nixpkgs/commit/f692fffb8639219aa7b0b09920d76d19be998f17)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/18009886892
+
 
 ---
 ### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 10 packages built:
 
-- python312Packages.pudb
-- python312Packages.pudb.dist
-- python312Packages.recline
-- python312Packages.recline.dist
-- python313Packages.pudb
-- python313Packages.pudb.dist
-- python313Packages.recline
-- python313Packages.recline.dist
-- scriv
-- scriv.dist
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
