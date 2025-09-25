@@ -1,19 +1,16 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.3.4 -> 26.3.5
-Date: Thu, 25 Sep 2025 08:14:39 +0000
-Message-ID: <445971.r3266383575@nixpkgs.nixlore.dev>
-In-Reply-To: <445971@nixpkgs.nixlore.dev>
-References: <445971@nixpkgs.nixlore.dev>
+Subject: Re: wyoming-piper: Attempt to use DefaultLogger but none has been registered
+Date: Thu, 25 Sep 2025 08:17:31 +0000
+Message-ID: <445723.c3332765453@nixpkgs.nixlore.dev>
+In-Reply-To: <445723@nixpkgs.nixlore.dev>
+References: <445723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445971#pullrequestreview-3266383575
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445723#issuecomment-3332765453
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+I saw that you updated wyoming-piper to v2.
+I'll try with that, probably will fix the issue 👍🏻
