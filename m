@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nest: 3.8 -> 3.9
-Date: Thu, 25 Sep 2025 14:07:38 +0000
-Message-ID: <446046.patch.7cbc80af1861@nixpkgs.nixlore.dev>
-In-Reply-To: <446046@nixpkgs.nixlore.dev>
-References: <446046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irmago: init at 0.19.0
+Date: Thu, 25 Sep 2025 14:08:59 +0000
+Message-ID: <445965.rc2379271506@nixpkgs.nixlore.dev>
+In-Reply-To: <445965.rc2378880515@nixpkgs.nixlore.dev>
+References: <445965@nixpkgs.nixlore.dev> <445965.rc2378880515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446046/commits/7cbc80af186144b35577291e2662c204af5bfd50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445965#discussion_r2379271506
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ir/irmago/package.nix b/pkgs/by-name/ir/irmago/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +        "TestVerifyInValidSig"
+> +        "TestVerifyValidSig"
+> +      ];
+> +    in
+> +    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/privacybydesign/irmago/releases/tag/v${src.tag}";
 
-diff --git a/pkgs/by-name/ne/nest/package.nix b/pkgs/by-name/ne/nest/package.nix
-index 827e0a2f417a..d30f94fd0ddd 100644
---- a/pkgs/by-name/ne/nest/package.nix
-+++ b/pkgs/by-name/ne/nest/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nest";
--  version = "3.8";
-+  version = "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "nest";
-     repo = "nest-simulator";
-     rev = "v${version}";
--    hash = "sha256-hysOe1ZZpCClVOGo0+UeCP7imAakXrZlnJ4V95zfiyA=";
-+    hash = "sha256-4tGLRAsJLOHl9frdo35p/uoTiT2zfstx1e+fv5+ZBCs=";
-   };
- 
-   postPatch = ''
+`src.tag` already contains the v
