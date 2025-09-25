@@ -1,43 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paretosecurity: 0.3.6 -> 0.3.8
-Date: Thu, 25 Sep 2025 19:16:49 +0000
-Message-ID: <446124.patch.fb73215b0b91@nixpkgs.nixlore.dev>
-In-Reply-To: <446124@nixpkgs.nixlore.dev>
-References: <446124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atd: respect system timezone
+Date: Thu, 25 Sep 2025 19:17:41 +0000
+Message-ID: <446125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446124/commits/fb73215b0b917a27ee8af2750ccd3839d8833839
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446125
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ebe462206b9e8f92e04239bebd91b3e04bad860)
----
- pkgs/by-name/pa/paretosecurity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Previously, the atd service ignored the system timezone and always used UTC. This caused scheduled jobs to run at the wrong local time.
 
-diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
-index ecf42a7727dd..a2b4fb7f56e9 100644
---- a/pkgs/by-name/pa/paretosecurity/package.nix
-+++ b/pkgs/by-name/pa/paretosecurity/package.nix
-@@ -17,16 +17,16 @@ buildGoModule (finalAttrs: {
-     webkitgtk_4_1
-   ];
-   pname = "paretosecurity";
--  version = "0.3.6";
-+  version = "0.3.8";
- 
-   src = fetchFromGitHub {
-     owner = "ParetoSecurity";
-     repo = "agent";
-     rev = finalAttrs.version;
--    hash = "sha256-7orZ9+vLUooHOmgw/i1JP6wOFvGaChX+EujtuYipxm0=";
-+    hash = "sha256-pqqcyWFyJX5IJkkLxAafbQu/8yygBsQL1/BAENFdk4g=";
-   };
- 
--  vendorHash = "sha256-y9x5RplVOr4mIOPTg86VvFWXkvZ1FTc9Ulc/yXb9/WU=";
-+  vendorHash = "sha256-6OQ9SPr9z+uoGeeJwo3jrr1nMECcHgULMvjn2G4uLx4=";
-   proxyVendor = true;
- 
-   # Skip building the Windows installer
+This commit sets the TZ environment variable from `time.timeZone` and adds a restart trigger so that atd automatically restarts when the timezone changes.
+
+Tested manually: after setting `time.timeZone = America/New_York`, scheduled at jobs run at the expected local times.
+
+Closes: https://github.com/NixOS/nixpkgs/issues/445872
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446125
+base-commit: 8e4efc7dfa8040b24ddb1422e35335041ba35129
