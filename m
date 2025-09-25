@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tmdbsimple: 2.9.2-unstable-2025-01-07 -> 2.9.1
-Date: Thu, 25 Sep 2025 17:57:06 +0000
-Message-ID: <446109.patch.ba490c05924e@nixpkgs.nixlore.dev>
-In-Reply-To: <446109@nixpkgs.nixlore.dev>
-References: <446109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan2: fix build with gcc15
+Date: Thu, 25 Sep 2025 17:57:32 +0000
+Message-ID: <446100.merged.1758823052@nixpkgs.nixlore.dev>
+In-Reply-To: <446100@nixpkgs.nixlore.dev>
+References: <446100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446109/commits/ba490c05924eb057f92ef302573f3fa5fddcbd2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446100
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tmdbsimple/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/tmdbsimple/default.nix b/pkgs/development/python-modules/tmdbsimple/default.nix
-index d629e66ac1ce..62bc15089725 100644
---- a/pkgs/development/python-modules/tmdbsimple/default.nix
-+++ b/pkgs/development/python-modules/tmdbsimple/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "tmdbsimple";
--  version = "2.9.2-unstable-2025-01-07";
-+  version = "2.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Merged into staging as 1c8ca9f36de9c4f71900b183da6326054e52b717.
