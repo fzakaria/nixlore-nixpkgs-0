@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
-Date: Thu, 25 Sep 2025 09:17:43 +0000
-Message-ID: <444225.rc2378389156@nixpkgs.nixlore.dev>
-In-Reply-To: <444225.patch.61aacedd9286@nixpkgs.nixlore.dev>
-References: <444225@nixpkgs.nixlore.dev> <444225.patch.61aacedd9286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apktool: 2.11.1 -> 2.12.1
+Date: Thu, 25 Sep 2025 10:22:22 +0000
+Message-ID: <444499.merged.1758795742@nixpkgs.nixlore.dev>
+In-Reply-To: <444499@nixpkgs.nixlore.dev>
+References: <444499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#discussion_r2378389156
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444499
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-> @@ -2,67 +2,108 @@
-> [...]
->  
-> -  postPatch = (duckdb.postPatch or "") + ''
-> -    # we can't use sourceRoot otherwise patches don't apply, because the patches apply to the C++ library
-> -    cd tools/pythonpkg
-> +  src = fetchFromGitHub {
-> +    owner = "duckdb";
-> +    repo = "duckdb-python";
-> +    rev = "v${version}";
-
-```suggestion
-    tag = "v${version}";
-```
+Merged into master as 66411b9c1134de548955833ef621dd66384aeb09.
