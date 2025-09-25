@@ -1,40 +1,40 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.llm-grok: 1.2.0 -> 1.3.0
-Date: Thu, 25 Sep 2025 23:48:25 +0000
-Message-ID: <446188.patch.c40f9290f25a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.llm-openai-plugin: 0.5 -> 0.6
+Date: Thu, 25 Sep 2025 23:48:26 +0000
+Message-ID: <446188.patch.ca8da5384d60@nixpkgs.nixlore.dev>
 In-Reply-To: <446188@nixpkgs.nixlore.dev>
 References: <446188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446188/commits/c40f9290f25a7c2c283cd66f97cd8a9cbdecf5cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446188/commits/ca8da5384d604019b6811f3401f56319f5af28df
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Hiepler/llm-grok/releases/tag/v1.3.0/CHANGELOG.md
+Changelog: https://github.com/simonw/llm-openai-plugin/releases/tag/0.6
 ---
- pkgs/development/python-modules/llm-grok/default.nix | 4 ++--
+ pkgs/development/python-modules/llm-openai-plugin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llm-grok/default.nix b/pkgs/development/python-modules/llm-grok/default.nix
-index 592a957d3768..beac4a76b661 100644
---- a/pkgs/development/python-modules/llm-grok/default.nix
-+++ b/pkgs/development/python-modules/llm-grok/default.nix
+diff --git a/pkgs/development/python-modules/llm-openai-plugin/default.nix b/pkgs/development/python-modules/llm-openai-plugin/default.nix
+index 27b17a3cc75e..f6e673366d81 100644
+--- a/pkgs/development/python-modules/llm-openai-plugin/default.nix
++++ b/pkgs/development/python-modules/llm-openai-plugin/default.nix
 @@ -15,14 +15,14 @@
- 
+ }:
  buildPythonPackage rec {
-   pname = "llm-grok";
--  version = "1.2.0";
-+  version = "1.3.0";
+   pname = "llm-openai-plugin";
+-  version = "0.5";
++  version = "0.6";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Hiepler";
-     repo = "llm-grok";
-     tag = "v${version}";
--    hash = "sha256-YSpo7dsQ0/s+sS2DXeLq7zHBdktxCr0P96vr6PtEu9o=";
-+    hash = "sha256-Z/q7A7lidtDPpuD+xnD7+puWxvUZi4ruO7l1AZEu1vU=";
+     owner = "simonw";
+     repo = "llm-openai-plugin";
+     tag = version;
+-    hash = "sha256-xlJS+xAKOo40hZH751yrvIuXZw1HQsB7K2anFoMxthU=";
++    hash = "sha256-PDjrsuZMt4XpYyRg8VRyHZmAu4gD5lLl6aQezhavOvc=";
    };
  
    build-system = [ setuptools ];
