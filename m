@@ -1,15 +1,51 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "squarepear" <squarepear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetxl: init at 10.8b
-Date: Thu, 25 Sep 2025 04:02:19 +0000
-Message-ID: <445933.closed.1758772939@nixpkgs.nixlore.dev>
-In-Reply-To: <445933@nixpkgs.nixlore.dev>
-References: <445933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdscript-formatter: init at 0.14.0
+Date: Thu, 25 Sep 2025 04:04:00 +0000
+Message-ID: <445935.c3332021664@nixpkgs.nixlore.dev>
+In-Reply-To: <445935@nixpkgs.nixlore.dev>
+References: <445935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445933
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445935#issuecomment-3332021664
+X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445935`
+Commit: [`f36373d9a8e682c7d683e0ee3be0bb1c171add43`](https://github.com/NixOS/nixpkgs/commit/f36373d9a8e682c7d683e0ee3be0bb1c171add43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f36373d9a8e682c7d683e0ee3be0bb1c171add43..pull/445935/head))
+Merge: [`76ea0d77976818cd68985c4ba229dbd3892d7f15`](https://github.com/NixOS/nixpkgs/commit/76ea0d77976818cd68985c4ba229dbd3892d7f15)
+
+Logs: https://github.com/squarepear/nixpkgs-review-gha/actions/runs/17996367512
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gdscript-formatter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gdscript-formatter
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- gdscript-formatter
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- gdscript-formatter
