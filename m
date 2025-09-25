@@ -1,27 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jorritvanderheide" <jorritvanderheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-notification-http: init at 1.7.0
-Date: Thu, 25 Sep 2025 07:47:09 +0000
-Message-ID: <445639.rc2378086764@nixpkgs.nixlore.dev>
-In-Reply-To: <445639.patch.4ec337ab0204@nixpkgs.nixlore.dev>
-References: <445639@nixpkgs.nixlore.dev> <445639.patch.4ec337ab0204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irmago: init at 0.19.0
+Date: Thu, 25 Sep 2025 07:47:39 +0000
+Message-ID: <445965.c3332642038@nixpkgs.nixlore.dev>
+In-Reply-To: <445965@nixpkgs.nixlore.dev>
+References: <445965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445639#discussion_r2378086764
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445965#issuecomment-3332642038
+X-GitHub-Login: jorritvanderheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crowdsec-notification-http/package.nix b/pkgs/by-name/cr/crowdsec-notification-http/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    mkdir -p $out/bin
-> +    cp notification-http $out/bin/
-> +
-> +    mkdir -p $out/share
-> +    cp http.yaml $out/share/
-> +  '';
-> +
-> +  meta = {
+Hi, it is my first time contributing to Nixpkgs, so please bear with me.
 
-add mainProgram
+- I am using checkFlags in the GO module to run the tests from the original repositories and was not sure of any additional tests are needed.
+- I also was not sure if I should update any release notes or not.
