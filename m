@@ -1,58 +1,34 @@
-From: "Brian McGillion" <bmg.avoin@gmail.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] espeak-ng: fix cross compiling issue
-Date: Thu, 25 Sep 2025 06:40:30 +0000
-Message-ID: <445958.patch.517223133936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] espeak-ng: Fix cross-compiled issues
+Date: Thu, 25 Sep 2025 06:40:39 +0000
+Message-ID: <445958.r3266005737@nixpkgs.nixlore.dev>
 In-Reply-To: <445958@nixpkgs.nixlore.dev>
 References: <445958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445958/commits/517223133936e3715d61f8d6b8ebd918077fd981
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445958#pullrequestreview-3266005737
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #445853
+## Pull Request Overview
 
-Fix the cross compilation issues that came from intonations being built
-by the native version of espeak-ng
+This PR fixes espeak-ng by updating to a newer unstable version and applying cross-compilation fixes. The primary motivation is to resolve build issues, particularly around cross-platform compilation and the libsonic dependency handling.
 
-Signed-off-by: Brian McGillion <bmg.avoin@gmail.com>
+- Updates espeak-ng from version 1.52.0 to 1.52.0.1-unstable-2025-09-09
+- Removes local libsonic.patch in favor of upstream patch from GitHub commit
+- Adds cross-compilation support by providing native espeak-ng for building intonations
+
+### Reviewed Changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/applications/audio/espeak-ng/libsonic.patch | Removes the local patch file completely |
+| pkgs/applications/audio/espeak-ng/default.nix | Updates version, source commit, replaces local patch with upstream one, and adds cross-compilation support |
+
 ---
- pkgs/applications/audio/espeak-ng/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/audio/espeak-ng/default.nix b/pkgs/applications/audio/espeak-ng/default.nix
-index 77e7df1e8549..71aa235bd663 100644
---- a/pkgs/applications/audio/espeak-ng/default.nix
-+++ b/pkgs/applications/audio/espeak-ng/default.nix
-@@ -28,6 +28,7 @@
-   sonicSupport ? true,
-   speechPlayerSupport ? true,
-   ucdSupport ? false,
-+  buildPackages,
- }:
- 
- let
-@@ -90,6 +91,10 @@ stdenv.mkDerivation rec {
-     ronn
-     makeWrapper
-     which
-+  ]
-+  # Provide a native espeak-ng when cross compiling so intonations can be built
-+  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    buildPackages.espeak-ng
-   ];
- 
-   buildInputs =
-@@ -105,6 +110,10 @@ stdenv.mkDerivation rec {
-     (lib.cmakeBool "USE_LIBSONIC" sonicSupport)
-     (lib.cmakeBool "USE_MBROLA" mbrolaSupport)
-     (lib.cmakeBool "USE_SPEECHPLAYER" speechPlayerSupport)
-+  ]
-+  # Point CMake to the native build’s binary dir when cross compiling
-+  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "-DNativeBuild_DIR=${buildPackages.espeak-ng}/bin/"
-   ];
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+**Tip:** Customize your code reviews with copilot-instructions.md. Create the file </NixOS/nixpkgs/new/master/.github?filename=copilot-instructions.md> or learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
