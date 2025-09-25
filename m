@@ -1,57 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: fix icon
-Date: Thu, 25 Sep 2025 16:41:38 +0000
-Message-ID: <446088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-desktop: fix icon
+Date: Thu, 25 Sep 2025 16:41:39 +0000
+Message-ID: <446088.patch.008142d518b9@nixpkgs.nixlore.dev>
+In-Reply-To: <446088@nixpkgs.nixlore.dev>
+References: <446088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446088/commits/008142d518b91951e91ef1adbfe00c14dae827de
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 see https://github.com/element-hq/element-desktop/commit/954e11947e7dc7292c5ebaccc3d22892ea23d02b
-
-Now I have an icon in my KDE taskbar back 😄
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/el/element-desktop/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446088
-base-commit: 7ed73e49a8bd797a26c6a2bd884bb2bce09fa38e
+diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+index 5597133194ba..bda8b0ebce76 100644
+--- a/pkgs/by-name/el/element-desktop/package.nix
++++ b/pkgs/by-name/el/element-desktop/package.nix
+@@ -111,11 +111,10 @@ stdenv.mkDerivation (
+       cp $out/share/element/electron/lib/i18n/strings/en_EN.json $out/share/element/electron/lib/i18n/strings/en-us.json
+       ln -s $out/share/element/electron/lib/i18n/strings/en{-us,}.json
+ 
+-      # icons
+-      for icon in $out/share/element/electron/build/icons/*.png; do
+-        mkdir -p "$out/share/icons/hicolor/$(basename $icon .png)/apps"
+-        ln -s "$icon" "$out/share/icons/hicolor/$(basename $icon .png)/apps/element.png"
+-      done
++      # icon
++      icon=$out/share/element/electron/build/icon.png
++      mkdir -p "$out/share/icons/hicolor/512x512/apps"
++      ln -s "$icon" "$out/share/icons/hicolor/512x512/apps/element.png"
+ 
+       # desktop item
+       mkdir -p "$out/share"
