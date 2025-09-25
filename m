@@ -1,61 +1,64 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "Louis Thevenet" <louis.tvnt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yek: 0.21.0 -> 0.25.0
-Date: Thu, 25 Sep 2025 14:26:40 +0000
-Message-ID: <446050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yek: 0.21.0 -> 0.25.0
+Date: Thu, 25 Sep 2025 14:26:41 +0000
+Message-ID: <446050.patch.fda4c6c55197@nixpkgs.nixlore.dev>
+In-Reply-To: <446050@nixpkgs.nixlore.dev>
+References: <446050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446050/commits/fda4c6c55197c2bd500197b145b7a6cc83083b2b
 X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bodo-run/yek/compare/v0.21.0..v0.25.0
-Changelogs:
-- https://github.com/bodo-run/yek/releases/tag/v0.23.0
-- https://github.com/bodo-run/yek/releases/tag/v0.24.0
-- https://github.com/bodo-run/yek/releases/tag/v0.25.0
-
-I disabled the check phase due to the `--skip` arguments being passed to the executable.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ye/yek/package.nix | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446050
-base-commit: 6248c8d5ee6d919f3b1ecb7f17cc3d3f9ef534d7
+diff --git a/pkgs/by-name/ye/yek/package.nix b/pkgs/by-name/ye/yek/package.nix
+index 23fe911c5e3f..d4df6f721c16 100644
+--- a/pkgs/by-name/ye/yek/package.nix
++++ b/pkgs/by-name/ye/yek/package.nix
+@@ -8,7 +8,7 @@
+   versionCheckHook,
+ }:
+ let
+-  version = "0.21.0";
++  version = "0.25.0";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "yek";
+@@ -18,25 +18,21 @@ rustPlatform.buildRustPackage {
+     owner = "bodo-run";
+     repo = "yek";
+     tag = "v${version}";
+-    hash = "sha256-GAG5SCcxWL0JbngE2oOadVhOt2ppep6rIbYjIF2y3jI=";
++    hash = "sha256-6yHQyl4UnRQlmWkBbAvUEBZnrHW3GsrrFZyOU+p3mjE=";
+   };
+ 
+-  cargoHash = "sha256-uShKrH4fdLDJX4ZX0TWXCyFctEH0C98B/STY9j6aH8A=";
++  cargoHash = "sha256-WheN8rk/LwKTVg0mDorbXGBvojISSu1KtknFkWmpLMk=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ];
+ 
+   env.OPENSSL_NO_VENDOR = 1;
+ 
+-  checkFlags = [
+-    # Tests with git fail
+-    "--skip=e2e_tests::test_git_boost_config"
+-    "--skip=e2e_tests::test_git_integration"
+-    "--skip=lib_tests::test_serialize_repo_with_git"
+-    "--skip=priority_tests::test_get_recent_commit_times_empty_repo"
+-    "--skip=priority_tests::test_get_recent_commit_times_with_git"
+-    "--skip=priority_tests::test_get_recent_commit_times_git_failure"
+-  ];
++  # Tests using git fail
++  # Skipping individual checks causes failure as `--skip` flags
++  # end up passed to executable
++  # > error: unexpected argument '--skip' found
++  doCheck = false;
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
