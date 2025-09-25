@@ -1,54 +1,42 @@
-From: "starsep" <starsep@users.noreply.github.com>
+From: "Filip Czaplicki" <github@starsep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gol: 1.0.2 -> 1.2.0
-Date: Thu, 25 Sep 2025 17:39:14 +0000
-Message-ID: <446107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gol: 1.0.2 -> 1.2.0
+Date: Thu, 25 Sep 2025 17:39:15 +0000
+Message-ID: <446107.patch.c97c0b5f7f97@nixpkgs.nixlore.dev>
+In-Reply-To: <446107@nixpkgs.nixlore.dev>
+References: <446107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446107/commits/c97c0b5f7f97d7a9ca66d294e987abd97a3d93f6
 X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/go/gol/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446107
-base-commit: 8913c168d1c56dc49a7718685968f38752171c3b
+diff --git a/pkgs/by-name/go/gol/package.nix b/pkgs/by-name/go/gol/package.nix
+index b71f97318f8d..bd838f576e0d 100644
+--- a/pkgs/by-name/go/gol/package.nix
++++ b/pkgs/by-name/go/gol/package.nix
+@@ -8,16 +8,16 @@
+ 
+ maven.buildMavenPackage rec {
+   pname = "gol";
+-  version = "1.0.2";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "clarisma";
+     repo = "gol-tool";
+     tag = version;
+-    hash = "sha256-roFtoSpNByNVGkl7ESt5O6b4voVzX8Nbow1dI6Sqgss";
++    hash = "sha256-AnPm5Mooww9kAMWLnM36z8DVRGfIIEiqUE65tgNuKm8=";
+   };
+ 
+-  mvnHash = "sha256-lKmoftSkyyb/pIthrsJaZ3p9l5V5K3FdK6sOBoZyhe8";
++  mvnHash = "sha256-YD28YX0RKuxOEWuK12ToOnFFrUPqA9xZ+EmsCt1fDPI=";
+   mvnParameters = "compile assembly:single -Dmaven.test.skip=true";
+ 
+   nativeBuildInputs = [ makeWrapper ];
