@@ -1,33 +1,19 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.8.0 -> 24.9.0
-Date: Thu, 25 Sep 2025 22:03:54 +0000
-Message-ID: <446172.patch.b2cc08c552c9@nixpkgs.nixlore.dev>
-In-Reply-To: <446172@nixpkgs.nixlore.dev>
-References: <446172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: 1.88.1 -> 1.88.3
+Date: Thu, 25 Sep 2025 22:05:28 +0000
+Message-ID: <446102.r3269590263@nixpkgs.nixlore.dev>
+In-Reply-To: <446102@nixpkgs.nixlore.dev>
+References: <446102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446172/commits/b2cc08c552c95fd1dda4bca4df7c51c61b04d239
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446102#pullrequestreview-3269590263
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index d8ef0db55fd0..d1e28c481f44 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -26,8 +26,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "24.8.0";
--  sha256 = "1c03b362ebf4740d4758b9a3d3087e3de989f54823650ec80b47090ef414b2e0";
-+  version = "24.9.0";
-+  sha256 = "f17bc4cb01f59098c34a288c1bb109a778867c14eeb0ebbd608d0617b1193bbf";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+LGTM, thank you! :-D
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
