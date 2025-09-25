@@ -1,30 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "M0ustach3" <M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.uxsim: add meta.changelog
-Date: Thu, 25 Sep 2025 06:57:47 +0000
-Message-ID: <445960.patch.85d7db4a2083@nixpkgs.nixlore.dev>
-In-Reply-To: <445960@nixpkgs.nixlore.dev>
-References: <445960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: Change service type to `notify` like upstream
+Date: Thu, 25 Sep 2025 07:00:58 +0000
+Message-ID: <445625.c3332460353@nixpkgs.nixlore.dev>
+In-Reply-To: <445625@nixpkgs.nixlore.dev>
+References: <445625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445960/commits/85d7db4a20833e00d072e8cdb5964375bed4a9c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445625#issuecomment-3332460353
+X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uxsim/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> > It's tricky. We could discuss on this PR or another closed PR. Maybe discourse. Or we could try make a temporary Matrix room or group.
+> 
+> I prefer discord. Would that be fine for you? @M0ustach3 Do you have an opinion on this subject? Would you like to be in such a "discussion room" as well?
 
-diff --git a/pkgs/development/python-modules/uxsim/default.nix b/pkgs/development/python-modules/uxsim/default.nix
-index 536203271c5a..e728ce1b5120 100644
---- a/pkgs/development/python-modules/uxsim/default.nix
-+++ b/pkgs/development/python-modules/uxsim/default.nix
-@@ -55,6 +55,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with lib; {
-+    changelog = "https://github.com/toruseo/UXsim/releases/tag/${src.tag}";
-     description = "Vehicular traffic flow simulator in road network, written in pure Python";
-     homepage = "https://github.com/toruseo/UXsim";
-     license = licenses.mit;
+I don’t really have a fixed opinion on that ! However, I’m not really into going to a discord/matrix/whatever room but feel free to mention me If a big change is being discussed about on GH ! 
+
+Cheers
