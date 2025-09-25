@@ -1,15 +1,15 @@
-From: "jhoobergs" <jhoobergs@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer: 0.3.2308 -> 0.3.2593
-Date: Thu, 25 Sep 2025 12:08:49 +0000
-Message-ID: <446008.c3333638643@nixpkgs.nixlore.dev>
-In-Reply-To: <446008@nixpkgs.nixlore.dev>
-References: <446008@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: Zen-browser
+Date: Thu, 25 Sep 2025 12:09:10 +0000
+Message-ID: <446017.c3333639829@nixpkgs.nixlore.dev>
+In-Reply-To: <446017@nixpkgs.nixlore.dev>
+References: <446017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446008#issuecomment-3333638643
-X-GitHub-Login: jhoobergs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446017#issuecomment-3333639829
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comments should be resolved now.
+I understand that it is a lot of work - but will it be possible to split this work across multiple PRs? It doesn't look like that. As long as everything is in *one* PR, the PR is right place to track. No issue needed.
