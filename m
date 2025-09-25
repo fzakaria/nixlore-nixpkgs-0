@@ -1,32 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1464 -> 3.0.1466
-Date: Thu, 25 Sep 2025 16:53:08 +0000
-Message-ID: <446081.c3335072305@nixpkgs.nixlore.dev>
-In-Reply-To: <446081@nixpkgs.nixlore.dev>
-References: <446081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydaikin: 2.16.1 -> 2.17.0
+Date: Thu, 25 Sep 2025 16:54:03 +0000
+Message-ID: <446073.merged.1758819243@nixpkgs.nixlore.dev>
+In-Reply-To: <446073@nixpkgs.nixlore.dev>
+References: <446073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446081#issuecomment-3335072305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446073
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446081`
-Commit: `ed22e5ff1d05ef53da446884acc7f69fc648407d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- open-webui
-- open-webui.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Merged into master as c48249e0801c5cc14d250c803318d43d5ea358dd.
