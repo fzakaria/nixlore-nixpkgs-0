@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_yt-dlp_2025.09.05_=E2=86=92_2025.09.23?=
-Date: Thu, 25 Sep 2025 06:31:46 +0000
-Message-ID: <445900.c3332379232@nixpkgs.nixlore.dev>
-In-Reply-To: <445900@nixpkgs.nixlore.dev>
-References: <445900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbase: init at 0.1-unstable-2025-09-19
+Date: Thu, 25 Sep 2025 06:32:42 +0000
+Message-ID: <445891.c3332381337@nixpkgs.nixlore.dev>
+In-Reply-To: <445891@nixpkgs.nixlore.dev>
+References: <445891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445900#issuecomment-3332379232
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445891#issuecomment-3332381337
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to find a PR, usually the best way is to search for something like: ``yt-dlp in:title``
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445891`
+Commit: `8da5e742da249d821ab2779fd0dfec0899810456`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sbase
