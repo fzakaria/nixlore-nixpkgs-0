@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "danielgafni" <danielgafni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proj: 9.6.1 -> 9.7.0
-Date: Thu, 25 Sep 2025 12:06:15 +0000
-Message-ID: <445278.merged.1758801975@nixpkgs.nixlore.dev>
-In-Reply-To: <445278@nixpkgs.nixlore.dev>
-References: <445278@nixpkgs.nixlore.dev>
+Subject: Re: slack: broken DPI scaling on wayland
+Date: Thu, 25 Sep 2025 12:08:13 +0000
+Message-ID: <445220.c3333636743@nixpkgs.nixlore.dev>
+In-Reply-To: <445220@nixpkgs.nixlore.dev>
+References: <445220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445278
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445220#issuecomment-3333636743
+X-GitHub-Login: danielgafni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be304fffc105fd72f47eabc1c45b1d035a4db3b9.
+By the way, I'm having the same issue with Telegram. It's fixed by `QT_QPA_PLATFORM=wayland`
