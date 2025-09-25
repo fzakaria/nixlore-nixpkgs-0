@@ -1,27 +1,28 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpgme2: init at 2.0.1; gpgmepp, gpgmepy: init at 2.0.0
-Date: Wed, 24 Sep 2025 15:55:10 +0000
-Message-ID: <434821.rc2376279802@nixpkgs.nixlore.dev>
-In-Reply-To: <434821.rc2347303048@nixpkgs.nixlore.dev>
-References: <434821@nixpkgs.nixlore.dev> <434821.rc2347303048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 2.53.1544 -> 2.54.1554
+Date: Thu, 25 Sep 2025 10:11:29 +0000
+Message-ID: <434783.c3333245215@nixpkgs.nixlore.dev>
+In-Reply-To: <434783@nixpkgs.nixlore.dev>
+References: <434783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434821#discussion_r2376279802
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434783#issuecomment-3333245215
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpgme2/package.nix b/pkgs/by-name/gp/gpgme2/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "mirror://gnupg/gpgme/gpgme-${finalAttrs.version}.tar.bz2";
-> +    hash = "sha256-3fFh08Qf9qP8uvS+bG4wXKTvHMPx7N/ODIwqFnwMw20=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    autoreconfHook
-> +    gnupg
+@sehe Yes it is automated, however the bot can be delayed by many days, even weeks. It is rather slow.
 
-I am not. Again this version is based on the gpgme package.nix. What concerns come to your mind that this could pose an issue for cross, @SuperSandro2000?
+A manual PR is always welcome to speed the process up. 
+
+You can use the update script to easily create the patch:
+
+```
+cd your-nixpkgs/
+./pkgs/by-name/ro/roon-server/update.py
+git diff pkgs/by-name/ro/roon-server/package.nix
+# git add, git commit etc
+```
+
+I'll let you try that out if if you want and refrain for creating the PR for the new 2.55.1559
