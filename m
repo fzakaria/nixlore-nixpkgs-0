@@ -1,30 +1,15 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shader-slang: 2025.16.1 -> 2025.17.1
-Date: Thu, 25 Sep 2025 01:59:23 +0000
-Message-ID: <443924.c3331406676@nixpkgs.nixlore.dev>
-In-Reply-To: <443924@nixpkgs.nixlore.dev>
-References: <443924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.multipart_form-{eio,miou}: init at 0.7.0
+Date: Thu, 25 Sep 2025 04:21:05 +0000
+Message-ID: <443949.merged.1758774065@nixpkgs.nixlore.dev>
+In-Reply-To: <443949@nixpkgs.nixlore.dev>
+References: <443949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443924#issuecomment-3331406676
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443949
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 443924`
-Commit: `e8512a075f1e5dafcc4bb41a0f3a811e15676aac`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- shader-slang
-- shader-slang.debug
-- shader-slang.dev
-- shader-slang.doc
+Merged into master as 9065f12169d257765a22b427ac1b4b0407500c11.
