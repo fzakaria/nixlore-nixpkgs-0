@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] frp: 0.64.0 -> 0.65.0
-Date: Thu, 25 Sep 2025 14:30:56 +0000
-Message-ID: <446051.patch.a348c1d3f16d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] frp: modernize
+Date: Thu, 25 Sep 2025 14:30:57 +0000
+Message-ID: <446051.patch.c67a25372b65@nixpkgs.nixlore.dev>
 In-Reply-To: <446051@nixpkgs.nixlore.dev>
 References: <446051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446051/commits/a348c1d3f16d9a1f423cbc420af3bca40a3575ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446051/commits/c67a25372b65e622c47865d60dedef61af94f475
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/frp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fr/frp/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/fr/frp/package.nix b/pkgs/by-name/fr/frp/package.nix
-index 14212b58d701..bfdca1955358 100644
+index bfdca1955358..74f9021d1c26 100644
 --- a/pkgs/by-name/fr/frp/package.nix
 +++ b/pkgs/by-name/fr/frp/package.nix
-@@ -7,16 +7,16 @@
+@@ -5,14 +5,14 @@
+   nixosTests,
+ }:
  
- buildGoModule rec {
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
    pname = "frp";
--  version = "0.64.0";
-+  version = "0.65.0";
+   version = "0.65.0";
  
    src = fetchFromGitHub {
      owner = "fatedier";
      repo = "frp";
-     rev = "v${version}";
--    hash = "sha256-DnuywtyBBIvyB29HYFSRiBcY+jNY8rK54roJMQdQNZA=";
-+    hash = "sha256-H7iFrp+XevT4+3b72EkBTJKMGSPGCmRbi56RQIOXaMg=";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-H7iFrp+XevT4+3b72EkBTJKMGSPGCmRbi56RQIOXaMg=";
    };
  
--  vendorHash = "sha256-bSYwMevCTusvkcBFdWvYw+3E1H4GshoaiX8ilEWKmQk=";
-+  vendorHash = "sha256-lwLBGVN9wQLT8J5EyGVf1gsC89GQms2NXh9YTfjYKhY=";
+@@ -29,7 +29,7 @@ buildGoModule rec {
+     frp = nixosTests.frp;
+   };
  
-   doCheck = false;
- 
+-  meta = with lib; {
++  meta = {
+     description = "Fast reverse proxy";
+     longDescription = ''
+       frp is a fast reverse proxy to help you expose a local server behind a
+@@ -38,7 +38,7 @@ buildGoModule rec {
+       internal services by domain name. frp also has a P2P connect mode.
+     '';
+     homepage = "https://github.com/fatedier/frp";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ Br1ght0ne ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ Br1ght0ne ];
+   };
+-}
++})
