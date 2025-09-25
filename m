@@ -1,38 +1,22 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "aSapien" <aSapien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] portmaster: init at 2.2.1; nixos/portmaster: init
-Date: Thu, 25 Sep 2025 09:10:04 +0000
-Message-ID: <442904.rc2378365551@nixpkgs.nixlore.dev>
-In-Reply-To: <442904.patch.1191021a7a48@nixpkgs.nixlore.dev>
-References: <442904@nixpkgs.nixlore.dev> <442904.patch.1191021a7a48@nixpkgs.nixlore.dev>
+Subject: Re: esphome: fails to build projects based on `esp-idf` framework due to platformio
+Date: Thu, 25 Sep 2025 09:28:10 +0000
+Message-ID: <442676.c3333084324@nixpkgs.nixlore.dev>
+In-Reply-To: <442676@nixpkgs.nixlore.dev>
+References: <442676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#discussion_r2378365551
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442676#issuecomment-3333084324
+X-GitHub-Login: aSapien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
-> @@ -0,0 +1,291 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Free and open-source application firewall";
-> +    homepage = "https://safing.io/portmaster/";
-> +    license = licenses.gpl3Only;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ WitteShadovv ];
-> +    mainProgram = "portmaster";
-> +  };
+I'm getting the "second run" error from the get go, and consistently:
 
-```suggestion
-  meta = {
-    description = "Free and open-source application firewall";
-    homepage = "https://safing.io/portmaster/";
-    license = lib.licenses.gpl3Only;
-    platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ WitteShadovv ];
-    mainProgram = "portmaster";
-  };
 ```
-
-https://github.com/NixOS/nixpkgs/issues/208242
+...
+ModuleNotFoundError: No module named 'kconfiglib.core'; 'kconfiglib' is not a package
+CMake Error at /Users/dimar/.platformio/packages/framework-espidf/tools/cmake/kconfig.cmake:209 (message):
+...
+```
