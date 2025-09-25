@@ -1,17 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/open-webui: 'itsdangerous' is missing
-Date: Thu, 25 Sep 2025 11:41:07 +0000
-Message-ID: <445959.c3333544432@nixpkgs.nixlore.dev>
-In-Reply-To: <445959@nixpkgs.nixlore.dev>
-References: <445959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: Don't add python dependency by default
+Date: Thu, 25 Sep 2025 11:41:08 +0000
+Message-ID: <445799.rc2378803323@nixpkgs.nixlore.dev>
+In-Reply-To: <445799.patch.94a62b70da0d@nixpkgs.nixlore.dev>
+References: <445799@nixpkgs.nixlore.dev> <445799.patch.94a62b70da0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445959#issuecomment-3333544432
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445799#discussion_r2378803323
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime, I opened a PR to add the missing dependency: https://github.com/NixOS/nixpkgs/pull/446013
+> diff --git a/pkgs/by-name/ip/iproute2/package.nix b/pkgs/by-name/ip/iproute2/package.nix
+> @@ -55,8 +55,9 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    outputs = [
+> -    "out"
+>      "dev"
+> +    "out"
 
-I would have used a patch if it would have been fixed upstream, but it's not the case yet.
+```suggestion
+    "out"
+    "dev"
+```
+because $out should remain the default
