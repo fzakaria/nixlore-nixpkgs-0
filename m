@@ -1,21 +1,24 @@
-From: "RisGar" <RisGar@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doomrunner: fix postInstall on darwin
-Date: Thu, 25 Sep 2025 22:40:45 +0000
-Message-ID: <446176.c3336150239@nixpkgs.nixlore.dev>
-In-Reply-To: <446176@nixpkgs.nixlore.dev>
-References: <446176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: 1.52.1 -> 1.54.1
+Date: Thu, 25 Sep 2025 22:41:20 +0000
+Message-ID: <446121.rc2380468568@nixpkgs.nixlore.dev>
+In-Reply-To: <446121.patch.2e3f25673376@nixpkgs.nixlore.dev>
+References: <446121@nixpkgs.nixlore.dev> <446121.patch.2e3f25673376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446176#issuecomment-3336150239
-X-GitHub-Login: RisGar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446121#discussion_r2380468568
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for your contribution! Changes look good. I don't have a Darwin system, so I can't actually test it. I suppose my only concern is the icon for the app--does it show up on Darwin as expected?
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -167,6 +167,18 @@ in
+>          '';
+>        };
+>  
+> +      nbft = mkOption {
 
-Yes, the icon works when I tested it locally as it should be included in the `.app` folder during build
+This doesn't hook up to `cfg.package`.
 
-> It can be culled down if you think that's better.
-
-After looking at the documentation of DoomRunner I found that it doesn't really specify what exactly it is compatible with, so I presume leaving it as all should be fine.
+Also, you should mention that setting this option would force a rebuild of NetworkManager.
