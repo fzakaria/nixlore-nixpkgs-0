@@ -1,59 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boringssl: unstable-2024-09-20 -> 0.20250818.0
-Date: Thu, 25 Sep 2025 13:10:25 +0000
-Message-ID: <445812.c3333925162@nixpkgs.nixlore.dev>
-In-Reply-To: <445812@nixpkgs.nixlore.dev>
-References: <445812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.16.2 -> 0.17.0, uiua-unstable: 0.17.0-rc.2 -> 0.17.0
+Date: Thu, 25 Sep 2025 13:12:29 +0000
+Message-ID: <445712.merged.1758805949@nixpkgs.nixlore.dev>
+In-Reply-To: <445712@nixpkgs.nixlore.dev>
+References: <445712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445812#issuecomment-3333925162
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445712
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445812`
-Commit: `09ee233a751b27b370771f67f2aab2dd771275b1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 33 packages built:
-
-- boringssl
-- boringssl.bin
-- boringssl.dev
-- janus-gateway
-- janus-gateway.dev
-- janus-gateway.doc
-- janus-gateway.man
-- libsignal-ffi
-- mautrix-signal
-- open-webui
-- open-webui.dist
-- python312Packages.ddgs
-- python312Packages.ddgs.dist
-- python312Packages.duckduckgo-search
-- python312Packages.duckduckgo-search.dist
-- python312Packages.primp
-- python312Packages.primp.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.ddgs
-- python313Packages.ddgs.dist
-- python313Packages.duckduckgo-search
-- python313Packages.duckduckgo-search.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- signal-desktop
-- ustreamer
+Merged into master as 8802ade1fb9f5b1f253b4fd8b073cf6af4b309a4.
