@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yara-x: 1.6.0 -> 1.7.1
-Date: Thu, 25 Sep 2025 16:00:43 +0000
-Message-ID: <444514.c3334878168@nixpkgs.nixlore.dev>
-In-Reply-To: <444514@nixpkgs.nixlore.dev>
-References: <444514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
+Date: Thu, 25 Sep 2025 16:31:07 +0000
+Message-ID: <444470.rc2379720473@nixpkgs.nixlore.dev>
+In-Reply-To: <444470.rc2378800827@nixpkgs.nixlore.dev>
+References: <444470@nixpkgs.nixlore.dev> <444470.rc2378800827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444514#issuecomment-3334878168
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#discussion_r2379720473
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/os-specific/cygwin/default.nix b/pkgs/os-specific/cygwin/default.nix
+> @@ -17,6 +17,9 @@ makeScopeWithSplicing' {
+>        w32api = callPackage ./w32api { };
+>        w32api-headers = callPackage ./w32api/headers.nix { };
+>  
+> +      newlib-cygwin = callPackage ./newlib-cygwin { };
+> +      # this is here to avoid symlinks being made to cygwin1.dll in /nix/store
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-444514-to-release-25.05 origin/release-25.05
-cd .worktree/backport-444514-to-release-25.05
-git switch --create backport-444514-to-release-25.05
-git cherry-pick -x 627b79c1d3cd85488ad4ba34e1e24e0168b02ac3
-```
+This is related to what I said below:
+
+> Activating a full runnable system will likely involve copying cygwin1.dll to a consistent location (e.g. /bin/cygwin1.dll) and booting it with $PATH.
+
+This may change once we get things up and running on windows.
