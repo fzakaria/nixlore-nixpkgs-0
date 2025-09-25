@@ -1,15 +1,15 @@
-From: "danielgafni" <danielgafni@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slack: broken DPI scaling on wayland
-Date: Thu, 25 Sep 2025 12:08:13 +0000
-Message-ID: <445220.c3333636743@nixpkgs.nixlore.dev>
-In-Reply-To: <445220@nixpkgs.nixlore.dev>
-References: <445220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycaption: 2.2.16 -> 2.2.18
+Date: Thu, 25 Sep 2025 12:08:26 +0000
+Message-ID: <445528.c3333637415@nixpkgs.nixlore.dev>
+In-Reply-To: <445528@nixpkgs.nixlore.dev>
+References: <445528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445220#issuecomment-3333636743
-X-GitHub-Login: danielgafni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445528#issuecomment-3333637415
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, I'm having the same issue with Telegram. It's fixed by `QT_QPA_PLATFORM=wayland`
+@NickCao We already updated nltk.
