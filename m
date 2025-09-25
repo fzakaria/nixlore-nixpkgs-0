@@ -1,15 +1,27 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "jorritvanderheide" <jorritvanderheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {xorg-server,xvfb}: refactor, move to pkgs/by-name, and rename from xorg.xorgserver
-Date: Thu, 25 Sep 2025 14:46:19 +0000
-Message-ID: <446052.c3334542999@nixpkgs.nixlore.dev>
-In-Reply-To: <446052@nixpkgs.nixlore.dev>
-References: <446052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irmago: init at 0.19.0
+Date: Thu, 25 Sep 2025 14:49:25 +0000
+Message-ID: <445965.rc2379436666@nixpkgs.nixlore.dev>
+In-Reply-To: <445965.rc2378880515@nixpkgs.nixlore.dev>
+References: <445965@nixpkgs.nixlore.dev> <445965.rc2378880515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446052#issuecomment-3334542999
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445965#discussion_r2379436666
+X-GitHub-Login: jorritvanderheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-probably better like this (the first stage darwin build is not part of the global package set)
+> diff --git a/pkgs/by-name/ir/irmago/package.nix b/pkgs/by-name/ir/irmago/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +        "TestVerifyInValidSig"
+> +        "TestVerifyValidSig"
+> +      ];
+> +    in
+> +    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/privacybydesign/irmago/releases/tag/v${src.tag}";
+
+Ah, of course 🤦‍♂️
