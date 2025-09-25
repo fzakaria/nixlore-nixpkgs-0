@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/docker-rootless: add option to autoprune on schedule
-Date: Thu, 25 Sep 2025 06:25:07 +0000
-Message-ID: <445757.r3265959510@nixpkgs.nixlore.dev>
-In-Reply-To: <445757@nixpkgs.nixlore.dev>
-References: <445757@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_yt-dlp_2025.09.05_=E2=86=92_2025.09.23?=
+Date: Thu, 25 Sep 2025 06:31:46 +0000
+Message-ID: <445900.c3332379232@nixpkgs.nixlore.dev>
+In-Reply-To: <445900@nixpkgs.nixlore.dev>
+References: <445900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445757#pullrequestreview-3265959510
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445900#issuecomment-3332379232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-forgot a couple more
+If you want to find a PR, usually the best way is to search for something like: ``yt-dlp in:title``
