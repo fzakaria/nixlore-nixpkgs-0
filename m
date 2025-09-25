@@ -1,53 +1,95 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vial: build from source
-Date: Thu, 25 Sep 2025 09:21:07 +0000
-Message-ID: <445989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.fbs: init at 1.2.7
+Date: Thu, 25 Sep 2025 09:21:08 +0000
+Message-ID: <445989.patch.68a3878b11bb@nixpkgs.nixlore.dev>
+In-Reply-To: <445989@nixpkgs.nixlore.dev>
+References: <445989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445989/commits/68a3878b11bbfcfd83884708ec3dd9ee9dcdf5ab
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/fbs/default.nix            | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fbs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/445989
-base-commit: eea7f506a256e474da412c50e191a58eb72d4555
+diff --git a/pkgs/development/python-modules/fbs/default.nix b/pkgs/development/python-modules/fbs/default.nix
+new file mode 100644
+index 000000000000..c976c4f4fb74
+--- /dev/null
++++ b/pkgs/development/python-modules/fbs/default.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  python,
++  buildPythonPackage,
++  setuptools,
++  fetchFromGitHub,
++  unittestCheckHook,
++  rsa,
++}:
++
++buildPythonPackage rec {
++  pname = "fbs";
++  version = "1.2.7";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mherrmann";
++    repo = "fbs";
++    tag = "v${version}";
++    hash = "sha256-m7q0sW6/vo9JxnMGwlg3v2NzzV6wLnagYwpf+9SQa6w=";
++  };
++
++  pythonRemoveDeps = [ "pyinstaller" ];
++
++  optional-dependencies = {
++    licensing = [
++      rsa
++    ];
++  };
++
++  nativeCheckInputs = [
++    setuptools
++    unittestCheckHook
++  ]
++  ++ lib.flatten (builtins.attrValues optional-dependencies);
++
++  # For now, only the runtime package is actually working, because the `fbs`
++  # project tooling is intentionally limited to python <= 3.6:
++  # https://github.com/mherrmann/fbs/blob/dbd3854106de6c17e052b627fb3be5fc35989b0a/fbs/__init__.py#L24
++  unittestFlagsArray = [ "tests/test_fbs_runtime" ];
++  pythonImportsCheck = [ "fbs_runtime" ];
++
++  # Not appropriate since we are not expecting to fulfill all dependencies of `fbs`, only `fbs_runtime`.
++  # Also pythonRemoveDeps is not working properly.
++  dontCheckRuntimeDeps = true;
++
++  meta = {
++    description = "Framework for creating cross-platform desktop applications with Python and Qt";
++    homepage = "https://build-system.fman.io";
++    license = lib.licenses.gpl3Plus;
++    platforms = python.meta.platforms;
++    changelog = "https://github.com/mherrmann/fbs/releases/tag/${src.tag}";
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e6528c889bf3..754de53fbc5b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5115,6 +5115,8 @@ self: super: with self; {
+ 
+   fb-re2 = callPackage ../development/python-modules/fb-re2 { };
+ 
++  fbs = callPackage ../development/python-modules/fbs { };
++
+   fe25519 = callPackage ../development/python-modules/fe25519 { };
+ 
+   feather-format = callPackage ../development/python-modules/feather-format { };
