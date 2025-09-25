@@ -1,15 +1,27 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "jhoobergs" <jhoobergs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mrs-update-script: init at 1.0.0
-Date: Thu, 25 Sep 2025 19:00:00 +0000
-Message-ID: <445928.c3335555443@nixpkgs.nixlore.dev>
-In-Reply-To: <445928@nixpkgs.nixlore.dev>
-References: <445928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer: 0.3.2308 -> 0.3.2593
+Date: Thu, 25 Sep 2025 19:05:18 +0000
+Message-ID: <446008.rc2380075820@nixpkgs.nixlore.dev>
+In-Reply-To: <446008.rc2379242619@nixpkgs.nixlore.dev>
+References: <446008@nixpkgs.nixlore.dev> <446008.rc2379242619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445928#issuecomment-3335555443
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446008#discussion_r2380075820
+X-GitHub-Login: jhoobergs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked on Matrix and was told it was fine to put it as a separate package, since there isn't really a "root" package and they're all separate apps by the same developer. Otherwise it would be marking one of the packages as the "main" one and all the other ones following it.
+> diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
+> @@ -20,13 +20,13 @@ let
+> [...]
+>  
+> -  releaseTag = "2025-02-17";
+> +  releaseTag = "2025-08-25";
+>  
+>    src = fetchFromGitHub {
+>      owner = "rust-lang";
+>      repo = "rust-analyzer";
+>      rev = releaseTag;
+
+Done
