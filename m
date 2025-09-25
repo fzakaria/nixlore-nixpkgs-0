@@ -1,19 +1,48 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Zen-browser
-Date: Thu, 25 Sep 2025 12:07:08 +0000
-Message-ID: <446017.c3333632761@nixpkgs.nixlore.dev>
-In-Reply-To: <446017@nixpkgs.nixlore.dev>
-References: <446017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.stringzilla: 3.12.6 -> 4.0.14
+Date: Thu, 25 Sep 2025 12:08:42 +0000
+Message-ID: <445741.c3333638283@nixpkgs.nixlore.dev>
+In-Reply-To: <445741@nixpkgs.nixlore.dev>
+References: <445741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446017#issuecomment-3333632761
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445741#issuecomment-3333638283
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand why adding a single package needs a tracking issue. Tracking issues are to track work across _multiple_ things. AFAIK, there is already a PR open, which is the perfect place to track progress.
-> 
-> What am I missing?
+## `nixpkgs-review` result
 
-It's a big rework of packaging this browser including not "relying on surfer" and countless maintainers said it's "not ready for nixpkgs" because of the countless security issues. I made this tracking issue for people who wanted to keep track on my pr https://github.com/NixOS/nixpkgs/pull/363992 when it will look like releasing and what work needs to be done for those who want to contribute.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445741`
+Commit: `1654317cb8b21222d5e2a02a6c12f03a493b6434`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- immich-machine-learning
+- immich-machine-learning.dist
+- python312Packages.affine-gaps
+- python312Packages.affine-gaps.dist
+- python312Packages.albucore
+- python312Packages.albucore.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.stringzilla
+- python312Packages.stringzilla.dist
+- python313Packages.affine-gaps
+- python313Packages.affine-gaps.dist
+- python313Packages.albucore
+- python313Packages.albucore.dist
+- python313Packages.albumentations
+- python313Packages.albumentations.dist
+- python313Packages.insightface
+- python313Packages.insightface.dist
+- python313Packages.stringzilla
+- python313Packages.stringzilla.dist
