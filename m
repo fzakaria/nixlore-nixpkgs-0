@@ -1,48 +1,37 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.islpy: remove unused buildInputs imath
-Date: Thu, 25 Sep 2025 03:00:49 +0000
-Message-ID: <445932.patch.9caf80e3d800@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.islpy: use cmakeBool/cmakeFeature
+Date: Thu, 25 Sep 2025 03:00:50 +0000
+Message-ID: <445932.patch.a271bfc8e73d@nixpkgs.nixlore.dev>
 In-Reply-To: <445932@nixpkgs.nixlore.dev>
 References: <445932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445932/commits/9caf80e3d80003e26cfc58f58a6cad726a320815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445932/commits/a271bfc8e73d8ef2c88f9ddea9c3d2a1c80c6e56
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-imath refers to the submodule of the vendored isl, not the imath package in
-nixpkgs. Disabling USE_SHIPPED_ISL also disables USE_SHIPPED_IMATH.
 ---
- pkgs/development/python-modules/islpy/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/python-modules/islpy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
-index 16b896e4fd19..afa1cf15e467 100644
+index afa1cf15e467..66a3530f06ae 100644
 --- a/pkgs/development/python-modules/islpy/default.nix
 +++ b/pkgs/development/python-modules/islpy/default.nix
-@@ -12,7 +12,6 @@
-   typing-extensions,
- 
-   # buildInputs
--  imath,
-   isl,
- 
-   # tests
-@@ -41,7 +40,6 @@ buildPythonPackage rec {
-   ];
- 
-   buildInputs = [
--    imath
-     isl
-   ];
- 
-@@ -49,7 +47,6 @@ buildPythonPackage rec {
+@@ -46,10 +46,10 @@ buildPythonPackage rec {
+   dontUseCmakeConfigure = true;
  
    cmakeFlags = [
-     "-DUSE_SHIPPED_ISL=OFF"
--    "-DUSE_SHIPPED_IMATH=OFF"
-     "-DUSE_BARVINOK=OFF"
-     "-DISL_INC_DIRS:LIST='${lib.getDev isl}/include'"
-     "-DISL_LIB_DIRS:LIST='${lib.getLib isl}/lib'"
+-    "-DUSE_SHIPPED_ISL=OFF"
+-    "-DUSE_BARVINOK=OFF"
+-    "-DISL_INC_DIRS:LIST='${lib.getDev isl}/include'"
+-    "-DISL_LIB_DIRS:LIST='${lib.getLib isl}/lib'"
++    (lib.cmakeBool "USE_SHIPPED_ISL" false)
++    (lib.cmakeBool "USE_BARVINOK" false)
++    (lib.cmakeFeature "ISL_INC_DIRS" "${lib.getDev isl}/include")
++    (lib.cmakeFeature "ISL_LIB_DIRS" "${lib.getLib isl}/lib")
+   ];
+ 
+   # Force resolving the package from $out to make generated ext files usable by tests
