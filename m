@@ -1,32 +1,17 @@
-From: "lesbiannix" <lucy@c-base.org>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] networkmanager: 1.52.1 -> 1.54.1
-Date: Thu, 25 Sep 2025 18:49:13 +0000
-Message-ID: <446121.patch.274561cd1057@nixpkgs.nixlore.dev>
-In-Reply-To: <446121@nixpkgs.nixlore.dev>
-References: <446121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: fix webkit render and crash
+Date: Thu, 25 Sep 2025 18:51:39 +0000
+Message-ID: <446114.c3335532121@nixpkgs.nixlore.dev>
+In-Reply-To: <446114@nixpkgs.nixlore.dev>
+References: <446114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446121/commits/274561cd10575d02a2167abb180b79315cdd248f
-X-GitHub-Login: lesbiannix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446114#issuecomment-3335532121
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
----
- pkgs/tools/networking/networkmanager/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> This issue was noticed not only with nvidia, amd seems broken too
 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 7a6d6d34a544..1ee997a60bff 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -55,7 +55,7 @@
-   libnvme,
-   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
-   # NBFT (NVMe Boot Firmware Table) support
--  withNbft ? libnvme != null,
-+  withNbft ? false
- }:
- 
- let
+Please check other packages using webkitgtk 4.1. I don't believe this is tdesktop specific and I believe the fix shouldn't be tdesktop specific. Especially I believe it shouldn't disable hardware acceleration _for everyone_. Or you're going to break mini apps and games using WebGL.
