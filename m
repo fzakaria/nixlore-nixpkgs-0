@@ -1,44 +1,57 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afflib: fix build on darwin, remove libiconv
-Date: Thu, 25 Sep 2025 19:02:38 +0000
-Message-ID: <446118.c3335563481@nixpkgs.nixlore.dev>
-In-Reply-To: <446118@nixpkgs.nixlore.dev>
-References: <446118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prowlarr: fix dataDir option not being used
+Date: Thu, 25 Sep 2025 19:09:12 +0000
+Message-ID: <446122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446118#issuecomment-3335563481
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446122
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The dataDir option was defined but not actually used by the service. The ExecStart command was hardcoded to use /var/lib/prowlarr instead of the configured dataDir value. Also ensure bind mounts happen before the service starts.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes #445983
 
-Command: `nixpkgs-review pr 446118`
-Commit: `94c921be29d6f874dec0fc74c36dec612ff0b543`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 5 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- afflib
-- autopsy
-- binwalk
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- sleuthkit
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- afflib
-- binwalk
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- sleuthkit
+GitHub: https://github.com/NixOS/nixpkgs/pull/446122
+base-commit: 94ae09d65fca5a5b9402182aca6ac8b74c9e9abc
