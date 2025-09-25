@@ -1,23 +1,38 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boringssl: unstable-2024-09-20 -> 0.20250818.0
-Date: Thu, 25 Sep 2025 10:02:16 +0000
-Message-ID: <445812.c3333212930@nixpkgs.nixlore.dev>
-In-Reply-To: <445812@nixpkgs.nixlore.dev>
-References: <445812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typedunits: 0.0.1.dev20250509200845 -> 0.0.1
+Date: Thu, 25 Sep 2025 10:02:31 +0000
+Message-ID: <445918.c3333214244@nixpkgs.nixlore.dev>
+In-Reply-To: <445918@nixpkgs.nixlore.dev>
+References: <445918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445812#issuecomment-3333212930
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445918#issuecomment-3333214244
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Information :** 
-Here's some information you should know.
-If you're updating this package, be careful.
-1. `libsignal-ffi` has a `SECP224R1` dependency, which is currently considered weak.
-2. `python3xPackages.primp` has an override of `borringssl`, which affects several Python packages. (Normally, you shouldn't have any problems afterward.)
-3. The structure of boringssl may change, so be aware of this as well.
-Ex: *.a or bssl path
-4. https://github.com/NixOS/nixpkgs/pull/447300
-5. If you're updating this package, please pay attention to these points.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445918`
+Commit: `58a604800e419fe73db162a305e31f47668f4885`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.cirq
+- python312Packages.cirq-google
+- python312Packages.cirq-google.dist
+- python312Packages.cirq.dist
+- python312Packages.typedunits
+- python312Packages.typedunits.dist
+- python313Packages.cirq
+- python313Packages.cirq-google
+- python313Packages.cirq-google.dist
+- python313Packages.cirq.dist
+- python313Packages.typedunits
+- python313Packages.typedunits.dist
