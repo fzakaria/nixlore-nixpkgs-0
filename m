@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rbpdt" <rbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan2: fix build with gcc15
-Date: Thu, 25 Sep 2025 17:57:32 +0000
-Message-ID: <446100.merged.1758823052@nixpkgs.nixlore.dev>
-In-Reply-To: <446100@nixpkgs.nixlore.dev>
-References: <446100@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.torch:_ensure_torch_compile_can?= =?utf-8?q?_find_and_use_gcc_from=E2=80=A6?=
+Date: Thu, 25 Sep 2025 17:58:11 +0000
+Message-ID: <446105.c3335272137@nixpkgs.nixlore.dev>
+In-Reply-To: <446105@nixpkgs.nixlore.dev>
+References: <446105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446100
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446105#issuecomment-3335272137
+X-GitHub-Login: rbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1c8ca9f36de9c4f71900b183da6326054e52b717.
+That's fair. I don't have access to an Apple Silicon device or AMD GPU machine, but I'm happy to make it conditional on x86 + not ROCm for now. Happy to go with a different approach if you have any ideas?
