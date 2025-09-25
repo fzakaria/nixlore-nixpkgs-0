@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meshtastic: 2.7.2 -> 2.7.3
-Date: Thu, 25 Sep 2025 06:33:58 +0000
-Message-ID: <445954.r3265985563@nixpkgs.nixlore.dev>
-In-Reply-To: <445954@nixpkgs.nixlore.dev>
-References: <445954@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.calligra: crashes on launch
+Date: Thu, 25 Sep 2025 06:36:14 +0000
+Message-ID: <445940.c3332390736@nixpkgs.nixlore.dev>
+In-Reply-To: <445940@nixpkgs.nixlore.dev>
+References: <445940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445954#pullrequestreview-3265985563
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445940#issuecomment-3332390736
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+It would be kirigami-addons, not kirigami. ~~qmllinthook when~~
