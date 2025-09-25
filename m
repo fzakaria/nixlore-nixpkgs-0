@@ -1,15 +1,15 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunatask: 2.1.7 -> 2.1.10
-Date: Thu, 25 Sep 2025 11:25:12 +0000
-Message-ID: <446003.c3333491446@nixpkgs.nixlore.dev>
+Date: Thu, 25 Sep 2025 11:25:23 +0000
+Message-ID: <446003.c3333492038@nixpkgs.nixlore.dev>
 In-Reply-To: <446003@nixpkgs.nixlore.dev>
 References: <446003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446003#issuecomment-3333491446
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446003#issuecomment-3333492038
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merge completed (#306934)
