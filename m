@@ -1,76 +1,73 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] fltk14: add wayland support
-Date: Fri, 26 Sep 2025 12:05:20 +0000
-Message-ID: <446331.patch.252bb01d91fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] fltk{,14}: add update script
+Date: Fri, 26 Sep 2025 12:05:21 +0000
+Message-ID: <446331.patch.d1fb29386a71@nixpkgs.nixlore.dev>
 In-Reply-To: <446331@nixpkgs.nixlore.dev>
 References: <446331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446331/commits/252bb01d91fbbc534aa6d7f382071746f16090ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446331/commits/d1fb29386a716e6ed8cf828dbca3914d8caedf9f
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fltk/1.4.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/development/libraries/fltk/1.4.nix     | 9 +++++++++
+ pkgs/development/libraries/fltk/default.nix | 9 +++++++++
+ 2 files changed, 18 insertions(+)
 
 diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
-index 8315d580a191..a1662eeb665c 100644
+index a1662eeb665c..a83ef702d631 100644
 --- a/pkgs/development/libraries/fltk/1.4.nix
 +++ b/pkgs/development/libraries/fltk/1.4.nix
-@@ -34,12 +34,21 @@
+@@ -41,6 +41,8 @@
+   wayland-scanner,
  
-   withXorg ? stdenv.hostPlatform.isLinux,
- 
-+  withWayland ? stdenv.hostPlatform.isLinux && withCairo,
-+  wayland,
-+  wayland-protocols,
-+  libxkbcommon,
-+  wayland-scanner,
-+
    withExamples ? (stdenv.buildPlatform == stdenv.hostPlatform),
++
++  nix-update-script,
  }:
  
  # pango support depends on Xft
- assert withPango -> withXorg;
+@@ -197,6 +199,13 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "/$out/" "/"
+   '';
  
-+# wayland support depends on cairo
-+assert withWayland -> withCairo;
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "release-(1\\.4\\.[0-9.]+)"
++    ];
++  };
 +
+   meta = {
+     description = "C++ cross-platform lightweight GUI library";
+     homepage = "https://www.fltk.org";
+diff --git a/pkgs/development/libraries/fltk/default.nix b/pkgs/development/libraries/fltk/default.nix
+index 397ccb7cbeee..548646f3386d 100644
+--- a/pkgs/development/libraries/fltk/default.nix
++++ b/pkgs/development/libraries/fltk/default.nix
+@@ -33,6 +33,8 @@
+ 
+   withExamples ? (stdenv.buildPlatform == stdenv.hostPlatform),
+   withShared ? true,
++
++  nix-update-script,
+ }:
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "fltk";
-   version = "1.4.4";
-@@ -64,6 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     pkg-config
-   ]
-+  ++ lib.optionals withWayland [
-+    wayland-scanner
-+  ]
-   ++ lib.optionals withDocs [
-     doxygen
-     graphviz
-@@ -98,6 +110,11 @@ stdenv.mkDerivation (finalAttrs: {
-     libXft
-     libXrender
-   ]
-+  ++ lib.optionals withWayland [
-+    wayland
-+    wayland-protocols
-+    libxkbcommon
-+  ]
-   ++ lib.optionals withCairo [
-     cairo
-   ]
-@@ -120,6 +137,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "FLTK_USE_XFT" withXorg)
-     (lib.cmakeBool "FLTK_USE_XRENDER" withXorg)
+@@ -180,6 +182,13 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "/$out/" "/"
+   '';
  
-+    # Wayland
-+    (lib.cmakeBool "FLTK_BACKEND_WAYLAND" withWayland)
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "release-(1\\.3\\.[0-9.]+)"
++    ];
++  };
 +
-     # GL
-     (lib.cmakeBool "FLTK_BUILD_GL" withGL)
- 
+   meta = {
+     description = "C++ cross-platform lightweight GUI library";
+     homepage = "https://www.fltk.org";
