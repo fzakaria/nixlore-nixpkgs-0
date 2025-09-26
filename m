@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud30: 30.0.15 -> 30.0.16
-Date: Fri, 26 Sep 2025 17:09:15 +0000
-Message-ID: <446065.merged.1758906555@nixpkgs.nixlore.dev>
-In-Reply-To: <446065@nixpkgs.nixlore.dev>
-References: <446065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onetbb: build tbbbind
+Date: Fri, 26 Sep 2025 17:09:31 +0000
+Message-ID: <446169.r3273112134@nixpkgs.nixlore.dev>
+In-Reply-To: <446169@nixpkgs.nixlore.dev>
+References: <446169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446065
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446169#pullrequestreview-3273112134
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada7c5503d82d8ae3475fb564ab8bfc407c17f84.
+Approved.
+
+Reviewed-by: silvanshade <silvanshade@users.noreply.github.com>
