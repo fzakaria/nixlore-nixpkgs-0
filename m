@@ -1,55 +1,41 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghcWithPackages: make krank ignore informational issue references
-Date: Fri, 26 Sep 2025 11:57:47 +0000
-Message-ID: <446329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghcWithPackages: make krank ignore informational issue references
+Date: Fri, 26 Sep 2025 11:57:48 +0000
+Message-ID: <446329.patch.199ae5234cee@nixpkgs.nixlore.dev>
+In-Reply-To: <446329@nixpkgs.nixlore.dev>
+References: <446329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446329/commits/199ae5234ceefadd382978ebc5314bdcb65d9614
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuild change split out from #445108.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/haskell-modules/with-packages-wrapper.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446329
-base-commit: 1deb92346fcabee253bca127c316d2dabd1f8df1
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index aba7c109a6b3..0637c97a3714 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -124,7 +124,8 @@ else
+         fi
+       done
+ 
+-      # haddock was referring to the base ghc, https://github.com/NixOS/nixpkgs/issues/36976
++      # haddock needs to be wrapped like GHC, see
++      # https://github.com/NixOS/nixpkgs/issues/36976 krank:ignore-line
+       if [[ -x "${ghc}/bin/haddock" ]]; then
+         rm -f $out/bin/haddock
+         makeWrapper ${ghc}/bin/haddock $out/bin/haddock    \
+@@ -171,7 +172,7 @@ else
+         # ghc-pkg is now trying to open the file.  These file are symlink
+         # to another nix derivation, so they are not writable.  Removing
+         # them allow the correct behavior of ghc-pkg recache
+-        # See: https://github.com/NixOS/nixpkgs/issues/79441
++        # See: https://github.com/NixOS/nixpkgs/issues/79441 krank:ignore-line
+         rm ${packageCfgDir}/package.cache.lock
+         rm ${packageCfgDir}/package.cache
+ 
