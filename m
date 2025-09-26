@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pixelmatch: init at 0.3.0 and fix folium
-Date: Fri, 26 Sep 2025 18:57:17 +0000
-Message-ID: <439528.c3340063049@nixpkgs.nixlore.dev>
+Date: Fri, 26 Sep 2025 19:03:52 +0000
+Message-ID: <439528.c3340091330@nixpkgs.nixlore.dev>
 In-Reply-To: <439528@nixpkgs.nixlore.dev>
 References: <439528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528#issuecomment-3340063049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528#issuecomment-3340091330
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,18 +22,14 @@ Commit: `3fc9b782ef7f0ab9adeaa3c87a1cb21b13a05180`
 ---
 ### `x86_64-linux`
 
-  :x: 16 packages failed to build:
+  :x: 12 packages failed to build:
 
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
 - python312Packages.geoarrow-pandas
 - python312Packages.geoarrow-pandas.dist
 - python312Packages.geoarrow-pyarrow
 - python312Packages.geoarrow-pyarrow.dist
 - python312Packages.msticpy
 - python312Packages.msticpy.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
 - python313Packages.geoarrow-pandas
 - python313Packages.geoarrow-pandas.dist
 - python313Packages.geoarrow-pyarrow
@@ -41,8 +37,10 @@ Commit: `3fc9b782ef7f0ab9adeaa3c87a1cb21b13a05180`
 - python313Packages.msticpy
 - python313Packages.msticpy.dist
 
-  :white_check_mark: 71 packages built:
+  :white_check_mark: 75 packages built:
 
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
 - python312Packages.folium
 - python312Packages.folium.dist
 - python312Packages.geodatasets
@@ -75,6 +73,8 @@ Commit: `3fc9b782ef7f0ab9adeaa3c87a1cb21b13a05180`
 - python312Packages.pixelmatch.dist
 - python312Packages.plotnine
 - python312Packages.plotnine.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
 - python312Packages.wktutils
 - python312Packages.wktutils.dist
 - python313Packages.bsuite
