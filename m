@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: 9.0.14 -> 9.0.15
-Date: Fri, 26 Sep 2025 21:23:06 +0000
-Message-ID: <446043.merged.1758921786@nixpkgs.nixlore.dev>
-In-Reply-To: <446043@nixpkgs.nixlore.dev>
-References: <446043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: fix empty node_modules directory
+Date: Fri, 26 Sep 2025 21:23:59 +0000
+Message-ID: <445975.c3340561132@nixpkgs.nixlore.dev>
+In-Reply-To: <445975@nixpkgs.nixlore.dev>
+References: <445975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446043
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445975#issuecomment-3340561132
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb39f279b67ba06b00a5c85f0b671f3575cd37e6.
+This is yet another PNPM issue: https://github.com/pnpm/pnpm/issues/8307
+
+I think the most we can do about the closure size is remove big packages manually, similarly to https://github.com/NixOS/nixpkgs/blob/c8d65c8d1bb073d53b6e88b6dff4950a20992b96/pkgs/by-name/n8/n8n/package.nix#L75. Do you want to do that or should I?
