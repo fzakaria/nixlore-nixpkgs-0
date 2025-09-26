@@ -1,57 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thumbor: init at 7.7.7
-Date: Fri, 26 Sep 2025 17:29:53 +0000
-Message-ID: <442841.rc2383023723@nixpkgs.nixlore.dev>
-In-Reply-To: <442841.patch.3e5ebb749443@nixpkgs.nixlore.dev>
-References: <442841@nixpkgs.nixlore.dev> <442841.patch.3e5ebb749443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: unmute ldconfig
+Date: Fri, 26 Sep 2025 21:13:01 +0000
+Message-ID: <442783.c3340537765@nixpkgs.nixlore.dev>
+In-Reply-To: <442783@nixpkgs.nixlore.dev>
+References: <442783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442841#discussion_r2383023723
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442783#issuecomment-3340537765
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thumbor/package.nix b/pkgs/by-name/th/thumbor/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +    repo = "thumbor";
-> +    tag = version;
-> +    hash = "sha256-Q1KVaF++Ds5r5L0bbJIHUNUf62nvS2qKrYRjaC3DKHs=";
-> +
-> +    # Fix fetch on Darwin. See https://github.com/thumbor/thumbor/pull/1754
-> +    postFetch = ''
-> +      rm "$out/tests/fixtures/images/alabama1_ap620é.jpg"
-> +    '';
+> I'm having trouble tracking what _actually_ was wrong with your configuration, @ju1m.
 
-```suggestion
-    # Fix fetch on Darwin. See https://github.com/thumbor/thumbor/pull/1754
-    postFetch = ''
-      rm "$out/tests/fixtures/images/alabama1_ap620é.jpg"
-    '';
-    hash = "sha256-JSqVfCupROgWwoOq3sgo1gE5hBpy5EtJzEv6LF7vm9A=";
-```
-I got this hash on darwin, so there is another file which is different?
+My machine is an `x86_64` with a manual hardening `boot.kernelParams = [ "ia32_emulation=0" ]`.
+To resolve the issue I removed `ia32_emulation=0` from `boot.kernelParams`.
+The problem I'm raising is that I was given no clue
+that the IA32 emulation was the problem before I unmuted the `ldconfig` error (what this PR does):
+> ldconfig: cannot execute binary file: Exec format error
 
-The following diff produced the same hash for me but we would need to disable some tests.
-
-```diff
-diff --git a/pkgs/by-name/th/thumbor/package.nix b/pkgs/by-name/th/thumbor/package.nix
-index 1215adb41f5c..44f735308d84 100644
---- a/pkgs/by-name/th/thumbor/package.nix
-+++ b/pkgs/by-name/th/thumbor/package.nix
-@@ -16,11 +16,11 @@
-     owner = "thumbor";
-     repo = "thumbor";
-     tag = version;
--    hash = "sha256-Q1KVaF++Ds5r5L0bbJIHUNUf62nvS2qKrYRjaC3DKHs=";
-+    hash = "sha256-ZuZmI1mvfQn3hkDa5qgfEguuXmPK8t5rJH9vnR95sHY=";
-
-     # Fix fetch on Darwin. See https://github.com/thumbor/thumbor/pull/1754
-     postFetch = ''
--      rm "$out/tests/fixtures/images/alabama1_ap620é.jpg"
-+      rm $out/tests/fixtures/images/alabama1_ap620*.jpg
-     '';
-   };
-
-```
+I'm not using `steam-run-free` for Steam games specifically, but to (try to) run any program not (yet) in Nixpkgs.
+I had no idea about https://github.com/NixOS/nixpkgs/issues/352717
+I guess anyone with my problem will now at least find this PR and know how to solve it.
+I think it's still bad to mute `stderr`, but I will not push hard for it.
+Parsing `/proc/cmdline` and `/proc/config.gz` looks overkill, maybe just a message giving a hint in case `ldconfig` fails would be enough.
