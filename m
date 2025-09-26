@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scalar-fastapi: 1.4.0 -> 1.4.2
-Date: Fri, 26 Sep 2025 15:59:26 +0000
-Message-ID: <446385.patch.7153c09f4d74@nixpkgs.nixlore.dev>
-In-Reply-To: <446385@nixpkgs.nixlore.dev>
-References: <446385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fltk 1.3.8 -> 1.3.11, clean up
+Date: Fri, 26 Sep 2025 16:00:55 +0000
+Message-ID: <446331.rc2382833455@nixpkgs.nixlore.dev>
+In-Reply-To: <446331.rc2382349851@nixpkgs.nixlore.dev>
+References: <446331@nixpkgs.nixlore.dev> <446331.rc2382349851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446385/commits/7153c09f4d74c9b57cda9162eae5f1821f4cf9ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446331#discussion_r2382833455
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scalar-fastapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
+> @@ -25,19 +25,26 @@
+> [...]
+>  
+>    withDocs ? true,
+>    doxygen,
+>    graphviz,
+>  
+> +  withXorg ? stdenv.hostPlatform.isLinux,
+> +
+> +  withWayland ? stdenv.hostPlatform.isLinux && withCairo,
 
-diff --git a/pkgs/development/python-modules/scalar-fastapi/default.nix b/pkgs/development/python-modules/scalar-fastapi/default.nix
-index 9ed4d5f2ecd6..c86b95fc6f66 100644
---- a/pkgs/development/python-modules/scalar-fastapi/default.nix
-+++ b/pkgs/development/python-modules/scalar-fastapi/default.nix
-@@ -23,13 +23,13 @@
- 
- buildPythonPackage rec {
-   pname = "scalar-fastapi";
--  version = "1.4.0";
-+  version = "1.4.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "scalar_fastapi";
-     inherit version;
--    hash = "sha256-acR6eTAThDHvUt6Frfslk2W+yuHwMTyI8zvfD3E2uO8=";
-+    hash = "sha256-mXeUxDobSdZmxWWiuF2C+oY5Zvh6LljdZQc9/YwdqGI=";
-   };
- 
-   build-system = [
+Seems reasonable to me.
