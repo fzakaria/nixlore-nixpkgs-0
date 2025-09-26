@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: 3.5.3 -> 3.6.0
-Date: Fri, 26 Sep 2025 12:43:44 +0000
-Message-ID: <446267.r3272091776@nixpkgs.nixlore.dev>
-In-Reply-To: <446267@nixpkgs.nixlore.dev>
-References: <446267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgsql-tools: init at 2.1.0
+Date: Fri, 26 Sep 2025 12:44:34 +0000
+Message-ID: <446268.c3338563552@nixpkgs.nixlore.dev>
+In-Reply-To: <446268@nixpkgs.nixlore.dev>
+References: <446268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446267#pullrequestreview-3272091776
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446268#issuecomment-3338563552
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> anyway, i don't feel confident enough to review a binary package, apologies
 
-see comment above
+Hi,
+
+No problem, I'm making this PR mainly because you spent time reviewing the original PR.
+And I found it a shame that it wasn't implemented (due to lack of time or something else).
+Even though I won't be using this app, i think it might help some users.
+
+Best Regards
