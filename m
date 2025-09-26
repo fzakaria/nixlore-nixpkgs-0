@@ -1,73 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] fltk{,14}: add update script
-Date: Fri, 26 Sep 2025 12:05:21 +0000
-Message-ID: <446331.patch.d1fb29386a71@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] fltk: 1.3.8 -> 1.3.11
+Date: Fri, 26 Sep 2025 12:05:22 +0000
+Message-ID: <446331.patch.29b522ae1ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <446331@nixpkgs.nixlore.dev>
 References: <446331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446331/commits/d1fb29386a716e6ed8cf828dbca3914d8caedf9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446331/commits/29b522ae1ef9ae8c91f12153c1b70d7ff1751ed0
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fltk/1.4.nix     | 9 +++++++++
- pkgs/development/libraries/fltk/default.nix | 9 +++++++++
- 2 files changed, 18 insertions(+)
+Release notes: https://github.com/fltk/fltk/releases/tag/release-1.3.11
 
-diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
-index a1662eeb665c..a83ef702d631 100644
---- a/pkgs/development/libraries/fltk/1.4.nix
-+++ b/pkgs/development/libraries/fltk/1.4.nix
-@@ -41,6 +41,8 @@
-   wayland-scanner,
- 
-   withExamples ? (stdenv.buildPlatform == stdenv.hostPlatform),
-+
-+  nix-update-script,
- }:
- 
- # pango support depends on Xft
-@@ -197,6 +199,13 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "/$out/" "/"
-   '';
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "release-(1\\.4\\.[0-9.]+)"
-+    ];
-+  };
-+
-   meta = {
-     description = "C++ cross-platform lightweight GUI library";
-     homepage = "https://www.fltk.org";
+Fixes build with cmake 4
+---
+ pkgs/development/libraries/fltk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/pkgs/development/libraries/fltk/default.nix b/pkgs/development/libraries/fltk/default.nix
-index 397ccb7cbeee..548646f3386d 100644
+index 548646f3386d..2b2242107d8a 100644
 --- a/pkgs/development/libraries/fltk/default.nix
 +++ b/pkgs/development/libraries/fltk/default.nix
-@@ -33,6 +33,8 @@
- 
-   withExamples ? (stdenv.buildPlatform == stdenv.hostPlatform),
-   withShared ? true,
-+
-+  nix-update-script,
- }:
+@@ -39,13 +39,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -180,6 +182,13 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "/$out/" "/"
-   '';
+   pname = "fltk";
+-  version = "1.3.8";
++  version = "1.3.11";
  
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "release-(1\\.3\\.[0-9.]+)"
-+    ];
-+  };
-+
-   meta = {
-     description = "C++ cross-platform lightweight GUI library";
-     homepage = "https://www.fltk.org";
+   src = fetchFromGitHub {
+     owner = "fltk";
+     repo = "fltk";
+     rev = "release-${finalAttrs.version}";
+-    hash = "sha256-OQWyOV3EeyFhwFg/eOX66QtFUxaDR1x4ZyHnZHmzhN8=";
++    hash = "sha256-aN0WdHDjxb9O4OgTfBncIj12tRYfeltKev6pgSMu6/E=";
+   };
+ 
+   outputs = [ "out" ] ++ lib.optional withExamples "bin" ++ lib.optional withDocs "doc";
