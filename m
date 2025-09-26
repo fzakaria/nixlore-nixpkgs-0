@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: 3.14.0 -> 3.14.1
-Date: Fri, 26 Sep 2025 20:53:23 +0000
-Message-ID: <445707.merged.1758920003@nixpkgs.nixlore.dev>
-In-Reply-To: <445707@nixpkgs.nixlore.dev>
-References: <445707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsidp: init at 0.0.4, nixos/tsidp: init module
+Date: Fri, 26 Sep 2025 21:08:32 +0000
+Message-ID: <446033.c3340529019@nixpkgs.nixlore.dev>
+In-Reply-To: <446033@nixpkgs.nixlore.dev>
+References: <446033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445707
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446033#issuecomment-3340529019
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af86fb74f22227faafa22fbb181fef85b3dbb313.
+Could DynamicUser and StateDirectory be used in place of creating a system user and tmpfiles rule?
