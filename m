@@ -1,37 +1,61 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.16.8 -> 6.16.9
-Date: Fri, 26 Sep 2025 14:54:16 +0000
-Message-ID: <446367.patch.182f5a6c052f@nixpkgs.nixlore.dev>
-In-Reply-To: <446367@nixpkgs.nixlore.dev>
-References: <446367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openjdk25: init at 25+36
+Date: Fri, 26 Sep 2025 14:56:18 +0000
+Message-ID: <446346.c3339061418@nixpkgs.nixlore.dev>
+In-Reply-To: <446346@nixpkgs.nixlore.dev>
+References: <446346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446367/commits/182f5a6c052fa5d8f3e84c6de0fa95c049ec3049
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446346#issuecomment-3339061418
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/6.16/ChangeLog-6.16.9-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/6.16.8-xanmod1..6.16.9-xanmod1?from_project_id=51590166
+## `nixpkgs-review` result
 
-(cherry picked from commit 5e55d2770888e73f46b0e774d8c08a9e5baa13b3)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446346`
+Commit: `1a251700b73b9bf19d24782192a521ee3d0e94d6`
+
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index e102c7b5adf8..e8cb781ee262 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "6.16.8";
--      hash = "sha256-8CMzqXKbd605TU4XhPqUHVECrmW0OYbazZ4RpSji974=";
-+      version = "6.16.9";
-+      hash = "sha256-Qu7P5l9Wz0gpptdloDUZRgOVeqXTJWq4q2AXNls6nBY=";
-     };
-   };
- 
+  :x: 1 package failed to build:
+
+- openjfx25
+
+  :white_check_mark: 5 packages built:
+
+- jdk25 (openjdk25)
+- jdk25.debug (openjdk25.debug)
+- jdk25_headless (openjdk25_headless)
+- jdk25_headless.debug (openjdk25_headless.debug)
+- jre25_minimal
+
+---
+
+Error logs: `aarch64-linux`
+
+openjfx25
+<pre>   > Could not find :org.eclipse.swt.gtk.linux.aarch64_3.124.200.v20231113-1355:.
+     Searched in the following locations:
+       - https://download.eclipse.org/eclipse/updates/4.30/R-4.30-202312010110/plugins/org.eclipse.swt.gtk.linux.aarch64_3.124.200.v20231113-1355.jar
+     Required by:
+         project :swt
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1m 22s
+50 actionable tasks: 50 executed</pre>
