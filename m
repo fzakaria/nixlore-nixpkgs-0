@@ -1,16 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.awkward: 2.8.5 -> 2.8.9
-Date: Fri, 26 Sep 2025 12:19:13 +0000
-Message-ID: <429815.c3338415174@nixpkgs.nixlore.dev>
-In-Reply-To: <429815@nixpkgs.nixlore.dev>
-References: <429815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lasuite-meet: change default LIVEKIT_API_URL to https
+Date: Fri, 26 Sep 2025 20:14:49 +0000
+Message-ID: <429649.c3340358852@nixpkgs.nixlore.dev>
+In-Reply-To: <429649@nixpkgs.nixlore.dev>
+References: <429649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429815#issuecomment-3338415174
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429649#issuecomment-3340358852
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is currently blocked as `dask-awkward` is incompatible with `dask>=2025.4.0`.
-https://github.com/dask-contrib/dask-awkward/pull/582
+Hi! Thanks for contributing.
+
+I think this is a non trivial change because it will suppose that the server will use HTTPS by default, which is not supposed in the `services.nginx` when enabling `enableNginx`.
+Shouldn't we maybe create an option `useSSL` to set this option or just adding a hint in the description of the `LIVEKIT_API_URL` option?
+
+When doing this module, I was told to let the user enabling the correct options to have SSL, but I'm sure what we should do.
