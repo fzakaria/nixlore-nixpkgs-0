@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nesting: 0.3.0 -> 0.4.0
-Date: Fri, 26 Sep 2025 08:37:12 +0000
-Message-ID: <446275.patch.14dad79e1e87@nixpkgs.nixlore.dev>
-In-Reply-To: <446275@nixpkgs.nixlore.dev>
-References: <446275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.0.12 -> 0.0.13
+Date: Fri, 26 Sep 2025 08:39:51 +0000
+Message-ID: <446273.c3337391978@nixpkgs.nixlore.dev>
+In-Reply-To: <446273@nixpkgs.nixlore.dev>
+References: <446273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446275/commits/14dad79e1e8780795aee42fcbbf11d896c2eb3f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446273#issuecomment-3337391978
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nesting/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nesting/package.nix b/pkgs/by-name/ne/nesting/package.nix
-index 928fec3c059d..ca88092f3983 100644
---- a/pkgs/by-name/ne/nesting/package.nix
-+++ b/pkgs/by-name/ne/nesting/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nesting";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org/fleeting";
-     repo = "nesting";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ejoLld1TmwaqTlSyuzyEVEqLyEehu6g7yc0H0Cvkqp4=";
-+    hash = "sha256-W4Pv990X3R4ksHGfwycdTYvUfjwm5sxh0AeoG9EZ/0A=";
-   };
- 
--  vendorHash = "sha256-CyXlK/0VWMFlwSfisoaNCRdknasp8faN/K/zdyRhAQQ=";
-+  vendorHash = "sha256-YYHiyNg15VdijyrR5t1PwIjHWXmofHcVD6YMrbwn4Qk=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446273`
+Commit: [`a9264ce45b15c89c675505f0d8a00cfd27446f9e`](https://github.com/NixOS/nixpkgs/commit/a9264ce45b15c89c675505f0d8a00cfd27446f9e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9264ce45b15c89c675505f0d8a00cfd27446f9e..pull/446273/head))
+Merge: [`5649ad29e043eda9614731cfde23dc47403beddb`](https://github.com/NixOS/nixpkgs/commit/5649ad29e043eda9614731cfde23dc47403beddb)
+
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/18032336952
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- qwen-code
