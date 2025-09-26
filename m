@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcWithPackages: make krank ignore informational issue references
-Date: Fri, 26 Sep 2025 12:17:29 +0000
-Message-ID: <446329.merged.1758889049@nixpkgs.nixlore.dev>
-In-Reply-To: <446329@nixpkgs.nixlore.dev>
-References: <446329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.0.12 -> 0.0.13
+Date: Fri, 26 Sep 2025 12:18:46 +0000
+Message-ID: <446273.r3271996355@nixpkgs.nixlore.dev>
+In-Reply-To: <446273@nixpkgs.nixlore.dev>
+References: <446273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446329
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446273#pullrequestreview-3271996355
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as b7c88f16f4c9545e4b3a78754b63e2f1f0cca59c.
+Approved.
+
+LGTM!
+
+Reviewed-by: lonerOrz <lonerOrz@users.noreply.github.com>
