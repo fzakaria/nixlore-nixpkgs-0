@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] butane: 0.25.0 -> 0.25.1
-Date: Fri, 26 Sep 2025 12:58:15 +0000
-Message-ID: <446344.patch.66f5f4daeb83@nixpkgs.nixlore.dev>
-In-Reply-To: <446344@nixpkgs.nixlore.dev>
-References: <446344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fltk 1.3.8 -> 1.3.11, clean up
+Date: Fri, 26 Sep 2025 13:01:47 +0000
+Message-ID: <446331.rc2382365943@nixpkgs.nixlore.dev>
+In-Reply-To: <446331.patch.47a5a7e05da4@nixpkgs.nixlore.dev>
+References: <446331@nixpkgs.nixlore.dev> <446331.patch.47a5a7e05da4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446344/commits/66f5f4daeb83ff503bd134b2f700cec7db5131e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446331#discussion_r2382365943
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/butane/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
+> @@ -25,19 +25,26 @@
+>    withCairo ? true,
+>    cairo,
+>  
+> -  withPango ? stdenv.hostPlatform.isLinux,
+> +  withPango ? withXorg,
 
-diff --git a/pkgs/by-name/bu/butane/package.nix b/pkgs/by-name/bu/butane/package.nix
-index 921d4511b65b..cc902402437b 100644
---- a/pkgs/by-name/bu/butane/package.nix
-+++ b/pkgs/by-name/bu/butane/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "butane";
--  version = "0.25.0";
-+  version = "0.25.1";
- 
-   src = fetchFromGitHub {
-     owner = "coreos";
-     repo = "butane";
-     rev = "v${version}";
--    hash = "sha256-A6B7p2Db+7xlNIeiZYV53yiwcq6oaTv0CKGZNkkWcxU=";
-+    hash = "sha256-HrLnXkaayCmMrvW79NSYrmI0ujfHtRwWmonkbvTXEXY=";
-   };
- 
-   vendorHash = null;
+If we disable Xorg and want to use Wayland instead, should this be disabled? Does pango not work on Wayland?
