@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] vimPlugins.LanguageClient-neovim: fix Rust build
-Date: Fri, 26 Sep 2025 11:13:38 +0000
-Message-ID: <446318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.LanguageClient-neovim: fix Rust build
+Date: Fri, 26 Sep 2025 11:13:39 +0000
+Message-ID: <446294.c3338185121@nixpkgs.nixlore.dev>
+In-Reply-To: <446294@nixpkgs.nixlore.dev>
+References: <446294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446294#issuecomment-3338185121
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #446294.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446318
-base-commit: 9fcebba73397bda79121aa787c5df75f6b802ae4
+Successfully created backport PR for `release-25.05`:
+- #446318
