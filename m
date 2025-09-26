@@ -1,15 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.17.1 -> 2025.17.2
-Date: Fri, 26 Sep 2025 07:16:24 +0000
-Message-ID: <446208.merged.1758870984@nixpkgs.nixlore.dev>
-In-Reply-To: <446208@nixpkgs.nixlore.dev>
-References: <446208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: init at 0.0.328
+Date: Fri, 26 Sep 2025 07:18:51 +0000
+Message-ID: <446186.rc2381132612@nixpkgs.nixlore.dev>
+In-Reply-To: <446186@nixpkgs.nixlore.dev>
+References: <446186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446208
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446186#discussion_r2381132612
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3893e3e4abb999f35034b5238c8f5e54e822dc74.
+> diff --git a/pkgs/by-name/gh/gh-copilot-cli/update.sh b/pkgs/by-name/gh/gh-copilot-cli/update.sh
+> @@ -0,0 +1,15 @@
+> [...]
+> +
+> +set -euo pipefail
+> +
+> +version=$(npm view @github/copilot version)
+> +
+> +# Generate updated lock file
+> +cd "$(dirname "${BASH_SOURCE[0]}")"
+> +npm i --package-lock-only @github/copilot@"$version"
+
+you can update lockfile with `nix-update gh-copilot-cli --generate-lockfile`
