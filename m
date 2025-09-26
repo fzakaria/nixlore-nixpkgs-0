@@ -1,47 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "valpackett" <valpackett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 5.2.11 -> 5.2.13
-Date: Fri, 26 Sep 2025 07:08:24 +0000
-Message-ID: <446116.c3337073832@nixpkgs.nixlore.dev>
-In-Reply-To: <446116@nixpkgs.nixlore.dev>
-References: <446116@nixpkgs.nixlore.dev>
+Subject: Re: veloren: nixos assets path doesn't work when launched via $PATH / bare name
+Date: Fri, 26 Sep 2025 07:14:59 +0000
+Message-ID: <446235.c3337099002@nixpkgs.nixlore.dev>
+In-Reply-To: <446235@nixpkgs.nixlore.dev>
+References: <446235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446116#issuecomment-3337073832
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446235#issuecomment-3337099002
+X-GitHub-Login: valpackett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@eclairevoyant `canonicalize` of *what*? Of the path `/proc/self/exe` points to. You **can't** use the first CLI argument, because when launching from `$PATH` by binary name there's **no** path there, only the basename.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 446116`
-Commit: [`315ff2a43b34ebbad6c600b692c8bcc98f8c97e0`](https://github.com/NixOS/nixpkgs/commit/315ff2a43b34ebbad6c600b692c8bcc98f8c97e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/315ff2a43b34ebbad6c600b692c8bcc98f8c97e0..pull/446116/head))
-Merge: [`e078027bf382e10efab6d45c15eadbc1269f6834`](https://github.com/NixOS/nixpkgs/commit/e078027bf382e10efab6d45c15eadbc1269f6834)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18029093650
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- krita
-- krita-plugin-gmic
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- krita
-- krita-plugin-gmic
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```rust
+std::env::current_exe()?.canonicalize()
+```
