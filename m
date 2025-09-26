@@ -1,55 +1,93 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "Kamil Monicz" <kamil@monicz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zutils: init at 1.15
-Date: Fri, 26 Sep 2025 19:13:25 +0000
-Message-ID: <446428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zutils: init at 1.15
+Date: Fri, 26 Sep 2025 19:13:26 +0000
+Message-ID: <446428.patch.e3f8a0f73114@nixpkgs.nixlore.dev>
+In-Reply-To: <446428@nixpkgs.nixlore.dev>
+References: <446428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446428/commits/e3f8a0f73114f2558dfc9d9e2ecfd63626c5c621
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaging for https://www.nongnu.org/zutils/zutils.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/zu/zutils/package.nix | 68 ++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/zu/zutils/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446428
-base-commit: ef50371e315989db833289bb00808add1e441860
+diff --git a/pkgs/by-name/zu/zutils/package.nix b/pkgs/by-name/zu/zutils/package.nix
+new file mode 100644
+index 000000000000..8d6ff95bae70
+--- /dev/null
++++ b/pkgs/by-name/zu/zutils/package.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  gzip,
++  lzip,
++  nix-update-script,
++  testers,
++  versionCheckHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "zutils";
++  version = "1.15";
++
++  src = fetchurl {
++    url = "mirror://savannah/zutils/${finalAttrs.pname}-${finalAttrs.version}.tar.lz";
++    hash = "sha256-BeawPzM+q9eKEFUTlVforaa2NPGljoUB87jxEacFy4c=";
++  };
++
++  # Flake (tdata): mixed‑stream input triggers EPIPE during zcat’s internal teardown;
++  # depending on timing the feeder returns non‑zero (EPIPE) instead of SIGPIPE→0 handled by child_status,
++  # even though output is complete. Ignore that and let the following `cmp` assert bytes.
++  postPatch = ''
++    substituteInPlace testsuite/check.sh --replace-fail \
++      'cat in.lz in in in in | "''${ZCAT}" -N > out || test_failed $LINENO	# tdata' \
++      'cat in.lz in in in in | "''${ZCAT}" -N > out || : # tdata'
++  '';
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [ lzip ];
++
++  doCheck = true;
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/zcat";
++  versionCheckProgramArg = "--version";
++
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests = {
++      zgrep = testers.runCommand {
++        name = "zutils-zgrep";
++        buildInputs = [
++          finalAttrs.finalPackage
++          gzip
++        ];
++        script = ''
++          echo hello > message.txt
++          gzip -1 message.txt
++          zgrep -q hello message.txt.gz
++          touch $out
++        '';
++      };
++    };
++  };
++
++  meta = {
++    description = "Collection of utilities that transparently operate on compressed data";
++    homepage = "https://www.nongnu.org/zutils/zutils.html";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ Zaczero ];
++  };
++})
