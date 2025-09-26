@@ -1,28 +1,50 @@
-From: "masrlinu" <masrlinu@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apx: fails to start, "One or more core components are not available."
-Date: Fri, 26 Sep 2025 11:49:58 +0000
-Message-ID: <445912.c3338301793@nixpkgs.nixlore.dev>
-In-Reply-To: <445912@nixpkgs.nixlore.dev>
-References: <445912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verible: 0.0.3956 -> 0.0.4023
+Date: Fri, 26 Sep 2025 12:28:52 +0000
+Message-ID: <445793.c3338478269@nixpkgs.nixlore.dev>
+In-Reply-To: <445793@nixpkgs.nixlore.dev>
+References: <445793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445912#issuecomment-3338301793
-X-GitHub-Login: masrlinu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445793#issuecomment-3338478269
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it be better to provide a working minimal configuration so that you can immediately start a container by entering the following?
-```
-nix-shell -p apx
-apx subsystem new ...
-apx ... enter
-```
+## `nixpkgs-review` result
 
-Here is the official way to [install apx](https://apx.vanillaos.org/install).
-In the [official install script](https://apx.vanillaos.org/install.sh), the [default configuration](https://github.com/Vanilla-OS/vanilla-apx-configs/archive/refs/heads/main.zip) is installed automatically. If someone wants to make adjustments, they can add them to the default configuration.
-For example, nobody would change the way the apt package manager works.
-If someone runs ```apx test install vim``` on a system with the apt package manager, the call should always result in ```apt install vim```.
-And if this behavior ever changes, updating the official configuration would be the better approach.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-What do you think?
+Command: `nixpkgs-review pr 445793`
+Commit: [`5381cfa83b27cf4d26e67e7596110c8e11f01e73`](https://github.com/NixOS/nixpkgs/commit/5381cfa83b27cf4d26e67e7596110c8e11f01e73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5381cfa83b27cf4d26e67e7596110c8e11f01e73..pull/445793/head))
+Merge: [`2cd06b97a09b7a12d980d707eb3b740feb7c599c`](https://github.com/NixOS/nixpkgs/commit/2cd06b97a09b7a12d980d707eb3b740feb7c599c)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/18036846588
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- verible
+- veridian
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- verible
+- veridian
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- verible
