@@ -1,17 +1,22 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml-sat-solvers:_0.4_=E2=86=92_?= =?utf-8?q?0.8?=
-Date: Fri, 26 Sep 2025 09:21:21 +0000
-Message-ID: <446112.r3271126557@nixpkgs.nixlore.dev>
-In-Reply-To: <446112@nixpkgs.nixlore.dev>
-References: <446112@nixpkgs.nixlore.dev>
+Subject: `switch-to-configuration`: add unit option to ignore (re)start failure
+Date: Fri, 26 Sep 2025 09:24:21 +0000
+Message-ID: <446285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446112#pullrequestreview-3271126557
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446285
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+When switching to a new revision on my systems I have some services that are flaky because they depend on external hardware that might not be available. In that case I want `nixos-upgrade` to succeed even if the service is fail spinning after upgrading.
 
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+So I'd like to add something like `unitConfig."X-IgnoreStartFailure" = true` to the config which is used here:
+
+https://github.com/NixOS/nixpkgs/blob/bb7c2bab610ab31fd14ee5993f6cc61961273a6d/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs#L2025-L2040
+
+To check whether we set the exit code or not
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/446285
