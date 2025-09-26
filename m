@@ -1,33 +1,19 @@
-From: "Jake Stanger" <mail@jstanger.dev>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix formatting
-Date: Fri, 26 Sep 2025 08:15:51 +0000
-Message-ID: <446271.patch.82f58b8c301e@nixpkgs.nixlore.dev>
-In-Reply-To: <446271@nixpkgs.nixlore.dev>
-References: <446271@nixpkgs.nixlore.dev>
+Subject: Re: veloren: nixos assets path doesn't work when launched via $PATH / bare name
+Date: Fri, 26 Sep 2025 08:17:20 +0000
+Message-ID: <446235.c3337309571@nixpkgs.nixlore.dev>
+In-Reply-To: <446235@nixpkgs.nixlore.dev>
+References: <446235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446271/commits/82f58b8c301eeb3757adeadf156776a1488bc82f
-X-GitHub-Login: JakeStanger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446235#issuecomment-3337309571
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/ironbar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I was trying to run Veloren in a system closure by just typing veloren-voxygen..
 
-diff --git a/pkgs/by-name/ir/ironbar/package.nix b/pkgs/by-name/ir/ironbar/package.nix
-index 2cfbdadceb93..1d13cc0acc98 100644
---- a/pkgs/by-name/ir/ironbar/package.nix
-+++ b/pkgs/by-name/ir/ironbar/package.nix
-@@ -62,8 +62,8 @@ rustPlatform.buildRustPackage rec {
-   ++ lib.optionals (hasFeature "cairo") [ luajit ]
-   ++ lib.optionals (hasFeature "tray") [ libdbusmenu-gtk3 ]
-   ++ lib.optionals (hasFeature "keyboard") [
--       libinput
--       libevdev
-+    libinput
-+    libevdev
-   ];
- 
-   nativeBuildInputs = [
+Uhm, I looks like I have never tested this, quite embarassing.
+
+Alternatively we can simply hardcode the path using an `@out@` placeholder and `substituteAll`.
