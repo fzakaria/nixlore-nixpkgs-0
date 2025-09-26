@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onetbb: build tbbbind
-Date: Fri, 26 Sep 2025 17:22:02 +0000
-Message-ID: <446169.merged.1758907322@nixpkgs.nixlore.dev>
-In-Reply-To: <446169@nixpkgs.nixlore.dev>
-References: <446169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.44.1 -> 3.45.4
+Date: Fri, 26 Sep 2025 17:22:51 +0000
+Message-ID: <446241.merged.1758907371@nixpkgs.nixlore.dev>
+In-Reply-To: <446241@nixpkgs.nixlore.dev>
+References: <446241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446169
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446241
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5779a716a74ac1e719f3d48ecc2d0327105d756d.
+Merged into master as b6db9dc9113a3396dcbc0807022d14504a9b6072.
