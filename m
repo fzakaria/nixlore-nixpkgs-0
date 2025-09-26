@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.accuweather: 4.2.1 -> 4.2.2
-Date: Fri, 26 Sep 2025 22:12:15 +0000
-Message-ID: <446461.c3340656296@nixpkgs.nixlore.dev>
-In-Reply-To: <446461@nixpkgs.nixlore.dev>
-References: <446461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiohomeconnect: 0.19.0 -> 0.20.0
+Date: Fri, 26 Sep 2025 22:12:59 +0000
+Message-ID: <446462.c3340657376@nixpkgs.nixlore.dev>
+In-Reply-To: <446462@nixpkgs.nixlore.dev>
+References: <446462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446461#issuecomment-3340656296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446462#issuecomment-3340657376
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 446461`
-Commit: `6e1e99689665ebcecae6e14550f4f922d1da66a6`
+Command: `nixpkgs-review pr 446462`
+Commit: `02ef53d2e8dc69e271a122fe48420de134965016`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.accuweather
-- python312Packages.accuweather
-- python312Packages.accuweather.dist
-- python313Packages.accuweather
-- python313Packages.accuweather.dist
+- home-assistant-component-tests.home_connect
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist
