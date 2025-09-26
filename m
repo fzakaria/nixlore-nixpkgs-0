@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freeglut: fix build with gcc15
-Date: Fri, 26 Sep 2025 13:17:34 +0000
-Message-ID: <446347.closed.1758892654@nixpkgs.nixlore.dev>
+Date: Fri, 26 Sep 2025 13:17:35 +0000
+Message-ID: <446347.reopened.1758892655@nixpkgs.nixlore.dev>
 In-Reply-To: <446347@nixpkgs.nixlore.dev>
 References: <446347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
