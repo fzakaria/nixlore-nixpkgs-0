@@ -1,15 +1,55 @@
-From: "SebastianStork" <SebastianStork@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/crowdsec: Use sensible defaults so that the module does not fail when simply enabling it
-Date: Fri, 26 Sep 2025 20:59:10 +0000
-Message-ID: <445342.c3340506343@nixpkgs.nixlore.dev>
-In-Reply-To: <445342@nixpkgs.nixlore.dev>
-References: <445342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmake2cmake: 1.0.6 -> 1.0.7
+Date: Fri, 26 Sep 2025 21:46:05 +0000
+Message-ID: <445346.c3340612889@nixpkgs.nixlore.dev>
+In-Reply-To: <445346@nixpkgs.nixlore.dev>
+References: <445346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445342#issuecomment-3340506343
-X-GitHub-Login: SebastianStork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445346#issuecomment-3340612889
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Coming back to the question of defaults: I think it's fine to follow upstream on this but it could also be a good idea to follow the lead of other modules. I have observed that usually only things declaratively managed by nix get put in `/etc` and everything else (essentially "state") gets put in `/var/lib`. This would also make the lives easier for people who want to backup or persist the state.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445346`
+Commit: [`05f0a6e9be6f84a81901b753764d10d597723196`](https://github.com/NixOS/nixpkgs/commit/05f0a6e9be6f84a81901b753764d10d597723196) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05f0a6e9be6f84a81901b753764d10d597723196..pull/445346/head))
+Merge: [`cb7eb9590480a482a9de32160c29dedb11769728`](https://github.com/NixOS/nixpkgs/commit/cb7eb9590480a482a9de32160c29dedb11769728)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18049979022
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qmake2cmake
+- qmake2cmake.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qmake2cmake
+- qmake2cmake.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- qmake2cmake
+- qmake2cmake.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- qmake2cmake
+- qmake2cmake.dist
