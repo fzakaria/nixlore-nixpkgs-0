@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2patool: 0.22.0 -> 0.23.2
-Date: Fri, 26 Sep 2025 20:16:46 +0000
-Message-ID: <446110.merged.1758917806@nixpkgs.nixlore.dev>
-In-Reply-To: <446110@nixpkgs.nixlore.dev>
-References: <446110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-es: 2.8.0 -> 2.9.0
+Date: Fri, 26 Sep 2025 20:17:27 +0000
+Message-ID: <446290.c3340373056@nixpkgs.nixlore.dev>
+In-Reply-To: <446290@nixpkgs.nixlore.dev>
+References: <446290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446110
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446290#issuecomment-3340373056
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9b2ff699fe5c8a6568fc32640994d26141ea19e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446290`
+Commit: `8ce901ee1a05c17df608d236d7d6361a30cce324`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protoc-gen-es
