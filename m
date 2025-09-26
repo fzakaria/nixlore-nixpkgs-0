@@ -1,15 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.9.0 -> 1.9.1
-Date: Fri, 26 Sep 2025 18:28:52 +0000
-Message-ID: <445307.c3339957018@nixpkgs.nixlore.dev>
-In-Reply-To: <445307@nixpkgs.nixlore.dev>
-References: <445307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwmenu: init at 0.3.0
+Date: Fri, 26 Sep 2025 18:36:19 +0000
+Message-ID: <445414.rc2383186545@nixpkgs.nixlore.dev>
+In-Reply-To: <445414.patch.ba2472457b0b@nixpkgs.nixlore.dev>
+References: <445414@nixpkgs.nixlore.dev> <445414.patch.ba2472457b0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445307#issuecomment-3339957018
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445414#discussion_r2383186545
+X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, we need https://github.com/mesonbuild/meson/commit/8b3c6c9fb4b27c1a5635d2b498275ed2eb326a8f for the LLVM 21 bump, otherwise `strictDeps` gets weird. Haven’t had time to test this yet, sorry.
+> diff --git a/pkgs/by-name/pw/pwmenu/package.nix b/pkgs/by-name/pw/pwmenu/package.nix
+> @@ -0,0 +1,48 @@
+> +{
+> +  clang,
+
+```suggestion
+
+```
