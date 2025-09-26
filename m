@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] geos: 3.13.1 -> 3.14.0
-Date: Fri, 26 Sep 2025 12:42:16 +0000
-Message-ID: <445802.c3338553876@nixpkgs.nixlore.dev>
-In-Reply-To: <445802@nixpkgs.nixlore.dev>
-References: <445802@nixpkgs.nixlore.dev>
+Subject: Re: OpenRGB: RC Version 1.0rc2 fails to build due to new Systemd file installation
+Date: Fri, 26 Sep 2025 12:57:55 +0000
+Message-ID: <446002.c3338614160@nixpkgs.nixlore.dev>
+In-Reply-To: <446002@nixpkgs.nixlore.dev>
+References: <446002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445802#issuecomment-3338553876
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446002#issuecomment-3338614160
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are the 500 build failures expected?
+I echo the above response, there's not much to fix here, but perhaps I might package the rc2 on nixpkgs.
+
+It's been a while since OpenRGB got an update and we also need to move away from QT5.
