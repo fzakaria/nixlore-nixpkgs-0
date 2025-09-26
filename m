@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] libretro.flycast: 0-unstable-2025-09-12 -> 0-unstable-2025-09-19
-Date: Fri, 26 Sep 2025 09:32:15 +0000
-Message-ID: <446288.patch.ce59271ac54c@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] libretro.bsnes: 0-unstable-2025-07-18 -> 0-unstable-2025-09-19
+Date: Fri, 26 Sep 2025 09:32:16 +0000
+Message-ID: <446288.patch.9d3091ae492d@nixpkgs.nixlore.dev>
 In-Reply-To: <446288@nixpkgs.nixlore.dev>
 References: <446288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288/commits/ce59271ac54cb9b83569da25aaaa289b515a4f89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288/commits/9d3091ae492d193a582368c579a8adb45cf39fdf
 X-GitHub-Login: DannyDannyDanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/libretro/cores/flycast.nix | 6 +++---
+ pkgs/applications/emulators/libretro/cores/bsnes.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
-index 087c4bde3baa..bccad05c701d 100644
---- a/pkgs/applications/emulators/libretro/cores/flycast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/flycast.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/applications/emulators/libretro/cores/bsnes.nix b/pkgs/applications/emulators/libretro/cores/bsnes.nix
+index 44aecb2f192b..da11c307f260 100644
+--- a/pkgs/applications/emulators/libretro/cores/bsnes.nix
++++ b/pkgs/applications/emulators/libretro/cores/bsnes.nix
+@@ -5,13 +5,13 @@
  }:
  mkLibretroCore {
-   core = "flycast";
+   core = "bsnes";
 -  version = "0-unstable-2025-07-11";
 +  version = "0-unstable-2025-09-19";
  
    src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "48c58dbd18501fae92e641b6ee6ca5ca9de0d5c3";
--    hash = "sha256-AlvNh+tDY7FEqUm5zgm7072Z1zIXn54tvLGzLbTjLXo=";
-+    rev = "851dd226648c3e2706cef99a02a5cddad3e2f4b1";
-+    hash = "sha256-bBIHmKViwC5+8bM3Tdb4DKxsWw988nGVdAwSHsFciNE=";
-     fetchSubmodules = true;
+     owner = "libretro";
+     repo = "bsnes-libretro";
+-    rev = "df64459ea3a6c3e6e112f81c56d1426074a78d2f";
+-    hash = "sha256-eW9283UcE1wpP/dh/FYZ/oJwVgAefubnfcvQLTABB0k=";
++    rev = "aeb76d7dc33c1f136db43d65ba9622c14e81b0fa";
++    hash = "sha256-DpCG+DyeSCMdAF+TGB6zSRp/fttoyw9eCXy8PLvRjaY=";
    };
  
+   makefile = "Makefile";
