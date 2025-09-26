@@ -1,43 +1,59 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: remove superflous usages of pname
-Date: Fri, 26 Sep 2025 01:59:14 +0000
-Message-ID: <446206.c3336512053@nixpkgs.nixlore.dev>
-In-Reply-To: <446206@nixpkgs.nixlore.dev>
-References: <446206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] turingplus: init at 6.2.1, opentxl: init at 11.3.7
+Date: Fri, 26 Sep 2025 02:23:14 +0000
+Message-ID: <446211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446206#issuecomment-3336512053
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446211
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds a package for the Turing+ compiler (<https://github.com/CordyJ/Open-TuringPlus>) and the OpenTxl program (<https://github.com/CordyJ/OpenTxl>).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The Txl program in particular is required for a piece of software at my university ([Umple](https://github.com/umple/umple)), and is written in Turing+.
 
-Command: `nixpkgs-review pr 446206`
-Commit: [`475a0e3a4468b2407580d8a33ef2a18111152c7b`](https://github.com/NixOS/nixpkgs/commit/475a0e3a4468b2407580d8a33ef2a18111152c7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/475a0e3a4468b2407580d8a33ef2a18111152c7b..pull/446206/head))
-Merge: [`ff4779cb66613e16789c6f17d7e477c634129fe8`](https://github.com/NixOS/nixpkgs/commit/ff4779cb66613e16789c6f17d7e477c634129fe8)
+This is my first time packaging something for nixpkgs. Any feedback is greatly appreciated :)
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18025549039
+## Things done
 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
 
+Add a :+1: [reaction] to [pull requests you find important].
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/446211
+base-commit: 2acc8637ba2b8cc0af96ff53b7484838b59991d9
