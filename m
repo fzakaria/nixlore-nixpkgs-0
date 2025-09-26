@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc963Binary: drop
-Date: Fri, 26 Sep 2025 07:33:14 +0000
-Message-ID: <444249.rc2381178531@nixpkgs.nixlore.dev>
-In-Reply-To: <444249.rc2362460446@nixpkgs.nixlore.dev>
-References: <444249@nixpkgs.nixlore.dev> <444249.rc2362460446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-rich-presence-plex: init at version 2.16.0
+Date: Fri, 26 Sep 2025 08:36:26 +0000
+Message-ID: <444191.rc2381390505@nixpkgs.nixlore.dev>
+In-Reply-To: <444191.patch.03ffc669d2d0@nixpkgs.nixlore.dev>
+References: <444191@nixpkgs.nixlore.dev> <444191.patch.03ffc669d2d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444249#discussion_r2381178531
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444191#discussion_r2381390505
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -108,11 +105,7 @@ in
+> diff --git a/pkgs/by-name/di/discord-rich-presence-plex/package.nix b/pkgs/by-name/di/discord-rich-presence-plex/package.nix
+> @@ -0,0 +1,60 @@
 > [...]
->        ghc96 = compiler.ghc967;
->        ghc984 = callPackage ../development/compilers/ghc/9.8.4.nix {
-> -        bootPkgs =
-> -          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
-> -            bb.packages.ghc984Binary
-> -          else
-> -            bb.packages.ghc963Binary;
-> +        bootPkgs = if stdenv.buildPlatform.isi686 then bb.packages.ghc948 else bb.packages.ghc984Binary;
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "discord-rich-presence-plex";
+> +  version = "2.16.0";
+> +  dontBuild = true;
+> +  format = "other";
+> +  dontUseSetuptoolsBuild = true;
+> +  dontUseSetuptoolsCheck = true;
+> +  doCheck = false
 
-Dropped i686-linux from the bindists.
+Please, move `doCheck` below the `installPhase`.
