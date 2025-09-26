@@ -1,58 +1,55 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "JakeStanger" <JakeStanger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml-sat-solvers:_0.4_=E2=86=92_?= =?utf-8?q?0.8?=
-Date: Fri, 26 Sep 2025 08:14:26 +0000
-Message-ID: <446112.c3337295094@nixpkgs.nixlore.dev>
-In-Reply-To: <446112@nixpkgs.nixlore.dev>
-References: <446112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ironbar: fix keyboard module compilation
+Date: Fri, 26 Sep 2025 08:15:49 +0000
+Message-ID: <446271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446112#issuecomment-3337295094
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446271
+X-GitHub-Login: JakeStanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ocaml minisat failed to build on darwin due to some c++ headers not in clang by default
+Adds missing `libinput` and `libevdev` dependencies required by the `keyboard` module. Brings the changes in line with the repo's [own derivation](https://github.com/JakeStanger/ironbar/blob/master/nix/package.nix).
 
-any chance you could include this?
+## Things done
 
-```patch
-diff --git i/pkgs/development/ocaml-modules/minisat/default.nix w/pkgs/development/ocaml-modules/minisat/default.nix
-index 0148f37c1fca..ee33203da24c 100644
---- i/pkgs/development/ocaml-modules/minisat/default.nix
-+++ w/pkgs/development/ocaml-modules/minisat/default.nix
-@@ -1,10 +1,11 @@
- {
-   lib,
-+  stdenv,
-   buildDunePackage,
-   fetchFromGitHub,
- }:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "minisat";
-   version = "0.6";
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-@@ -13,14 +14,18 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "c-cube";
-     repo = "ocaml-minisat";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-dH0Ndlyo/DTZ6Ao1S478aBuxoZFSkRBi5HblkTWCPas=";
-   };
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    NIX_CFLAGS_COMPILE = "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
-+  };
-+
-   meta = {
-     homepage = "https://c-cube.github.io/ocaml-minisat/";
-     description = "Simple bindings to Minisat-C";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ mgttlinger ];
-   };
--}
-+})
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446271
+base-commit: e7ab48b0bc834494033b36e671b095ae7e039060
