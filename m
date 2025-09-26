@@ -1,17 +1,17 @@
-From: "elde-n" <elde-n@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sway: unnecessary dependency on swaybg
-Date: Fri, 26 Sep 2025 15:33:24 +0000
-Message-ID: <446378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino2: 2.5.3 -> 2.5.4
+Date: Fri, 26 Sep 2025 15:36:31 +0000
+Message-ID: <446246.r3272787387@nixpkgs.nixlore.dev>
+In-Reply-To: <446246@nixpkgs.nixlore.dev>
+References: <446246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446378
-X-GitHub-Login: elde-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446246#pullrequestreview-3272787387
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sway and swayfx hard depend on optional dependency `swaybg`.
-For people who use alternative wallpaper daemons, having `swaybg` installed and run in the background is wasteful.
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/446378
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
