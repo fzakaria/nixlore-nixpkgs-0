@@ -1,15 +1,15 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsidp: init at 0.0.4, nixos/tsidp: init module
-Date: Fri, 26 Sep 2025 21:11:40 +0000
-Message-ID: <446033.c3340535245@nixpkgs.nixlore.dev>
-In-Reply-To: <446033@nixpkgs.nixlore.dev>
-References: <446033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphonenumber: 9.0.14 -> 9.0.15
+Date: Fri, 26 Sep 2025 21:23:06 +0000
+Message-ID: <446043.merged.1758921786@nixpkgs.nixlore.dev>
+In-Reply-To: <446043@nixpkgs.nixlore.dev>
+References: <446043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446033#issuecomment-3340535245
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446043
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be useful to assert that tailscale service is enabled if use local tailscaled is set to true
+Merged into master as fb39f279b67ba06b00a5c85f0b671f3575cd37e6.
