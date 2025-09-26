@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] zapzap: update meta.homepage
-Date: Fri, 26 Sep 2025 17:53:46 +0000
-Message-ID: <444306.merged.1758909226@nixpkgs.nixlore.dev>
-In-Reply-To: <444306@nixpkgs.nixlore.dev>
-References: <444306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cygwin: add as a cross-compilation target, and get hello to build
+Date: Fri, 26 Sep 2025 18:10:25 +0000
+Message-ID: <444470.rc2383133281@nixpkgs.nixlore.dev>
+In-Reply-To: <444470.rc2378784310@nixpkgs.nixlore.dev>
+References: <444470@nixpkgs.nixlore.dev> <444470.rc2378784310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444306
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444470#discussion_r2383133281
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2255a4aaea42f144e4b9ece71923bc07510ad6e8.
+> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+> @@ -223,3 +223,7 @@ in
+>    }
+>    .${majorVersion} or [ ]
+>  )
+> +
+> +++ optionals targetPlatform.isCygwin [
+> +  ./cygwin-fix-compilation-with-inhibit_libc.patch
+
+Done
