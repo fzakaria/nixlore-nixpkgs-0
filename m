@@ -1,101 +1,27 @@
-From: "Kamil Monicz" <kamil@monicz.dev>
+From: "b2dennis" <b2dennis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gyazo: init at 1.3.2
-Date: Fri, 26 Sep 2025 19:59:21 +0000
-Message-ID: <446438.patch.d5add3340a57@nixpkgs.nixlore.dev>
-In-Reply-To: <446438@nixpkgs.nixlore.dev>
-References: <446438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] storii: init at 0-unstable-2025-09-26
+Date: Fri, 26 Sep 2025 20:00:56 +0000
+Message-ID: <446398.rc2383374663@nixpkgs.nixlore.dev>
+In-Reply-To: <446398.rc2383107971@nixpkgs.nixlore.dev>
+References: <446398@nixpkgs.nixlore.dev> <446398.rc2383107971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446438/commits/d5add3340a578601d097bd8f5a9c98eb384070d5
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446398#discussion_r2383374663
+X-GitHub-Login: b2dennis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gy/gyazo/package.nix | 76 +++++++++++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
- create mode 100644 pkgs/by-name/gy/gyazo/package.nix
+> diff --git a/pkgs/by-name/st/storii/package.nix b/pkgs/by-name/st/storii/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  xorg,
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "storii";
+> +  version = "1.0.1";
 
-diff --git a/pkgs/by-name/gy/gyazo/package.nix b/pkgs/by-name/gy/gyazo/package.nix
-new file mode 100644
-index 000000000000..c269b2cbf765
---- /dev/null
-+++ b/pkgs/by-name/gy/gyazo/package.nix
-@@ -0,0 +1,76 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  coreutils,
-+  fetchFromGitHub,
-+  gnugrep,
-+  gnused,
-+  imagemagick,
-+  makeWrapper,
-+  nix-update-script,
-+  procps,
-+  ruby,
-+  which,
-+  xclip,
-+  xdg-utils,
-+  xdotool,
-+  xorg,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "gyazo";
-+  version = "1.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "gyazo";
-+    repo = "Gyazo-for-Linux";
-+    tag = finalAttrs.version;
-+    hash = "sha256-MW1w/XYleG29vm51F2ObiuoJUL0RhQ/kVSgtFdKP8IM=";
-+  };
-+
-+  strictDeps = true;
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ ruby ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 src/gyazo.rb $out/bin/gyazo
-+    install -Dm644 src/gyazo.desktop -t $out/share/applications
-+    install -Dm644 icons/gyazo.png -t $out/share/pixmaps
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/gyazo \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+          gnugrep
-+          gnused
-+          imagemagick
-+          procps
-+          which
-+          xclip
-+          xdg-utils
-+          xdotool
-+          xorg.xprop
-+          xorg.xwininfo
-+        ]
-+      }
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Gyazo screenshot uploader for Linux";
-+    homepage = "https://github.com/gyazo/Gyazo-for-Linux";
-+    license = lib.licenses.gpl2Plus;
-+    mainProgram = "gyazo";
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ Zaczero ];
-+  };
-+})
+I had a previous version of storii installed locally through version 1.0.0 of this package.nix. The package.nix here provides a newer commit of storii, hence I changed it to 1.0.1. If needed, I can change this to 1.0.0, I just figured, it wouldn't be that big of a deal - I am new to Nix and NixOS, so I am not 100% familiar with all best practices and conventions.
