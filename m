@@ -1,27 +1,20 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-storagebox-exporter: Init at 0-unstable-2025-07-28
-Date: Fri, 26 Sep 2025 17:30:37 +0000
-Message-ID: <446387.rc2383025028@nixpkgs.nixlore.dev>
-In-Reply-To: <446387.rc2382868438@nixpkgs.nixlore.dev>
-References: <446387@nixpkgs.nixlore.dev> <446387.rc2382868438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] discord-canary: 0.0.756 -> 0.0.761
+Date: Fri, 26 Sep 2025 17:31:14 +0000
+Message-ID: <446409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446387#discussion_r2383025028
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446409
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/storagebox.nix b/nixos/modules/services/monitoring/prometheus/exporters/storagebox.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    };
-> +
-> +  };
-> +  serviceOpts = {
-> +    after = [ "network.target" ];
-> +    wantedBy = [ "multi-user.target" ];
-> +    script = ''
-> +      export HETZNER_TOKEN=$(cat "''${CREDENTIALS_DIRECTORY}/token")
+Bot-based backport to `release-25.05`, triggered by a label in #446391.
 
-Nice catch, resolved!
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446409
+base-commit: 66568f2dc3a6314185eed066ebb59179eee7c78e
