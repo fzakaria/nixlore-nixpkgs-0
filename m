@@ -1,59 +1,62 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dsda-doom: 0.29.3 -> 0.29.4
-Date: Fri, 26 Sep 2025 15:21:31 +0000
-Message-ID: <446375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dsda-doom: 0.29.3 -> 0.29.4
+Date: Fri, 26 Sep 2025 15:21:32 +0000
+Message-ID: <446375.patch.cb971bca015e@nixpkgs.nixlore.dev>
+In-Reply-To: <446375@nixpkgs.nixlore.dev>
+References: <446375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446375/commits/cb971bca015e83626afac6cadddb5075aa5af0a5
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kraflab/dsda-doom/releases/tag/v0.29.4
-Diff: https://github.com/kraflab/dsda-doom/compare/v0.29.3...v0.29.4
-
-- Added `libxmp` as a replacement for `libopenmpt`
-- Added `libsndfile` as a new dependency
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ds/dsda-doom/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446375
-base-commit: ca55e518206e14731fb5d2f43bea13beb2421f44
+diff --git a/pkgs/by-name/ds/dsda-doom/package.nix b/pkgs/by-name/ds/dsda-doom/package.nix
+index e4fd5b238831..aaa4033df290 100644
+--- a/pkgs/by-name/ds/dsda-doom/package.nix
++++ b/pkgs/by-name/ds/dsda-doom/package.nix
+@@ -8,7 +8,8 @@
+   SDL2_image,
+   fluidsynth,
+   portmidi,
+-  libopenmpt,
++  libxmp,
++  libsndfile,
+   libvorbis,
+   libmad,
+   libGLU,
+@@ -19,13 +20,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dsda-doom";
+-  version = "0.29.3";
++  version = "0.29.4";
+ 
+   src = fetchFromGitHub {
+     owner = "kraflab";
+     repo = "dsda-doom";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Nsz9bj+AJomkYOiy5cli+NLmrJKNjYOiXjEZDXnnFNo=";
++    hash = "sha256-iZV8lsefEix0/iHXUGXJohSGxJDJC+eTijGVkOrwK0Q=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/prboom2";
+@@ -34,11 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     alsa-lib
+-    libopenmpt
+     fluidsynth
+     libGLU
+     libmad
++    libsndfile
+     libvorbis
++    libxmp
+     libzip
+     portmidi
+     SDL2
