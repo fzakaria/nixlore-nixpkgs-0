@@ -1,17 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.accuweather: 4.2.1 -> 4.2.2
-Date: Fri, 26 Sep 2025 22:20:33 +0000
-Message-ID: <446461.r3274098358@nixpkgs.nixlore.dev>
-In-Reply-To: <446461@nixpkgs.nixlore.dev>
-References: <446461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbt-core: 1.10.11 -> 1.10.13
+Date: Fri, 26 Sep 2025 22:20:50 +0000
+Message-ID: <446204.r3274098608@nixpkgs.nixlore.dev>
+In-Reply-To: <446204@nixpkgs.nixlore.dev>
+References: <446204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446461#pullrequestreview-3274098358
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446204#pullrequestreview-3274098608
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
