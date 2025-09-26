@@ -1,47 +1,45 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libdaq: 3.0.19 -> 3.0.21
-Date: Fri, 26 Sep 2025 03:17:10 +0000
-Message-ID: <446220.patch.62f7b4bb6909@nixpkgs.nixlore.dev>
-In-Reply-To: <446220@nixpkgs.nixlore.dev>
-References: <446220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: fix tests on Darwin
+Date: Fri, 26 Sep 2025 03:17:23 +0000
+Message-ID: <446218.c3336630268@nixpkgs.nixlore.dev>
+In-Reply-To: <446218@nixpkgs.nixlore.dev>
+References: <446218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446220/commits/62f7b4bb6909504affc0f5939d14e7a07451edf2
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446218#issuecomment-3336630268
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdaq/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libdaq/package.nix b/pkgs/by-name/li/libdaq/package.nix
-index 4f01a909114f..a7b2ca1748b7 100644
---- a/pkgs/by-name/li/libdaq/package.nix
-+++ b/pkgs/by-name/li/libdaq/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdaq";
--  version = "3.0.19";
-+  version = "3.0.21";
- 
-   src = fetchFromGitHub {
-     owner = "snort3";
-     repo = "libdaq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ma+M/rIbChqL0pjhE0a1UfJLm/r7I7IvIuSwcnQWvAQ=";
-+    hash = "sha256-ifG7Ccuwus+ftTzjTrvgkGDAxEhYT9pJVrILn7K17P8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-       aycanirican
-       brianmcgillion
-     ];
--    changelog = "https://github.com/snort3/libdaq/releases/tag/v${finalAttrs.version}/changelog.md";
-+    changelog = "https://github.com/snort3/libdaq/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl2;
-     outputsToInstall = [
-       "lib"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446218`
+Commit: [`fcde7803d9daad6ff9023a0e22cfe4f1d9e8bc89`](https://github.com/NixOS/nixpkgs/commit/fcde7803d9daad6ff9023a0e22cfe4f1d9e8bc89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fcde7803d9daad6ff9023a0e22cfe4f1d9e8bc89..pull/446218/head))
+Merge: [`9e894732056553455368ad20cea7306eef578812`](https://github.com/NixOS/nixpkgs/commit/9e894732056553455368ad20cea7306eef578812)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18026618646
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- backrest
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- backrest
