@@ -1,26 +1,51 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Fri, 26 Sep 2025 20:49:18 +0000
-Message-ID: <446307.c3340484227@nixpkgs.nixlore.dev>
-In-Reply-To: <446307@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipp: 3.7.3-unstable-2025-01-22 -> 3.7.5
+Date: Fri, 26 Sep 2025 20:52:12 +0000
+Message-ID: <446257.c3340490512@nixpkgs.nixlore.dev>
+In-Reply-To: <446257@nixpkgs.nixlore.dev>
+References: <446257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3340484227
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446257#issuecomment-3340490512
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I added my changes for now.
+## `nixpkgs-review` result
 
-The only option which I currently have is `services.crowdsec.enable = true;`.
-However, I'm getting the following error after restarting the service:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/user-attachments/assets/98d21a68-a3f8-4453-83d2-7edd612ce029
+Command: `nixpkgs-review pr 446257`
+Commit: [`1db3ffb466688a7e23de53669aaeb30fda9b6efd`](https://github.com/NixOS/nixpkgs/commit/1db3ffb466688a7e23de53669aaeb30fda9b6efd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1db3ffb466688a7e23de53669aaeb30fda9b6efd..pull/446257/head))
+Merge: [`d53f8550db47fc1dd06d0e11f08f54a57531ade8`](https://github.com/NixOS/nixpkgs/commit/d53f8550db47fc1dd06d0e11f08f54a57531ade8)
 
-and I'm unsure what the cause may be.
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18048927837
 
-Another big change is, that there's now only `services.crowdsec.settings` which combines the stuff from `services.crowdsec.localConfig` and `services.crowdsec.settings`.
+---
+### `x86_64-linux`
 
-@nicomem may I ask if you can try out my branch if it fixes https://github.com/NixOS/nixpkgs/issues/445342 for you? Do you get the same error as I do?
+  :white_check_mark: 1 package built:
+
+- sipp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sipp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sipp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sipp
