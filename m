@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: fix empty node_modules directory
-Date: Fri, 26 Sep 2025 21:23:59 +0000
-Message-ID: <445975.c3340561132@nixpkgs.nixlore.dev>
-In-Reply-To: <445975@nixpkgs.nixlore.dev>
-References: <445975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsidp: init at 0.0.4, nixos/tsidp: init module
+Date: Fri, 26 Sep 2025 21:26:04 +0000
+Message-ID: <446033.c3340564931@nixpkgs.nixlore.dev>
+In-Reply-To: <446033@nixpkgs.nixlore.dev>
+References: <446033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445975#issuecomment-3340561132
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446033#issuecomment-3340564931
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is yet another PNPM issue: https://github.com/pnpm/pnpm/issues/8307
-
-I think the most we can do about the closure size is remove big packages manually, similarly to https://github.com/NixOS/nixpkgs/blob/c8d65c8d1bb073d53b6e88b6dff4950a20992b96/pkgs/by-name/n8/n8n/package.nix#L75. Do you want to do that or should I?
+I updated the package to v0.0.3 and added the assertion. I will look into testing if DynamicUser/StateDirectory can be used, although I used the logic from the pocket-id service which is a similar self-hosted OIDC server.
