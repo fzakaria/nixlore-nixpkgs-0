@@ -1,17 +1,47 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libclang: add enableClangToolsExtra flag
-Date: Fri, 26 Sep 2025 19:41:28 +0000
-Message-ID: <446207.c3340228826@nixpkgs.nixlore.dev>
-In-Reply-To: <446207@nixpkgs.nixlore.dev>
-References: <446207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yaziPlugins: update on 2025-09-26
+Date: Fri, 26 Sep 2025 19:41:59 +0000
+Message-ID: <446412.c3340231162@nixpkgs.nixlore.dev>
+In-Reply-To: <446412@nixpkgs.nixlore.dev>
+References: <446412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446207#issuecomment-3340228826
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446412#issuecomment-3340231162
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, amazing work! That would certainly be great for us if upstream is open to it – but until then I’m happy to go with the current approach here if you still think it’s the best short‐term option, especially with the potential wins for Darwin bootstrap 😅
+## `nixpkgs-review` result
 
-(I thought we did some funny thing with the monorepo sources that avoided relying on the standalone build infrastructure, but I could be totally wrong there.)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446412`
+Commit: `a041b6ce7db8dbafbc9932729ce654522b98d242`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- yaziPlugins.restore
+- yaziPlugins.rsync
+- yaziPlugins.sudo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- yaziPlugins.restore
+- yaziPlugins.rsync
+- yaziPlugins.sudo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- yaziPlugins.restore
+- yaziPlugins.rsync
+- yaziPlugins.sudo
