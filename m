@@ -1,55 +1,50 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "L-Trump" <ltrump@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] easytier: 2.4.4 -> 2.4.5
-Date: Fri, 26 Sep 2025 12:52:31 +0000
-Message-ID: <446341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easytier: 2.4.4 -> 2.4.5
+Date: Fri, 26 Sep 2025 12:52:32 +0000
+Message-ID: <446341.patch.1b785151742b@nixpkgs.nixlore.dev>
+In-Reply-To: <446341@nixpkgs.nixlore.dev>
+References: <446341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446341/commits/1b785151742b4c6fb828aa09e7a240e191b4c6dc
 X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/EasyTier/EasyTier/releases/v2.4.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ea/easytier/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446341
-base-commit: 9400b7ecf2c4f7704b486ea2819e0e97e0fb8626
+diff --git a/pkgs/by-name/ea/easytier/package.nix b/pkgs/by-name/ea/easytier/package.nix
+index 8b7e32d5ef52..b81ca34bac16 100644
+--- a/pkgs/by-name/ea/easytier/package.nix
++++ b/pkgs/by-name/ea/easytier/package.nix
+@@ -12,24 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "easytier";
+-  version = "2.4.4";
++  version = "2.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "EasyTier";
+     repo = "EasyTier";
+     tag = "v${version}";
+-    hash = "sha256-89uRsLeSNR2I+QX0k1VJ0sMrUYLbApEJClk3aFr0faY=";
++    hash = "sha256-vGQHrpImPMF44LXVnKRpj47Nr534wTlVZJiBDm4GkGs=";
+   };
+ 
+-  # remove if rust 1.89 merged
+-  postPatch = ''
+-    substituteInPlace easytier/Cargo.toml \
+-      --replace-fail 'rust-version = "1.89.0"' ""
+-    substituteInPlace easytier-rpc-build/Cargo.toml \
+-      --replace-fail 'rust-version = "1.89.0"' ""
+-  '';
+-
+-  cargoHash = "sha256-rioo3Eg5xGg4PI4beXWheeymVNq+zZP9uhbfU584u0g=";
++  cargoHash = "sha256-B9GkvSXyZXTBsnV7wbipjdZ0EkVrL/aw8Ff7uUvfKPo=";
+ 
+   nativeBuildInputs = [
+     protobuf
