@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symphony: 5.7.2 -> 5.7.3
-Date: Fri, 26 Sep 2025 20:37:41 +0000
-Message-ID: <446066.r3273889372@nixpkgs.nixlore.dev>
-In-Reply-To: <446066@nixpkgs.nixlore.dev>
-References: <446066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ocamlmod: 0.0.9 -> 0.1.1
+Date: Fri, 26 Sep 2025 20:37:47 +0000
+Message-ID: <446286.rc2383451420@nixpkgs.nixlore.dev>
+In-Reply-To: <446286.rc2383268622@nixpkgs.nixlore.dev>
+References: <446286@nixpkgs.nixlore.dev> <446286.rc2383268622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446066#pullrequestreview-3273889372
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446286#discussion_r2383451420
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added optional comments
+> diff --git a/pkgs/development/tools/ocaml/ocamlmod/default.nix b/pkgs/development/tools/ocaml/ocamlmod/default.nix
+> @@ -1,56 +1,30 @@
+> [...]
+> -  ocamlbuild,
+> -  ounit,
+> +  ounit2,
+>  }:
+>  
+> -let
+> -  # ounit is only available for OCaml >= 4.08
+> -  doCheck = lib.versionAtLeast ocaml.version "4.08";
+
+I may be missing something obvious… but a condition such as `lib.versionAtLeast ocaml.version ounit2.minimalOCamlVersion;` would be always true.
