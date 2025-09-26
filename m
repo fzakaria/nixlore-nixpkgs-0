@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiohomeconnect: 0.19.0 -> 0.20.0
-Date: Fri, 26 Sep 2025 22:12:59 +0000
-Message-ID: <446462.c3340657376@nixpkgs.nixlore.dev>
-In-Reply-To: <446462@nixpkgs.nixlore.dev>
-References: <446462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiorussound: 4.8.1 -> 4.8.2
+Date: Fri, 26 Sep 2025 22:13:33 +0000
+Message-ID: <446463.c3340658250@nixpkgs.nixlore.dev>
+In-Reply-To: <446463@nixpkgs.nixlore.dev>
+References: <446463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446462#issuecomment-3340657376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446463#issuecomment-3340658250
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 446462`
-Commit: `02ef53d2e8dc69e271a122fe48420de134965016`
+Command: `nixpkgs-review pr 446463`
+Commit: `13fc77f3e92a398abd330c09e40de33b3a81f9fa`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.home_connect
-- python312Packages.aiohomeconnect
-- python312Packages.aiohomeconnect.dist
-- python313Packages.aiohomeconnect
-- python313Packages.aiohomeconnect.dist
+- home-assistant-component-tests.russound_rio
+- python312Packages.aiorussound
+- python312Packages.aiorussound.dist
+- python313Packages.aiorussound
+- python313Packages.aiorussound.dist
