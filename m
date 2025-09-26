@@ -1,39 +1,64 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] libretro.bsnes: 0-unstable-2025-07-18 -> 0-unstable-2025-09-19
-Date: Fri, 26 Sep 2025 09:32:16 +0000
-Message-ID: <446288.patch.9d3091ae492d@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] home-assistant-custom-components.yandex-station: 3.20.0 -> 3.20.1
+Date: Fri, 26 Sep 2025 09:32:17 +0000
+Message-ID: <446288.patch.7872d9532ddc@nixpkgs.nixlore.dev>
 In-Reply-To: <446288@nixpkgs.nixlore.dev>
 References: <446288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288/commits/9d3091ae492d193a582368c579a8adb45cf39fdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288/commits/7872d9532ddc9f1028665679e4b92531c1fb88a8
 X-GitHub-Login: DannyDannyDanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/libretro/cores/bsnes.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../yandex-station/package.nix                  | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/bsnes.nix b/pkgs/applications/emulators/libretro/cores/bsnes.nix
-index 44aecb2f192b..da11c307f260 100644
---- a/pkgs/applications/emulators/libretro/cores/bsnes.nix
-+++ b/pkgs/applications/emulators/libretro/cores/bsnes.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "bsnes";
--  version = "0-unstable-2025-07-11";
-+  version = "0-unstable-2025-09-19";
+diff --git a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
+index 231af74406f3..1b7dfe28a073 100644
+--- a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
+@@ -10,29 +10,36 @@
+ buildHomeAssistantComponent rec {
+   owner = "AlexxIT";
+   domain = "yandex_station";
+-  version = "3.19.1";
++  version = "3.20.1";
  
    src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "bsnes-libretro";
--    rev = "df64459ea3a6c3e6e112f81c56d1426074a78d2f";
--    hash = "sha256-eW9283UcE1wpP/dh/FYZ/oJwVgAefubnfcvQLTABB0k=";
-+    rev = "aeb76d7dc33c1f136db43d65ba9622c14e81b0fa";
-+    hash = "sha256-DpCG+DyeSCMdAF+TGB6zSRp/fttoyw9eCXy8PLvRjaY=";
+     owner = "AlexxIT";
+     repo = "YandexStation";
+     tag = "v${version}";
+-    hash = "sha256-O+LHD9wKnXaNX/aVrt5lOuuqi1ymF+YqEJP+24NVBhw=";
++    hash = "sha256-AP0GAJrGZq2z0HlsARfhVZiv7yaeOKg05GjV95ljVdU=";
    };
  
-   makefile = "Makefile";
+   dependencies = [
+     zeroconf
+   ];
+ 
+-  pytestFlagsArray = [
++  disabledTests = [
++    # 'µg/m³' vs 'μg/m³'
++    "test_sensor_qingping"
++  ];
++
++  disabledTestPaths = [
+     # this test seems to be broken
+-    "--deselect=tests/test_local.py::test_track"
++    "tests/test_local.py::test_track"
+   ];
+   nativeCheckInputs = [
+     home-assistant
+     pytestCheckHook
+-  ] ++ (home-assistant.getPackages "stream" home-assistant.python.pkgs);
++  ]
++  ++ (home-assistant.getPackages "stream" home-assistant.python.pkgs);
+ 
+   meta = {
++    changelog = "https://github.com/AlexxIT/YandexStation/releases/tag/${src.tag}";
+     description = "Controlling Yandex.Station and other smart home devices with Alice from Home Assistant";
+     homepage = "https://github.com/AlexxIT/YandexStation";
+     license = lib.licenses.mit;
