@@ -1,17 +1,27 @@
-From: "onnimonni" <onnimonni@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] duckdb: 1.3.2 -> 1.4.1; python3Packages.duckdb: 1.3.2 -> 1.4.1; python3Packages.{sqlglot,narwhals,frictionless}: fixes
-Date: Fri, 26 Sep 2025 07:26:04 +0000
-Message-ID: <444225.c3337133435@nixpkgs.nixlore.dev>
-In-Reply-To: <444225@nixpkgs.nixlore.dev>
-References: <444225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler.ghc963Binary: drop
+Date: Fri, 26 Sep 2025 07:33:14 +0000
+Message-ID: <444249.rc2381178531@nixpkgs.nixlore.dev>
+In-Reply-To: <444249.rc2362460446@nixpkgs.nixlore.dev>
+References: <444249@nixpkgs.nixlore.dev> <444249.rc2362460446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444225#issuecomment-3337133435
-X-GitHub-Login: onnimonni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444249#discussion_r2381178531
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the clear guide and hand holding! I really value you taking the time on involving me into your thinking process here 🙇 ❤️ 
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -108,11 +105,7 @@ in
+> [...]
+>        ghc96 = compiler.ghc967;
+>        ghc984 = callPackage ../development/compilers/ghc/9.8.4.nix {
+> -        bootPkgs =
+> -          if stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl then
+> -            bb.packages.ghc984Binary
+> -          else
+> -            bb.packages.ghc963Binary;
+> +        bootPkgs = if stdenv.buildPlatform.isi686 then bb.packages.ghc948 else bb.packages.ghc984Binary;
 
-And the commit messages are definitely tricky to get right here but this is so massive repo that I completely understand that strict conventions are needed. AFAIK this should be ready for reviews and merging now 👌
+Dropped i686-linux from the bindists.
