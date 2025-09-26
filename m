@@ -1,12 +1,12 @@
 From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] radicle-ci-broker: init at 0.21.0, radicle-native-ci: init at 0.11.1
-Date: Fri, 26 Sep 2025 19:00:55 +0000
-Message-ID: <436583.c3340078071@nixpkgs.nixlore.dev>
+Date: Fri, 26 Sep 2025 19:51:25 +0000
+Message-ID: <436583.c3340257352@nixpkgs.nixlore.dev>
 In-Reply-To: <436583@nixpkgs.nixlore.dev>
 References: <436583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436583#issuecomment-3340078071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436583#issuecomment-3340257352
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
 Command: `nixpkgs-review pr 436583 -a nixosTests.radicle-ci-broker`
-Commit: [`0c023423fc038ed4ce6a674baa58d24d48c3711a`](https://github.com/NixOS/nixpkgs/commit/0c023423fc038ed4ce6a674baa58d24d48c3711a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c023423fc038ed4ce6a674baa58d24d48c3711a..pull/436583/head))
-Merge: [`f36631e660f239522af6c66950f6709bc1981097`](https://github.com/NixOS/nixpkgs/commit/f36631e660f239522af6c66950f6709bc1981097)
+Commit: [`c88215b4a8b4a08251a849548ecbd49a305aafca`](https://github.com/NixOS/nixpkgs/commit/c88215b4a8b4a08251a849548ecbd49a305aafca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c88215b4a8b4a08251a849548ecbd49a305aafca..pull/436583/head))
+Merge: [`53c55efad9889a6f70179fb94bd1868975daf51f`](https://github.com/NixOS/nixpkgs/commit/53c55efad9889a6f70179fb94bd1868975daf51f)
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/18045561404
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/18046974098
 
 Download packages from cache:
 
@@ -32,6 +32,7 @@ nix-store -r --add-root nixpkgs-pr-436583-x86_64-linux \
   cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
   nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
   ' \
+  /nix/store/89fxwmf9hmqgrrv8axindgmrjzxnh8jp-vm-test-run-radicle-ci-broker \
   /nix/store/ybbm2m8wdnkrvpj8cvb8zs2rsrkq2sb2-radicle-ci-broker-0.21.0 \
   /nix/store/4vfzph0v32fas99lhwg1avvvcppp927i-radicle-native-ci-0.11.1
 ```
@@ -76,7 +77,7 @@ nix-store -r --add-root nixpkgs-pr-436583-aarch64-darwin \
 - nixos-install-tools
 - tests.nixos-functions.nixos-test
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 test built:
 
 - nixosTests.radicle-ci-broker
 
