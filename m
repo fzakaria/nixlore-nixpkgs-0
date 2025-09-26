@@ -1,52 +1,102 @@
-From: "Sylvain Fankhauser" <sephi@nibelheim.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-extensions: Fix tests on darwin
-Date: Fri, 26 Sep 2025 09:53:29 +0000
-Message-ID: <446293.patch.3cb7f20a22ab@nixpkgs.nixlore.dev>
-In-Reply-To: <446293@nixpkgs.nixlore.dev>
-References: <446293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gym: skip crashing test
+Date: Fri, 26 Sep 2025 09:53:45 +0000
+Message-ID: <446281.c3337786589@nixpkgs.nixlore.dev>
+In-Reply-To: <446281@nixpkgs.nixlore.dev>
+References: <446281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446293/commits/3cb7f20a22abe9fd193ac89d2a69bc0526e67096
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446281#issuecomment-3337786589
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-extensions/default.nix         | 9 ---------
- 1 file changed, 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
-index 46fcb57a0da0..5fa5c8a231e8 100644
---- a/pkgs/development/python-modules/django-extensions/default.nix
-+++ b/pkgs/development/python-modules/django-extensions/default.nix
-@@ -15,7 +15,6 @@
-   mock,
-   pip,
-   postgresql,
--  postgresqlTestHook,
-   pygments,
-   pytestCheckHook,
-   pytest-cov-stub,
-@@ -51,7 +50,6 @@ buildPythonPackage rec {
-     mock
-     pip
-     postgresql
--    postgresqlTestHook
-     pygments # not explicitly declared in setup.py, but some tests require it
-     pytest-cov-stub
-     pytest-django
-@@ -61,13 +59,6 @@ buildPythonPackage rec {
-     werkzeug
-   ];
- 
--  env = {
--    postgresqlEnableTCP = 1;
--    PGUSER = "postgres";
--    PGPASSWORD = "postgres";
--    PGDATABASE = "django_extensions_test";
--  };
--
-   disabledTestPaths = [
-     # https://github.com/django-extensions/django-extensions/issues/1871
-     "tests/test_dumpscript.py"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446281`
+Commit: `7152f4be4d5544aad6d57795750f06b6c7f678cb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
