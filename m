@@ -1,30 +1,19 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.17.1 -> 2025.17.2
-Date: Fri, 26 Sep 2025 01:46:49 +0000
-Message-ID: <446208.c3336496301@nixpkgs.nixlore.dev>
-In-Reply-To: <446208@nixpkgs.nixlore.dev>
-References: <446208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: limit the amount of build cores
+Date: Fri, 26 Sep 2025 01:50:02 +0000
+Message-ID: <446056.r3269889551@nixpkgs.nixlore.dev>
+In-Reply-To: <446056@nixpkgs.nixlore.dev>
+References: <446056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446208#issuecomment-3336496301
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446056#pullrequestreview-3269889551
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+thanks @pluiedev @Mic92
 
-Command: `nixpkgs-review pr 446208`
-Commit: `8dcc9c2720b992cb0fdb83e47eb6b131bf23877f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- shader-slang
-- shader-slang.debug
-- shader-slang.dev
-- shader-slang.doc
+Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
