@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fltk 1.3.8 -> 1.3.11, clean up
-Date: Fri, 26 Sep 2025 16:39:00 +0000
-Message-ID: <446331.c3339549774@nixpkgs.nixlore.dev>
-In-Reply-To: <446331@nixpkgs.nixlore.dev>
-References: <446331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino2: 2.5.3 -> 2.5.4
+Date: Fri, 26 Sep 2025 16:39:04 +0000
+Message-ID: <446246.c3339549963@nixpkgs.nixlore.dev>
+In-Reply-To: <446246@nixpkgs.nixlore.dev>
+References: <446246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446331#issuecomment-3339549774
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446246#issuecomment-3339549963
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it doesn't touch cmake flags? Yeah no, i think it is more logical as is.
+Merge completed (#306934)
