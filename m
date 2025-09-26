@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plecost: 1.1.4 -> latest
-Date: Thu, 25 Sep 2025 10:07:30 +0000
-Message-ID: <440412.closed.1758794850@nixpkgs.nixlore.dev>
-In-Reply-To: <440412@nixpkgs.nixlore.dev>
-References: <440412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] otterwiki: init at 2.20.6, add module and test
+Date: Fri, 26 Sep 2025 15:33:07 +0000
+Message-ID: <440513.c3339203109@nixpkgs.nixlore.dev>
+In-Reply-To: <440513@nixpkgs.nixlore.dev>
+References: <440513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440412
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440513#issuecomment-3339203109
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased to fix new merge conflict.
