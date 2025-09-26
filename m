@@ -1,53 +1,24 @@
-From: "NullCube" <nullcub3@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/tests/syncthing: disable syncthing-many-devices test
-Date: Fri, 26 Sep 2025 00:20:10 +0000
-Message-ID: <446197.patch.dffad9dff3a7@nixpkgs.nixlore.dev>
-In-Reply-To: <446197@nixpkgs.nixlore.dev>
-References: <446197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: 1.52.1 -> 1.54.1
+Date: Fri, 26 Sep 2025 00:37:18 +0000
+Message-ID: <446121.rc2380598419@nixpkgs.nixlore.dev>
+In-Reply-To: <446121.rc2380468568@nixpkgs.nixlore.dev>
+References: <446121@nixpkgs.nixlore.dev> <446121.rc2380468568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446197/commits/dffad9dff3a71cd916322b807bc3a31af6bd09b8
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446121#discussion_r2380598419
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `syncthing-many-devices` test has been failing since at least
-2025-07-06, and there doesn't appear to be any issue reports relating to
-it. Disabling is done simply out of convenience, and an issue has been
-reported about it.
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -167,6 +167,18 @@ in
+>          '';
+>        };
+>  
+> +      nbft = mkOption {
 
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/447674
-First failing hydra build: https://hydra.nixos.org/build/302090970
----
- nixos/tests/all-tests.nix                          | 4 +++-
- pkgs/applications/networking/syncthing/default.nix | 1 -
- 2 files changed, 3 insertions(+), 2 deletions(-)
+Yeah, this doesn't really look fleshed out. We don't have any networkmanager support in initrd, so I'm not sure where this is going.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 03af2e0a1ecc..94614883b2d5 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1409,7 +1409,9 @@ in
-   syncthing-guiPassword = runTest ./syncthing/guiPassword.nix;
-   syncthing-guiPasswordFile = runTest ./syncthing/guiPasswordFile.nix;
-   syncthing-init = runTest ./syncthing/init.nix;
--  syncthing-many-devices = runTest ./syncthing/many-devices.nix;
-+  # FIXME: Test has been failing since 2025-07-06:
-+  # https://github.com/NixOS/nixpkgs/issues/447674
-+  # syncthing-many-devices = runTest ./syncthing/many-devices.nix;
-   syncthing-no-settings = runTest ./syncthing/no-settings.nix;
-   syncthing-relay = runTest ./syncthing/relay.nix;
-   sysfs = runTest ./sysfs.nix;
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 9e8356ba0425..97b84cd59dbc 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -71,7 +71,6 @@ let
-             syncthing-guiPassword
-             syncthing-guiPasswordFile
-             syncthing-init
--            syncthing-many-devices
-             syncthing-no-settings
-             syncthing-relay
-             ;
+Also people can already override the package to enable nvme support, if it turns out to be a big closure size increase and we need to keep it opt-in.
