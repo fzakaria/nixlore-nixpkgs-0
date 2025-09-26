@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowfi: 1.6.0 -> 1.7.2
-Date: Fri, 26 Sep 2025 08:51:12 +0000
-Message-ID: <446140.r3270954425@nixpkgs.nixlore.dev>
-In-Reply-To: <446140@nixpkgs.nixlore.dev>
-References: <446140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linyaps: 1.9.12 -> 1.9.13
+Date: Fri, 26 Sep 2025 08:52:48 +0000
+Message-ID: <446270.merged.1758876768@nixpkgs.nixlore.dev>
+In-Reply-To: <446270@nixpkgs.nixlore.dev>
+References: <446270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446140#pullrequestreview-3270954425
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446270
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as 724b779c092df120ee49c18a7bf0d2cf38fb4f51.
