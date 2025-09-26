@@ -1,17 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qq-fhs: init
-Date: Fri, 26 Sep 2025 15:18:59 +0000
-Message-ID: <446373.r3272720607@nixpkgs.nixlore.dev>
+Date: Fri, 26 Sep 2025 15:21:01 +0000
+Message-ID: <446373.c3339142905@nixpkgs.nixlore.dev>
 In-Reply-To: <446373@nixpkgs.nixlore.dev>
 References: <446373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446373#pullrequestreview-3272720607
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446373#issuecomment-3339142905
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think we should also make it possible to use a version that won't auto update.  How about we add a different qq-fhs package that contain these changes?
+@Prince213  Err. Actually the problem is QQ always auto-update without patch that it failed to start. This PR only solve this problem. There's no way to avoid auto-update.
