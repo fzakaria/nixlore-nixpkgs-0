@@ -1,38 +1,55 @@
-From: "DannyDannyDanny" <dth@taiga.ai>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] love: fix lua5_1 output access - use .out instead of .lib
+Subject: [PATCH 0/1] ocamlPackages.ocamlify: 0.0.2 -> 0.1.0
 Date: Fri, 26 Sep 2025 09:32:57 +0000
-Message-ID: <446288.patch.523cef427fa8@nixpkgs.nixlore.dev>
-In-Reply-To: <446288@nixpkgs.nixlore.dev>
-References: <446288@nixpkgs.nixlore.dev>
+Message-ID: <446289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288/commits/523cef427fa8e759de95074e4c272ccc07bf6071
-X-GitHub-Login: DannyDannyDanny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446289
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/love/11.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+moved to a new source: https://github.com/gildor478/ocamlify
 
-diff --git a/pkgs/development/interpreters/love/11.nix b/pkgs/development/interpreters/love/11.nix
-index edf8dce03a38..3dd7ee23d6a9 100644
---- a/pkgs/development/interpreters/love/11.nix
-+++ b/pkgs/development/interpreters/love/11.nix
-@@ -80,12 +80,12 @@ stdenv.mkDerivation rec {
-     "-DLIBLOVE_USE_SYSTEM_MODPLUG=ON"
-     "-DLIBLOVE_USE_SYSTEM_MPG123=ON"
-     # Lua 5.1 (Darwin lib name differs from Linux)
--    "-DLUA_INCLUDE_DIR=${lib.getDev lua5_1}/include"
-+    "-DLUA_INCLUDE_DIR=${lua5_1.out}/include"
-     "-DLUA_LIBRARIES=${
-       if stdenv.isDarwin then
--        "${lib.getLib lua5_1}/lib/liblua.5.1.dylib"
-+        "${lua5_1.out}/lib/liblua.5.1.dylib"
-       else
--        "${lib.getLib lua5_1}/lib/liblua5.1.so"
-+        "${lua5_1.out}/lib/liblua5.1.so"
-     }"
-   ]
-   ++ lib.optionals stdenv.isDarwin [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446289
+base-commit: 231b94ff352a0037ce07b5cc6eff4bdf47a01dea
