@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish-lsp: 1.0.10 -> 1.1.0
-Date: Fri, 26 Sep 2025 22:29:09 +0000
-Message-ID: <446470.c3340690325@nixpkgs.nixlore.dev>
-In-Reply-To: <446470@nixpkgs.nixlore.dev>
-References: <446470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-soft-delete: 1.0.19 -> 1.0.21
+Date: Fri, 26 Sep 2025 22:32:22 +0000
+Message-ID: <446130.merged.1758925942@nixpkgs.nixlore.dev>
+In-Reply-To: <446130@nixpkgs.nixlore.dev>
+References: <446130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446470#issuecomment-3340690325
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446130
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @petertriho - nixpkgs won't send out review requests for draft PRs, but I'm just drafting till the package actually functions.
+Merged into master as 6b14867a4ae48f8a3b722f5654d0dc4d9b30c14a.
