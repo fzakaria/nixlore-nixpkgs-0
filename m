@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] thrift: 0.18.1 -> 0.22.0 + clean
-Date: Fri, 26 Sep 2025 11:31:54 +0000
-Message-ID: <445433.merged.1758886314@nixpkgs.nixlore.dev>
-In-Reply-To: <445433@nixpkgs.nixlore.dev>
-References: <445433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] haskellPackages: update various comments and issue references for the benefit of krank
+Date: Fri, 26 Sep 2025 12:13:08 +0000
+Message-ID: <445108.c3338388832@nixpkgs.nixlore.dev>
+In-Reply-To: <445108@nixpkgs.nixlore.dev>
+References: <445108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445433
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445108#issuecomment-3338388832
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 91e51b336e97a00fde1fea942f17eeb7b91d2334.
+This is not complete, but I want to take a break sifting through the reports for a bit.
