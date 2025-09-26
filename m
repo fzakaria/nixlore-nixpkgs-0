@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: fix shell completions on Darwin
-Date: Fri, 26 Sep 2025 13:51:00 +0000
-Message-ID: <446215.r3272386324@nixpkgs.nixlore.dev>
-In-Reply-To: <446215@nixpkgs.nixlore.dev>
-References: <446215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-extensions: Fix tests on darwin
+Date: Fri, 26 Sep 2025 13:52:57 +0000
+Message-ID: <446293.merged.1758894777@nixpkgs.nixlore.dev>
+In-Reply-To: <446293@nixpkgs.nixlore.dev>
+References: <446293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446215#pullrequestreview-3272386324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446293
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 358060ab7c0d0808759684b534216f021ecc63d0.
