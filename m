@@ -1,35 +1,55 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "DannyDannyDanny" <DannyDannyDanny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gl2ps: fix build with cmake v4
-Date: Fri, 26 Sep 2025 09:29:39 +0000
-Message-ID: <446287.patch.4eae815d75dd@nixpkgs.nixlore.dev>
-In-Reply-To: <446287@nixpkgs.nixlore.dev>
-References: <446287@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] love: modernize build system and fix darwin runtime issues
+Date: Fri, 26 Sep 2025 09:31:25 +0000
+Message-ID: <446288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446287/commits/4eae815d75ddd9107b278ca8ee44f28e4872f3a7
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288
+X-GitHub-Login: DannyDannyDanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/gl2ps/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## TL;DR
 
-diff --git a/pkgs/by-name/gl/gl2ps/package.nix b/pkgs/by-name/gl/gl2ps/package.nix
-index 7e92c09dd9bb..b52c78494a62 100644
---- a/pkgs/by-name/gl/gl2ps/package.nix
-+++ b/pkgs/by-name/gl/gl2ps/package.nix
-@@ -19,6 +19,12 @@ stdenv.mkDerivation rec {
-     sha256 = "1sgzv547h7hrskb9qd0x5yp45kmhvibjwj2mfswv95lg070h074d";
-   };
- 
-+  # fix build with cmake v4
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'cmake_minimum_required(VERSION 2.8 FATAL_ERROR)' 'cmake_minimum_required(VERSION 3.10)'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-   ];
+* Fixed LÖVE 11.5 segfaults on macOS
+* Converted from autotools to CMake
+* Proper RPATH and library installation
+* Full GUI and console functionality verified
+
+## Problem
+
+Previous attempts (PR #444969) got LÖVE building on macOS, but it would crash at runtime. The executable expected `@rpath/libliblove.dylib` but couldn't find it, causing segfaults.
+
+## Solution
+
+Convert to CMake build system with proper Darwin support:
+
+* **RPATH Configuration**: `@loader_path/../lib` setup
+* **Manual Installation**: Install shared library with correct filename
+* **Apple Framework Linking**: Cocoa, OpenGL, IOKit, CoreVideo
+* **Cross-platform**: Linux RPATH `$ORIGIN/../lib`
+
+**CMake**  
+Tested minimal autotools patches but they failed:
+
+* Autotools creates `liblove.so` as MH_BUNDLE instead of MH_DYLIB on Darwin
+* libtool can't be easily patched for proper dylib creation
+* CMake has native macOS RPATH and framework support
+
+**Testing**
+
+* Build succeeds on aarch64-darwin
+* `love --version` works
+* Console and GUI applications run without segfaults
+* Library linking verified with `otool -l`
+
+## Related
+
+Follow-up to PR #444969 which added Darwin platform support but left runtime issues unresolved.
+
+**Note**: This PR replaces #446199 which had merge conflicts due to nixpkgs restructuring. This version is based on the latest upstream master.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446288
+base-commit: 2d19c6514620a5477b8ec6363176304f776abed7
