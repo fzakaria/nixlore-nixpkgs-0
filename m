@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enum4linux-ng: 1.3.5 -> 1.3.7
-Date: Fri, 26 Sep 2025 10:17:05 +0000
-Message-ID: <446187.merged.1758881825@nixpkgs.nixlore.dev>
-In-Reply-To: <446187@nixpkgs.nixlore.dev>
-References: <446187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvas-scanner: 23.27.0 -> 23.28.0
+Date: Fri, 26 Sep 2025 10:17:46 +0000
+Message-ID: <446189.merged.1758881866@nixpkgs.nixlore.dev>
+In-Reply-To: <446189@nixpkgs.nixlore.dev>
+References: <446189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446189
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9691a6156d9aaafed5b858e5b2d949550f5bda41.
+Merged into master as 82e86cb610f51a3af608966dce80d2573feadd5b.
