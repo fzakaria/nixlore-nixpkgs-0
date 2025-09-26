@@ -1,101 +1,56 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruijn: 0-unstable-2025-09-02 -> 0-unstable-2025-09-24
-Date: Fri, 26 Sep 2025 18:28:06 +0000
-Message-ID: <446418.c3339955252@nixpkgs.nixlore.dev>
-In-Reply-To: <446418@nixpkgs.nixlore.dev>
-References: <446418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] directx-headers: update hash after tag moved
+Date: Fri, 26 Sep 2025 18:29:13 +0000
+Message-ID: <446424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446418#issuecomment-3339955252
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446424
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Old tag: https://github.com/microsoft/DirectX-Headers/commit/e2db6d9b98160c7b10e41b87ccf3ab43e59cd899
+New tag: https://github.com/microsoft/DirectX-Headers/commit/64c650b0c6642ab0f3cdf674e38401e02ccd2460
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 446418`
-Commit: [`994e0f78b5ddd8ea50cf75c63801261b9f2f8530`](https://github.com/NixOS/nixpkgs/commit/994e0f78b5ddd8ea50cf75c63801261b9f2f8530) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/994e0f78b5ddd8ea50cf75c63801261b9f2f8530..pull/446418/head))
-Merge: [`dc23d20bf6651188b19c6a70437341518b1ca739`](https://github.com/NixOS/nixpkgs/commit/dc23d20bf6651188b19c6a70437341518b1ca739)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/18045615406
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-446418-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/9jf05q0giaaq6iwdir6xazi63v2kbizn-bruijn-0-unstable-2025-09-24 \
-  /nix/store/b7q4sbcrlbfvflk3wqp91n4i3hrl8phz-bruijn-0-unstable-2025-09-24-data
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-446418-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/kzg3dqfbas0hanqg9mj01jd4a4nhyi41-bruijn-0-unstable-2025-09-24 \
-  /nix/store/2rfr3jgnbj4nxnmgp993rzy0xay0k2fi-bruijn-0-unstable-2025-09-24-data
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-446418-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/pjp3gfmayjgdq252zqbn7xg0sd3i86hm-bruijn-0-unstable-2025-09-24 \
-  /nix/store/9iw51wr6wn87sv9gzzia0a1wxlk5pcp0-bruijn-0-unstable-2025-09-24-data
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-446418-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/wpkaqadrnv5jqgvxy8viz4bvzcxidbpb-bruijn-0-unstable-2025-09-24 \
-  /nix/store/ri9zmjjiwwyjs71r17h68rmjj7ybnvwf-bruijn-0-unstable-2025-09-24-data
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- bruijn
-- bruijn.data
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- bruijn
-- bruijn.data
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- bruijn
-- bruijn.data
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- bruijn
-- bruijn.data
+GitHub: https://github.com/NixOS/nixpkgs/pull/446424
+base-commit: 55e23a56a9e10bcc1222a8a05840e3cdead8b231
