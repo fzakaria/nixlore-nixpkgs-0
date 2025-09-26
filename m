@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: added philocalyst
-Date: Fri, 26 Sep 2025 20:28:48 +0000
-Message-ID: <446156.c3340429472@nixpkgs.nixlore.dev>
-In-Reply-To: <446156@nixpkgs.nixlore.dev>
-References: <446156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.manifestoo: 1.0 -> 1.1
+Date: Fri, 26 Sep 2025 20:29:39 +0000
+Message-ID: <446173.merged.1758918579@nixpkgs.nixlore.dev>
+In-Reply-To: <446173@nixpkgs.nixlore.dev>
+References: <446173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446156#issuecomment-3340429472
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446173
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @philocalyst,
-
-Thanks for your PR. As @qweered mentioned, we usually do not merge PRs as this one. We are lacking too much context.
-
-It would be so much better if you could close this PR and add this commit along with the commit where you add yourself to the package you want to introduce and/or maintain.
-
-I am not in favor of making exception, there's no valid reason here to not follow the regular flow.
-
-In advance, thanks for your understanding.
+Merged into master as 80c53082ac924ef74fe2d69841af476a9d0fb387.
