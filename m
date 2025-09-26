@@ -1,27 +1,72 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "gautaz" <gautaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud30: 30.0.15 -> 30.0.16
-Date: Fri, 26 Sep 2025 16:08:34 +0000
-Message-ID: <446065.rc2382849322@nixpkgs.nixlore.dev>
-In-Reply-To: <446065.rc2380167503@nixpkgs.nixlore.dev>
-References: <446065@nixpkgs.nixlore.dev> <446065.rc2380167503@nixpkgs.nixlore.dev>
+Subject: Build failure: xrandr-invert-colors
+Date: Fri, 26 Sep 2025 16:10:01 +0000
+Message-ID: <446388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446065#discussion_r2382849322
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446388
+X-GitHub-Login: gautaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-> @@ -59,9 +59,10 @@ let
-> [...]
->  {
->    nextcloud30 = generic {
-> -    version = "30.0.15";
-> -    hash = "sha256-8zVS0xhel60aX+V6Sf4rVaNh3I5Pkl+xK1kgR9Hw5qU=";
-> +    version = "30.0.16";
-> +    hash = "sha256-YjbUrna8REq7U0lLN4AxWheqxUrxtC4+/gzGvRnf8zA=";
->      packages = nextcloud30Packages;
-> +    eol = true;
+### Nixpkgs version
 
-Adjusted
+- Unstable (25.11)
+
+### Steps to reproduce
+
+nix-build -A xrandr-invert-colors
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/307325694
+
+### Relevant log output
+```console
+gamma_randr.c:38:10: fatal error: xcb/xcb.h: No such file or directory
+   38 | #include <xcb/xcb.h>
+      |          ^~~~~~~~~~~
+compilation terminated.
+make: *** [Makefile:17: xrandr-invert-colors.bin] Error 1
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.49, NixOS, 25.11 (Xantusia), 25.11.20250926.e72b496`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - nixpkgs: `/nix/store/mhk7c0xzj1m9cfn62qmlajyk1yw9a3hn-397qr0wrqbgxyrf0kqxm83hmsc29c4zb-source`
+
+### Notify maintainers
+
+@magnetophon
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/446388
