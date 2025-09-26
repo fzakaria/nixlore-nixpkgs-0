@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] incus: 6.16.0 -> 6.17.0, incus-ui-canonical: 0.18.1 -> 0.18.2
-Date: Fri, 26 Sep 2025 15:22:03 +0000
-Message-ID: <446366.merged.1758900123@nixpkgs.nixlore.dev>
-In-Reply-To: <446366@nixpkgs.nixlore.dev>
-References: <446366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq-fhs: init
+Date: Fri, 26 Sep 2025 15:23:20 +0000
+Message-ID: <446373.c3339160572@nixpkgs.nixlore.dev>
+In-Reply-To: <446373@nixpkgs.nixlore.dev>
+References: <446373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446366
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446373#issuecomment-3339160572
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b751d1b50366c18fc5ef7faa82f5d4d2b75ef47.
+> @Prince213 Err. Actually the problem is QQ always auto-update without patch that it failed to start. This PR only solve this problem. There's no way to avoid auto-update.
+
+It's still possible to disable auto-updating from within the app right?
+
+There is an option under Settings > General.
