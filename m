@@ -1,39 +1,29 @@
-From: "blackxored" <blackxored@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: moonlight-qt: does not launch
-Date: Fri, 26 Sep 2025 08:17:52 +0000
-Message-ID: <432224.c3337311536@nixpkgs.nixlore.dev>
-In-Reply-To: <432224@nixpkgs.nixlore.dev>
-References: <432224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Fri, 26 Sep 2025 17:37:14 +0000
+Message-ID: <432529.rc2383041071@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.rc2277874944@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.rc2277874944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432224#issuecomment-3337311536
-X-GitHub-Login: blackxored
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2383041071
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran in nix shell and it opened so I’m guessing it was on the macOS side if nothing’s changed. Thanks.
+> diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
+> @@ -63,8 +65,20 @@ let
+> [...]
+> +              "d '/var/lib/backups/nextcloud' 0750 nextcloud root - -"
+> +            ];
+> +            services.restic.backups.nextcloud = {
+> +              repository = "/var/lib/backups/nextcloud";
+> +              passwordFile = toString (pkgs.writeText "password" "password");
+> +              initialize = true;
+> +
+> +              fileBackup.consumer = config.services.nextcloud.fileBackup;
 
-> On Sep 26, 2025, at 12:56 AM, Zhong Jianxin ***@***.***> wrote:
->
->
-> azuwis
->  left a comment
-> (NixOS/nixpkgs#432224)
->  <https://github.com/NixOS/nixpkgs/issues/432224#issuecomment-3337226177>
-> Can not reproduce the problem on latest nixpkgs(3bcb750 <https://github.com/NixOS/nixpkgs/commit/3bcb750c0ff84e838c5821bc7d76e00506adef3d>), macOS 15.6.
->
-> Can you try opening moonlight on the terminal, like:
->
-> $ moonlight
-> $ /nix/store/2fz6ini7vwz9x72cb8ai0xw13sf9s10j-moonlight-qt-6.1.0/bin/moonlight
-> $ open '/Applications/Nix Apps/Moonlight.app'
-> $ open /nix/store/2fz6ini7vwz9x72cb8ai0xw13sf9s10j-moonlight-qt-6.1.0/Applications/Moonlight.app
-> The above 4 commands all succeeded here.
->
-> Note: Not a home-manager user, /Applications/Nix Apps/Moonlight.app are generate by nix-darwin environment.systemPackages = [ pkgs.moonlight-qt ];
->
-> —
-> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/issues/432224#issuecomment-3337226177>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AABARPETY7QVCH5QY24NLJ33UTWSTAVCNFSM6AAAAACDPW4AQGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTGMZXGIZDMMJXG4>.
-> You are receiving this because you authored the thread.
->
+fyi, detnix just saw a [fix merged](https://github.com/DeterminateSystems/nix-src/pull/213) related to infinite recursion, tho it's not clear to me if that has relevance to upstream nix as well. (the code there and the upstream code look somewhat different to me, so not sure it applies.)
+
+edit: this does not seem a magical fix
