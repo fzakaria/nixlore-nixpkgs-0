@@ -1,15 +1,34 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatterino7: 7.5.3 -> 7.5.4
-Date: Fri, 26 Sep 2025 09:30:45 +0000
-Message-ID: <445675.merged.1758879045@nixpkgs.nixlore.dev>
-In-Reply-To: <445675@nixpkgs.nixlore.dev>
-References: <445675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftlint: 0.59.0 -> 0.61.0
+Date: Fri, 26 Sep 2025 09:33:43 +0000
+Message-ID: <446048.c3337670316@nixpkgs.nixlore.dev>
+In-Reply-To: <446048@nixpkgs.nixlore.dev>
+References: <446048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445675
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446048#issuecomment-3337670316
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 356db40d3c2874c0f5ddab6471c1244835fc4042.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446048`
+Commit: `66ca1e6af8a3b70efb9ecc5f310c262bf16cfc4b`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- swiftlint
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- swiftlint
