@@ -1,55 +1,88 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: disable remaining dependents on libsoup_2_4
-Date: Fri, 26 Sep 2025 11:47:27 +0000
-Message-ID: <446325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: disable remaining dependents on libsoup_2_4
+Date: Fri, 26 Sep 2025 11:47:28 +0000
+Message-ID: <446325.patch.c54246a7906e@nixpkgs.nixlore.dev>
+In-Reply-To: <446325@nixpkgs.nixlore.dev>
+References: <446325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446325/commits/c54246a7906e34cda2afcc9703348780cb83494a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should get us back the `maintained` job in `nixpkgs:haskell-updates`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
+ .../haskell-modules/configuration-hackage2nix/main.yaml     | 4 ++--
+ pkgs/development/haskell-modules/hackage-packages.nix       | 4 ++--
+ 3 files changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446325
-base-commit: bcab0af638f6ae0b726eeab1f7d501d7594950d9
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 6610e0601ee9..35a7fbb1fb90 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1764,6 +1764,12 @@ with haskellLib;
+     unmarkBroken
+   ];
+ 
++  # Requires jsaddle-webkit2gtk to build outside of pkgsCross.ghcjs
++  # which requires a version of libsoup that's marked as insecure
++  reflex-dom = dontDistribute super.reflex-dom;
++  reflex-localize-dom = dontDistribute super.reflex-localize-dom;
++  trasa-reflex = dontDistribute super.trasa-reflex;
++
+   # https://github.com/ghcjs/jsaddle/pull/160/
+   jsaddle = appendPatch (fetchpatch {
+     name = "fix-on-firefox.patch";
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 6e6ea2343d64..815c0ce91b05 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -141,14 +141,12 @@ package-maintainers:
+     - generics-sop
+     - ghcjs-base
+     - ghcjs-dom
+-    - ghcjs-dom-hello
+     - ghcjs-dom-javascript
+     - ghcjs-dom-jsaddle
+     - haveibeenpwned
+     - jsaddle
+     - jsaddle-clib
+     - jsaddle-dom
+-    - jsaddle-hello
+     - jsaddle-warp
+     - jsaddle-wkwebview
+     - json-sop
+@@ -929,7 +927,9 @@ dont-distribute-packages:
+   - yices-painless
+ 
+   # These packages don’t build because they use deprecated libsoup 2.4 versions.
++  - jsaddle-hello
+   - jsaddle-webkit2gtk
++  - ghcjs-dom-hello
+   - gi-javascriptcore4
+   - gi-soup2
+   - gi-webkit2
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 564cf1cda741..22b77456b126 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -261842,7 +261842,7 @@ self: {
+       ];
+       description = "GHCJS DOM Hello World, an example package";
+       license = lib.licenses.mit;
+-      maintainers = [ lib.maintainers.alexfmpe ];
++      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
+ 
+@@ -390510,7 +390510,7 @@ self: {
+       ];
+       description = "JSaddle Hello World, an example package";
+       license = lib.licenses.mit;
+-      maintainers = [ lib.maintainers.alexfmpe ];
++      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
+ 
