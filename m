@@ -1,80 +1,221 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slop: 7.6 -> 7.7
-Date: Fri, 26 Sep 2025 06:26:07 +0000
-Message-ID: <446251.patch.9caf4d051cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <446251@nixpkgs.nixlore.dev>
-References: <446251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] snakemake: 9.5.1 -> 9.11.8
+Date: Fri, 26 Sep 2025 06:27:56 +0000
+Message-ID: <446245.c3336977613@nixpkgs.nixlore.dev>
+In-Reply-To: <446245@nixpkgs.nixlore.dev>
+References: <446245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446251/commits/9caf4d051cc1b1fe21e641ca9f35e6343ee06dbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446245#issuecomment-3336977613
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/naelstrof/slop/compare/v7.6...v7.7
----
- pkgs/by-name/sl/slop/package.nix | 28 +++++++++-------------------
- 1 file changed, 9 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/sl/slop/package.nix b/pkgs/by-name/sl/slop/package.nix
-index 7bf6fc1f0779..da7536f4f2e0 100644
---- a/pkgs/by-name/sl/slop/package.nix
-+++ b/pkgs/by-name/sl/slop/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   pkg-config,
-   glew,
-@@ -16,26 +15,17 @@
-   libSM,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "slop";
--  version = "7.6";
-+  version = "7.7";
- 
-   src = fetchFromGitHub {
-     owner = "naelstrof";
-     repo = "slop";
--    rev = "v${version}";
--    sha256 = "sha256-LdBQxw8K8WWSfm4E2QpK4GYTuYvI+FX5gLOouVFSU/U=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oUvzkIGrUTLVLR9Jf//Wh7AmnaNS2JLC3vXWg+w5W6g=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # From Upstream PR#135: https://github.com/naelstrof/slop/pull/135
--      name = "Fix-linking-of-GLEW-library.patch";
--      url = "https://github.com/naelstrof/slop/commit/811b7e44648b9dd6c1da1554e70298cf4157e5fe.patch";
--      sha256 = "sha256-LNUrAeVZUJFNOt1csOaIid7gLBdtqRxp8AcC7f3cnIQ=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -53,12 +43,12 @@ stdenv.mkDerivation rec {
-     libSM
-   ];
- 
--  meta = with lib; {
--    inherit (src.meta) homepage;
--    description = "Queries a selection from the user and prints to stdout";
-+  meta = {
-+    inherit (finalAttrs.src.meta) homepage;
-+    description = "Queries for a selection from the user and prints the region to stdout";
-     platforms = lib.platforms.linux;
--    license = licenses.gpl3Plus;
-+    license = lib.licenses.gpl3Plus;
-     maintainers = [ ];
-     mainProgram = "slop";
-   };
--}
-+})
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446245`
+Commit: `e0332400fb3bb17f47c86456578667be17d00af4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 44 packages built:
+
+- python312Packages.snakemake
+- python312Packages.snakemake-executor-plugin-cluster-generic
+- python312Packages.snakemake-executor-plugin-cluster-generic.dist
+- python312Packages.snakemake-interface-common
+- python312Packages.snakemake-interface-common.dist
+- python312Packages.snakemake-interface-executor-plugins
+- python312Packages.snakemake-interface-executor-plugins.dist
+- python312Packages.snakemake-interface-logger-plugins
+- python312Packages.snakemake-interface-logger-plugins.dist
+- python312Packages.snakemake-interface-report-plugins
+- python312Packages.snakemake-interface-report-plugins.dist
+- python312Packages.snakemake-interface-scheduler-plugins
+- python312Packages.snakemake-interface-scheduler-plugins.dist
+- python312Packages.snakemake-interface-storage-plugins
+- python312Packages.snakemake-interface-storage-plugins.dist
+- python312Packages.snakemake-storage-plugin-fs
+- python312Packages.snakemake-storage-plugin-fs.dist
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.snakemake.dist
+- snakemake (python313Packages.snakemake)
+- python313Packages.snakemake-executor-plugin-cluster-generic
+- python313Packages.snakemake-executor-plugin-cluster-generic.dist
+- python313Packages.snakemake-interface-common
+- python313Packages.snakemake-interface-common.dist
+- python313Packages.snakemake-interface-executor-plugins
+- python313Packages.snakemake-interface-executor-plugins.dist
+- python313Packages.snakemake-interface-logger-plugins
+- python313Packages.snakemake-interface-logger-plugins.dist
+- python313Packages.snakemake-interface-report-plugins
+- python313Packages.snakemake-interface-report-plugins.dist
+- python313Packages.snakemake-interface-scheduler-plugins
+- python313Packages.snakemake-interface-scheduler-plugins.dist
+- python313Packages.snakemake-interface-storage-plugins
+- python313Packages.snakemake-interface-storage-plugins.dist
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-fs.dist
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python313Packages.snakemake.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 44 packages built:
+
+- python312Packages.snakemake
+- python312Packages.snakemake-executor-plugin-cluster-generic
+- python312Packages.snakemake-executor-plugin-cluster-generic.dist
+- python312Packages.snakemake-interface-common
+- python312Packages.snakemake-interface-common.dist
+- python312Packages.snakemake-interface-executor-plugins
+- python312Packages.snakemake-interface-executor-plugins.dist
+- python312Packages.snakemake-interface-logger-plugins
+- python312Packages.snakemake-interface-logger-plugins.dist
+- python312Packages.snakemake-interface-report-plugins
+- python312Packages.snakemake-interface-report-plugins.dist
+- python312Packages.snakemake-interface-scheduler-plugins
+- python312Packages.snakemake-interface-scheduler-plugins.dist
+- python312Packages.snakemake-interface-storage-plugins
+- python312Packages.snakemake-interface-storage-plugins.dist
+- python312Packages.snakemake-storage-plugin-fs
+- python312Packages.snakemake-storage-plugin-fs.dist
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.snakemake.dist
+- snakemake (python313Packages.snakemake)
+- python313Packages.snakemake-executor-plugin-cluster-generic
+- python313Packages.snakemake-executor-plugin-cluster-generic.dist
+- python313Packages.snakemake-interface-common
+- python313Packages.snakemake-interface-common.dist
+- python313Packages.snakemake-interface-executor-plugins
+- python313Packages.snakemake-interface-executor-plugins.dist
+- python313Packages.snakemake-interface-logger-plugins
+- python313Packages.snakemake-interface-logger-plugins.dist
+- python313Packages.snakemake-interface-report-plugins
+- python313Packages.snakemake-interface-report-plugins.dist
+- python313Packages.snakemake-interface-scheduler-plugins
+- python313Packages.snakemake-interface-scheduler-plugins.dist
+- python313Packages.snakemake-interface-storage-plugins
+- python313Packages.snakemake-interface-storage-plugins.dist
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-fs.dist
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python313Packages.snakemake.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 44 packages built:
+
+- python312Packages.snakemake
+- python312Packages.snakemake-executor-plugin-cluster-generic
+- python312Packages.snakemake-executor-plugin-cluster-generic.dist
+- python312Packages.snakemake-interface-common
+- python312Packages.snakemake-interface-common.dist
+- python312Packages.snakemake-interface-executor-plugins
+- python312Packages.snakemake-interface-executor-plugins.dist
+- python312Packages.snakemake-interface-logger-plugins
+- python312Packages.snakemake-interface-logger-plugins.dist
+- python312Packages.snakemake-interface-report-plugins
+- python312Packages.snakemake-interface-report-plugins.dist
+- python312Packages.snakemake-interface-scheduler-plugins
+- python312Packages.snakemake-interface-scheduler-plugins.dist
+- python312Packages.snakemake-interface-storage-plugins
+- python312Packages.snakemake-interface-storage-plugins.dist
+- python312Packages.snakemake-storage-plugin-fs
+- python312Packages.snakemake-storage-plugin-fs.dist
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.snakemake.dist
+- snakemake (python313Packages.snakemake)
+- python313Packages.snakemake-executor-plugin-cluster-generic
+- python313Packages.snakemake-executor-plugin-cluster-generic.dist
+- python313Packages.snakemake-interface-common
+- python313Packages.snakemake-interface-common.dist
+- python313Packages.snakemake-interface-executor-plugins
+- python313Packages.snakemake-interface-executor-plugins.dist
+- python313Packages.snakemake-interface-logger-plugins
+- python313Packages.snakemake-interface-logger-plugins.dist
+- python313Packages.snakemake-interface-report-plugins
+- python313Packages.snakemake-interface-report-plugins.dist
+- python313Packages.snakemake-interface-scheduler-plugins
+- python313Packages.snakemake-interface-scheduler-plugins.dist
+- python313Packages.snakemake-interface-storage-plugins
+- python313Packages.snakemake-interface-storage-plugins.dist
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-fs.dist
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python313Packages.snakemake.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 44 packages built:
+
+- python312Packages.snakemake
+- python312Packages.snakemake-executor-plugin-cluster-generic
+- python312Packages.snakemake-executor-plugin-cluster-generic.dist
+- python312Packages.snakemake-interface-common
+- python312Packages.snakemake-interface-common.dist
+- python312Packages.snakemake-interface-executor-plugins
+- python312Packages.snakemake-interface-executor-plugins.dist
+- python312Packages.snakemake-interface-logger-plugins
+- python312Packages.snakemake-interface-logger-plugins.dist
+- python312Packages.snakemake-interface-report-plugins
+- python312Packages.snakemake-interface-report-plugins.dist
+- python312Packages.snakemake-interface-scheduler-plugins
+- python312Packages.snakemake-interface-scheduler-plugins.dist
+- python312Packages.snakemake-interface-storage-plugins
+- python312Packages.snakemake-interface-storage-plugins.dist
+- python312Packages.snakemake-storage-plugin-fs
+- python312Packages.snakemake-storage-plugin-fs.dist
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.snakemake.dist
+- snakemake (python313Packages.snakemake)
+- python313Packages.snakemake-executor-plugin-cluster-generic
+- python313Packages.snakemake-executor-plugin-cluster-generic.dist
+- python313Packages.snakemake-interface-common
+- python313Packages.snakemake-interface-common.dist
+- python313Packages.snakemake-interface-executor-plugins
+- python313Packages.snakemake-interface-executor-plugins.dist
+- python313Packages.snakemake-interface-logger-plugins
+- python313Packages.snakemake-interface-logger-plugins.dist
+- python313Packages.snakemake-interface-report-plugins
+- python313Packages.snakemake-interface-report-plugins.dist
+- python313Packages.snakemake-interface-scheduler-plugins
+- python313Packages.snakemake-interface-scheduler-plugins.dist
+- python313Packages.snakemake-interface-storage-plugins
+- python313Packages.snakemake-interface-storage-plugins.dist
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-fs.dist
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python313Packages.snakemake.dist)
