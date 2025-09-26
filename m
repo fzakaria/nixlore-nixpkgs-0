@@ -1,21 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages: only use postgresqlTestHook if available
-Date: Fri, 26 Sep 2025 11:40:01 +0000
-Message-ID: <446323.r3271836999@nixpkgs.nixlore.dev>
-In-Reply-To: <446323@nixpkgs.nixlore.dev>
-References: <446323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vimPlugins.LanguageClient-neovim: fix Rust build
+Date: Fri, 26 Sep 2025 11:41:54 +0000
+Message-ID: <446318.c3338275995@nixpkgs.nixlore.dev>
+In-Reply-To: <446318@nixpkgs.nixlore.dev>
+References: <446318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446323#pullrequestreview-3271836999
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446318#issuecomment-3338275995
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Didn't test, diff looks correct.
-
-This should unbreak these packages on darwin, I guess.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+AFAIK, the package isn't broken on 25.05 and this PR can be dropped. (Ping me if I'm wrong.)
