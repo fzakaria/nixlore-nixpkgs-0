@@ -1,17 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] geos: 3.13.1 -> 3.14.0
-Date: Fri, 26 Sep 2025 10:56:08 +0000
-Message-ID: <445802.c3338125945@nixpkgs.nixlore.dev>
-In-Reply-To: <445802@nixpkgs.nixlore.dev>
-References: <445802@nixpkgs.nixlore.dev>
+Subject: Re: nixos/i18n: Can't set default locale
+Date: Fri, 26 Sep 2025 11:05:50 +0000
+Message-ID: <445666.c3338157955@nixpkgs.nixlore.dev>
+In-Reply-To: <445666@nixpkgs.nixlore.dev>
+References: <445666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445802#issuecomment-3338125945
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445666#issuecomment-3338157955
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The last build is on unstable, but latest gdal version hasn't landed there yet.
+This might be related or a duplicate of:
 
-Thank you. Let's wait few days for gdal then.
+- https://github.com/NixOS/nixpkgs/issues/411374
+
+If we'll consider the issues duplicate I'll close #411374, as this issue has a minimal reproducer, which is now part of the 1st comment of this issue.
