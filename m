@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-extensions: Fix tests on darwin
-Date: Fri, 26 Sep 2025 12:39:34 +0000
-Message-ID: <446293.r3272071193@nixpkgs.nixlore.dev>
-In-Reply-To: <446293@nixpkgs.nixlore.dev>
-References: <446293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2025-09-01 -> 0-unstable-2025-09-24
+Date: Fri, 26 Sep 2025 12:39:50 +0000
+Message-ID: <446198.c3338543125@nixpkgs.nixlore.dev>
+In-Reply-To: <446198@nixpkgs.nixlore.dev>
+References: <446198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446293#pullrequestreview-3272071193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446198#issuecomment-3338543125
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
