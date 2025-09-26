@@ -1,31 +1,33 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] mumps: use pname
-Date: Fri, 26 Sep 2025 11:30:24 +0000
-Message-ID: <446322.patch.04ed517174c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] scotch: add qbisi to maintainers
+Date: Fri, 26 Sep 2025 11:30:25 +0000
+Message-ID: <446322.patch.39ce7b7cf219@nixpkgs.nixlore.dev>
 In-Reply-To: <446322@nixpkgs.nixlore.dev>
 References: <446322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446322/commits/04ed517174c6134aa5d5128d523cea428fadd67a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446322/commits/39ce7b7cf219ace81d06e59277d421f9069de554
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mu/mumps/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/sc/scotch/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
-index 748ba7ca4913..a845e9175e63 100644
---- a/pkgs/by-name/mu/mumps/package.nix
-+++ b/pkgs/by-name/mu/mumps/package.nix
-@@ -47,7 +47,7 @@ let
-   );
- in
- stdenv.mkDerivation (finalAttrs: {
--  name = "mumps";
-+  pname = "mumps";
-   version = "5.8.1";
-   # makeFlags contain space and one should use makeFlagsArray+
-   # Setting this magic var is an optional solution
+diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+index b15a1a66f0a5..2fd91f8ff215 100644
+--- a/pkgs/by-name/sc/scotch/package.nix
++++ b/pkgs/by-name/sc/scotch/package.nix
+@@ -54,6 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "http://www.labri.fr/perso/pelegrin/scotch";
+     license = lib.licenses.cecill-c;
+-    maintainers = [ lib.maintainers.bzizou ];
++    maintainers = with lib.maintainers; [
++      bzizou
++      qbisi
++    ];
+   };
+ })
