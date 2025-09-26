@@ -1,23 +1,20 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fltk 1.3.8 -> 1.3.11, clean up
-Date: Fri, 26 Sep 2025 14:54:12 +0000
-Message-ID: <446331.rc2382669659@nixpkgs.nixlore.dev>
-In-Reply-To: <446331.rc2382365943@nixpkgs.nixlore.dev>
-References: <446331@nixpkgs.nixlore.dev> <446331.rc2382365943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-09-25
+Date: Fri, 26 Sep 2025 14:54:14 +0000
+Message-ID: <446367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446331#discussion_r2382669659
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
-> @@ -25,19 +25,26 @@
->    withCairo ? true,
->    cairo,
->  
-> -  withPango ? stdenv.hostPlatform.isLinux,
-> +  withPango ? withXorg,
+Bot-based backport to `release-25.05`, triggered by a label in #446260.
 
-Added an assert to make this clearer
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446367
+base-commit: 87775ef5c79671582eb5af9cb930f8c8bb2a7702
