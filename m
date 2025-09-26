@@ -1,19 +1,48 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iina: 1.4.0 -> 1.4.1
+Subject: Re: [PATCH 0/1] just-lsp: 0.2.5 -> 0.2.6
 Date: Fri, 26 Sep 2025 11:04:43 +0000
-Message-ID: <446097.r3271692221@nixpkgs.nixlore.dev>
-In-Reply-To: <446097@nixpkgs.nixlore.dev>
-References: <446097@nixpkgs.nixlore.dev>
+Message-ID: <446305.c3338154259@nixpkgs.nixlore.dev>
+In-Reply-To: <446305@nixpkgs.nixlore.dev>
+References: <446305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446097#pullrequestreview-3271692221
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446305#issuecomment-3338154259
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+Command: `nixpkgs-review pr 446305`
+Commit: `e6faa7fb0d3a09aede36700560d441b0e02ed399`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
