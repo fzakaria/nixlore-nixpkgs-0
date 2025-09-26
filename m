@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty: limit the amount of build cores
-Date: Fri, 26 Sep 2025 13:58:17 +0000
-Message-ID: <446056.r3272419031@nixpkgs.nixlore.dev>
-In-Reply-To: <446056@nixpkgs.nixlore.dev>
-References: <446056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vaultwarden: Allow multiple environment files
+Date: Fri, 26 Sep 2025 13:58:37 +0000
+Message-ID: <446345.r3272421224@nixpkgs.nixlore.dev>
+In-Reply-To: <446345@nixpkgs.nixlore.dev>
+References: <446345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446056#pullrequestreview-3272419031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446345#pullrequestreview-3272421224
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
