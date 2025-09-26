@@ -1,41 +1,17 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghcWithPackages: make krank ignore informational issue references
-Date: Fri, 26 Sep 2025 11:57:48 +0000
-Message-ID: <446329.patch.199ae5234cee@nixpkgs.nixlore.dev>
-In-Reply-To: <446329@nixpkgs.nixlore.dev>
-References: <446329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 140.0.3485.81 -> 140.0.3485.94
+Date: Fri, 26 Sep 2025 11:59:00 +0000
+Message-ID: <446158.r3271922021@nixpkgs.nixlore.dev>
+In-Reply-To: <446158@nixpkgs.nixlore.dev>
+References: <446158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446329/commits/199ae5234ceefadd382978ebc5314bdcb65d9614
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446158#pullrequestreview-3271922021
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/with-packages-wrapper.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index aba7c109a6b3..0637c97a3714 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -124,7 +124,8 @@ else
-         fi
-       done
- 
--      # haddock was referring to the base ghc, https://github.com/NixOS/nixpkgs/issues/36976
-+      # haddock needs to be wrapped like GHC, see
-+      # https://github.com/NixOS/nixpkgs/issues/36976 krank:ignore-line
-       if [[ -x "${ghc}/bin/haddock" ]]; then
-         rm -f $out/bin/haddock
-         makeWrapper ${ghc}/bin/haddock $out/bin/haddock    \
-@@ -171,7 +172,7 @@ else
-         # ghc-pkg is now trying to open the file.  These file are symlink
-         # to another nix derivation, so they are not writable.  Removing
-         # them allow the correct behavior of ghc-pkg recache
--        # See: https://github.com/NixOS/nixpkgs/issues/79441
-+        # See: https://github.com/NixOS/nixpkgs/issues/79441 krank:ignore-line
-         rm ${packageCfgDir}/package.cache.lock
-         rm ${packageCfgDir}/package.cache
- 
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
