@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] snipe-it: 8.3.0 -> 8.3.2
-Date: Fri, 26 Sep 2025 11:16:22 +0000
-Message-ID: <446312.merged.1758885382@nixpkgs.nixlore.dev>
-In-Reply-To: <446312@nixpkgs.nixlore.dev>
-References: <446312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.05] dprint: 0.50.1 -> 0.50.2
+Date: Fri, 26 Sep 2025 11:17:22 +0000
+Message-ID: <446272.merged.1758885442@nixpkgs.nixlore.dev>
+In-Reply-To: <446272@nixpkgs.nixlore.dev>
+References: <446272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446312
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446272
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as dbc639b6179e16f5271215e5fe3122764845356e.
+Merged into release-25.05 as 0b08faac1396a6c86a9b9b545f4fce61fab62ac3.
