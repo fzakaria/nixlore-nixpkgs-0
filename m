@@ -1,15 +1,31 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/crowdsec: Change service type to `notify` like upstream
-Date: Fri, 26 Sep 2025 08:15:51 +0000
-Message-ID: <445625.c3337302813@nixpkgs.nixlore.dev>
-In-Reply-To: <445625@nixpkgs.nixlore.dev>
-References: <445625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdscript-formatter: init at 0.14.0
+Date: Fri, 26 Sep 2025 08:23:49 +0000
+Message-ID: <445935.rc2381344523@nixpkgs.nixlore.dev>
+In-Reply-To: <445935.patch.a60f412cc6d8@nixpkgs.nixlore.dev>
+References: <445935@nixpkgs.nixlore.dev> <445935.patch.a60f412cc6d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445625#issuecomment-3337302813
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445935#discussion_r2381344523
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alright, I'd suggest the following then: I'll create a PR providing a suggesting fix for https://github.com/NixOS/nixpkgs/issues/445342. I think this is the most important one.
+> diff --git a/pkgs/by-name/gd/gdscript-formatter/package.nix b/pkgs/by-name/gd/gdscript-formatter/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  cargoHash = "sha256-RqNgPEP/phhobwAl8a3sm5iaiwdTpwdJ8NtnzJPd6uQ=";
+> +
+> +  cargoBuildFlags = [
+> +    "--bin=gdscript-formatter"
+> +  ];
+> +
+> +  meta = with lib; {
+
+A `with lib;` scope in `meta` is discouraged (see [why](https://nix.dev/guides/best-practices#with-scopes)).
+
+```suggestion
+  meta = {
+```
