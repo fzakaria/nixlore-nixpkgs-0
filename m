@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terramate: 0.14.5 -> 0.14.6
-Date: Fri, 26 Sep 2025 20:40:50 +0000
-Message-ID: <446348.merged.1758919250@nixpkgs.nixlore.dev>
-In-Reply-To: <446348@nixpkgs.nixlore.dev>
-References: <446348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.83.1 -> 3.83.2
+Date: Fri, 26 Sep 2025 20:41:21 +0000
+Message-ID: <446372.merged.1758919281@nixpkgs.nixlore.dev>
+In-Reply-To: <446372@nixpkgs.nixlore.dev>
+References: <446372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446372
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8e9cd7015c116d4d21e8bdc838ae999c858ee8e.
+Merged into master as 52ef512bd071a10d007a77c407710093d57c229f.
