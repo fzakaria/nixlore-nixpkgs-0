@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgsql-tools: init at 2.1.0
-Date: Fri, 26 Sep 2025 10:16:52 +0000
-Message-ID: <446268.c3337929473@nixpkgs.nixlore.dev>
-In-Reply-To: <446268@nixpkgs.nixlore.dev>
-References: <446268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enum4linux-ng: 1.3.5 -> 1.3.7
+Date: Fri, 26 Sep 2025 10:17:05 +0000
+Message-ID: <446187.merged.1758881825@nixpkgs.nixlore.dev>
+In-Reply-To: <446187@nixpkgs.nixlore.dev>
+References: <446187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446268#issuecomment-3337929473
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446187
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `error: auto-patchelf could not satisfy dependency libcrypt.so.1 wanted by /nix/store/mpr2azys6akwbkckb8vxdn6ss2zcycis-pgsql-tools-2.1.0/lib/pgsql-tools/_internal/libpython3.10.so.1.0`
-
-vendored Python? that's interesting
+Merged into master as 9691a6156d9aaafed5b858e5b2d949550f5bda41.
