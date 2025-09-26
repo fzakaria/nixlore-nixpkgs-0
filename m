@@ -1,37 +1,39 @@
-From: "Freya Murphy" <freya@freyacat.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] maintainers: add kenshineto
-Date: Fri, 26 Sep 2025 09:32:14 +0000
-Message-ID: <446288.patch.0ba4b641e81b@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] libretro.flycast: 0-unstable-2025-09-12 -> 0-unstable-2025-09-19
+Date: Fri, 26 Sep 2025 09:32:15 +0000
+Message-ID: <446288.patch.ce59271ac54c@nixpkgs.nixlore.dev>
 In-Reply-To: <446288@nixpkgs.nixlore.dev>
 References: <446288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288/commits/0ba4b641e81b164d4d77727b9c35248aa1932c84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288/commits/ce59271ac54cb9b83569da25aaaa289b515a4f89
 X-GitHub-Login: DannyDannyDanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/applications/emulators/libretro/cores/flycast.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 005baf03646b..f0991febbb80 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13120,6 +13120,14 @@
-     matrix = "@kenran_:matrix.org";
-     name = "Johannes Maier";
+diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
+index 087c4bde3baa..bccad05c701d 100644
+--- a/pkgs/applications/emulators/libretro/cores/flycast.nix
++++ b/pkgs/applications/emulators/libretro/cores/flycast.nix
+@@ -8,13 +8,13 @@
+ }:
+ mkLibretroCore {
+   core = "flycast";
+-  version = "0-unstable-2025-07-11";
++  version = "0-unstable-2025-09-19";
+ 
+   src = fetchFromGitHub {
+     owner = "flyinghead";
+     repo = "flycast";
+-    rev = "48c58dbd18501fae92e641b6ee6ca5ca9de0d5c3";
+-    hash = "sha256-AlvNh+tDY7FEqUm5zgm7072Z1zIXn54tvLGzLbTjLXo=";
++    rev = "851dd226648c3e2706cef99a02a5cddad3e2f4b1";
++    hash = "sha256-bBIHmKViwC5+8bM3Tdb4DKxsWw988nGVdAwSHsFciNE=";
+     fetchSubmodules = true;
    };
-+  kenshineto = {
-+    name = "Freya Murphy";
-+    email = "contact@freyacat.org";
-+    matrix = "@freya:freya.cat";
-+    github = "kenshineto";
-+    githubId = 28487599;
-+    keys = [ { fingerprint = "D9AF 0A42 09B7 C2DE 11A8  84BF ACBC 5536 60D9 993D"; } ];
-+  };
-   kentjames = {
-     email = "jameschristopherkent@gmail.com";
-     github = "KentJames";
+ 
