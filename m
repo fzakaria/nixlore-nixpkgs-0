@@ -1,19 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysmartthings: 3.2.9 -> 3.3.0
-Date: Fri, 26 Sep 2025 10:10:43 +0000
-Message-ID: <446234.r3271431672@nixpkgs.nixlore.dev>
-In-Reply-To: <446234@nixpkgs.nixlore.dev>
-References: <446234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: init at 0.0.156
+Date: Fri, 26 Sep 2025 10:10:59 +0000
+Message-ID: <446292.c3337894012@nixpkgs.nixlore.dev>
+In-Reply-To: <446292@nixpkgs.nixlore.dev>
+References: <446292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446234#pullrequestreview-3271431672
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446292#issuecomment-3337894012
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 446292`
+Commit: `a696608e12910c8c692f0b19a7e3915bb4e5c21e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
