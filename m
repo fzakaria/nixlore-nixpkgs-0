@@ -1,53 +1,120 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chatterino2: unpin boost
-Date: Fri, 26 Sep 2025 17:31:35 +0000
-Message-ID: <446410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chatterino2: unpin boost
+Date: Fri, 26 Sep 2025 17:31:36 +0000
+Message-ID: <446410.patch.71e426216032@nixpkgs.nixlore.dev>
+In-Reply-To: <446410@nixpkgs.nixlore.dev>
+References: <446410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446410/commits/71e42621603202e767cf52cb6e0d5855be56c8ad
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ch/chatterino2/package.nix | 88 ++++++++++++-------------
+ 1 file changed, 42 insertions(+), 46 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446410
-base-commit: 1d76f7853a15107bca78b2437ed9743c16f61fab
+diff --git a/pkgs/by-name/ch/chatterino2/package.nix b/pkgs/by-name/ch/chatterino2/package.nix
+index ac8e02141c46..bd4e9cfc18a1 100644
+--- a/pkgs/by-name/ch/chatterino2/package.nix
++++ b/pkgs/by-name/ch/chatterino2/package.nix
+@@ -3,55 +3,51 @@
+   callPackage,
+   fetchFromGitHub,
+   gitUpdater,
+-  boost186,
+ }:
+ 
+-(callPackage ./common.nix {
+-  boost = boost186;
+-}).overrideAttrs
+-  (
+-    finalAttrs: _: {
+-      pname = "chatterino2";
+-      version = "2.5.4";
++(callPackage ./common.nix { }).overrideAttrs (
++  finalAttrs: _: {
++    pname = "chatterino2";
++    version = "2.5.4";
+ 
+-      src = fetchFromGitHub {
+-        owner = "Chatterino";
+-        repo = "chatterino2";
+-        tag = "v${finalAttrs.version}";
+-        hash = "sha256-eozT3Lfra4i+q3pCxH0Z1v/3Y/FB5yJc/88tA90hTzI=";
+-        fetchSubmodules = true;
+-        leaveDotGit = true;
+-        postFetch = ''
+-          git -C $out rev-parse --short HEAD > $out/GIT_HASH
+-          find "$out" -name .git -print0 | xargs -0 rm -rf
+-        '';
+-      };
++    src = fetchFromGitHub {
++      owner = "Chatterino";
++      repo = "chatterino2";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-eozT3Lfra4i+q3pCxH0Z1v/3Y/FB5yJc/88tA90hTzI=";
++      fetchSubmodules = true;
++      leaveDotGit = true;
++      postFetch = ''
++        git -C $out rev-parse --short HEAD > $out/GIT_HASH
++        find "$out" -name .git -print0 | xargs -0 rm -rf
++      '';
++    };
+ 
+-      passthru = {
+-        buildChatterino = args: callPackage ./common.nix args;
+-        updateScript = gitUpdater {
+-          rev-prefix = "v";
+-          ignoredVersions = "beta";
+-        };
++    passthru = {
++      buildChatterino = args: callPackage ./common.nix args;
++      updateScript = gitUpdater {
++        rev-prefix = "v";
++        ignoredVersions = "beta";
+       };
++    };
+ 
+-      meta = {
+-        description = "Chat client for Twitch chat";
+-        mainProgram = "chatterino";
+-        longDescription = ''
+-          Chatterino is a chat client for Twitch chat. It aims to be an
+-          improved/extended version of the Twitch web chat. Chatterino 2 is
+-          the second installment of the Twitch chat client series
+-          "Chatterino".
+-        '';
+-        homepage = "https://github.com/Chatterino/chatterino2";
+-        changelog = "https://github.com/Chatterino/chatterino2/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+-        license = lib.licenses.mit;
+-        platforms = lib.platforms.unix;
+-        maintainers = with lib.maintainers; [
+-          supa
+-          marie
+-        ];
+-      };
+-    }
+-  )
++    meta = {
++      description = "Chat client for Twitch chat";
++      mainProgram = "chatterino";
++      longDescription = ''
++        Chatterino is a chat client for Twitch chat. It aims to be an
++        improved/extended version of the Twitch web chat. Chatterino 2 is
++        the second installment of the Twitch chat client series
++        "Chatterino".
++      '';
++      homepage = "https://github.com/Chatterino/chatterino2";
++      changelog = "https://github.com/Chatterino/chatterino2/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [
++        supa
++        marie
++      ];
++    };
++  }
++)
