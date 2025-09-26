@@ -1,35 +1,15 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.16.8 -> 6.16.9
-Date: Fri, 26 Sep 2025 06:56:37 +0000
-Message-ID: <446260.patch.5e55d2770888@nixpkgs.nixlore.dev>
-In-Reply-To: <446260@nixpkgs.nixlore.dev>
-References: <446260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 6.12.48 -> 6.12.49
+Date: Fri, 26 Sep 2025 06:58:02 +0000
+Message-ID: <446193.c3337043693@nixpkgs.nixlore.dev>
+In-Reply-To: <446193@nixpkgs.nixlore.dev>
+References: <446193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446260/commits/5e55d2770888e73f46b0e774d8c08a9e5baa13b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446193#issuecomment-3337043693
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/6.16/ChangeLog-6.16.9-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/6.16.8-xanmod1..6.16.9-xanmod1?from_project_id=51590166
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 948300fc7e9b..d957e35c43db 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "6.16.8";
--      hash = "sha256-8CMzqXKbd605TU4XhPqUHVECrmW0OYbazZ4RpSji974=";
-+      version = "6.16.9";
-+      hash = "sha256-Qu7P5l9Wz0gpptdloDUZRgOVeqXTJWq4q2AXNls6nBY=";
-     };
-   };
- 
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/446260 which updates both variants.
