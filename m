@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.alicloud: 1.259.0 -> 1.260.0
-Date: Fri, 26 Sep 2025 20:18:01 +0000
-Message-ID: <446261.r3273817839@nixpkgs.nixlore.dev>
-In-Reply-To: <446261@nixpkgs.nixlore.dev>
-References: <446261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flax: 0.11.2 -> 0.12.0
+Date: Fri, 26 Sep 2025 20:19:04 +0000
+Message-ID: <446276.r3273821841@nixpkgs.nixlore.dev>
+In-Reply-To: <446276@nixpkgs.nixlore.dev>
+References: <446276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446261#pullrequestreview-3273817839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446276#pullrequestreview-3273821841
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
