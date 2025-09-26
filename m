@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unixODBCDrivers.sqlite: fix build with gcc15
-Date: Fri, 26 Sep 2025 12:31:28 +0000
-Message-ID: <446335.closed.1758889888@nixpkgs.nixlore.dev>
+Date: Fri, 26 Sep 2025 12:31:30 +0000
+Message-ID: <446335.reopened.1758889890@nixpkgs.nixlore.dev>
 In-Reply-To: <446335@nixpkgs.nixlore.dev>
 References: <446335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
