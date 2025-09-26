@@ -1,48 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-lsp: 0.2.5 -> 0.2.6
-Date: Fri, 26 Sep 2025 11:04:43 +0000
-Message-ID: <446305.c3338154259@nixpkgs.nixlore.dev>
-In-Reply-To: <446305@nixpkgs.nixlore.dev>
-References: <446305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.LanguageClient-neovim: fix Rust build
+Date: Fri, 26 Sep 2025 11:05:36 +0000
+Message-ID: <446294.r3271695494@nixpkgs.nixlore.dev>
+In-Reply-To: <446294@nixpkgs.nixlore.dev>
+References: <446294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446305#issuecomment-3338154259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446294#pullrequestreview-3271695494
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 446305`
-Commit: `e6faa7fb0d3a09aede36700560d441b0e02ed399`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- just-lsp
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
