@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/pinned: update
-Date: Fri, 26 Sep 2025 13:39:46 +0000
-Message-ID: <446339.merged.1758893986@nixpkgs.nixlore.dev>
-In-Reply-To: <446339@nixpkgs.nixlore.dev>
-References: <446339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fltk 1.3.8 -> 1.3.11, clean up
+Date: Fri, 26 Sep 2025 13:39:53 +0000
+Message-ID: <446331.rc2382464929@nixpkgs.nixlore.dev>
+In-Reply-To: <446331.rc2382283835@nixpkgs.nixlore.dev>
+References: <446331@nixpkgs.nixlore.dev> <446331.rc2382283835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446339
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446331#discussion_r2382464929
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4fff0d02fea3ea70d0ab84596704fdd1db2eab8.
+> diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
+> @@ -103,40 +120,42 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    cmakeFlags = [
+>      # Common
+> -    "-DFLTK_BUILD_SHARED_LIBS=${onOff (!stdenv.hostPlatform.isStatic)}"
+> +    (lib.cmakeBool "FLTK_BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+>      "-DFLTK_USE_SYSTEM_LIBDECOR=ON"
+>      "-DFLTK_USE_SYSTEM_LIBJPEG=ON"
+>      "-DFLTK_USE_SYSTEM_LIBPNG=ON"
+>      "-DFLTK_USE_SYSTEM_ZLIB=ON"
+
+done
