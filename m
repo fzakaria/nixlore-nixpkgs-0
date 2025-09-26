@@ -1,55 +1,45 @@
-From: "JakeStanger" <JakeStanger@users.noreply.github.com>
+From: "Jake Stanger" <mail@jstanger.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ironbar: fix keyboard module compilation
-Date: Fri, 26 Sep 2025 08:15:49 +0000
-Message-ID: <446271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ironbar: fix keyboard module compilation
+Date: Fri, 26 Sep 2025 08:15:50 +0000
+Message-ID: <446271.patch.0078902b95b7@nixpkgs.nixlore.dev>
+In-Reply-To: <446271@nixpkgs.nixlore.dev>
+References: <446271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446271/commits/0078902b95b785cee5a06f09a23021f525a62097
 X-GitHub-Login: JakeStanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds missing `libinput` and `libevdev` dependencies required by the `keyboard` module. Brings the changes in line with the repo's [own derivation](https://github.com/JakeStanger/ironbar/blob/master/nix/package.nix).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Adds missing `libinput` and `libevdev` dependencies
 ---
+ pkgs/by-name/ir/ironbar/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446271
-base-commit: e7ab48b0bc834494033b36e671b095ae7e039060
+diff --git a/pkgs/by-name/ir/ironbar/package.nix b/pkgs/by-name/ir/ironbar/package.nix
+index 0c577e8e39cc..2cfbdadceb93 100644
+--- a/pkgs/by-name/ir/ironbar/package.nix
++++ b/pkgs/by-name/ir/ironbar/package.nix
+@@ -22,6 +22,8 @@
+   luajit,
+   luajitPackages,
+   libpulseaudio,
++  libinput,
++  libevdev,
+   features ? [ ],
+   systemd,
+ }:
+@@ -58,7 +60,11 @@ rustPlatform.buildRustPackage rec {
+   ++ lib.optionals (hasFeature "http") [ openssl ]
+   ++ lib.optionals (hasFeature "volume") [ libpulseaudio ]
+   ++ lib.optionals (hasFeature "cairo") [ luajit ]
+-  ++ lib.optionals (hasFeature "tray") [ libdbusmenu-gtk3 ];
++  ++ lib.optionals (hasFeature "tray") [ libdbusmenu-gtk3 ]
++  ++ lib.optionals (hasFeature "keyboard") [
++       libinput
++       libevdev
++  ];
+ 
+   nativeBuildInputs = [
+     pkg-config
