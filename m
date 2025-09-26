@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.adafruit-platformdetect: 3.83.1 -> 3.83.2
-Date: Fri, 26 Sep 2025 15:09:31 +0000
-Message-ID: <446372.patch.e0f884cc69ab@nixpkgs.nixlore.dev>
-In-Reply-To: <446372@nixpkgs.nixlore.dev>
-References: <446372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gqlgen: 0.17.79 -> 0.17.81
+Date: Fri, 26 Sep 2025 15:10:38 +0000
+Message-ID: <446233.c3339106757@nixpkgs.nixlore.dev>
+In-Reply-To: <446233@nixpkgs.nixlore.dev>
+References: <446233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446372/commits/e0f884cc69abc0b78e2847aff29805c9dacf65bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446233#issuecomment-3339106757
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index a14faa4c2a43..b9267f3344e3 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.83.1";
-+  version = "3.83.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "adafruit_platformdetect";
-     inherit version;
--    hash = "sha256-nRmYJteKu2WXL9rqt7pp3V7hxEZywHvotd9ow77g+JA=";
-+    hash = "sha256-g5KCFpuoJBeaSV/wMfWEDpvpL2LsZfQ6j6EyPVLswBA=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446233`
+Commit: `53f63d016b1e3b6c477490a321c1cd4bb00e0dcb`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gqlgen
