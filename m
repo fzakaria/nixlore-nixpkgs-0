@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
-Date: Fri, 26 Sep 2025 14:12:48 +0000
-Message-ID: <445583.rc2382561789@nixpkgs.nixlore.dev>
+Date: Fri, 26 Sep 2025 14:44:56 +0000
+Message-ID: <445583.rc2382646156@nixpkgs.nixlore.dev>
 In-Reply-To: <445583.rc2380942760@nixpkgs.nixlore.dev>
 References: <445583@nixpkgs.nixlore.dev> <445583.rc2380942760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2382561789
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#discussion_r2382646156
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    sed -i "s|Exec=ringboard-egui|Exec=$(echo /bin/sh -c \"ps -p \`cat /tmp/.ringboard/\$USER.egui-sleep 2\> /dev/null\` \> /dev/null 2\>\\\&1 \\\&\\\& exec rm -f /tmp/.ringboard/\$USER.egui-sleep \\\|\\\| exec $out/bin/ringboard-egui\")|g" $out/share/applications/ringboard-egui.desktop
 > +    sed -i "s|Icon=ringboard|Icon=$out/share/icons/hicolor/1024x1024/ringboard.jpeg|g" $out/share/applications/ringboard-egui.desktop
 
-Honest question, not trying to be snarky: why would that be better?
+I apologize for the word `better`. My concern was that the errors seemed related to quoting problems. Avoiding nested syntax may simplify debugging, and that was the reason for my suggestion.
+
+However, using `desktop-file-edit` was just an optional suggestion. As the current `sed` implementation appears to be working correctly, I'm happy to mark this discussion as resolved.
