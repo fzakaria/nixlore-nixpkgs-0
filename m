@@ -1,28 +1,62 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/incus,incus{,-lts}: add multi-platform incus-agent support
-Date: Fri, 26 Sep 2025 19:40:48 +0000
-Message-ID: <446389.c3340225976@nixpkgs.nixlore.dev>
-In-Reply-To: <446389@nixpkgs.nixlore.dev>
-References: <446389@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_patchutils_0.4.2_=E2=86=92_0.4.4?=
+Date: Fri, 26 Sep 2025 19:41:05 +0000
+Message-ID: <446436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446389#issuecomment-3340225976
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446436
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failed test was one of the later in the VM suite and is unrelated to this change. The agent was already exercised before this failure.
-```
-vm-test-run-incus-lts-x86_64-linux> machine: (finished: must succeed: incus init csm --vm --empty -c security.csm=true -c security.secureboot=false, in 0.14 seconds)
-vm-test-run-incus-lts-x86_64-linux> machine: must succeed: incus start csm
-vm-test-run-incus-lts-x86_64-linux> machine # Error: Failed pre-start check for device "eth0": Network "incusbr0" unavailable on this server
-vm-test-run-incus-lts-x86_64-linux> machine # Try `incus info --show-log csm` for more info
-vm-test-run-incus-lts-x86_64-linux> machine: output:
-vm-test-run-incus-lts-x86_64-linux> !!! Test "virtual-machine can launch CSM (BIOS)" failed with error: "command `incus start csm` failed (exit code 1)"
-vm-test-run-incus-lts-x86_64-linux> !!! Traceback (most recent call last):
-vm-test-run-incus-lts-x86_64-linux> !!!   File "<string>", line 187, in <module>
-vm-test-run-incus-lts-x86_64-linux> !!!     machine.succeed("incus start csm")
-vm-test-run-incus-lts-x86_64-linux> !!!
-vm-test-run-incus-lts-x86_64-linux> !!! RequestedAssertionFailed: command `incus start csm` failed (exit code 1)
-```
+### Nixpkgs version
+
+- Unstable (25.11)
+
+### Package name
+
+patchutils
+
+### Upstream version
+
+0.4.4
+
+### Nixpkgs version
+
+0.4.2
+
+### Changelog
+
+https://github.com/twaugh/patchutils/releases/tag/0.4.4
+
+### Additional context
+
+We will probably need a new `fetchpatch3` package, as there were multiple changes that would affect some `fetchpatch2` hashes.
+
+It would solve https://github.com/NixOS/nixpkgs/issues/32084.
+
+### Notify maintainers
+
+@Artturin 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/446436
