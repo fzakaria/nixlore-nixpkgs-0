@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "savalet" <savalet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aks-mcp-server: 0.0.8 -> 0.0.9
-Date: Fri, 26 Sep 2025 19:25:33 +0000
-Message-ID: <446258.c3340170218@nixpkgs.nixlore.dev>
-In-Reply-To: <446258@nixpkgs.nixlore.dev>
-References: <446258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scom: 1.1 -> 1.2
+Date: Fri, 26 Sep 2025 19:27:39 +0000
+Message-ID: <446431.r3273640144@nixpkgs.nixlore.dev>
+In-Reply-To: <446431@nixpkgs.nixlore.dev>
+References: <446431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446258#issuecomment-3340170218
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446431#pullrequestreview-3273640144
+X-GitHub-Login: savalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: savalet <savalet@users.noreply.github.com>
