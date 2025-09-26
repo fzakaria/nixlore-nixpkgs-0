@@ -1,43 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snipe-it: 8.3.0 -> 8.3.2
-Date: Fri, 26 Sep 2025 10:46:13 +0000
-Message-ID: <446312.patch.46b25eade4e4@nixpkgs.nixlore.dev>
-In-Reply-To: <446312@nixpkgs.nixlore.dev>
-References: <446312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ocamlmod: 0.0.9 -> 0.1.1
+Date: Fri, 26 Sep 2025 10:46:16 +0000
+Message-ID: <446286.c3338085765@nixpkgs.nixlore.dev>
+In-Reply-To: <446286@nixpkgs.nixlore.dev>
+References: <446286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446312/commits/46b25eade4e41d7a1f90cc18da4e1b6bd67c3d23
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446286#issuecomment-3338085765
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a68898162a210a4ab5c234ffd6ccbaad8b0312c)
----
- pkgs/by-name/sn/snipe-it/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
-index cadbb3207ce7..16209a071298 100644
---- a/pkgs/by-name/sn/snipe-it/package.nix
-+++ b/pkgs/by-name/sn/snipe-it/package.nix
-@@ -9,16 +9,16 @@
- 
- php84.buildComposerProject2 (finalAttrs: {
-   pname = "snipe-it";
--  version = "8.3.0";
-+  version = "8.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "grokability";
-     repo = "snipe-it";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YeedBSpEzdMOPpbwqEFpVtMY4hnnN/Sb/XB1YNDnDNc=";
-+    hash = "sha256-ZmOij8oDaMtLKbNEbzufvXy5fmLrGqwiDXzIpDVQ93o=";
-   };
- 
--  vendorHash = "sha256-32TbhVhfi8i9jwBQ2gpeb7sLmrtHQXSjlaVVdgFdaxs=";
-+  vendorHash = "sha256-13Mw2sjeSk4AmELjuD6Z7SgxLBgIeqzolq+rR992sEs=";
- 
-   postInstall = ''
-     snipe_it_out="$out/share/php/snipe-it"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446286`
+Commit: [`5924ac69f0f6aad38d016b8b052ccf47442c7848`](https://github.com/NixOS/nixpkgs/commit/5924ac69f0f6aad38d016b8b052ccf47442c7848) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5924ac69f0f6aad38d016b8b052ccf47442c7848..pull/446286/head))
+Merge: [`36084c0fba9326fc0fbf01e5a8c8bf87b085319a`](https://github.com/NixOS/nixpkgs/commit/36084c0fba9326fc0fbf01e5a8c8bf87b085319a)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/18033925002
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.bap
+- python312Packages.bap.dist
+- python313Packages.bap
+- python313Packages.bap.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.bap
+- python312Packages.bap.dist
+- python313Packages.bap
+- python313Packages.bap.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.bap
+- python312Packages.bap.dist
+- python313Packages.bap
+- python313Packages.bap.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.bap
+- python312Packages.bap.dist
+- python313Packages.bap
+- python313Packages.bap.dist
