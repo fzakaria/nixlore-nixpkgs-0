@@ -1,83 +1,40 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python313Packages.snakemake-interface-scheduler-plugins: init at 2.0.1
-Date: Fri, 26 Sep 2025 06:00:46 +0000
-Message-ID: <446245.patch.bb9ff85a590a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] snakemake: 9.11.6 -> 9.11.8
+Date: Fri, 26 Sep 2025 06:00:47 +0000
+Message-ID: <446245.patch.6fafb5e4ce39@nixpkgs.nixlore.dev>
 In-Reply-To: <446245@nixpkgs.nixlore.dev>
 References: <446245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446245/commits/bb9ff85a590a1160040c680ec920417aa8db584f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446245/commits/6fafb5e4ce390c441d68172cea1102f7cf7facc8
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/snakemake/snakemake/blob/v9.11.8/CHANGELOG.md
 ---
- .../default.nix                               | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/snakemake-interface-scheduler-plugins/default.nix
+ pkgs/by-name/sn/snakemake/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snakemake-interface-scheduler-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-scheduler-plugins/default.nix
-new file mode 100644
-index 000000000000..ccad1ca6f6a2
---- /dev/null
-+++ b/pkgs/development/python-modules/snakemake-interface-scheduler-plugins/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  snakemake-interface-common,
-+}:
-+
-+let
-+  version = "2.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "snakemake";
-+    repo = "snakemake-interface-scheduler-plugins";
-+    tag = "v${version}";
-+    hash = "sha256-Z/rJGkby9AcYB+Gil00xhbrySChqEIEOtzLyzQPhObk=";
-+  };
-+in
-+buildPythonPackage {
-+  pname = "snakemake-interface-scheduler-plugins";
-+  inherit version src;
-+  pyproject = true;
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [ snakemake-interface-common ];
-+
-+  pythonImportsCheck = [ "snakemake_interface_scheduler_plugins" ];
-+
-+  # test_scheduler: No module named 'snakemake'
-+  # nativeCheckInputs = [ pytestCheckHook ];
-+
-+  # enabledTestPaths = [ "tests/tests.py" ];
-+
-+  meta = {
-+    description = "Provides a stable interface for interactions between Snakemake and its scheduler plugins";
-+    homepage = "https://github.com/snakemake/snakemake-interface-scheduler-plugins";
-+    changelog = "https://github.com/snakemake/snakemake-interface-scheduler-plugins/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kyehn ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 17d4e0e52f13..88e15d4effa3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17013,6 +17013,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/snakemake-interface-report-plugins
-       { };
+diff --git a/pkgs/by-name/sn/snakemake/package.nix b/pkgs/by-name/sn/snakemake/package.nix
+index 6549271c5ed5..00340e211bf3 100644
+--- a/pkgs/by-name/sn/snakemake/package.nix
++++ b/pkgs/by-name/sn/snakemake/package.nix
+@@ -10,14 +10,14 @@
  
-+  snakemake-interface-scheduler-plugins =
-+    callPackage ../development/python-modules/snakemake-interface-scheduler-plugins
-+      { };
-+
-   snakemake-interface-storage-plugins =
-     callPackage ../development/python-modules/snakemake-interface-storage-plugins
-       { };
+ python3Packages.buildPythonApplication rec {
+   pname = "snakemake";
+-  version = "9.11.6";
++  version = "9.11.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "snakemake";
+     repo = "snakemake";
+     tag = "v${version}";
+-    hash = "sha256-bbwpLSWCYKezFJj7EVn6wOLSzO/vShP98MMicKzdGSQ=";
++    hash = "sha256-fQCpQ3LB0Q1USZ9YTEniR5iKq68Zri9+14zqa/jzO2o=";
+   };
+ 
+   postPatch = ''
