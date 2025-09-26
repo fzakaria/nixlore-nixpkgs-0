@@ -1,78 +1,79 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] veloren: cleanup
-Date: Fri, 26 Sep 2025 06:25:21 +0000
-Message-ID: <446250.patch.5b33bf3bd83d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] veloren: use autoPatchelfHook
+Date: Fri, 26 Sep 2025 06:25:22 +0000
+Message-ID: <446250.patch.34f9310ce5c8@nixpkgs.nixlore.dev>
 In-Reply-To: <446250@nixpkgs.nixlore.dev>
 References: <446250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446250/commits/5b33bf3bd83d5a110e0132ec7878344dd3e61c88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446250/commits/34f9310ce5c89082137c316d891fa06752b2ccf2
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/veloren/package.nix | 24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ pkgs/by-name/ve/veloren/package.nix | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
-index cd68a5dc95cc..4b7044b74948 100644
+index 4b7044b74948..33dfbb07240f 100644
 --- a/pkgs/by-name/ve/veloren/package.nix
 +++ b/pkgs/by-name/ve/veloren/package.nix
-@@ -7,8 +7,12 @@
-   alsa-lib,
-   udev,
+@@ -9,10 +9,12 @@
    shaderc,
--  xorg,
-+  libxcb,
+   libxcb,
    libxkbcommon,
-+  libX11,
-+  libXi,
-+  libXcursor,
-+  libXrandr,
++  autoPatchelfHook,
+   libX11,
+   libXi,
+   libXcursor,
+   libXrandr,
++  stdenv,
  }:
  
  let
-@@ -51,7 +55,7 @@ rustPlatform.buildRustPackage {
+@@ -51,12 +53,18 @@ rustPlatform.buildRustPackage {
+     EOF
+   '';
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    autoPatchelfHook
++    pkg-config
++  ];
++
    buildInputs = [
      alsa-lib
      udev
--    xorg.libxcb
-+    libxcb
+     libxcb
      libxkbcommon
++    shaderc
++    stdenv.cc.cc # libgcc_s.so.1
    ];
  
-@@ -81,10 +85,10 @@ rustPlatform.buildRustPackage {
-     # Add required but not explicitly requested libraries
-     patchelf --add-rpath '${
-       lib.makeLibraryPath [
--        xorg.libX11
--        xorg.libXi
--        xorg.libXcursor
--        xorg.libXrandr
-+        libX11
-+        libXi
-+        libXcursor
-+        libXrandr
+   buildNoDefaultFeatures = true;
+@@ -81,18 +89,17 @@ rustPlatform.buildRustPackage {
+   # Some tests require internet access
+   doCheck = false;
+ 
+-  postFixup = ''
+-    # Add required but not explicitly requested libraries
+-    patchelf --add-rpath '${
+-      lib.makeLibraryPath [
++  appendRunpaths = [
++    (lib.makeLibraryPath
++      [
+         libX11
+         libXi
+         libXcursor
+         libXrandr
          vulkan-loader
        ]
-     }' "$out/bin/veloren-voxygen"
-@@ -99,13 +103,13 @@ rustPlatform.buildRustPackage {
-     mkdir -p "$out/share/veloren"; cp -ar assets "$out/share/veloren/"
-   '';
+-    }' "$out/bin/veloren-voxygen"
+-  '';
++    )
++  ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Open world, open source voxel RPG";
-     homepage = "https://www.veloren.net";
--    license = licenses.gpl3;
-+    license = lib.licenses.gpl3Only;
-     mainProgram = "veloren-voxygen";
--    platforms = platforms.linux;
--    maintainers = with maintainers; [
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-       rnhmjoj
-       tomodachi94
-     ];
+   postInstall = ''
+     # Icons
