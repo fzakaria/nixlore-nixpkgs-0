@@ -1,39 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.mongodbatlas: 1.41.0 -> 2.0.0
-Date: Fri, 26 Sep 2025 10:32:15 +0000
-Message-ID: <446306.patch.e4aeea62bdc9@nixpkgs.nixlore.dev>
-In-Reply-To: <446306@nixpkgs.nixlore.dev>
-References: <446306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/crowdsec: refactor architecture
+Date: Fri, 26 Sep 2025 10:33:59 +0000
+Message-ID: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446306/commits/e4aeea62bdc98df69fdd04e02650a3c1fec9a6c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR should just refactor the `crowdsec` module. It's almost a total rewrite. So I recommend just to look at the new file instead of the diff.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index c42987d53644..327b611ef80c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -849,13 +849,13 @@
-     "vendorHash": "sha256-QWBzQXx/dzWZr9dn3LHy8RIvZL1EA9xYqi7Ppzvju7g="
-   },
-   "mongodbatlas": {
--    "hash": "sha256-DaGJHlprTlOfbYmXL0rqbxjbs0azi3aUzdutNv62Kc0=",
-+    "hash": "sha256-yBccJeD25hQiwqjMpaYIJM2DhoKzehppjR8NG/IOrQo=",
-     "homepage": "https://registry.terraform.io/providers/mongodb/mongodbatlas",
-     "owner": "mongodb",
-     "repo": "terraform-provider-mongodbatlas",
--    "rev": "v1.41.0",
-+    "rev": "v2.0.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-bSLbYA6phEi3jvsiSrcWfH1f2/ZdW+9JIA25pDRaDnQ="
-+    "vendorHash": "sha256-EvTuVhJfNrwAto9+6oi6iYQfgbCnHupkD+dk57vrT/c="
-   },
-   "namecheap": {
-     "hash": "sha256-fHH9sHI1mqQ9q9nX9DHJ0qfEfmDB4/2uzyVvUuIAF18=",
+Alright, so after looking a bit through the code, I've got the following suggestion:
+- I'd like to merge [services.crowdsec.localConfig](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/security/crowdsec.nix#L66) with [services.crowdsec.settings](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/security/crowdsec.nix#L402) into one `config` attribute or something similar because in my opinion it's really confusing to have to "config" attributes.
+- ~~The [generated config file](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/security/crowdsec.nix#L500) should be ~~written~~ symlinked to the default path (`/etc/crowdsec/config.yaml`) which should fix https://github.com/NixOS/nixpkgs/issues/445337~~
+- I'd remove the `services.crowdsec.settings.capi` and `services.crowdsec.settings.lapi` since the user can set them through `services.crowdsec.settings.general`.
+
+Feel free to share your thoughts on my suggestions!
+
+Closes https://github.com/NixOS/nixpkgs/issues/473707
+Closes https://github.com/NixOS/nixpkgs/issues/469519
+Closes https://github.com/NixOS/nixpkgs/issues/459224
+Closes https://github.com/NixOS/nixpkgs/issues/458206
+Closes https://github.com/NixOS/nixpkgs/issues/445342
+Closes https://github.com/NixOS/nixpkgs/issues/445337
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446307
+base-commit: 973d9e68535b86ef67bc82e31a0b86d648844fa8
