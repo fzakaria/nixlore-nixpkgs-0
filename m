@@ -1,50 +1,30 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] incus: 6.16.0 -> 6.17.0, incus-ui-canonical: 0.18.1 -> 0.18.2
-Date: Fri, 26 Sep 2025 15:16:20 +0000
-Message-ID: <446366.c3339125891@nixpkgs.nixlore.dev>
-In-Reply-To: <446366@nixpkgs.nixlore.dev>
-References: <446366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fltk 1.3.8 -> 1.3.11, clean up
+Date: Fri, 26 Sep 2025 15:16:41 +0000
+Message-ID: <446331.rc2382725448@nixpkgs.nixlore.dev>
+In-Reply-To: <446331.rc2382349851@nixpkgs.nixlore.dev>
+References: <446331@nixpkgs.nixlore.dev> <446331.rc2382349851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446366#issuecomment-3339125891
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446331#discussion_r2382725448
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
+> @@ -25,19 +25,26 @@
+> [...]
+>  
+>    withDocs ? true,
+>    doxygen,
+>    graphviz,
+>  
+> +  withXorg ? stdenv.hostPlatform.isLinux,
+> +
+> +  withWayland ? stdenv.hostPlatform.isLinux && withCairo,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ah, i see:
+https://github.com/NixOS/nixpkgs/blob/e643668fd71b949c53f8626614b21ff71a07379d/pkgs/by-name/pa/pango/package.nix#L69
 
-Command: `nixpkgs-review pr 446366 --checkout commit --additional-package nixosTests.incus.all --additional-package nixosTests.incus.ui`
-Commit: `3a1b9125b3c2c50078220bc8499af7fcac5658dd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.incus.all
-- nixosTests.incus.ui
-
-  :white_check_mark: 4 packages built:
-
-- incus
-- incus-ui-canonical
-- incus.agent_loader
-- incus.doc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.incus.all
-- nixosTests.incus.ui
-
-  :white_check_mark: 4 packages built:
-
-- incus
-- incus-ui-canonical
-- incus.agent_loader
-- incus.doc
+you were building with pango enabled, which in turnn also enables cairo. We should probably make pango disable itself if cairo is disabled, at least by default.
