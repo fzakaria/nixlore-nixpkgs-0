@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-storagebox-exporter: Init at 0-unstable-2025-07-28
-Date: Fri, 26 Sep 2025 19:13:13 +0000
-Message-ID: <446387.merged.1758913993@nixpkgs.nixlore.dev>
-In-Reply-To: <446387@nixpkgs.nixlore.dev>
-References: <446387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ocamlmod: 0.0.9 -> 0.1.1
+Date: Fri, 26 Sep 2025 19:13:16 +0000
+Message-ID: <446286.rc2383268622@nixpkgs.nixlore.dev>
+In-Reply-To: <446286.patch.b1c58f7f210c@nixpkgs.nixlore.dev>
+References: <446286@nixpkgs.nixlore.dev> <446286.patch.b1c58f7f210c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446387
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446286#discussion_r2383268622
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef50371e315989db833289bb00808add1e441860.
+> diff --git a/pkgs/development/tools/ocaml/ocamlmod/default.nix b/pkgs/development/tools/ocaml/ocamlmod/default.nix
+> @@ -1,56 +1,30 @@
+> [...]
+> -  ocamlbuild,
+> -  ounit,
+> +  ounit2,
+>  }:
+>  
+> -let
+> -  # ounit is only available for OCaml >= 4.08
+> -  doCheck = lib.versionAtLeast ocaml.version "4.08";
+
+Why did you changed this?
