@@ -1,31 +1,31 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jdk11: 11.0.28+6 -> 11.0.29+5
-Date: Fri, 26 Sep 2025 16:47:38 +0000
-Message-ID: <446399.patch.efaef9f99689@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jdk17: 17.0.16+8 -> 17.0.17+8
+Date: Fri, 26 Sep 2025 16:47:39 +0000
+Message-ID: <446399.patch.6488cc76a8ab@nixpkgs.nixlore.dev>
 In-Reply-To: <446399@nixpkgs.nixlore.dev>
 References: <446399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446399/commits/efaef9f99689d58ea69b1e1622ce2887b4581365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446399/commits/6488cc76a8ab3a31f3c357f93790922f4afff72a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/11/source.json | 4 ++--
+ pkgs/development/compilers/openjdk/17/source.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/11/source.json b/pkgs/development/compilers/openjdk/11/source.json
-index f6a4db45ee48..ab37d28ec1be 100644
---- a/pkgs/development/compilers/openjdk/11/source.json
-+++ b/pkgs/development/compilers/openjdk/11/source.json
+diff --git a/pkgs/development/compilers/openjdk/17/source.json b/pkgs/development/compilers/openjdk/17/source.json
+index 5a27a56c4714..2b5813a3fd68 100644
+--- a/pkgs/development/compilers/openjdk/17/source.json
++++ b/pkgs/development/compilers/openjdk/17/source.json
 @@ -1,6 +1,6 @@
  {
--  "hash": "sha256-yJljuO6jflh6kbe4ipflPiNDbKvKyA4grMAFu4UCM+Y=",
-+  "hash": "sha256-u8SWC0T4rmQVV3TKfEW1/rCT8KWNsL5hZtUW3pXBIfA=",
+-  "hash": "sha256-YN9mPfi3oMGjeRIren2cdWWySpYXsIcOnP29Zh3ym8c=",
++  "hash": "sha256-xwi7Co0DiEx9IohwiQHpislv/50NdGuHVQINJcasBdY=",
    "owner": "openjdk",
-   "repo": "jdk11u",
--  "rev": "refs/tags/jdk-11.0.28+6"
-+  "rev": "refs/tags/jdk-11.0.29+5"
+   "repo": "jdk17u",
+-  "rev": "refs/tags/jdk-17.0.16+8"
++  "rev": "refs/tags/jdk-17.0.17+8"
  }
