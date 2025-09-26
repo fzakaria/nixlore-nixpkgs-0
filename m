@@ -1,15 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flit-gettext: 1.0.0 -> 1.0.1
-Date: Fri, 26 Sep 2025 01:03:14 +0000
-Message-ID: <446202.merged.1758848594@nixpkgs.nixlore.dev>
-In-Reply-To: <446202@nixpkgs.nixlore.dev>
-References: <446202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: limit the amount of build cores
+Date: Fri, 26 Sep 2025 01:10:10 +0000
+Message-ID: <446056.c3336439075@nixpkgs.nixlore.dev>
+In-Reply-To: <446056@nixpkgs.nixlore.dev>
+References: <446056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446202
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446056#issuecomment-3336439075
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d0a191cea1bdb3a3b9a6e8edb98b5432dc0b228.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446056`
+Commit: `fb8d932c8622103c17640fd65234e52e5b1e3e78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- ghostty
+- ghostty.man
+- ghostty.shell_integration
+- ghostty.terminfo
+- ghostty.vim
