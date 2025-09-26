@@ -1,40 +1,40 @@
 From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] snakemake: 9.11.6 -> 9.11.8
-Date: Fri, 26 Sep 2025 06:00:47 +0000
-Message-ID: <446245.patch.6fafb5e4ce39@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python313Packages.snakemake-interface-common: 1.21.0 -> 1.22.0
+Date: Fri, 26 Sep 2025 06:00:48 +0000
+Message-ID: <446245.patch.0c1fde6fad56@nixpkgs.nixlore.dev>
 In-Reply-To: <446245@nixpkgs.nixlore.dev>
 References: <446245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446245/commits/6fafb5e4ce390c441d68172cea1102f7cf7facc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446245/commits/0c1fde6fad566e295920f8cbb7082b39ab3bc289
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/snakemake/snakemake/blob/v9.11.8/CHANGELOG.md
+Changelog: https://github.com/snakemake/snakemake-interface-common/releases/tag/v1.22.0
 ---
- pkgs/by-name/sn/snakemake/package.nix | 4 ++--
+ .../python-modules/snakemake-interface-common/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snakemake/package.nix b/pkgs/by-name/sn/snakemake/package.nix
-index 6549271c5ed5..00340e211bf3 100644
---- a/pkgs/by-name/sn/snakemake/package.nix
-+++ b/pkgs/by-name/sn/snakemake/package.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/snakemake-interface-common/default.nix b/pkgs/development/python-modules/snakemake-interface-common/default.nix
+index 06c5f2bfe703..b1deaa0b84dd 100644
+--- a/pkgs/development/python-modules/snakemake-interface-common/default.nix
++++ b/pkgs/development/python-modules/snakemake-interface-common/default.nix
+@@ -9,14 +9,14 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "snakemake";
--  version = "9.11.6";
-+  version = "9.11.8";
+ buildPythonPackage rec {
+   pname = "snakemake-interface-common";
+-  version = "1.21.0";
++  version = "1.22.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "snakemake";
-     repo = "snakemake";
+     repo = "snakemake-interface-common";
      tag = "v${version}";
--    hash = "sha256-bbwpLSWCYKezFJj7EVn6wOLSzO/vShP98MMicKzdGSQ=";
-+    hash = "sha256-fQCpQ3LB0Q1USZ9YTEniR5iKq68Zri9+14zqa/jzO2o=";
+-    hash = "sha256-8QISVZZ/kwWBNFtndzysnxFuuemkDXcWqEtCdVVsANo=";
++    hash = "sha256-DxbB/UaBkLbG18CGHyDMo7dmRlVY2tD3BhO0MShbnq4=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
