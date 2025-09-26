@@ -1,51 +1,55 @@
-From: "moni-dz" <lythe1107@gmail.com>
+From: "b2dennis" <b2dennis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glaze: add a few missing build-time options
-Date: Fri, 26 Sep 2025 16:44:25 +0000
-Message-ID: <446397.patch.70a87b6c7251@nixpkgs.nixlore.dev>
-In-Reply-To: <446397@nixpkgs.nixlore.dev>
-References: <446397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] storii: init at 0-unstable-2025-09-26
+Date: Fri, 26 Sep 2025 16:45:25 +0000
+Message-ID: <446398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446397/commits/70a87b6c7251a8c2737866d3fb1e65817ffd0cab
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446398
+X-GitHub-Login: b2dennis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
----
- pkgs/by-name/gl/glaze/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
-index 49288a4bccf4..5da1934e4fab 100644
---- a/pkgs/by-name/gl/glaze/package.nix
-+++ b/pkgs/by-name/gl/glaze/package.nix
-@@ -3,7 +3,10 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
--  enableAvx2 ? false,
-+  openssl,
-+  enableSIMD ? stdenv.hostPlatform.avx2Support,
-+  enableSSL ? true,
-+  enableInterop ? true,
- }:
- 
- stdenv.mkDerivation (final: {
-@@ -18,7 +21,14 @@ stdenv.mkDerivation (final: {
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  cmakeFlags = [ (lib.cmakeBool "glaze_ENABLE_AVX2" enableAvx2) ];
-+  buildInputs = lib.optionals enableSSL [ openssl ];
-+
-+  # https://github.com/stephenberry/glaze/blob/main/CMakeLists.txt
-+  cmakeFlags = [
-+    (lib.cmakeBool "glaze_DISABLE_SIMD_WHEN_SUPPORTED" (!enableSIMD))
-+    (lib.cmakeBool "glaze_ENABLE_SSL" enableSSL)
-+    (lib.cmakeBool "glaze_BUILD_INTEROP" enableInterop)
-+  ];
- 
-   meta = {
-     description = "Extremely fast, in memory, JSON and interface library for modern C++";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [[NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)] in [[nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)].
+  - [ ] [[Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)] at `passthru.tests`.
+  - [ ] Tests in [[lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests)] or [[pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [[nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [[CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)], [[pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md)], [[maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)] and other READMEs.
+
+## nixpkgs-review output
+```
+--------- Impacted packages on 'x86_64-linux' ---------
+1 package added:
+storii (init at 1.0.1)
+
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+storii
+```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446398
+base-commit: eeb12bd734acc270f419bd91936ebec41689026a
