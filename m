@@ -1,44 +1,32 @@
-From: "carlosedp" <carlosedp@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Implement WSL detection on `pkgs.stdenv.hostPlatform` (`inspect.nix`)
-Date: Fri, 26 Sep 2025 15:40:20 +0000
-Message-ID: <446380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openjdk25: init at 25+36
+Date: Fri, 26 Sep 2025 15:44:39 +0000
+Message-ID: <446346.c3339281477@nixpkgs.nixlore.dev>
+In-Reply-To: <446346@nixpkgs.nixlore.dev>
+References: <446346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446380
-X-GitHub-Login: carlosedp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446346#issuecomment-3339281477
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similarly to `isDarwin`, `isLinux`, etc, it would be good to have a bool like `isWSL` or `isWSL2` to implement logic when the Linux distro is running on Windows WSL2.
+## `nixpkgs-review` result
 
-To detect this there are some methods:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Read kernel version which contains `microsoft` and `WSL2` strings:
-
-```sh
-❯ uname -a
-Linux Win11PC 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
-```
-
-Detect filesystem file:
-
-```sh
-❯ ll /proc/sys/fs/binfmt_misc/WSLInterop
-Permissions Size User Date Modified Name
-.rw-r--r--     0 root 25 Sep 20:22  󰡯 /proc/sys/fs/binfmt_misc/WSLInterop
-```
-
-Another detection thru filesystem:
-
-```sh
-❯ ll /usr/lib/wsl/lib
-Permissions   Size User Date Modified Name
-.r-xr-xr-x   783Ki root 20 Oct  2023   libd3d12.so*
-.r-xr-xr-x   6.6Mi root 20 Oct  2023   libd3d12core.so*
-.r-xr-xr-x   920Ki root 31 Mar  2024   libdxcore.so*
-...
-```
+Command: `nixpkgs-review pr 446346`
+Commit: `78c5ad9fa5c012bc2efc6c1cd955b26e26e6cd6d`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/446380
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- jdk25 (openjdk25)
+- jdk25.debug (openjdk25.debug)
+- jdk25_headless (openjdk25_headless)
+- jdk25_headless.debug (openjdk25_headless.debug)
+- jre25_minimal
+- openjfx25
