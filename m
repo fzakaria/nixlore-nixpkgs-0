@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tiledb: 0.34.2 -> 0.35.0
-Date: Fri, 26 Sep 2025 22:18:06 +0000
-Message-ID: <446444.merged.1758925086@nixpkgs.nixlore.dev>
-In-Reply-To: <446444@nixpkgs.nixlore.dev>
-References: <446444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioftp: 0.26.2 -> 0.27.2
+Date: Fri, 26 Sep 2025 22:18:40 +0000
+Message-ID: <446349.merged.1758925120@nixpkgs.nixlore.dev>
+In-Reply-To: <446349@nixpkgs.nixlore.dev>
+References: <446349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446349
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01bb1007a02bd7fc426503f760d8518fdda1b491.
+Merged into master as 241aa5745374f825a5fad1dcac0d82603a54ef0d.
