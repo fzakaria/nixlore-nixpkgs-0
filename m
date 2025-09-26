@@ -1,28 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "b2dennis" <b2dennis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xformers: 0.0.32.post2 -> 0.0.30
-Date: Fri, 26 Sep 2025 23:29:37 +0000
-Message-ID: <446320.rc2383665493@nixpkgs.nixlore.dev>
-In-Reply-To: <446320.patch.69e7d9b057df@nixpkgs.nixlore.dev>
-References: <446320@nixpkgs.nixlore.dev> <446320.patch.69e7d9b057df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] storii: init at 0-unstable-2025-09-26
+Date: Fri, 26 Sep 2025 23:29:56 +0000
+Message-ID: <446398.rc2383665678@nixpkgs.nixlore.dev>
+In-Reply-To: <446398.rc2383646004@nixpkgs.nixlore.dev>
+References: <446398@nixpkgs.nixlore.dev> <446398.rc2383646004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446320#discussion_r2383665493
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446398#discussion_r2383665678
+X-GitHub-Login: b2dennis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-> @@ -31,21 +31,19 @@
->  }:
->  let
->    inherit (torch) cudaCapabilities cudaPackages cudaSupport;
-> -  version = "0.0.32.post2";
-> +  version = "0.0.30";
+> diff --git a/pkgs/by-name/st/storii/package.nix b/pkgs/by-name/st/storii/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/storii-cli $out/bin/storii
+> +  '';
+> +
+> +  meta = {
+> +    description = "A secret manager written in golang";
 
-```suggestion
-  # Do not update without testing pkgsCuda.python3Packages.xformers:
-  # version 0.0.32.post2 was confirmed to break CUDA.
-  # Remove this note once the latest published revision "just works".
-  version = "0.0.30";
-```
+Thank you very much for the suggestion. I implemented this change with my new amend.
