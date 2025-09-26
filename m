@@ -1,35 +1,38 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] CONTRIBUTING: discourage style reviews not based on written rules
-Date: Fri, 26 Sep 2025 09:32:34 +0000
-Message-ID: <446288.patch.dcc11874f804@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.tree-sitter: 0.25.1 -> 0.25.2
+Date: Fri, 26 Sep 2025 09:32:35 +0000
+Message-ID: <446288.patch.b7446811d536@nixpkgs.nixlore.dev>
 In-Reply-To: <446288@nixpkgs.nixlore.dev>
 References: <446288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288/commits/dcc11874f804507e52dcb34fabeb4f7e411e9316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288/commits/b7446811d536f4d0f9f1d6c35590b0c2a8129714
 X-GitHub-Login: DannyDannyDanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/tree-sitter/py-tree-sitter/releases/tag/v0.25.2
 ---
- CONTRIBUTING.md | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/tree-sitter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index 0508d2639de1..a1426bb2a014 100644
---- a/CONTRIBUTING.md
-+++ b/CONTRIBUTING.md
-@@ -661,6 +661,12 @@ If you have any problems with formatting, please ping the [formatting team](http
-   As an exception, an explicit conditional expression with null can be used when fixing a important bug without triggering a mass rebuild.
-   If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
+diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
+index 300366a8a4d0..7e80c8fb6293 100644
+--- a/pkgs/development/python-modules/tree-sitter/default.nix
++++ b/pkgs/development/python-modules/tree-sitter/default.nix
+@@ -17,12 +17,12 @@
  
-+- Any style choices not covered here but that can be expressed as general rules should be left at the discretion of the authors of changes and _not_ commented in reviews.
-+  The purpose of this is:
-+   - to avoid churn as contributors with different style preferences undo each other's changes,
-+   - to ensure that style rules are written down and consistent (and can thus be followed when authoring changes, reducing review cycles),
-+   - and to encourage reviews to focus on more impactful considerations.
-+
- # Practical contributing advice
+ buildPythonPackage rec {
+   pname = "tree-sitter";
+-  version = "0.25.1";
++  version = "0.25.2";
+   pyproject = true;
  
- To contribute effectively and efficiently, you need to be aware of how the process generally works.
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-zXYa0OTR/IiksbgIO64G1PlzrPb18pu/E+qWCcHeycE=";
++    hash = "sha256-/kPBWFVdpGcjsotS4FitREGVr9HbPKdyDFmiVFROnCA=";
+   };
+ 
+   # see https://github.com/tree-sitter/py-tree-sitter/issues/330#issuecomment-2629403946
