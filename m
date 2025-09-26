@@ -1,27 +1,16 @@
-From: "b2dennis" <b2dennis@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] storii: init at 0-unstable-2025-09-26
-Date: Fri, 26 Sep 2025 23:30:19 +0000
-Message-ID: <446398.rc2383666119@nixpkgs.nixlore.dev>
-In-Reply-To: <446398.rc2383645844@nixpkgs.nixlore.dev>
-References: <446398@nixpkgs.nixlore.dev> <446398.rc2383645844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xformers: 0.0.32.post2 -> 0.0.30
+Date: Fri, 26 Sep 2025 23:33:03 +0000
+Message-ID: <446320.c3340789189@nixpkgs.nixlore.dev>
+In-Reply-To: <446320@nixpkgs.nixlore.dev>
+References: <446320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446398#discussion_r2383666119
-X-GitHub-Login: b2dennis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446320#issuecomment-3340789189
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/storii/package.nix b/pkgs/by-name/st/storii/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    mv $out/bin/storii-cli $out/bin/storii
-> +  '';
-> +
-> +  meta = {
-> +    description = "A secret manager written in golang";
-> +    homepage = "https://github.com/b2dennis/storii";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ ];
-
-Done!
+Should we add something to prevent the bot from making PRS with the versions that are broken ?
+Not a big deal, just an improvement
