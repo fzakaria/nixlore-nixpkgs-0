@@ -1,60 +1,71 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] scotch: sort build inputs; make ptscotch optional
-Date: Fri, 26 Sep 2025 11:30:21 +0000
-Message-ID: <446322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] petsc: replace withPtscotch with withPtScotch
+Date: Fri, 26 Sep 2025 11:30:22 +0000
+Message-ID: <446322.patch.78574df36c07@nixpkgs.nixlore.dev>
+In-Reply-To: <446322@nixpkgs.nixlore.dev>
+References: <446322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446322/commits/78574df36c0759757d5aed55b8219779102c5a7d
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inspired by https://github.com/NixOS/nixpkgs/pull/431612, this PR makes Scotch build PT-Scotch optionally, with the default being to not build PT-Scotch. As a consequence, MPI is removed from Scotch and its downstream package closures (typically VTK).
-
-Things done in the last commit:
-- The issue: possible conflict of the header file "metis.h" "parmetis.h" in scotch, metis, parmetis when used together in mumps/petsc.
-- The reason:  scotch provide compatibility with Metis/Parmetis interface. libscotchmetis serve as a replacement of metis library. Hence providing its own metis.h header file.
-- The solution: move scotch's "metis.h" "parmetis.h" to subdirectory $dev/include/scotch. keep align with how debian package libscotchmetis-dev. See https://sources.debian.org/src/scotch/7.0.9-1exp4/debian/libscotchmetis-dev.install.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Keep aligned with MUMPS and Scotch override options.
 ---
+ pkgs/by-name/pe/petsc/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446322
-base-commit: 12e0c0423a00d609f320af7e47845ddde7fc0ee5
+diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
+index ed989be6f710..f0ceca6a100f 100644
+--- a/pkgs/by-name/pe/petsc/package.nix
++++ b/pkgs/by-name/pe/petsc/package.nix
+@@ -26,10 +26,10 @@
+   # External libraries options
+   withHdf5 ? withCommonDeps,
+   withMetis ? withCommonDeps,
+-  withZlib ? (withP4est || withPtscotch),
++  withZlib ? (withP4est || withPtScotch),
+   withScalapack ? withCommonDeps && mpiSupport,
+   withParmetis ? withFullDeps, # parmetis is unfree
+-  withPtscotch ? withCommonDeps && mpiSupport,
++  withPtScotch ? withCommonDeps && mpiSupport,
+   withMumps ? withCommonDeps,
+   withP4est ? withFullDeps,
+   withHypre ? withCommonDeps && mpiSupport,
+@@ -67,7 +67,7 @@ assert withP4est -> (mpiSupport && withZlib);
+ # Package parmetis depend on metis and mpi support
+ assert withParmetis -> (withMetis && mpiSupport);
+ 
+-assert withPtscotch -> (mpiSupport && withZlib);
++assert withPtScotch -> (mpiSupport && withZlib);
+ assert withScalapack -> mpiSupport;
+ assert (withMumps && mpiSupport) -> withScalapack;
+ assert withHypre -> mpiSupport;
+@@ -83,6 +83,7 @@ let
+       fortranSupport
+       pythonSupport
+       precision
++      withPtScotch
+       ;
+     enableMpi = self.mpiSupport;
+ 
+@@ -139,7 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional withP4est petscPackages.p4est
+   ++ lib.optional withMetis petscPackages.metis
+   ++ lib.optional withParmetis petscPackages.parmetis
+-  ++ lib.optional withPtscotch petscPackages.scotch
++  ++ lib.optional withPtScotch petscPackages.scotch
+   ++ lib.optional withScalapack petscPackages.scalapack
+   ++ lib.optional withMumps petscPackages.mumps
+   ++ lib.optional withHypre petscPackages.hypre
+@@ -184,7 +185,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional pythonSupport "--with-petsc4py=1"
+   ++ lib.optional withMetis "--with-metis=1"
+   ++ lib.optional withParmetis "--with-parmetis=1"
+-  ++ lib.optional withPtscotch "--with-ptscotch=1"
++  ++ lib.optional withPtScotch "--with-ptscotch=1"
+   ++ lib.optional withScalapack "--with-scalapack=1"
+   ++ lib.optional withMumps "--with-mumps=1"
+   ++ lib.optional (withMumps && !mpiSupport) "--with-mumps-serial=1"
