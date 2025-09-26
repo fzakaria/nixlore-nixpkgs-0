@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flax: 0.11.2 -> 0.12.0
-Date: Fri, 26 Sep 2025 20:22:07 +0000
-Message-ID: <446276.merged.1758918127@nixpkgs.nixlore.dev>
-In-Reply-To: <446276@nixpkgs.nixlore.dev>
-References: <446276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.tencentcloud: 1.82.22 -> 1.82.25
+Date: Fri, 26 Sep 2025 20:22:40 +0000
+Message-ID: <446223.r3273836726@nixpkgs.nixlore.dev>
+In-Reply-To: <446223@nixpkgs.nixlore.dev>
+References: <446223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446223#pullrequestreview-3273836726
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f8274abf7133f31bdbe98d28c81a887198087b5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
