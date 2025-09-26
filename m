@@ -1,17 +1,19 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/open-webui: 'itsdangerous' is missing
-Date: Fri, 26 Sep 2025 05:59:47 +0000
-Message-ID: <445959.c3336885626@nixpkgs.nixlore.dev>
-In-Reply-To: <445959@nixpkgs.nixlore.dev>
-References: <445959@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: albert
+Date: Fri, 26 Sep 2025 06:05:56 +0000
+Message-ID: <445929.c3336898045@nixpkgs.nixlore.dev>
+In-Reply-To: <445929@nixpkgs.nixlore.dev>
+References: <445929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445959#issuecomment-3336885626
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445929#issuecomment-3336898045
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In the meantime, you can use a workaround posted at [#446013 (comment)](https://github.com/NixOS/nixpkgs/pull/446013#issuecomment-3335605779)
+> Hydra gave me a 500 when I tried https://hydra.nixos.org/search?query=albert
 
-I'm on the master branch of nixpkgs myself, so the patch works fine
+That's because the package is unfree, and so hydra does not build it.
+
+Thanks for the report. Please ping the maintainers as well, next time, so they become aware of the issue.
