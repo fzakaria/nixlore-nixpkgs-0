@@ -1,17 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 140.0.3485.81 -> 140.0.3485.94
-Date: Fri, 26 Sep 2025 11:59:00 +0000
-Message-ID: <446158.r3271922021@nixpkgs.nixlore.dev>
-In-Reply-To: <446158@nixpkgs.nixlore.dev>
-References: <446158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonic-pi: 4.5.1 -> 4.6.0
+Date: Fri, 26 Sep 2025 11:59:11 +0000
+Message-ID: <446171.c3338331065@nixpkgs.nixlore.dev>
+In-Reply-To: <446171@nixpkgs.nixlore.dev>
+References: <446171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446158#pullrequestreview-3271922021
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446171#issuecomment-3338331065
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Now with cleanup, can you move it to by-name too?
