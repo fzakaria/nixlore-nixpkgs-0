@@ -1,35 +1,35 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_xanmod: 6.12.48 -> 6.12.49
-Date: Fri, 26 Sep 2025 06:56:36 +0000
-Message-ID: <446260.patch.f30c8630595f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_xanmod_latest: 6.16.8 -> 6.16.9
+Date: Fri, 26 Sep 2025 06:56:37 +0000
+Message-ID: <446260.patch.5e55d2770888@nixpkgs.nixlore.dev>
 In-Reply-To: <446260@nixpkgs.nixlore.dev>
 References: <446260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446260/commits/f30c8630595f60a498d8c6d187b8d8973725e78c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446260/commits/5e55d2770888e73f46b0e774d8c08a9e5baa13b3
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/6.12/ChangeLog-6.12.49-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/6.12.48-xanmod1..6.12.49-xanmod1?from_project_id=51590166
+- Changelog: https://dl.xanmod.org/changelog/6.16/ChangeLog-6.16.9-xanmod1.gz
+- Diff: https://gitlab.com/xanmod/linux/-/compare/6.16.8-xanmod1..6.16.9-xanmod1?from_project_id=51590166
 ---
  pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index d13533e15739..948300fc7e9b 100644
+index 948300fc7e9b..d957e35c43db 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -15,8 +15,8 @@ let
-   variants = {
-     # ./update-xanmod.sh lts
-     lts = {
--      version = "6.12.48";
--      hash = "sha256-2dtsMOAqTOgYE7FAMX6XDieI4IfXngnYcUg0JKoQrBs=";
-+      version = "6.12.49";
-+      hash = "sha256-j7sVP+Aqiwz8cBZZ95NL5FNVT8NizCox1JiibSmfsIo=";
-       isLTS = true;
+@@ -21,8 +21,8 @@ let
      };
      # ./update-xanmod.sh main
+     main = {
+-      version = "6.16.8";
+-      hash = "sha256-8CMzqXKbd605TU4XhPqUHVECrmW0OYbazZ4RpSji974=";
++      version = "6.16.9";
++      hash = "sha256-Qu7P5l9Wz0gpptdloDUZRgOVeqXTJWq4q2AXNls6nBY=";
+     };
+   };
+ 
