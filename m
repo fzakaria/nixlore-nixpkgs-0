@@ -1,58 +1,78 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] veloren: fix wayland support
-Date: Fri, 26 Sep 2025 06:25:20 +0000
-Message-ID: <446250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] veloren: cleanup
+Date: Fri, 26 Sep 2025 06:25:21 +0000
+Message-ID: <446250.patch.5b33bf3bd83d@nixpkgs.nixlore.dev>
+In-Reply-To: <446250@nixpkgs.nixlore.dev>
+References: <446250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446250/commits/5b33bf3bd83d5a110e0132ec7878344dd3e61c88
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-- **veloren: cleanup**
-- **veloren: use autoPatchelfHook**
-- **veloren: add wayland dependency**
-  - fixes #446238
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ve/veloren/package.nix | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446250
-base-commit: fb2c024a6c047bcb7321b1dfbc5dade748e4fe45
+diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+index cd68a5dc95cc..4b7044b74948 100644
+--- a/pkgs/by-name/ve/veloren/package.nix
++++ b/pkgs/by-name/ve/veloren/package.nix
+@@ -7,8 +7,12 @@
+   alsa-lib,
+   udev,
+   shaderc,
+-  xorg,
++  libxcb,
+   libxkbcommon,
++  libX11,
++  libXi,
++  libXcursor,
++  libXrandr,
+ }:
+ 
+ let
+@@ -51,7 +55,7 @@ rustPlatform.buildRustPackage {
+   buildInputs = [
+     alsa-lib
+     udev
+-    xorg.libxcb
++    libxcb
+     libxkbcommon
+   ];
+ 
+@@ -81,10 +85,10 @@ rustPlatform.buildRustPackage {
+     # Add required but not explicitly requested libraries
+     patchelf --add-rpath '${
+       lib.makeLibraryPath [
+-        xorg.libX11
+-        xorg.libXi
+-        xorg.libXcursor
+-        xorg.libXrandr
++        libX11
++        libXi
++        libXcursor
++        libXrandr
+         vulkan-loader
+       ]
+     }' "$out/bin/veloren-voxygen"
+@@ -99,13 +103,13 @@ rustPlatform.buildRustPackage {
+     mkdir -p "$out/share/veloren"; cp -ar assets "$out/share/veloren/"
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Open world, open source voxel RPG";
+     homepage = "https://www.veloren.net";
+-    license = licenses.gpl3;
++    license = lib.licenses.gpl3Only;
+     mainProgram = "veloren-voxygen";
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
+       rnhmjoj
+       tomodachi94
+     ];
