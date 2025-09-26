@@ -1,56 +1,87 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snapper: 0.12.2 -> 0.13.0
-Date: Fri, 26 Sep 2025 03:35:48 +0000
-Message-ID: <446222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snapper: 0.12.2 -> 0.13.0
+Date: Fri, 26 Sep 2025 03:35:49 +0000
+Message-ID: <446222.patch.ea3e1e0ec2e9@nixpkgs.nixlore.dev>
+In-Reply-To: <446222@nixpkgs.nixlore.dev>
+References: <446222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446222/commits/ea3e1e0ec2e92f5b38e1da8717fa40379a36272b
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/openSUSE/snapper/compare/v0.12.2...v0.13.0
-https://github.com/openSUSE/snapper/releases/tag/v0.13.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sn/snapper/package.nix | 28 +++++++++++++---------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446222
-base-commit: b1a57b73c0f36795eb076bdeabcd519118306cf4
+diff --git a/pkgs/by-name/sn/snapper/package.nix b/pkgs/by-name/sn/snapper/package.nix
+index 4288805cf4db..6ba1469b2ca1 100644
+--- a/pkgs/by-name/sn/snapper/package.nix
++++ b/pkgs/by-name/sn/snapper/package.nix
+@@ -25,15 +25,15 @@
+   zlib,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "snapper";
+-  version = "0.12.2";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openSUSE";
+     repo = "snapper";
+-    rev = "v${version}";
+-    sha256 = "sha256-SHwF9FMfrrf2IXrGjT/lTI8rDltVkRXkAQ9MpeNVeWw=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8rIjfulMuh4HzZv08bX7gveJAo2X2GvswmBD3Ziu0NM=";
+   };
+ 
+   strictDeps = true;
+@@ -62,18 +62,14 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
+ 
+-  passthru.tests.snapper = nixosTests.snapper;
+-
++  # Hard-coded root paths, hard-coded root paths everywhere...
+   postPatch = ''
+-    # Hard-coded root paths, hard-coded root paths everywhere...
+-    for file in {client,client/installation-helper,client/systemd-helper,data,pam,scripts,zypp-plugin}/Makefile.am; do
++    for file in {client/installation-helper,client/systemd-helper,data,scripts,zypp-plugin,scripts/completion}/Makefile.am; do
+       substituteInPlace $file \
+-        --replace '$(DESTDIR)/usr' "$out" \
+-        --replace "DESTDIR" "out" \
+-        --replace "/usr" "$out"
++        --replace-warn '$(DESTDIR)/usr' "$out" \
++        --replace-warn "DESTDIR" "out" \
++        --replace-warn "/usr" "$out"
+     done
+-    substituteInPlace pam/Makefile.am \
+-      --replace '/`basename $(libdir)`' "$out/lib"
+   '';
+ 
+   configureFlags = [
+@@ -92,10 +88,12 @@ stdenv.mkDerivation rec {
+       $out/lib/systemd/system/* \
+       $out/share/dbus-1/system-services/* \
+     ; do
+-      substituteInPlace $file --replace "/usr" "$out"
++      substituteInPlace $file --replace-warn "/usr" "$out"
+     done
+   '';
+ 
++  passthru.tests.snapper = nixosTests.snapper;
++
+   meta = {
+     description = "Tool for Linux filesystem snapshot management";
+     homepage = "http://snapper.io";
+@@ -104,4 +102,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ markuskowa ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
