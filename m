@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradience: drop
-Date: Fri, 26 Sep 2025 06:47:09 +0000
-Message-ID: <444765.merged.1758869229@nixpkgs.nixlore.dev>
-In-Reply-To: <444765@nixpkgs.nixlore.dev>
-References: <444765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Some CMake v4 fixes
+Date: Fri, 26 Sep 2025 06:48:41 +0000
+Message-ID: <444660.c3337022284@nixpkgs.nixlore.dev>
+In-Reply-To: <444660@nixpkgs.nixlore.dev>
+References: <444660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444765
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444660#issuecomment-3337022284
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bcb750c0ff84e838c5821bc7d76e00506adef3d.
+@LordGrimmauld thanks for the very good review. I've integrated your comments.
