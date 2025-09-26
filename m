@@ -1,15 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Base24 and Base16 schemes update
-Date: Fri, 26 Sep 2025 12:30:01 +0000
-Message-ID: <446205.c3338485474@nixpkgs.nixlore.dev>
-In-Reply-To: <446205@nixpkgs.nixlore.dev>
-References: <446205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] git-recent: cleanup, refactor
+Date: Fri, 26 Sep 2025 12:30:54 +0000
+Message-ID: <446131.r3272035128@nixpkgs.nixlore.dev>
+In-Reply-To: <446131@nixpkgs.nixlore.dev>
+References: <446131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446205#issuecomment-3338485474
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446131#pullrequestreview-3272035128
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no, you can fix it locally and force-push it here
+Approved.
+
+I guess you left pkgs/applications/version-management/git-recent/default.nix only to show the diff?
+LGTM, you can remove it, thanks for the update!
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
