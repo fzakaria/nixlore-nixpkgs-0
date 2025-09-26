@@ -1,19 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: albert
-Date: Fri, 26 Sep 2025 06:05:56 +0000
-Message-ID: <445929.c3336898045@nixpkgs.nixlore.dev>
-In-Reply-To: <445929@nixpkgs.nixlore.dev>
-References: <445929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: 3.2.4 -> 3.2.5
+Date: Fri, 26 Sep 2025 06:06:11 +0000
+Message-ID: <445686.r3270268119@nixpkgs.nixlore.dev>
+In-Reply-To: <445686@nixpkgs.nixlore.dev>
+References: <445686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445929#issuecomment-3336898045
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445686#pullrequestreview-3270268119
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hydra gave me a 500 when I tried https://hydra.nixos.org/search?query=albert
+Approved.
 
-That's because the package is unfree, and so hydra does not build it.
-
-Thanks for the report. Please ping the maintainers as well, next time, so they become aware of the issue.
+Reviewed-by: vifino <vifino@users.noreply.github.com>
