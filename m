@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tempest: 44.0.0 -> 45.0.0
-Date: Fri, 26 Sep 2025 11:19:17 +0000
-Message-ID: <444509.merged.1758885557@nixpkgs.nixlore.dev>
-In-Reply-To: <444509@nixpkgs.nixlore.dev>
-References: <444509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeus-cling: mark as working on darwin
+Date: Fri, 26 Sep 2025 12:01:37 +0000
+Message-ID: <444550.rc2382200435@nixpkgs.nixlore.dev>
+In-Reply-To: <444550@nixpkgs.nixlore.dev>
+References: <444550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444509
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444550#discussion_r2382200435
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bca6e74568c3979e0382a60d85d4a3eae84afbd.
+> diff --git a/pkgs/applications/editors/jupyter-kernels/xeus-cling/xeus-cling.nix b/pkgs/applications/editors/jupyter-kernels/xeus-cling/xeus-cling.nix
+> @@ -103,7 +103,7 @@ clangStdenv.mkDerivation rec {
+>      mainProgram = "xcpp";
+>      homepage = "https://github.com/jupyter-xeus/xeus-cling";
+>      maintainers = with lib.maintainers; [ thomasjm ];
+> -    platforms = lib.platforms.unix;
+> +    platforms = lib.platforms.unix ++ lib.platforms.darwin;
+
+nit: you can just remove this line to have the same effect
