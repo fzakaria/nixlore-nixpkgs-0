@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.123 -> 1.0.124
-Date: Fri, 26 Sep 2025 17:05:05 +0000
-Message-ID: <445984.closed.1758906305@nixpkgs.nixlore.dev>
-In-Reply-To: <445984@nixpkgs.nixlore.dev>
-References: <445984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] geos: 3.13.1 -> 3.14.0
+Date: Fri, 26 Sep 2025 18:16:29 +0000
+Message-ID: <445802.c3339922953@nixpkgs.nixlore.dev>
+In-Reply-To: <445802@nixpkgs.nixlore.dev>
+References: <445802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445984
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445802#issuecomment-3339922953
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We are hit by: https://github.com/geopandas/geopandas/issues/3643
