@@ -1,28 +1,19 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: Remove `fakeroot` from `checkInputs`
-Date: Fri, 26 Sep 2025 07:22:11 +0000
-Message-ID: <446259.r3270535389@nixpkgs.nixlore.dev>
-In-Reply-To: <446259@nixpkgs.nixlore.dev>
-References: <446259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgrx: 0.16.0 -> 0.16.1
+Date: Fri, 26 Sep 2025 07:22:44 +0000
+Message-ID: <446157.r3270537799@nixpkgs.nixlore.dev>
+In-Reply-To: <446157@nixpkgs.nixlore.dev>
+References: <446157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446259#pullrequestreview-3270535389
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446157#pullrequestreview-3270537799
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps consider adding something like
+Approved.
 
-```nix
-passthru.tests = lib.optionalAttrs (!stdenv.isDarwin) {
-  withAllTests = rsync.overrideAttrs (_: { checkInputs = [ fakeroot ]; });
-}
-```
+Hey, the bot did the right - and only the right thing. Finally!
 
-This will unfortunately rebuild all of rsync again and run some tests twice, but has the benefits of:
-1. Keeping all tests which don't require extra dependency running even if you don't run `passthru.tests`
-2. Not losing any tests on CI
-3. Keeping consumers of rsync free of the fakeroot dependency.
-
-Alternatively, just set `doCheck = false` on the main derivation and move both `doCheck = true` and `checkInputs` into `passthru.tests.withChecks` or similar. This will eliminate running tests twice (and will also speed up rebuilds a bit).
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
