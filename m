@@ -1,32 +1,27 @@
-From: "Daniel Thoren" <dth@taiga.ai>
+From: "Panky-codes" <Panky-codes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] love: update meta block
-Date: Fri, 26 Sep 2025 09:33:05 +0000
-Message-ID: <446288.patch.e0d9e2328c7f@nixpkgs.nixlore.dev>
-In-Reply-To: <446288@nixpkgs.nixlore.dev>
-References: <446288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drgn: init at v0.0.32
+Date: Fri, 26 Sep 2025 09:36:01 +0000
+Message-ID: <446138.rc2381648744@nixpkgs.nixlore.dev>
+In-Reply-To: <446138.rc2381577136@nixpkgs.nixlore.dev>
+References: <446138@nixpkgs.nixlore.dev> <446138.rc2381577136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446288/commits/e0d9e2328c7f026204a0a8c371db359c800b51c4
-X-GitHub-Login: DannyDannyDanny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446138#discussion_r2381648744
+X-GitHub-Login: Panky-codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: qzylinra <225773816+qzylinra@users.noreply.github.com>
----
- pkgs/development/interpreters/love/11.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/dr/drgn/package.nix b/pkgs/by-name/dr/drgn/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    elfutils
+> +    xz
+> +    libkdumpfile
+> +  ];
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/development/interpreters/love/11.nix b/pkgs/development/interpreters/love/11.nix
-index 2eb6f26626d2..c3dfecdcc287 100644
---- a/pkgs/development/interpreters/love/11.nix
-+++ b/pkgs/development/interpreters/love/11.nix
-@@ -128,7 +128,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Framework for making 2D games in Lua";
-     homepage = "https://love2d.org/";
--    license = licenses.zlib;
-+    license = lib.licenses.zlib;
-     platforms = platforms.unix;
-     mainProgram = "love";
-     maintainers = with maintainers; [
+I don't see what is wrong in including `with lib`. I can see many packages using this pattern.
