@@ -1,29 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "b2dennis" <b2dennis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocamlmod: 0.0.9 -> 0.1.1
-Date: Fri, 26 Sep 2025 21:16:30 +0000
-Message-ID: <446286.rc2383511303@nixpkgs.nixlore.dev>
-In-Reply-To: <446286.patch.b1c58f7f210c@nixpkgs.nixlore.dev>
-References: <446286@nixpkgs.nixlore.dev> <446286.patch.b1c58f7f210c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] storii: init at 0-unstable-2025-09-26
+Date: Fri, 26 Sep 2025 21:17:36 +0000
+Message-ID: <446398.rc2383512743@nixpkgs.nixlore.dev>
+In-Reply-To: <446398.rc2383107971@nixpkgs.nixlore.dev>
+References: <446398@nixpkgs.nixlore.dev> <446398.rc2383107971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446286#discussion_r2383511303
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446398#discussion_r2383512743
+X-GitHub-Login: b2dennis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocamlmod/default.nix b/pkgs/development/tools/ocaml/ocamlmod/default.nix
-> @@ -1,56 +1,31 @@
+> diff --git a/pkgs/by-name/st/storii/package.nix b/pkgs/by-name/st/storii/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> -  # ounit is only available for OCaml >= 4.08
-> -  doCheck = lib.versionAtLeast ocaml.version "4.08";
-> -in
-> +buildDunePackage (finalAttrs: {
-> +  pname = "ocamlmod";
-> +  version = "0.1.1";
->  
-> -lib.throwIf (lib.versionAtLeast ocaml.version "5.0") "ocamlmod is not available for OCaml ≥ 5.0"
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  xorg,
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "storii";
+> +  version = "1.0.1";
 
-Can you please move this test to the `oasis` derivation?
-
-Also please set `minimalOCamlVersion` (to at least `4.03`) here.
+Thank you very much for the reference! I will fix the versioning accordingly and then amend.
