@@ -1,45 +1,33 @@
 From: "Jake Stanger" <mail@jstanger.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ironbar: fix keyboard module compilation
-Date: Fri, 26 Sep 2025 08:15:50 +0000
-Message-ID: <446271.patch.0078902b95b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fix formatting
+Date: Fri, 26 Sep 2025 08:15:51 +0000
+Message-ID: <446271.patch.82f58b8c301e@nixpkgs.nixlore.dev>
 In-Reply-To: <446271@nixpkgs.nixlore.dev>
 References: <446271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446271/commits/0078902b95b785cee5a06f09a23021f525a62097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446271/commits/82f58b8c301eeb3757adeadf156776a1488bc82f
 X-GitHub-Login: JakeStanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds missing `libinput` and `libevdev` dependencies
 ---
- pkgs/by-name/ir/ironbar/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/ir/ironbar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ir/ironbar/package.nix b/pkgs/by-name/ir/ironbar/package.nix
-index 0c577e8e39cc..2cfbdadceb93 100644
+index 2cfbdadceb93..1d13cc0acc98 100644
 --- a/pkgs/by-name/ir/ironbar/package.nix
 +++ b/pkgs/by-name/ir/ironbar/package.nix
-@@ -22,6 +22,8 @@
-   luajit,
-   luajitPackages,
-   libpulseaudio,
-+  libinput,
-+  libevdev,
-   features ? [ ],
-   systemd,
- }:
-@@ -58,7 +60,11 @@ rustPlatform.buildRustPackage rec {
-   ++ lib.optionals (hasFeature "http") [ openssl ]
-   ++ lib.optionals (hasFeature "volume") [ libpulseaudio ]
+@@ -62,8 +62,8 @@ rustPlatform.buildRustPackage rec {
    ++ lib.optionals (hasFeature "cairo") [ luajit ]
--  ++ lib.optionals (hasFeature "tray") [ libdbusmenu-gtk3 ];
-+  ++ lib.optionals (hasFeature "tray") [ libdbusmenu-gtk3 ]
-+  ++ lib.optionals (hasFeature "keyboard") [
-+       libinput
-+       libevdev
-+  ];
+   ++ lib.optionals (hasFeature "tray") [ libdbusmenu-gtk3 ]
+   ++ lib.optionals (hasFeature "keyboard") [
+-       libinput
+-       libevdev
++    libinput
++    libevdev
+   ];
  
    nativeBuildInputs = [
-     pkg-config
