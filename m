@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wdt: 1.27.1612021-unstable-2025-08-20 -> 1.27.1612021-unstable-2025-09-18
-Date: Fri, 26 Sep 2025 20:21:54 +0000
-Message-ID: <446213.r3273833329@nixpkgs.nixlore.dev>
-In-Reply-To: <446213@nixpkgs.nixlore.dev>
-References: <446213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flax: 0.11.2 -> 0.12.0
+Date: Fri, 26 Sep 2025 20:22:07 +0000
+Message-ID: <446276.merged.1758918127@nixpkgs.nixlore.dev>
+In-Reply-To: <446276@nixpkgs.nixlore.dev>
+References: <446276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446213#pullrequestreview-3273833329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446276
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 4f8274abf7133f31bdbe98d28c81a887198087b5.
