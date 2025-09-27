@@ -1,28 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethersync: 0.7.0 -> 0.8.0
-Date: Sat, 27 Sep 2025 11:54:27 +0000
-Message-ID: <446386.c3341570696@nixpkgs.nixlore.dev>
-In-Reply-To: <446386@nixpkgs.nixlore.dev>
-References: <446386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
+Date: Sat, 27 Sep 2025 11:58:44 +0000
+Message-ID: <446307.rc2384101193@nixpkgs.nixlore.dev>
+In-Reply-To: <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev> <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446386#issuecomment-3341570696
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2384101193
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -629,18 +584,18 @@ in
+>            log_media = "stdout";
+>          };
+>          config_paths = {
+> -          config_dir = confDir;
+> -          data_dir = stateDir;
+> +          config_dir = lib.strings.normalizePath confDir;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Is any `lib.strings.normalizePath` needed?
 
-Command: `nixpkgs-review pr 446386`
-Commit: `b7ec5f70eacaa381500c3ca6b4c30ceba9c58366`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ethersync
-- vimPlugins.ethersync
+All of them are constants defined in this file, and seem already normalized (e.g. `lib.strings.normalizePath "/etc/crowdsec/" -> "/etc/crowdsec/"`)
