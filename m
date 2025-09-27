@@ -1,76 +1,78 @@
-From: "ghpzin" <ghpzin@gmail.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fig2dev: fix build with gcc15
-Date: Sat, 27 Sep 2025 19:30:28 +0000
-Message-ID: <446748.patch.957e1d0b5fb8@nixpkgs.nixlore.dev>
-In-Reply-To: <446748@nixpkgs.nixlore.dev>
-References: <446748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314: build with JIT support
+Date: Sat, 27 Sep 2025 19:32:46 +0000
+Message-ID: <446749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446748/commits/957e1d0b5fb8df0554e9e4812b5f262350c7276a
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446749
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add patch from merged upstream commit:
-https://sourceforge.net/p/mcj/fig2dev/ci/ab4eee3cf0d0c1d861d64b9569a5d1497800cae2
-(fetchpatch is from gentoo because of upstream hosting on sourceforge)
+Python 3.14 now builds with JIT support that can be enabled via `PYTHON_JIT=1` environment variable. While supported since 3.13, I kept it disabled to avoid massive rebuilds.
+```
+/nix/store/zjsq011f54lqla4fl3880chz072yv535-python3-3.14.0rc3/bin/python
+Python 3.14.0rc3 (main, Sep 18 2025, 08:45:38) [GCC 14.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import sys; print(sys._jit.is_available(), sys._jit.is_enabled())
+True False
+>>>
+```
+``` 
+PYTHON_JIT=1 /nix/store/zjsq011f54lqla4fl3880chz072yv535-python3-3.14.0rc3/bin/python
+Python 3.14.0rc3 (main, Sep 18 2025, 08:45:38) [GCC 14.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import sys; print(sys._jit.is_available(), sys._jit.is_enabled())
+True True
+>>>
+```
+https://docs.python.org/3.14/whatsnew/3.14.html#binary-releases-for-the-experimental-just-in-time-compiler
 
-Fixes build failure with gcc15:
-```
-transfig.c:140:26: error: too many arguments to function 'str2lang'; expected 0, have 1
-  140 |                 tolang = str2lang(optarg);
-      |                          ^~~~~~~~ ~~~~~~
-transfig.h:63:22: note: declared here
-   63 | extern enum language str2lang();
-      |                      ^~~~~~~~
-transfig.c:171:13: error: too many arguments to function 'parse_arg'; expected 0, have 6
-  171 |         a = parse_arg(tolang, arg_f, arg_s, arg_m, arg_o, argv[optind]);
-      |             ^~~~~~~~~ ~~~~~~
-transfig.c:36:11: note: declared here
-   36 | argument *parse_arg(), *arglist = NULL, *lastarg = NULL;
-      |           ^~~~~~~~~
-transfig.c:259:7: error: too many arguments to function 'strip'; expected 0, have 2
-  259 |   if (strip(arg, ".pic"))
-      |       ^~~~~ ~~~
-transfig.c:37:7: note: declared here
-   37 | char *strip();
-      |       ^~~~~
-transfig.c:261:19: error: too many arguments to function 'mksuff'; expected 0, have 2
-  261 |         a->name = mksuff(arg, "");
-      |                   ^~~~~~ ~~~
-transfig.h:67:24: note: declared here
-   67 | extern char *sysls(), *mksuff();
-      |                        ^~~~~~
-```
+> Downstream source builds and redistributors can use the [--enable-experimental-jit=yes-off](https://docs.python.org/3.14/using/configure.html#cmdoption-enable-experimental-jit) configuration option for similar behavior.
+
+JIT does not currently support free-threaded builds so it's disabled there by default.
+
+LLVM 19 is required as per https://github.com/python/cpython/blob/main/Tools/jit/README.md.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fi/fig2dev/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/fi/fig2dev/package.nix b/pkgs/by-name/fi/fig2dev/package.nix
-index d3ae31a4b04b..8ba60bd67ff9 100644
---- a/pkgs/by-name/fi/fig2dev/package.nix
-+++ b/pkgs/by-name/fi/fig2dev/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   fetchurl,
-   ghostscript,
-   libpng,
-@@ -24,6 +25,14 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./CVE-2025-31162.patch
-     ./CVE-2025-31163.patch
-+
-+    # Fix build with gcc15
-+    # https://sourceforge.net/p/mcj/fig2dev/ci/ab4eee3cf0d0c1d861d64b9569a5d1497800cae2
-+    (fetchpatch {
-+      name = "fig2dev-prototypes.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/fig2dev/files/fig2dev-3.2.9a-prototypes.patch?id=93644497325b6df7a17f8bd05ad0495607aa5c34";
-+      hash = "sha256-F6z0m3Ez9JpgZg+TjVjuIZhAyTMHodB7O/l8lDTOL54=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ makeWrapper ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446749
+base-commit: 135013a6c475770c2065a341a0efe7eaa0cf0256
