@@ -1,38 +1,56 @@
-From: "scraptux" <git@thomasjasny.de>
+From: "scraptux" <scraptux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3Packages.grpcio-tools: 1.75.0 -> 1.75.1
-Date: Sat, 27 Sep 2025 11:17:45 +0000
-Message-ID: <446619.patch.e24e2e500e85@nixpkgs.nixlore.dev>
-In-Reply-To: <446619@nixpkgs.nixlore.dev>
-References: <446619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.sas.sas-lsp: 1.16.0 -> 1.17.0
+Date: Sat, 27 Sep 2025 11:20:47 +0000
+Message-ID: <446620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446619/commits/e24e2e500e85f9d25487e47934c7a298dfca6937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446620
 X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grpcio-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated VSCode SAS extension.
+Changelog: https://marketplace.visualstudio.com/items/SAS.sas-lsp/changelog
 
-diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
-index c8af7dfff691..254f2f94b5ed 100644
---- a/pkgs/development/python-modules/grpcio-tools/default.nix
-+++ b/pkgs/development/python-modules/grpcio-tools/default.nix
-@@ -12,13 +12,13 @@
- # nixpkgs-update: no auto update
- buildPythonPackage rec {
-   pname = "grpcio-tools";
--  version = "1.75.0";
-+  version = "1.75.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "grpcio_tools";
-     inherit version;
--    hash = "sha256-615AJQNNkto8gf1eNGjDPVrnVxsHpyw4W17BdGZYVz8=";
-+    hash = "sha256-u3iWDPPViUHh/scMvazPJVkYvu0Tw0ESppFabY+s69E=";
-   };
- 
-   outputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446620
+base-commit: 17000cf5b66f7c89efbe5c57f4b7b86e1fd74df3
