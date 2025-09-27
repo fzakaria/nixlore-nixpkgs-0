@@ -1,91 +1,38 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.nidaqmx: clean-up
-Date: Sat, 27 Sep 2025 19:23:13 +0000
-Message-ID: <446745.patch.e3e62d997855@nixpkgs.nixlore.dev>
-In-Reply-To: <446745@nixpkgs.nixlore.dev>
-References: <446745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nocasedict: add setuptools-scm
+Date: Sat, 27 Sep 2025 19:23:59 +0000
+Message-ID: <446743.c3341992430@nixpkgs.nixlore.dev>
+In-Reply-To: <446743@nixpkgs.nixlore.dev>
+References: <446743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446745/commits/e3e62d997855b24477a25695519bdcf0ca45db3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446743#issuecomment-3341992430
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nidaqmx/default.nix        | 37 +++++++------------
- 1 file changed, 13 insertions(+), 24 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/nidaqmx/default.nix b/pkgs/development/python-modules/nidaqmx/default.nix
-index 8beeb417972f..864a3b98381e 100644
---- a/pkgs/development/python-modules/nidaqmx/default.nix
-+++ b/pkgs/development/python-modules/nidaqmx/default.nix
-@@ -2,22 +2,21 @@
-   lib,
-   stdenv,
-   buildPythonPackage,
--  fetchFromGitHub,
--  poetry-core,
--  pythonOlder,
--  numpy,
-+  click,
-   deprecation,
-+  distro,
-+  fetchFromGitHub,
-+  grpcio,
-   hightime,
--  tzlocal,
-+  numpy,
-+  poetry-core,
-+  protobuf,
-   python-decouple,
--  click,
--  distro,
-   requests,
--  sphinx,
-   sphinx-rtd-theme,
--  grpcio,
--  protobuf,
-+  sphinx,
-   toml,
-+  tzlocal,
- }:
- 
- buildPythonPackage rec {
-@@ -32,32 +31,22 @@ buildPythonPackage rec {
-     hash = "sha256-uxf+1nmJ+YFS3zGu+0YP4zOdBlSCHPYC8euqZIGwb00=";
-   };
- 
--  disabled = pythonOlder "3.8";
--
-   build-system = [ poetry-core ];
- 
--  prePatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail 'poetry.masonry.api' 'poetry.core.masonry.api'
--
--    substituteInPlace pyproject.toml \
--      --replace-fail '["poetry>=1.2"]' '["poetry-core>=1.0.0"]'
--  '';
--
-   dependencies = [
--    numpy
-+    click
-     deprecation
-     hightime
--    tzlocal
-+    numpy
-     python-decouple
--    click
-     requests
-+    tzlocal
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     distro
-   ];
- 
--  passthru.optional-dependencies = {
-+  optional-dependencies = {
-     docs = [
-       sphinx
-       sphinx-rtd-theme
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446743`
+Commit: `804305fc1f20028839106f249ece8fc3d3894a33`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- nagiosPlugins.check_esxi_hardware
+- python312Packages.pywbem
+- python312Packages.pywbem.dist
+- python313Packages.pywbem
+- python313Packages.pywbem.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nocasedict
+- python312Packages.nocasedict.dist
+- python313Packages.nocasedict
+- python313Packages.nocasedict.dist
