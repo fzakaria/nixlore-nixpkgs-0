@@ -1,17 +1,34 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xo: drop
-Date: Sat, 27 Sep 2025 16:34:12 +0000
-Message-ID: <446688.r3275017968@nixpkgs.nixlore.dev>
-In-Reply-To: <446688@nixpkgs.nixlore.dev>
-References: <446688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mwdblib: 4.5.0 -> 4.6.0
+Date: Sat, 27 Sep 2025 16:34:39 +0000
+Message-ID: <446691.c3341904922@nixpkgs.nixlore.dev>
+In-Reply-To: <446691@nixpkgs.nixlore.dev>
+References: <446691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446688#pullrequestreview-3275017968
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446691#issuecomment-3341904922
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446691`
+Commit: `b222a1432d66a795d09ac3ec9968783bf837d0ad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.karton-mwdb-reporter
+- python312Packages.karton-mwdb-reporter.dist
+- python312Packages.mwdblib
+- python312Packages.mwdblib.dist
+- python313Packages.karton-mwdb-reporter
+- python313Packages.karton-mwdb-reporter.dist
+- python313Packages.mwdblib
+- python313Packages.mwdblib.dist
