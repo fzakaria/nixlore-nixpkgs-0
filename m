@@ -1,39 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nerdfetch: add changelog to meta
-Date: Sat, 27 Sep 2025 05:56:13 +0000
-Message-ID: <446549.patch.c07743948ffb@nixpkgs.nixlore.dev>
-In-Reply-To: <446549@nixpkgs.nixlore.dev>
-References: <446549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timg: 1.6.2 -> 1.6.3
+Date: Sat, 27 Sep 2025 06:12:14 +0000
+Message-ID: <446550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446549/commits/c07743948ffb0edeb94bf4f5b7d35e12b4a0947f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446550
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nerdfetch/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Minor update; release notes https://github.com/hzeller/timg/releases/tag/v1.6.3
 
-diff --git a/pkgs/by-name/ne/nerdfetch/package.nix b/pkgs/by-name/ne/nerdfetch/package.nix
-index ba0ef516850d..1c883297567d 100644
---- a/pkgs/by-name/ne/nerdfetch/package.nix
-+++ b/pkgs/by-name/ne/nerdfetch/package.nix
-@@ -11,7 +11,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ThatOneCalculator";
-     repo = "NerdFetch";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-G1BWggVPxpIKK82pKHD4Jxyis4CY156Jox2/xHRQfrI=";
-   };
- 
-@@ -30,6 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   meta = with lib; {
-     description = "POSIX *nix (Linux, macOS, Android, *BSD, etc) fetch script using Nerdfonts";
-     homepage = "https://github.com/ThatOneCalculator/NerdFetch";
-+    changelog = "https://github.com/ThatOneCalculator/NerdFetch/releases/tag/${finalAttrs.version}";
-     maintainers = with maintainers; [ ByteSudoer ];
-     license = licenses.mit;
-     mainProgram = "nerdfetch";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446550
+base-commit: c4dc1fee16e6c801081cf658748932f1b2874170
