@@ -1,21 +1,15 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "dthelegend" <dthelegend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] browseros: init at 0.25.0
-Date: Sat, 27 Sep 2025 14:02:40 +0000
-Message-ID: <445986.c3341747083@nixpkgs.nixlore.dev>
-In-Reply-To: <445986@nixpkgs.nixlore.dev>
-References: <445986@nixpkgs.nixlore.dev>
+Subject: Re: OpenRGB: RC Version 1.0rc2 fails to build due to new Systemd file installation
+Date: Sat, 27 Sep 2025 14:38:57 +0000
+Message-ID: <446002.c3341828372@nixpkgs.nixlore.dev>
+In-Reply-To: <446002@nixpkgs.nixlore.dev>
+References: <446002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445986#issuecomment-3341747083
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446002#issuecomment-3341828372
+X-GitHub-Login: dthelegend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The browser is a security-critical software that needs to be built from source code and updated with the Chromium version in a timely manner. This package does not meet these conditions
-
-How do we handle proprietary software in that case? I would argue that something like VMware Workstation which literally loads kernel modules is far more security critical but we don't build that from source code?
-
-I can seek out a way to build this because the browser IS actually open source and I believe is essentially a patchset on top of Chromium *but* building it from potentially different source code versions than the developer intended seems like it has the potential to create massive problems.
-
-If the package is actually being rejected - perhaps it would be advisable for me to submit it to somewhere like NUR?
+Thanks for the response, sorry for the disturbance, I should have phrased it more like a "heads-up, OpenRGB has changed how they package and will likely need to be changed in future to support it's next release". OpenRGB has been slow to reach 1.0 (no shade, they are doing great work), so I'm not surprised that a lot has changed since 0.9. Either way, I think adding a pkgs.openrgb_1.0 might be suitable as a stopgap, especially if it hits stable early next year (this is speculation on my part).
