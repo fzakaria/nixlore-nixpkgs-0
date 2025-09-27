@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.ecapture: 1.4.1 -> 1.4.2
-Date: Sat, 27 Sep 2025 14:03:17 +0000
-Message-ID: <446650.patch.2990d29e721e@nixpkgs.nixlore.dev>
-In-Reply-To: <446650@nixpkgs.nixlore.dev>
-References: <446650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.flickrapi: disable failing test
+Date: Sat, 27 Sep 2025 14:03:37 +0000
+Message-ID: <446594.c3341751690@nixpkgs.nixlore.dev>
+In-Reply-To: <446594@nixpkgs.nixlore.dev>
+References: <446594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446650/commits/2990d29e721edbd849df182655ff34d7400e4bff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446594#issuecomment-3341751690
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecapture/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
-index 2ac0efe095f1..e9c2d499ea42 100644
---- a/pkgs/by-name/ec/ecapture/package.nix
-+++ b/pkgs/by-name/ec/ecapture/package.nix
-@@ -24,13 +24,13 @@
- 
- buildGoModule rec {
-   pname = "ecapture";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "gojue";
-     repo = "ecapture";
-     tag = "v${version}";
--    hash = "sha256-vVDr0KKfjFg282FLt23foYWoW5XSFdEgGfXgdiWrfk4=";
-+    hash = "sha256-1FyZMUII+bPQDmNK1eJkfeoTjdhe/jj2qiooWuNFsNg=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446594`
+Commit: `9c05f6bc87416e6b18ccf48dccc4e411546d2e37`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.flickrapi
+- python312Packages.flickrapi.dist
+- python313Packages.flickrapi
+- python313Packages.flickrapi.dist
