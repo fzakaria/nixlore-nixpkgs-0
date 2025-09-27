@@ -1,18 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools: pullImage of nixos/nix 2.28.5 or later fails with "not allowed to refer to other store paths"
-Date: Sat, 27 Sep 2025 06:34:13 +0000
-Message-ID: <445481.c3341308102@nixpkgs.nixlore.dev>
-In-Reply-To: <445481@nixpkgs.nixlore.dev>
-References: <445481@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crowdsec: Use sensible defaults so that the module does not fail when simply enabling it
+Date: Sat, 27 Sep 2025 07:17:27 +0000
+Message-ID: <445342.c3341334487@nixpkgs.nixlore.dev>
+In-Reply-To: <445342@nixpkgs.nixlore.dev>
+References: <445342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445481#issuecomment-3341308102
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445342#issuecomment-3341334487
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is more of a fundamental nix docker image problem, since it itself is built using nixpkgs 25.05. Store paths inevitably sneak it and some of those happen to be in the build closure of the FOD leading to this error. Prior versions <= 2.28.4
-were built with a pre-branch off nixpkgs 24.11. Off the top of my head I can't think of a good solution.
-
-cc @NixOS/nix-team
+I am also on the side of following what other modules do and keep state in `/var/lib`. Apart from not "suprising" users by doing things differently from other modules, this simplifies life for those who want to do backups or use the [impermanence module](https://github.com/nix-community/impermanence) (like I am), allowing to simply persist/backup `/var/lib` instead of adding specific rules for each service or adding rhe entirity of `/etc` which is composed mostly of generated files, which have no utility of being persisted.
