@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fig2dev: fix build with gcc15
-Date: Sat, 27 Sep 2025 20:14:46 +0000
-Message-ID: <446748.c3342019261@nixpkgs.nixlore.dev>
-In-Reply-To: <446748@nixpkgs.nixlore.dev>
-References: <446748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciijump: init at 1.0.2_beta-12
+Date: Sat, 27 Sep 2025 20:17:30 +0000
+Message-ID: <446693.c3342020729@nixpkgs.nixlore.dev>
+In-Reply-To: <446693@nixpkgs.nixlore.dev>
+References: <446693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446748#issuecomment-3342019261
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446693#issuecomment-3342020729
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,96 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 446748`
-Commit: [`957e1d0b5fb8df0554e9e4812b5f262350c7276a`](https://github.com/NixOS/nixpkgs/commit/957e1d0b5fb8df0554e9e4812b5f262350c7276a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/957e1d0b5fb8df0554e9e4812b5f262350c7276a..pull/446748/head))
-Merge: [`2b89705e23e842bde102c55a1dd10884c32e749e`](https://github.com/NixOS/nixpkgs/commit/2b89705e23e842bde102c55a1dd10884c32e749e)
+Command: `nixpkgs-review pr 446693`
+Commit: [`7b0cc0b3e1024ede301ac1f794cbba95d7de6452`](https://github.com/NixOS/nixpkgs/commit/7b0cc0b3e1024ede301ac1f794cbba95d7de6452) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b0cc0b3e1024ede301ac1f794cbba95d7de6452..pull/446693/head))
+Merge: [`2ed20a2b73c8cd6e0407de5b91fd48fdafcd3c42`](https://github.com/NixOS/nixpkgs/commit/2ed20a2b73c8cd6e0407de5b91fd48fdafcd3c42)
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18064253048
+Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/18064346767
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 19 packages built:
+  :white_check_mark: 1 package built:
 
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- chemtool
-- clevis
-- clevis.man
-- cyrus-imapd
-- dblatexFull
-- disorderfs
-- fig2dev
-- fped
-- rep (kakounePlugins.rep)
-- luksmeta
-- skribilo
-- tang
-- tang.man
-- x11basic
-- xfig
+- asciijump
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 19 packages built:
+  :white_check_mark: 1 package built:
 
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- chemtool
-- clevis
-- clevis.man
-- cyrus-imapd
-- dblatexFull
-- disorderfs
-- fig2dev
-- fped
-- rep (kakounePlugins.rep)
-- luksmeta
-- skribilo
-- tang
-- tang.man
-- x11basic
-- xfig
+- asciijump
 
 ---
-### `x86_64-darwin` (sandbox = true)
+### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 5 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- rep (kakounePlugins.rep)
-
-  :white_check_mark: 4 packages built:
-
-- dblatexFull
-- fig2dev
-- skribilo
-- xfig
+- asciijump
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 5 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- rep (kakounePlugins.rep)
-
-  :white_check_mark: 4 packages built:
-
-- dblatexFull
-- fig2dev
-- skribilo
-- xfig
-
-Not a regression, asciidoc-full and rep are broken on master as well.
+- asciijump
