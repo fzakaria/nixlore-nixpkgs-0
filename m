@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.nocasedict: add setuptools-scm
-Date: Sat, 27 Sep 2025 19:23:59 +0000
-Message-ID: <446743.c3341992430@nixpkgs.nixlore.dev>
-In-Reply-To: <446743@nixpkgs.nixlore.dev>
-References: <446743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.cantools: 40.5.0 -> 40.7.0
+Date: Sat, 27 Sep 2025 19:24:35 +0000
+Message-ID: <446734.c3341992706@nixpkgs.nixlore.dev>
+In-Reply-To: <446734@nixpkgs.nixlore.dev>
+References: <446734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446743#issuecomment-3341992430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446734#issuecomment-3341992706
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 446743`
-Commit: `804305fc1f20028839106f249ece8fc3d3894a33`
+Command: `nixpkgs-review pr 446734`
+Commit: `2196c2f94102df16c4534525d535f73c39f0b15c`
 
 ---
 ### `x86_64-linux`
 
-  :x: 5 packages failed to build:
-
-- nagiosPlugins.check_esxi_hardware
-- python312Packages.pywbem
-- python312Packages.pywbem.dist
-- python313Packages.pywbem
-- python313Packages.pywbem.dist
-
   :white_check_mark: 4 packages built:
 
-- python312Packages.nocasedict
-- python312Packages.nocasedict.dist
-- python313Packages.nocasedict
-- python313Packages.nocasedict.dist
+- python312Packages.cantools
+- python312Packages.cantools.dist
+- python313Packages.cantools
+- python313Packages.cantools.dist
