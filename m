@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmdstan: 2.36.0 -> 2.37.0
-Date: Fri, 26 Sep 2025 21:24:25 +0000
-Message-ID: <439670.c3340561988@nixpkgs.nixlore.dev>
-In-Reply-To: <439670@nixpkgs.nixlore.dev>
-References: <439670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] treewide: remove stringy licenses
+Date: Sat, 27 Sep 2025 13:08:24 +0000
+Message-ID: <439982.rc2384161628@nixpkgs.nixlore.dev>
+In-Reply-To: <439982.rc2321289773@nixpkgs.nixlore.dev>
+References: <439982@nixpkgs.nixlore.dev> <439982.rc2321289773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439670#issuecomment-3340561988
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439982#discussion_r2384161628
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/stan-dev/cmdstanpy/issues/811 is a bit stale, so there's still no new cmdstanpy release. If the situation persists, I'll probably propose a bump to the unstable one ~after branch-off~ (update: bumped anyway to fix build with Clang, see https://hydra.nixos.org/job/nixpkgs/trunk/cmdstan.aarch64-darwin)...
+> diff --git a/pkgs/by-name/na/nafees/package.nix b/pkgs/by-name/na/nafees/package.nix
+> @@ -61,7 +61,7 @@ stdenv.mkDerivation {
+>      # Used to be GPLv2.  The license distributed with the fonts looks
+>      # more like a modified BSD, but still contains the GPLv2 embedded
+>      # font exception, and some not-for-resale language.
+> -    license = "unknown";
+> +    license = lib.licenses.nafees;
+
+What about baekmuk?
