@@ -1,15 +1,28 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "waynevanson" <waynevanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffutils: fix tests on pkgsMusl.pkgsLLVM
-Date: Sat, 27 Sep 2025 10:26:17 +0000
-Message-ID: <446393.c3341484952@nixpkgs.nixlore.dev>
-In-Reply-To: <446393@nixpkgs.nixlore.dev>
-References: <446393@nixpkgs.nixlore.dev>
+Subject: Re: bitwig-studio: wrapped package not respecting overrides
+Date: Sat, 27 Sep 2025 10:34:00 +0000
+Message-ID: <446226.c3341488720@nixpkgs.nixlore.dev>
+In-Reply-To: <446226@nixpkgs.nixlore.dev>
+References: <446226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446393#issuecomment-3341484952
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446226#issuecomment-3341488720
+X-GitHub-Login: waynevanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais I've been building pkgsMusl.pkgsLLVM.diffutils too, maybe this only fixes that cache, I'm on the move atm but if I get a spare moment I can look more closely
+> The correct syntax is
+> 
+> pkgs.bitwig-studio.override {
+>   bitwig-studio-unwrapped = pkgs.bitwig-studio-unwrapped.overrideAttrs {
+>     src = ...;
+>     version = ...;
+>   };
+> }
+> 
+> `.override` is for function args passed to `callPackage`, `.overrideAttrs` is for args passed to `mkDerivation`.
+
+Wow, I did not know that. Thank you and thank goodness this exists!
+
+I think this is an acceptable way to use this. I'll close.
