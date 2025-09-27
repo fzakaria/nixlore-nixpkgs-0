@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windmill: 1.542.1 -> 1.549.1
-Date: Sat, 27 Sep 2025 08:47:41 +0000
-Message-ID: <446523.c3341413364@nixpkgs.nixlore.dev>
-In-Reply-To: <446523@nixpkgs.nixlore.dev>
-References: <446523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: fix taskbar icon on KDE Plasma
+Date: Sat, 27 Sep 2025 09:01:58 +0000
+Message-ID: <446520.r3274750729@nixpkgs.nixlore.dev>
+In-Reply-To: <446520@nixpkgs.nixlore.dev>
+References: <446520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446523#issuecomment-3341413364
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446520#pullrequestreview-3274750729
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Bert-Proesmans hey you did some nice work on fixing and updating windmill, just tagging you here in case you see anything with this update.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
