@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.2.1 -> 0.2.2
-Date: Sat, 27 Sep 2025 06:53:57 +0000
-Message-ID: <446434.merged.1758956037@nixpkgs.nixlore.dev>
-In-Reply-To: <446434@nixpkgs.nixlore.dev>
-References: <446434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.6.5 -> 0.7.0
+Date: Sat, 27 Sep 2025 06:56:44 +0000
+Message-ID: <446480.c3341322421@nixpkgs.nixlore.dev>
+In-Reply-To: <446480@nixpkgs.nixlore.dev>
+References: <446480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446434
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446480#issuecomment-3341322421
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5466ae8798bdf96a8eb9fd106dfa4e9bb3f12b4c.
+Basic functions seem to work, i still have ci pipelines running for builds for darwin.
