@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 2.199.0 -> 2.202.0
-Date: Sat, 27 Sep 2025 14:46:30 +0000
-Message-ID: <446652.merged.1758984390@nixpkgs.nixlore.dev>
-In-Reply-To: <446652@nixpkgs.nixlore.dev>
-References: <446652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] maintainers: rename romner-set to azey7f
+Date: Sat, 27 Sep 2025 14:46:41 +0000
+Message-ID: <446661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446652
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4de9e695153d64b209bb55226731fea516ae0c8.
+Bot-based backport to `release-25.05`, triggered by a label in #444507.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446661
+base-commit: 682aaef638791a25f65c5979022bb49bc7fb67b6
