@@ -1,29 +1,28 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sat, 27 Sep 2025 11:42:35 +0000
-Message-ID: <446307.rc2384095660@nixpkgs.nixlore.dev>
-In-Reply-To: <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev> <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethersync: 0.7.0 -> 0.8.0
+Date: Sat, 27 Sep 2025 11:54:27 +0000
+Message-ID: <446386.c3341570696@nixpkgs.nixlore.dev>
+In-Reply-To: <446386@nixpkgs.nixlore.dev>
+References: <446386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2384095660
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446386#issuecomment-3341570696
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -63,9 +63,99 @@ in
->        defaultText = lib.literalExpression "config.networking.hostName";
->      };
->  
-> -    localConfig = lib.mkOption {
-> +    hub = lib.mkOption {
+## `nixpkgs-review` result
 
-It was already like this before, but does making this a submodule bring anything compared to making it an attribute set?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`hub = lib.mkOption { type = submodule { collections = ... } ... }`
-vs
-`hub = { collections = ... }`
+Command: `nixpkgs-review pr 446386`
+Commit: `b7ec5f70eacaa381500c3ca6b4c30ceba9c58366`
 
-Same for most if not all usage of submodule in this file
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ethersync
+- vimPlugins.ethersync
