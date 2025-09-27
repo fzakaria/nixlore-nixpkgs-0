@@ -1,16 +1,15 @@
-From: "smol-cat" <smol-cat@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dotnetCorePackages.dotnet_10.vmr
-Date: Sat, 27 Sep 2025 10:45:28 +0000
-Message-ID: <431811.c3341495023@nixpkgs.nixlore.dev>
-In-Reply-To: <431811@nixpkgs.nixlore.dev>
-References: <431811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
+Date: Sat, 27 Sep 2025 17:40:16 +0000
+Message-ID: <431612.c3341941083@nixpkgs.nixlore.dev>
+In-Reply-To: <431612@nixpkgs.nixlore.dev>
+References: <431612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431811#issuecomment-3341495023
-X-GitHub-Login: smol-cat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#issuecomment-3341941083
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding core dump, I just do not seem to be able to generate one.  All attempts to build the dotnet, it just logs that:
-`Process 172669 (dotnet) of user 30001 terminated abnormally without generating a coredump.`
+superseded by https://github.com/NixOS/nixpkgs/pull/446322 (minus the musl patch which i should go upstream...)
