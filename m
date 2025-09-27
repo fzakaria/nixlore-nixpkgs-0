@@ -1,21 +1,25 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "alexphanna" <alexphanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moltenvk: 1.3.0 -> 1.4.0
-Date: Sat, 27 Sep 2025 19:35:25 +0000
-Message-ID: <437755.c3341997781@nixpkgs.nixlore.dev>
-In-Reply-To: <437755@nixpkgs.nixlore.dev>
-References: <437755@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: stremio
+Date: Sat, 27 Sep 2025 22:27:25 +0000
+Message-ID: <437992.c3342084587@nixpkgs.nixlore.dev>
+In-Reply-To: <437992@nixpkgs.nixlore.dev>
+References: <437992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437755#issuecomment-3341997781
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437992#issuecomment-3342084587
+X-GitHub-Login: alexphanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If one doesn’t release soon, the next release might not be for a bit.
+> I have a wip but working [package here](https://codeberg.org/nuko/walkure/src/commit/36af1fbf5f08e2c20e1c63f51a692daad82ce154/nix/packages/stremio-linux-shell.nix) in my personal config, if that's of use to anybody.
 
-https://github.com/KhronosGroup/MoltenVK/issues/1664#issuecomment-3341912460
+I tried to use your package, it seemingly builds fine, but when I launch stremio I get the following error:
 
-> BTW...Mesa KosmicKrisp now fully passes Vulkan 1.3 CTS, and is expected to be released as part of the Vulkan SDK in December. MoltenVK will also continue to be distributed as part of the Vulkan SDK.
+```
+[0927/182611.971487:ERROR:libcef_dll2.cc(68)] Request for unsupported CEF API version 13700
+[0927/182611.971560:FATAL:command_line_cpptoc.cc(421)] CefCommandLine_0_CppToC called with invalid version -1
+zsh: trace trap (core dumped)  stremio
+```
 
-The plan for nixpkgs is to make KosmicKrisp the default with a mechanism in nix-darwin to switch your implementation (à la Linux and GPU drivers). Only packages that strictly require MoltenVK (such as Wine) will continue using it by default (until they’re fixed).
+Any ideas? Thanks
