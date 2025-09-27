@@ -1,34 +1,90 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librevna: init at 1.6.5
-Date: Sat, 27 Sep 2025 17:10:50 +0000
-Message-ID: <446590.rc2384250059@nixpkgs.nixlore.dev>
-In-Reply-To: <446590.patch.fae658c82c74@nixpkgs.nixlore.dev>
-References: <446590@nixpkgs.nixlore.dev> <446590.patch.fae658c82c74@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 17:13:54 +0000
+Message-ID: <446590.c3341926272@nixpkgs.nixlore.dev>
+In-Reply-To: <446590@nixpkgs.nixlore.dev>
+References: <446590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446590#discussion_r2384250059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446590#issuecomment-3341926272
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librevna/package.nix b/pkgs/by-name/li/librevna/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    owner = "jankae";
-> +    repo = "LibreVNA";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-3iQO4iUhRJWFqqrMMKXslPm8wtl+WaEa9HTrv5bKHJ4=";
-> +  };
-> +
-> +  sourceRoot = "${finalAttrs.src.name}/Software/PC_Application/LibreVNA-GUI";
-> +
+Darwin support:
+```diff
+diff --git i/pkgs/by-name/li/librevna/package.nix w/pkgs/by-name/li/librevna/package.nix
+index e6d607e36da7..1e830b003118 100644
+--- i/pkgs/by-name/li/librevna/package.nix
++++ w/pkgs/by-name/li/librevna/package.nix
+@@ -2,6 +2,8 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  apple-sdk_14,
++  pkg-config,
+   qt6,
+   libusb1,
+   udev,
+@@ -21,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+   sourceRoot = "${finalAttrs.src.name}/Software/PC_Application/LibreVNA-GUI";
 
-```suggestion
+   nativeBuildInputs = [
++    pkg-config
+     qt6.qmake
+     qt6.wrapQtAppsHook
+   ];
+@@ -28,17 +31,32 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     qt6.qtbase
+     libusb1
+-    udev
+-  ];
++  ]
++  ++ lib.optional stdenv.hostPlatform.isLinux udev
++  ++ lib.optional stdenv.hostPlatform.isDarwin apple-sdk_14;
 
-  postPatch = ''
-    substituteInPlace resources/librevna.desktop \
-      --replace-warn Exec=/opt/LibreVNA-GUI Exec=$out/bin/LibreVNA-GUI
-  '';
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 LibreVNA-GUI -t $out/bin
+-    install -Dm644 ../51-vna.rules -t $out/etc/udev/rules.d
+-    install -Dm644 resources/librevna.desktop -t $out/share/applications
+-    install -Dm644 resources/librevna.png -t $out/share/pixmaps
+-    runHook postInstall
+-  '';
++  installPhase =
++    if stdenv.hostPlatform.isDarwin then
++      ''
++        runHook preInstall
++
++        mkdir -p $out/{Applications,bin}
++        mv LibreVNA-GUI.app $out/Applications
++        ln -s $out/Applications/LibreVNA-GUI.app/Contents/MacOS/LibreVNA-GUI $out/bin/LibreVNA-GUI
++
++        runHook postInstall
++      ''
++    else
++      ''
++        runHook preInstall
++
++        install -Dm755 LibreVNA-GUI -t $out/bin
++        install -Dm644 ../51-vna.rules -t $out/etc/udev/rules.d
++        install -Dm644 resources/librevna.desktop -t $out/share/applications
++        install -Dm644 resources/librevna.png -t $out/share/pixmaps
++
++        runHook postInstall
++      '';
 
+   meta = {
+     changelog = "https://github.com/jankae/LibreVNA/releases/tag/v${finalAttrs.version}";
+@@ -46,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "100kHz to 6GHz 2 port USB based VNA";
+     mainProgram = "LibreVNA-GUI";
+     license = lib.licenses.gpl3;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+
+     maintainers = with lib.maintainers; [
+       dunxen
 ```
