@@ -1,36 +1,34 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.linearmodels: relax setuptools-scm
-Date: Sat, 27 Sep 2025 15:25:51 +0000
-Message-ID: <446677.patch.231c50bfc2ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.linearmodels: disable long-running tests
+Date: Sat, 27 Sep 2025 15:25:52 +0000
+Message-ID: <446677.patch.aa07ce7c5e20@nixpkgs.nixlore.dev>
 In-Reply-To: <446677@nixpkgs.nixlore.dev>
 References: <446677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446677/commits/231c50bfc2acf09926a9923bc3868ae619ca74a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446677/commits/aa07ce7c5e20c9653a292ed251d848a98e74e491
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/linearmodels/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/linearmodels/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/linearmodels/default.nix b/pkgs/development/python-modules/linearmodels/default.nix
-index c8f3b819959d..70c9c6b611ad 100644
+index 70c9c6b611ad..8210ae5d0a5f 100644
 --- a/pkgs/development/python-modules/linearmodels/default.nix
 +++ b/pkgs/development/python-modules/linearmodels/default.nix
-@@ -27,6 +27,13 @@ buildPythonPackage rec {
-     hash = "sha256-oWVBsFSKnv/8AHYP5sxO6+u5+hsOw/uQlOetse5ue88=";
-   };
+@@ -56,6 +56,11 @@ buildPythonPackage rec {
  
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace-fail "setuptools_scm[toml]>=8.0.0,<9.0.0" "setuptools_scm[toml]"
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools_scm[toml]>=8,<9" "setuptools_scm[toml]"
-+  '';
+   pythonImportsCheck = [ "linearmodels" ];
+ 
++  disabledTestPaths = [
++    # Skip long-running tests
++    "linearmodels/tests/panel/test_panel_ols.py"
++  ];
 +
-   build-system = [
-     setuptools
-     setuptools-scm
+   meta = {
+     description = "Models for panel data, system regression, instrumental variables and asset pricing";
+     homepage = "https://bashtage.github.io/linearmodels/";
