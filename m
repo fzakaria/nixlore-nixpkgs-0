@@ -1,34 +1,17 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubase: init at 0-unstable-2024-03-07
-Date: Sat, 27 Sep 2025 09:05:42 +0000
-Message-ID: <445994.c3341430476@nixpkgs.nixlore.dev>
-In-Reply-To: <445994@nixpkgs.nixlore.dev>
-References: <445994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] zed-editor: 0.204.5 -> 0.207.4
+Date: Sat, 27 Sep 2025 09:22:10 +0000
+Message-ID: <445924.c3341440279@nixpkgs.nixlore.dev>
+In-Reply-To: <445924@nixpkgs.nixlore.dev>
+References: <445924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445994#issuecomment-3341430476
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445924#issuecomment-3341440279
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @niklaskorz could you test if you can in any way reproduce this failure on your system or CI. And if yes, please edit `fetch-cargo-vendor-util.py` to log the results of the `glob` function. (If you only build `zed-editor.cargoDeps` you will only have to rebuild a few packages e.g cargo itself, so it wont take ages to debug)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445994`
-Commit: `81dde829f6035d6eeae6268b9ac1797352d6a33d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ubase
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ubase
+I'll try to find some time this weekend, but yes, I can reproduce it reliably on any x86_64-linux machine.
