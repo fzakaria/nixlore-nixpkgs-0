@@ -1,27 +1,27 @@
-From: "moinakb001" <moinakb001@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-tools: add python tools like clang-format-diff to clang-tools
-Date: Sat, 27 Sep 2025 11:53:34 +0000
-Message-ID: <444818.rc2384099519@nixpkgs.nixlore.dev>
-In-Reply-To: <444818.rc2383995835@nixpkgs.nixlore.dev>
-References: <444818@nixpkgs.nixlore.dev> <444818.rc2383995835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: new workflow for kernel changes
+Date: Sat, 27 Sep 2025 13:18:49 +0000
+Message-ID: <444973.rc2384164355@nixpkgs.nixlore.dev>
+In-Reply-To: <444973.rc2366286942@nixpkgs.nixlore.dev>
+References: <444973@nixpkgs.nixlore.dev> <444973.rc2366286942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444818#discussion_r2384099519
-X-GitHub-Login: moinakb001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444973#discussion_r2384164355
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/default.nix b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
-> @@ -5,24 +5,36 @@
+> diff --git a/doc/packages/linux.section.md b/doc/packages/linux.section.md
+> @@ -105,3 +105,57 @@ $ make -C $dev/lib/modules/*/build M=$(pwd)/drivers/net/ethernet/mellanox module
 > [...]
->    installPhase = ''
->      runHook preInstall
->  
->      mkdir -p $out/bin
->  
-> +    for script in $pyscripts/share/clang/*; do
-> +      if [[ -x "$script" ]]; then
-> +        cp $script $out/bin/$(basename "$script")
+> +
+> +```ShellSession
+> +$ ./pkgs/os-specific/linux/kernel/update.sh
+> +```
+> +
+> +The change gets submitted like this:
+> +
+> +* Confirm the kernels by either booting them directly on hardware or at least smoke-testing with `nixosTests.kernel-generic`.
 
-What do you mean "default install location"? There's a python output that is generated in the clang-unwrapped derivation, and that's where all these scripts are stored. Copies are not made, aside from the one in $out/bin as above. Are you suggesting to do the wrapPythonScripts directly in clang-unwrapped.python?
+I'd not mention it — there's no reason to make contributors do it if I'm going to merge it anyway.
