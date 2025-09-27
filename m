@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide(java-users): clean callPackage overrides, by-name some
-Date: Sat, 27 Sep 2025 10:05:30 +0000
-Message-ID: <443954.c3341468657@nixpkgs.nixlore.dev>
-In-Reply-To: <443954@nixpkgs.nixlore.dev>
-References: <443954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove bower
+Date: Sat, 27 Sep 2025 12:22:38 +0000
+Message-ID: <443594.r3274880325@nixpkgs.nixlore.dev>
+In-Reply-To: <443594@nixpkgs.nixlore.dev>
+References: <443594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443954#issuecomment-3341468657
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443594#pullrequestreview-3274880325
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-443954-to-release-25.05 origin/release-25.05
-cd .worktree/backport-443954-to-release-25.05
-git switch --create backport-443954-to-release-25.05
-git cherry-pick -x a4dd7db0dc40f13289806c91c67a8bdd6f38ce96
-```
+looks good now
+
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
