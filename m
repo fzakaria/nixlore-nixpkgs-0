@@ -1,13 +1,13 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrcpy: 3.3.2 -> 3.3.3
-Date: Sat, 27 Sep 2025 21:45:30 +0000
-Message-ID: <446744.c3342066771@nixpkgs.nixlore.dev>
-In-Reply-To: <446744@nixpkgs.nixlore.dev>
-References: <446744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.customisation: add `getFinalPassthruWith` for unified missing `finalAttrs.passthru.<attr>` handling
+Date: Sat, 27 Sep 2025 21:46:14 +0000
+Message-ID: <446760.c3342067058@nixpkgs.nixlore.dev>
+In-Reply-To: <446760@nixpkgs.nixlore.dev>
+References: <446760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446744#issuecomment-3342066771
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446760#issuecomment-3342067058
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 446744`
-Commit: `1059d705f2bbc6af162f9da74f593d339b198003`
+Command: `nixpkgs-review pr 446760`
+Commit: `d2d22c30d551018376fc9fff0479694416eb104b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- qtscrcpy
-- scrcpy
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
----
-### `aarch64-linux`
+  :white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
-
-- qtscrcpy
-- scrcpy
+- nixpkgs-manual
