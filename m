@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aws-c-common: remove setup-hook
-Date: Sat, 27 Sep 2025 21:08:00 +0000
-Message-ID: <445856.closed.1759007280@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 21:08:01 +0000
+Message-ID: <445856.reopened.1759007281@nixpkgs.nixlore.dev>
 In-Reply-To: <445856@nixpkgs.nixlore.dev>
 References: <445856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
