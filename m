@@ -1,25 +1,19 @@
-From: "alexphanna" <alexphanna@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stremio
-Date: Sat, 27 Sep 2025 22:27:25 +0000
-Message-ID: <437992.c3342084587@nixpkgs.nixlore.dev>
-In-Reply-To: <437992@nixpkgs.nixlore.dev>
-References: <437992@nixpkgs.nixlore.dev>
+Subject: Re: aider-chat: ImportError: cannot import name '_imaging' from 'PIL'
+Date: Sat, 27 Sep 2025 22:31:57 +0000
+Message-ID: <437839.c3342086432@nixpkgs.nixlore.dev>
+In-Reply-To: <437839@nixpkgs.nixlore.dev>
+References: <437839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437992#issuecomment-3342084587
-X-GitHub-Login: alexphanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437839#issuecomment-3342086432
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have a wip but working [package here](https://codeberg.org/nuko/walkure/src/commit/36af1fbf5f08e2c20e1c63f51a692daad82ce154/nix/packages/stremio-linux-shell.nix) in my personal config, if that's of use to anybody.
+If its just tests and linters couldnt we have people override the deps of the aider they use to add the other dependencies they usually use to be part of the aider they build.
 
-I tried to use your package, it seemingly builds fine, but when I launch stremio I get the following error:
+So say i want aider to run ruff, and ty on a project then i add those deps to my local aider so that its always able to use those tools.
 
-```
-[0927/182611.971487:ERROR:libcef_dll2.cc(68)] Request for unsupported CEF API version 13700
-[0927/182611.971560:FATAL:command_line_cpptoc.cc(421)] CefCommandLine_0_CppToC called with invalid version -1
-zsh: trace trap (core dumped)  stremio
-```
-
-Any ideas? Thanks
+Am i missing something that wouldnt be possible this way ?
