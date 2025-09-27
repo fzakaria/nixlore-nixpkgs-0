@@ -1,59 +1,34 @@
-From: "winston" <hey@winston.sh>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] muon: add `versionCheckHook` to actually run the binaries
-Date: Sat, 27 Sep 2025 13:06:25 +0000
-Message-ID: <446638.patch.3054905af5e4@nixpkgs.nixlore.dev>
-In-Reply-To: <446638@nixpkgs.nixlore.dev>
-References: <446638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash2048: init at 1.0
+Date: Sat, 27 Sep 2025 13:09:17 +0000
+Message-ID: <446635.c3341700691@nixpkgs.nixlore.dev>
+In-Reply-To: <446635@nixpkgs.nixlore.dev>
+References: <446635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446638/commits/3054905af5e47f61e1febce62e6910d0080c23dd
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446635#issuecomment-3341700691
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/muon/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/muon/package.nix b/pkgs/by-name/mu/muon/package.nix
-index ec6fcf72db78..6bcc58704f63 100644
---- a/pkgs/by-name/mu/muon/package.nix
-+++ b/pkgs/by-name/mu/muon/package.nix
-@@ -24,6 +24,7 @@
-   pkg-config,
-   python3,
-   writableTmpDirAsHomeHook,
-+  versionCheckHook,
-   # tests.mpd
-   meson,
-   mpd,
-@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     pkgconf
-+    versionCheckHook
-   ]
-   ++ lib.optionals (!embedSamurai) [ samurai ]
-   ++ lib.optionals buildDocs [
-@@ -159,6 +161,9 @@ stdenv.mkDerivation (finalAttrs: {
-     nasm
-   ];
- 
-+  versionCheckProgramArg = [ "version" ];
-+  doInstallCheck = true;
-+
-   checkPhase = ''
-     runHook preCheck
- 
-@@ -221,7 +226,9 @@ stdenv.mkDerivation (finalAttrs: {
-       mesonToMuon = inputs: (lib.subtractLists [ meson ninja ] inputs) ++ [ muonStandalone ];
-     in
-     mpd.overrideAttrs (prevAttrs: {
--      nativeBuildInputs = mesonToMuon prevAttrs.nativeBuildInputs;
-+      nativeBuildInputs = mesonToMuon (prevAttrs.nativeBuildInputs ++ [ versionCheckHook ]);
-+
-+      doInstallCheck = true;
- 
-       # muon needs the meson attrs
-       muonAutoFeatures = prevAttrs.mesonAutoFeatures;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446635`
+Commit: `c8431af6a8799ec02623d3d47f569869e66db44a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bash2048
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bash2048
