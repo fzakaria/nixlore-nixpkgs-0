@@ -1,15 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-ef: 9.0.8 -> 9.0.9
-Date: Sat, 27 Sep 2025 22:16:09 +0000
-Message-ID: <443521.merged.1759011369@nixpkgs.nixlore.dev>
-In-Reply-To: <443521@nixpkgs.nixlore.dev>
-References: <443521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pylamarzocco: 2.1.0 -> 2.1.1
+Date: Sat, 27 Sep 2025 23:50:23 +0000
+Message-ID: <443486.c3342120749@nixpkgs.nixlore.dev>
+In-Reply-To: <443486@nixpkgs.nixlore.dev>
+References: <443486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443521
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443486#issuecomment-3342120749
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c96e8fcafb82326426ea66704425c039d2b52408.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443486`
+Commit: `4a56804f90a07b58187be6d399c5b14efd100baf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.lamarzocco
+- python312Packages.pylamarzocco
+- python312Packages.pylamarzocco.dist
+- python313Packages.pylamarzocco
+- python313Packages.pylamarzocco.dist
