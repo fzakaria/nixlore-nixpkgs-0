@@ -1,15 +1,15 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsidp: init at 0.0.4, nixos/tsidp: init module
-Date: Sat, 27 Sep 2025 20:57:35 +0000
-Message-ID: <446033.c3342042318@nixpkgs.nixlore.dev>
-In-Reply-To: <446033@nixpkgs.nixlore.dev>
-References: <446033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k2pdfopt: drop
+Date: Sat, 27 Sep 2025 21:00:43 +0000
+Message-ID: <445826.merged.1759006843@nixpkgs.nixlore.dev>
+In-Reply-To: <445826@nixpkgs.nixlore.dev>
+References: <445826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446033#issuecomment-3342042318
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445826
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-True, done.
+Merged into master as 60160646412c5bff1cda25d8850258f10d01716e.
