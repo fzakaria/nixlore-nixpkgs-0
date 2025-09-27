@@ -1,27 +1,48 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librevna: init at 1.6.5
-Date: Sat, 27 Sep 2025 13:22:02 +0000
-Message-ID: <446590.rc2384165404@nixpkgs.nixlore.dev>
-In-Reply-To: <446590.patch.fae658c82c74@nixpkgs.nixlore.dev>
-References: <446590@nixpkgs.nixlore.dev> <446590.patch.fae658c82c74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.692 -> 0.693
+Date: Sat, 27 Sep 2025 13:27:25 +0000
+Message-ID: <446614.c3341712211@nixpkgs.nixlore.dev>
+In-Reply-To: <446614@nixpkgs.nixlore.dev>
+References: <446614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446590#discussion_r2384165404
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446614#issuecomment-3341712211
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librevna/package.nix b/pkgs/by-name/li/librevna/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  buildInputs = [
-> +    qt6.qtbase
-> +    libusb1
-> +    git
-> +    udev
-> +  ];
-> +
-> +  preConfigure = ''
+## `nixpkgs-review` result
 
-Is it really needed? Looks like build is fine even without these exports.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446614`
+Commit: `3935e68f27381a4dff35ad450187352e9e7cb1ca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau
