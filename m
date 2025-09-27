@@ -1,50 +1,57 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cryptography: remove SuperSandro2000 as maintainer
-Date: Sat, 27 Sep 2025 02:33:17 +0000
-Message-ID: <446515.patch.0c6b081e66c1@nixpkgs.nixlore.dev>
-In-Reply-To: <446515@nixpkgs.nixlore.dev>
-References: <446515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seqtk: 1.4 -> 1.5
+Date: Sat, 27 Sep 2025 02:33:29 +0000
+Message-ID: <446516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446515/commits/0c6b081e66c17c90b65369c099073f47b22a4714
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446516
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per their request: https://github.com/NixOS/nixpkgs/pull/446515#discussion_r2385813367
----
- pkgs/development/python-modules/cryptography/default.nix | 5 +----
- pkgs/development/python-modules/cryptography/vectors.nix | 5 +----
- 2 files changed, 2 insertions(+), 8 deletions(-)
+Diff: https://github.com/lh3/seqtk/compare/v1.4...v1.5
+https://github.com/lh3/seqtk/releases/tag/v1.5
+https://github.com/lh3/seqtk/blob/v1.5/NEWS.md#release-15-r133-1-june-2025
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index ff97aec223ad..11f6406d4238 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -98,9 +98,6 @@ buildPythonPackage rec {
-       bsd3
-       psfl
-     ];
--    maintainers = with maintainers; [
--      SuperSandro2000
--      mdaniels5757
--    ];
-+    maintainers = with maintainers; [ mdaniels5757 ];
-   };
- }
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index 9b962a886784..0a9a1a5d5894 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -33,9 +33,6 @@ buildPythonPackage rec {
-       asl20
-       bsd3
-     ];
--    maintainers = with maintainers; [
--      SuperSandro2000
--      mdaniels5757
--    ];
-+    maintainers = with maintainers; [ mdaniels5757 ];
-   };
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446516
+base-commit: ddf2cf3772f9ecd972da78e733aa7426cd3ef2c5
