@@ -1,15 +1,15 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia: System no longer boots after update, missing kernel modules
-Date: Sat, 27 Sep 2025 02:12:44 +0000
-Message-ID: <445092.c3341023047@nixpkgs.nixlore.dev>
-In-Reply-To: <445092@nixpkgs.nixlore.dev>
-References: <445092@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_notesnook_3.0.19_=E2=86=92_3.2.4?=
+Date: Sat, 27 Sep 2025 03:39:31 +0000
+Message-ID: <445077.c3341115826@nixpkgs.nixlore.dev>
+In-Reply-To: <445077@nixpkgs.nixlore.dev>
+References: <445077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445092#issuecomment-3341023047
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445077#issuecomment-3341115826
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@VeilSilence Hey sorry for the delay! I gave it a try and it still didn't work sadly
+Done in #445084
