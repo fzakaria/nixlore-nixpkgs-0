@@ -1,56 +1,43 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "gileri" <e+pgp9225@linuxw.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-ethereum 1.16.3 -> 1.16.4, add passthru.updateScript
-Date: Sat, 27 Sep 2025 10:02:25 +0000
-Message-ID: <446599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go-ethereum: 1.16.3 -> 1.16.4
+Date: Sat, 27 Sep 2025 10:02:26 +0000
+Message-ID: <446599.patch.62d559f68bad@nixpkgs.nixlore.dev>
+In-Reply-To: <446599@nixpkgs.nixlore.dev>
+References: <446599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446599/commits/62d559f68badc008e65f24125431d3f486e39f1c
 X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- go-ethereum 1.16.3 -> 1.16.4
-- add passthru.updateScript
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/go/go-ethereum/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446599
-base-commit: 8e2f87ab6df5e0455d77b5bcc3fd9942b3e3e980
+diff --git a/pkgs/by-name/go/go-ethereum/package.nix b/pkgs/by-name/go/go-ethereum/package.nix
+index e984f8f2480a..dffb40750afa 100644
+--- a/pkgs/by-name/go/go-ethereum/package.nix
++++ b/pkgs/by-name/go/go-ethereum/package.nix
+@@ -15,17 +15,17 @@ let
+ in
+ buildGoModule rec {
+   pname = "go-ethereum";
+-  version = "1.16.3";
++  version = "1.16.4";
+ 
+   src = fetchFromGitHub {
+     owner = "ethereum";
+     repo = "go-ethereum";
+     rev = "v${version}";
+-    hash = "sha256-9g+RlOnV3DMLkak+RbSm8RgFB14Yuap8CT1w6kuZRv0=";
++    hash = "sha256-OlNbqKJUrpyFpsrkPu6mejLRYAPNkn6kI7HMvw9yjb8=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-GEPSkuEdrYvPGXEGhAT3U765rjY6w6kwOVYOMCgOaCo=";
++  vendorHash = "sha256-m3rKGE3DDUEv1IJc/eAcVVGzXmaw7AjGIJ9iNzQFZtU=";
+ 
+   doCheck = false;
+ 
