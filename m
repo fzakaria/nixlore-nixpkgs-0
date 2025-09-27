@@ -1,28 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] claude-code: 1.0.126 -> 1.0.128
-Date: Sat, 27 Sep 2025 12:35:27 +0000
-Message-ID: <446609.c3341626779@nixpkgs.nixlore.dev>
-In-Reply-To: <446609@nixpkgs.nixlore.dev>
-References: <446609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppp: fix build with gcc15
+Date: Sat, 27 Sep 2025 12:39:05 +0000
+Message-ID: <446631.closed.1758976745@nixpkgs.nixlore.dev>
+In-Reply-To: <446631@nixpkgs.nixlore.dev>
+References: <446631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446609#issuecomment-3341626779
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446631
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446609`
-Commit: `a5f5b67830b43c97ed49e52cfe65e5476f10a9de`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Closed without merging.
