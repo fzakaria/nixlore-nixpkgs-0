@@ -1,38 +1,34 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] filezilla: 3.68.1 -> 3.69.3
-Date: Sat, 27 Sep 2025 14:02:02 +0000
-Message-ID: <446649.patch.f89373cf8e94@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libfilezilla: add maintainer iedame
+Date: Sat, 27 Sep 2025 14:02:03 +0000
+Message-ID: <446649.patch.1f5bc04ff289@nixpkgs.nixlore.dev>
 In-Reply-To: <446649@nixpkgs.nixlore.dev>
 References: <446649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446649/commits/f89373cf8e944d9d85b6e09c112dbfdba7ad2192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446649/commits/1f5bc04ff28961abdf9b709b12cd7a83e7e2e81a
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/filezilla/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libfilezilla/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fi/filezilla/package.nix b/pkgs/by-name/fi/filezilla/package.nix
-index 82906428ea9a..951112e82be5 100644
---- a/pkgs/by-name/fi/filezilla/package.nix
-+++ b/pkgs/by-name/fi/filezilla/package.nix
-@@ -22,12 +22,12 @@
- 
- stdenv.mkDerivation {
-   pname = "filezilla";
--  version = "3.68.1";
-+  version = "3.69.3";
- 
-   src = fetchsvn {
-     url = "https://svn.filezilla-project.org/svn/FileZilla3/trunk";
--    rev = "11205";
--    hash = "sha256-izaNfagJYUcPRPihZ1yXwLUTHunzVXuiMITW69KPSFE=";
-+    rev = "11309";
-+    hash = "sha256-+wvdQnsYUsLS4pHoa3JVzkgTVxbeck/c7IaDt0VqU+8=";
+diff --git a/pkgs/by-name/li/libfilezilla/package.nix b/pkgs/by-name/li/libfilezilla/package.nix
+index 2e13cea6a997..f9bb201a5a44 100644
+--- a/pkgs/by-name/li/libfilezilla/package.nix
++++ b/pkgs/by-name/li/libfilezilla/package.nix
+@@ -42,7 +42,10 @@ stdenv.mkDerivation {
+     homepage = "https://lib.filezilla-project.org/";
+     description = "Modern C++ library, offering some basic functionality to build high-performing, platform-independent programs";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ pSub ];
++    maintainers = with maintainers; [
++      pSub
++      iedame
++    ];
+     platforms = lib.platforms.unix;
+     broken = stdenv.hostPlatform.isDarwin;
    };
- 
-   configureFlags = [
