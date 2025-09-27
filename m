@@ -1,57 +1,109 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gemini-cli-bin: 0.6.0 -> 0.6.1
-Date: Sat, 27 Sep 2025 10:20:13 +0000
-Message-ID: <446606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gemini-cli-bin: simplify updateScript
+Date: Sat, 27 Sep 2025 10:20:14 +0000
+Message-ID: <446606.patch.26e1e9e886c2@nixpkgs.nixlore.dev>
+In-Reply-To: <446606@nixpkgs.nixlore.dev>
+References: <446606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446606/commits/26e1e9e886c26c0fd6da1ebea272dcf24a441536
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google-gemini/gemini-cli/compare/v0.6.0...v0.6.1
-
-I'm happy to revert the updateScript changes if the maintainer has plans for customization.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ge/gemini-cli-bin/package.nix    | 18 +++-----
+ .../by-name/ge/gemini-cli-bin/update-asset.sh | 41 -------------------
+ 2 files changed, 6 insertions(+), 53 deletions(-)
+ delete mode 100755 pkgs/by-name/ge/gemini-cli-bin/update-asset.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446606
-base-commit: e9f00bd893984bc8ce46c895c3bf7cac95331127
+diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+index 4e4a86d68623..272b96432518 100644
+--- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
++++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+@@ -3,19 +3,14 @@
+   stdenvNoCC,
+   fetchurl,
+   nodejs,
+-  gitUpdater,
++  nix-update-script,
+ }:
+-let
+-  owner = "google-gemini";
+-  repo = "gemini-cli";
+-  asset = "gemini.js";
+-in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gemini-cli-bin";
+   version = "0.6.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/${owner}/${repo}/releases/download/v${finalAttrs.version}/${asset}";
++    url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini.js";
+     hash = "sha256-jmZvL4Rst3238H2BdZ/bQuddFkFcFLRABJ1wTHm8qPM=";
+   };
+ 
+@@ -36,11 +31,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = [
+-    ./update-asset.sh
+-    "${owner}/${repo}"
+-    "${asset}"
+-  ];
++  passthru.updateScript = nix-update-script {
++    # Ignore `preview` and `nightly` tags
++    extraArgs = [ "--version-regex=^v([0-9.]+)$" ];
++  };
+ 
+   meta = {
+     description = "AI agent that brings the power of Gemini directly into your terminal";
+diff --git a/pkgs/by-name/ge/gemini-cli-bin/update-asset.sh b/pkgs/by-name/ge/gemini-cli-bin/update-asset.sh
+deleted file mode 100755
+index 1fce69948530..000000000000
+--- a/pkgs/by-name/ge/gemini-cli-bin/update-asset.sh
++++ /dev/null
+@@ -1,41 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p gnugrep curl jq gnused
+-
+-set -euo pipefail
+-
+-cd "$(dirname "${BASH_SOURCE[0]}")"
+-
+-NIX_FILE="package.nix"
+-
+-GITHUB_REPO="$1"
+-ASSET_NAME="$2"
+-REV_PREFIX="${3:-v}"
+-
+-CURRENT_VER="$(grep -oP 'version = "\K[^"]+' "${NIX_FILE}")"
+-CURRENT_HASH="$(grep -oP 'hash = "\K[^"]+' "${NIX_FILE}")"
+-
+-JQ_FILTER='[.[] | select((.tag_name | test("preview|nightly")) | not)] |
+-    first | .tag_name, (.assets[] | select(.name == $asset_name) | .digest)'
+-
+-{
+-    read -r LATEST_VER
+-    read -r ASSET_DIGEST
+-} < <(
+-    curl --fail -s ${GITHUB_TOKEN:+-u ":${GITHUB_TOKEN}"} \
+-        "https://api.github.com/repos/${GITHUB_REPO}/releases" |
+-        jq -r --arg asset_name "${ASSET_NAME}" "${JQ_FILTER}"
+-)
+-
+-LATEST_VER="${LATEST_VER#"${REV_PREFIX}"}"
+-
+-if [[ "${LATEST_VER}" == "${CURRENT_VER}" ]]; then
+-    echo "Up to date."
+-    exit 0
+-fi
+-
+-LATEST_HASH="$(nix-hash --to-sri "${ASSET_DIGEST}")"
+-
+-sed -i "s#hash = \"${CURRENT_HASH}\";#hash = \"${LATEST_HASH}\";#g" "${NIX_FILE}"
+-sed -i "s#version = \"${CURRENT_VER}\";#version = \"${LATEST_VER}\";#g" "${NIX_FILE}"
+-
+-echo "Successfully updated from ${CURRENT_VER} to version ${LATEST_VER}."
