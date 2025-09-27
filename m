@@ -1,55 +1,42 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.misoc: modernize
-Date: Sat, 27 Sep 2025 12:57:56 +0000
-Message-ID: <446634.patch.79a84bef4ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.misoc: Actually run tests.
+Date: Sat, 27 Sep 2025 12:57:57 +0000
+Message-ID: <446634.patch.0a130740a285@nixpkgs.nixlore.dev>
 In-Reply-To: <446634@nixpkgs.nixlore.dev>
 References: <446634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446634/commits/79a84bef4ece25895428fa7984ead137d7fbeb47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446634/commits/0a130740a285d2185161221019bbe3753fdc7c4d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Make version attribute conform to Nixpkgs' rules.
-- Use categories in inputs.
 ---
- pkgs/development/python-modules/misoc/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/misoc/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/misoc/default.nix b/pkgs/development/python-modules/misoc/default.nix
-index e573760769be..1bb8b11a67fd 100644
+index 1bb8b11a67fd..6696e1d726ab 100644
 --- a/pkgs/development/python-modules/misoc/default.nix
 +++ b/pkgs/development/python-modules/misoc/default.nix
-@@ -2,16 +2,20 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # dependencies
-   pyserial,
-   asyncserial,
-   jinja2,
+@@ -10,6 +10,7 @@
    migen,
-+
-+  # tests
+ 
+   # tests
++  unittestCheckHook,
    numpy,
  }:
  
- buildPythonPackage {
-   pname = "misoc";
--  version = "0-unstable-2024-05-14";
-+  version = "0.12-unstable-2024-05-14";
-   format = "setuptools";
+@@ -32,7 +33,10 @@ buildPythonPackage {
+     migen
+   ];
  
-   src = fetchFromGitHub {
-@@ -21,7 +25,7 @@ buildPythonPackage {
-     hash = "sha256-zZ9LnUwvTvBL9iNFfmNTklQnd0I4PmV0BApMSblTnc0=";
-   };
+-  nativeCheckInputs = [ numpy ];
++  nativeCheckInputs = [
++    unittestCheckHook
++    numpy
++  ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     pyserial
-     asyncserial
-     jinja2
+   pythonImportsCheck = [ "misoc" ];
+ 
