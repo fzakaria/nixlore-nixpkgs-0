@@ -1,118 +1,55 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-hammering: 0-unstable-2025-02-09 -> 0-unstable-2025-09-10
-Date: Sat, 27 Sep 2025 02:16:18 +0000
-Message-ID: <446508.patch.ea2ad23e9e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <446508@nixpkgs.nixlore.dev>
-References: <446508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rspamd: fix build with lua >= 5.2
+Date: Sat, 27 Sep 2025 02:16:23 +0000
+Message-ID: <446509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446508/commits/ea2ad23e9e4b06265f5d7d38b761b133a252b95a
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446509
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixpkgs-hammering/package.nix | 74 ++++++-------------
- 1 file changed, 24 insertions(+), 50 deletions(-)
+Fix #446483.
 
-diff --git a/pkgs/by-name/ni/nixpkgs-hammering/package.nix b/pkgs/by-name/ni/nixpkgs-hammering/package.nix
-index 2b48d6453da5..97364eeb7f90 100644
---- a/pkgs/by-name/ni/nixpkgs-hammering/package.nix
-+++ b/pkgs/by-name/ni/nixpkgs-hammering/package.nix
-@@ -2,71 +2,45 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
--  stdenv,
-   makeWrapper,
--  python3,
-   nix,
-   unstableGitUpdater,
- }:
--
--let
--  version = "0-unstable-2025-02-09";
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nixpkgs-hammering";
-+  version = "0-unstable-2025-09-10";
- 
-   src = fetchFromGitHub {
-     owner = "jtojnar";
-     repo = "nixpkgs-hammering";
--    rev = "df77e6533c21737e5976c6fe4a4d81d7dcfc3e0e";
--    hash = "sha256-Nr/4WcBMA/fc9WfNECB/nM85JfT2xwQYwS7Jq6rGKoM=";
--  };
--
--  meta = with lib; {
--    description = "Set of nit-picky rules that aim to point out and explain common mistakes in nixpkgs package pull requests";
--    homepage = "https://github.com/jtojnar/nixpkgs-hammering";
--    license = licenses.mit;
--    maintainers = with maintainers; [ figsoda ];
-+    rev = "8cb86601cfa5521b454974d7219924f2d1c304c9";
-+    hash = "sha256-9rSdimO591tpfe3MpcHkqsc0lPk6roNwgj6ajVSOG7E=";
-   };
- 
--  rust-checks = rustPlatform.buildRustPackage {
--    pname = "nixpkgs-hammering-rust-checks";
--    inherit version src meta;
--    sourceRoot = "${src.name}/rust-checks";
--
--    cargoHash = "sha256-cE1fzdxGa0WG2WCPs8UFnE2vzaKfU7r6LS+9HLCVJ1U=";
--  };
--in
--
--stdenv.mkDerivation {
--  pname = "nixpkgs-hammering";
--
--  inherit version src;
-+  cargoHash = "sha256-MRwmeR5rj0PWUF5VMW5+9BbcX7Pq82YhufUv2Gt107U=";
- 
-   nativeBuildInputs = [ makeWrapper ];
--
--  buildInputs = [ python3 ];
--
--  installPhase = ''
--    runHook preInstall
--
--    AST_CHECK_NAMES=$(find ${rust-checks}/bin -maxdepth 1 -type f -printf "%f:")
--
--    install -Dt $out/bin tools/nixpkgs-hammer
--    wrapProgram $out/bin/nixpkgs-hammer \
--      --prefix PATH : ${
--        lib.makeBinPath [
--          nix
--          rust-checks
--        ]
--      } \
--      --set AST_CHECK_NAMES ''${AST_CHECK_NAMES%:}
--
--    cp -r lib overlays $out
--
--    runHook postInstall
-+  postInstall = ''
-+    datadir="$out/share/nixpkgs-hammering"
-+    mkdir -p "$datadir"
-+
-+    wrapProgram "$out/bin/nixpkgs-hammer" \
-+        --prefix PATH ":" ${lib.makeBinPath [ nix ]} \
-+        --set OVERLAYS_DIR "$datadir/overlays"
-+    cp -r ./overlays "$datadir/overlays"
-+    cp -r ./lib "$datadir/lib"
-   '';
- 
-+  # running checks requires to run nix inside of the builder which fails due to permission errors
-+  doCheck = false;
-+
-   passthru.updateScript = unstableGitUpdater { };
- 
--  meta = meta // {
-+  meta = {
-+    description = "Set of nit-picky rules that aim to point out and explain common mistakes in nixpkgs package pull requests";
-+    homepage = "https://github.com/jtojnar/nixpkgs-hammering";
-+    license = lib.licenses.mit;
-     mainProgram = "nixpkgs-hammer";
-+    maintainers = with lib.maintainers; [ figsoda ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446509
+base-commit: fb2c024a6c047bcb7321b1dfbc5dade748e4fe45
