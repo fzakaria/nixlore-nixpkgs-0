@@ -1,13 +1,13 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wsl2-ssh-agent: init at 0.9.6
-Date: Sat, 27 Sep 2025 16:04:18 +0000
-Message-ID: <444409.rc2384228064@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 16:06:20 +0000
+Message-ID: <444409.rc2384228590@nixpkgs.nixlore.dev>
 In-Reply-To: <444409.rc2384219152@nixpkgs.nixlore.dev>
 References: <444409@nixpkgs.nixlore.dev> <444409.rc2384219152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444409#discussion_r2384228064
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444409#discussion_r2384228590
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-For simple packages and version schemes it is not required but still preferred, so tools like nix-update and maintainers/scripts/update.nix can work automatically
+Ok thank you for the information. I'll add it right now!
