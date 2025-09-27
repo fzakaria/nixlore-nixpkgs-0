@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.awsiotsdk: 1.24.0 -> 1.25.1
-Date: Sat, 27 Sep 2025 21:03:22 +0000
-Message-ID: <446302.c3342045074@nixpkgs.nixlore.dev>
-In-Reply-To: <446302@nixpkgs.nixlore.dev>
-References: <446302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.yara-x: 1.5.0 -> 1.6.0
+Date: Sat, 27 Sep 2025 21:06:21 +0000
+Message-ID: <446074.c3342047886@nixpkgs.nixlore.dev>
+In-Reply-To: <446074@nixpkgs.nixlore.dev>
+References: <446074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446302#issuecomment-3342045074
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446074#issuecomment-3342047886
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,24 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 446302`
-Commit: `9fec6b80b068dccde4a77e236bd1cd241a3a0c34`
+Command: `nixpkgs-review pr 446074`
+Commit: `a9d1d96cb1c45e88979d88343481a0284a988047`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 4 packages built:
 
-- home-assistant-component-tests.lg_thinq
-- python312Packages.awsiotsdk
-- python312Packages.awsiotsdk.dist
-- python312Packages.pyworxcloud
-- python312Packages.pyworxcloud.dist
-- python312Packages.thinqconnect
-- python312Packages.thinqconnect.dist
-- python313Packages.awsiotsdk
-- python313Packages.awsiotsdk.dist
-- python313Packages.pyworxcloud
-- python313Packages.pyworxcloud.dist
-- python313Packages.thinqconnect
-- python313Packages.thinqconnect.dist
+- python312Packages.yara-x
+- python312Packages.yara-x.dist
+- python313Packages.yara-x
+- python313Packages.yara-x.dist
