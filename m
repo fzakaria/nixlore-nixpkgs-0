@@ -1,53 +1,49 @@
-From: "SumitKumar-17" <SumitKumar-17@users.noreply.github.com>
+From: "SumitKumar-17" <sumitkumar@kgpian.iitkgp.ac.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patchutils: 0.4.2 -> 0.4.4 (#446436)
-Date: Sat, 27 Sep 2025 15:10:42 +0000
-Message-ID: <446670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patchutils: 0.4.2 -> 0.4.4 (#446436)
+Date: Sat, 27 Sep 2025 15:10:43 +0000
+Message-ID: <446670.patch.d2905e3ba842@nixpkgs.nixlore.dev>
+In-Reply-To: <446670@nixpkgs.nixlore.dev>
+References: <446670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446670/commits/d2905e3ba8427dc14908824b891d00db41b0b2a1
 X-GitHub-Login: SumitKumar-17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+.
 ---
+ pkgs/tools/text/patchutils/0.4.2.nix   | 2 +-
+ pkgs/tools/text/patchutils/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446670
-base-commit: 9c9d1a8894809b36f973a2121345f0393af270de
+diff --git a/pkgs/tools/text/patchutils/0.4.2.nix b/pkgs/tools/text/patchutils/0.4.2.nix
+index 18625c2d9822..8602bdb473f6 100644
+--- a/pkgs/tools/text/patchutils/0.4.2.nix
++++ b/pkgs/tools/text/patchutils/0.4.2.nix
+@@ -3,7 +3,7 @@
+ callPackage ./generic.nix (
+   args
+   // {
+-    version = "0.4.2";
++    version = "0.4.4";
+     sha256 = "sha256-iHWwll/jPeYriQ9s15O+f6/kGk5VLtv2QfH+1eu/Re0=";
+     # for gitdiff
+     extraBuildInputs = [ python3 ];
+diff --git a/pkgs/tools/text/patchutils/default.nix b/pkgs/tools/text/patchutils/default.nix
+index c79b1d7110c7..54b020b10cd5 100644
+--- a/pkgs/tools/text/patchutils/default.nix
++++ b/pkgs/tools/text/patchutils/default.nix
+@@ -3,7 +3,7 @@
+ callPackage ./generic.nix (
+   args
+   // {
+-    version = "0.3.4";
+-    sha256 = "0xp8mcfyi5nmb5a2zi5ibmyshxkb1zv1dgmnyn413m7ahgdx8mfg";
++    version = "0.4.2";
++    sha256 = "iHWwll/jPeYriQ9s15O+f6/kGk5VLtv2QfH+1eu/Re0=";
+   }
+ )
