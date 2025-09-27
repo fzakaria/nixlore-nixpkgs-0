@@ -1,29 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: fix tests issues
-Date: Sat, 27 Sep 2025 23:31:09 +0000
-Message-ID: <446589.rc2384387255@nixpkgs.nixlore.dev>
-In-Reply-To: <446589.patch.979a95c40a46@nixpkgs.nixlore.dev>
-References: <446589@nixpkgs.nixlore.dev> <446589.patch.979a95c40a46@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.niaaml: relax typer
+Date: Sat, 27 Sep 2025 23:33:41 +0000
+Message-ID: <446752.merged.1759016021@nixpkgs.nixlore.dev>
+In-Reply-To: <446752@nixpkgs.nixlore.dev>
+References: <446752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446589#discussion_r2384387255
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446752
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-> @@ -72,8 +72,14 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-JN4GVx5rBfNBLaMpLcKgyd+CyNDafz85BXUcfg5kDXQ=";
->    };
->  
-> +  patches = [ ./fix-ldb-modules-path.patch ];
-
-```suggestion
-  patches = [
-    (replaceVars ./fix-ldb-modules-path.patch {
-      inherit ldb;
-      out = placeholder "out";
-    })
-  ];
-```
+Merged into master as 23dadc7e87c36d785e8c4de3dfe03966a2a2bb3c.
