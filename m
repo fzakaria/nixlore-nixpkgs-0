@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.flickrapi: disable failing test
-Date: Sat, 27 Sep 2025 09:42:40 +0000
-Message-ID: <446594.c3341453835@nixpkgs.nixlore.dev>
-In-Reply-To: <446594@nixpkgs.nixlore.dev>
-References: <446594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.41.0 -> 0.42.0
+Date: Sat, 27 Sep 2025 09:46:32 +0000
+Message-ID: <446571.r3274770534@nixpkgs.nixlore.dev>
+In-Reply-To: <446571@nixpkgs.nixlore.dev>
+References: <446571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446594#issuecomment-3341453835
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446571#pullrequestreview-3274770534
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446594`
-Commit: `9c05f6bc87416e6b18ccf48dccc4e411546d2e37`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.flickrapi
-- python312Packages.flickrapi.dist
-- python313Packages.flickrapi
-- python313Packages.flickrapi.dist
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
