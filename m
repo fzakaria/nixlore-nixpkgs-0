@@ -1,51 +1,39 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zutils: init at 1.15
-Date: Sat, 27 Sep 2025 20:49:46 +0000
-Message-ID: <446428.c3342038355@nixpkgs.nixlore.dev>
-In-Reply-To: <446428@nixpkgs.nixlore.dev>
-References: <446428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] turingplus: init at 6.2.1, opentxl: init at 11.3.7
+Date: Sat, 27 Sep 2025 20:50:29 +0000
+Message-ID: <446211.rc2384323805@nixpkgs.nixlore.dev>
+In-Reply-To: <446211.patch.b4bd28b16031@nixpkgs.nixlore.dev>
+References: <446211@nixpkgs.nixlore.dev> <446211.patch.b4bd28b16031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446428#issuecomment-3342038355
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446211#discussion_r2384323805
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opentxl/package.nix b/pkgs/by-name/op/opentxl/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    # Replace hardcoded /bin/rm in various files
+> +    find . -type f -exec sed -i 's#/bin/rm#rm#g' {} +
+> +  '';
+> +
+> +  buildPhase = ''
+> +    make csrc
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Usually when you override a full `*phase` each phase has a pre-hook and post-hook. Thsu here I would normally expect a phase to look like:
 
-Command: `nixpkgs-review pr 446428`
-Commit: [`e3f8a0f73114f2558dfc9d9e2ecfd63626c5c621`](https://github.com/NixOS/nixpkgs/commit/e3f8a0f73114f2558dfc9d9e2ecfd63626c5c621) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3f8a0f73114f2558dfc9d9e2ecfd63626c5c621..pull/446428/head))
-Merge: [`a50ea90d00cb51337291da9af8406834a8d46286`](https://github.com/NixOS/nixpkgs/commit/a50ea90d00cb51337291da9af8406834a8d46286)
+```
+  buildPhase = ''
+    runHook preBuild # added
 
-Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/18064399948
+    make csrc
+    cd csrc
+    # Using -std=gnu89 to prevent errors that occur with default args
+    make CC='gcc -std=gnu89 -w -Wno-error=int-conversion'
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zutils
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zutils
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- zutils
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- zutils
+    runHook postBuild # added here
+```
