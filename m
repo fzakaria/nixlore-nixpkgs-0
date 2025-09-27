@@ -1,27 +1,17 @@
 From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pwmenu: init at 0.3.0
-Date: Sat, 27 Sep 2025 16:59:17 +0000
-Message-ID: <445414.c3341918889@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 16:59:41 +0000
+Message-ID: <445414.r3275025529@nixpkgs.nixlore.dev>
 In-Reply-To: <445414@nixpkgs.nixlore.dev>
 References: <445414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445414#issuecomment-3341918889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445414#pullrequestreview-3275025529
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445414`
-Commit: `ba2472457b0be19d6995395f27a230701d9e0cc0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pwmenu
+Reviewed-by: thtrf <thtrf@users.noreply.github.com>
