@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2025-09-14 -> 0-unstable-2025-09-27
-Date: Sat, 27 Sep 2025 11:41:17 +0000
-Message-ID: <446579.r3274861055@nixpkgs.nixlore.dev>
-In-Reply-To: <446579@nixpkgs.nixlore.dev>
-References: <446579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: 0.280 -> 0.281
+Date: Sat, 27 Sep 2025 11:43:41 +0000
+Message-ID: <446568.merged.1758973421@nixpkgs.nixlore.dev>
+In-Reply-To: <446568@nixpkgs.nixlore.dev>
+References: <446568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446579#pullrequestreview-3274861055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446568
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as cf748c71a08ab736992c6ce68e067cd458109c25.
