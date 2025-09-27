@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.12.2.1565 -> 1.12.3.1577
-Date: Sat, 27 Sep 2025 15:14:28 +0000
-Message-ID: <446672.patch.cc7fa78411e2@nixpkgs.nixlore.dev>
-In-Reply-To: <446672@nixpkgs.nixlore.dev>
-References: <446672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nncp: 8.11.0 -> 8.12.1
+Date: Sat, 27 Sep 2025 15:16:17 +0000
+Message-ID: <446673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446672/commits/cc7fa78411e2797cde7642c8f56586f05d9cd842
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446673
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #444371.
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 438331140b41..03e8086c4bc1 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -12,12 +12,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clojure";
--  version = "1.12.2.1565";
-+  version = "1.12.3.1577";
- 
-   src = fetchurl {
-     # https://github.com/clojure/brew-install/releases
-     url = "https://github.com/clojure/brew-install/releases/download/${finalAttrs.version}/clojure-tools-${finalAttrs.version}.tar.gz";
--    hash = "sha256-qj0RqgIL+pgbqdMnG+vCfHirazBVA8ro2zCKOlDzYXk=";
-+    hash = "sha256-u/hROuiLmHPpeBroaty1YLgSCcZv6Uy+ckKK85seusw=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446673
+base-commit: 682aaef638791a25f65c5979022bb49bc7fb67b6
