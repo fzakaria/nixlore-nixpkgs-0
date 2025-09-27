@@ -1,15 +1,20 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cross-seed: 6.13.1 -> 6.13.5
-Date: Sat, 27 Sep 2025 00:38:59 +0000
-Message-ID: <446472.c3340884991@nixpkgs.nixlore.dev>
-In-Reply-To: <446472@nixpkgs.nixlore.dev>
-References: <446472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] element-{web-unwrapped,desktop}: 1.11.112 -> 1.12.0
+Date: Sat, 27 Sep 2025 00:39:22 +0000
+Message-ID: <446488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446472#issuecomment-3340884991
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446488
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened an upstream PR with a fix (https://github.com/cross-seed/cross-seed/pull/1053) and have added the fix to the package as a patch until it has landed in a release.
+Bot-based backport to `release-25.05`, triggered by a label in #445603.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446488
+base-commit: 7e5fdac4e07e12ee2bbf4818915a1dd699e30265
