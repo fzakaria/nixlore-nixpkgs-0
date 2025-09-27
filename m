@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.minio: 7.2.16 -> 7.2.17
-Date: Sat, 27 Sep 2025 15:20:09 +0000
-Message-ID: <446674.patch.5b656039ef97@nixpkgs.nixlore.dev>
-In-Reply-To: <446674@nixpkgs.nixlore.dev>
-References: <446674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gridtracker2: 2.250820.0 -> 2.250914.1
+Date: Sat, 27 Sep 2025 15:22:56 +0000
+Message-ID: <446675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446674/commits/5b656039ef9761cf61fe7e713b12abd26fc5a369
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446675
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/minio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The runtimeInputs seems not needed. It's electron's dependency but not directly gridtracker2's.
 
-diff --git a/pkgs/development/python-modules/minio/default.nix b/pkgs/development/python-modules/minio/default.nix
-index 70c10fc9d993..77141d5675fb 100644
---- a/pkgs/development/python-modules/minio/default.nix
-+++ b/pkgs/development/python-modules/minio/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "minio";
--  version = "7.2.16";
-+  version = "7.2.17";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "minio";
-     repo = "minio-py";
-     tag = version;
--    hash = "sha256-NyHdZKHyok7CbzNZscUJm67+LK4hYkMp/p14M5vm7og=";
-+    hash = "sha256-SP681EBKSyLl9V1TaI/7jsQOLPKKI+XwkR6hpoaSG/Y=";
-   };
- 
-   postPatch = ''
+Due to [1], update electron to newest. LGTM.
+
+1. https://github.com/NixOS/nixpkgs/pull/442413
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446675
+base-commit: 9c9d1a8894809b36f973a2121345f0393af270de
