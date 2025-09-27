@@ -1,98 +1,75 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.starsessions: init at 2.2.1
-Date: Sat, 27 Sep 2025 14:55:48 +0000
-Message-ID: <446662.patch.8d85b6d71bdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] open-webui: 0.6.30 -> 0.6.31
+Date: Sat, 27 Sep 2025 14:55:49 +0000
+Message-ID: <446662.patch.c45b6ea641d4@nixpkgs.nixlore.dev>
 In-Reply-To: <446662@nixpkgs.nixlore.dev>
 References: <446662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446662/commits/8d85b6d71bdd4f70ac339007efda9b67cf03b737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446662/commits/c45b6ea641d4f3540921953a5ea814884b8ec056
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+diff: https://github.com/open-webui/open-webui/compare/v0.6.30..v0.6.31
+changelog: https://github.com/open-webui/open-webui/blob/v0.6.31/CHANGELOG.md
 ---
- .../python-modules/starsessions/default.nix   | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/starsessions/default.nix
+ pkgs/by-name/op/open-webui/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/starsessions/default.nix b/pkgs/development/python-modules/starsessions/default.nix
-new file mode 100644
-index 000000000000..9fbd1de35674
---- /dev/null
-+++ b/pkgs/development/python-modules/starsessions/default.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  itsdangerous,
-+  redis,
-+  starlette,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-+  httpx,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "starsessions";
-+  version = "2.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "alex-oleshkevich";
-+    repo = "starsessions";
-+    tag = "v${version}";
-+    hash = "sha256-JI044sn6LQI37PvSLdz2dooa3v5qdHmp6DZD0p7VzJU=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    itsdangerous
-+    starlette
-+  ];
-+
-+  pythonImportsCheck = [ "starsessions" ];
-+
-+  optional-dependencies = {
-+    redis = [
-+      redis
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    httpx
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-cov-stub
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/backends/test_redis.py" # requires a running redis instance
-+  ];
-+
-+  meta = {
-+    description = "Advanced sessions for Starlette and FastAPI frameworks";
-+    homepage = "https://github.com/alex-oleshkevich/starsessions";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57a9b0966e50..b4800eaf9397 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17622,6 +17622,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index c39ee38a5062..598df36c166f 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.6.30";
++  version = "0.6.31";
  
-   starlink-grpc-core = callPackage ../development/python-modules/starlink-grpc-core { };
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-0gQlzqHFVcayN1/Z5Ou1Gv1+VQMMwk7QrvVXV92EFp0=";
++    hash = "sha256-Pv+2+j5S4jokGYHGSewk33Vmf41XJj8CwyKYLMG2EWA=";
+   };
  
-+  starsessions = callPackage ../development/python-modules/starsessions { };
-+
-   stashy = callPackage ../development/python-modules/stashy { };
+   frontend = buildNpmPackage rec {
+@@ -32,7 +32,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
  
-   static3 = callPackage ../development/python-modules/static3 { };
+-    npmDepsHash = "sha256-AYChUMU8vLNaJPfIbX1SThx01uV3V6QpN6OjYrerg5U=";
++    npmDepsHash = "sha256-HBmhRzWY7lIl3OScIlwSj/JJUlVcgFvXNHbw4jJRbl8=";
+ 
+     # See https://github.com/open-webui/open-webui/issues/15880
+     npmFlags = [
+@@ -134,6 +134,7 @@ python3Packages.buildPythonApplication rec {
+       ldap3
+       loguru
+       markdown
++      mcp
+       nltk
+       onnxruntime
+       openai
+@@ -183,6 +184,7 @@ python3Packages.buildPythonApplication rec {
+       sentencepiece
+       soundfile
+       starlette-compress
++      starsessions
+       tencentcloud-sdk-python
+       tiktoken
+       transformers
+@@ -192,7 +194,8 @@ python3Packages.buildPythonApplication rec {
+       xlrd
+       youtube-transcript-api
+     ]
+-    ++ pyjwt.optional-dependencies.crypto;
++    ++ pyjwt.optional-dependencies.crypto
++    ++ starsessions.optional-dependencies.redis;
+ 
+   optional-dependencies = with python3Packages; rec {
+     postgres = [
