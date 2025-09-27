@@ -1,27 +1,19 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grooveauthor: init at 1.1.3
-Date: Sat, 27 Sep 2025 15:32:39 +0000
-Message-ID: <443511.rc2384216114@nixpkgs.nixlore.dev>
-In-Reply-To: <443511.rc2353196702@nixpkgs.nixlore.dev>
-References: <443511@nixpkgs.nixlore.dev> <443511.rc2353196702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aic8800: init at 4.0+git20250410.b99ca8b6-2
+Date: Sat, 27 Sep 2025 15:44:18 +0000
+Message-ID: <443520.c3341870271@nixpkgs.nixlore.dev>
+In-Reply-To: <443520@nixpkgs.nixlore.dev>
+References: <443520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443511#discussion_r2384216114
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#issuecomment-3341870271
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grooveauthor-bin/package.nix b/pkgs/by-name/gr/grooveauthor-bin/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +  version = "1.1.3";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/PerryAsleep/GrooveAuthor/releases/download/v${finalAttrs.version}/GrooveAuthor-v${finalAttrs.version}-linux-x64.tar.gz";
-> +    hash = "sha256-IZYtCdjVky80qBVNxicz6IiiEm/JQR72aXpJDWHuRkE=";
-> +  };
-> +
-> +  sourceRoot = ".";
+> Hi, I'm new to kernel dev but I'd like to help with the testing effort if possible.
+> 
+> I've a Radxa Zero 3W which has the aic8800 chip. I'm currently running NixOS on the board and using an external Realtek WiFi adapter for now which looks to have worked out of the box. Am I to start by adding in `aic8800-firmware` to my `hardware.firmware`, rebuild reboot and go from there?
 
-Thanks, fixed.
+Thanks for your help. I'm new playing with these SBC things. But I think it follows a common driver behaviors. Thus, maybe try to install the firmware files and probe the kernel module.
