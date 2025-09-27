@@ -1,36 +1,55 @@
-From: "Maxiem Geldhof" <maxiem.geldhof@mylighthouse.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages.cdktf-cli: 0.20.11 -> 0.21.0
-Date: Sat, 27 Sep 2025 19:36:04 +0000
-Message-ID: <446750.patch.144f6949d6e5@nixpkgs.nixlore.dev>
-In-Reply-To: <446750@nixpkgs.nixlore.dev>
-References: <446750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.orgparse: re-work
+Date: Sat, 27 Sep 2025 19:36:42 +0000
+Message-ID: <446751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446750/commits/144f6949d6e591e190e50efb5f9a9a5dad6e55db
-X-GitHub-Login: AurisAudentis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating nodePackages for the darwin build fix added in cdktf-cli 0.21.0
+https://hydra.nixos.org/build/307258317
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../elm/packages/node/node-composition.nix    |     5 +-
- .../elm/packages/node/node-packages.nix       |  1574 +-
- .../development/node-packages/composition.nix |     3 +-
- pkgs/development/node-packages/node-env.nix   |    16 +-
- .../node-packages/node-packages.nix           | 24623 ++++++++++------
- .../ethercalc/node-packages-generated.nix     |    74 +-
- .../web-apps/ethercalc/node-packages.nix      |     5 +-
- 7 files changed, 15695 insertions(+), 10605 deletions(-)
 
-[nixlore: this patch is 1616092 bytes, so its hunks are left out. The file headers below are complete.]
+Add a :+1: [reaction] to [pull requests you find important].
 
-diff --git a/pkgs/development/compilers/elm/packages/node/node-composition.nix b/pkgs/development/compilers/elm/packages/node/node-composition.nix
-diff --git a/pkgs/development/compilers/elm/packages/node/node-packages.nix b/pkgs/development/compilers/elm/packages/node/node-packages.nix
-diff --git a/pkgs/development/node-packages/composition.nix b/pkgs/development/node-packages/composition.nix
-diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-diff --git a/pkgs/servers/web-apps/ethercalc/node-packages-generated.nix b/pkgs/servers/web-apps/ethercalc/node-packages-generated.nix
-diff --git a/pkgs/servers/web-apps/ethercalc/node-packages.nix b/pkgs/servers/web-apps/ethercalc/node-packages.nix
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/144f6949d6e591e190e50efb5f9a9a5dad6e55db.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446751
+base-commit: a5309fcd53ef6764fa075614b6d643a196724d30
