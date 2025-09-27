@@ -1,30 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.orgparse: re-work
-Date: Sat, 27 Sep 2025 19:40:51 +0000
-Message-ID: <446751.c3342000548@nixpkgs.nixlore.dev>
-In-Reply-To: <446751@nixpkgs.nixlore.dev>
-References: <446751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: add dwt as maintainer
+Date: Sat, 27 Sep 2025 19:41:12 +0000
+Message-ID: <446731.r3275071573@nixpkgs.nixlore.dev>
+In-Reply-To: <446731@nixpkgs.nixlore.dev>
+References: <446731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446751#issuecomment-3342000548
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446731#pullrequestreview-3275071573
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Sounds great. 😄 
 
-Command: `nixpkgs-review pr 446751`
-Commit: `4dcbb0c6ada0223f73fa91bed4d679c6da5c8ef3`
+With all honestly, most of my time is now dedicated to maintaining an open-source project, but I still check in from time to time.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.orgparse
-- python312Packages.orgparse.dist
-- python313Packages.orgparse
-- python313Packages.orgparse.dist
+Reviewed-by: eliandoran <eliandoran@users.noreply.github.com>
