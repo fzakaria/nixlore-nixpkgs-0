@@ -1,20 +1,17 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisicalsdk: update license
-Date: Sat, 27 Sep 2025 06:55:38 +0000
-Message-ID: <446554.c3341321905@nixpkgs.nixlore.dev>
-In-Reply-To: <446554@nixpkgs.nixlore.dev>
-References: <446554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] ncspot: 1.3.0 -> 1.3.1
+Date: Sat, 27 Sep 2025 06:58:56 +0000
+Message-ID: <446525.r3274667675@nixpkgs.nixlore.dev>
+In-Reply-To: <446525@nixpkgs.nixlore.dev>
+References: <446525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446554#issuecomment-3341321905
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446525#pullrequestreview-3274667675
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446554`
-Commit: `b55ea32f7180aaf0331691ccc732d9b917d059ab`
+Reviewed-by: liff <liff@users.noreply.github.com>
