@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: 2123.1 -> 2123.2
-Date: Sat, 27 Sep 2025 08:57:18 +0000
-Message-ID: <446460.merged.1758963438@nixpkgs.nixlore.dev>
-In-Reply-To: <446460@nixpkgs.nixlore.dev>
-References: <446460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] maintainers: update HeitorAugustoLN
+Date: Sat, 27 Sep 2025 08:57:22 +0000
+Message-ID: <446166.merged.1758963442@nixpkgs.nixlore.dev>
+In-Reply-To: <446166@nixpkgs.nixlore.dev>
+References: <446166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446460
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446166
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adf66883a1bd1509136e797fd641ce5acdad569f.
+Merged into release-25.05 as 6d9bf47924dbdef9299d16dae39a185588d3a64b.
