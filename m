@@ -1,23 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/treefmt: add nixf-diagnose
-Date: Sat, 27 Sep 2025 17:17:02 +0000
-Message-ID: <438559.rc2384251769@nixpkgs.nixlore.dev>
-In-Reply-To: <438559.rc2384206529@nixpkgs.nixlore.dev>
-References: <438559@nixpkgs.nixlore.dev> <438559.rc2384206529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbt: 1.10.9 -> 1.10.12
+Date: Sat, 27 Sep 2025 21:15:59 +0000
+Message-ID: <438599.c3342053559@nixpkgs.nixlore.dev>
+In-Reply-To: <438599@nixpkgs.nixlore.dev>
+References: <438599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559#discussion_r2384251769
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438599#issuecomment-3342053559
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -395,7 +395,7 @@ rec {
->        outputs = drv.outputs or [ "out" ];
->  
->        commonAttrs =
-> -        drv // (listToAttrs outputsList) // ({ all = map (x: x.value) outputsList; }) // passthru;
-> +        drv // (listToAttrs outputsList) // { all = map (x: x.value) outputsList; } // passthru;
-
-Makes sense and sounds reasonable.
+Done in #446204.
