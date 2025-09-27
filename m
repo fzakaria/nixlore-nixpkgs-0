@@ -1,23 +1,27 @@
 From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/niri: add xwayland-satellite option
-Date: Sat, 27 Sep 2025 09:48:16 +0000
-Message-ID: <442948.c3341456852@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 09:52:56 +0000
+Message-ID: <442948.c3341459532@nixpkgs.nixlore.dev>
 In-Reply-To: <442948@nixpkgs.nixlore.dev>
 References: <442948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442948#issuecomment-3341456852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442948#issuecomment-3341459532
 X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is simply redundant, as all it does is adding the package to `environment.systemPackages`. There's no need for extra abstraction. Users can perfectly do `environment.systemPackages = [ pkgs.xwayland-sattelite ];` fine.
+> > this is most easily done by moving this addition into a separate file (like `programs/wayland/niri/xwayland-satellite.nix`)
+> 
+> So I should create a new `niri` folder and migrate the current module to `niri/default.nix`?
 
-it's worth noting that this is also exactly what the [`services.desktopManager.cosmic.xwayland.enable`](https://search.nixos.org/options?channel=25.05&show=services.desktopManager.cosmic.xwayland.enable) option does. (just with xwayland instead of xwayland-satellite)
+I suppose. Something like that, yeah. It feels weird to promote it to a directory when nothing else is? But it doesn't matter too much :shrug:
 
-(some of the other compositors use it for a compile flag, but not all, not cosmic)
+> > this option should probably be enabled by default.
+> 
+> I initially left this on by default, but the xwayland service in the module was disabled so I turned it off.
+> 
+> https://github.com/NixOS/nixpkgs/blob/1543ecffbd1122d3e8e4b65d07c7451d2ca50166/nixos/modules/programs/wayland/niri.nix#L46
 
-arguably, that's also unnecessary for cosmic then? but i think there is value in this option existing for the reason that it can be on by default. that way, just as users can already enable cosmic and automatically get xwayland without having to think about it; users can also enable just niri and automatically get xwayland-satellite without having to think about it.
-
-if it were not on by default. then i agree. there is absolutely no reason to have this option. it'd be redundant.
+That's disabled because it's not compatible with niri. Adding the `xwayland` package provides no benefit to niri; it cannot use `xwayland`, only `xwayland-satellite`. This is the only reason.
