@@ -1,15 +1,20 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mwdblib: 4.5.0 -> 4.6.0
-Date: Sat, 27 Sep 2025 21:15:29 +0000
-Message-ID: <446691.r3275136586@nixpkgs.nixlore.dev>
-In-Reply-To: <446691@nixpkgs.nixlore.dev>
-References: <446691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] dolibarr: 22.0.1 -> 22.0.2
+Date: Sat, 27 Sep 2025 21:15:31 +0000
+Message-ID: <446772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446691#pullrequestreview-3275136586
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446772
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python-dateutil was dropped as a dependency in v4.0.0 (https://github.com/CERT-Polska/mwdblib/commit/e87a19f96eb691009fc8b2491fb3f7ed26c51d68). Otherwise LGTM.
+Bot-based backport to `release-25.05`, triggered by a label in #446586.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446772
+base-commit: a32b7e307abf7ea03170d5573e97f35db5b7980b
