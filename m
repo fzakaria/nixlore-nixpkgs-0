@@ -1,117 +1,55 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-fibers: 1.3.1 -> 1.4.1
-Date: Sat, 27 Sep 2025 11:24:18 +0000
-Message-ID: <446612.c3341547933@nixpkgs.nixlore.dev>
-In-Reply-To: <446612@nixpkgs.nixlore.dev>
-References: <446612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nchat: enable WhatsApp support on darwin
+Date: Sat, 27 Sep 2025 11:24:29 +0000
+Message-ID: <446621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446612#issuecomment-3341547933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446621
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+See https://github.com/NixOS/nixpkgs/pull/445063#pullrequestreview-3261846621
+https://developer.apple.com/documentation/security/sectrustcopycertificatechain(_:)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 446612`
-Commit: [`1459eaef8e9236c2949df897fa05d1aa6ec96dbc`](https://github.com/NixOS/nixpkgs/commit/1459eaef8e9236c2949df897fa05d1aa6ec96dbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1459eaef8e9236c2949df897fa05d1aa6ec96dbc..pull/446612/head))
-Merge: [`4d5b27eabbaa752b464733b941fec6f7c7300d82`](https://github.com/NixOS/nixpkgs/commit/4d5b27eabbaa752b464733b941fec6f7c7300d82)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18059074618
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gnu-shepherd
-- guile-fibers
-- guile-goblins
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gnu-shepherd
-- guile-fibers
-- guile-goblins
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- guile-goblins
-
-  :white_check_mark: 2 packages built:
-
-- gnu-shepherd
-- guile-fibers
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-guile-goblins
-<pre>In ice-9/boot-9.scm:
-  1755:12 14 (with-exception-handler _ _ #:unwind? _ # _)
-In system/base/compile.scm:
-    69:11 13 (_)
-   190:11 12 (_ #&lt;closed: file 10c179ee0&gt;)
-   352:28 11 (read-and-compile _ #:from _ #:to _ #:env _ # _ # _ # _)
-   260:27 10 (_ #&lt;tree-il (seq (let (m) (m-1028007ac1c901d4-2) ((ca?&gt; ?)
-In language/tree-il/analyze.scm:
-     84:4  9 (analyze-tree (#&lt;&lt;tree-analysis&gt; down: #&lt;procedure ?&gt; ?) ?)
-In srfi/srfi-1.scm:
-   650:11  8 (for-each #&lt;procedure 10eafc7c0 at language/tree-il/an?&gt; ?)
-In ice-9/vlist.scm:
-   267:16  7 (vlist-fold #&lt;procedure 10eafc740 at ice-9/vlist.scm:3?&gt; ?)
-In language/tree-il/analyze.scm:
-   900:25  6 Exception thrown while printing backtrace:
-In procedure bytevector-u8-ref: Argument 2 out of range: 194068
-
-ice-9/boot-9.scm:1676:22: In procedure raise-exception:
-In procedure bytevector-u8-ref: Argument 2 out of range: 194068
-make: *** [Makefile:1592: goblins/inbox.go] Error 1</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- guile-goblins
-
-  :white_check_mark: 2 packages built:
-
-- gnu-shepherd
-- guile-fibers
-
----
-
-Error logs: `aarch64-darwin`
-
-guile-goblins
-<pre>In ice-9/boot-9.scm:
-  1755:12 14 (with-exception-handler _ _ #:unwind? _ # _)
-In system/base/compile.scm:
-    69:11 13 (_)
-   190:11 12 (_ #&lt;closed: file 100c0dee0&gt;)
-   352:28 11 (read-and-compile _ #:from _ #:to _ #:env _ # _ # _ # _)
-   260:27 10 (_ #&lt;tree-il (seq (let (m) (m-1028007ac1c901d4-2) ((ca?&gt; ?)
-In language/tree-il/analyze.scm:
-     84:4  9 (analyze-tree (#&lt;&lt;tree-analysis&gt; down: #&lt;procedure ?&gt; ?) ?)
-In srfi/srfi-1.scm:
-   650:11  8 (for-each #&lt;procedure 10355b100 at language/tree-il/an?&gt; ?)
-In ice-9/vlist.scm:
-   267:16  7 (vlist-fold #&lt;procedure 10355b080 at ice-9/vlist.scm:3?&gt; ?)
-In language/tree-il/analyze.scm:
-   900:25  6 Exception thrown while printing backtrace:
-In procedure bytevector-u8-ref: Argument 2 out of range: 194068
-
-ice-9/boot-9.scm:1676:22: In procedure raise-exception:
-In procedure bytevector-u8-ref: Argument 2 out of range: 194068
-make: *** [Makefile:1592: goblins/inbox.go] Error 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/446621
+base-commit: 17000cf5b66f7c89efbe5c57f4b7b86e1fd74df3
