@@ -1,55 +1,33 @@
-From: "felissedano" <felissedano@users.noreply.github.com>
+From: "felissedano" <contact@felissedano.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetuml: fix desktop icon not showing
-Date: Sat, 27 Sep 2025 16:49:41 +0000
-Message-ID: <446707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetuml: fix desktop icon not showing
+Date: Sat, 27 Sep 2025 16:49:42 +0000
+Message-ID: <446707.patch.6f58ee5d7edb@nixpkgs.nixlore.dev>
+In-Reply-To: <446707@nixpkgs.nixlore.dev>
+References: <446707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446707/commits/6f58ee5d7edb6ef5fa2b14188017e7c5f10512ea
 X-GitHub-Login: felissedano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request fix jetuml package's desktop icon not showing issue. Fixed by moving the icon pictures to `hicolor/<dimension>/apps/` folder
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/je/jetuml/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446707
-base-commit: c4f8e600fa57383bafcb5f0048e1a4059d602455
+diff --git a/pkgs/by-name/je/jetuml/package.nix b/pkgs/by-name/je/jetuml/package.nix
+index e67cba6d2496..d8958de00373 100644
+--- a/pkgs/by-name/je/jetuml/package.nix
++++ b/pkgs/by-name/je/jetuml/package.nix
+@@ -53,8 +53,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     ${jdkWithFX}/lib/openjdk/bin/jar xf $src jet.png
+     magick jet.png -resize 128x128 jet128.png
+     magick jet.png -resize 48x48 jet48.png
+-    install -Dm444 jet48.png $out/share/icons/hicolor/48x48/jet.png
+-    install -Dm444 jet128.png $out/share/icons/hicolor/128x128/jet.png
++    install -Dm444 jet48.png $out/share/icons/hicolor/48x48/apps/jet.png
++    install -Dm444 jet128.png $out/share/icons/hicolor/128x128/apps/jet.png
+ 
+     install -Dm444 $src $out/share/java/JetUML-${finalAttrs.version}.jar
+ 
