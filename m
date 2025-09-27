@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.sysdig: 1.59.0 -> 1.60.0
-Date: Sat, 27 Sep 2025 03:55:30 +0000
-Message-ID: <446530.patch.943f74d859ac@nixpkgs.nixlore.dev>
-In-Reply-To: <446530@nixpkgs.nixlore.dev>
-References: <446530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] openseachest: 24.08.1 -> 25.05.2
+Date: Sat, 27 Sep 2025 03:57:09 +0000
+Message-ID: <446529.c3341127417@nixpkgs.nixlore.dev>
+In-Reply-To: <446529@nixpkgs.nixlore.dev>
+References: <446529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446530/commits/943f74d859acfa7eac9235f83c3d03c73bc6a130
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446529#issuecomment-3341127417
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 90b568bbbe94..745023324d58 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1318,11 +1318,11 @@
-     "vendorHash": "sha256-IR6KjFW5GbsOIm3EEFyx3ctwhbifZlcNaZeGhbeK/Wo="
-   },
-   "sysdig": {
--    "hash": "sha256-KAwuE67gNOrDDLxgbxMtub0tMa45IiIOJ9Sq9mncK4c=",
-+    "hash": "sha256-C2jHcYSVdDyP42XyMleMmTYo5A+xDJuTVcE4LXHwFWk=",
-     "homepage": "https://registry.terraform.io/providers/sysdiglabs/sysdig",
-     "owner": "sysdiglabs",
-     "repo": "terraform-provider-sysdig",
--    "rev": "v1.59.0",
-+    "rev": "v1.60.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-rWiafaFE1RolO9JUN1WoW4EWJjR7kpfeVEOTLf21j50="
-   },
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446529`
+Commit: [`ea2f0c38faf323b3b345f114e999579a30c805cf`](https://github.com/NixOS/nixpkgs/commit/ea2f0c38faf323b3b345f114e999579a30c805cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea2f0c38faf323b3b345f114e999579a30c805cf..pull/446529/head))
+Merge: [`b91f6dfd80a3287236f478ffedb4146909bdb198`](https://github.com/NixOS/nixpkgs/commit/b91f6dfd80a3287236f478ffedb4146909bdb198)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/18054700073
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openseachest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openseachest
