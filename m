@@ -1,23 +1,15 @@
-From: "Prince527GitHub" <Prince527GitHub@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] equicord: darwin support
-Date: Sat, 27 Sep 2025 01:40:34 +0000
-Message-ID: <446454.rc2383759100@nixpkgs.nixlore.dev>
-In-Reply-To: <446454.rc2383717873@nixpkgs.nixlore.dev>
-References: <446454@nixpkgs.nixlore.dev> <446454.rc2383717873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cross-seed: 6.13.1 -> 6.13.5
+Date: Sat, 27 Sep 2025 01:42:54 +0000
+Message-ID: <446472.c3340981306@nixpkgs.nixlore.dev>
+In-Reply-To: <446472@nixpkgs.nixlore.dev>
+References: <446472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446454#discussion_r2383759100
-X-GitHub-Login: Prince527GitHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446472#issuecomment-3340981306
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eq/equicord/package.nix b/pkgs/by-name/eq/equicord/package.nix
-> @@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
->      description = "Other cutest Discord client mod";
->      homepage = "https://github.com/Equicord/Equicord";
->      license = lib.licenses.gpl3Only;
-> -    platforms = lib.platforms.linux;
-> +    platforms = lib.platforms.all;
-
-thank you
+Upstream was a lot quicker than expected. I've updated the PR to account for the new release 6.13.5.
