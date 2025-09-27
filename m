@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "non-bin" <non-bin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_notesnook_3.0.19_=E2=86=92_3.2.4?=
-Date: Sat, 27 Sep 2025 03:39:31 +0000
-Message-ID: <445077.closed.1758944371@nixpkgs.nixlore.dev>
-In-Reply-To: <445077@nixpkgs.nixlore.dev>
-References: <445077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beszel: 0.12.3 -> 0.12.9
+Date: Sat, 27 Sep 2025 05:22:02 +0000
+Message-ID: <445185.rc2383895160@nixpkgs.nixlore.dev>
+In-Reply-To: <445185.rc2372099364@nixpkgs.nixlore.dev>
+References: <445185@nixpkgs.nixlore.dev> <445185.rc2372099364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445077
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445185#discussion_r2383895160
+X-GitHub-Login: non-bin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
+
+Honestly I'm really new to writing nix modules so I don't think I understand what whis does, or your comment about `rec` and `finalAttrs` :P
