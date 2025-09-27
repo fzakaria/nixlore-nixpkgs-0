@@ -1,17 +1,37 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nanobind: 2.8.0 -> 2.9.2
-Date: Sat, 27 Sep 2025 07:33:56 +0000
-Message-ID: <446279.c3341346721@nixpkgs.nixlore.dev>
-In-Reply-To: <446279@nixpkgs.nixlore.dev>
-References: <446279@nixpkgs.nixlore.dev>
+Subject: Re: sway: unnecessary dependency on swaybg
+Date: Sat, 27 Sep 2025 07:37:58 +0000
+Message-ID: <446378.c3341352483@nixpkgs.nixlore.dev>
+In-Reply-To: <446378@nixpkgs.nixlore.dev>
+References: <446378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446279#issuecomment-3341346721
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446378#issuecomment-3341352483
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, can confirm this. I went through all 42 failed packages and ran `nix-build -A <packagename>` on 724b779c092df120ee49c18a7bf0d2cf38fb4f51 on them. They all failed.
+Even if something is a dependency by default, you can always just make it not-so.
 
-So I believe my patch does not introduce additional failures.
+Here, you could make an overlay to nullify `swaybg`, this will affect all uses of `pkgs.swaybg`:
+```nix
+{
+  nixpkgs.overlays = [ (f: _: { swaybg = f.emptyDirectory; }) ];
+}
+```
+
+(I assume `pkgs.emptyDirectory` is safer than `null`...)
+
+Or override it just for `sway` as used in the module:
+
+```nix
+{ pkgs, ... }:
+{
+  programs.sway.package = pkgs.sway.override {
+    sway-unwrapped = pkgs.sway-unwrapped.override { swaybg = pkgs.emptyDirectory; };
+  };
+}
+```
+
+Regardless, the default package must be sane and include `swaybg` by default.
