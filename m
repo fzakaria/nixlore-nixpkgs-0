@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxgw-neoxihei: 1.220 -> 1.223
-Date: Sat, 27 Sep 2025 16:57:17 +0000
-Message-ID: <446711.patch.a6d81ee8c54e@nixpkgs.nixlore.dev>
-In-Reply-To: <446711@nixpkgs.nixlore.dev>
-References: <446711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hddfancontrol: add package option
+Date: Sat, 27 Sep 2025 16:58:22 +0000
+Message-ID: <446705.rc2384246792@nixpkgs.nixlore.dev>
+In-Reply-To: <446705.patch.6320c5357457@nixpkgs.nixlore.dev>
+References: <446705@nixpkgs.nixlore.dev> <446705.patch.6320c5357457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446711/commits/a6d81ee8c54e2f7880484968cbef539b23e2fba7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446705#discussion_r2384246792
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxgw-neoxihei/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/hardware/hddfancontrol.nix b/nixos/modules/services/hardware/hddfancontrol.nix
+> @@ -42,6 +42,7 @@ in
+>  
+>    options = {
+>      services.hddfancontrol.enable = lib.mkEnableOption "hddfancontrol daemon";
+> +    services.hddfancontrol.package = lib.mkPackageOption pkgs [ "hddfancontrol" ] { };
 
-diff --git a/pkgs/by-name/lx/lxgw-neoxihei/package.nix b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-index 2f8548d8a842..7ef5b8b632a7 100644
---- a/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-+++ b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "lxgw-neoxihei";
--  version = "1.220";
-+  version = "1.223";
- 
-   src = fetchurl {
-     url = "https://github.com/lxgw/LxgwNeoXiHei/releases/download/v${version}/LXGWNeoXiHei.ttf";
--    hash = "sha256-rPZjNLysOYrOcGtDvXF3ok3bjtsN2/GDLWRRcXmq0zw=";
-+    hash = "sha256-mTfA4gHGtCKP7diimj9YzzEEQpXVdyYAXBezBEWiWHE=";
-   };
- 
-   dontUnpack = true;
+dont think "hddfancontrol" should be in a list here?
