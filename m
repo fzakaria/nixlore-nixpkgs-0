@@ -1,19 +1,22 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: patch for issue #434096
-Date: Sat, 27 Sep 2025 01:00:30 +0000
-Message-ID: <442479.c3340912852@nixpkgs.nixlore.dev>
-In-Reply-To: <442479@nixpkgs.nixlore.dev>
-References: <442479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace "yes" else "no" usages to lib.boolToYesNo
+Date: Sat, 27 Sep 2025 13:13:02 +0000
+Message-ID: <442387.rc2384162878@nixpkgs.nixlore.dev>
+In-Reply-To: <442387.rc2345013574@nixpkgs.nixlore.dev>
+References: <442387@nixpkgs.nixlore.dev> <442387.rc2345013574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442479#issuecomment-3340912852
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442387#discussion_r2384162878
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I’m not aware of such a case in nixpkgs right now
+> diff --git a/nixos/modules/services/networking/stunnel.nix b/nixos/modules/services/networking/stunnel.nix
+> @@ -7,7 +7,6 @@
+>  let
+>  
+>    cfg = config.services.stunnel;
+> -  yesNo = val: if val then "yes" else "no";
 
-My concern is specifically python packages which wrap the cmake run in `setup.py` or similar, e.g. the three matches to `ag 'environ.get..cmakeFlags.' pkgs/development/python-modules`. It seems, however, they might still work because of the `CUDAToolkit_ROOT` environment variable.
-
-Finally, we still do not have any satisfactory explanation to how and where `NIX_DEBUG=4` leads to an expansion
+yes
