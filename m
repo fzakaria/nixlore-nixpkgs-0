@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass-summon-provider: 1.15.17 -> 1.15.18
-Date: Sat, 27 Sep 2025 06:44:20 +0000
-Message-ID: <446538.merged.1758955460@nixpkgs.nixlore.dev>
-In-Reply-To: <446538@nixpkgs.nixlore.dev>
-References: <446538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.17.1 -> 0.18.1
+Date: Sat, 27 Sep 2025 06:47:44 +0000
+Message-ID: <446539.c3341317876@nixpkgs.nixlore.dev>
+In-Reply-To: <446539@nixpkgs.nixlore.dev>
+References: <446539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446538
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446539#issuecomment-3341317876
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaa1719eb238df70418a2109b894a3e9b906d193.
+@NixOS/nixpkgs-merge-bot merge
