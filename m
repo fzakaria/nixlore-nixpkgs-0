@@ -1,29 +1,29 @@
 From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aic8800: init at 4.0+git20250410.b99ca8b6-2
-Date: Sat, 27 Sep 2025 15:45:34 +0000
-Message-ID: <443520.rc2384220925@nixpkgs.nixlore.dev>
-In-Reply-To: <443520.rc2362783192@nixpkgs.nixlore.dev>
-References: <443520@nixpkgs.nixlore.dev> <443520.rc2362783192@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 15:49:28 +0000
+Message-ID: <443520.rc2384222214@nixpkgs.nixlore.dev>
+In-Reply-To: <443520.rc2362785963@nixpkgs.nixlore.dev>
+References: <443520@nixpkgs.nixlore.dev> <443520.rc2362785963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#discussion_r2384220925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#discussion_r2384222214
 X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ai/aic8800-firmware/package.nix b/pkgs/by-name/ai/aic8800-firmware/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/os-specific/linux/aic8800/default.nix b/pkgs/os-specific/linux/aic8800/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +  '';
+> +    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+> +  ];
 > +
-> +  meta = {
-> +    homepage = "https://github.com/radxa-pkg/aic8800";
-> +    description = "Aicsemi aic8800 Wi-Fi driver firmware";
-> +    # https://github.com/radxa-pkg/aic8800/issues/54
-> +    license = with lib.licenses; [
-> +      gpl2Only
+> +  patchPhase = ''
+> +    runHook prePatch
+> +
+> +    dpkg-source --before-build .
+> +    cp -fv ${./Makefile} ./Makefile
 
-> I need to check with them next week.
+I don't know how to build it in a single, parallelized make invocation[1] without maintaining a custom Makefile. Just revert this part back to the first revison.
 
-How's it going?
+1. https://github.com/NixOS/nixpkgs/pull/443520#discussion_r2353340025
