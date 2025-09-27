@@ -1,10 +1,10 @@
 From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: openssl 3.5.2 -> 3.5.3
-Date: Sat, 27 Sep 2025 01:25:05 +0000
-Message-ID: <446499@nixpkgs.nixlore.dev>
+Subject: Update Request: python3Packages.pynacl 1.5.0 -> 1.6.0
+Date: Sat, 27 Sep 2025 01:28:20 +0000
+Message-ID: <446500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446500
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-openssl
+python3Packages.pynacl
 
 ### Upstream version
 
-3.5.3
+1.6.0
 
 ### Nixpkgs version
 
-3.5.2
+1.5.0
 
 ### Changelog
 
-https://github.com/openssl/openssl/blob/openssl-3.5/CHANGES.md#changes-between-352-and-353-16-sep-2025
+https://github.com/pyca/pynacl/compare/1.5.0...1.6.0
 
 ### Additional context
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-@thillux @ulrikstrid
+
 
 ---
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/446499
+GitHub: https://github.com/NixOS/nixpkgs/issues/446500
