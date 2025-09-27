@@ -1,53 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.types-setuptools: 80.9.0.20250801 -> 80.9.0.20250822
-Date: Sat, 27 Sep 2025 16:18:01 +0000
-Message-ID: <446695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.types-setuptools: 80.9.0.20250801 -> 80.9.0.20250822
+Date: Sat, 27 Sep 2025 16:18:02 +0000
+Message-ID: <446695.patch.165c788c4416@nixpkgs.nixlore.dev>
+In-Reply-To: <446695@nixpkgs.nixlore.dev>
+References: <446695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446695/commits/165c788c4416c486918ca0389bcd28f15a0658d3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/types-setuptools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446695
-base-commit: 3ba3dc4a2fd4ef7bcdca009db919d97799169ec3
+diff --git a/pkgs/development/python-modules/types-setuptools/default.nix b/pkgs/development/python-modules/types-setuptools/default.nix
+index 8fdcc17567d7..9aa1f469cf14 100644
+--- a/pkgs/development/python-modules/types-setuptools/default.nix
++++ b/pkgs/development/python-modules/types-setuptools/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "types-setuptools";
+-  version = "80.9.0.20250801";
++  version = "80.9.0.20250822";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "types_setuptools";
+     inherit version;
+-    hash = "sha256-4ekmgvoHImQVOWu04tMfEWoW/75YOwWwH5kQ/N6jt+g=";
++    hash = "sha256-Bw6ncWlo7GeoTH93aNmVL/JNKLZbZZR5ekZPGzBm+WU=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
