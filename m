@@ -1,80 +1,100 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.pymultihash: init at 0.8.2
-Date: Sat, 27 Sep 2025 20:38:00 +0000
-Message-ID: <446766.patch.c90be8c82c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.py-cid: 0.3.0 -> 0.3.1
+Date: Sat, 27 Sep 2025 20:38:01 +0000
+Message-ID: <446766.patch.c8c4e0a0e9bc@nixpkgs.nixlore.dev>
 In-Reply-To: <446766@nixpkgs.nixlore.dev>
 References: <446766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446766/commits/c90be8c82c4b78353a125f48d8588bc4c6a6c7da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446766/commits/c8c4e0a0e9bc91903026ebd44b07493d6c4abeac
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python implementation of the multihash specification
-
-https://pypi.org/project/pymultihash/
+Changelog: https://github.com/ipld/py-cid/blob/v0.3.1/HISTORY.rst
 ---
- .../python-modules/pymultihash/default.nix    | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymultihash/default.nix
+ .../python-modules/py-cid/default.nix         | 42 +++++++++----------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymultihash/default.nix b/pkgs/development/python-modules/pymultihash/default.nix
-new file mode 100644
-index 000000000000..96e120985846
---- /dev/null
-+++ b/pkgs/development/python-modules/pymultihash/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pyblake2,
-+  pysha3,
+diff --git a/pkgs/development/python-modules/py-cid/default.nix b/pkgs/development/python-modules/py-cid/default.nix
+index 19966c227f02..7217ac0c0e75 100644
+--- a/pkgs/development/python-modules/py-cid/default.nix
++++ b/pkgs/development/python-modules/py-cid/default.nix
+@@ -1,48 +1,47 @@
+ {
+   lib,
++  base58,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+-  pytestCheckHook,
+-  base58,
++  hypothesis,
++  morphys,
+   py-multibase,
+   py-multicodec,
+-  morphys,
+-  py-multihash,
+-  hypothesis,
++  pymultihash,
++  pytest-cov-stub,
++  pytestCheckHook,
++  pythonOlder,
 +  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pymultihash";
-+  version = "0.8.2";
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "py-cid";
+-  version = "0.3.0";
+-  format = "setuptools";
+-  disabled = pythonOlder "3.5";
++  version = "0.3.1";
 +  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-ScdaGunsxtItJZBk1Fl7NoXaPwJY9N7WMuA6OnmvIVs=";
-+  };
-+
+ 
+   src = fetchFromGitHub {
+     owner = "ipld";
+     repo = "py-cid";
+-    rev = "v${version}";
+-    hash = "sha256-aN7ee25ghKKa90+FoMDCdGauToePc5AzDLV3tONvh4U=";
++    tag = "v${version}";
++    hash = "sha256-HvZqITvaYYnswSXb2I5xfp77ndZAwQQxGNsf/BgR+Sk=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "base58>=1.0.2,<2.0" "base58>=1.0.2" \
+-      --replace "py-multihash>=0.2.0,<1.0.0" "py-multihash>=0.2.0" \
+-      --replace "'pytest-runner'," ""
+-  '';
++  pythonRelaxDeps = [ "base58" ];
+ 
+-  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
 +
-+  optional-dependencies = {
-+    blake2 = [ pyblake2 ];
-+    sha3 = [ pysha3 ];
-+  };
-+
-+  # Tests are not available
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "multihash" ];
-+
-+  meta = {
-+    description = "Python implementation of the multihash specification";
-+    homepage = "https://pypi.org/project/pymultihash/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a7fb3fe294f7..417482a9e1bb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13555,6 +13555,8 @@ self: super: with self; {
++  dependencies = [
+     base58
++    morphys
+     py-multibase
+     py-multicodec
+-    morphys
+-    py-multihash
++    pymultihash
+   ];
  
-   pymsteams = callPackage ../development/python-modules/pymsteams { };
+   nativeCheckInputs = [
+-    pytestCheckHook
+     hypothesis
++    pytest-cov-stub
++    pytestCheckHook
+   ];
  
-+  pymultihash = callPackage ../development/python-modules/pymultihash { };
-+
-   pymumble = callPackage ../development/python-modules/pymumble { };
- 
-   pymunk = callPackage ../development/python-modules/pymunk { };
+   pythonImportsCheck = [ "cid" ];
+@@ -50,6 +49,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Self-describing content-addressed identifiers for distributed systems implementation in Python";
+     homepage = "https://github.com/ipld/py-cid";
++    changelog = "https://github.com/ipld/py-cid/blob/${src.tag}/HISTORY.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ Luflosi ];
+   };
