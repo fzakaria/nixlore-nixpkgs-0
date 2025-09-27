@@ -1,55 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python313Packages.py-cid: 0.3.0 -> 0.3.1, python313Packages.py-multiaddr: 0.0.10 -> 0.0.11
-Date: Sat, 27 Sep 2025 20:37:59 +0000
-Message-ID: <446766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python313Packages.pymultihash: init at 0.8.2
+Date: Sat, 27 Sep 2025 20:38:00 +0000
+Message-ID: <446766.patch.c90be8c82c4b@nixpkgs.nixlore.dev>
+In-Reply-To: <446766@nixpkgs.nixlore.dev>
+References: <446766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446766/commits/c90be8c82c4b78353a125f48d8588bc4c6a6c7da
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/307260509
+Python implementation of the multihash specification
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://pypi.org/project/pymultihash/
 ---
+ .../python-modules/pymultihash/default.nix    | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymultihash/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446766
-base-commit: 004e1e03d90b74414f856d9ed3f4b828666d80e9
+diff --git a/pkgs/development/python-modules/pymultihash/default.nix b/pkgs/development/python-modules/pymultihash/default.nix
+new file mode 100644
+index 000000000000..96e120985846
+--- /dev/null
++++ b/pkgs/development/python-modules/pymultihash/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pyblake2,
++  pysha3,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pymultihash";
++  version = "0.8.2";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-ScdaGunsxtItJZBk1Fl7NoXaPwJY9N7WMuA6OnmvIVs=";
++  };
++
++  build-system = [ setuptools ];
++
++  optional-dependencies = {
++    blake2 = [ pyblake2 ];
++    sha3 = [ pysha3 ];
++  };
++
++  # Tests are not available
++  doCheck = false;
++
++  pythonImportsCheck = [ "multihash" ];
++
++  meta = {
++    description = "Python implementation of the multihash specification";
++    homepage = "https://pypi.org/project/pymultihash/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a7fb3fe294f7..417482a9e1bb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13555,6 +13555,8 @@ self: super: with self; {
+ 
+   pymsteams = callPackage ../development/python-modules/pymsteams { };
+ 
++  pymultihash = callPackage ../development/python-modules/pymultihash { };
++
+   pymumble = callPackage ../development/python-modules/pymumble { };
+ 
+   pymunk = callPackage ../development/python-modules/pymunk { };
