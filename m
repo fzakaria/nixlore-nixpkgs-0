@@ -1,62 +1,37 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gemini-cli-bin: add installCheckPhase
-Date: Sat, 27 Sep 2025 10:20:15 +0000
-Message-ID: <446606.patch.5dc74ce5692a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gemini-cli-bin: 0.6.0 -> 0.6.1
+Date: Sat, 27 Sep 2025 10:20:16 +0000
+Message-ID: <446606.patch.61b24e7ac545@nixpkgs.nixlore.dev>
 In-Reply-To: <446606@nixpkgs.nixlore.dev>
 References: <446606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446606/commits/5dc74ce5692a0256d4f2b08bcbbb66b5b0300c1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446606/commits/61b24e7ac5450bcd9683ae2bbd0ffec00966b69e
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original check on `gemini mcp list` output was simplified
-as suggested by the co-author to check the `gemini -v` exit code instead.
-
-Co-authored-by: ljxfstorm <ljxf.storm@live.cn>
+Diff: https://github.com/google-gemini/gemini-cli/compare/v0.6.0...v0.6.1
 ---
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index 272b96432518..f31770f73130 100644
+index f31770f73130..0925a0a919b0 100644
 --- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
 +++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -3,6 +3,7 @@
-   stdenvNoCC,
-   fetchurl,
-   nodejs,
-+  writableTmpDirAsHomeHook,
-   nix-update-script,
+@@ -8,11 +8,11 @@
  }:
  stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -17,6 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gemini-cli-bin";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini.js";
+-    hash = "sha256-jmZvL4Rst3238H2BdZ/bQuddFkFcFLRABJ1wTHm8qPM=";
++    hash = "sha256-gTd+uw5geR7W87BOiE6YmDDJ4AiFlYxbuLE2GWgg0kw=";
+   };
+ 
    phases = [
-     "installPhase"
-     "fixupPhase"
-+    "installCheckPhase"
-   ];
- 
-   strictDeps = true;
-@@ -31,6 +33,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    writableTmpDirAsHomeHook
-+  ];
-+  # versionCheckHook cannot be used because the reported version might be incorrect (e.g., 0.6.1 returns 0.6.0).
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    "$out/bin/gemini" -v
-+
-+    runHook postInstallCheck
-+  '';
-+
-   passthru.updateScript = nix-update-script {
-     # Ignore `preview` and `nightly` tags
-     extraArgs = [ "--version-regex=^v([0-9.]+)$" ];
