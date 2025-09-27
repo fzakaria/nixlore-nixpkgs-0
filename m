@@ -1,73 +1,53 @@
-From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
+From: "hackeryarn" <hackeryarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ut-1999: fix build in darwin build sandbox
-Date: Sat, 27 Sep 2025 18:31:28 +0000
-Message-ID: <446726.patch.5c40bc66d601@nixpkgs.nixlore.dev>
-In-Reply-To: <446726@nixpkgs.nixlore.dev>
-References: <446726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mudita-center: init at 3.2.0
+Date: Sat, 27 Sep 2025 18:33:29 +0000
+Message-ID: <446727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446726/commits/5c40bc66d601850b6caaef2e550ece8e3be032a5
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446727
+X-GitHub-Login: hackeryarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ut/ut1999/package.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
-index 7e5896fe15f1..bb874e4f4555 100644
---- a/pkgs/by-name/ut/ut1999/package.nix
-+++ b/pkgs/by-name/ut/ut1999/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenv,
--  requireFile,
-   autoPatchelfHook,
-   undmg,
-   fetchurl,
-@@ -18,6 +17,8 @@
-   openal,
-   libmpg123,
-   libxmp,
-+  libiconv,
-+  darwin,
- }:
- 
- let
-@@ -84,6 +85,9 @@ stdenv.mkDerivation (finalAttrs: {
-     libmpg123
-     libxmp
-     stdenv.cc.cc
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    libiconv
-   ];
- 
-   nativeBuildInputs =
-@@ -94,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       makeWrapper
-       undmg
-+      darwin.autoSignDarwinBinariesHook
-     ];
- 
-   installPhase =
-@@ -116,6 +121,15 @@ stdenv.mkDerivation (finalAttrs: {
-       cp -r "UnrealTournament.app" $out/Applications/
-       makeWrapper $out/Applications/UnrealTournament.app/Contents/MacOS/UnrealTournament \
-         $out/bin/${finalAttrs.meta.mainProgram}
-+      # If the darwin build sandbox is enabled, system libiconv is not available
-+      # https://github.com/OldUnreal/UnrealTournamentPatches/issues/1902
-+      # Even though ut1999 is able to unpack the map files at runtime, upstream advised to still do it at install time
-+      # which is why the UCC binary is fixed to access a copy of iconv from the nix store
-+      install_name_tool -change /usr/lib/libiconv.2.dylib \
-+        ${libiconv}/lib/libiconv.2.dylib \
-+        $out/Applications/UnrealTournament.app/Contents/MacOS/UCC
-+      # Needs manual re-signing, as UCC is used during the build, and the auto signer is part of the fixup phase
-+      signDarwinBinariesInAllOutputs
-     ''
-     + ''
-       chmod -R 755 $out
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446727
+base-commit: 9745fdc34f4ca8284bf031e929f8df7b875f21a1
