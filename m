@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime-music: 0.12.0-unstable-2024-01-06 -> 0.12.0
-Date: Thu, 25 Sep 2025 10:17:31 +0000
-Message-ID: <437126.closed.1758795451@nixpkgs.nixlore.dev>
-In-Reply-To: <437126@nixpkgs.nixlore.dev>
-References: <437126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gixy: 0.1.20 -> 0.1.21
+Date: Sat, 27 Sep 2025 21:17:54 +0000
+Message-ID: <437409.c3342054518@nixpkgs.nixlore.dev>
+In-Reply-To: <437409@nixpkgs.nixlore.dev>
+References: <437409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437126
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437409#issuecomment-3342054518
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build gixy gixy.passthru.tests
