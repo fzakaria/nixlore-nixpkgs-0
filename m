@@ -1,15 +1,15 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "theEpicjosh" <theEpicjosh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsidp: init at 0.0.4, nixos/tsidp: init module
-Date: Sat, 27 Sep 2025 17:02:56 +0000
-Message-ID: <446033.c3341920803@nixpkgs.nixlore.dev>
-In-Reply-To: <446033@nixpkgs.nixlore.dev>
-References: <446033@nixpkgs.nixlore.dev>
+Subject: Re: calibre: ebook-edit and ebook-viewer do not run
+Date: Sat, 27 Sep 2025 17:25:14 +0000
+Message-ID: <445670.c3341932318@nixpkgs.nixlore.dev>
+In-Reply-To: <445670@nixpkgs.nixlore.dev>
+References: <445670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446033#issuecomment-3341920803
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445670#issuecomment-3341932318
+X-GitHub-Login: theEpicjosh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes you're right, fixed.
+That is true. After updating to the latest unstable build, the issue is fixed! Apologies again.
