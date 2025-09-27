@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makeself: 2.5.0 -> 2.6.0
-Date: Sat, 27 Sep 2025 08:47:40 +0000
-Message-ID: <446580.patch.be4ece34f3f7@nixpkgs.nixlore.dev>
-In-Reply-To: <446580@nixpkgs.nixlore.dev>
-References: <446580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.41.0 -> 0.42.0
+Date: Sat, 27 Sep 2025 08:48:38 +0000
+Message-ID: <446571.c3341416050@nixpkgs.nixlore.dev>
+In-Reply-To: <446571@nixpkgs.nixlore.dev>
+References: <446571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446580/commits/be4ece34f3f761af90a333162d85be87b0a4b27a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446571#issuecomment-3341416050
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/makeself/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/makeself/package.nix b/pkgs/by-name/ma/makeself/package.nix
-index 3c329f6fc0cd..de6d35c66c14 100644
---- a/pkgs/by-name/ma/makeself/package.nix
-+++ b/pkgs/by-name/ma/makeself/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "makeself";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "megastep";
-     repo = "makeself";
-     tag = "release-${version}";
-     fetchSubmodules = true;
--    hash = "sha256-QPisihCGnzG9gaZyb/bUroWdPAoC2GdQiz1tSkoScjs=";
-+    hash = "sha256-F5lx8B2C8CsEUXQPQTK1q8PAMf5yzIEAqq3zbYnseTs=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446571`
+Commit: [`2902901dc7be330ac9ac4caf675d63b28a765ae3`](https://github.com/NixOS/nixpkgs/commit/2902901dc7be330ac9ac4caf675d63b28a765ae3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2902901dc7be330ac9ac4caf675d63b28a765ae3..pull/446571/head))
+Merge: [`0f17817c3dd8f7138d3d2f25ae78a31bff0c9d03`](https://github.com/NixOS/nixpkgs/commit/0f17817c3dd8f7138d3d2f25ae78a31bff0c9d03)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/18057203243
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- codex
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- codex
