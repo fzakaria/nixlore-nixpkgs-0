@@ -1,45 +1,42 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "Braian A. Diez" <bdiez19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exploitdb: fix nix/store path warning
-Date: Sat, 27 Sep 2025 03:30:03 +0000
-Message-ID: <446526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exploitdb: fix nix/store path warning
+Date: Sat, 27 Sep 2025 03:30:04 +0000
+Message-ID: <446526.patch.57656dad044f@nixpkgs.nixlore.dev>
+In-Reply-To: <446526@nixpkgs.nixlore.dev>
+References: <446526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446526/commits/57656dad044fc2f65ef500c39ef10f21781e5f5f
 X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request aims to fix a warning that appears when using the program. As shown in the screenshot, the warning appears constantly, which can be annoying when using it frequently for pen testing.
-
-|  exploitdb without the change  |  exploitdb with the change   |
-|-----|----|
-| https://github.com/user-attachments/assets/002503ee-d274-46f0-96d5-6c48d7113aaa |https://github.com/user-attachments/assets/789dec32-1bf4-41a2-ba65-b707f3eb33de |
-
-Packaging improvements:
-
-* Updated the `substituteInPlace` command in the install phase to replace hardcoded `/opt/exploitdb` and `/opt/exploitdb-papers` paths in `.searchsploit_rc` with the correct Nix store path, ensuring `searchsploit` works out of the box.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/446526
-base-commit: 9eb103501fe7eb6ad521129e54e7b988517efc04
+ pkgs/by-name/ex/exploitdb/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
+index 135dea9f4a95..36496b0a25e0 100644
+--- a/pkgs/by-name/ex/exploitdb/package.nix
++++ b/pkgs/by-name/ex/exploitdb/package.nix
+@@ -4,7 +4,6 @@
+   fetchFromGitLab,
+   makeWrapper,
+ }:
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "exploitdb";
+   version = "2025-09-18";
+@@ -22,6 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preInstall
+     mkdir -p $out/bin $out/share
+     cp --recursive . $out/share/exploitdb
++
++    substituteInPlace $out/share/exploitdb/.searchsploit_rc \
++      --replace-fail 'path_array+=("/opt/exploitdb")' 'path_array+=("'$out'/share/exploitdb")' \
++      --replace-fail 'path_array+=("/opt/exploitdb-papers")' 'path_array+=("'$out'/share/exploitdb")'
++
+     makeWrapper $out/share/exploitdb/searchsploit $out/bin/searchsploit
+     runHook postInstall
+   '';
