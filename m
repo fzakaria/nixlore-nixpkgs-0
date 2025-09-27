@@ -1,34 +1,25 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ci/treefmt: add nixf-diagnose
-Date: Sat, 27 Sep 2025 15:17:07 +0000
-Message-ID: <438559.rc2384210109@nixpkgs.nixlore.dev>
-In-Reply-To: <438559.patch.91a8fee3aaf7@nixpkgs.nixlore.dev>
-References: <438559@nixpkgs.nixlore.dev> <438559.patch.91a8fee3aaf7@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 15:23:47 +0000
+Message-ID: <438559.r3274973839@nixpkgs.nixlore.dev>
+In-Reply-To: <438559@nixpkgs.nixlore.dev>
+References: <438559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559#discussion_r2384210109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559#pullrequestreview-3274973839
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/default.nix b/ci/default.nix
-> @@ -87,6 +87,32 @@ let
->            "pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml"
->          ];
->  
-> +        programs.nixf-diagnose.enable = true;
-> +        settings.formatter.nixf-diagnose = {
-> +          # Make sure nixfmt cleans up behind nixf-diagnose.
+Approved.
 
-```suggestion
-          # Ensure nixfmt cleans up after nixf-diagnose.
-```
+2 nits with the comments in `ci/default.nix`, and some confusion about the redundant-parentheses rule not applying to all redundant parentheses. 
 
-or
+Also, I don't think we fully resolved the [conversation](https://github.com/NixOS/nixpkgs/pull/438559#discussion_r2313535193) regarding clarifying parens around `or` expressions?
 
-```suggestion
-          # Run nixf-diagnose before nixfmt.
-```
+But no blockers, so LGTM.
 
-(sorry)
+Thanks for pushing to get this added; this kinda linting should help to improve the baseline code quality, or at least cleanliness.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
