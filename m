@@ -1,37 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway: unnecessary dependency on swaybg
-Date: Sat, 27 Sep 2025 07:37:58 +0000
-Message-ID: <446378.c3341352483@nixpkgs.nixlore.dev>
-In-Reply-To: <446378@nixpkgs.nixlore.dev>
-References: <446378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.2.1esr -> 140.3.0esr
+Date: Sat, 27 Sep 2025 07:42:59 +0000
+Message-ID: <446396.r3274703837@nixpkgs.nixlore.dev>
+In-Reply-To: <446396@nixpkgs.nixlore.dev>
+References: <446396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446378#issuecomment-3341352483
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446396#pullrequestreview-3274703837
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if something is a dependency by default, you can always just make it not-so.
+Approved.
 
-Here, you could make an overlay to nullify `swaybg`, this will affect all uses of `pkgs.swaybg`:
-```nix
-{
-  nixpkgs.overlays = [ (f: _: { swaybg = f.emptyDirectory; }) ];
-}
-```
-
-(I assume `pkgs.emptyDirectory` is safer than `null`...)
-
-Or override it just for `sway` as used in the module:
-
-```nix
-{ pkgs, ... }:
-{
-  programs.sway.package = pkgs.sway.override {
-    sway-unwrapped = pkgs.sway-unwrapped.override { swaybg = pkgs.emptyDirectory; };
-  };
-}
-```
-
-Regardless, the default package must be sane and include `swaybg` by default.
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
