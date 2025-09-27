@@ -1,13 +1,13 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wsl2-ssh-agent: init at 0.9.6
-Date: Sat, 27 Sep 2025 16:09:49 +0000
-Message-ID: <444409.rc2384229681@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 16:15:55 +0000
+Message-ID: <444409.rc2384233276@nixpkgs.nixlore.dev>
 In-Reply-To: <444409.rc2384219152@nixpkgs.nixlore.dev>
 References: <444409@nixpkgs.nixlore.dev> <444409.rc2384219152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444409#discussion_r2384229681
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444409#discussion_r2384233276
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Is it as you expected?
+Thank you, for this package you can have it without any args
+
+passthru.updateScript = nix-update-script { };
