@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "moinakb001" <moinakb001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clang-tools: add python tools like clang-format-diff to clang-tools
-Date: Sat, 27 Sep 2025 08:33:13 +0000
-Message-ID: <444818.rc2383995835@nixpkgs.nixlore.dev>
-In-Reply-To: <444818.patch.9f63884d844c@nixpkgs.nixlore.dev>
-References: <444818@nixpkgs.nixlore.dev> <444818.patch.9f63884d844c@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 08:54:02 +0000
+Message-ID: <444818.rc2384006104@nixpkgs.nixlore.dev>
+In-Reply-To: <444818.rc2383995835@nixpkgs.nixlore.dev>
+References: <444818@nixpkgs.nixlore.dev> <444818.rc2383995835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444818#discussion_r2383995835
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444818#discussion_r2384006104
+X-GitHub-Login: moinakb001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      if [[ -x "$script" ]]; then
 > +        cp $script $out/bin/$(basename "$script")
 
-Looking at the CMake files, these should already be getting installed to `${CMAKE_INSTALL_DATADIR}/clang`, so we should be able to just symlink to those, rather than installing duplicate copies, right?
+wrapPythonPrograms will hydrate the files anyway to put in the proper shebang. I'd rather keep the copy to avoid wrapPythonPrograms being wierd with dereferencing the symlink and writing to the file.
