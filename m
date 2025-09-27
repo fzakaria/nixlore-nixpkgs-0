@@ -1,15 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: 4.6.0 -> 4.6.1
-Date: Sat, 27 Sep 2025 09:10:12 +0000
-Message-ID: <444903.merged.1758964212@nixpkgs.nixlore.dev>
-In-Reply-To: <444903@nixpkgs.nixlore.dev>
-References: <444903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: add python tools like clang-format-diff to clang-tools
+Date: Sat, 27 Sep 2025 09:21:31 +0000
+Message-ID: <444818.rc2384013866@nixpkgs.nixlore.dev>
+In-Reply-To: <444818.rc2383995835@nixpkgs.nixlore.dev>
+References: <444818@nixpkgs.nixlore.dev> <444818.rc2383995835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444903
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444818#discussion_r2384013866
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99c4c18cb33351128d1ac7239f354c7865d3af1c.
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/default.nix b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
+> @@ -5,24 +5,36 @@
+> [...]
+>    installPhase = ''
+>      runHook preInstall
+>  
+>      mkdir -p $out/bin
+>  
+> +    for script in $pyscripts/share/clang/*; do
+> +      if [[ -x "$script" ]]; then
+> +        cp $script $out/bin/$(basename "$script")
+
+Can't you use wrapPythonProgramsIn?
