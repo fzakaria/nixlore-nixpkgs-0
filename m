@@ -1,10 +1,12 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ppp: fix build with gcc15
-Date: Sat, 27 Sep 2025 12:32:20 +0000
-Message-ID: <446631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ppp: fix build with gcc15
+Date: Sat, 27 Sep 2025 12:32:21 +0000
+Message-ID: <446631.patch.1cc4f76aa7f7@nixpkgs.nixlore.dev>
+In-Reply-To: <446631@nixpkgs.nixlore.dev>
+References: <446631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446631/commits/1cc4f76aa7f7d12cf0d3a1b8125bad5c2b38900a
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -68,52 +70,34 @@ pppdump.c:47:6: error: prototype declaration
       |      ^~~~~~~~~
 ```
 ---
+ pkgs/by-name/pp/ppp/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Tested build with:
-```bash
-nix-build --expr 'with import ./. {}; ppp.override { stdenv = gcc15Stdenv; }'
-```
-Part of fixes for gcc15 update:
-https://github.com/NixOS/nixpkgs/pull/440456
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446631
-base-commit: cd57a7125df4fc594f1e295920141994848c98f7
+diff --git a/pkgs/by-name/pp/ppp/package.nix b/pkgs/by-name/pp/ppp/package.nix
+index 280fa0522e89..b49ba381d536 100644
+--- a/pkgs/by-name/pp/ppp/package.nix
++++ b/pkgs/by-name/pp/ppp/package.nix
+@@ -2,6 +2,7 @@
+   autoreconfHook,
+   bash,
+   fetchFromGitHub,
++  fetchpatch,
+   lib,
+   libpcap,
+   libxcrypt,
+@@ -25,6 +26,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-NV8U0F8IhHXn0YuVbfFr992ATQZaXA16bb5hBIwm9Gs=";
+   };
+ 
++  patches = [
++    # Fix build with gcc15
++    # https://github.com/ppp-project/ppp/pull/548
++    (fetchpatch {
++      url = "https://github.com/ppp-project/ppp/commit/05361692ee7d6260ce5c04c9fa0e5a1aa7565323.patch";
++      hash = "sha256-ybuWyA1t9IJ1Sg06a0b0tin4qssr0qzmenfGoA1X0BE=";
++    })
++  ];
++
+   configureFlags = [
+     "--localstatedir=/var"
+     "--sysconfdir=/etc"
