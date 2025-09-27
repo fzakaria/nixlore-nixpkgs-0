@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: 12.3.11 -> 12.3.14
-Date: Sat, 27 Sep 2025 14:57:05 +0000
-Message-ID: <446663.patch.d42c0242f696@nixpkgs.nixlore.dev>
-In-Reply-To: <446663@nixpkgs.nixlore.dev>
-References: <446663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash2048: init at 1.0
+Date: Sat, 27 Sep 2025 14:57:49 +0000
+Message-ID: <446635.c3341840474@nixpkgs.nixlore.dev>
+In-Reply-To: <446635@nixpkgs.nixlore.dev>
+References: <446635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446663/commits/d42c0242f69657276b70dae6141475318c6f96d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446635#issuecomment-3341840474
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Just a [side-note](https://github.com/JosefZIla/bash2048/blob/master/README.md?rgh-link-date=2025-09-27T14%3A30%3A47Z):
+> 
+> > [DEPRECATED] This Repository is No Longer Maintained
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index 7ea97496ac4f..87be2176a439 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -10,16 +10,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "12.3.11";
-+  version = "12.3.14";
- 
-   src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     tag = finalAttrs.version;
--    hash = "sha256-+vdiBJKdK+Wi12eCyD7MhKcZEhbqx7GoZ4H2CltM3B4=";
-+    hash = "sha256-nCN7tl2qiuJ/StMzly7stM/LWwnKH3Hx87u8CsO8ZD4=";
-   };
- 
--  vendorHash = "sha256-RmJaxC0tY6/1Z+LLhhMzDcaKHCKNjJug4vRlKwIqzPs=";
-+  vendorHash = "sha256-p/lNxm9EX2d2iNUaE8nSmvgB39LTNhJERhzfY08ayBU=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+Yup I have noticed. Idk if I should include this anywhere in the package file or not. It's a cool piece of software that still works and imo is worth packaging out :slightly_smiling_face:. I have intentionally skipped including updateScript for that reason. Given that it's unlikely to be ever updated.
