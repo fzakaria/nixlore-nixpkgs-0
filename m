@@ -1,17 +1,17 @@
-From: "non-bin" <non-bin@users.noreply.github.com>
+From: "Vortriz" <Vortriz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beszel: 0.12.3 -> 0.12.9
-Date: Sat, 27 Sep 2025 05:22:02 +0000
-Message-ID: <445185.rc2383895160@nixpkgs.nixlore.dev>
-In-Reply-To: <445185.rc2372099364@nixpkgs.nixlore.dev>
-References: <445185@nixpkgs.nixlore.dev> <445185.rc2372099364@nixpkgs.nixlore.dev>
+Subject: Re: julia: packages precompile even after build stage when using `withPackages`
+Date: Sat, 27 Sep 2025 05:32:45 +0000
+Message-ID: <445298.c3341225072@nixpkgs.nixlore.dev>
+In-Reply-To: <445298@nixpkgs.nixlore.dev>
+References: <445298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445185#discussion_r2383895160
-X-GitHub-Login: non-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445298#issuecomment-3341225072
+X-GitHub-Login: Vortriz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
+@thomasjm The setup is exactly the same as I described my original comment. The flake is the same. I ran `using Plots` in Julia REPL and it threw that error.
 
-Honestly I'm really new to writing nix modules so I don't think I understand what whis does, or your comment about `rec` and `finalAttrs` :P
+I ensured that `~/.julia` and `~/.local/share/julia` don't exist before running this.
