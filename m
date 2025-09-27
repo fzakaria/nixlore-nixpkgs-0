@@ -1,17 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nebunebu" <nebunebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: init strings.join
-Date: Sat, 27 Sep 2025 22:12:31 +0000
-Message-ID: <446278.r3275163054@nixpkgs.nixlore.dev>
-In-Reply-To: <446278@nixpkgs.nixlore.dev>
-References: <446278@nixpkgs.nixlore.dev>
+Subject: Re: METEOR-GIT: panic - runtime error when executing 'meteor'
+Date: Sat, 27 Sep 2025 22:30:14 +0000
+Message-ID: <446362.c3342085606@nixpkgs.nixlore.dev>
+In-Reply-To: <446362@nixpkgs.nixlore.dev>
+References: <446362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446278#pullrequestreview-3275163054
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446362#issuecomment-3342085606
+X-GitHub-Login: nebunebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I only have x86_64-linux machines and I do not even use this program. I packaged it mainly as an experiment in contributing to nixpkgs. 
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+On x86_64, it ran with `nix run nixpkgs/nixos-unstable#meteor-git`.
+
+If any of you who use this would like to become maintainer, I'm more than willing to do whatever is needed of me to facilitate that.
