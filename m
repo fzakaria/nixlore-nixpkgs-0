@@ -1,18 +1,27 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/crowdsec-firewall-bouncer: init module
-Date: Sat, 27 Sep 2025 15:45:29 +0000
-Message-ID: <446106.c3341871177@nixpkgs.nixlore.dev>
-In-Reply-To: <446106@nixpkgs.nixlore.dev>
-References: <446106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: init at 0.0.328
+Date: Sat, 27 Sep 2025 15:52:33 +0000
+Message-ID: <446186.rc2384223995@nixpkgs.nixlore.dev>
+In-Reply-To: <446186.rc2384090511@nixpkgs.nixlore.dev>
+References: <446186@nixpkgs.nixlore.dev> <446186.rc2384090511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446106#issuecomment-3341871177
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446186#discussion_r2384223995
+X-GitHub-Login: dbreyfogle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On second thought, the bouncer could be automatically registered to the locally running `crowdsec` service in a similar way as the `crowdsec-setup` of the `crowdsec` module.
--> This could also potentially allow adding module tests as it would no longer require manual intervention
+> diff --git a/pkgs/by-name/gh/gh-copilot-cli/package.nix b/pkgs/by-name/gh/gh-copilot-cli/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  buildNpmPackage,
+> +  fetchzip,
+> +  nodejs_22,
+> +  nix-update-script,
+> +}:
+> +
+> +buildNpmPackage rec {
+> +  pname = "gh-copilot-cli";
 
-Converting the PR to draft while I'm working on this
+I agree, but I noticed `github-copilot-cli` has been used previously and is in the list of deprecated aliases. Not really sure if that means it shouldn't be used or if we can delete the throw and safely use the name
