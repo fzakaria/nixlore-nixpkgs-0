@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "brady444" <brady444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.awswrangler: 3.12.1 -> 3.13.0
-Date: Sat, 27 Sep 2025 09:39:59 +0000
-Message-ID: <446593.c3341452229@nixpkgs.nixlore.dev>
-In-Reply-To: <446593@nixpkgs.nixlore.dev>
-References: <446593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdscript-formatter: init at 0.9.1
+Date: Sat, 27 Sep 2025 09:40:23 +0000
+Message-ID: <446591.c3341452541@nixpkgs.nixlore.dev>
+In-Reply-To: <446591@nixpkgs.nixlore.dev>
+References: <446591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446593#issuecomment-3341452229
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446591#issuecomment-3341452541
+X-GitHub-Login: brady444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 446593`
-Commit: `6ad38065da53cd92246f72687a7e4baf0ab6ae86`
+Command: `nixpkgs-review pr 446591`
+Commit: `e9dc644b667519500fb8019756c9874b31bde3e2`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python313Packages.awswrangler
-- python313Packages.awswrangler.dist
+- gdscript-formatter
