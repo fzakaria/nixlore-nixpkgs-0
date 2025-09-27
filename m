@@ -1,19 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Shavyn" <Shavyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] john: fix hash mismatch on source
-Date: Sat, 27 Sep 2025 15:10:56 +0000
-Message-ID: <446519.r3274978491@nixpkgs.nixlore.dev>
-In-Reply-To: <446519@nixpkgs.nixlore.dev>
-References: <446519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snx-rs: 4.8.0 -> 4.8.1
+Date: Sat, 27 Sep 2025 15:51:28 +0000
+Message-ID: <446547.r3274997943@nixpkgs.nixlore.dev>
+In-Reply-To: <446547@nixpkgs.nixlore.dev>
+References: <446547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446519#pullrequestreview-3274978491
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446547#pullrequestreview-3274997943
+X-GitHub-Login: Shavyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Reviewed-by: Shavyn <Shavyn@users.noreply.github.com>
