@@ -1,49 +1,78 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.gradio-client: modify updateScript
-Date: Sat, 27 Sep 2025 04:11:29 +0000
-Message-ID: <446537.patch.24146425a899@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.gradio-client: 1.12.1 -> 2.0.1
+Date: Sat, 27 Sep 2025 04:11:30 +0000
+Message-ID: <446537.patch.1379ae70af0d@nixpkgs.nixlore.dev>
 In-Reply-To: <446537@nixpkgs.nixlore.dev>
 References: <446537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446537/commits/24146425a899689ca765857b0d9abcd7c258c441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446537/commits/1379ae70af0d683f46b9e54298a36d45a598f3c7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change is needed because nix-update only checks so
-many versions, so sometimes gradio's releases align such that no
-version for gradio_client is present in the first N releases.
+Despite the pinned `rev`, this is exactly version 2.0.1, not unstable.
+See gradio-app/gradio#12478.
+
+Upstream issue: gradio-app/gradio#12541.
+
+Changelog: https://github.com/gradio-app/gradio/blob/7a8894d7249ee20c2f7a896237e290e99661fd43/client/python/CHANGELOG.md
 ---
- pkgs/development/python-modules/gradio/client.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../python-modules/gradio/client.nix          | 25 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
-index 6b988668be73..a13b50395ba4 100644
+index a13b50395ba4..d4c02beafb07 100644
 --- a/pkgs/development/python-modules/gradio/client.nix
 +++ b/pkgs/development/python-modules/gradio/client.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  nix-update-script,
-+  gitUpdater,
+@@ -31,7 +31,7 @@
  
-   # build-system
-   hatchling,
-@@ -110,11 +110,9 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "gradio-client";
+-  version = "1.12.1";
++  version = "2.0.1";
+   pyproject = true;
  
-   __darwinAllowLocalNetworking = true;
- 
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version-regex"
--      "gradio_client@(.*)"
--    ];
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "gradio_client@";
-+    ignoredVersions = ".*-(beta|dev).*";
+   # no tests on pypi
+@@ -39,13 +39,25 @@ buildPythonPackage rec {
+     owner = "gradio-app";
+     repo = "gradio";
+     # not to be confused with @gradio/client@${version}
+-    tag = "gradio_client@${version}";
+-    sparseCheckout = [ "client/python" ];
+-    hash = "sha256-Q0sEn7trWVVWh2XNZam10axuQBiPZvq//qTIR5WJn+4=";
++    # tag = "gradio_client@${version}";
++    # TODO: switch back to a tag next release, if they tag it.
++    rev = "7a8894d7249ee20c2f7a896237e290e99661fd43"; # 2.0.1
++    sparseCheckout = [
++      "client/python"
++      "gradio/media_assets"
++    ];
++    hash = "sha256-p3okK48DJjjyvUzedNR60r5P8aKUxjE+ocb3EplZ6Uk=";
    };
  
-   meta = {
+   sourceRoot = "${src.name}/client/python";
+ 
++  postPatch = ''
++    # Because we set sourceRoot above, the folders "client/python"
++    # don't exist, as far as this is concerned.
++    substituteInPlace test/conftest.py \
++      --replace-fail 'from client.python.test import media_data' 'import media_data'
++  '';
++
+   # upstream adds upper constraints because they can, not because the need to
+   # https://github.com/gradio-app/gradio/pull/4885
+   pythonRelaxDeps = [
+@@ -81,6 +93,11 @@ buildPythonPackage rec {
+   # ensuring we don't propagate this intermediate build
+   disallowedReferences = [ gradio.sans-reverse-dependencies ];
+ 
++  postInstall = ''
++    mkdir -p $out/lib/gradio
++    cp -r ../../gradio/media_assets $out/lib/gradio
++  '';
++
+   # Add a pytest hook skipping tests that access network, marking them as "Expected fail" (xfail).
+   preCheck = ''
+     cat ${./conftest-skip-network-errors.py} >> test/conftest.py
