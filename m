@@ -1,15 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffutils: fix tests on pkgsMusl.pkgsLLVM
-Date: Sat, 27 Sep 2025 08:41:58 +0000
-Message-ID: <446393.c3341408545@nixpkgs.nixlore.dev>
-In-Reply-To: <446393@nixpkgs.nixlore.dev>
-References: <446393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xformers: 0.0.32.post2 -> 0.0.30
+Date: Sat, 27 Sep 2025 08:43:38 +0000
+Message-ID: <446320.c3341410422@nixpkgs.nixlore.dev>
+In-Reply-To: <446320@nixpkgs.nixlore.dev>
+References: <446320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446393#issuecomment-3341408545
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446320#issuecomment-3341410422
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgsMusl.diffutils is cached, even…
+Stopping the bot can be done with a regex on the nix update script.
+Thats more work than what is worth , its easy enough to mark the pr as draft when it comes.
