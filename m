@@ -1,172 +1,140 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ir-lv2: move to by-name
-Date: Sat, 27 Sep 2025 08:59:10 +0000
-Message-ID: <446584.patch.b6b1c049efdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] melmatcheq-lv2: move to by-name
+Date: Sat, 27 Sep 2025 08:59:11 +0000
+Message-ID: <446584.patch.0f059225868c@nixpkgs.nixlore.dev>
 In-Reply-To: <446584@nixpkgs.nixlore.dev>
 References: <446584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446584/commits/b6b1c049efdd2276ba3be4d66cb0ad0890712f5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446584/commits/0f059225868cb2d00974fd145899d7f3b4371605
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ir.lv2/default.nix | 56 ----------------------
- pkgs/by-name/ir/ir-lv2/package.nix         | 56 ++++++++++++++++++++++
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  2 -
- 4 files changed, 57 insertions(+), 58 deletions(-)
- delete mode 100644 pkgs/applications/audio/ir.lv2/default.nix
- create mode 100644 pkgs/by-name/ir/ir-lv2/package.nix
+ .../audio/melmatcheq.lv2/default.nix          | 40 -------------------
+ pkgs/by-name/me/melmatcheq-lv2/package.nix    | 40 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 41 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/audio/melmatcheq.lv2/default.nix
+ create mode 100644 pkgs/by-name/me/melmatcheq-lv2/package.nix
 
-diff --git a/pkgs/applications/audio/ir.lv2/default.nix b/pkgs/applications/audio/ir.lv2/default.nix
+diff --git a/pkgs/applications/audio/melmatcheq.lv2/default.nix b/pkgs/applications/audio/melmatcheq.lv2/default.nix
 deleted file mode 100644
-index 797c452c861f..000000000000
---- a/pkgs/applications/audio/ir.lv2/default.nix
+index 6d2d3c991488..000000000000
+--- a/pkgs/applications/audio/melmatcheq.lv2/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchgit,
--  fftw,
--  gtk2,
+-  fetchFromGitHub,
+-  xorg,
+-  xorgproto,
+-  cairo,
 -  lv2,
--  libsamplerate,
--  libsndfile,
 -  pkg-config,
--  zita-convolver,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "ir.lv2";
--  version = "0-unstable-2018-06-21";
+-stdenv.mkDerivation rec {
+-  pname = "MelMatchEQ.lv2";
+-  version = "0.1";
 -
--  src = fetchgit {
--    url = "https://git.hq.sig7.se/ir.lv2.git";
--    rev = "38bf3ec7d370d8234dd55be99c14cf9533b43c60";
--    sha256 = "sha256-5toZYQX2oIAfQ5XPMMN+HGNE4FOE/t6mciih/OpU1dw=";
+-  src = fetchFromGitHub {
+-    owner = "brummer10";
+-    repo = "MelMatchEQ.lv2";
+-    rev = "v${version}";
+-    sha256 = "1s805jgb9msxfq9047s7pxrngizb00w8sm4z94iii80ba65rd20x";
 -  };
--
--  buildInputs = [
--    fftw
--    gtk2
--    lv2
--    libsamplerate
--    libsndfile
--    zita-convolver
--  ];
 -
 -  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [
+-    xorg.libX11
+-    xorgproto
+-    cairo
+-    lv2
+-  ];
 -
--  env.NIX_CFLAGS_COMPILE = "-fpermissive";
--
--  postBuild = "make convert4chan";
--
--  installPhase = ''
--    mkdir -p "$out/bin"
--    mkdir "$out/include"
--    mkdir -p "$out/share/doc"
--
--    make PREFIX="$out" INSTDIR="$out/lib/lv2" install
--    install -Dm755 convert4chan "$out/bin/convert4chan"
--  '';
+-  installFlags = [ "INSTALL_DIR=$(out)/lib/lv2" ];
 -
 -  meta = with lib; {
--    homepage = "http://factorial.hu/plugins/lv2/ir";
--    description = "Zero-latency, realtime, high performance signal convolver especially for creating reverb effects";
--    license = licenses.gpl2;
--    maintainers = [ maintainers.magnetophon ];
+-    homepage = "https://github.com/brummer10/MelMatchEQ.lv2";
+-    description = "Profiling EQ using a 26 step Mel Frequency Band";
+-    maintainers = with maintainers; [ magnetophon ];
+-    license = licenses.gpl2Plus;
 -    platforms = platforms.linux;
--    mainProgram = "convert4chan";
 -  };
 -}
-diff --git a/pkgs/by-name/ir/ir-lv2/package.nix b/pkgs/by-name/ir/ir-lv2/package.nix
+diff --git a/pkgs/by-name/me/melmatcheq-lv2/package.nix b/pkgs/by-name/me/melmatcheq-lv2/package.nix
 new file mode 100644
-index 000000000000..797c452c861f
+index 000000000000..6d2d3c991488
 --- /dev/null
-+++ b/pkgs/by-name/ir/ir-lv2/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/me/melmatcheq-lv2/package.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchgit,
-+  fftw,
-+  gtk2,
++  fetchFromGitHub,
++  xorg,
++  xorgproto,
++  cairo,
 +  lv2,
-+  libsamplerate,
-+  libsndfile,
 +  pkg-config,
-+  zita-convolver,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "ir.lv2";
-+  version = "0-unstable-2018-06-21";
++stdenv.mkDerivation rec {
++  pname = "MelMatchEQ.lv2";
++  version = "0.1";
 +
-+  src = fetchgit {
-+    url = "https://git.hq.sig7.se/ir.lv2.git";
-+    rev = "38bf3ec7d370d8234dd55be99c14cf9533b43c60";
-+    sha256 = "sha256-5toZYQX2oIAfQ5XPMMN+HGNE4FOE/t6mciih/OpU1dw=";
++  src = fetchFromGitHub {
++    owner = "brummer10";
++    repo = "MelMatchEQ.lv2";
++    rev = "v${version}";
++    sha256 = "1s805jgb9msxfq9047s7pxrngizb00w8sm4z94iii80ba65rd20x";
 +  };
 +
++  nativeBuildInputs = [ pkg-config ];
 +  buildInputs = [
-+    fftw
-+    gtk2
++    xorg.libX11
++    xorgproto
++    cairo
 +    lv2
-+    libsamplerate
-+    libsndfile
-+    zita-convolver
 +  ];
 +
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  env.NIX_CFLAGS_COMPILE = "-fpermissive";
-+
-+  postBuild = "make convert4chan";
-+
-+  installPhase = ''
-+    mkdir -p "$out/bin"
-+    mkdir "$out/include"
-+    mkdir -p "$out/share/doc"
-+
-+    make PREFIX="$out" INSTDIR="$out/lib/lv2" install
-+    install -Dm755 convert4chan "$out/bin/convert4chan"
-+  '';
++  installFlags = [ "INSTALL_DIR=$(out)/lib/lv2" ];
 +
 +  meta = with lib; {
-+    homepage = "http://factorial.hu/plugins/lv2/ir";
-+    description = "Zero-latency, realtime, high performance signal convolver especially for creating reverb effects";
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.magnetophon ];
++    homepage = "https://github.com/brummer10/MelMatchEQ.lv2";
++    description = "Profiling EQ using a 26 step Mel Frequency Band";
++    maintainers = with maintainers; [ magnetophon ];
++    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
-+    mainProgram = "convert4chan";
 +  };
 +}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index bbbed1b95cf3..cc07973a4efa 100644
+index cc07973a4efa..f8bdfab02049 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1195,6 +1195,7 @@ mapAliases {
-   ipfs-migrator-unwrapped = kubo-migrator-unwrapped; # Added 2022-09-27
-   ipfs-migrator = kubo-migrator; # Added 2022-09-27
-   iproute = throw "'iproute' has been renamed to/replaced by 'iproute2'"; # Converted to throw 2024-10-17
-+  ir.lv2 = ir-lv2; # Added 2025-09-37
-   irrlichtmt = throw "irrlichtmt has been removed because it was moved into the Minetest repo"; # Added 2024-08-12
-   isl_0_11 = throw "isl_0_11 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-13
-   isl_0_14 = throw "isl_0_14 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-09-13
+@@ -1602,6 +1602,7 @@ mapAliases {
+   mailcore2 = throw "'mailcore2' has been removed due to lack of upstream maintenance."; # Added 2025-06-09
+   mailctl = throw "mailctl has been renamed to oama"; # Added 2024-08-19
+   mailman-rss = throw "The mailman-rss package was dropped since it was unmaintained."; # Added 2024-06-21
++  melmatcheq.lv2 = melmatcheq-lv2; # Added 2025-09-27
+   mariadb_105 = throw "'mariadb_105' has been removed because it reached its End of Life. Consider upgrading to 'mariadb_106'."; # Added 2025-04-26
+   mariadb_110 = throw "mariadb_110 has been removed from nixpkgs, please switch to another version like mariadb_114"; # Added 2024-08-15
+   mariadb-client = hiPrio mariadb.client; # added 2019.07.28
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d92634cb035..f06aa63af472 100644
+index f06aa63af472..e5e7bdaba66a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11931,8 +11931,6 @@ with pkgs;
-     lua = lua5_1;
-   };
+@@ -12166,8 +12166,6 @@ with pkgs;
+   mediaelch-qt5 = callPackage ../by-name/me/mediaelch/package.nix { qtVersion = 5; };
+   mediaelch-qt6 = mediaelch;
  
--  ir.lv2 = callPackage ../applications/audio/ir.lv2 { };
+-  melmatcheq.lv2 = callPackage ../applications/audio/melmatcheq.lv2 { };
 -
-   jabcode = callPackage ../development/libraries/jabcode { };
- 
-   jabcode-writer = callPackage ../development/libraries/jabcode {
+   mendeley = libsForQt5.callPackage ../applications/office/mendeley {
+     gconf = gnome2.GConf;
+   };
