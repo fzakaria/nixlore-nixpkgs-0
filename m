@@ -1,54 +1,30 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] irrd: modernize
-Date: Sat, 27 Sep 2025 08:18:05 +0000
-Message-ID: <446574.patch.05a81726bf90@nixpkgs.nixlore.dev>
-In-Reply-To: <446574@nixpkgs.nixlore.dev>
-References: <446574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.amazon-ion: use pytest_7
+Date: Sat, 27 Sep 2025 08:18:48 +0000
+Message-ID: <446573.c3341394813@nixpkgs.nixlore.dev>
+In-Reply-To: <446573@nixpkgs.nixlore.dev>
+References: <446573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446574/commits/05a81726bf906786d3d8a1543c2b6a3afc77c066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446573#issuecomment-3341394813
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irrd/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ir/irrd/package.nix b/pkgs/by-name/ir/irrd/package.nix
-index 92d58918c001..b9d5343b0031 100644
---- a/pkgs/by-name/ir/irrd/package.nix
-+++ b/pkgs/by-name/ir/irrd/package.nix
-@@ -42,7 +42,7 @@ in
- py.pkgs.buildPythonPackage rec {
-   pname = "irrd";
-   version = "4.5.0b1";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "irrdnet";
-@@ -55,11 +55,10 @@ py.pkgs.buildPythonPackage rec {
-     substituteInPlace pyproject.toml \
-       --replace-fail py-radix py-radix-sr
-   '';
-+
-   pythonRelaxDeps = true;
- 
--  nativeBuildInputs = with python3.pkgs; [
--    poetry-core
--  ];
-+  build-system = with python3.pkgs; [ poetry-core ];
- 
-   nativeCheckInputs = [
-     git
-@@ -76,7 +75,7 @@ py.pkgs.buildPythonPackage rec {
-     httpx
-   ]);
- 
--  propagatedBuildInputs =
-+  dependencies =
-     with py.pkgs;
-     [
-       python-gnupg
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446573`
+Commit: `0fb1590db0a4223b1f9b3d37bad69169cf8a7847`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.amazon-ion
+- python312Packages.amazon-ion.dist
+- python313Packages.amazon-ion
+- python313Packages.amazon-ion.dist
