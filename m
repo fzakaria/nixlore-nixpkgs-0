@@ -1,15 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unsloth: add CUDA tests using GPU
-Date: Sat, 27 Sep 2025 00:02:23 +0000
-Message-ID: <441728.c3340832639@nixpkgs.nixlore.dev>
-In-Reply-To: <441728@nixpkgs.nixlore.dev>
-References: <441728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-06-30 -> 0.1.0-unstable-2025-09-10
+Date: Sat, 27 Sep 2025 08:25:52 +0000
+Message-ID: <441702.c3341398018@nixpkgs.nixlore.dev>
+In-Reply-To: <441702@nixpkgs.nixlore.dev>
+References: <441702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441728#issuecomment-3340832639
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441702#issuecomment-3341398018
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hoh #446320 is merged. Please rebase on `master`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 441702`
+
+Logs: https://github.com/Emin017/nixpkgs-review-gha/actions/runs/18057027310
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ieda
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ieda
