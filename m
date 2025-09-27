@@ -1,78 +1,43 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.gradio-client: 1.12.1 -> 2.0.1
-Date: Sat, 27 Sep 2025 04:11:30 +0000
-Message-ID: <446537.patch.1379ae70af0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.gradio-pdf: 0.0.22 -> 0.0.23
+Date: Sat, 27 Sep 2025 04:11:31 +0000
+Message-ID: <446537.patch.e434fb5db4e7@nixpkgs.nixlore.dev>
 In-Reply-To: <446537@nixpkgs.nixlore.dev>
 References: <446537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446537/commits/1379ae70af0d683f46b9e54298a36d45a598f3c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446537/commits/e434fb5db4e76100eb48ba76bfe18308ebea1968
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Despite the pinned `rev`, this is exactly version 2.0.1, not unstable.
-See gradio-app/gradio#12478.
-
-Upstream issue: gradio-app/gradio#12541.
-
-Changelog: https://github.com/gradio-app/gradio/blob/7a8894d7249ee20c2f7a896237e290e99661fd43/client/python/CHANGELOG.md
+Diff: https://github.com/freddyaboulton/gradio-pdf/compare/8833e9cd419d2a5eeff98e3ae8cbe690913bcfce...57deb0bd2823a9a75c5da498cc39a85f8fd4ff02
 ---
- .../python-modules/gradio/client.nix          | 25 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/gradio-pdf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
-index a13b50395ba4..d4c02beafb07 100644
---- a/pkgs/development/python-modules/gradio/client.nix
-+++ b/pkgs/development/python-modules/gradio/client.nix
-@@ -31,7 +31,7 @@
+diff --git a/pkgs/development/python-modules/gradio-pdf/default.nix b/pkgs/development/python-modules/gradio-pdf/default.nix
+index 1b86c84fbef3..26e990d0d275 100644
+--- a/pkgs/development/python-modules/gradio-pdf/default.nix
++++ b/pkgs/development/python-modules/gradio-pdf/default.nix
+@@ -11,7 +11,7 @@
  
- buildPythonPackage rec {
-   pname = "gradio-client";
--  version = "1.12.1";
-+  version = "2.0.1";
+ buildPythonPackage {
+   pname = "gradio-pdf";
+-  version = "0.0.22";
++  version = "0.0.23";
    pyproject = true;
  
-   # no tests on pypi
-@@ -39,13 +39,25 @@ buildPythonPackage rec {
-     owner = "gradio-app";
-     repo = "gradio";
-     # not to be confused with @gradio/client@${version}
--    tag = "gradio_client@${version}";
--    sparseCheckout = [ "client/python" ];
--    hash = "sha256-Q0sEn7trWVVWh2XNZam10axuQBiPZvq//qTIR5WJn+4=";
-+    # tag = "gradio_client@${version}";
-+    # TODO: switch back to a tag next release, if they tag it.
-+    rev = "7a8894d7249ee20c2f7a896237e290e99661fd43"; # 2.0.1
-+    sparseCheckout = [
-+      "client/python"
-+      "gradio/media_assets"
-+    ];
-+    hash = "sha256-p3okK48DJjjyvUzedNR60r5P8aKUxjE+ocb3EplZ6Uk=";
+   src = fetchFromGitHub {
+@@ -19,8 +19,8 @@ buildPythonPackage {
+     repo = "gradio-pdf";
+     # No source release on Pypi
+     # No tags on GitHub
+-    rev = "8833e9cd419d2a5eeff98e3ae8cbe690913bcfce";
+-    hash = "sha256-z9rfVnH2qANDp2ukUGSogADbwqQQzCkB7Cp/04UtEpM=";
++    rev = "57deb0bd2823a9a75c5da498cc39a85f8fd4ff02";
++    hash = "sha256-FzO8jKZw4EBqmsQ0xXqj0lqSHXxKk+rZjuluyNJVPYk=";
    };
  
-   sourceRoot = "${src.name}/client/python";
- 
-+  postPatch = ''
-+    # Because we set sourceRoot above, the folders "client/python"
-+    # don't exist, as far as this is concerned.
-+    substituteInPlace test/conftest.py \
-+      --replace-fail 'from client.python.test import media_data' 'import media_data'
-+  '';
-+
-   # upstream adds upper constraints because they can, not because the need to
-   # https://github.com/gradio-app/gradio/pull/4885
-   pythonRelaxDeps = [
-@@ -81,6 +93,11 @@ buildPythonPackage rec {
-   # ensuring we don't propagate this intermediate build
-   disallowedReferences = [ gradio.sans-reverse-dependencies ];
- 
-+  postInstall = ''
-+    mkdir -p $out/lib/gradio
-+    cp -r ../../gradio/media_assets $out/lib/gradio
-+  '';
-+
-   # Add a pytest hook skipping tests that access network, marking them as "Expected fail" (xfail).
-   preCheck = ''
-     cat ${./conftest-skip-network-errors.py} >> test/conftest.py
+   build-system = [
