@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mwdblib: 4.5.0 -> 4.6.0
-Date: Sat, 27 Sep 2025 16:34:39 +0000
-Message-ID: <446691.c3341904922@nixpkgs.nixlore.dev>
-In-Reply-To: <446691@nixpkgs.nixlore.dev>
-References: <446691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciijump: init at 1.0.2_beta-12
+Date: Sat, 27 Sep 2025 16:35:07 +0000
+Message-ID: <446693.c3341905157@nixpkgs.nixlore.dev>
+In-Reply-To: <446693@nixpkgs.nixlore.dev>
+References: <446693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446691#issuecomment-3341904922
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446693#issuecomment-3341905157
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 446691`
-Commit: `b222a1432d66a795d09ac3ec9968783bf837d0ad`
+Command: `nixpkgs-review pr 446693`
+Commit: `7b0cc0b3e1024ede301ac1f794cbba95d7de6452`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.karton-mwdb-reporter
-- python312Packages.karton-mwdb-reporter.dist
-- python312Packages.mwdblib
-- python312Packages.mwdblib.dist
-- python313Packages.karton-mwdb-reporter
-- python313Packages.karton-mwdb-reporter.dist
-- python313Packages.mwdblib
-- python313Packages.mwdblib.dist
+- asciijump
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- asciijump
