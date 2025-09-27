@@ -1,42 +1,85 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.iamdata: 0.1.202509261 -> 0.1.202509271
-Date: Sat, 27 Sep 2025 19:10:18 +0000
-Message-ID: <446741.patch.fbccb36decd7@nixpkgs.nixlore.dev>
-In-Reply-To: <446741@nixpkgs.nixlore.dev>
-References: <446741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.bumps: 1.0.2 -> 1.0.3
+Date: Sat, 27 Sep 2025 19:10:34 +0000
+Message-ID: <446733.c3341986093@nixpkgs.nixlore.dev>
+In-Reply-To: <446733@nixpkgs.nixlore.dev>
+References: <446733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446741/commits/fbccb36decd7d920c8b65fe96e252c601ec0578a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446733#issuecomment-3341986093
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202509261...v0.1.202509271
+## `nixpkgs-review` result
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202509271
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446733`
+Commit: `70e5cc7fdb44059823eeb3391ae761be084d2b18`
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 6bda5c718161..add1bbf2b647 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "iamdata";
--  version = "0.1.202509261";
-+  version = "0.1.202509271";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${version}";
--    hash = "sha256-7etTpcUGBdUyPHBIu/hO2YnR5HPjrwARK7efEsAhFJ0=";
-+    hash = "sha256-hZpNv2Yst/JtIhOFd8apaKl+Y3G3fMhmNQ70AGNI55o=";
-   };
- 
-   build-system = [ hatchling ];
+  :x: 4 packages failed to build:
+
+- python312Packages.sasmodels
+- python312Packages.sasmodels.dist
+- python313Packages.sasmodels
+- python313Packages.sasmodels.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.bumps
+- python312Packages.bumps.dist
+- python313Packages.bumps
+- python313Packages.bumps.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.sasmodels
+<pre>Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+
+Traceback (most recent call last):
+  File "/nix/store/bzvrg3w5fl6814rw2q4fly92pz53mdq8-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_impl.py", line 402, in _call_hook
+    raise BackendUnavailable(
+pyproject_hooks._impl.BackendUnavailable: Cannot import 'hatchling.build'
+
+ERROR Backend 'hatchling.build' is not available.</pre>
+
+python313Packages.sasmodels
+<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+
+Traceback (most recent call last):
+  File "/nix/store/g5f076y19h1z7gbggv0kg3ssm0llqmzy-python3.13-pyproject-hooks-1.2.0/lib/python3.13/site-packages/pyproject_hooks/_impl.py", line 402, in _call_hook
+    raise BackendUnavailable(
+    ...<4 lines>...
+    )
+pyproject_hooks._impl.BackendUnavailable: Cannot import 'hatchling.build'
+
+ERROR Backend 'hatchling.build' is not available.</pre>
