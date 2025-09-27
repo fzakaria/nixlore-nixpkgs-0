@@ -1,99 +1,49 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.gradio: add updateScript
-Date: Sat, 27 Sep 2025 04:11:28 +0000
-Message-ID: <446537.patch.016457b94c62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.gradio-client: modify updateScript
+Date: Sat, 27 Sep 2025 04:11:29 +0000
+Message-ID: <446537.patch.24146425a899@nixpkgs.nixlore.dev>
 In-Reply-To: <446537@nixpkgs.nixlore.dev>
 References: <446537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446537/commits/016457b94c62ee6b924e331723475849530b8631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446537/commits/24146425a899689ca765857b0d9abcd7c258c441
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This change is needed because nix-update only checks so
+many versions, so sometimes gradio's releases align such that no
+version for gradio_client is present in the first N releases.
 ---
- .../python-modules/gradio/default.nix         | 63 ++++++++++++-------
- 1 file changed, 42 insertions(+), 21 deletions(-)
+ pkgs/development/python-modules/gradio/client.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-index 03872f6ecd5f..1f250fa23a23 100644
---- a/pkgs/development/python-modules/gradio/default.nix
-+++ b/pkgs/development/python-modules/gradio/default.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
+index 6b988668be73..a13b50395ba4 100644
+--- a/pkgs/development/python-modules/gradio/client.nix
++++ b/pkgs/development/python-modules/gradio/client.nix
+@@ -3,7 +3,7 @@
    stdenv,
    buildPythonPackage,
    fetchFromGitHub,
-+  writeScript,
-   writeShellScriptBin,
-   gradio,
+-  nix-update-script,
++  gitUpdater,
  
-@@ -351,27 +352,47 @@ buildPythonPackage rec {
+   # build-system
+   hatchling,
+@@ -110,11 +110,9 @@ buildPythonPackage rec {
  
-   # Cyclic dependencies are fun!
-   # This is gradio without gradio-client and gradio-pdf
--  passthru.sans-reverse-dependencies =
--    (gradio.override (old: {
--      gradio-client = null;
--      gradio-pdf = null;
--    })).overridePythonAttrs
--      (old: {
--        pname = old.pname + "-sans-reverse-dependencies";
--        pythonRemoveDeps = (old.pythonRemoveDeps or [ ]) ++ [ "gradio-client" ];
--        doInstallCheck = false;
--        doCheck = false;
--        preCheck = "";
--        postInstall = ''
--          shopt -s globstar
--          for f in $out/**/*.py; do
--            cp $f "$f"i
--          done
--          shopt -u globstar
--        '';
--        pythonImportsCheck = null;
--        dontCheckRuntimeDeps = true;
--      });
-+  passthru = {
-+    sans-reverse-dependencies =
-+      (gradio.override (old: {
-+        gradio-client = null;
-+        gradio-pdf = null;
-+      })).overridePythonAttrs
-+        (old: {
-+          pname = old.pname + "-sans-reverse-dependencies";
-+          pythonRemoveDeps = (old.pythonRemoveDeps or [ ]) ++ [ "gradio-client" ];
-+          doInstallCheck = false;
-+          doCheck = false;
-+          preCheck = "";
-+          postInstall = ''
-+            shopt -s globstar
-+            for f in $out/**/*.py; do
-+              cp $f "$f"i
-+            done
-+            shopt -u globstar
-+          '';
-+          pythonImportsCheck = null;
-+          dontCheckRuntimeDeps = true;
-+        });
-+
-+    # We can't use gitUpdater, because we need to update the pnpm hash.
-+    # And we can't just use nix-update-script, because it often does not fetch
-+    # enough tags for the ones we're looking for to show up.
-+    updateScript = writeScript "update-python3Packages.gradio" ''
-+      #! /usr/bin/env nix-shell
-+      #! nix-shell -i bash -p common-updater-scripts coreutils gnugrep gnused nix-update
-+
-+      tag=$(list-git-tags \
-+            | grep "^gradio@" \
-+            | sed -e "s,^gradio@,," \
-+            | grep -v -E -e ".*-(beta|dev).*" \
-+            | sort --reverse --version-sort \
-+            | head -n 1 \
-+            | tr -d '\n' \
-+           )
-+      nix-update --version="$tag"
-+    '';
-+  };
+   __darwinAllowLocalNetworking = true;
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "gradio_client@(.*)"
+-    ];
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "gradio_client@";
++    ignoredVersions = ".*-(beta|dev).*";
+   };
  
    meta = {
-     homepage = "https://www.gradio.app/";
