@@ -1,17 +1,29 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.nidaqmx: clean-up
-Date: Sat, 27 Sep 2025 23:28:48 +0000
-Message-ID: <446745.r3275188209@nixpkgs.nixlore.dev>
-In-Reply-To: <446745@nixpkgs.nixlore.dev>
-References: <446745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: fix tests issues
+Date: Sat, 27 Sep 2025 23:31:09 +0000
+Message-ID: <446589.rc2384387255@nixpkgs.nixlore.dev>
+In-Reply-To: <446589.patch.979a95c40a46@nixpkgs.nixlore.dev>
+References: <446589@nixpkgs.nixlore.dev> <446589.patch.979a95c40a46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446745#pullrequestreview-3275188209
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446589#discussion_r2384387255
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+> @@ -72,8 +72,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-JN4GVx5rBfNBLaMpLcKgyd+CyNDafz85BXUcfg5kDXQ=";
+>    };
+>  
+> +  patches = [ ./fix-ldb-modules-path.patch ];
 
-Reviewed-by: fsagbuya <fsagbuya@users.noreply.github.com>
+```suggestion
+  patches = [
+    (replaceVars ./fix-ldb-modules-path.patch {
+      inherit ldb;
+      out = placeholder "out";
+    })
+  ];
+```
