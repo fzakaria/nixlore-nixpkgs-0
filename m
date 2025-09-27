@@ -1,37 +1,53 @@
-From: "kilianar" <mail@kilianar.de>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.80.0 -> 0.80.2
-Date: Sat, 27 Sep 2025 20:43:36 +0000
-Message-ID: <446768.patch.77467ba94724@nixpkgs.nixlore.dev>
-In-Reply-To: <446768@nixpkgs.nixlore.dev>
-References: <446768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314: build with JIT support
+Date: Sat, 27 Sep 2025 20:43:50 +0000
+Message-ID: <446749.c3342035175@nixpkgs.nixlore.dev>
+In-Reply-To: <446749@nixpkgs.nixlore.dev>
+References: <446749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446768/commits/77467ba947249b697ee7c13ad084dcae2d6c1fe5
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446749#issuecomment-3342035175
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/portfolio-performance/portfolio/releases/tag/0.80.2
----
- pkgs/by-name/po/portfolio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/portfolio/package.nix b/pkgs/by-name/po/portfolio/package.nix
-index 410fa276bb5d..ca2c05c9e186 100644
---- a/pkgs/by-name/po/portfolio/package.nix
-+++ b/pkgs/by-name/po/portfolio/package.nix
-@@ -34,11 +34,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "PortfolioPerformance";
--  version = "0.80.0";
-+  version = "0.80.2";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.x86_64.tar.gz";
--    hash = "sha256-2Qpyc4SXjQQtvDxYxrZrFt91BptlzFNC7Psl9MxII6I=";
-+    hash = "sha256-v6XtXClqihubYSr8trX4w9sNpRqaBsTFf0mI7a1m7Jc=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446749`
+Commit: [`f9ebcef9f84a981b71fdcd45c712f2f48c912d7f`](https://github.com/NixOS/nixpkgs/commit/f9ebcef9f84a981b71fdcd45c712f2f48c912d7f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f9ebcef9f84a981b71fdcd45c712f2f48c912d7f..pull/446749/head))
+Merge: [`c775be2780ad719d24ebf04eb4fa7b08d205a9a3`](https://github.com/NixOS/nixpkgs/commit/c775be2780ad719d24ebf04eb4fa7b08d205a9a3)
+
+Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/18064351446
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314
+- python314.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314
+- python314.debug
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- python314
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- python314
