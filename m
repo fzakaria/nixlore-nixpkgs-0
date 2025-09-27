@@ -1,19 +1,15 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.120.0 -> 1.121.0
-Date: Sat, 27 Sep 2025 15:40:49 +0000
-Message-ID: <445828.r3274992914@nixpkgs.nixlore.dev>
-In-Reply-To: <445828@nixpkgs.nixlore.dev>
-References: <445828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsidp: init at 0.0.4, nixos/tsidp: init module
+Date: Sat, 27 Sep 2025 16:38:17 +0000
+Message-ID: <446033.c3341907878@nixpkgs.nixlore.dev>
+In-Reply-To: <446033@nixpkgs.nixlore.dev>
+References: <446033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445828#pullrequestreview-3274992914
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446033#issuecomment-3341907878
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+Tbh I don't think you need to override anything, Go will interpret `true` and `1` the same if the flag is boolean
