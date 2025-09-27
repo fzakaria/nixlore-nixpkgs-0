@@ -1,19 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] element-{web-unwrapped,desktop}: 1.11.112 -> 1.12.0
-Date: Sat, 27 Sep 2025 02:45:56 +0000
-Message-ID: <445603.c3341066035@nixpkgs.nixlore.dev>
-In-Reply-To: <445603@nixpkgs.nixlore.dev>
-References: <445603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacsPackages.cask: 0.9.0 -> 0.9.1
+Date: Sat, 27 Sep 2025 02:49:58 +0000
+Message-ID: <445674.rc2383786784@nixpkgs.nixlore.dev>
+In-Reply-To: <445674.rc2373936196@nixpkgs.nixlore.dev>
+References: <445674@nixpkgs.nixlore.dev> <445674.rc2373936196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445603#issuecomment-3341066035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445674#discussion_r2383786784
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> EDIT: The icon does not get fixed by this change in my testing (wayland, sway, waybar).
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+> @@ -51,9 +53,9 @@ melpaBuild (finalAttrs: {
+>        substituteAllInPlace bin/cask
+>    '';
+>  
+> -  # TODO: use installBin as soon as installBin arrives Master branch
+>    postInstall = ''
+> -    install -D -t $out/bin bin/cask
+> +    installBin bin/cask
+> +    cp -R ${finalAttrs.src}/package-build $out/share/emacs/site-lisp/elpa/cask-${finalAttrs.melpaVersion}/
 
-same for KDE after a reboot... there I was a little to fast ot mark this fixed.
-
-#446520
+Noted. I have revised the PR to provide the requirements from Nixpkgs, as suggested.
