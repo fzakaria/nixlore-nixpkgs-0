@@ -1,17 +1,27 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nebula: enable reloadable configuration
-Date: Sat, 27 Sep 2025 21:28:00 +0000
-Message-ID: <444668.c3342058811@nixpkgs.nixlore.dev>
-In-Reply-To: <444668@nixpkgs.nixlore.dev>
-References: <444668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flint, ntl: Fix pkgsStatic builds, clean-up derivations
+Date: Sat, 27 Sep 2025 22:20:05 +0000
+Message-ID: <445050.rc2384365313@nixpkgs.nixlore.dev>
+In-Reply-To: <445050.rc2383536893@nixpkgs.nixlore.dev>
+References: <445050@nixpkgs.nixlore.dev> <445050.rc2383536893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444668#issuecomment-3342058811
-X-GitHub-Login: Jaculabilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445050#discussion_r2384365313
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Converting to draft until I can figure out tests, it looks like extending the existing nebula tests will be more work than expected.
+> diff --git a/pkgs/by-name/fl/flint/package.nix b/pkgs/by-name/fl/flint/package.nix
+> @@ -2,34 +2,46 @@
+> [...]
+> +    url = "https://flintlib.org/download/flint-${finalAttrs.version}.tar.gz";
+>      hash = "sha256-ZNcOUTB2z6lx4EELWMHaXTURKRPppWtE4saBtFnT6vs=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix-checkPhase-linker-errors";
+> +      url = "https://patch-diff.githubusercontent.com/raw/flintlib/flint/pull/2411.patch";
 
-Maybe we could add a second test for this instead of packing it into the existing test? Then it would be easier to write the reload test, and the existing test won't become even more complicated.
+I'm unsure what you mean. It does not seem to require a rebase. I can vendor it anyways but I'm unsure why.
