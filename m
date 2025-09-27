@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrandr-invert-colors: fix build and use current best practices.
-Date: Sat, 27 Sep 2025 12:10:28 +0000
-Message-ID: <442653.r3274871055@nixpkgs.nixlore.dev>
-In-Reply-To: <442653@nixpkgs.nixlore.dev>
-References: <442653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/loki: refine option descriptions
+Date: Sat, 27 Sep 2025 12:38:52 +0000
+Message-ID: <442975.merged.1758976732@nixpkgs.nixlore.dev>
+In-Reply-To: <442975@nixpkgs.nixlore.dev>
+References: <442975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442653#pullrequestreview-3274871055
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442975
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Merged into master as e3a3b32cc234f1683258d36c6232f150d57df015.
