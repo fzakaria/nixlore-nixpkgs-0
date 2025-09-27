@@ -1,57 +1,41 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "dmkhitaryan" <davtot111@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ivan: 059 -> 059-unstable-2025-02-20
-Date: Sat, 27 Sep 2025 23:27:37 +0000
-Message-ID: <446792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ivan: 059 -> 059-unstable-2025-02-20
+Date: Sat, 27 Sep 2025 23:27:38 +0000
+Message-ID: <446792.patch.e6502ff7fcdc@nixpkgs.nixlore.dev>
+In-Reply-To: <446792@nixpkgs.nixlore.dev>
+References: <446792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446792/commits/e6502ff7fcdcf3e8420a1fab9032a9a07412255b
 X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the `ivan` package from its latest release version 059 to the latest commit in the repo, which includes several bug fixes. The most noteworthy fix addresses [this issue](https://github.com/Attnam/ivan/pull/647) regarding missing user data directory. The problem caused crashes on Linux.
-
-Closes #444770
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/iv/ivan/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446792
-base-commit: 097dccdb3574ecfce64a0e6935b5d3c1506479ee
+diff --git a/pkgs/by-name/iv/ivan/package.nix b/pkgs/by-name/iv/ivan/package.nix
+index e681b7dfb47b..46106beb314e 100644
+--- a/pkgs/by-name/iv/ivan/package.nix
++++ b/pkgs/by-name/iv/ivan/package.nix
+@@ -13,15 +13,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-
+   pname = "ivan";
+-  version = "059";
++  version = "059-unstable-2025-02-20";
+ 
+   src = fetchFromGitHub {
+     owner = "Attnam";
+     repo = "ivan";
+-    rev = "v${version}";
+-    sha256 = "sha256-5Ijy28LLx1TGnZE6ZNQXPYfvW2KprF+91fKx2MzLEms=";
++    rev = "0000b8621bb767b594802e663686d3a1da2c5060";
++    hash = "sha256-vqrQozsNrqW4oqoJ4V5E15AsMEuHq+pyZz7EtiA5euE=";
+   };
+ 
+   nativeBuildInputs = [
