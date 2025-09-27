@@ -1,55 +1,55 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyradio: 0.9.3.11.18 -> 0.9.3.11.19
-Date: Sat, 27 Sep 2025 10:43:52 +0000
-Message-ID: <446583.c3341494239@nixpkgs.nixlore.dev>
-In-Reply-To: <446583@nixpkgs.nixlore.dev>
-References: <446583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.kfactory: 1.12.1 -> 1.14.3, python313Packages.gdsfactory: 9.12.0 -> 9.17.0
+Date: Sat, 27 Sep 2025 10:44:03 +0000
+Message-ID: <446613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446583#issuecomment-3341494239
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446613
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://hydra.nixos.org/build/308259129
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 446583`
-Commit: [`3fe2316249427c845a7bbb2e15e68b024593144c`](https://github.com/NixOS/nixpkgs/commit/3fe2316249427c845a7bbb2e15e68b024593144c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fe2316249427c845a7bbb2e15e68b024593144c..pull/446583/head))
-Merge: [`024c3d7a519bc7e70e53e3d4e7ec5fc4bcc2fe32`](https://github.com/NixOS/nixpkgs/commit/024c3d7a519bc7e70e53e3d4e7ec5fc4bcc2fe32)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18058716659
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- pyradio
-- pyradio.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pyradio
-- pyradio.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- pyradio
-- pyradio.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- pyradio
-- pyradio.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/446613
+base-commit: 5ee06ac3ee5e43940ae03cdcfe766a0112b04765
