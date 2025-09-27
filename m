@@ -1,60 +1,20 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: 0.11.2 -> 0.12.1
-Date: Sat, 27 Sep 2025 07:45:05 +0000
-Message-ID: <446564.patch.9732d6106896@nixpkgs.nixlore.dev>
-In-Reply-To: <446564@nixpkgs.nixlore.dev>
-References: <446564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] thunderbird-esr-bin-unwrapped: 140.2.1esr -> 140.3.0esr
+Date: Sat, 27 Sep 2025 07:47:48 +0000
+Message-ID: <446565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446564/commits/9732d6106896090631ddbc0cd56c157d1a366b2d
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sst/opencode/releases/tag/v0.11.3
-https://github.com/sst/opencode/releases/tag/v0.11.4
-https://github.com/sst/opencode/releases/tag/v0.11.5
-https://github.com/sst/opencode/releases/tag/v0.11.6
-https://github.com/sst/opencode/releases/tag/v0.11.7
-https://github.com/sst/opencode/releases/tag/v0.11.8
-https://github.com/sst/opencode/releases/tag/v0.12.0
-https://github.com/sst/opencode/releases/tag/v0.12.1
----
- pkgs/by-name/op/opencode/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #446396.
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index d5de6d634b1f..4a46904cf50a 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -22,12 +22,12 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "0.11.2";
-+  version = "0.12.1";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kWVDNGJS7QraLSlLh+JDvggDmskhQ0lAlKLnlmaGyQU=";
-+    hash = "sha256-ZpxHLZIc9bBzPJyvDHMjuaTEzZsHwafoBihKxe8Pr3U=";
-   };
- 
-   tui = buildGoModule {
-@@ -105,10 +105,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     outputHash =
-       {
--        x86_64-linux = "sha256-fGf2VldMlxbr9pb3B6zVL+fW1S8bRjefJW+jliTO73A=";
--        aarch64-linux = "sha256-jEsDrC/uNZKx7TvD1X9ToTFFTBgrKIeSXd5cTPBvxGI=";
--        x86_64-darwin = "sha256-U2F3mXas/iMOCqQgBY34crHtkPx5wOMeFClUAGEj4Go=";
--        aarch64-darwin = "sha256-sibjZaPzA4r/CjHg0ual5ueEELDUU1jeZjDnZEMrozI=";
-+        x86_64-linux = "sha256-YOTuzwo0ZjqVswW3bUu3pFJcmfl0X0Se8Z5jKg8/rQs=";
-+        aarch64-linux = "sha256-pLtE1Cyv4jHYGFQlVHMeKZbQqC2SkxTu2KRHN4E1NPw=";
-+        x86_64-darwin = "sha256-3JxXe889dL7TBuHPRYDsviUuwnp38XWAwFN3Te6JtDg=";
-+        aarch64-darwin = "sha256-RHg55NvI52EGTWUCCJVrilXqr3qc+vqQoT/uIUjDVvg=";
-       }
-       .${stdenv.hostPlatform.system};
-     outputHashAlgo = "sha256";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446565
+base-commit: bd1e762364c6d657a67a05b44a6c04646947e739
