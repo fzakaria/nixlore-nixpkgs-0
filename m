@@ -1,51 +1,20 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootdev-cli: 1.20.3 -> 1.20.4
-Date: Sat, 27 Sep 2025 00:03:28 +0000
-Message-ID: <446455.c3340834045@nixpkgs.nixlore.dev>
-In-Reply-To: <446455@nixpkgs.nixlore.dev>
-References: <446455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lely-core: init at 2.3.5
+Date: Sat, 27 Sep 2025 00:05:41 +0000
+Message-ID: <446485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446455#issuecomment-3340834045
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #444393.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 446455`
-Commit: [`b2f7f7166a24db9184728e41e02c64aee52fd27d`](https://github.com/NixOS/nixpkgs/commit/b2f7f7166a24db9184728e41e02c64aee52fd27d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b2f7f7166a24db9184728e41e02c64aee52fd27d..pull/446455/head))
-Merge: [`870e529c7c6b444ac249bb420ad9394c808c4886`](https://github.com/NixOS/nixpkgs/commit/870e529c7c6b444ac249bb420ad9394c808c4886)
-
-Logs: https://github.com/vinnymeller/nixpkgs-review-gha/actions/runs/18051952892
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bootdev-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bootdev-cli
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- bootdev-cli
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- bootdev-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/446485
+base-commit: f34644d88879eee717ef3c5bfef0fa432b025110
