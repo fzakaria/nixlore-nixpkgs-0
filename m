@@ -1,78 +1,133 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "Kamil Monicz" <kamil@monicz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python314: build with JIT support
-Date: Sat, 27 Sep 2025 19:32:46 +0000
-Message-ID: <446749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314: build with jit support
+Date: Sat, 27 Sep 2025 19:32:47 +0000
+Message-ID: <446749.patch.d038f42a76c2@nixpkgs.nixlore.dev>
+In-Reply-To: <446749@nixpkgs.nixlore.dev>
+References: <446749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446749/commits/d038f42a76c25a70aa12d368005d8c48ac123d3a
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.14 now builds with JIT support that can be enabled via `PYTHON_JIT=1` environment variable. While supported since 3.13, I kept it disabled to avoid massive rebuilds.
-```
-/nix/store/zjsq011f54lqla4fl3880chz072yv535-python3-3.14.0rc3/bin/python
-Python 3.14.0rc3 (main, Sep 18 2025, 08:45:38) [GCC 14.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import sys; print(sys._jit.is_available(), sys._jit.is_enabled())
-True False
->>>
-```
-``` 
-PYTHON_JIT=1 /nix/store/zjsq011f54lqla4fl3880chz072yv535-python3-3.14.0rc3/bin/python
-Python 3.14.0rc3 (main, Sep 18 2025, 08:45:38) [GCC 14.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import sys; print(sys._jit.is_available(), sys._jit.is_enabled())
-True True
->>>
-```
-https://docs.python.org/3.14/whatsnew/3.14.html#binary-releases-for-the-experimental-just-in-time-compiler
-
-> Downstream source builds and redistributors can use the [--enable-experimental-jit=yes-off](https://docs.python.org/3.14/using/configure.html#cmdoption-enable-experimental-jit) configuration option for similar behavior.
-
-JIT does not currently support free-threaded builds so it's disabled there by default.
-
-LLVM 19 is required as per https://github.com/python/cpython/blob/main/Tools/jit/README.md.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../interpreters/python/cpython/default.nix   | 58 ++++++++++++++++++-
+ 1 file changed, 55 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446749
-base-commit: 135013a6c475770c2065a341a0efe7eaa0cf0256
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 51f9a544146c..0601c756a621 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -75,6 +75,10 @@
+   enableGIL ? true,
+   enableDebug ? false,
+ 
++  # Experimental JIT toggle. Defaults: before 3.14 -> "no"; from 3.14(gil) -> "yes-off"
++  # https://docs.python.org/3/using/configure.html#cmdoption-enable-experimental-jit
++  enableExperimentalJit ? null,
++
+   # pgo (not reproducible) + -fno-semantic-interposition
+   # https://docs.python.org/3/using/configure.html#cmdoption-enable-optimizations
+   enableOptimizations ? false,
+@@ -129,6 +133,7 @@ let
+     concatMapStringsSep
+     concatStringsSep
+     enableFeature
++    fix
+     getDev
+     getLib
+     optionals
+@@ -145,11 +150,41 @@ let
+       # crypt module was removed in 3.13
+       passthru.pythonOlder "3.13";
+ 
+-  buildPackages = pkgsBuildHost;
+   inherit (passthru) pythonOnBuildForHost;
+ 
+   tzdataSupport = !withMinimalDeps && tzdata != null && passthru.pythonAtLeast "3.9";
+ 
++  enableExperimentalJitEffective =
++    if enableExperimentalJit != null then
++      enableExperimentalJit
++    else if passthru.pythonAtLeast "3.14" && !withMinimalDeps && enableGIL then
++      "yes-off"
++    else
++      "no";
++
++  pythonNoJitOverlay =
++    final: prev:
++    let
++      pythonNoJit = fix (
++        python:
++        prev.${pythonAttr}.override {
++          self = python;
++          enableExperimentalJit = "no";
++        }
++      );
++    in
++    {
++      ${pythonAttr} = pythonNoJit;
++      "${pythonAttr}Packages" = pythonNoJit.pkgs;
++    };
++
++  buildPackages = (
++    if enableExperimentalJitEffective == "no" then
++      pkgsBuildHost
++    else
++      pkgsBuildHost.extend pythonNoJitOverlay
++  );
++
+   passthru =
+     let
+       # When we override the interpreter we also need to override the spliced versions of the interpreter
+@@ -159,7 +194,7 @@ let
+       # __splices as an arg and using the cache if populated.
+       splices = {
+         pythonOnBuildForBuild = override pkgsBuildBuild.${pythonAttr};
+-        pythonOnBuildForHost = override pkgsBuildHost.${pythonAttr};
++        pythonOnBuildForHost = override buildPackages.${pythonAttr};
+         pythonOnBuildForTarget = override pkgsBuildTarget.${pythonAttr};
+         pythonOnHostForHost = override pkgsHostHost.${pythonAttr};
+         pythonOnTargetForTarget = lib.optionalAttrs (lib.hasAttr pythonAttr pkgsTargetTarget) (
+@@ -217,6 +252,20 @@ let
+       [
+         pkg-config
+       ]
++  ++ optionals (enableExperimentalJitEffective != "no") (
++    let
++      llvmPackages =
++        if passthru.pythonAtLeast "3.14" then
++          buildPackages.llvmPackages_19
++        else
++          buildPackages.llvmPackages_18;
++    in
++    [
++      llvmPackages.clang
++      llvmPackages.llvm
++      pythonOnBuildForHost
++    ]
++  )
+   ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     buildPackages.stdenv.cc
+     pythonOnBuildForHost
+@@ -483,6 +532,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals (pythonAtLeast "3.13") [
+     (enableFeature enableGIL "gil")
+   ]
++  ++ optionals (enableExperimentalJitEffective != "no") [
++    "--enable-experimental-jit=${enableExperimentalJitEffective}"
++  ]
+   ++ optionals enableOptimizations [
+     "--enable-optimizations"
+   ]
+@@ -808,7 +860,7 @@ stdenv.mkDerivation (finalAttrs: {
+         mv $out/share/doc/* $out/share/doc/python${pythonVersion}-${version}
+       '';
+ 
+-      nativeBuildInputs = with pkgsBuildBuild.python3.pkgs; [
++      nativeBuildInputs = with buildPackages.python3.pkgs; [
+         sphinxHook
+         python-docs-theme
+       ];
