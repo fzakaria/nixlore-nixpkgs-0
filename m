@@ -1,47 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/evcc: fix charger messaging
-Date: Sat, 27 Sep 2025 14:26:42 +0000
-Message-ID: <446653.patch.3c6c343d73f0@nixpkgs.nixlore.dev>
-In-Reply-To: <446653@nixpkgs.nixlore.dev>
-References: <446653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.parquet: adjust check section
+Date: Sat, 27 Sep 2025 14:27:03 +0000
+Message-ID: <446615.c3341805738@nixpkgs.nixlore.dev>
+In-Reply-To: <446615@nixpkgs.nixlore.dev>
+References: <446615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446653/commits/3c6c343d73f0feefeff1d434f17ab5b3394badfe
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446615#issuecomment-3341805738
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The scoping for these messages changed a while ago.
----
- nixos/tests/evcc.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/evcc.nix b/nixos/tests/evcc.nix
-index b9896687c2b6..589c8b55843c 100644
---- a/nixos/tests/evcc.nix
-+++ b/nixos/tests/evcc.nix
-@@ -57,19 +57,19 @@ in
-               type = "custom";
-               status = {
-                 source = "script";
--                cmd = "/bin/sh -c 'echo charger status A'";
-+                cmd = "/bin/sh -c 'echo A'";
-               };
-               enabled = {
-                 source = "script";
--                cmd = "/bin/sh -c 'echo charger enabled state false'";
-+                cmd = "/bin/sh -c 'echo false'";
-               };
-               enable = {
-                 source = "script";
--                cmd = "/bin/sh -c 'echo set charger enabled state true'";
-+                cmd = "/bin/sh -c 'echo true'";
-               };
-               maxcurrent = {
-                 source = "script";
--                cmd = "/bin/sh -c 'echo set charger max current 7200'";
-+                cmd = "/bin/sh -c 'echo 7200'";
-               };
-             }
-           ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446615`
+Commit: `6ff46b7b5ac6948add64620ee1997372953eb2ef`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.flowlogs-reader
+- python312Packages.flowlogs-reader.dist
+- python312Packages.parquet
+- python312Packages.parquet.dist
+- python313Packages.flowlogs-reader
+- python313Packages.flowlogs-reader.dist
+- python313Packages.parquet
+- python313Packages.parquet.dist
