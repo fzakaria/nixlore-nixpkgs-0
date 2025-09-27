@@ -1,27 +1,27 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] benhsm-minesweeper: init at 0.3.1
-Date: Sat, 27 Sep 2025 13:21:21 +0000
-Message-ID: <446639.c3341706657@nixpkgs.nixlore.dev>
-In-Reply-To: <446639@nixpkgs.nixlore.dev>
-References: <446639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librevna: init at 1.6.5
+Date: Sat, 27 Sep 2025 13:22:02 +0000
+Message-ID: <446590.rc2384165404@nixpkgs.nixlore.dev>
+In-Reply-To: <446590.patch.fae658c82c74@nixpkgs.nixlore.dev>
+References: <446590@nixpkgs.nixlore.dev> <446590.patch.fae658c82c74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446639#issuecomment-3341706657
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446590#discussion_r2384165404
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/librevna/package.nix b/pkgs/by-name/li/librevna/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  buildInputs = [
+> +    qt6.qtbase
+> +    libusb1
+> +    git
+> +    udev
+> +  ];
+> +
+> +  preConfigure = ''
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446639`
-Commit: `c0f2682bb424ca6b3dbb8016357eae5cc455c399`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- benhsm-minesweeper
+Is it really needed? Looks like build is fine even without these exports.
