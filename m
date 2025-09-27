@@ -1,23 +1,23 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/53] treewide: remove stringy licenses
-Date: Sat, 27 Sep 2025 13:14:43 +0000
-Message-ID: <439982.rc2384163359@nixpkgs.nixlore.dev>
-In-Reply-To: <439982.rc2362799925@nixpkgs.nixlore.dev>
-References: <439982@nixpkgs.nixlore.dev> <439982.rc2362799925@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 13:16:46 +0000
+Message-ID: <439982.rc2384163855@nixpkgs.nixlore.dev>
+In-Reply-To: <439982.patch.67af2b0ab3c2@nixpkgs.nixlore.dev>
+References: <439982@nixpkgs.nixlore.dev> <439982.patch.67af2b0ab3c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439982#discussion_r2384163359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439982#discussion_r2384163855
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/wooting-udev-rules/package.nix b/pkgs/by-name/wo/wooting-udev-rules/package.nix
-> @@ -27,7 +27,7 @@ stdenv.mkDerivation {
->      homepage = "https://help.wooting.io/article/147-configuring-device-access-for-wootility-under-linux-udev-rules";
->      description = "udev rules that give NixOS permission to communicate with Wooting keyboards";
->      platforms = platforms.linux;
-> -    license = "unknown";
-> +    license = lib.licenses.publicDomain;
+> diff --git a/pkgs/test/haskell/setBuildTarget/default.nix b/pkgs/test/haskell/setBuildTarget/default.nix
+> @@ -15,7 +15,7 @@ let
+>        isLibrary = false;
+>        isExecutable = true;
+>        executableHaskellDepends = [ base ];
+> -      license = "unknown";
+> +      license = pkgs.lib.licenses.mit;
 
-"thin**k**" (and "these" in commit message)
+This doesn't match its commit message.
