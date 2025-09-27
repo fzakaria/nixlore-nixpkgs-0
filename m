@@ -1,27 +1,19 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vsftpd: fix build with gcc15, cleanup
-Date: Sat, 27 Sep 2025 12:03:04 +0000
-Message-ID: <446626.c3341577696@nixpkgs.nixlore.dev>
-In-Reply-To: <446626@nixpkgs.nixlore.dev>
-References: <446626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-macport: enable librsvg for proper SVG rendering parity
+Date: Sat, 27 Sep 2025 12:11:22 +0000
+Message-ID: <446624.r3274871271@nixpkgs.nixlore.dev>
+In-Reply-To: <446624@nixpkgs.nixlore.dev>
+References: <446624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446626#issuecomment-3341577696
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446624#pullrequestreview-3274871271
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 446626`
-Commit: `c7fdde913568d02976566df3be705b497553bae8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vsftpd
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
