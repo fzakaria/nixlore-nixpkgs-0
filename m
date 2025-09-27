@@ -1,65 +1,31 @@
-From: "Frank Doepper" <fd@taz.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nncp: 8.11.0 -> 8.12.1
-Date: Sat, 27 Sep 2025 15:16:18 +0000
-Message-ID: <446673.patch.cb8acf47cb67@nixpkgs.nixlore.dev>
-In-Reply-To: <446673@nixpkgs.nixlore.dev>
-References: <446673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.switchbot-api: 2.7.0 -> 2.8.0
+Date: Sat, 27 Sep 2025 15:18:22 +0000
+Message-ID: <446665.c3341854219@nixpkgs.nixlore.dev>
+In-Reply-To: <446665@nixpkgs.nixlore.dev>
+References: <446665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446673/commits/cb8acf47cb677f339c49ec49e45397ba1a64d120
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446665#issuecomment-3341854219
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream release:
+## `nixpkgs-review` result
 
-* Combine all executables in single 'nncp'.  You should symlink all
-  'nncp-*' commands to it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-* Prevent path traversal during freqing and file saving.  Previously
-  malicious paths in packets may request or overwrite file outside
-  freq or incoming directories.
-  Thanks to Eugene Medvedev for finding and fixing that serious issue!
+Command: `nixpkgs-review pr 446665`
+Commit: `d79c8e20236856c151b03d3578d96fcfea8db983`
 
-* Update 'hjson' and 'compress' dependant libraries.
-
-* Set 'hjson-cli' utility's version during the build process.
-  Thanks to Klaus Alexander Seiﬆrup for finding that problem!
-
-(cherry picked from commit 6124f9a57458a37382915f36b9bfdf0bca0fcf6c)
 ---
- pkgs/by-name/nn/nncp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/nn/nncp/package.nix b/pkgs/by-name/nn/nncp/package.nix
-index e02a4421dcd0..7376c91d32ac 100644
---- a/pkgs/by-name/nn/nncp/package.nix
-+++ b/pkgs/by-name/nn/nncp/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nncp";
--  version = "8.11.0";
-+  version = "8.12.1";
-   outputs = [
-     "out"
-     "doc"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "http://www.nncpgo.org/download/nncp-${finalAttrs.version}.tar.xz";
--    hash = "sha256-7EEUvNkYSqh4HzjbqjqgQlXfu6nDU2v3WWnma8M0r/I=";
-+    hash = "sha256-yTwndQ43aBCned7iKPZm70zCC3zMapf2GXtornjiZos=";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildPhase = ''
-     runHook preBuild
--    ./bin/build
-+    ./build
-     runHook postBuild
-   '';
- 
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.switchbot_cloud
+- python312Packages.switchbot-api
+- python312Packages.switchbot-api.dist
+- python313Packages.switchbot-api
+- python313Packages.switchbot-api.dist
