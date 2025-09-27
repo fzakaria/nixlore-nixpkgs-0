@@ -1,27 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aic8800: init at 4.0+git20250410.b99ca8b6-2
-Date: Sat, 27 Sep 2025 13:31:04 +0000
-Message-ID: <443520.rc2384168557@nixpkgs.nixlore.dev>
-In-Reply-To: <443520.rc2362785963@nixpkgs.nixlore.dev>
-References: <443520@nixpkgs.nixlore.dev> <443520.rc2362785963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grooveauthor: init at 1.1.3
+Date: Sat, 27 Sep 2025 15:32:39 +0000
+Message-ID: <443511.rc2384216114@nixpkgs.nixlore.dev>
+In-Reply-To: <443511.rc2353196702@nixpkgs.nixlore.dev>
+References: <443511@nixpkgs.nixlore.dev> <443511.rc2353196702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443520#discussion_r2384168557
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443511#discussion_r2384216114
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/aic8800/default.nix b/pkgs/os-specific/linux/aic8800/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/by-name/gr/grooveauthor-bin/package.nix b/pkgs/by-name/gr/grooveauthor-bin/package.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-> +  ];
+> +  version = "1.1.3";
 > +
-> +  patchPhase = ''
-> +    runHook prePatch
+> +  src = fetchurl {
+> +    url = "https://github.com/PerryAsleep/GrooveAuthor/releases/download/v${finalAttrs.version}/GrooveAuthor-v${finalAttrs.version}-linux-x64.tar.gz";
+> +    hash = "sha256-IZYtCdjVky80qBVNxicz6IiiEm/JQR72aXpJDWHuRkE=";
+> +  };
 > +
-> +    dpkg-source --before-build .
-> +    cp -fv ${./Makefile} ./Makefile
+> +  sourceRoot = ".";
 
-Maintaining a custom Makefile sounds like a lot more work than just running make once for each driver.
+Thanks, fixed.
