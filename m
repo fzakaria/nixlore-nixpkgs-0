@@ -1,61 +1,56 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python313Packages.ariadne: relax graphql-core
-Date: Sat, 27 Sep 2025 08:27:57 +0000
-Message-ID: <446574.c3341399381@nixpkgs.nixlore.dev>
-In-Reply-To: <446574@nixpkgs.nixlore.dev>
-References: <446574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python313Packages.asyncprawcore: set to pytest-asyncio_0
+Date: Sat, 27 Sep 2025 08:28:41 +0000
+Message-ID: <446575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446574#issuecomment-3341399381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446575
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://hydra.nixos.org/build/307240272
+https://hydra.nixos.org/build/307240284
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 446574`
-Commit: `f5dbee708d57170d704721cdb1ec35739902edc8`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- irrd
-- irrd.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ariadne
-- python312Packages.ariadne.dist
-- python313Packages.ariadne
-- python313Packages.ariadne.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-irrd
-<pre>
-irrd/mirroring/nrtm4/nrtm4_types.py:8
-  /build/source/irrd/mirroring/nrtm4/nrtm4_types.py:8: DeprecationWarning: Please import from joserfc.jwk module, as this module will be removed in version 1.4.0.
-    from joserfc.rfc7518.ec_key import ECKey
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR irrd/server/whois/tests/test_query_response.py
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-========================= 2 warnings, 1 error in 1.51s =========================
-stopping postgresql
-waiting for server to shut down....2025-09-27 08:23:14.357 UTC [1196] LOG:  received fast shutdown request
-2025-09-27 08:23:14.367 UTC [1196] LOG:  aborting any active transactions
-2025-09-27 08:23:14.368 UTC [1196] LOG:  background worker &quot;logical replication launcher&quot; (PID 1202) exited with exit code 1
-2025-09-27 08:23:14.368 UTC [1197] LOG:  shutting down
-2025-09-27 08:23:14.369 UTC [1197] LOG:  checkpoint starting: shutdown immediate
-2025-09-27 08:23:14.376 UTC [1197] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.008 s; sync files=4, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/19157F8, redo lsn=0/19157F8
-2025-09-27 08:23:14.380 UTC [1196] LOG:  database system is shut down
- done
-server stopped</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/446575
+base-commit: 153729ed23f80dfe51bbf16e06e005a6126b276d
