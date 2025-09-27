@@ -1,30 +1,34 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nextcloud32Packages.apps.memories: reuse nextcloud31 version
-Date: Sat, 27 Sep 2025 12:44:24 +0000
-Message-ID: <446632.patch.7008470cfc1e@nixpkgs.nixlore.dev>
-In-Reply-To: <446632@nixpkgs.nixlore.dev>
-References: <446632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beye: init at 6.1.0
+Date: Sat, 27 Sep 2025 12:46:02 +0000
+Message-ID: <446630.c3341653189@nixpkgs.nixlore.dev>
+In-Reply-To: <446630@nixpkgs.nixlore.dev>
+References: <446630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446632/commits/7008470cfc1ead733da85f39041c3fdcb73d8d84
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446630#issuecomment-3341653189
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/packages/apps/memories.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/nextcloud/packages/apps/memories.nix b/pkgs/servers/nextcloud/packages/apps/memories.nix
-index 12d1bc42d044..5c3a8e811a91 100644
---- a/pkgs/servers/nextcloud/packages/apps/memories.nix
-+++ b/pkgs/servers/nextcloud/packages/apps/memories.nix
-@@ -17,6 +17,7 @@ let
-       appHash = "sha256-ORv+6XkN+qTk5bXMFKv2Mv/jU+7F12IbWE9JjV2ot9o=";
-       srcHash = "sha256-hiYAQshi84oOw1qfNECWAssbln8UPwD+8Hfb2pKw8no=";
-     };
-+    "32" = latestVersionForNc."31";
-   };
-   currentVersionInfo =
-     latestVersionForNc.${ncVersion}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446630`
+Commit: `816fc0ed95c2d64795de81f500adc745fcbbb06a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- beye
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- beye
