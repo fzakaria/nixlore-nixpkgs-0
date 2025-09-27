@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.play: 0-unstable-2025-09-12 -> 0-unstable-2025-09-22
-Date: Sat, 27 Sep 2025 16:22:59 +0000
-Message-ID: <446699.patch.188a50c81ab6@nixpkgs.nixlore.dev>
-In-Reply-To: <446699@nixpkgs.nixlore.dev>
-References: <446699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/modules: remove with lib
+Date: Sat, 27 Sep 2025 16:23:11 +0000
+Message-ID: <446700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446699/commits/188a50c81ab6f05f2a6aaee0c06763ad6b6c6fb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446700
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/play.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR tries to remove generic `with` expressions that make it hard to discern the source of a function (and for LSP's to notice mistakes).
 
-diff --git a/pkgs/applications/emulators/libretro/cores/play.nix b/pkgs/applications/emulators/libretro/cores/play.nix
-index 8a47ca54ecd4..9d8380bc2644 100644
---- a/pkgs/applications/emulators/libretro/cores/play.nix
-+++ b/pkgs/applications/emulators/libretro/cores/play.nix
-@@ -14,13 +14,13 @@
- }:
- mkLibretroCore {
-   core = "play";
--  version = "0-unstable-2025-09-12";
-+  version = "0-unstable-2025-09-22";
- 
-   src = fetchFromGitHub {
-     owner = "jpd002";
-     repo = "Play-";
--    rev = "19b3995e6d09d9cbd4de9871ad94ea183ca53a6e";
--    hash = "sha256-6oZIZFnB2S7u4xxrOAfDPiql0biiXRMGD1iiPhFgCWc=";
-+    rev = "a3d84f977b721cda752299739fec525addce1ef9";
-+    hash = "sha256-NVuz52c0zt/c8b3uoJWpKO2TMM9PFh/thQt8CfRFZhk=";
-     fetchSubmodules = true;
-   };
- 
+see also: #208242
+
+All changes were made by hand with assistance from regex and lsp.
+
+Some removed with expressions include:
+- `with lib`
+- `with types`
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446700
+base-commit: 45da9a0bfce1b611582d91abc363b88b6581bde0
