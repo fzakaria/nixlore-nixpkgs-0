@@ -1,34 +1,51 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.types-lxml: disable failing tests
-Date: Sat, 27 Sep 2025 07:54:36 +0000
-Message-ID: <446570.patch.7c860e2ad74c@nixpkgs.nixlore.dev>
-In-Reply-To: <446570@nixpkgs.nixlore.dev>
-References: <446570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.11.2 -> 0.12.1
+Date: Sat, 27 Sep 2025 07:55:59 +0000
+Message-ID: <446564.c3341366175@nixpkgs.nixlore.dev>
+In-Reply-To: <446564@nixpkgs.nixlore.dev>
+References: <446564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446570/commits/7c860e2ad74cdfdee63d694e10915011a9b8261b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446564#issuecomment-3341366175
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-lxml/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/types-lxml/default.nix b/pkgs/development/python-modules/types-lxml/default.nix
-index 02e93cd4cd46..dc497d82fe53 100644
---- a/pkgs/development/python-modules/types-lxml/default.nix
-+++ b/pkgs/development/python-modules/types-lxml/default.nix
-@@ -73,6 +73,11 @@ buildPythonPackage rec {
-   disabledTests = [
-     "test_single_ns_all_tag_2"
-     "test_default_ns"
-+    # Tests require network access
-+    "TestRelaxNGInput"
-+    "TestXmldtdid"
-+    "TestIddict"
-+    "TestParseid"
-   ];
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446564`
+Commit: [`9732d6106896090631ddbc0cd56c157d1a366b2d`](https://github.com/NixOS/nixpkgs/commit/9732d6106896090631ddbc0cd56c157d1a366b2d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9732d6106896090631ddbc0cd56c157d1a366b2d..pull/446564/head))
+Merge: [`ea8fd71397b235e46c56647bdb203909a64aadd7`](https://github.com/NixOS/nixpkgs/commit/ea8fd71397b235e46c56647bdb203909a64aadd7)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/18057036687
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opencode
