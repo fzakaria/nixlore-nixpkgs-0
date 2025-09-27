@@ -1,39 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nghttp3: 1.11.0 -> 1.12.0
-Date: Sat, 27 Sep 2025 20:42:41 +0000
-Message-ID: <446767.patch.41df7d1294ce@nixpkgs.nixlore.dev>
-In-Reply-To: <446767@nixpkgs.nixlore.dev>
-References: <446767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] benhsm-minesweeper: init at 0.3.1
+Date: Sat, 27 Sep 2025 20:43:22 +0000
+Message-ID: <446639.c3342034825@nixpkgs.nixlore.dev>
+In-Reply-To: <446639@nixpkgs.nixlore.dev>
+References: <446639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446767/commits/41df7d1294cea6d2e2f2f3161d9b6b68825043bd
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446639#issuecomment-3342034825
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/ngtcp2/nghttp3/releases/tag/v1.12.0
----
- pkgs/by-name/ng/nghttp3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ng/nghttp3/package.nix b/pkgs/by-name/ng/nghttp3/package.nix
-index b1127feff371..5fd9b503d650 100644
---- a/pkgs/by-name/ng/nghttp3/package.nix
-+++ b/pkgs/by-name/ng/nghttp3/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nghttp3";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = "nghttp3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8WQfXzzF3K0IJNectrE1amQ6Njq4pZslrcVun6Uhi6E=";
-+    hash = "sha256-R8hIL2F99LteGTd779cnGJW2++stPgpbUEsglLEe1Fo=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446639`
+Commit: [`c0f2682bb424ca6b3dbb8016357eae5cc455c399`](https://github.com/NixOS/nixpkgs/commit/c0f2682bb424ca6b3dbb8016357eae5cc455c399) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0f2682bb424ca6b3dbb8016357eae5cc455c399..pull/446639/head))
+Merge: [`9cd7e8ea092717655ccc7d3f4bddecadc9f72b13`](https://github.com/NixOS/nixpkgs/commit/9cd7e8ea092717655ccc7d3f4bddecadc9f72b13)
+
+Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/18064382080
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- benhsm-minesweeper
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- benhsm-minesweeper
