@@ -1,53 +1,51 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mealie: 3.1.2 -> 3.2.1
-Date: Sat, 27 Sep 2025 10:02:38 +0000
-Message-ID: <446602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mealie: 3.1.2 -> 3.2.1
+Date: Sat, 27 Sep 2025 10:02:39 +0000
+Message-ID: <446602.patch.f9cce0175465@nixpkgs.nixlore.dev>
+In-Reply-To: <446602@nixpkgs.nixlore.dev>
+References: <446602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446602/commits/f9cce0175465f59e88a7a8fb8cee6a6821f5f97b
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/me/mealie/mealie-frontend.nix | 2 +-
+ pkgs/by-name/me/mealie/package.nix         | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446602
-base-commit: c01ad7db15426a2db171f2c382a7f87a912ef32e
+diff --git a/pkgs/by-name/me/mealie/mealie-frontend.nix b/pkgs/by-name/me/mealie/mealie-frontend.nix
+index 75bac29f308f..e6781ce540fa 100644
+--- a/pkgs/by-name/me/mealie/mealie-frontend.nix
++++ b/pkgs/by-name/me/mealie/mealie-frontend.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${src}/frontend/yarn.lock";
+-    hash = "sha256-712mc/xksjXgnc0inthxE+ztSDl/4107oXw3vKcZD2g=";
++    hash = "sha256-e+3LCoOzfjSG4CjzOLXTcXGkmzNwFTLCrN0l5odOBMs=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+index bed561c1c343..7a141243ed9c 100644
+--- a/pkgs/by-name/me/mealie/package.nix
++++ b/pkgs/by-name/me/mealie/package.nix
+@@ -11,12 +11,12 @@
+ }:
+ 
+ let
+-  version = "3.1.2";
++  version = "3.2.1";
+   src = fetchFromGitHub {
+     owner = "mealie-recipes";
+     repo = "mealie";
+     tag = "v${version}";
+-    hash = "sha256-8ZLXXA4NKR7GaCdgk8XDMjAssQsKP1wZpEZPYWpglwk=";
++    hash = "sha256-LIWubw+iO17giSvGCl5LzI429725sisp5u4Z4usJOGA=";
+   };
+ 
+   frontend = callPackage (import ./mealie-frontend.nix src version) { };
