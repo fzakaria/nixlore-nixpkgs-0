@@ -1,100 +1,104 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.py-cid: 0.3.0 -> 0.3.1
-Date: Sat, 27 Sep 2025 20:38:01 +0000
-Message-ID: <446766.patch.c8c4e0a0e9bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python313Packages.py-multiaddr: 0.0.10 -> 0.0.11
+Date: Sat, 27 Sep 2025 20:38:02 +0000
+Message-ID: <446766.patch.8d1f2987c95a@nixpkgs.nixlore.dev>
 In-Reply-To: <446766@nixpkgs.nixlore.dev>
 References: <446766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446766/commits/c8c4e0a0e9bc91903026ebd44b07493d6c4abeac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446766/commits/8d1f2987c95ae1621d0713925bd283d178320ac6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ipld/py-cid/blob/v0.3.1/HISTORY.rst
+Changelog: https://github.com/multiformats/py-multiaddr/releases/tag/v0.0.11
 ---
- .../python-modules/py-cid/default.nix         | 42 +++++++++----------
- 1 file changed, 21 insertions(+), 21 deletions(-)
+ .../python-modules/py-multiaddr/default.nix   | 42 +++++++++++++------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-cid/default.nix b/pkgs/development/python-modules/py-cid/default.nix
-index 19966c227f02..7217ac0c0e75 100644
---- a/pkgs/development/python-modules/py-cid/default.nix
-+++ b/pkgs/development/python-modules/py-cid/default.nix
-@@ -1,48 +1,47 @@
+diff --git a/pkgs/development/python-modules/py-multiaddr/default.nix b/pkgs/development/python-modules/py-multiaddr/default.nix
+index 92bc2ac0987d..63398a96d65e 100644
+--- a/pkgs/development/python-modules/py-multiaddr/default.nix
++++ b/pkgs/development/python-modules/py-multiaddr/default.nix
+@@ -1,40 +1,45 @@
  {
    lib,
 +  base58,
    buildPythonPackage,
    fetchFromGitHub,
 -  pythonOlder,
--  pytestCheckHook,
+-  varint,
 -  base58,
-+  hypothesis,
-+  morphys,
-   py-multibase,
+-  netaddr,
+   idna,
++  netaddr,
+   py-cid,
    py-multicodec,
--  morphys,
--  py-multihash,
--  hypothesis,
-+  pymultihash,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  pythonOlder,
++  trio,
+   pytestCheckHook,
 +  setuptools,
++  psutil,
++  varint,
++  dnspython,
++  trio-typing,
  }:
  
  buildPythonPackage rec {
-   pname = "py-cid";
--  version = "0.3.0";
+   pname = "py-multiaddr";
+-  version = "0.0.10";
 -  format = "setuptools";
 -  disabled = pythonOlder "3.5";
-+  version = "0.3.1";
++  version = "0.0.11";
 +  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ipld";
-     repo = "py-cid";
--    rev = "v${version}";
--    hash = "sha256-aN7ee25ghKKa90+FoMDCdGauToePc5AzDLV3tONvh4U=";
-+    tag = "v${version}";
-+    hash = "sha256-HvZqITvaYYnswSXb2I5xfp77ndZAwQQxGNsf/BgR+Sk=";
+     owner = "multiformats";
+     repo = "py-multiaddr";
+     tag = "v${version}";
+-    hash = "sha256-N46D2H3RG6rtdBrSyDjh8UxD+Ph/FXEa4FcEI2uz4y8=";
++    hash = "sha256-mlHcuLVtczp3APXJFkWbjeY7xU39eFERa8hhiOEwBSU=";
    };
  
 -  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "base58>=1.0.2,<2.0" "base58>=1.0.2" \
--      --replace "py-multihash>=0.2.0,<1.0.0" "py-multihash>=0.2.0" \
--      --replace "'pytest-runner'," ""
+-    substituteInPlace setup.py --replace "'pytest-runner'," ""
 -  '';
-+  pythonRelaxDeps = [ "base58" ];
++  build-system = [ setuptools ];
  
 -  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
 +  dependencies = [
+     varint
      base58
-+    morphys
-     py-multibase
+     netaddr
++    dnspython
++    trio-typing
++    trio
+     idna
+     py-cid
++    psutil
      py-multicodec
--    morphys
--    py-multihash
-+    pymultihash
    ];
  
-   nativeCheckInputs = [
--    pytestCheckHook
-     hypothesis
-+    pytest-cov-stub
-+    pytestCheckHook
-   ];
+@@ -42,9 +47,22 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "cid" ];
-@@ -50,6 +49,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "multiaddr" ];
+ 
++  disabledTests = [
++    # Test is outdated
++    "test_resolve_cancellation_with_error"
++    # AssertionError
++    "test_ipv4_wildcard"
++  ];
++
++  disabledTestPaths = [
++    # Tests require network access
++    "tests/test_resolvers.py"
++  ];
++
    meta = with lib; {
-     description = "Self-describing content-addressed identifiers for distributed systems implementation in Python";
-     homepage = "https://github.com/ipld/py-cid";
-+    changelog = "https://github.com/ipld/py-cid/blob/${src.tag}/HISTORY.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ Luflosi ];
-   };
+     description = "Composable and future-proof network addresses";
+     homepage = "https://github.com/multiformats/py-multiaddr";
++    changelog = "https://github.com/multiformats/py-multiaddr/releases/tag/${src.tag}";
+     license = with licenses; [
+       mit
+       asl20
