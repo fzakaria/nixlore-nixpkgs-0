@@ -1,51 +1,37 @@
-From: "Daryl Ronningen" <relms@relms.dev>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halloy: 2025.8 -> 2025.9
-Date: Sat, 27 Sep 2025 20:36:17 +0000
-Message-ID: <446765.patch.938619092f44@nixpkgs.nixlore.dev>
-In-Reply-To: <446765@nixpkgs.nixlore.dev>
-References: <446765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lander: init at 0-unstable-2022-08-20
+Date: Sat, 27 Sep 2025 20:36:40 +0000
+Message-ID: <446676.c3342030837@nixpkgs.nixlore.dev>
+In-Reply-To: <446676@nixpkgs.nixlore.dev>
+References: <446676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446765/commits/938619092f449958852a01629069ade61c2555b6
-X-GitHub-Login: Relms12345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446676#issuecomment-3342030837
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/squidowl/halloy/blob/2025.9/CHANGELOG.md
----
- pkgs/by-name/ha/halloy/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
-index 8d237bffd68c..984c448e203f 100644
---- a/pkgs/by-name/ha/halloy/package.nix
-+++ b/pkgs/by-name/ha/halloy/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "halloy";
--  version = "2025.8";
-+  version = "2025.9";
- 
-   src = fetchFromGitHub {
-     owner = "squidowl";
-     repo = "halloy";
-     tag = version;
--    hash = "sha256-Jtr1/MDR6pAaagVdhR2HZM91PTEPaQkDYMmALIWkHFU=";
-+    hash = "sha256-yjia9tNNaXCTQFe8xfUeBYVHhW214AaOeCLFjAG703E=";
-   };
- 
--  cargoHash = "sha256-HseKOow4BjiPsGmwslZqBlvCoreY2BcnBu3BHg5965c=";
-+  cargoHash = "sha256-GmcRm6/dvY3stjV2ON8NVlVWZ5m0LXa9Kv0gqycbRoY=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
-@@ -46,6 +46,7 @@ rustPlatform.buildRustPackage rec {
-     xorg.libX11
-     xorg.libXcursor
-     xorg.libXi
-+    xorg.libxcb
-   ];
- 
-   desktopItems = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446676`
+Commit: [`11b92159d9cf59ee4c8cd4f5e1ad0648ee4de1f6`](https://github.com/NixOS/nixpkgs/commit/11b92159d9cf59ee4c8cd4f5e1ad0648ee4de1f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11b92159d9cf59ee4c8cd4f5e1ad0648ee4de1f6..pull/446676/head))
+Merge: [`909b5774a83208fe95857a3c4b03252c55fae5aa`](https://github.com/NixOS/nixpkgs/commit/909b5774a83208fe95857a3c4b03252c55fae5aa)
+
+Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/18064376661
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lander
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lander
