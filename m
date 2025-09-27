@@ -1,104 +1,89 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.py-multiaddr: 0.0.10 -> 0.0.11
-Date: Sat, 27 Sep 2025 20:38:02 +0000
-Message-ID: <446766.patch.8d1f2987c95a@nixpkgs.nixlore.dev>
-In-Reply-To: <446766@nixpkgs.nixlore.dev>
-References: <446766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myman: init at 0.7
+Date: Sat, 27 Sep 2025 20:39:52 +0000
+Message-ID: <446654.c3342032241@nixpkgs.nixlore.dev>
+In-Reply-To: <446654@nixpkgs.nixlore.dev>
+References: <446654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446766/commits/8d1f2987c95ae1621d0713925bd283d178320ac6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446654#issuecomment-3342032241
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/multiformats/py-multiaddr/releases/tag/v0.0.11
----
- .../python-modules/py-multiaddr/default.nix   | 42 +++++++++++++------
- 1 file changed, 30 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/py-multiaddr/default.nix b/pkgs/development/python-modules/py-multiaddr/default.nix
-index 92bc2ac0987d..63398a96d65e 100644
---- a/pkgs/development/python-modules/py-multiaddr/default.nix
-+++ b/pkgs/development/python-modules/py-multiaddr/default.nix
-@@ -1,40 +1,45 @@
- {
-   lib,
-+  base58,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
--  varint,
--  base58,
--  netaddr,
-   idna,
-+  netaddr,
-   py-cid,
-   py-multicodec,
-+  trio,
-   pytestCheckHook,
-+  setuptools,
-+  psutil,
-+  varint,
-+  dnspython,
-+  trio-typing,
- }:
- 
- buildPythonPackage rec {
-   pname = "py-multiaddr";
--  version = "0.0.10";
--  format = "setuptools";
--  disabled = pythonOlder "3.5";
-+  version = "0.0.11";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "multiformats";
-     repo = "py-multiaddr";
-     tag = "v${version}";
--    hash = "sha256-N46D2H3RG6rtdBrSyDjh8UxD+Ph/FXEa4FcEI2uz4y8=";
-+    hash = "sha256-mlHcuLVtczp3APXJFkWbjeY7xU39eFERa8hhiOEwBSU=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py --replace "'pytest-runner'," ""
--  '';
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     varint
-     base58
-     netaddr
-+    dnspython
-+    trio-typing
-+    trio
-     idna
-     py-cid
-+    psutil
-     py-multicodec
-   ];
- 
-@@ -42,9 +47,22 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "multiaddr" ];
- 
-+  disabledTests = [
-+    # Test is outdated
-+    "test_resolve_cancellation_with_error"
-+    # AssertionError
-+    "test_ipv4_wildcard"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Tests require network access
-+    "tests/test_resolvers.py"
-+  ];
-+
-   meta = with lib; {
-     description = "Composable and future-proof network addresses";
-     homepage = "https://github.com/multiformats/py-multiaddr";
-+    changelog = "https://github.com/multiformats/py-multiaddr/releases/tag/${src.tag}";
-     license = with licenses; [
-       mit
-       asl20
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446654`
+Commit: [`d715a182faff308831f039df3c5e82c8d2a17241`](https://github.com/NixOS/nixpkgs/commit/d715a182faff308831f039df3c5e82c8d2a17241) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d715a182faff308831f039df3c5e82c8d2a17241..pull/446654/head))
+Merge: [`3f129d3071466859ca77acb7cf712a7c2c5d7c16`](https://github.com/NixOS/nixpkgs/commit/3f129d3071466859ca77acb7cf712a7c2c5d7c16)
+
+Logs: https://github.com/Zaczero/nixpkgs-review-gha/actions/runs/18064379307
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- myman
+
+---
+
+Error logs: `x86_64-darwin`
+
+myman
+<pre>src/myman.c:3149:17: note: use &#x27;&amp;&#x27; for a bitwise operation
+ 3149 |     if ((! ret) &amp;&amp; (PRIVATEDATADIR)[0])
+      |                 ^~
+      |                 &amp;
+src/myman.c:3149:17: note: remove constant to silence this warning
+ 3149 |     if ((! ret) &amp;&amp; (PRIVATEDATADIR)[0])
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+src/myman.c:4135:47: warning: logical not is only applied to the left hand side of this bitwise operator [-Wlogical-not-parentheses]
+ 4135 |                     if ((fgansi &lt; bgansi) &amp;&amp; (! pen[(16 * fgansi) + bgansi] &amp; A_REVERSE))
+      |                                               ^                             ~
+src/myman.c:4135:47: note: add parentheses after the &#x27;!&#x27; to evaluate the bitwise operator first
+ 4135 |                     if ((fgansi &lt; bgansi) &amp;&amp; (! pen[(16 * fgansi) + bgansi] &amp; A_REVERSE))
+      |                                               ^
+      |                                                 (                                      )
+src/myman.c:4135:47: note: add parentheses around left hand side expression to silence this warning
+ 4135 |                     if ((fgansi &lt; bgansi) &amp;&amp; (! pen[(16 * fgansi) + bgansi] &amp; A_REVERSE))
+      |                                               ^
+      |                                               (                            )
+2 warnings and 1 error generated.
+make: *** [makefile.cp:4161: obj/game.o] Error 1</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- myman
+
+---
+
+Error logs: `aarch64-darwin`
+
+myman
+<pre>src/myman.c:3149:17: note: use &#x27;&amp;&#x27; for a bitwise operation
+ 3149 |     if ((! ret) &amp;&amp; (PRIVATEDATADIR)[0])
+      |                 ^~
+      |                 &amp;
+src/myman.c:3149:17: note: remove constant to silence this warning
+ 3149 |     if ((! ret) &amp;&amp; (PRIVATEDATADIR)[0])
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+src/myman.c:4135:47: warning: logical not is only applied to the left hand side of this bitwise operator [-Wlogical-not-parentheses]
+ 4135 |                     if ((fgansi &lt; bgansi) &amp;&amp; (! pen[(16 * fgansi) + bgansi] &amp; A_REVERSE))
+      |                                               ^                             ~
+src/myman.c:4135:47: note: add parentheses after the &#x27;!&#x27; to evaluate the bitwise operator first
+ 4135 |                     if ((fgansi &lt; bgansi) &amp;&amp; (! pen[(16 * fgansi) + bgansi] &amp; A_REVERSE))
+      |                                               ^
+      |                                                 (                                      )
+src/myman.c:4135:47: note: add parentheses around left hand side expression to silence this warning
+ 4135 |                     if ((fgansi &lt; bgansi) &amp;&amp; (! pen[(16 * fgansi) + bgansi] &amp; A_REVERSE))
+      |                                               ^
+      |                                               (                            )
+2 warnings and 1 error generated.
+make: *** [makefile.cp:4161: obj/game.o] Error 1</pre>
