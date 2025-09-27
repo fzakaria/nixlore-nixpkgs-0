@@ -1,55 +1,75 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "Kamil Monicz" <kamil@monicz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluemoon: init at 2.13
-Date: Sat, 27 Sep 2025 14:37:54 +0000
-Message-ID: <446658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluemoon: init at 2.13
+Date: Sat, 27 Sep 2025 14:37:55 +0000
+Message-ID: <446658.patch.68acf43ca24f@nixpkgs.nixlore.dev>
+In-Reply-To: <446658@nixpkgs.nixlore.dev>
+References: <446658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446658/commits/68acf43ca24fa047fd1b1c9a6b36ca2743d4a7d0
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaging for https://gitlab.com/esr/bluemoon
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bl/bluemoon/package.nix | 50 ++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/bl/bluemoon/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446658
-base-commit: 9c9d1a8894809b36f973a2121345f0393af270de
+diff --git a/pkgs/by-name/bl/bluemoon/package.nix b/pkgs/by-name/bl/bluemoon/package.nix
+new file mode 100644
+index 000000000000..1c641912d059
+--- /dev/null
++++ b/pkgs/by-name/bl/bluemoon/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  asciidoctor,
++  fetchFromGitLab,
++  ncurses,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bluemoon";
++  version = "2.13";
++
++  src = fetchFromGitLab {
++    owner = "esr";
++    repo = "bluemoon";
++    tag = finalAttrs.version;
++    hash = "sha256-zZ9saECg5fqC+VEMHi4TtJopOo9R8dKmxlZ8mKN5khU=";
++  };
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-quiet '//usr' '/usr' \
++      --replace-fail '$(DESTDIR)/usr' '/usr' \
++      --replace-fail ' /usr' ' ${placeholder "out"}'
++  '';
++
++  strictDeps = true;
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [ asciidoctor ];
++  buildInputs = [ ncurses ];
++
++  buildFlags = [
++    "bluemoon"
++    "bluemoon.6"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Blue Moon card solitaire game with a TUI";
++    homepage = "https://gitlab.com/esr/bluemoon";
++    changelog = "https://gitlab.com/esr/bluemoon/-/blob/${finalAttrs.version}/NEWS.adoc";
++    license = lib.licenses.bsd2;
++    mainProgram = "bluemoon";
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ Zaczero ];
++  };
++})
