@@ -1,17 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyradio: 0.9.3.11.18 -> 0.9.3.11.19
-Date: Sat, 27 Sep 2025 10:51:44 +0000
-Message-ID: <446583.r3274820189@nixpkgs.nixlore.dev>
-In-Reply-To: <446583@nixpkgs.nixlore.dev>
-References: <446583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencollada-blender: fix build with cmake 4
+Date: Sat, 27 Sep 2025 10:53:38 +0000
+Message-ID: <446603.c3341505900@nixpkgs.nixlore.dev>
+In-Reply-To: <446603@nixpkgs.nixlore.dev>
+References: <446603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446583#pullrequestreview-3274820189
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446603#issuecomment-3341505900
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446603`
+Commit: `4fa55979560cd591f6f7b32e080c1b90ed1a8021`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- blender
+- blendfarm
+- opencollada-blender
