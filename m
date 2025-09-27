@@ -1,34 +1,27 @@
 From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lander: init at 0-unstable-2022-08-20
-Date: Sat, 27 Sep 2025 15:45:07 +0000
-Message-ID: <446676.c3341870916@nixpkgs.nixlore.dev>
-In-Reply-To: <446676@nixpkgs.nixlore.dev>
-References: <446676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman4console: init at 1.3
+Date: Sat, 27 Sep 2025 15:46:38 +0000
+Message-ID: <446666.rc2384221437@nixpkgs.nixlore.dev>
+In-Reply-To: <446666.rc2384214354@nixpkgs.nixlore.dev>
+References: <446666@nixpkgs.nixlore.dev> <446666.rc2384214354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446676#issuecomment-3341870916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446666#discussion_r2384221437
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pa/pacman4console/package.nix b/pkgs/by-name/pa/pacman4console/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Console version of Pac-Man";
+> +    homepage = "https://github.com/YoctoForBeaglebone/pacman4console";
+> +    changelog = "https://github.com/YoctoForBeaglebone/pacman4console/blob/master/ChangeLog";
+> +    license = lib.licenses.gpl2Only;
+> +    platforms = lib.platforms.unix;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446676`
-Commit: `11b92159d9cf59ee4c8cd4f5e1ad0648ee4de1f6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lander
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lander
+I have noticed the notice, I'll review my submissions for missing mainProgram. Newbie mistake. :+1:
