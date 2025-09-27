@@ -1,85 +1,45 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.orgparse: re-work
-Date: Sat, 27 Sep 2025 19:36:43 +0000
-Message-ID: <446751.patch.4dcbb0c6ada0@nixpkgs.nixlore.dev>
-In-Reply-To: <446751@nixpkgs.nixlore.dev>
-References: <446751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fig2dev: fix build with gcc15
+Date: Sat, 27 Sep 2025 19:38:47 +0000
+Message-ID: <446748.c3341999321@nixpkgs.nixlore.dev>
+In-Reply-To: <446748@nixpkgs.nixlore.dev>
+References: <446748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446751/commits/4dcbb0c6ada0223f73fa91bed4d679c6da5c8ef3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446748#issuecomment-3341999321
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/orgparse/default.nix       | 44 +++++++++++++++----
- 1 file changed, 36 insertions(+), 8 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/orgparse/default.nix b/pkgs/development/python-modules/orgparse/default.nix
-index 025f607958f8..2ee36ebbb55b 100644
---- a/pkgs/development/python-modules/orgparse/default.nix
-+++ b/pkgs/development/python-modules/orgparse/default.nix
-@@ -1,26 +1,54 @@
- {
-   lib,
--  setuptools-scm,
--  fetchPypi,
-   buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  hatch-vcs,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "orgparse";
-   version = "0.4.20250520";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-ZHL9Ft3Ku1I5GFBchlJjq/oFrIC1k+ZooInNopGxot4=";
-+  src = fetchFromGitHub {
-+    owner = "karlicoss";
-+    repo = "orgparse";
-+    tag = "v${version}";
-+    hash = "sha256-y3mkGCZvikbmymgvPOWq4GLxoFmslXGm/cxR2PZ6DRM=";
-   };
- 
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
- 
--  pyproject = true;
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "orgparse" ];
-+
-+  preCheck = ''
-+    rm conftest.py
-+  '';
-+
-+  disabledTestPaths = [
-+    # Ignoring doc folder
-+    "doc/"
-+  ];
-+
-+  disabledTests = [
-+    # AssertionError
-+    "test_data[01_attributes]"
-+    "test_data[03_repeated_tasks]"
-+    "test_data[04_logbook]"
-+    "test_level_0_timestamps"
-+  ];
- 
-   meta = with lib; {
-+    description = "Emacs org-mode parser in Python";
-     homepage = "https://github.com/karlicoss/orgparse";
--    description = "Orgparse - Emacs org-mode parser in Python";
-+    changelog = "https://github.com/karlicoss/orgparse/releases/tag/${src.tag}";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ twitchy0 ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446748`
+Commit: `957e1d0b5fb8df0554e9e4812b5f262350c7276a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- chemtool
+- clevis
+- clevis.man
+- cyrus-imapd
+- dblatexFull
+- disorderfs
+- fig2dev
+- fped
+- rep (kakounePlugins.rep)
+- luksmeta
+- skribilo
+- tang
+- tang.man
+- x11basic
+- xfig
