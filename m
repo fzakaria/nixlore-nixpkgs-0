@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.linearmodels: relax setuptools-scm
-Date: Sat, 27 Sep 2025 18:11:32 +0000
-Message-ID: <446677.c3341956843@nixpkgs.nixlore.dev>
-In-Reply-To: <446677@nixpkgs.nixlore.dev>
-References: <446677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: 1.2.6 -> 1.2.7
+Date: Sat, 27 Sep 2025 18:12:32 +0000
+Message-ID: <446572.c3341957429@nixpkgs.nixlore.dev>
+In-Reply-To: <446572@nixpkgs.nixlore.dev>
+References: <446572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446677#issuecomment-3341956843
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446572#issuecomment-3341957429
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 446677`
-Commit: `aa07ce7c5e20c9653a292ed251d848a98e74e491`
+Command: `nixpkgs-review pr 446572`
+Commit: `cada142585e6898d4ee9094ed5a1be480003b038`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.linearmodels
-- python312Packages.linearmodels.dist
-- python313Packages.linearmodels
-- python313Packages.linearmodels.dist
+- mprisence
