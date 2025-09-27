@@ -1,57 +1,57 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fish: 4.0.8 -> 4.1.0
-Date: Sat, 27 Sep 2025 20:21:40 +0000
-Message-ID: <446758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish: 4.0.8 -> 4.1.0
+Date: Sat, 27 Sep 2025 20:21:41 +0000
+Message-ID: <446758.patch.0aa639a90b42@nixpkgs.nixlore.dev>
+In-Reply-To: <446758@nixpkgs.nixlore.dev>
+References: <446758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446758/commits/0aa639a90b42abc210a81222ac79123f6aa31eba
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/fish-shell/fish-shell/releases/tag/4.1.0
-
-😬 They replaced this tag while I was trying to update it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fi/fish/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446758
-base-commit: 5624b7ad47f0aba447ca833a045444727b0c654a
+diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+index 4885876f0ecc..5f4a9d51862e 100644
+--- a/pkgs/by-name/fi/fish/package.nix
++++ b/pkgs/by-name/fi/fish/package.nix
+@@ -152,13 +152,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fish";
+-  version = "4.0.8";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fish-shell";
+     repo = "fish-shell";
+     tag = finalAttrs.version;
+-    hash = "sha256-bve82WLP/mZrGZNW9JZFCnFiEy1QNB9M8+r3OVh9E3w=";
++    hash = "sha256-J1/Uup/HJP2COkUaDXg6pO6pKTq/44WKqWFqbv89bZk=";
+   };
+ 
+   env = {
+@@ -169,7 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src patches;
+-    hash = "sha256-f1nxATT2iJiqQiYc6qHrUvRscupvZa8R41W4fvrgj08=";
++    hash = "sha256-9neZKkuQSOPRrBmjYQ5HYHAORNIjSaSAGN+bDqxb4wk=";
+   };
+ 
+   patches = [
+@@ -195,7 +195,7 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace src/builtins/tests/test_tests.rs \
+       --replace-fail '"/bin/ls"' '"${lib.getExe' coreutils "ls"}"'
+ 
+-    substituteInPlace src/tests/highlight.rs \
++    substituteInPlace src/highlight/tests.rs \
+       --replace-fail '"/bin/echo"' '"${lib.getExe' coreutils "echo"}"' \
+       --replace-fail '"/bin/c"' '"${lib.getExe' coreutils "c"}"' \
+       --replace-fail '"/bin/ca"' '"${lib.getExe' coreutils "ca"}"' \
