@@ -1,34 +1,71 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] haskellPackages.dataframe: drop obsolete override
-Date: Sun, 28 Sep 2025 23:19:39 +0000
-Message-ID: <447025.patch.0c5055175567@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] dhall-lsp-server: drop now unnecessary dos2unix call
+Date: Sun, 28 Sep 2025 23:19:40 +0000
+Message-ID: <447025.patch.7d09e5d50e36@nixpkgs.nixlore.dev>
 In-Reply-To: <447025@nixpkgs.nixlore.dev>
 References: <447025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447025/commits/0c50551755670c8fa4ab4fe4bd938e1a6df7ca6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447025/commits/7d09e5d50e36cb197ee43a25547b7d2f538a5854
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This partially reverts commit d00493bd14a01107c279f251f8fcc264bc6a31a5.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 42 +++++++------------
+ 1 file changed, 16 insertions(+), 26 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b32d0767fcf5..532f80840fc7 100644
+index 532f80840fc7..ce10e49f603c 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3457,10 +3457,6 @@ with haskellLib;
-   # including the current one in nixpkgs.
-   liquid-fixpoint = dontCheck super.liquid-fixpoint;
+@@ -1736,32 +1736,22 @@ with haskellLib;
+       # https://github.com/NixOS/nixpkgs/issues/198495
+       (dontCheckIf (pkgs.postgresqlTestHook.meta.broken) super.persistent-postgresql);
  
--  # 2025-09-20: Too strict upper bound on text (<2.1.3)
--  # https://github.com/mchav/dataframe/issues/61
--  dataframe = doJailbreak (warnAfterVersion "0.3.0.4" super.dataframe);
--
-   # 2025-8-26: Too strict bounds on containers and text, see: https://github.com/stackbuilders/inflections-hs/pull/83
-   inflections = doJailbreak super.inflections;
+-  dhall-lsp-server =
+-    appendPatches
+-      [
+-        # Add support for lsp >= 2.7
+-        (pkgs.fetchpatch {
+-          name = "dhall-lsp-server-lsp-2.7.patch";
+-          url = "https://github.com/dhall-lang/dhall-haskell/commit/a621e1438df5865d966597e2e1b0bb37e8311447.patch";
+-          sha256 = "sha256-7edxNIeIM/trl2SUXybvSzkscvr1kj5+tZF50IeTOgY=";
+-          relative = "dhall-lsp-server";
+-        })
+-        # Fix build with text >= 2.1.2
+-        (pkgs.fetchpatch {
+-          name = "dhall-lsp-server-text-2.1.2.patch";
+-          url = "https://github.com/dhall-lang/dhall-haskell/commit/9f2d4d44be643229784bfc502ab49184ec82bc05.patch";
+-          hash = "sha256-cwNH5+7YY8UbA9zHhTRfVaqtIMowZGfFT5Kj+wSlapA=";
+-          relative = "dhall-lsp-server";
+-        })
+-      ]
+-      (
+-        overrideCabal (drv: {
+-          prePatch = ''
+-            ${drv.prePatch or ""}
+-            ${lib.getExe' pkgs.buildPackages.dos2unix "dos2unix"} *.cabal
+-          '';
+-        }) super.dhall-lsp-server
+-      );
++  dhall-lsp-server = appendPatches [
++    # Add support for lsp >= 2.7
++    (pkgs.fetchpatch {
++      name = "dhall-lsp-server-lsp-2.7.patch";
++      url = "https://github.com/dhall-lang/dhall-haskell/commit/a621e1438df5865d966597e2e1b0bb37e8311447.patch";
++      sha256 = "sha256-7edxNIeIM/trl2SUXybvSzkscvr1kj5+tZF50IeTOgY=";
++      relative = "dhall-lsp-server";
++    })
++    # Fix build with text >= 2.1.2
++    (pkgs.fetchpatch {
++      name = "dhall-lsp-server-text-2.1.2.patch";
++      url = "https://github.com/dhall-lang/dhall-haskell/commit/9f2d4d44be643229784bfc502ab49184ec82bc05.patch";
++      hash = "sha256-cwNH5+7YY8UbA9zHhTRfVaqtIMowZGfFT5Kj+wSlapA=";
++      relative = "dhall-lsp-server";
++    })
++  ] super.dhall-lsp-server;
  
+   # Tests disabled and broken override needed because of missing lib chrome-test-utils: https://github.com/reflex-frp/reflex-dom/issues/392
+   reflex-dom-core = lib.pipe super.reflex-dom-core [
