@@ -1,19 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.10 -> LTS 24.12
-Date: Sun, 28 Sep 2025 11:20:14 +0000
-Message-ID: <445213.c3342970260@nixpkgs.nixlore.dev>
-In-Reply-To: <445213@nixpkgs.nixlore.dev>
-References: <445213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: don't define metal test for linux
+Date: Sun, 28 Sep 2025 13:16:37 +0000
+Message-ID: <445066.merged.1759065397@nixpkgs.nixlore.dev>
+In-Reply-To: <445066@nixpkgs.nixlore.dev>
+References: <445066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445213#issuecomment-3342970260
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445066
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why  not simply do
-```
-sed -i *.cabal -e 's/\r$//'
-```
-?
+Merged into master as e92a73ef5ce817441fec33714a09210600e183a7.
