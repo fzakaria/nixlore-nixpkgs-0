@@ -1,32 +1,59 @@
 From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] woodpecker-server: 3.9.0 -> 3.10.0
-Date: Sun, 28 Sep 2025 22:00:16 +0000
-Message-ID: <447015.patch.05337671f85c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] woodpecker-cli: install autocompletion for bash/fish/zsh
+Date: Sun, 28 Sep 2025 22:00:17 +0000
+Message-ID: <447015.patch.e5504f90deb7@nixpkgs.nixlore.dev>
 In-Reply-To: <447015@nixpkgs.nixlore.dev>
 References: <447015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447015/commits/05337671f85c0f5b89eaf65056f2d970062bdcfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447015/commits/e5504f90deb7e2c86efc3f64e020374d9dd479c2
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/woodpecker/common.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../continuous-integration/woodpecker/cli.nix | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index 036e7283cd1c..ba65d24e62f8 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
+diff --git a/pkgs/development/tools/continuous-integration/woodpecker/cli.nix b/pkgs/development/tools/continuous-integration/woodpecker/cli.nix
+index 68b4218a60e0..af9f7c1aba2c 100644
+--- a/pkgs/development/tools/continuous-integration/woodpecker/cli.nix
++++ b/pkgs/development/tools/continuous-integration/woodpecker/cli.nix
+@@ -1,4 +1,10 @@
+-{ buildGoModule, callPackage }:
++{
++  buildGoModule,
++  callPackage,
++  installShellFiles,
++  lib,
++  stdenv,
++}:
  let
--  version = "3.9.0";
--  srcHash = "sha256-Ymg6nJr83jt2EAv/p1B1wmZv3jvpx/3xRVRii3S1cNU=";
-+  version = "3.10.0";
-+  srcHash = "sha256-Z9EGm14q9DySZ0lgw/wwam3NjvicltWBkVJ3cwi/eds=";
-   # The tarball contains vendored dependencies
-   vendorHash = null;
+   common = callPackage ./common.nix { };
  in
+@@ -8,13 +14,23 @@ buildGoModule {
+     version
+     src
+     ldflags
+-    postInstall
+     vendorHash
+     ;
+ 
+   subPackages = "cmd/cli";
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   env.CGO_ENABLED = 0;
++  postInstall = ''
++    ${common.postInstall}
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd woodpecker-cli \
++      --bash <($out/bin/woodpecker-cli completion bash) \
++      --fish <($out/bin/woodpecker-cli completion fish ) \
++      --zsh <($out/bin/woodpecker-cli completion zsh)
++  '';
+ 
+   meta = common.meta // {
+     description = "Command line client for the Woodpecker Continuous Integration server";
