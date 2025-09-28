@@ -1,40 +1,15 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pkgsCross.aarch64-darwin.discord-development: 0.0.97 -> 0.0.100
-Date: Sun, 28 Sep 2025 17:29:25 +0000
-Message-ID: <446948.patch.fced7dfacd24@nixpkgs.nixlore.dev>
-In-Reply-To: <446948@nixpkgs.nixlore.dev>
-References: <446948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scryer-prolog: 0.9.4 -> 0.10.0
+Date: Sun, 28 Sep 2025 17:29:28 +0000
+Message-ID: <446947.c3343930018@nixpkgs.nixlore.dev>
+In-Reply-To: <446947@nixpkgs.nixlore.dev>
+References: <446947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446948/commits/fced7dfacd24eb38c8b499e61c18e82bf62c4554
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446947#issuecomment-3343930018
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 8e7b451373a1..ee1c5084c27d 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -19,7 +19,7 @@ let
-         stable = "0.0.362";
-         ptb = "0.0.192";
-         canary = "0.0.867";
--        development = "0.0.97";
-+        development = "0.0.100";
-       };
-   version = versions.${branch};
-   srcs = rec {
-@@ -56,7 +56,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
--        hash = "sha256-BVTQPr3Oox/mTNE7LTJfYuKhI8PlkJlznKiOffqpECs=";
-+        hash = "sha256-PknNHr9txxp3+nO7FgHH7n04qx6p6Jzbs92/Hcfh13Y=";
-       };
-     };
-     aarch64-darwin = x86_64-darwin;
+Thanks for the PR, there is already #446588 which is further along with running the checks so should be a little quicker to get merged. Just about to review it, but I appreciate the reminder as I wasn't able to to it yesterday.
