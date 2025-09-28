@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cups: 2.4.12 -> 2.4.13
-Date: Sun, 28 Sep 2025 19:07:53 +0000
-Message-ID: <446970.patch.48422da3a6a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cups: 2.4.13 -> 2.4.14
+Date: Sun, 28 Sep 2025 19:07:54 +0000
+Message-ID: <446970.patch.c6fd41d9c1f2@nixpkgs.nixlore.dev>
 In-Reply-To: <446970@nixpkgs.nixlore.dev>
 References: <446970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446970/commits/48422da3a6a18225c575e3758e1ddec4226eca8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446970/commits/c6fd41d9c1f214766072758496b13730a7115022
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 777c7d1b0ef65f36b2ca78f3c4c250088889191b)
+https://github.com/OpenPrinting/cups/releases/tag/v2.4.14
+(cherry picked from commit 8990f766c3e0692540a715ddd1a27cd16031d5bd)
 ---
  pkgs/by-name/cu/cups/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
-index 7ca9ce3dfe28..01237bc5a01d 100644
+index 01237bc5a01d..cbb6616f968c 100644
 --- a/pkgs/by-name/cu/cups/package.nix
 +++ b/pkgs/by-name/cu/cups/package.nix
 @@ -25,11 +25,11 @@
  
  stdenv.mkDerivation rec {
    pname = "cups";
--  version = "2.4.12";
-+  version = "2.4.13";
+-  version = "2.4.13";
++  version = "2.4.14";
  
    src = fetchurl {
      url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
--    hash = "sha256-sd3hkaSuJ2DEciDILKYVWijDgnAebBoBWdEFSZAjHVk=";
-+    hash = "sha256-glXs8De+cmYN4kpzvK2gQvxb9Qn8h7yK0WzQZ1c1wag=";
+-    hash = "sha256-glXs8De+cmYN4kpzvK2gQvxb9Qn8h7yK0WzQZ1c1wag=";
++    hash = "sha256-ZgKIAg3W95yveZgRxMGjIHpIaJiZrCCTlZ1wo73Ldpk=";
    };
  
    outputs = [
