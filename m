@@ -1,23 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: fix tests issues
-Date: Sun, 28 Sep 2025 11:59:57 +0000
-Message-ID: <446589.rc2385612438@nixpkgs.nixlore.dev>
-In-Reply-To: <446589.rc2385599281@nixpkgs.nixlore.dev>
-References: <446589@nixpkgs.nixlore.dev> <446589.rc2385599281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-16 -> GE-Proton10-17
+Date: Sun, 28 Sep 2025 12:00:54 +0000
+Message-ID: <446897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446589#discussion_r2385612438
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446897
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-> @@ -72,8 +73,18 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-JN4GVx5rBfNBLaMpLcKgyd+CyNDafz85BXUcfg5kDXQ=";
->    };
->  
-> +  patches = [
-> +    (replaceVars ./fix-ldb-modules-path.patch {
+Bot-based backport to `release-25.05`, triggered by a label in #446036.
 
-As an exercise, you can do the following: Hop into a `nix repl` session and do `placeholder "out"`. With the logic that you applied, this should not even work, because you'd expect this to be "context aware". But it returns something despite missing all context.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446897
+base-commit: cf22f7ad127fdd2d018de5a92055462a74fd7568
