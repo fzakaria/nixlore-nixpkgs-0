@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.inline-snapshot: 0.24.0 -> 0.28.0, python313Packages.mkdocstrings-python: 1.16.12 -> 1.18.2
-Date: Sun, 28 Sep 2025 00:57:40 +0000
-Message-ID: <440708.closed.1759021060@nixpkgs.nixlore.dev>
+Date: Sun, 28 Sep 2025 00:57:41 +0000
+Message-ID: <440708.reopened.1759021061@nixpkgs.nixlore.dev>
 In-Reply-To: <440708@nixpkgs.nixlore.dev>
 References: <440708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
