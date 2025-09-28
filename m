@@ -1,19 +1,17 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] krita: 5.2.11 -> 5.2.13
-Date: Sun, 28 Sep 2025 22:33:12 +0000
-Message-ID: <446415.r3277480227@nixpkgs.nixlore.dev>
-In-Reply-To: <446415@nixpkgs.nixlore.dev>
-References: <446415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 3.6.17 -> 3.6.18
+Date: Sun, 28 Sep 2025 22:33:15 +0000
+Message-ID: <446422.r3277480245@nixpkgs.nixlore.dev>
+In-Reply-To: <446422@nixpkgs.nixlore.dev>
+References: <446422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446415#pullrequestreview-3277480227
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446422#pullrequestreview-3277480245
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Self-approving this, I ran a nixpkgs-review and it looks fine
-
-Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
