@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rapidocr: 3.4.0 -> 3.4.1
-Date: Sun, 28 Sep 2025 22:51:48 +0000
-Message-ID: <446703.r3277492123@nixpkgs.nixlore.dev>
-In-Reply-To: <446703@nixpkgs.nixlore.dev>
-References: <446703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxinput: 0.6.3 -> 0.6.4
+Date: Sun, 28 Sep 2025 22:52:28 +0000
+Message-ID: <446625.r3277493101@nixpkgs.nixlore.dev>
+In-Reply-To: <446625@nixpkgs.nixlore.dev>
+References: <446625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446703#pullrequestreview-3277492123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446625#pullrequestreview-3277493101
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
