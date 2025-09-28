@@ -1,17 +1,15 @@
-From: "kamalmarhubi" <kamalmarhubi@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
-Date: Sun, 28 Sep 2025 03:50:38 +0000
-Message-ID: <445407.c3342246701@nixpkgs.nixlore.dev>
-In-Reply-To: <445407@nixpkgs.nixlore.dev>
-References: <445407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishu: 7.46.12 -> 7.50.13
+Date: Sun, 28 Sep 2025 05:12:35 +0000
+Message-ID: <445526.c3342299776@nixpkgs.nixlore.dev>
+In-Reply-To: <445526@nixpkgs.nixlore.dev>
+References: <445526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#issuecomment-3342246701
-X-GitHub-Login: kamalmarhubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445526#issuecomment-3342299776
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `ditto` is impure and closed source so we shouldn't use that.
-
-Good to know, thanks!
+Merge completed (#306934)
