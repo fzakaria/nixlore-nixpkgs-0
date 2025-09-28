@@ -1,121 +1,55 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] parallel-full: move to `pkgs/by-name`
-Date: Sun, 28 Sep 2025 09:53:53 +0000
-Message-ID: <446868.patch.760ed7b659e7@nixpkgs.nixlore.dev>
-In-Reply-To: <446868@nixpkgs.nixlore.dev>
-References: <446868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 1.42.4 -> 1.43.0
+Date: Sun, 28 Sep 2025 09:56:21 +0000
+Message-ID: <446869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446868/commits/760ed7b659e76f4e931992ca7c2a66031a63f696
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446869
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parallel-full/package.nix | 37 +++++++++++++++++++++++
- pkgs/tools/misc/parallel/wrapper.nix      | 37 -----------------------
- pkgs/top-level/all-packages.nix           |  2 --
- 3 files changed, 37 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/pa/parallel-full/package.nix
- delete mode 100644 pkgs/tools/misc/parallel/wrapper.nix
+Changes: https://github.com/casey/just/releases/tag/1.43.0
 
-diff --git a/pkgs/by-name/pa/parallel-full/package.nix b/pkgs/by-name/pa/parallel-full/package.nix
-new file mode 100644
-index 000000000000..4b281fda0194
---- /dev/null
-+++ b/pkgs/by-name/pa/parallel-full/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  symlinkJoin,
-+  makeWrapper,
-+  parallel,
-+  perlPackages,
-+  extraPerlPackages ? with perlPackages; [
-+    DBI
-+    DBDPg
-+    DBDSQLite
-+    DBDCSV
-+    TextCSV
-+  ],
-+  willCite ? false,
-+}:
-+
-+symlinkJoin {
-+  name = "parallel-full-${parallel.version}";
-+  inherit (parallel)
-+    pname
-+    version
-+    meta
-+    outputs
-+    ;
-+  nativeBuildInputs = [ makeWrapper ];
-+  paths = [ parallel ];
-+  postBuild = ''
-+    ${lib.concatMapStringsSep "\n" (
-+      output: "ln -s --no-target-directory ${parallel.${output}} \$${output}"
-+    ) (lib.remove "out" parallel.outputs)}
-+
-+    rm $out/bin/parallel
-+    makeWrapper ${parallel}/bin/parallel $out/bin/parallel \
-+      --set PERL5LIB "${perlPackages.makeFullPerlPath extraPerlPackages}" \
-+      ${lib.optionalString willCite "--add-flags --will-cite"}
-+  '';
-+}
-diff --git a/pkgs/tools/misc/parallel/wrapper.nix b/pkgs/tools/misc/parallel/wrapper.nix
-deleted file mode 100644
-index 4b281fda0194..000000000000
---- a/pkgs/tools/misc/parallel/wrapper.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{
--  lib,
--  symlinkJoin,
--  makeWrapper,
--  parallel,
--  perlPackages,
--  extraPerlPackages ? with perlPackages; [
--    DBI
--    DBDPg
--    DBDSQLite
--    DBDCSV
--    TextCSV
--  ],
--  willCite ? false,
--}:
--
--symlinkJoin {
--  name = "parallel-full-${parallel.version}";
--  inherit (parallel)
--    pname
--    version
--    meta
--    outputs
--    ;
--  nativeBuildInputs = [ makeWrapper ];
--  paths = [ parallel ];
--  postBuild = ''
--    ${lib.concatMapStringsSep "\n" (
--      output: "ln -s --no-target-directory ${parallel.${output}} \$${output}"
--    ) (lib.remove "out" parallel.outputs)}
--
--    rm $out/bin/parallel
--    makeWrapper ${parallel}/bin/parallel $out/bin/parallel \
--      --set PERL5LIB "${perlPackages.makeFullPerlPath extraPerlPackages}" \
--      ${lib.optionalString willCite "--add-flags --will-cite"}
--  '';
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f8aef52ecfb7..430cae43ec90 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3811,8 +3811,6 @@ with pkgs;
- 
-   paperwork = callPackage ../applications/office/paperwork/paperwork-gtk.nix { };
- 
--  parallel-full = callPackage ../tools/misc/parallel/wrapper.nix { };
--
-   parcellite = callPackage ../tools/misc/parcellite { };
- 
-   patchutils = callPackage ../tools/text/patchutils { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446869
+base-commit: ca40fe77e621d237f5aeaa1c2accf635c4a2ad39
