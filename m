@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zlib-ng: 0.5.1 -> 1.0.0
-Date: Sun, 28 Sep 2025 20:06:37 +0000
-Message-ID: <446977.reopened.1759089997@nixpkgs.nixlore.dev>
-In-Reply-To: <446977@nixpkgs.nixlore.dev>
-References: <446977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-matter-server: bundle dashboard
+Date: Sun, 28 Sep 2025 20:08:03 +0000
+Message-ID: <446981.rc2386314766@nixpkgs.nixlore.dev>
+In-Reply-To: <446981.patch.b538e81bb4a1@nixpkgs.nixlore.dev>
+References: <446981@nixpkgs.nixlore.dev> <446981.patch.b538e81bb4a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446977
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446981#discussion_r2386314766
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/nixos/modules/services/home-automation/matter-server.nix b/nixos/modules/services/home-automation/matter-server.nix
+> @@ -48,6 +48,7 @@ in
+>    };
+>  
+>    config = lib.mkIf cfg.enable {
+> +    networking.firewall.allowedTCPPorts = [ cfg.port ];
+
+That should always be gated by an `openFirewall` option.
