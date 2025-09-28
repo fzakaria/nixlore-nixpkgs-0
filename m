@@ -1,54 +1,39 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] xbyak: init at 7.28
-Date: Sun, 28 Sep 2025 06:49:16 +0000
-Message-ID: <446839.patch.6263cd3d3ce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] xbyak: 7.28 -> 7.29.2
+Date: Sun, 28 Sep 2025 06:49:17 +0000
+Message-ID: <446839.patch.593aed167fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <446839@nixpkgs.nixlore.dev>
 References: <446839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446839/commits/6263cd3d3ce3d027ceaf4214454134c332d6eb03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446839/commits/593aed167fbddd52ef27dac752131c4c0943c31d
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce9f005b489481bfaa24ab36265ca2bb45e4d26c)
+(cherry picked from commit 9016134aee8b0a065aa1accac33b6b17c6718016)
 ---
- pkgs/by-name/xb/xbyak/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/xb/xbyak/package.nix
+ pkgs/by-name/xb/xbyak/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/xb/xbyak/package.nix b/pkgs/by-name/xb/xbyak/package.nix
-new file mode 100644
-index 000000000000..b20a97aee3c1
---- /dev/null
+index b20a97aee3c1..4b8a4287008c 100644
+--- a/pkgs/by-name/xb/xbyak/package.nix
 +++ b/pkgs/by-name/xb/xbyak/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xbyak";
-+  version = "7.28";
-+
-+  src = fetchFromGitHub {
-+    owner = "herumi";
-+    repo = "xbyak";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jBxpNeA2Ed13zpJ++ODsjKgSC14z/RTFX3px4SapeS0=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = {
-+    description = "JIT assembler for x86/x64 architectures supporting advanced instruction sets up to AVX10.2";
-+    homepage = "https://github.com/herumi/xbyak";
-+    changelog = "https://github.com/herumi/xbyak/blob/v${finalAttrs.version}/doc/changelog.md";
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.all;
-+    maintainers = [ lib.maintainers.ryand56 ];
-+  };
-+})
+@@ -6,13 +6,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xbyak";
+-  version = "7.28";
++  version = "7.29.2";
+ 
+   src = fetchFromGitHub {
+     owner = "herumi";
+     repo = "xbyak";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jBxpNeA2Ed13zpJ++ODsjKgSC14z/RTFX3px4SapeS0=";
++    hash = "sha256-dKUb6zkMLW6VujTscD3aZdkoj5Q2Jlui/o3g8HOhZEc=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
