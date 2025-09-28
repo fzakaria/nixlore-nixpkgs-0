@@ -1,24 +1,27 @@
-From: "ZoomRmc" <ZoomRmc@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FR: setting umask per user respecting GECOS field via security.pam settings
-Date: Sun, 28 Sep 2025 22:30:04 +0000
-Message-ID: <447021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discord: refactor; add client mod tests
+Date: Sun, 28 Sep 2025 22:31:55 +0000
+Message-ID: <446990.rc2386392472@nixpkgs.nixlore.dev>
+In-Reply-To: <446990.patch.9e846ebd3a16@nixpkgs.nixlore.dev>
+References: <446990@nixpkgs.nixlore.dev> <446990.patch.9e846ebd3a16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447021
-X-GitHub-Login: ZoomRmc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446990#discussion_r2386392472
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently there's no available option to effectively set UMASK per user for interactive and non-interactive logins.
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+> @@ -1,69 +1,115 @@
+> [...]
+> -  version = versions.${branch};
+> -  srcs = rec {
+> +  variants = rec {
+>      x86_64-linux = {
+> -      stable = fetchurl {
+> -        url = "https://stable.dl2.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+> -        hash = "sha256-o4U6i223Agtbt1N9v0GO/Ivx68OQcX/N3mHXUX2gruA=";
+> +      discord = rec {
 
-You can set the desired umask in the GECOS field via `users.users.<name>.description` field, but it's ignored as nothing reads that field. This is usually achieved with `pam_umask`: https://man7.org/linux/man-pages/man8/pam_umask.8.html
-
-In my case I'd like to use restricted users but also be able to include the administrative accounts in their respective groups to be able to manage their files. For this to work I need to set the umask for those users to `007`, which is more permissive for groups than the current default `0022` (which I'd like to keep).
-
-Related:
-- https://github.com/NixOS/nixpkgs/issues/346922
-- https://discourse.nixos.org/t/setting-umask-per-user-for-all-shells/50965/2
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/447021
+Most other packages would put these in a json file or something so that a script can update it
