@@ -1,53 +1,66 @@
 From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] wip
-Date: Sun, 28 Sep 2025 16:07:53 +0000
-Message-ID: <446934.patch.f185fe354790@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] making progress
+Date: Sun, 28 Sep 2025 16:07:54 +0000
+Message-ID: <446934.patch.7a34ab4ae9ef@nixpkgs.nixlore.dev>
 In-Reply-To: <446934@nixpkgs.nixlore.dev>
 References: <446934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934/commits/f185fe354790a824e0962db5f7d17e4a56264325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934/commits/7a34ab4ae9ef31d7027eb4efdea01dd95a932eba
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dogtail/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../python-modules/dogtail/default.nix           | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/dogtail/default.nix b/pkgs/development/python-modules/dogtail/default.nix
-index 9d5ba439eb90..5f1fc3fbd024 100644
+index 5f1fc3fbd024..b74171fdefb7 100644
 --- a/pkgs/development/python-modules/dogtail/default.nix
 +++ b/pkgs/development/python-modules/dogtail/default.nix
-@@ -14,6 +14,7 @@
-   xvfb-run,
+@@ -15,6 +15,7 @@
    wrapGAppsHook3,
    fetchPypi,
-+  gnome-ponytail-daemon,
+   gnome-ponytail-daemon,
++  glib
  }:
  
  buildPythonPackage rec {
-@@ -44,6 +45,7 @@ buildPythonPackage rec {
-     pygobject3
+@@ -37,6 +38,12 @@ buildPythonPackage rec {
+     dbus
+     xvfb-run
+     wrapGAppsHook3
++    gsettings-desktop-schemas
++    glib
++  ];
++
++  buildInputs = [
++    gsettings-desktop-schemas
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -46,6 +53,7 @@ buildPythonPackage rec {
      pyatspi
      pycairo
-+    gnome-ponytail-daemon
+     gnome-ponytail-daemon
++    gsettings-desktop-schemas
    ];
  
    dontWrapGApps = true;
-@@ -52,7 +54,13 @@ buildPythonPackage rec {
+@@ -54,7 +62,13 @@ buildPythonPackage rec {
      makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
    '';
  
--  doCheck = false;
-+  #doCheck = true;
+-  #doCheck = true;
++  doCheck = true;
 +
-+  #checkPhase = ''
-+  #  python -c 'from dogtail.tree import root, Node'
-+  #'';
++  installCheckPhase = ''
++    export HOME=$(mktemp -d)
++  '';
 +
-+  pythonImportsCheck = [ "dogtail.tree" ];
++  XDG_DATA_DIRS = "${gsettings-desktop-schemas}/share/gsettings-schemas/gsettings-desktop-schemas-48.0/";
  
-   meta = {
-     description = "GUI test tool and automation framework that uses Accessibility technologies to communicate with desktop applications";
+   #checkPhase = ''
+   #  python -c 'from dogtail.tree import root, Node'
