@@ -1,12 +1,12 @@
 From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] turingplus: init at 6.2.1, opentxl: init at 11.3.7
-Date: Sun, 28 Sep 2025 00:12:09 +0000
-Message-ID: <446211.rc2384397362@nixpkgs.nixlore.dev>
+Date: Sun, 28 Sep 2025 00:16:02 +0000
+Message-ID: <446211.rc2384398754@nixpkgs.nixlore.dev>
 In-Reply-To: <446211.rc2384325812@nixpkgs.nixlore.dev>
 References: <446211@nixpkgs.nixlore.dev> <446211.rc2384325812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446211#discussion_r2384397362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446211#discussion_r2384398754
 X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,20 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # Using -std=gnu89 to prevent errors that occur with default args
 > +    make CC='gcc -std=gnu89 -w -Wno-error=int-conversion'
 
-Done by setting `env.NIX_CFLAGS_COMPILE = "-std=gnu89"`
+> `-std=gnu89 -w -Wno-error=int-conversion` is a huge code smell though. Any chance to fix those upstream?
 
-I should note that the reason I initially chose to do it the way I did was that the upstream Makefile has these defaults:
-```env
-CC = gcc -w -Wno-error=int-conversion 
-CFLAGS = -m64 -c -O -fno-inline -I .
-LD = gcc
-LDFLAGS = -m64 
-LDLIBS = -lm
-RLFLAGS = -r 
-EXE =
-```
-(<https://github.com/CordyJ/OpenTxl/blob/fd980595d5b68a260d77869c0debc480fa13e2e7/src/makefiles/c/Makefile#L16-L22>)
-
-So I thought it'd be easiest to just prepend the `-std=gnu89`. Didn't know about `NIX_CFLAGS_COMPILE`
-
-(`-std=gnu89` I added because there are errors about implicit function declarations that appear with C90 and later, and "C++ style" comments are also used that cause errors with just `-std=c89`)
+Not unless the C codegen is changed, I assume. At a glance of the relevant Makefile (<https://github.com/CordyJ/OpenTxl/blob/fd980595d5b68a260d77869c0debc480fa13e2e7/Makefile-C>), it seems like it just relies on the C transpilation output of the `tpc` binary (from Turing+).
