@@ -1,42 +1,27 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] haskell.*: Bootstrap & fix on powerpc64
-Date: Sun, 28 Sep 2025 15:04:35 +0000
-Message-ID: <439258.r3276900707@nixpkgs.nixlore.dev>
-In-Reply-To: <439258@nixpkgs.nixlore.dev>
-References: <439258@nixpkgs.nixlore.dev>
+Date: Sun, 28 Sep 2025 15:05:18 +0000
+Message-ID: <439258.rc2386058965@nixpkgs.nixlore.dev>
+In-Reply-To: <439258.rc2359645365@nixpkgs.nixlore.dev>
+References: <439258@nixpkgs.nixlore.dev> <439258.rc2359645365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439258#pullrequestreview-3276900707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439258#discussion_r2386058965
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of adding flags to the settings file, we should properly update the package db of GHC. This means setting `include-dirs`, `library-dirs` and in some cases `library-dirs-static`:
+> diff --git a/pkgs/development/compilers/ghc/9.6.6-binary.nix b/pkgs/development/compilers/ghc/9.6.6-binary.nix
+> @@ -0,0 +1,386 @@
+> [...]
+> +        -e 's/"powerpc64-linux-gnu-g++")/"g++")/g' \
+> +        -e 's/"powerpc64-linux-gnu-ld")/"ld")/g' \
+> +        -e 's/"powerpc64-linux-gnu-ar")/"ar")/g' \
+> +        -e 's/"powerpc64-linux-gnu-ranlib")/"ranlib")/g' \
+> +        -e 's/"llc-18")/"llc")/g' \
+> +        -e 's/"opt-18")/"opt")/g' \
+> +        -e 's/"Use LibFFI", "YES"/"Use LibFFI", "NO"/g' \
+> +        -e 's|"C compiler link flags", ""|"C compiler link flags", "-L${libffi.out}/lib -L${numactl.out}/lib"|g' \
 
-For example, this is `lib/ghc-9.8.4/lib/package.conf.d/rts-1.0.2.conf`:
-
-```
-library-dirs:
-    ${pkgroot}/../lib/x86_64-linux-ghc-9.8.4/rts-1.0.2
-    /nix/store/hnzqas16kwcvaj2j5wb4izxdh692f9vn-elfutils-0.193/lib
-    /nix/store/z6bn6ri10cax3lnyc4hx628hgdvaxgf1-numactl-2.0.18/lib
-    /nix/store/i6a553gjc2i4r4p54qk5mdy3ybsiydwk-libffi-3.5.1/lib
-
-library-dirs-static:
-    ${pkgroot}/../lib/x86_64-linux-ghc-9.8.4/rts-1.0.2
-    /nix/store/hnzqas16kwcvaj2j5wb4izxdh692f9vn-elfutils-0.193/lib
-    /nix/store/z6bn6ri10cax3lnyc4hx628hgdvaxgf1-numactl-2.0.18/lib
-    /nix/store/i6a553gjc2i4r4p54qk5mdy3ybsiydwk-libffi-3.5.1/lib
-
-dynamic-library-dirs:
-    ${pkgroot}/../lib/x86_64-linux-ghc-9.8.4
-    /nix/store/hnzqas16kwcvaj2j5wb4izxdh692f9vn-elfutils-0.193/lib
-    /nix/store/z6bn6ri10cax3lnyc4hx628hgdvaxgf1-numactl-2.0.18/lib
-    /nix/store/i6a553gjc2i4r4p54qk5mdy3ybsiydwk-libffi-3.5.1/lib
-```
-
-Also
-
-* You forgot to add a bootstrap path for GHC 9.10.3
-* 9.12.* and ghcHEAD can be built by chaining source built GHCs in between, so bootstrapping using e.g. ghc910 on power.
+Ah we only do this stuff for numa, but in a way that won't work for the debian stuff probably. I've described this in my new review: https://github.com/NixOS/nixpkgs/pull/439258#pullrequestreview-3276900707
