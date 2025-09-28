@@ -1,17 +1,15 @@
-From: "DavidPesticcio" <DavidPesticcio@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Netdata: 1.44 (NixOS 24.05) -> 2.5.1 (NixOS 25.05) results in "File does not exist, or is not accessible:"
-Date: Sun, 28 Sep 2025 16:43:31 +0000
-Message-ID: <441990.c3343866941@nixpkgs.nixlore.dev>
-In-Reply-To: <441990@nixpkgs.nixlore.dev>
-References: <441990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unsloth: add CUDA tests using GPU
+Date: Sun, 28 Sep 2025 19:11:53 +0000
+Message-ID: <441728.c3344116168@nixpkgs.nixlore.dev>
+In-Reply-To: <441728@nixpkgs.nixlore.dev>
+References: <441728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/441990#issuecomment-3343866941
-X-GitHub-Login: DavidPesticcio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441728#issuecomment-3344116168
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: @karantan
-
-https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=287954
+Rebased and ready to merge 🚀
