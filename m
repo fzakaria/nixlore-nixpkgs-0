@@ -1,15 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlit: 1.49.1 -> 1.50.0
-Date: Sun, 28 Sep 2025 02:04:14 +0000
-Message-ID: <445690.merged.1759025054@nixpkgs.nixlore.dev>
-In-Reply-To: <445690@nixpkgs.nixlore.dev>
-References: <445690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacsPackages.cask: 0.9.0 -> 0.9.1
+Date: Sun, 28 Sep 2025 03:40:17 +0000
+Message-ID: <445674.rc2384463449@nixpkgs.nixlore.dev>
+In-Reply-To: <445674.rc2383800854@nixpkgs.nixlore.dev>
+References: <445674@nixpkgs.nixlore.dev> <445674.rc2383800854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445690
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445674#discussion_r2384463449
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e04c2b1a38a404f15ca6bb13619d8aa15691b9ed.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/0001-cask-bootstrap.diff b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/0001-cask-bootstrap.diff
+> @@ -0,0 +1,48 @@
+> [...]
+> ++++ b/cask-bootstrap.el
+> +@@ -27,8 +27,6 @@
+> + 
+> + ;;; Code:
+> + 
+> +-(require 'package)
+> +-
+> + (defvar cask-directory)
+
+Removed.
