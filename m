@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.dnspython: 2.7.0 -> 2.8.0
-Date: Sun, 28 Sep 2025 00:55:57 +0000
-Message-ID: <442151.closed.1759020957@nixpkgs.nixlore.dev>
+Date: Sun, 28 Sep 2025 00:55:58 +0000
+Message-ID: <442151.reopened.1759020958@nixpkgs.nixlore.dev>
 In-Reply-To: <442151@nixpkgs.nixlore.dev>
 References: <442151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
