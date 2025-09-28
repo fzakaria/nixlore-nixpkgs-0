@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tana: 1.0.44 -> 1.0.46
-Date: Sun, 28 Sep 2025 23:12:05 +0000
-Message-ID: <446834.r3277505506@nixpkgs.nixlore.dev>
-In-Reply-To: <446834@nixpkgs.nixlore.dev>
-References: <446834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jqp: 0.7.0 -> 0.8.0
+Date: Sun, 28 Sep 2025 23:12:41 +0000
+Message-ID: <446811.merged.1759101161@nixpkgs.nixlore.dev>
+In-Reply-To: <446811@nixpkgs.nixlore.dev>
+References: <446811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446834#pullrequestreview-3277505506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446811
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 070ea0786c65a3f5b1866a8ddaaf36efb9daec24.
