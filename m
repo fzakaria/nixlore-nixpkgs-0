@@ -1,37 +1,38 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] haskellPackages.mkDerivation: convert any/all cabal files to unix nls
-Date: Sun, 28 Sep 2025 14:33:50 +0000
-Message-ID: <446922.patch.99a43f0d371b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskellPackages.mkDerivation: jailbreak any/all cabal files
+Date: Sun, 28 Sep 2025 14:33:51 +0000
+Message-ID: <446922.patch.c928546cb309@nixpkgs.nixlore.dev>
 In-Reply-To: <446922@nixpkgs.nixlore.dev>
 References: <446922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446922/commits/99a43f0d371b5a4007c423ee92f6d9f0afa235c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446922/commits/c928546cb309b7bb5fe5b549e3eba805adbf90ba
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, `pname` SHOULD be the same as the Cabal package name in
-Haskell updates, but things work fine without this in many cases (e.g.
-when only building executables), so we need to preserve this.
+Since Cabal only allows a single cabal file per directory, we can just
+jailbreak *.cabal which works even if the user doesn't have set pname to
+match the cabal file name (which they SHOULD do, though).
 
-Since Cabal only allows a single .cabal file per directory, we can just
-process *.cabal.
+The only remaining reference to ${pname}.cabal in the revision handling
+code is fine since we know the proper name of the cabal file from
+Hackage in that case.
 ---
  pkgs/development/haskell-modules/generic-builder.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index d1ef4e81e213..c4ba748515d8 100644
+index c4ba748515d8..31634958f546 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -607,7 +607,7 @@ lib.fix (
-           cp ${newCabalFile} ${pname}.cabal
+@@ -614,7 +614,7 @@ lib.fix (
+       postPatch =
+         optionalString jailbreak ''
+           echo "Run jailbreak-cabal to lift version restrictions on build inputs."
+-          ${jailbreak-cabal}/bin/jailbreak-cabal ${pname}.cabal
++          ${jailbreak-cabal}/bin/jailbreak-cabal *.cabal
          ''
-         + lib.optionalString (!dontConvertCabalFileToUnix) ''
--          sed -i '${pname}.cabal' -e 's/\r$//'
-+          sed -i -e 's/\r$//' *.cabal
-         ''
-         + prePatch;
+         + postPatch;
  
