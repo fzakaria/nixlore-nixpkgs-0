@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite2: fix build with gcc15
-Date: Sun, 28 Sep 2025 12:00:31 +0000
-Message-ID: <446067.merged.1759060831@nixpkgs.nixlore.dev>
-In-Reply-To: <446067@nixpkgs.nixlore.dev>
-References: <446067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: fix tests on pkgsMusl.pkgsLLVM
+Date: Sun, 28 Sep 2025 13:07:50 +0000
+Message-ID: <446393.c3343297353@nixpkgs.nixlore.dev>
+In-Reply-To: <446393@nixpkgs.nixlore.dev>
+References: <446393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446067
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446393#issuecomment-3343297353
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6debf763bb27ebf78b554a2302284b5aa725706f.
+@vcunat I've avoided the mass rebuild on non LLVM, is that suitable?
