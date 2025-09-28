@@ -1,27 +1,53 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: "Allsimon" <Allsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forge-mtg: 2.0.05 -> 2.0.06
-Date: Sun, 28 Sep 2025 13:47:12 +0000
-Message-ID: <446810.rc2385867173@nixpkgs.nixlore.dev>
-In-Reply-To: <446810.patch.9d458193845e@nixpkgs.nixlore.dev>
-References: <446810@nixpkgs.nixlore.dev> <446810.patch.9d458193845e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coroot: 1.11.4 -> 1.14.6
+Date: Sun, 28 Sep 2025 13:47:52 +0000
+Message-ID: <446913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446810#discussion_r2385867173
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446913
+X-GitHub-Login: Allsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/forge-mtg/no-launch4j.patch b/pkgs/by-name/fo/forge-mtg/no-launch4j.patch
-> @@ -1,124 +1,124 @@
-> [...]
-> -@@ -71,62 +71,6 @@
-> -                 </executions>
-> +diff --git a/forge-gui-mobile-dev/pom.xml b/forge-gui-mobile-dev/pom.xml
-> +--- a/forge-gui-mobile-dev/pom.xml
-> ++++ b/forge-gui-mobile-dev/pom.xml
-> +@@ -61,57 +61,6 @@
-> +                 </configuration>
->               </plugin>
+## Things done
 
-I addressed this unnecessary diff at #446912
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446913
+base-commit: 0ca724d04122a8224600177c4f1e6fa5192dd5cc
