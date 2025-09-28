@@ -1,17 +1,15 @@
-From: "SebastianStork" <SebastianStork@users.noreply.github.com>
+From: "0xd61" <0xd61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/crowdsec: enrolling into the console doesn't work
-Date: Sun, 28 Sep 2025 17:12:03 +0000
-Message-ID: <446764.c3343900400@nixpkgs.nixlore.dev>
-In-Reply-To: <446764@nixpkgs.nixlore.dev>
-References: <446764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gf: 0-unstable-2025-04-11 -> 0-unstable-2025-09-21
+Date: Sun, 28 Sep 2025 17:12:06 +0000
+Message-ID: <446739.c3343900469@nixpkgs.nixlore.dev>
+In-Reply-To: <446739@nixpkgs.nixlore.dev>
+References: <446739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446764#issuecomment-3343900400
-X-GitHub-Login: SebastianStork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446739#issuecomment-3343900469
+X-GitHub-Login: 0xd61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! And thanks for you time and effort on this module. I like what I've seen so far and the changes you've already made in your PR! I haven't yet tried it in "production" yet, but I'll probably give it a proper go in a few days.
-
-I have a couple minor suggestions on how to improve the module further (systemd settings and readability). Should I provide those in your PR or should I open a separate issue?
+@NixOS/nixpkgs-merge-bot merge
