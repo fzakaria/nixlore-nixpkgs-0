@@ -1,43 +1,44 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] parallel: switch to `finalAttrs`
-Date: Sun, 28 Sep 2025 09:53:51 +0000
-Message-ID: <446868.patch.f775b4aea621@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] parallel: remove `with lib`
+Date: Sun, 28 Sep 2025 09:53:52 +0000
+Message-ID: <446868.patch.791de5a4b772@nixpkgs.nixlore.dev>
 In-Reply-To: <446868@nixpkgs.nixlore.dev>
 References: <446868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446868/commits/f775b4aea621c948bb6dae8b552523d8d83a9705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446868/commits/791de5a4b772d79022e9b77308176f945363ddf7
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/parallel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pa/parallel/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/pa/parallel/package.nix b/pkgs/by-name/pa/parallel/package.nix
-index cc9dacc51e94..3ec39ba0bf25 100644
+index 3ec39ba0bf25..b9ff9d0d9e85 100644
 --- a/pkgs/by-name/pa/parallel/package.nix
 +++ b/pkgs/by-name/pa/parallel/package.nix
-@@ -10,12 +10,12 @@
-   buildPackages,
- }:
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "parallel";
-   version = "20250822";
+   doCheck = true;
  
-   src = fetchurl {
--    url = "mirror://gnu/parallel/parallel-${version}.tar.bz2";
-+    url = "mirror://gnu/parallel/parallel-${finalAttrs.version}.tar.bz2";
-     hash = "sha256-AZ0yhyKGfP/pGMRJNkMIwN8EhFbGkpm5FFGj5vrJFno=";
-   };
- 
-@@ -86,4 +86,4 @@ stdenv.mkDerivation rec {
+-  meta = with lib; {
++  meta = {
+     description = "Shell tool for executing jobs in parallel";
+     longDescription = ''
+       GNU Parallel is a shell tool for executing jobs in parallel.  A job
+@@ -78,9 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
+       programs.
+     '';
+     homepage = "https://www.gnu.org/software/parallel/";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [
+       pSub
+       tomberek
      ];
-     mainProgram = "parallel";
-   };
--}
-+})
