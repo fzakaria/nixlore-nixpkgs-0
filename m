@@ -1,15 +1,20 @@
-From: "thenhnn" <thenhnn@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] helium: init at 0.4.6.1
-Date: Sun, 28 Sep 2025 14:17:56 +0000
-Message-ID: <444577.c3343526423@nixpkgs.nixlore.dev>
-In-Reply-To: <444577@nixpkgs.nixlore.dev>
-References: <444577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flint, ntl: Fix pkgsStatic builds, clean-up derivations
+Date: Sun, 28 Sep 2025 15:28:12 +0000
+Message-ID: <445050.c3343752475@nixpkgs.nixlore.dev>
+In-Reply-To: <445050@nixpkgs.nixlore.dev>
+References: <445050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444577#issuecomment-3343526423
-X-GitHub-Login: thenhnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445050#issuecomment-3343752475
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it make sense to compile Helium from sources? I do not think it's good idea to just trust project-provided appimage for such security-sensitive application. Helium seems to release quite often though. (Maybe it's possible to compile most of base, v8, blink in chromium derivation and then share object files? That will benefit ungoogled-chromium too)
+Just have to keep an eye here
+https://hydra.nixos.org/job/nixpkgs/trunk/sage.x86_64-linux
+
+and 
+
+https://hydra.nixos.org/job/nixpkgs/trunk/msolve.aarch64-linux
