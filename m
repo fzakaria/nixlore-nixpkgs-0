@@ -1,44 +1,57 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_31: 1.31.12+k3s1 -> 1.31.13+k3s1
-Date: Sun, 28 Sep 2025 15:42:08 +0000
-Message-ID: <446781.r3277075034@nixpkgs.nixlore.dev>
-In-Reply-To: <446781@nixpkgs.nixlore.dev>
-References: <446781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/steam: add missing ports for remotePlay.openFirewall
+Date: Sun, 28 Sep 2025 15:44:43 +0000
+Message-ID: <446932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446781#pullrequestreview-3277075034
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446932
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+With Steam Link adding experimental wireless VR support for Linux hosts (see [under "Frequently Asked Questions" here](https://help.steampowered.com/en/faqs/view/0E2C-406B-9135-38A4) and [this longstanding issue](https://github.com/ValveSoftware/SteamVR-for-Linux/issues/655)), I have noticed that the SteamVR specific network ports were missing from the `remotePlay.openFirewall` option.
 
-LGTM
+This commit adds these ports. I have manually validated that opening UDP ports 10400 and 10401 was the missing part - after doing that, I was able to stream to my VR headset from a NixOS host. I addressed one more discrepancy in adding the TCP port 27037. This port is mentioned in only one of the two Steam articles that I've linked in the source code.
 
-Tests run:
-```
-/nix/store/isc34l4807wr7f8xnz1frjmihjq3szrv-vm-test-run-k3s-1.31.13+k3s1-airgap-images
-/nix/store/41znpwsvq2jaqffx61nv1ip0halkqh0b-vm-test-run-k3s-1.31.13+k3s1-auto-deploy
-/nix/store/xjhqrwvza56g3zb8wlyi4kn02h8rl92h-vm-test-run-k3s-1.31.13+k3s1-auto-deploy-helm
-/nix/store/79k3yxlacc1pjb7rr0lfq4302m85pqsf-vm-test-run-k3s-1.31.13+k3s1-containerd-config
-/nix/store/i53bnplymp4jj20vsss7p4svg97gr0j8-vm-test-run-k3s-1.31.13+k3s1-etcd
-/nix/store/nvh3vlgsvnl8cj7wf7i9r56gr052ayz4-vm-test-run-k3s-1.31.13+k3s1-kubelet-config
-/nix/store/l9hvcz40g1cd07ilmbdaq3qj3sh5p38i-vm-test-run-k3s-1.31.13+k3s1-multi-node
-/nix/store/cm1lr3c7kdw6980nrc96x6hlzmn32fg9-vm-test-run-k3s-1.31.13+k3s1-single-node
-```
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 446781`
-Commit: `a50b00e190c344b36d59d66db9c24a8db9211bbc`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- k3s_1_31
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446932
+base-commit: 8f2652b4adebb693ca03c0e5eae85499c37cced4
