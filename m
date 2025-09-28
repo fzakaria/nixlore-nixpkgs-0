@@ -1,28 +1,32 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvise: 2.11.0 -> 2.12.0
-Date: Sun, 28 Sep 2025 20:09:10 +0000
-Message-ID: <445714.c3344212742@nixpkgs.nixlore.dev>
-In-Reply-To: <445714@nixpkgs.nixlore.dev>
-References: <445714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irmago: init at 0.19.0
+Date: Sun, 28 Sep 2025 20:34:53 +0000
+Message-ID: <445965.rc2386324783@nixpkgs.nixlore.dev>
+In-Reply-To: <445965.patch.58a1559ccd17@nixpkgs.nixlore.dev>
+References: <445965@nixpkgs.nixlore.dev> <445965.patch.58a1559ccd17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445714#issuecomment-3344212742
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445965#discussion_r2386324783
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ir/irmago/package.nix b/pkgs/by-name/ir/irmago/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-A9HGxrJjtFERKoKv6/mHuL5m5IX29xECt3Jlv5nry3k=";
+> +
+> +  subPackages = [ "irma" ];
+> +
+> +  # Skip failing tests for now
+> +  checkFlags =
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 445714`
-Commit: `810200e00c29e2cb61adcee6e15927ee8363d259`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cvise
-- nixpkgs-manual
+Is it really needed? Without these flags I've got:
+```sh
+irmago> Running phase: checkPhase
+irmago> ?       github.com/privacybydesign/irmago/irma  [no test files]
+irmago> checkPhase completed in 36 seconds
+```
