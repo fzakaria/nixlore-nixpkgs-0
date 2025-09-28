@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rdkit: 2024.09.1 -> 2025.03.1
-Date: Sun, 28 Sep 2025 16:01:31 +0000
-Message-ID: <446340.reopened.1759075291@nixpkgs.nixlore.dev>
-In-Reply-To: <446340@nixpkgs.nixlore.dev>
-References: <446340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] veloren: fix wayland support
+Date: Sun, 28 Sep 2025 16:21:11 +0000
+Message-ID: <446250.merged.1759076471@nixpkgs.nixlore.dev>
+In-Reply-To: <446250@nixpkgs.nixlore.dev>
+References: <446250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446340
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446250
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 95b108921ea7094e4aa88b87129ef602550d1c48.
