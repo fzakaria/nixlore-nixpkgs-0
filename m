@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.05] discord: update various
-Date: Sun, 28 Sep 2025 20:19:41 +0000
-Message-ID: <446962.merged.1759090781@nixpkgs.nixlore.dev>
-In-Reply-To: <446962@nixpkgs.nixlore.dev>
-References: <446962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-public-proxy: 1.13.0 -> 1.13.2
+Date: Sun, 28 Sep 2025 20:22:11 +0000
+Message-ID: <446918.merged.1759090931@nixpkgs.nixlore.dev>
+In-Reply-To: <446918@nixpkgs.nixlore.dev>
+References: <446918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446962
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446918
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 04e1ec9c5dbf94ab78b6b755b5ec28c1d6dd5392.
+Merged into master as 17b8a607bbcc986b7df82668098d14616ab1f653.
