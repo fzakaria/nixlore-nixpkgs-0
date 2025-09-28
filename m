@@ -1,64 +1,78 @@
 From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/26] looks goodish
-Date: Sun, 28 Sep 2025 16:08:10 +0000
-Message-ID: <446934.patch.08224f36d3a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/26] didnt make it better
+Date: Sun, 28 Sep 2025 16:08:11 +0000
+Message-ID: <446934.patch.ca95dc040cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <446934@nixpkgs.nixlore.dev>
 References: <446934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934/commits/08224f36d3a5370176c0f628440725bbe717b2e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934/commits/ca95dc040cfc0ee041bb9af76926e641f51757bf
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dogtail/default.nix            | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ .../python-modules/ponytail/default.nix       | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dogtail/default.nix b/pkgs/development/python-modules/dogtail/default.nix
-index 6e8ebaddc3ed..3443e5402740 100644
---- a/pkgs/development/python-modules/dogtail/default.nix
-+++ b/pkgs/development/python-modules/dogtail/default.nix
-@@ -15,7 +15,7 @@
-   wrapGAppsHook3,
-   fetchPypi,
+diff --git a/pkgs/development/python-modules/ponytail/default.nix b/pkgs/development/python-modules/ponytail/default.nix
+index 1c239dd21235..3b7cd172abb4 100644
+--- a/pkgs/development/python-modules/ponytail/default.nix
++++ b/pkgs/development/python-modules/ponytail/default.nix
+@@ -8,6 +8,12 @@
+   fetchFromGitLab,
+   pkg-config,
    setuptools,
--  gnome-ponytail-daemon,
-+  ponytail,
++  dbus,
++  at-spi2-core,
++  gtk3,
++  pygobject3,
++  pyatspi,
++  pycairo,
  }:
  
  buildPythonPackage rec {
-@@ -33,14 +33,6 @@ buildPythonPackage rec {
-     sha256 = "sha256-VURwc8li710YRdEZcuIayVeSQEkN6CtON3C5qMOk+zs=";
-   };
+@@ -15,6 +21,11 @@ buildPythonPackage rec {
+   version = "0.0.12-dev";
+   pyproject = true;
  
--  patchPhase = ''
--    echo 'dependencies = [
--      "gi",
--      "pygobject3",
--    ]' >> pyproject.toml
--    cat pyproject.toml
--  '';
--
-   patches = [ ./nix-support.patch ];
- 
-   nativeBuildInputs = [
-@@ -49,14 +41,15 @@ buildPythonPackage rec {
-     xvfb-run
-     wrapGAppsHook3
++  outputs = [
++    "out"
++    "dev"
++  ];
++
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "ofourdan";
+@@ -29,6 +40,13 @@ buildPythonPackage rec {
+ [project]
+ name = "ponytail"
+ version = "0.0.12-dev"
++dependencies = [
++]
++
++[build-system]
++requires = ["setuptools>=42", "wheel"]
++build-backend = "setuptools.build_meta"
++
+     ' >> pyproject.toml
+     cat pyproject.toml
+   '';
+@@ -39,7 +57,16 @@ version = "0.0.12-dev"
      setuptools
--  ]; # for setup hooks
+   ];
+ 
++  nativeBuildInputs = [
++    dbus
 +  ];
 +
    propagatedBuildInputs = [
--    gnome-ponytail-daemon
-     at-spi2-core
-     gtk3
-     pygobject3
-     pyatspi
-     pycairo
-+    ponytail
++    at-spi2-core
++    gtk3
++    pygobject3
++    pyatspi
++    pycairo
    ];
  
-   checkPhase = ''
+   meta = with lib; {
