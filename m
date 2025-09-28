@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rime-wanxiang: 12.4.1 -> 12.6.13
-Date: Sun, 28 Sep 2025 11:54:10 +0000
-Message-ID: <446893.patch.6cc2de44aef2@nixpkgs.nixlore.dev>
-In-Reply-To: <446893@nixpkgs.nixlore.dev>
-References: <446893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: fix tests issues
+Date: Sun, 28 Sep 2025 11:54:59 +0000
+Message-ID: <446589.rc2385599281@nixpkgs.nixlore.dev>
+In-Reply-To: <446589.patch.979a95c40a46@nixpkgs.nixlore.dev>
+References: <446589@nixpkgs.nixlore.dev> <446589.patch.979a95c40a46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446893/commits/6cc2de44aef21673767e05bb648b90107864ceb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446589#discussion_r2385599281
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-wanxiang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+> @@ -72,8 +73,18 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-JN4GVx5rBfNBLaMpLcKgyd+CyNDafz85BXUcfg5kDXQ=";
+>    };
+>  
+> +  patches = [
+> +    (replaceVars ./fix-ldb-modules-path.patch {
 
-diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
-index d478ce982312..546a58753349 100644
---- a/pkgs/by-name/ri/rime-wanxiang/package.nix
-+++ b/pkgs/by-name/ri/rime-wanxiang/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rime-wanxiang";
--  version = "12.4.1";
-+  version = "12.6.13";
- 
-   src = fetchFromGitHub {
-     owner = "amzxyz";
-     repo = "rime_wanxiang";
-     tag = "v" + finalAttrs.version;
--    hash = "sha256-Z4rHSWN784+djARztQK7b24pLk42kUwCm9mct3ojPM4=";
-+    hash = "sha256-wOCfJG/k30fyO7jxRpjQBTN6Xc/gusuwerjYykDl2JQ=";
-   };
- 
-   installPhase = ''
+This should work.
+
+```nix
+    (let
+      outPath = placeholder "out";
+    in
+    replaceVars ./fix-ldb-modules-path.patch {
+      inherit ldb;
+      out = outPath;
+    })
+```
