@@ -1,15 +1,22 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] systemd: v257.9 -> v258
-Date: Mon, 22 Sep 2025 00:36:31 +0000
-Message-ID: <427968.c3316401900@nixpkgs.nixlore.dev>
+Date: Sun, 28 Sep 2025 12:19:08 +0000
+Message-ID: <427968.c3343113292@nixpkgs.nixlore.dev>
 In-Reply-To: <427968@nixpkgs.nixlore.dev>
 References: <427968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427968#issuecomment-3316401900
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427968#issuecomment-3343113292
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-note that this is apparently fixing an IMO serious resolved problem https://github.com/systemd/systemd/issues/38951
+I've been trying to build my system with this PR. Notes so far:
+
+### `colord` has a build break in `udevCheckPhase`
+
+```
+/nix/store/jngkccy3ib1dg8pc9308aci7cz9zazw5-colord-1.4.6/lib/udev/rules.d/69-cd-sensors.rules:105 The line has no effect, ignoring.
+/nix/store/jngkccy3ib1dg8pc9308aci7cz9zazw5-colord-1.4.6/lib/udev/rules.d/69-cd-sensors.rules: udev rules check failed.
+```
