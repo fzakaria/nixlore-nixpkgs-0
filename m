@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hotdoc: fix build with gcc15
-Date: Sun, 28 Sep 2025 10:37:15 +0000
-Message-ID: <446324.merged.1759055835@nixpkgs.nixlore.dev>
-In-Reply-To: <446324@nixpkgs.nixlore.dev>
-References: <446324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: init at 0.0.328
+Date: Sun, 28 Sep 2025 10:38:26 +0000
+Message-ID: <446186.c3342839887@nixpkgs.nixlore.dev>
+In-Reply-To: <446186@nixpkgs.nixlore.dev>
+References: <446186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446324
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446186#issuecomment-3342839887
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 66112e6a454707fc45d0fd18c1edab7751cc0e52.
+Please retry. We cannot unsubscribe members automatically, so I'm going to lock this to avoid more notification spam.
