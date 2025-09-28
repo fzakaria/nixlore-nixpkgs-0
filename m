@@ -1,59 +1,56 @@
-From: "sliedes" <sliedes@users.noreply.github.com>
+From: "Sami Liedes" <sami.liedes@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccache: option to allow silencing per-derivation trace
-Date: Sun, 28 Sep 2025 06:27:28 +0000
-Message-ID: <446836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccache: option to allow silencing per-derivation trace
+Date: Sun, 28 Sep 2025 06:27:29 +0000
+Message-ID: <446836.patch.e7ca3db32606@nixpkgs.nixlore.dev>
+In-Reply-To: <446836@nixpkgs.nixlore.dev>
+References: <446836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446836/commits/e7ca3db3260699e9929e4199a9231b2ab3bb4e9d
 X-GitHub-Login: sliedes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the ccache wrapper prints a trace for each derivation wrapped. In some contexts this can be distracting; for example, on nix-output-monitor those traces seem to permanently occupy screen space that could be used on other information, and they can drown other important traces.
+Currently the ccache wrapper prints a trace for each derivation
+wrapped. In some contexts this can be distracting; for example, on
+nix-output-monitor those traces seem to permanently occupy screen
+space that could be used on other information, and they can drown
+other important traces.
 
-Add an option, `programs.ccache.trace`, to allow silencing those traces. For maximum backwards compatibility, default to the current behavior (`programs.ccache.trace = true`).
-
-## Things done
-
-Tested locally with nixpkgs.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add an option, `programs.ccache.trace`, to allow silencing those
+traces. For maximum backwards compatibility, default to the current
+behavior (`programs.ccache.trace = true`).
 ---
+ nixos/modules/programs/ccache.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446836
-base-commit: e9f00bd893984bc8ce46c895c3bf7cac95331127
+diff --git a/nixos/modules/programs/ccache.nix b/nixos/modules/programs/ccache.nix
+index 7dad40fcec2c..c758831c759e 100644
+--- a/nixos/modules/programs/ccache.nix
++++ b/nixos/modules/programs/ccache.nix
+@@ -38,6 +38,11 @@ in
+       default = "nixbld";
+       description = "Group owner of CCache directory";
+     };
++    trace = lib.mkOption {
++      type = lib.types.bool;
++      default = true;
++      description = "Trace ccache usage to see which derivations use ccache";
++    };
+   };
+ 
+   config = lib.mkMerge [
+@@ -73,7 +78,11 @@ in
+         (
+           self: super:
+           lib.genAttrs cfg.packageNames (
+-            pn: super.${pn}.override { stdenv = builtins.trace "with ccache: ${pn}" self.ccacheStdenv; }
++            pn:
++            super.${pn}.override {
++              stdenv =
++                if cfg.trace then builtins.trace "with ccache: ${pn}" self.ccacheStdenv else self.ccacheStdenv;
++            }
+           )
+         )
+ 
