@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.qt6ct: 0.10 -> 0.11
-Date: Sun, 28 Sep 2025 23:19:12 +0000
-Message-ID: <446803.closed.1759101552@nixpkgs.nixlore.dev>
-In-Reply-To: <446803@nixpkgs.nixlore.dev>
-References: <446803@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [haskell-updates] cherry picks from staging-next
+Date: Sun, 28 Sep 2025 23:19:26 +0000
+Message-ID: <447025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446803
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447025
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447025
+base-commit: 51d02e5255f50b8cca16542db95a252c6385c707
