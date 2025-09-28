@@ -1,55 +1,91 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zlib-ng: 0.5.1 -> 1.0.0
-Date: Sun, 28 Sep 2025 19:35:40 +0000
-Message-ID: <446977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zlib-ng: 0.5.1 -> 1.0.0
+Date: Sun, 28 Sep 2025 19:35:41 +0000
+Message-ID: <446977.patch.92a7bc42ea44@nixpkgs.nixlore.dev>
+In-Reply-To: <446977@nixpkgs.nixlore.dev>
+References: <446977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446977/commits/92a7bc42ea4475cdfd3d0509e8b3207adead2572
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/pycompression/python-zlib-ng/blob/v1.0.0/CHANGELOG.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/zlib-ng/default.nix           | 15 ++++-----------
+ .../python-modules/zlib-ng/version.patch         | 16 ----------------
+ 2 files changed, 4 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/zlib-ng/version.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446977
-base-commit: 095530e4e338287aa566a57ae179f2ae2f93a711
+diff --git a/pkgs/development/python-modules/zlib-ng/default.nix b/pkgs/development/python-modules/zlib-ng/default.nix
+index 15380edc65fa..f17959460b61 100644
+--- a/pkgs/development/python-modules/zlib-ng/default.nix
++++ b/pkgs/development/python-modules/zlib-ng/default.nix
+@@ -2,12 +2,11 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  replaceVars,
+ 
+   # build-system
+   cmake,
+   setuptools,
+-  versioningit,
++  setuptools-scm,
+ 
+   # native dependencies
+   zlib-ng,
+@@ -18,26 +17,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "zlib-ng";
+-  version = "0.5.1";
++  version = "1.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pycompression";
+     repo = "python-zlib-ng";
+     rev = "v${version}";
+-    hash = "sha256-UsdZgpRI7h6GemT1+1g/cP/8uhLykZ//saH4JMwwlY4=";
++    hash = "sha256-t/PSby1LUTyp+7XXKZTWjRrPvAei1ZrGSGU2CIcAQBc=";
+   };
+ 
+-  patches = [
+-    (replaceVars ./version.patch {
+-      inherit version;
+-    })
+-  ];
+-
+   build-system = [
+     cmake
+     setuptools
+-    versioningit
++    setuptools-scm
+   ];
+ 
+   dontUseCmakeConfigure = true;
+diff --git a/pkgs/development/python-modules/zlib-ng/version.patch b/pkgs/development/python-modules/zlib-ng/version.patch
+deleted file mode 100644
+index e1f335525646..000000000000
+--- a/pkgs/development/python-modules/zlib-ng/version.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/pyproject.toml b/pyproject.toml
+-index 28ae41d..05ad409 100644
+---- a/pyproject.toml
+-+++ b/pyproject.toml
+-@@ -2,9 +2,8 @@
+- requires = ["setuptools>=64", "versioningit>=1.1.0"]
+- build-backend = "setuptools.build_meta"
+- 
+--[tool.versioningit.vcs]
+--method="git"
+--default-tag = "v0.0.0"
+-+[tool.versioningit]
+-+default-version = "@version@"
+- 
+- [tool.versioningit.write]
+- file = "src/zlib_ng/_version.py"
