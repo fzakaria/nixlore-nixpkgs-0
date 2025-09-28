@@ -1,15 +1,19 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.42.2 -> 0.43.0
-Date: Sun, 28 Sep 2025 07:34:14 +0000
-Message-ID: <446833.c3342470874@nixpkgs.nixlore.dev>
-In-Reply-To: <446833@nixpkgs.nixlore.dev>
-References: <446833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gemini-cli-bin: 0.6.0 -> 0.6.1
+Date: Sun, 28 Sep 2025 07:36:21 +0000
+Message-ID: <446606.r3275692211@nixpkgs.nixlore.dev>
+In-Reply-To: <446606@nixpkgs.nixlore.dev>
+References: <446606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446833#issuecomment-3342470874
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446606#pullrequestreview-3275692211
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another ssh test failing in Darwin, what a surprise.
+Approved.
+
+LGTM.
+
+Reviewed-by: ljxfstorm <ljxfstorm@users.noreply.github.com>
