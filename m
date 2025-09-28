@@ -1,30 +1,19 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "SebastianStork" <SebastianStork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sun, 28 Sep 2025 18:58:25 +0000
-Message-ID: <446307.rc2386273978@nixpkgs.nixlore.dev>
-In-Reply-To: <446307.rc2384103535@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev> <446307.rc2384103535@nixpkgs.nixlore.dev>
+Date: Sun, 28 Sep 2025 19:01:08 +0000
+Message-ID: <446307.c3344106343@nixpkgs.nixlore.dev>
+In-Reply-To: <446307@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2386273978
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3344106343
+X-GitHub-Login: SebastianStork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -63,9 +63,99 @@ in
-> [...]
-> +
-> +    settings = lib.mkOption {
-> +      description = ''
-> +        Config options for the main config file.
-> +      '';
-> +      type = lib.types.submodule {
-> +        options = {
-> +          general = lib.mkOption {
+> > People who use impermanence might appreciate DynamicUser being disabled (see [nix-community/impermanence#254](https://github.com/nix-community/impermanence/issues/254)).
+> 
+> Hm... should I add an option where the user can enable/disable it or should I just remove the `DynamicUser` option? There was a discussion about the `DynamicUser` which you can read here [#426875 (comment)](https://github.com/NixOS/nixpkgs/pull/426875#discussion_r2218159097).
 
-Wait, I need to reopen this.
-If this becomes a `freeform submodule` users might get the idea to change the paths for the [`config_paths`](https://github.com/crowdsecurity/crowdsec/blob/master/config/config.yaml#L9-L16) option.
-What should be the action if that's the case?
-Should we just ignore them?
+Hmm, I admit that I wasn't aware of this context. I have just been disabling anywhere it bothered me. I'd like some other people to way in on this. The impermanence issue is a bug and will hopefully be fixed sometime in the future, so that shouldn't be the only reason to forgo `DynamicUser`
