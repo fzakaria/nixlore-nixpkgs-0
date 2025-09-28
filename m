@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pascalj" <pascalj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] distcc: Add darwin as a platform
-Date: Fri, 26 Sep 2025 22:55:37 +0000
-Message-ID: <426957.rc2383631931@nixpkgs.nixlore.dev>
-In-Reply-To: <426957.patch.dae43f1d7860@nixpkgs.nixlore.dev>
-References: <426957@nixpkgs.nixlore.dev> <426957.patch.dae43f1d7860@nixpkgs.nixlore.dev>
+Date: Sun, 28 Sep 2025 12:50:25 +0000
+Message-ID: <426957.rc2385727315@nixpkgs.nixlore.dev>
+In-Reply-To: <426957.rc2383631931@nixpkgs.nixlore.dev>
+References: <426957@nixpkgs.nixlore.dev> <426957.rc2383631931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426957#discussion_r2383631931
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426957#discussion_r2385727315
+X-GitHub-Login: pascalj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      maintainers = with lib.maintainers; [ anderspapitto ];
 > +      platforms = lib.platforms.linux ++ [ "aarch64-darwin" ];
 
-This also works on x86_64-darwin
-
-```suggestion
-      platforms = lib.platforms.linux ++ lib.platforms.darwin;
-```
+Ah thanks: I had no way of checking - added!
