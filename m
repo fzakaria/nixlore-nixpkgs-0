@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stats: 2.11.51 -> 2.11.54, add myself to maintainers
-Date: Sun, 28 Sep 2025 15:40:59 +0000
-Message-ID: <445071.c3343781369@nixpkgs.nixlore.dev>
-In-Reply-To: <445071@nixpkgs.nixlore.dev>
-References: <445071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sloth-app: 3.3 -> 3.4, add myself to maintainers
+Date: Sun, 28 Sep 2025 15:41:00 +0000
+Message-ID: <445175.c3343781402@nixpkgs.nixlore.dev>
+In-Reply-To: <445175@nixpkgs.nixlore.dev>
+References: <445175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445071#issuecomment-3343781369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445175#issuecomment-3343781402
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
