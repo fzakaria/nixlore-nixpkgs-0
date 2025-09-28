@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.redhat.ansible: 25.8.1 -> 25.9.0
-Date: Sun, 28 Sep 2025 10:13:25 +0000
-Message-ID: <446873.patch.1b32fd900731@nixpkgs.nixlore.dev>
-In-Reply-To: <446873@nixpkgs.nixlore.dev>
-References: <446873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [OBSOLETE] docutils: fix source not fetchable from the UK
+Date: Sun, 28 Sep 2025 10:15:17 +0000
+Message-ID: <446852.c3342791261@nixpkgs.nixlore.dev>
+In-Reply-To: <446852@nixpkgs.nixlore.dev>
+References: <446852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446873/commits/1b32fd9007315b1dc9fe0fdc6826277c328208f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446852#issuecomment-3342791261
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The test failure seems to be a false positive related to relative path handling https://sourceforge.net/p/docutils/bugs/485/
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 892c2201f772..9c4acc8555a8 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3844,8 +3844,8 @@ let
-         mktplcRef = {
-           name = "ansible";
-           publisher = "redhat";
--          version = "25.8.1";
--          hash = "sha256-TXXOuayVohQPp+yQAHbsZDr/UYtyHmUkaLU+lADpjDU=";
-+          version = "25.9.0";
-+          hash = "sha256-Z0oUhqoHfVALG5k1dbSBpJiq0AEjaqeh8yLJ8FjvfcY=";
-         };
-         meta = {
-           description = "Ansible language support";
+Unfortunately it takes a while to rerun because all dependencies are tested as well, not just `docutils`
