@@ -1,34 +1,52 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: fix tests issues
-Date: Sun, 28 Sep 2025 08:04:09 +0000
-Message-ID: <446589.rc2384937061@nixpkgs.nixlore.dev>
-In-Reply-To: <446589.rc2384387255@nixpkgs.nixlore.dev>
-References: <446589@nixpkgs.nixlore.dev> <446589.rc2384387255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.05] shadps4: 0.10.0 -> 0.11.0, xbyak: init at 7.30
+Date: Sun, 28 Sep 2025 08:04:25 +0000
+Message-ID: <446839.c3342520112@nixpkgs.nixlore.dev>
+In-Reply-To: <446839@nixpkgs.nixlore.dev>
+References: <446839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446589#discussion_r2384937061
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446839#issuecomment-3342520112
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-> @@ -72,8 +72,14 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-JN4GVx5rBfNBLaMpLcKgyd+CyNDafz85BXUcfg5kDXQ=";
->    };
->  
-> +  patches = [ ./fix-ldb-modules-path.patch ];
+## `nixpkgs-review` result
 
-The common pattern used elsewhere is this:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
+Command: `nixpkgs-review pr 446839`
+Commit: [`9be432fadb082ee6cb6909c5c1ba6364552fd95b`](https://github.com/NixOS/nixpkgs/commit/9be432fadb082ee6cb6909c5c1ba6364552fd95b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9be432fadb082ee6cb6909c5c1ba6364552fd95b..pull/446839/head))
+Merge: [`0c63e6b2bea6d48e2301d3ed37bd49ea15fbaa1d`](https://github.com/NixOS/nixpkgs/commit/0c63e6b2bea6d48e2301d3ed37bd49ea15fbaa1d)
 
-```suggestion
-  patches = [
-    (replaceVars ./fix-ldb-modules-path.patch {
-      inherit ldb;
-      out = null; # will be replaced in postPatch
-    })
-  ];
-```
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/18071315856
 
-And then do the `substituteInPlace` in postPatch only for `@out@`.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- shadps4
+- xbyak
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xbyak
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- xbyak
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- xbyak
