@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] haskell.*: Bootstrap & fix on powerpc64
-Date: Sun, 28 Sep 2025 14:52:52 +0000
-Message-ID: <439258.rc2386030138@nixpkgs.nixlore.dev>
+Date: Sun, 28 Sep 2025 14:53:23 +0000
+Message-ID: <439258.rc2386031113@nixpkgs.nixlore.dev>
 In-Reply-To: <439258.patch.370df1e30d0c@nixpkgs.nixlore.dev>
 References: <439258@nixpkgs.nixlore.dev> <439258.patch.370df1e30d0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439258#discussion_r2386030138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439258#discussion_r2386031113
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,309 @@
 > [...]
 > +
-> +  # GHC has a patched config.sub and bindists' platforms should always work
-> +  #dontUpdateAutotoolsGnuConfigScripts = true;
-> +
-> +  # Not a bindist, nothing to configure
-> +  dontConfigure = true;
-> +
-> +  # No building is necessary, but calling make without flags ironically
+> +    # Patch /usr paths
+> +    + ''
+> +      for i in "$out/bin/"*; do
+> +        test ! -h "$i" || continue
+> +        isScript "$i" || continue
+> +        substituteInPlace "$i" \
+> +          --replace-fail '="/usr' '="/${placeholder "out"}'
 
-Does this even have a makefile?
+Doesn't this yield paths that start with `//`?
