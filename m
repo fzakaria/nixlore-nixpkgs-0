@@ -1,17 +1,30 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sun, 28 Sep 2025 18:50:09 +0000
-Message-ID: <446307.c3344097991@nixpkgs.nixlore.dev>
-In-Reply-To: <446307@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] scotch: sort build inputs; make ptscotch optional
+Date: Sun, 28 Sep 2025 18:52:28 +0000
+Message-ID: <446322.rc2386270887@nixpkgs.nixlore.dev>
+In-Reply-To: <446322.patch.c1601a2afa8b@nixpkgs.nixlore.dev>
+References: <446322@nixpkgs.nixlore.dev> <446322.patch.c1601a2afa8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3344097991
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446322#discussion_r2386270887
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From what I have seen, the idiomatic way to make `/var/lib/crowdsec` and `/etc/crowdsec` accessible to the service, is to use the systemd service options `StateDirectory` and `ConfigurationDirectory`. This would replace `ReadWritePaths` and the tmpfile rules for `rootDir` and `confDir` as systemd will create those dirs automatically. I have set it like this:
+> diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+> @@ -1,15 +1,17 @@
+> [...]
+> +  gfortran,
+> +  bison,
+> +  flex,
+> +  bzip2,
+>    xz,
+> +  zlib,
+> +  mpi,
+> +  withPtScotch ? false,
 
-After skimming through [systemd.exec](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RuntimeDirectory=) it looks like you're right. Nice one. Thanks!
+```suggestion
+  withPtScotch ? !stdenv.hostPlatform.isMusl,
+```
+The old default was to enable `PtScotch` implicitly. It might make sense to restore the old default, and only override it to false if not required, e.g. for mumps? Though that does mean we'd be building scotch twice on hydra, so i am not sure. Waiting for at least another review from either of @nim65s or @bzizou before merging this for good.
