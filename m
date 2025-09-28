@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubecolor: 0.5.1 -> 0.5.2
+Subject: Re: [PATCH 0/1] bazel-remote: 2.6.0 -> 2.6.1
 Date: Sun, 28 Sep 2025 23:34:33 +0000
-Message-ID: <446916.merged.1759102473@nixpkgs.nixlore.dev>
-In-Reply-To: <446916@nixpkgs.nixlore.dev>
-References: <446916@nixpkgs.nixlore.dev>
+Message-ID: <446928.merged.1759102473@nixpkgs.nixlore.dev>
+In-Reply-To: <446928@nixpkgs.nixlore.dev>
+References: <446928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446928
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ea05ef24773cfadd192e210390cdce5ee11b823.
+Merged into master as 5d6bde7b3bb52df09dee83d401752cf5e859be35.
