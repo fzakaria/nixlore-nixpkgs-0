@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.securesystemslib: 1.3.0 -> 1.3.1
-Date: Sun, 28 Sep 2025 18:41:35 +0000
-Message-ID: <446935.merged.1759084895@nixpkgs.nixlore.dev>
-In-Reply-To: <446935@nixpkgs.nixlore.dev>
-References: <446935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] discord: update various
+Date: Sun, 28 Sep 2025 18:42:25 +0000
+Message-ID: <446948.r3277290841@nixpkgs.nixlore.dev>
+In-Reply-To: <446948@nixpkgs.nixlore.dev>
+References: <446948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446935
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446948#pullrequestreview-3277290841
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 014f5876f693ee4098a780ae0d713641d1e09fd1.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
