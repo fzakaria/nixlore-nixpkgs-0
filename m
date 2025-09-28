@@ -2,7 +2,7 @@ From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.simplejson: 3.20.1 -> 3.20.2
 Date: Sun, 28 Sep 2025 00:51:37 +0000
-Message-ID: <446664.closed.1759020697@nixpkgs.nixlore.dev>
+Message-ID: <446664.reopened.1759020697@nixpkgs.nixlore.dev>
 In-Reply-To: <446664@nixpkgs.nixlore.dev>
 References: <446664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
