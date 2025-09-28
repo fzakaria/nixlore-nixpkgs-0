@@ -1,27 +1,15 @@
-From: "lenianiva" <lenianiva@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] concourse: init at 7.14.2
-Date: Sun, 28 Sep 2025 06:46:52 +0000
-Message-ID: <440052.rc2384699126@nixpkgs.nixlore.dev>
-In-Reply-To: <440052.rc2347541585@nixpkgs.nixlore.dev>
-References: <440052@nixpkgs.nixlore.dev> <440052.rc2347541585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino: fix audio for linux
+Date: Sun, 28 Sep 2025 12:03:48 +0000
+Message-ID: <440048.merged.1759061028@nixpkgs.nixlore.dev>
+In-Reply-To: <440048@nixpkgs.nixlore.dev>
+References: <440048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440052#discussion_r2384699126
-X-GitHub-Login: lenianiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440048
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/concourse/executable.nix b/pkgs/by-name/co/concourse/executable.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +    "-X github.com/concourse/concourse.Version=${version}"
-> +  ];
-> +
-> +  preBuild = lib.optionals withWebUI ''
-> +    cp -r ${webui}/public web
-> +  '';
-> +
-> +  doCheck = false; # Tests broken
-
-added tests
+Merged into master as bcffac3ac504dc0ad80070251a9a5aae2d4ab339.
