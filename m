@@ -1,27 +1,29 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxn11: init at 1.0-unstable-2025-09-27
-Date: Sun, 28 Sep 2025 00:01:02 +0000
-Message-ID: <446791.c3342124606@nixpkgs.nixlore.dev>
-In-Reply-To: <446791@nixpkgs.nixlore.dev>
-References: <446791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gemini-cli-bin: 0.6.0 -> 0.6.1
+Date: Sun, 28 Sep 2025 00:09:18 +0000
+Message-ID: <446606.rc2384395596@nixpkgs.nixlore.dev>
+In-Reply-To: <446606.patch.61b24e7ac545@nixpkgs.nixlore.dev>
+References: <446606@nixpkgs.nixlore.dev> <446606.patch.61b24e7ac545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446791#issuecomment-3342124606
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446606#discussion_r2384395596
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+> @@ -36,11 +33,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> +    runHook preInstallCheck
+> +
+> +    [[ "$("$out/bin/gemini" mcp list)" == 'No MCP'* ]]
+> +
+> +    runHook postInstallCheck
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446791`
-Commit: `7e9937dbb70a23b229647d32176813fb3e9ff7d1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uxn11
+I personally prefer the old update script because it has much fewer dependencies, is simpler to run manually and returns in seconds without creating temporary files.
+That said, I'm unfamiliar with the commutiy conventions or recommended practices about `updateScript`.
+Do you have any good references or links you could point me to?
