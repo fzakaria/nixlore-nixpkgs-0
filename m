@@ -1,59 +1,60 @@
 From: "Stefano Mazzucco" <stefano@curso.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] docutils: fix source not fetchable from the UK
-Date: Sun, 28 Sep 2025 08:17:02 +0000
-Message-ID: <446852.patch.7e4db58b8d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] docutils: fix false positive test failure
+Date: Sun, 28 Sep 2025 08:17:03 +0000
+Message-ID: <446852.patch.4fa472393267@nixpkgs.nixlore.dev>
 In-Reply-To: <446852@nixpkgs.nixlore.dev>
 References: <446852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446852/commits/7e4db58b8d23dc7b6392eccd84cf8be791940492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446852/commits/4fa4723932674bd1320a5311856d724208174d42
 X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fetchFromRepoOrCz silently fails when building packages from the UK.
+Apparently the version of PIL shipped with nixpkgs at the moment (11.2.1)
+reverts back to the old behaviour of not reporting the absolute path, but the
+docutils tests expect an absolute path and
+test/test_writers/test_html5_polyglot_parts.py fails.
 
-Attempting to download anything from the mirror whilst your IP is in the UK
-will redirect the request to
-
-https://repo.or.cz/uk-blocked.html
-
-which is a notice saying that access from the UK is forbidded due to the
-Online Safety Act.
-
-This commit updates the source of docutils so it can be downloaded from PyPI
-instead.
-
-See 444342
+Adding a patch to remove the offending lines.
 ---
- pkgs/development/python-modules/docutils/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../development/python-modules/docutils/default.nix |  4 ++++
+ .../docutils/test_html5_polyglot_parts.patch        | 13 +++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/python-modules/docutils/test_html5_polyglot_parts.patch
 
 diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
-index 2789c78eca25..dcad1fd2e75a 100644
+index dcad1fd2e75a..2a29beff1fd6 100644
 --- a/pkgs/development/python-modules/docutils/default.nix
 +++ b/pkgs/development/python-modules/docutils/default.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  fetchFromRepoOrCz,
-+  fetchPypi,
-   buildPythonPackage,
-   flit-core,
-   pillow,
-@@ -19,10 +19,10 @@ let
+@@ -37,6 +37,10 @@ let
+       ${python.interpreter} test/alltests.py
+     '';
  
-     disabled = pythonOlder "3.7";
- 
--    src = fetchFromRepoOrCz {
--      repo = "docutils";
--      rev = "docutils-${version}";
--      hash = "sha256-Q+9yW+BYUEvPYV504368JsAoKKoaTZTeKh4tVeiNv5Y=";
-+    src = fetchPypi {
-+      inherit version pname;
-+      format = "setuptools";
-+      hash = "sha256-OmsYcy7fGC2qPNEndbuzOM9WkUaPke7rEJ3v9uv6mG8=";
-     };
- 
-     build-system = [ flit-core ];
++    patches = [
++      ./test_html5_polyglot_parts.patch # fix false positive failure
++    ];
++
+     # Create symlinks lacking a ".py" suffix, many programs depend on these names
+     postFixup = ''
+       for f in $out/bin/*.py; do
+diff --git a/pkgs/development/python-modules/docutils/test_html5_polyglot_parts.patch b/pkgs/development/python-modules/docutils/test_html5_polyglot_parts.patch
+new file mode 100644
+index 000000000000..4e56b5001d78
+--- /dev/null
++++ b/pkgs/development/python-modules/docutils/test_html5_polyglot_parts.patch
+@@ -0,0 +1,13 @@
++--- a/test/test_writers/test_html5_polyglot_parts.py
+++++ b/test/test_writers/test_html5_polyglot_parts.py
++@@ -43,10 +43,6 @@
++     REQUIRES_PIL = ''
++     ONLY_LOCAL = 'Can only read local images.'
++     DUMMY_PNG_NOT_FOUND = "[Errno 2] No such file or directory: 'dummy.png'"
++-    # Pillow reports the absolute path since version 10.3.0 (cf. [bugs: 485])
++-    if (tuple(int(i) for i in PIL.__version__.split('.')) >= (10, 3)):
++-        DUMMY_PNG_NOT_FOUND = ("[Errno 2] No such file or directory: '%s'"
++-                               % Path('dummy.png').resolve())
++     SCALING_OUTPUT = 'style="width: 32.0px; height: 32.0px;" '
++     NO_PIL_SYSTEM_MESSAGE = ''
++ else:
