@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadps4: 0.10.0 -> 0.11.0
-Date: Sun, 28 Sep 2025 06:41:54 +0000
-Message-ID: <443965.c3342389174@nixpkgs.nixlore.dev>
-In-Reply-To: <443965@nixpkgs.nixlore.dev>
-References: <443965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onlyoffice: fix nginx syntax error
+Date: Sun, 28 Sep 2025 06:44:13 +0000
+Message-ID: <444037.r3275545948@nixpkgs.nixlore.dev>
+In-Reply-To: <444037@nixpkgs.nixlore.dev>
+References: <444037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443965#issuecomment-3342389174
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444037#pullrequestreview-3275545948
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #446837
+Approved.
+
+Reviewed-by: xanderio <xanderio@users.noreply.github.com>
