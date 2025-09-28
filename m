@@ -1,73 +1,30 @@
 From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] wip
-Date: Sun, 28 Sep 2025 16:08:08 +0000
-Message-ID: <446934.patch.9b0d12d663eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] wip
+Date: Sun, 28 Sep 2025 16:08:09 +0000
+Message-ID: <446934.patch.08072117b6d7@nixpkgs.nixlore.dev>
 In-Reply-To: <446934@nixpkgs.nixlore.dev>
 References: <446934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934/commits/9b0d12d663eb1b9cf78c524e3e836e2af2cadd52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934/commits/08072117b6d79cd68279461e075b4ebc938104f0
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/gn/gnome-ponytail-daemon/package.nix |  2 +-
- .../python-modules/ponytail/default.nix          | 16 +++++++++++++---
- 2 files changed, 14 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ponytail/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/gn/gnome-ponytail-daemon/package.nix b/pkgs/by-name/gn/gnome-ponytail-daemon/package.nix
-index 11f9004992d9..30c8bc7ce509 100644
---- a/pkgs/by-name/gn/gnome-ponytail-daemon/package.nix
-+++ b/pkgs/by-name/gn/gnome-ponytail-daemon/package.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     hash = "sha256-0DvrYN/UP7SFNcVeh+3nuBUumiizFS+TAjFApu1oIIM=";
-   };
- 
--   mesonFlags = [
-+  mesonFlags = [
-     "-Dsystemd_user_unit_dir=${placeholder "out"}/lib/systemd/user"
-   ];
- 
 diff --git a/pkgs/development/python-modules/ponytail/default.nix b/pkgs/development/python-modules/ponytail/default.nix
-index c728fe5c6fde..0f5738d0d4d4 100644
+index 0f5738d0d4d4..1c239dd21235 100644
 --- a/pkgs/development/python-modules/ponytail/default.nix
 +++ b/pkgs/development/python-modules/ponytail/default.nix
-@@ -7,12 +7,13 @@
-   ninja,
-   fetchFromGitLab,
-   pkg-config,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "ponytail";
-   version = "0.0.12-dev";
--  format = "other";
-+  pyproject = true;
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-@@ -22,10 +23,19 @@ buildPythonPackage rec {
+@@ -22,6 +22,7 @@ buildPythonPackage rec {
+     rev = "9dd3bda1816de216219232b8f6baec9f2d423ec6";
      hash = "sha256-0DvrYN/UP7SFNcVeh+3nuBUumiizFS+TAjFApu1oIIM=";
    };
++  sourceRoot = "${src.name}/ponytail";
  
--  nativeBuildInputs = [
-+  patchPhase = ''
-+    echo '
-+[project]
-+name = "ponytail"
-+version = "0.0.12-dev"
-+    ' >> pyproject.toml
-+    cat pyproject.toml
-+  '';
-+
-+  build-system = [
-     meson
-     ninja
--    pkg-config
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = [
+   patchPhase = ''
+     echo '
