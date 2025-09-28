@@ -1,36 +1,37 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gemini-cli-bin: 0.6.0 -> 0.6.1
-Date: Sun, 28 Sep 2025 07:10:45 +0000
-Message-ID: <446606.rc2384775332@nixpkgs.nixlore.dev>
-In-Reply-To: <446606.rc2384395596@nixpkgs.nixlore.dev>
-References: <446606@nixpkgs.nixlore.dev> <446606.rc2384395596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass-hibp: 1.15.17 -> 1.15.18
+Date: Sun, 28 Sep 2025 07:20:35 +0000
+Message-ID: <446809.c3342449171@nixpkgs.nixlore.dev>
+In-Reply-To: <446809@nixpkgs.nixlore.dev>
+References: <446809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446606#discussion_r2384775332
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446809#issuecomment-3342449171
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-> @@ -36,11 +33,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> +    runHook preInstallCheck
-> +
-> +    [[ "$("$out/bin/gemini" mcp list)" == 'No MCP'* ]]
-> +
-> +    runHook postInstallCheck
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script {
+## `nixpkgs-review` result
 
-> Note that this includes a minor regex adjustment from the original patch:
-> 
-> ```diff
-> - extraArgs = [ "--version-regex=^v([0-9\.]+)$" ];
-> + extraArgs = [ "--version-regex=^v([0-9.]+)$" ];
-> ```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-~~I'd like to quote the regex, `'^v([0-9.]+)$'`, with single quotation marks.
-However, it's just a shell style preference.~~
-Never mind, my testing shows that the additional single quotation marks will actually break the regex argument.
+Command: `nixpkgs-review pr 446809`
+Commit: [`bd8e84be31c7abd643c84f6c4981226bbd6ed71f`](https://github.com/NixOS/nixpkgs/commit/bd8e84be31c7abd643c84f6c4981226bbd6ed71f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd8e84be31c7abd643c84f6c4981226bbd6ed71f..pull/446809/head))
+Merge: [`ed14c0b58a575ca61efc4398ed2bf53329164236`](https://github.com/NixOS/nixpkgs/commit/ed14c0b58a575ca61efc4398ed2bf53329164236)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18070950829
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gopass-hibp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gopass-hibp
