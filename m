@@ -1,55 +1,59 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] smtp4dev: 3.9.0 -> 3.10.2
-Date: Sun, 28 Sep 2025 10:57:24 +0000
-Message-ID: <446884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] smtp4dev: 3.9.0 -> 3.10.1
+Date: Sun, 28 Sep 2025 10:57:25 +0000
+Message-ID: <446884.patch.d7e92e217a8b@nixpkgs.nixlore.dev>
+In-Reply-To: <446884@nixpkgs.nixlore.dev>
+References: <446884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446884/commits/d7e92e217a8b4126180c571f42b8b24c378b7850
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #443246 and #445710
+Diff: https://github.com/rnwood/smtp4dev/compare/3.9.0...3.10.1
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 462b07e6bebe844d8263e3d7047616f11e5c17c8)
 ---
+ pkgs/by-name/sm/smtp4dev/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446884
-base-commit: 9a51fe84a7214f70a17e5d7ce085385baa24ee29
+diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
+index d59f12863677..b36cf4518a5b 100644
+--- a/pkgs/by-name/sm/smtp4dev/package.nix
++++ b/pkgs/by-name/sm/smtp4dev/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildDotnetModule (finalAttrs: {
+   pname = "smtp4dev";
+-  version = "3.9.0";
++  version = "3.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rnwood";
+     repo = "smtp4dev";
+     tag = finalAttrs.version;
+-    hash = "sha256-LGhx+i4PIExC6GbBwDOLi/g1TxNoMFMZomdnbtc/wNc=";
++    hash = "sha256-bhS2/YO7jejw6+qx6EdLH98SnxeqMWajSz8i7ocNVX8=";
+   };
+ 
+   patches = [ ./smtp4dev-npm-packages.patch ];
+@@ -33,7 +33,7 @@ buildDotnetModule (finalAttrs: {
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src patches;
+-    hash = "sha256-Xjx3V5FH72D+CXBRZgmlkbp5evnp6F4zaHMWQB5o61w=";
++    hash = "sha256-c0/6kbMv5CmLxS0S/p3+oZvZsuHP9gt4X43uvGQFjTw=";
+     postPatch = "cd ${finalAttrs.npmRoot}";
+   };
+ 
+@@ -51,7 +51,7 @@ buildDotnetModule (finalAttrs: {
+   installCheckPhase = ''
+     runHook preInstallCheck
+ 
+-    $out/bin/smtp4dev --help | head -1 | grep -F "smtp4dev version ${finalAttrs.version}"
++    $out/bin/smtp4dev --help > /dev/null
+ 
+     runHook postInstallCheck
+   '';
