@@ -1,50 +1,61 @@
 From: =?utf-8?q?Dyego_Aur=C3=A9lio?= <dyegoaurelio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] forge-mtg: deterministic update script
-Date: Sun, 28 Sep 2025 13:42:39 +0000
-Message-ID: <446912.patch.2f02ce3c5ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] forge-mtg: 2.0.05 -> 2.0.06
+Date: Sun, 28 Sep 2025 13:42:40 +0000
+Message-ID: <446912.patch.c6cf901e5287@nixpkgs.nixlore.dev>
 In-Reply-To: <446912@nixpkgs.nixlore.dev>
 References: <446912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446912/commits/2f02ce3c5ca932d0bc1f098fe0e84fc389924c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446912/commits/c6cf901e5287ed07d2e6e26664f9edbb52238440
 X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- ensuring that the patched files are sorted to avoid unnecessary large diffs such as #446810
-
-- add myself as maintainer
 ---
- pkgs/by-name/fo/forge-mtg/package.nix | 5 ++++-
- pkgs/by-name/fo/forge-mtg/update.sh   | 2 +-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/fo/forge-mtg/no-launch4j.patch | 2 +-
+ pkgs/by-name/fo/forge-mtg/package.nix       | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
+diff --git a/pkgs/by-name/fo/forge-mtg/no-launch4j.patch b/pkgs/by-name/fo/forge-mtg/no-launch4j.patch
+index a1bec7e67c7c..8d4524d43522 100644
+--- a/pkgs/by-name/fo/forge-mtg/no-launch4j.patch
++++ b/pkgs/by-name/fo/forge-mtg/no-launch4j.patch
+@@ -1,7 +1,7 @@
+ diff --git a/forge-gui-desktop/pom.xml b/forge-gui-desktop/pom.xml
+ --- a/forge-gui-desktop/pom.xml
+ +++ b/forge-gui-desktop/pom.xml
+-@@ -71,62 +71,6 @@
++@@ -69,62 +69,6 @@
+                  </executions>
+              </plugin>
+              <plugin>
 diff --git a/pkgs/by-name/fo/forge-mtg/package.nix b/pkgs/by-name/fo/forge-mtg/package.nix
-index 30d32b82b259..c401a722fc76 100644
+index c401a722fc76..dba8c1a69e88 100644
 --- a/pkgs/by-name/fo/forge-mtg/package.nix
 +++ b/pkgs/by-name/fo/forge-mtg/package.nix
-@@ -129,6 +129,9 @@ maven.buildMavenPackage {
-     description = "Magic: the Gathering card game with rules enforcement";
-     homepage = "https://card-forge.github.io/forge";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ eigengrau ];
-+    maintainers = with maintainers; [
-+      dyegoaurelio
-+      eigengrau
-+    ];
-   };
- }
-diff --git a/pkgs/by-name/fo/forge-mtg/update.sh b/pkgs/by-name/fo/forge-mtg/update.sh
-index f46eb254df24..e7d00310c4b4 100755
---- a/pkgs/by-name/fo/forge-mtg/update.sh
-+++ b/pkgs/by-name/fo/forge-mtg/update.sh
-@@ -109,7 +109,7 @@ update_patch() {
-                 fi
-             fi
-         fi
--    done < <(find "$source_dir" -name "pom.xml" -print0)
-+    done < <(find "$source_dir" -name "pom.xml" -print0 | sort -z)
+@@ -14,13 +14,13 @@
+ }:
  
-     if [[ "$plugin_found" == "true" && -n "$patch_content" ]]; then
-         echo "Updating $patch_file..."
+ let
+-  version = "2.0.05";
++  version = "2.0.06";
+ 
+   src = fetchFromGitHub {
+     owner = "Card-Forge";
+     repo = "forge";
+     rev = "forge-${version}";
+-    hash = "sha256-71CZBI4FvN5X7peDjhv+0cdTYv8hWwzM8ePdvQSb6QI=";
++    hash = "sha256-/V8Ce1r68Svf4TQ/zgIqSWjqIFr1uJOmv+aRNLm1qE4=";
+   };
+ 
+   # launch4j downloads and runs a native binary during the package phase.
+@@ -31,7 +31,7 @@ maven.buildMavenPackage {
+   pname = "forge-mtg";
+   inherit version src patches;
+ 
+-  mvnHash = "sha256-krPOUaJTo5i3imkDvEkBJH3W01y1KypdvitqmZ5JMMA=";
++  mvnHash = "sha256-DeYmCmsDdNOVMlD+SwvSB2VdqvCDwKghXlyaDuamHiY=";
+ 
+   doCheck = false; # Needs a running Xorg
+ 
