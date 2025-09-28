@@ -1,93 +1,67 @@
 From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] dogtail: 0.9.11 -> 1.0.7
-Date: Sun, 28 Sep 2025 16:07:50 +0000
-Message-ID: <446934.patch.0dc6f221e8c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] tmp
+Date: Sun, 28 Sep 2025 16:07:51 +0000
+Message-ID: <446934.patch.996fe0a58dd4@nixpkgs.nixlore.dev>
 In-Reply-To: <446934@nixpkgs.nixlore.dev>
 References: <446934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934/commits/0dc6f221e8c9802475b4726884bb9133647cc734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934/commits/996fe0a58dd45378d1a5894c9365764de8ac7cb4
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dogtail/default.nix        | 34 +++++--------------
- 1 file changed, 8 insertions(+), 26 deletions(-)
+ .../gn/gnome-ponytail-daemon/package.nix      | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnome-ponytail-daemon/package.nix
 
-diff --git a/pkgs/development/python-modules/dogtail/default.nix b/pkgs/development/python-modules/dogtail/default.nix
-index 04067083b56a..9d5ba439eb90 100644
---- a/pkgs/development/python-modules/dogtail/default.nix
-+++ b/pkgs/development/python-modules/dogtail/default.nix
-@@ -13,12 +13,12 @@
-   dbus,
-   xvfb-run,
-   wrapGAppsHook3,
--# , fetchPypi
-+  fetchPypi,
- }:
- 
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "dogtail";
--  version = "0.9.11";
-+  version = "1.0.7";
-   format = "setuptools";
- 
-   outputs = [
-@@ -26,24 +26,18 @@ buildPythonPackage {
-     "dev"
-   ];
- 
--  # https://gitlab.com/dogtail/dogtail/issues/1
--  # src = fetchPypi {
--  #   inherit pname version;
--  #   sha256 = "0p5wfssvzr9w0bvhllzbbd8fnp4cca2qxcpcsc33dchrmh5n552x";
--  # };
--  src = fetchurl {
--    url = "https://gitlab.com/dogtail/dogtail/raw/released/dogtail-0.9.10.tar.gz";
--    sha256 = "EGyxYopupfXPYtTL9mm9ujZorvh8AGaNXVKBPWsGy3c=";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-VURwc8li710YRdEZcuIayVeSQEkN6CtON3C5qMOk+zs=";
-   };
- 
--  patches = [ ./nix-support.patch ];
--
-   nativeBuildInputs = [
-     gobject-introspection
-     dbus
-     xvfb-run
-     wrapGAppsHook3
--  ]; # for setup hooks
+diff --git a/pkgs/by-name/gn/gnome-ponytail-daemon/package.nix b/pkgs/by-name/gn/gnome-ponytail-daemon/package.nix
+new file mode 100644
+index 000000000000..71ee2dc79c56
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-ponytail-daemon/package.nix
+@@ -0,0 +1,42 @@
++{
++  stdenv,
++  lib,
++  fetchFromSourcehut,
++  meson,
++  ninja,
++  pkg-config,
++  wrapQtAppsHook,
++  qtbase,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gnome-ponytail-daemon";
++  version = "1.0.1";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "ofourdan";
++    repo = "gnome-ponytail-daemon";
++    rev = "9dd3bda1816de216219232b8f6baec9f2d423ec6";
++    hash = "";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapQtAppsHook
 +  ];
 +
-   propagatedBuildInputs = [
-     at-spi2-core
-     gtk3
-@@ -52,24 +46,12 @@ buildPythonPackage {
-     pycairo
-   ];
- 
--  checkPhase = ''
--    runHook preCheck
--    export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:$XDG_DATA_DIRS
--    # export NO_AT_BRIDGE=1
--    gsettings set org.gnome.desktop.interface toolkit-accessibility true
--    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
--      --config-file=${dbus}/share/dbus-1/session.conf \
--      ${python.interpreter} nix_run_setup test
--    runHook postCheck
--  '';
--
-   dontWrapGApps = true;
- 
-   preFixup = ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
- 
--  # TODO: Tests require accessibility
-   doCheck = false;
- 
-   meta = {
++  buildInputs = [
++  ];
++
++  meta = with lib; {
++    description = "Sort of a bridge for dogtail for GNOME on Wayland";
++    mainProgram = "gnome-ponytail-daemo";
++    homepage = "https://gitlab.gnome.org/ofourdan/gnome-ponytail-daemon";
++    license = licenses.gpl2Plus;
++    platforms = qtbase.meta.platforms;
++    maintainers = with maintainers; [ ];
++  };
++}
