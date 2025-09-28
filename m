@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: 3.6.17 -> 3.6.18
-Date: Sun, 28 Sep 2025 22:33:15 +0000
-Message-ID: <446422.r3277480245@nixpkgs.nixlore.dev>
-In-Reply-To: <446422@nixpkgs.nixlore.dev>
-References: <446422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexpatch: 1.12.3 -> 1.12.4
+Date: Sun, 28 Sep 2025 22:34:10 +0000
+Message-ID: <446427.r3277481211@nixpkgs.nixlore.dev>
+In-Reply-To: <446427@nixpkgs.nixlore.dev>
+References: <446427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446422#pullrequestreview-3277480245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446427#pullrequestreview-3277481211
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
