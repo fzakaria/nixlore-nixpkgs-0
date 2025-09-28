@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] benthos: 4.55.0 -> 4.56.0
-Date: Sun, 28 Sep 2025 13:46:22 +0000
-Message-ID: <444826.merged.1759067182@nixpkgs.nixlore.dev>
-In-Reply-To: <444826@nixpkgs.nixlore.dev>
-References: <444826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] helium: init at 0.4.6.1
+Date: Sun, 28 Sep 2025 14:17:56 +0000
+Message-ID: <444577.c3343526423@nixpkgs.nixlore.dev>
+In-Reply-To: <444577@nixpkgs.nixlore.dev>
+References: <444577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444826
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444577#issuecomment-3343526423
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ca724d04122a8224600177c4f1e6fa5192dd5cc.
+Would it make sense to compile Helium from sources? I do not think it's good idea to just trust project-provided appimage for such security-sensitive application. Helium seems to release quite often though. (Maybe it's possible to compile most of base, v8, blink in chromium derivation and then share object files? That will benefit ungoogled-chromium too)
