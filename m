@@ -1,13 +1,13 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stats: 2.11.51 -> 2.11.54, add myself to maintainers
-Date: Sun, 28 Sep 2025 17:34:21 +0000
-Message-ID: <445071.c3343942132@nixpkgs.nixlore.dev>
-In-Reply-To: <445071@nixpkgs.nixlore.dev>
-References: <445071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expliot: 0.9.8 -> 0.11.1 + clean
+Date: Sun, 28 Sep 2025 18:39:47 +0000
+Message-ID: <445273.c3344087758@nixpkgs.nixlore.dev>
+In-Reply-To: <445273@nixpkgs.nixlore.dev>
+References: <445273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445071#issuecomment-3343942132
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445273#issuecomment-3344087758
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 445071`
-Commit: `8c57cc63690fdc3354404be61c396d51f47b334f`
+Command: `nixpkgs-review pr 445273`
+Commit: `317dfb9e8c65f4bedd2e528e263dac9ea101588a`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- stats
+- expliot
+- expliot.dist
