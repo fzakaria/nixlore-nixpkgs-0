@@ -1,55 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.prometheus-client: 0.22.1 -> 0.23.1
-Date: Sun, 28 Sep 2025 19:25:56 +0000
-Message-ID: <446974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.prometheus-client: 0.22.1 -> 0.23.1
+Date: Sun, 28 Sep 2025 19:25:57 +0000
+Message-ID: <446974.patch.6750748e09d9@nixpkgs.nixlore.dev>
+In-Reply-To: <446974@nixpkgs.nixlore.dev>
+References: <446974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446974/commits/6750748e09d99006b5a53424e3fe29b17c855847
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/prometheus/client_python/releases/tag/v0.23.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../prometheus-client/default.nix             | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446974
-base-commit: 48cbc24823f58fee2aa83965c73b79171a05bf60
+diff --git a/pkgs/development/python-modules/prometheus-client/default.nix b/pkgs/development/python-modules/prometheus-client/default.nix
+index 88e9c6fff24e..dc4667e5b5b3 100644
+--- a/pkgs/development/python-modules/prometheus-client/default.nix
++++ b/pkgs/development/python-modules/prometheus-client/default.nix
+@@ -1,35 +1,41 @@
+ {
+   lib,
+   stdenv,
++  aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pytest-benchmark,
++  pytestCheckHook,
+   setuptools,
+   twisted,
+-  pytestCheckHook,
+-  pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "prometheus-client";
+-  version = "0.22.1";
++  version = "0.23.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "prometheus";
+     repo = "client_python";
+     tag = "v${version}";
+-    hash = "sha256-DEuIoVpRDJTd9qXBeHa5jrBscmGgosCKAluqCuUBzuU=";
++    hash = "sha256-sCtLokMscfuZrQVN3ok36wlnwUb+Qukkepnzs611/kU=";
+   };
+ 
+-  build-system = [ setuptools ];
++  __darwinAllowLocalNetworking = true;
+ 
+-  optional-dependencies.twisted = [ twisted ];
++  build-system = [ setuptools ];
+ 
+-  __darwinAllowLocalNetworking = true;
++  optional-dependencies = {
++    aiohttp = [ aiohttp ];
++    twisted = [ twisted ];
++  };
+ 
+-  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
++  nativeCheckInputs = [
++    pytest-benchmark
++    pytestCheckHook
++  ]
++  ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+   pythonImportsCheck = [ "prometheus_client" ];
+ 
