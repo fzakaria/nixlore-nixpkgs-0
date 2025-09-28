@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] equicord: add discord tests
-Date: Sun, 28 Sep 2025 20:00:33 +0000
-Message-ID: <446990.patch.3726491ac4a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] moonlight: add discord tests
+Date: Sun, 28 Sep 2025 20:00:34 +0000
+Message-ID: <446990.patch.8a397a1e0500@nixpkgs.nixlore.dev>
 In-Reply-To: <446990@nixpkgs.nixlore.dev>
 References: <446990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446990/commits/3726491ac4a0903849f96738d29d220e0b978c59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446990/commits/8a397a1e05003c652d83af94360539c867d13d0b
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/eq/equicord/package.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ pkgs/by-name/mo/moonlight/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/eq/equicord/package.nix b/pkgs/by-name/eq/equicord/package.nix
-index 4af0e0485e5d..a24af9cc138c 100644
---- a/pkgs/by-name/eq/equicord/package.nix
-+++ b/pkgs/by-name/eq/equicord/package.nix
-@@ -6,6 +6,10 @@
-   pnpm_10,
-   stdenv,
+diff --git a/pkgs/by-name/mo/moonlight/package.nix b/pkgs/by-name/mo/moonlight/package.nix
+index 719d405da731..7eed41acde6a 100644
+--- a/pkgs/by-name/mo/moonlight/package.nix
++++ b/pkgs/by-name/mo/moonlight/package.nix
+@@ -5,6 +5,10 @@
+   nodejs_22,
+   fetchFromGitHub,
    nix-update-script,
 +  discord,
 +  discord-ptb,
 +  discord-canary,
 +  discord-development,
-   buildWebExtension ? false,
  }:
  stdenv.mkDerivation (finalAttrs: {
-@@ -57,11 +61,16 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "moonlight";
+@@ -57,7 +61,12 @@ stdenv.mkDerivation (finalAttrs: {
      runHook postInstall
    '';
  
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version-regex"
--      "^(\\d{4}-\\d{2}-\\d{2})$"
--    ];
+-  passthru.updateScript = nix-update-script { };
 +  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "^(\\d{4}-\\d{2}-\\d{2})$"
-+      ];
-+    };
++    updateScript = nix-update-script { };
 +    tests = lib.genAttrs' [ discord discord-ptb discord-canary discord-development ] (
-+      p: lib.nameValuePair p.pname p.tests.withEquicord
++      p: lib.nameValuePair p.pname p.tests.withMoonlight
 +    );
-   };
++  };
  
-   meta = {
+   meta = with lib; {
+     description = "Discord client modification, focused on enhancing user and developer experience";
