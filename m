@@ -1,84 +1,83 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.peakutils: init at 1.3.5
-Date: Sun, 28 Sep 2025 19:01:05 +0000
-Message-ID: <446967.patch.faa6893b66a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.biosppy: add missing peakutils
+Date: Sun, 28 Sep 2025 19:01:06 +0000
+Message-ID: <446967.patch.7684da6f5402@nixpkgs.nixlore.dev>
 In-Reply-To: <446967@nixpkgs.nixlore.dev>
 References: <446967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446967/commits/faa6893b66a5e512910c8bcbf2deb9b6977b99f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446967/commits/7684da6f5402451e90d1a75601a71e504e62d77c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Peak detection utilities for 1D data
-
-https://pypi.org/project/PeakUtils/
 ---
- .../python-modules/peakutils/default.nix      | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/peakutils/default.nix
+ .../python-modules/biosppy/default.nix        | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/peakutils/default.nix b/pkgs/development/python-modules/peakutils/default.nix
-new file mode 100644
-index 000000000000..bc6167877aa0
---- /dev/null
-+++ b/pkgs/development/python-modules/peakutils/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
+diff --git a/pkgs/development/python-modules/biosppy/default.nix b/pkgs/development/python-modules/biosppy/default.nix
+index 29d1968731ff..afb93e5f30df 100644
+--- a/pkgs/development/python-modules/biosppy/default.nix
++++ b/pkgs/development/python-modules/biosppy/default.nix
+@@ -1,22 +1,23 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitHub,
+-  buildPythonPackage,
+-  setuptools,
+   bidict,
 +  buildPythonPackage,
-+  fetchPypi,
-+  numpy,
-+  pandas,
-+  pytestCheckHook,
-+  scipy,
++  fetchFromGitHub,
+   h5py,
++  joblib,
+   matplotlib,
++  mock,
+   numpy,
++  opencv-python,
++  peakutils,
++  pywavelets,
+   scikit-learn,
+   scipy,
 +  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "peakutils";
-+  version = "1.3.5";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-T/Ln8zMLkwJP6Noe4E4AOJ4mvLLveb0vnPhszUli4RQ=";
-+  };
-+
+   shortuuid,
+   six,
+-  joblib,
+-  pywavelets,
+-  mock,
+   tkinter,
+-  opencv-python,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -31,23 +32,22 @@ buildPythonPackage rec {
+     hash = "sha256-R+3K8r+nzrCiZegxur/rf3/gDGhN9bVNMhlK94SHer0=";
+   };
+ 
+-  build-system = [
+-    setuptools
+-  ];
 +  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    numpy
-+    scipy
-+  ];
-+
-+  nativeCheckInputs = [
-+    pandas
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "peakutils" ];
-+
-+  meta = {
-+    description = "Peak detection utilities for 1D data";
-+    homepage = "https://pypi.org/project/PeakUtils/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 868443a35ce2..cb45c286334a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11589,6 +11589,8 @@ self: super: with self; {
  
-   peacasso = callPackage ../development/python-modules/peacasso { };
+   dependencies = [
+-    opencv-python
+     bidict
+     h5py
++    joblib
+     matplotlib
++    mock
+     numpy
++    opencv-python
++    peakutils
++    pywavelets
+     scikit-learn
+     scipy
+     shortuuid
+     six
+-    joblib
+-    pywavelets
+-    mock
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ tkinter ];
  
-+  peakutils = callPackage ../development/python-modules/peakutils { };
-+
-   peaqevcore = callPackage ../development/python-modules/peaqevcore { };
- 
-   pebble = callPackage ../development/python-modules/pebble { };
