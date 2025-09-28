@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system.etc.overlay: handle case where bind mount is a symlink
-Date: Sun, 28 Sep 2025 07:03:13 +0000
-Message-ID: <437424.c3342423692@nixpkgs.nixlore.dev>
-In-Reply-To: <437424@nixpkgs.nixlore.dev>
-References: <437424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gixy: 0.1.20 -> 0.1.21
+Date: Sun, 28 Sep 2025 14:12:47 +0000
+Message-ID: <437409.merged.1759068767@nixpkgs.nixlore.dev>
+In-Reply-To: <437409@nixpkgs.nixlore.dev>
+References: <437409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437424#issuecomment-3342423692
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437409
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nikstur could you have a look at this?
+Merged into master as bb2b24034e36b0dea640c3cd30f90b191ba1b550.
