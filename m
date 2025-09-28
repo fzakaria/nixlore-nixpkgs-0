@@ -1,41 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.anyio: 4.10.0 -> 4.11.0
-Date: Sun, 28 Sep 2025 02:39:38 +0000
-Message-ID: <446821.patch.cde3cab7eed2@nixpkgs.nixlore.dev>
-In-Reply-To: <446821@nixpkgs.nixlore.dev>
-References: <446821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: migrate callPackage to by-name
+Date: Sun, 28 Sep 2025 02:40:51 +0000
+Message-ID: <446807.c3342210560@nixpkgs.nixlore.dev>
+In-Reply-To: <446807@nixpkgs.nixlore.dev>
+References: <446807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446821/commits/cde3cab7eed2dd4074d2e47f154a8dc17a7624a6
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446807#issuecomment-3342210560
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agronholm/anyio/blob/4.11.0/docs/versionhistory.rst
----
- pkgs/development/python-modules/anyio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index 99fd7ff5dcab..f5e02b9d2067 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -33,7 +33,7 @@
- 
- buildPythonPackage rec {
-   pname = "anyio";
--  version = "4.10.0";
-+  version = "4.11.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "agronholm";
-     repo = "anyio";
-     tag = version;
--    hash = "sha256-9nOGQTqdO3VzA9c97BpZqqwpll5O5+3gRvF/l2Y2ars=";
-+    hash = "sha256-TOXg9J/Z2S5/X7OBgU+J0HZNB3BDluaWTqDiqp3O4ek=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446807`
+Commit: [`f7543555cf01e13c7ae8cbbdf5d37f7baf9be1fb`](https://github.com/NixOS/nixpkgs/commit/f7543555cf01e13c7ae8cbbdf5d37f7baf9be1fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7543555cf01e13c7ae8cbbdf5d37f7baf9be1fb..pull/446807/head))
+Merge: [`af056238512aaa1998784e479aea8a6813aba626`](https://github.com/NixOS/nixpkgs/commit/af056238512aaa1998784e479aea8a6813aba626)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18068111033
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- steamback
+- steamback.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- steamback
+- steamback.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- steamback
+- steamback.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- steamback
+- steamback.dist
