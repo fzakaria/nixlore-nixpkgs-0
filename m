@@ -1,32 +1,34 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] spago: note why alias was introduced
-Date: Sun, 28 Sep 2025 23:19:38 +0000
-Message-ID: <447025.patch.c2ae641f30b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] haskellPackages.dataframe: drop obsolete override
+Date: Sun, 28 Sep 2025 23:19:39 +0000
+Message-ID: <447025.patch.0c5055175567@nixpkgs.nixlore.dev>
 In-Reply-To: <447025@nixpkgs.nixlore.dev>
 References: <447025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447025/commits/c2ae641f30b16807746262810eb9a0a6ac2e8cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447025/commits/0c50551755670c8fa4ab4fe4bd938e1a6df7ca6b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3bce32ab065b3ca79f34c907f3a0d056cfd522c)
+This partially reverts commit d00493bd14a01107c279f251f8fcc264bc6a31a5.
 ---
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 42f0eb58865c..f65fd643fa6f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2361,7 +2361,7 @@ mapAliases {
-   soundOfSorting = sound-of-sorting; # Added 2023-07-07
-   SP800-90B_EntropyAssessment = sp800-90b-entropyassessment; # Added on 2024-06-12
-   SPAdes = spades; # Added 2024-06-12
--  spago = spago-legacy; # Added 2025-09-23
-+  spago = spago-legacy; # Added 2025-09-23, pkgs.spago should become spago@next which hasn't been packaged yet
-   spark2014 = gnatprove; # Added 2024-02-25
-   space-orbit = throw "'space-orbit' has been removed because it is unmaintained; Debian upstream stopped tracking it in 2011."; # Added 2025-06-08
-   spatialite_gui = throw "spatialite_gui has been renamed to spatialite-gui"; # Added 2025-01-12
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b32d0767fcf5..532f80840fc7 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3457,10 +3457,6 @@ with haskellLib;
+   # including the current one in nixpkgs.
+   liquid-fixpoint = dontCheck super.liquid-fixpoint;
+ 
+-  # 2025-09-20: Too strict upper bound on text (<2.1.3)
+-  # https://github.com/mchav/dataframe/issues/61
+-  dataframe = doJailbreak (warnAfterVersion "0.3.0.4" super.dataframe);
+-
+   # 2025-8-26: Too strict bounds on containers and text, see: https://github.com/stackbuilders/inflections-hs/pull/83
+   inflections = doJailbreak super.inflections;
+ 
