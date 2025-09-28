@@ -1,34 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.readabilipy: fix build
-Date: Sun, 28 Sep 2025 18:38:00 +0000
-Message-ID: <446889.c3344085992@nixpkgs.nixlore.dev>
-In-Reply-To: <446889@nixpkgs.nixlore.dev>
-References: <446889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.funkyremi.vscode-google-translate: 1.4.13 -> 1.5.0
+Date: Sun, 28 Sep 2025 18:38:02 +0000
+Message-ID: <446896.merged.1759084682@nixpkgs.nixlore.dev>
+In-Reply-To: <446896@nixpkgs.nixlore.dev>
+References: <446896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446889#issuecomment-3344085992
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446896
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446889`
-Commit: `5e97d27d362fedbf94314cbc06b01b4e3982746d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- iocsearcher (python313Packages.iocsearcher)
-- iocsearcher.dist (python313Packages.iocsearcher.dist)
-- python312Packages.iocsearcher
-- python312Packages.iocsearcher.dist
-- python312Packages.readabilipy
-- python312Packages.readabilipy.dist
-- python313Packages.readabilipy
-- python313Packages.readabilipy.dist
+Merged into master as 17eece66433580ee7f5b3eee6002bd8f96ec4799.
