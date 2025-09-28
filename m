@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] apprun-cli: 0.3.2 -> 0.5.0
-Date: Sun, 28 Sep 2025 02:34:34 +0000
-Message-ID: <446818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apprun-cli: 0.3.2 -> 0.5.0
+Date: Sun, 28 Sep 2025 02:34:35 +0000
+Message-ID: <446818.patch.9a67facd52ad@nixpkgs.nixlore.dev>
+In-Reply-To: <446818@nixpkgs.nixlore.dev>
+References: <446818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446818/commits/9a67facd52ad1d27cd6ab43a992a32bbd205d52a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/fujiwara/apprun-cli/compare/v0.3.2...v0.5.0
 
 Changelog: https://github.com/fujiwara/apprun-cli/blob/v0.5.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ap/apprun-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446818
-base-commit: d781ca3607d6f9c1a41dd044c19abc10bb777d63
+diff --git a/pkgs/by-name/ap/apprun-cli/package.nix b/pkgs/by-name/ap/apprun-cli/package.nix
+index 1ae19d83a0c5..59ecc2de345c 100644
+--- a/pkgs/by-name/ap/apprun-cli/package.nix
++++ b/pkgs/by-name/ap/apprun-cli/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule rec {
+   pname = "apprun-cli";
+-  version = "0.3.2";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fujiwara";
+     repo = "apprun-cli";
+     tag = "v${version}";
+-    hash = "sha256-k8ZFDWIuUjYqDIm7JdiqjeF2qaPX0SaOgqk4oud09Lc=";
++    hash = "sha256-3M+kRXTQ0yaxQc9E5T9UThqEda2S1F77SJzX7burZlU=";
+   };
+ 
+-  vendorHash = "sha256-WQRDkxL52RQmZn2aeE13pU4YGk8UjuZtS1lTNb53/hQ=";
++  vendorHash = "sha256-i3ZthsZVxAYQDX6ZA1bU81F4BbYSsWdu1sOAiY7FK7Y=";
+ 
+   ldflags = [
+     "-s"
