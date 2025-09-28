@@ -1,33 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.github.copilot-chat: 0.31.0 -> 0.31.3
-Date: Sun, 28 Sep 2025 13:31:32 +0000
-Message-ID: <446910.patch.8ed574d6bf1a@nixpkgs.nixlore.dev>
-In-Reply-To: <446910@nixpkgs.nixlore.dev>
-References: <446910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xo: drop
+Date: Sun, 28 Sep 2025 13:34:30 +0000
+Message-ID: <446688.rc2385839297@nixpkgs.nixlore.dev>
+In-Reply-To: <446688.rc2384343870@nixpkgs.nixlore.dev>
+References: <446688@nixpkgs.nixlore.dev> <446688.rc2384343870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446910/commits/8ed574d6bf1afb6613bdd4b7008c1cfa159bc0b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446688#discussion_r2385839297
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/github.copilot-chat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2695,6 +2695,7 @@ mapAliases {
+>    xmlroff = throw "'xmlroff' has been removed as it is unmaintained and broken"; # Added 2025-05-18
+>    xmr-stak = throw "xmr-stak has been removed from nixpkgs because it was broken"; # Added 2024-07-15
+>    xmake-core-sv = throw "'xmake-core-sv' has been removed, use 'libsv' instead"; # Added 2024-10-10
+> +  xo = throw "Use 'dbtpl' instead of 'xo'"; # Added 2025-09-28
 
-diff --git a/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix b/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix
-index 690e55daf50d..7c82d89ee4a4 100644
---- a/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "github";
-     name = "copilot-chat";
--    version = "0.31.0";
--    hash = "sha256-jMy6mjPUxz3p1dvrveZ/9tyn+KZ6rBLJinZMBUUb9QY=";
-+    version = "0.31.3";
-+    hash = "sha256-Kvg5gmvAcz+K6mWBzWoNnkqEWAPRgC+w0idUC6RzM0g=";
-   };
- 
-   meta = {
+Oh, right! Please disregard.
