@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sakuracloud: 2.29.1 -> 2.30.0
-Date: Sun, 28 Sep 2025 23:11:09 +0000
-Message-ID: <446814.r3277505115@nixpkgs.nixlore.dev>
-In-Reply-To: <446814@nixpkgs.nixlore.dev>
-References: <446814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vokoscreen-ng: 4.6.0 -> 4.7.0
+Date: Sun, 28 Sep 2025 23:12:03 +0000
+Message-ID: <446859.merged.1759101123@nixpkgs.nixlore.dev>
+In-Reply-To: <446859@nixpkgs.nixlore.dev>
+References: <446859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446814#pullrequestreview-3277505115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446859
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as b34105b11165fcbce51743ca4aeb8010f54eff84.
