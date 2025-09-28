@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.48.1 -> 2.48.2
-Date: Sun, 28 Sep 2025 18:35:47 +0000
-Message-ID: <446929.r3277287077@nixpkgs.nixlore.dev>
-In-Reply-To: <446929@nixpkgs.nixlore.dev>
-References: <446929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cloud-services: 0.6.66 -> 0.6.69
+Date: Sun, 28 Sep 2025 18:36:05 +0000
+Message-ID: <446915.r3277287138@nixpkgs.nixlore.dev>
+In-Reply-To: <446915@nixpkgs.nixlore.dev>
+References: <446915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446929#pullrequestreview-3277287077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446915#pullrequestreview-3277287138
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
