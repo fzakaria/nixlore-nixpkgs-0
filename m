@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftool: 0.1.13 -> 0.1.14
-Date: Sun, 28 Sep 2025 22:42:58 +0000
-Message-ID: <446527.r3277488039@nixpkgs.nixlore.dev>
-In-Reply-To: <446527@nixpkgs.nixlore.dev>
-References: <446527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc_cli: 1.75.0 -> 1.75.1
+Date: Sun, 28 Sep 2025 22:43:38 +0000
+Message-ID: <446542.r3277488517@nixpkgs.nixlore.dev>
+In-Reply-To: <446542@nixpkgs.nixlore.dev>
+References: <446542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446527#pullrequestreview-3277488039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446542#pullrequestreview-3277488517
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
