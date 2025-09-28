@@ -1,42 +1,29 @@
-From: "Colin King" <colin@hakuj.in>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scryer-prolog: 0.9.4 -> 0.10.0
-Date: Sun, 28 Sep 2025 17:16:36 +0000
-Message-ID: <446947.patch.e8317b484f05@nixpkgs.nixlore.dev>
-In-Reply-To: <446947@nixpkgs.nixlore.dev>
-References: <446947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.5.6 -> 2.5.7
+Date: Sun, 28 Sep 2025 17:16:50 +0000
+Message-ID: <446779.rc2386216910@nixpkgs.nixlore.dev>
+In-Reply-To: <446779.patch.b1ce8d19eabf@nixpkgs.nixlore.dev>
+References: <446779@nixpkgs.nixlore.dev> <446779.patch.b1ce8d19eabf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446947/commits/e8317b484f05a934174739682871557dfb1e41af
-X-GitHub-Login: hakujin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446779#discussion_r2386216910
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scryer-prolog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/on/onedrive/package.nix b/pkgs/by-name/on/onedrive/package.nix
+> @@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      for s in $out/lib/systemd/user/onedrive.service $out/lib/systemd/system/onedrive@.service; do
+>        substituteInPlace $s \
+> -        --replace-fail "/usr/bin/sleep" "${coreutils}/bin/sleep"
+> +        --replace-fail "/bin/sh -c 'sleep'" "${coreutils}/bin/sleep"
 
-diff --git a/pkgs/by-name/sc/scryer-prolog/package.nix b/pkgs/by-name/sc/scryer-prolog/package.nix
-index 58f8801d85c8..19c26ecc0674 100644
---- a/pkgs/by-name/sc/scryer-prolog/package.nix
-+++ b/pkgs/by-name/sc/scryer-prolog/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "scryer-prolog";
--  version = "0.9.4";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "mthom";
-     repo = "scryer-prolog";
-     rev = "v${version}";
--    hash = "sha256-0c0MsjrHRitg+5VEHB9/iSuiqcPztF+2inDZa9fQpwU=";
-+    hash = "sha256-RCz4zLbmWgSRR6Y5YbhidIZ1+LNR6FHyk/G0ifSDOx4=";
-   };
- 
--  cargoHash = "sha256-CuCVofzKd/VPBTZY+ubk5wP9akt9kQLyi221fg7yt3M=";
-+  cargoHash = "sha256-8uFxCLKa8hnGPpilxtV5SxHUG4Nf704A0qG2zpoIK4s=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+```suggestion
+        --replace-fail "/bin/sh -c 'sleep 15'" "${lib.getExe' coreutils "sleep"} 15"
+```
+
+Otherwise the substitute fails, because the closing `'` is after `15` and not after `sleep`.
+
+Tested with this change on NixOS 25.05.
