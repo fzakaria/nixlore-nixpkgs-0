@@ -1,15 +1,15 @@
-From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hm-18.0
-Date: Sun, 28 Sep 2025 21:51:52 +0000
-Message-ID: <447011.closed.1759096312@nixpkgs.nixlore.dev>
-In-Reply-To: <447011@nixpkgs.nixlore.dev>
-References: <447011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-matter-server: bundle dashboard
+Date: Sun, 28 Sep 2025 21:56:52 +0000
+Message-ID: <446981.c3344300261@nixpkgs.nixlore.dev>
+In-Reply-To: <446981@nixpkgs.nixlore.dev>
+References: <446981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447011
-X-GitHub-Login: cronyakatsuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446981#issuecomment-3344300261
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No, we can keep going with master.
