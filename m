@@ -1,59 +1,69 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: 0.42.2 -> 0.43.0
-Date: Sun, 28 Sep 2025 06:00:48 +0000
-Message-ID: <446833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: 0.42.2 -> 0.43.0
+Date: Sun, 28 Sep 2025 06:00:49 +0000
+Message-ID: <446833.patch.6e597ba531a1@nixpkgs.nixlore.dev>
+In-Reply-To: <446833@nixpkgs.nixlore.dev>
+References: <446833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446833/commits/6e597ba531a155d221f9e4ddea6f80c8638d220e
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://sw.kovidgoyal.net/kitty/changelog/#detailed-list-of-changes
+Changelog:
+https://sw.kovidgoyal.net/kitty/changelog/#detailed-list-of-changes
 Diff: https://github.com/kovidgoyal/kitty/compare/v0.42.2...v0.43.0
-
-Added https://github.com/kovidgoyal/kitty/commit/2f991691f9dca291c52bd619c800d3c2f3eb0d66 as a patch to fix tests with fish >= 4.1
-
-Resolves #446894
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ki/kitty/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446833
-base-commit: 2d19c6514620a5477b8ec6363176304f776abed7
+diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
+index bdde5f7fc485..b0dfc4c01647 100644
+--- a/pkgs/by-name/ki/kitty/package.nix
++++ b/pkgs/by-name/ki/kitty/package.nix
+@@ -45,26 +45,27 @@
+   makeBinaryWrapper,
+   autoSignDarwinBinariesHook,
+   cairo,
++  fetchpatch,
+ }:
+ 
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.42.2";
++  version = "0.43.0";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     tag = "v${version}";
+-    hash = "sha256-YDfKYzj5LRx1XaKUpBKo97CMW4jPhVQq0aXx/Qfcdzo=";
++    hash = "sha256-wPLXuZWhaA51J7jGHffh/xnXzWDKCXV2G3Uvrg7G8Kg=";
+   };
+ 
+   goModules =
+     (buildGo124Module {
+       pname = "kitty-go-modules";
+       inherit src version;
+-      vendorHash = "sha256-q5LMyogAqgUFfln7LVkhuXzYSMuYmOif5sj15KkOjB4=";
++      vendorHash = "sha256-bjtzvEQmpsrwD0BArw9N6/HqMB3T5xeqxpx89FV7p2A=";
+     }).goModules;
+ 
+   buildInputs = [
+@@ -142,6 +143,12 @@ buildPythonApplication rec {
+     # OSError: master_fd is in error condition
+     ./disable-test_ssh_bootstrap_with_different_launchers.patch
+ 
++    # Fix test failure with fish >= 4.1
++    # See: https://github.com/kovidgoyal/kitty/commit/2f991691f9dca291c52bd619c800d3c2f3eb0d66
++    (fetchpatch {
++      url = "https://github.com/kovidgoyal/kitty/commit/2f991691f9dca291c52bd619c800d3c2f3eb0d66.patch";
++      hash = "sha256-LIQz3e2qgiwpsMd5EbEcvd7ePEEPJvIH4NmNpxydQiU=";
++    })
+   ];
+ 
+   hardeningDisable = [
