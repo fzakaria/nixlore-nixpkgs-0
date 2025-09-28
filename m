@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.simplejson: 3.20.1 -> 3.20.2
-Date: Sun, 28 Sep 2025 00:51:37 +0000
-Message-ID: <446664.reopened.1759020697@nixpkgs.nixlore.dev>
-In-Reply-To: <446664@nixpkgs.nixlore.dev>
-References: <446664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tf2onnx: disable on darwin (segmentation fault)
+Date: Sun, 28 Sep 2025 00:52:43 +0000
+Message-ID: <446786.merged.1759020763@nixpkgs.nixlore.dev>
+In-Reply-To: <446786@nixpkgs.nixlore.dev>
+References: <446786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446664
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446786
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as b4e45ea433693436c60b320d78698fabb6d1d366.
