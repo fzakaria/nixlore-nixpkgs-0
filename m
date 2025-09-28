@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cloud-services: 0.6.66 -> 0.6.69
-Date: Sun, 28 Sep 2025 18:44:10 +0000
-Message-ID: <446915.merged.1759085050@nixpkgs.nixlore.dev>
-In-Reply-To: <446915@nixpkgs.nixlore.dev>
-References: <446915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sas.sas-lsp: 1.16.0 -> 1.17.0
+Date: Sun, 28 Sep 2025 18:45:11 +0000
+Message-ID: <446620.r3277292367@nixpkgs.nixlore.dev>
+In-Reply-To: <446620@nixpkgs.nixlore.dev>
+References: <446620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446915
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446620#pullrequestreview-3277292367
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b00952b516ce7333cb45324303c5122a20a54dc.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
