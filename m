@@ -1,37 +1,30 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/sources: add Pijul to cleanSource
-Date: Sun, 28 Sep 2025 18:07:48 +0000
-Message-ID: <446955.patch.e6e1581d39e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/sources: add Darcs to cleanSource
+Date: Sun, 28 Sep 2025 18:07:49 +0000
+Message-ID: <446955.patch.c2b0328fa1df@nixpkgs.nixlore.dev>
 In-Reply-To: <446955@nixpkgs.nixlore.dev>
 References: <446955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446955/commits/e6e1581d39e73084bf4b53d3690c1b6d1fe87845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446955/commits/c2b0328fa1df175accbb90d49b486b4afe30305f
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/sources.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ lib/sources.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/lib/sources.nix b/lib/sources.nix
-index 5dff2651d354..171eefd0df89 100644
+index 171eefd0df89..4d67ea30b62c 100644
 --- a/lib/sources.nix
 +++ b/lib/sources.nix
-@@ -44,7 +44,13 @@ let
-         baseName == ".git"
-         ||
-           type == "directory"
--          && (baseName == ".svn" || baseName == "CVS" || baseName == ".hg" || baseName == ".jj")
-+          && (
-+            baseName == ".svn"
-+            || baseName == "CVS"
-+            || baseName == ".hg"
-+            || baseName == ".jj"
-+            || baseName == ".pijul"
-+          )
+@@ -50,6 +50,7 @@ let
+             || baseName == ".hg"
+             || baseName == ".jj"
+             || baseName == ".pijul"
++            || baseName == "_darcs"
+           )
        )
        ||
-         # Filter out editor backup / swap files.
