@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs_2_3: fix building with llvm 21
-Date: Sun, 28 Sep 2025 19:09:29 +0000
-Message-ID: <446815.c3344114788@nixpkgs.nixlore.dev>
-In-Reply-To: <446815@nixpkgs.nixlore.dev>
-References: <446815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.mkDerivation: convert any/all cabal files to unix nls
+Date: Sun, 28 Sep 2025 19:10:07 +0000
+Message-ID: <446922.merged.1759086607@nixpkgs.nixlore.dev>
+In-Reply-To: <446922@nixpkgs.nixlore.dev>
+References: <446922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446815#issuecomment-3344114788
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446922
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch applies for 2.2, but the build failed prior to getting to zfs so I can't tell if it works with pkgsLLVM or not.
+Merged into haskell-updates as bcab0af638f6ae0b726eeab1f7d501d7594950d9.
