@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] discord: update various
-Date: Sun, 28 Sep 2025 18:42:25 +0000
-Message-ID: <446948.r3277290841@nixpkgs.nixlore.dev>
-In-Reply-To: <446948@nixpkgs.nixlore.dev>
-References: <446948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.redhat.ansible: 25.8.1 -> 25.9.0
+Date: Sun, 28 Sep 2025 18:43:15 +0000
+Message-ID: <446873.merged.1759084995@nixpkgs.nixlore.dev>
+In-Reply-To: <446873@nixpkgs.nixlore.dev>
+References: <446873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446948#pullrequestreview-3277290841
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446873
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as 50843a76b5824d1904f625f8b42a65d485d69335.
