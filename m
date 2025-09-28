@@ -1,17 +1,28 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.05] cups: 2.4.11 -> 2.4.14
-Date: Sun, 28 Sep 2025 20:42:34 +0000
-Message-ID: <446970.r3277370104@nixpkgs.nixlore.dev>
-In-Reply-To: <446970@nixpkgs.nixlore.dev>
-References: <446970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-metal: fix `sfpi` hash
+Date: Sun, 28 Sep 2025 20:45:32 +0000
+Message-ID: <446968.c3344237914@nixpkgs.nixlore.dev>
+In-Reply-To: <446968@nixpkgs.nixlore.dev>
+References: <446968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446970#pullrequestreview-3277370104
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446968#issuecomment-3344237914
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446968`
+Commit: `380f0cd846f3d2d11431767befd32b08b8b9fc66`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- tt-metal
