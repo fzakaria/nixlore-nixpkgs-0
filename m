@@ -1,17 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] venera: 1.5.0 -> 1.5.3
-Date: Sun, 28 Sep 2025 04:40:46 +0000
-Message-ID: <446000.r3275296550@nixpkgs.nixlore.dev>
-In-Reply-To: <446000@nixpkgs.nixlore.dev>
-References: <446000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btor2tools: 0-unstable-2024-08-07 -> 0-unstable-2025-09-18
+Date: Sun, 28 Sep 2025 05:37:34 +0000
+Message-ID: <445678.merged.1759037854@nixpkgs.nixlore.dev>
+In-Reply-To: <445678@nixpkgs.nixlore.dev>
+References: <445678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446000#pullrequestreview-3275296550
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445678
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zendo <zendo@users.noreply.github.com>
+Merged into staging-next as 9d5a9f05dfbc3fec971d38589e1e064739928c14.
