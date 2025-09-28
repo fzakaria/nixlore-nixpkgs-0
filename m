@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visual-paradigm-ce: init at 17.3.20250906
-Date: Sun, 28 Sep 2025 09:01:32 +0000
-Message-ID: <445766.merged.1759050092@nixpkgs.nixlore.dev>
-In-Reply-To: <445766@nixpkgs.nixlore.dev>
-References: <445766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsidp: init at 0.0.4, nixos/tsidp: init module
+Date: Sun, 28 Sep 2025 09:28:06 +0000
+Message-ID: <446033.c3342687055@nixpkgs.nixlore.dev>
+In-Reply-To: <446033@nixpkgs.nixlore.dev>
+References: <446033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445766
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446033#issuecomment-3342687055
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90f8008436d78b6985dc1bab70ddedcd85745982.
+EnvironmentFile shouldn't default to /dev/null, it's type should be nullOr path with default value null
