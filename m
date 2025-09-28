@@ -1,27 +1,59 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gemini-cli-bin: 0.6.0 -> 0.6.1
-Date: Sun, 28 Sep 2025 05:14:05 +0000
-Message-ID: <446606.rc2384500200@nixpkgs.nixlore.dev>
-In-Reply-To: <446606.rc2384395596@nixpkgs.nixlore.dev>
-References: <446606@nixpkgs.nixlore.dev> <446606.rc2384395596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-ethereum 1.16.3 -> 1.16.4, add passthru.updateScript
+Date: Sun, 28 Sep 2025 05:24:38 +0000
+Message-ID: <446599.c3342312266@nixpkgs.nixlore.dev>
+In-Reply-To: <446599@nixpkgs.nixlore.dev>
+References: <446599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446606#discussion_r2384500200
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446599#issuecomment-3342312266
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-> @@ -36,11 +33,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> +    runHook preInstallCheck
-> +
-> +    [[ "$("$out/bin/gemini" mcp list)" == 'No MCP'* ]]
-> +
-> +    runHook postInstallCheck
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script {
+## `nixpkgs-review` result
 
-Reverted the `nix-update-script` replacement in https://github.com/NixOS/nixpkgs/compare/ef1e598f5f31025654d03a2cb53860227495cb89..98b0875a91dbcea458b94744fe3af1a7a780d756
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446599`
+Commit: [`34380241bd4cf77a34c8684ddb8d2a131d0a2a44`](https://github.com/NixOS/nixpkgs/commit/34380241bd4cf77a34c8684ddb8d2a131d0a2a44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34380241bd4cf77a34c8684ddb8d2a131d0a2a44..pull/446599/head))
+Merge: [`b0c7f6ecff5ab8efe97eb795f6df985d97b09f97`](https://github.com/NixOS/nixpkgs/commit/b0c7f6ecff5ab8efe97eb795f6df985d97b09f97)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/18069697571
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- go-ethereum
+- go-ethereum.clef
+- go-ethereum.geth
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- go-ethereum
+- go-ethereum.clef
+- go-ethereum.geth
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- go-ethereum
+- go-ethereum.clef
+- go-ethereum.geth
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- go-ethereum
+- go-ethereum.clef
+- go-ethereum.geth
