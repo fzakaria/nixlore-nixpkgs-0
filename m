@@ -1,55 +1,43 @@
-From: "noib3" <noib3@users.noreply.github.com>
+From: "Riccardo Mazzarini" <me@noib3.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opentelemetry-collector-builder: 0.135.0 -> 0.136.0
-Date: Sun, 28 Sep 2025 00:33:27 +0000
-Message-ID: <446797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentelemetry-collector-builder: 0.135.0 -> 0.136.0
+Date: Sun, 28 Sep 2025 00:33:28 +0000
+Message-ID: <446797.patch.97da3e79a25d@nixpkgs.nixlore.dev>
+In-Reply-To: <446797@nixpkgs.nixlore.dev>
+References: <446797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446797/commits/97da3e79a25d07f7fbc8fb438c5843f7fd6e4e50
 X-GitHub-Login: noib3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/open-telemetry/opentelemetry-collector/blob/cmd/builder/v0.136.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/misc/opentelemetry-collector/builder.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446797
-base-commit: 3546c92169492bf5a26302f4ab5a9150c0b672ba
+diff --git a/pkgs/tools/misc/opentelemetry-collector/builder.nix b/pkgs/tools/misc/opentelemetry-collector/builder.nix
+index 96b4137481a1..8b4c73df9639 100644
+--- a/pkgs/tools/misc/opentelemetry-collector/builder.nix
++++ b/pkgs/tools/misc/opentelemetry-collector/builder.nix
+@@ -7,17 +7,17 @@ buildGoModule rec {
+   pname = "ocb";
+   # Also update `pkgs/tools/misc/opentelemetry-collector/releases.nix`
+   # whenever that version changes.
+-  version = "0.135.0";
++  version = "0.136.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-telemetry";
+     repo = "opentelemetry-collector";
+     rev = "cmd/builder/v${version}";
+-    hash = "sha256-ntRWAYbVbtZBqewXx4+YCZspRr+wSE2iGgmH8PEfj5o=";
++    hash = "sha256-crVOvFPzaIrQ9Ib19WCLJ1AkbISZ3zplj5lRPw3nYIg=";
+   };
+ 
+   sourceRoot = "${src.name}/cmd/builder";
+-  vendorHash = "sha256-my52TJ2D9RXbIqSaY4PHwrYVd93dXXeg/srXHt1jcoI=";
++  vendorHash = "sha256-FFip/IeufYlboMQg+kUQwcxHlPLgfGSt3yB8oGN14ls=";
+ 
+   env.CGO_ENABLED = 0;
+   ldflags = [
