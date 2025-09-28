@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel-remote: 2.6.0 -> 2.6.1
-Date: Sun, 28 Sep 2025 15:02:17 +0000
-Message-ID: <446928.patch.bfd94d7dbc51@nixpkgs.nixlore.dev>
-In-Reply-To: <446928@nixpkgs.nixlore.dev>
-References: <446928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyjournal: 0.8.0 -> 0.8.1
+Date: Sun, 28 Sep 2025 15:13:12 +0000
+Message-ID: <446923.c3343705889@nixpkgs.nixlore.dev>
+In-Reply-To: <446923@nixpkgs.nixlore.dev>
+References: <446923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446928/commits/bfd94d7dbc517fa754ab90c6dfe88430e0e2835f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446923#issuecomment-3343705889
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bazel-remote/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/bazel-remote/package.nix b/pkgs/by-name/ba/bazel-remote/package.nix
-index 91a84898b204..48ea38654f86 100644
---- a/pkgs/by-name/ba/bazel-remote/package.nix
-+++ b/pkgs/by-name/ba/bazel-remote/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "bazel-remote";
--  version = "2.6.0";
-+  version = "2.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "buchgr";
-     repo = "bazel-remote";
-     rev = "v${version}";
--    hash = "sha256-TKfoQEUYsLDJL9sINoCOBeB7SgH5MyyuUIOAhRoZLfU=";
-+    hash = "sha256-9vPaTm/HTJ3ftlFg+AkcwXX7xyhmGTgKL3PXhtUHRDk=";
-   };
- 
--  vendorHash = "sha256-bM545QqUXg8io6SNK4dtT+UL/MTvQW7pi+Mb3rb7R48=";
-+  vendorHash = "sha256-uh8ST1AQ8OsFMfXly23TMMcheNmhb1MknmPMjB76GIQ=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 446923`
+Commit: [`535053ed15e99004328f94f309afb08ceaccb930`](https://github.com/NixOS/nixpkgs/commit/535053ed15e99004328f94f309afb08ceaccb930) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/535053ed15e99004328f94f309afb08ceaccb930..pull/446923/head))
+Merge: [`b12c5022b91c0c765d66af3bd8f5bd9da176b6af`](https://github.com/NixOS/nixpkgs/commit/b12c5022b91c0c765d66af3bd8f5bd9da176b6af)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18075991379
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazyjournal
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazyjournal
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lazyjournal
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lazyjournal
