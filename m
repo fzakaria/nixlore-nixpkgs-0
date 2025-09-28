@@ -1,59 +1,41 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] smtp4dev: 3.9.0 -> 3.10.1
-Date: Sun, 28 Sep 2025 10:57:25 +0000
-Message-ID: <446884.patch.d7e92e217a8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] smtp4dev: 3.10.1 -> 3.10.2
+Date: Sun, 28 Sep 2025 10:57:26 +0000
+Message-ID: <446884.patch.8a3fea6e876f@nixpkgs.nixlore.dev>
 In-Reply-To: <446884@nixpkgs.nixlore.dev>
 References: <446884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446884/commits/d7e92e217a8b4126180c571f42b8b24c378b7850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446884/commits/8a3fea6e876f9f336e086f158926650cf3fd7666
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rnwood/smtp4dev/compare/3.9.0...3.10.1
+Diff: https://github.com/rnwood/smtp4dev/compare/3.10.1...3.10.2
 
-(cherry picked from commit 462b07e6bebe844d8263e3d7047616f11e5c17c8)
+(cherry picked from commit 87f49aed8075e600a7e2b0cdbdd10b52d4608907)
 ---
- pkgs/by-name/sm/smtp4dev/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/sm/smtp4dev/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
-index d59f12863677..b36cf4518a5b 100644
+index b36cf4518a5b..d2e6ebe89ba0 100644
 --- a/pkgs/by-name/sm/smtp4dev/package.nix
 +++ b/pkgs/by-name/sm/smtp4dev/package.nix
 @@ -11,13 +11,13 @@
  
  buildDotnetModule (finalAttrs: {
    pname = "smtp4dev";
--  version = "3.9.0";
-+  version = "3.10.1";
+-  version = "3.10.1";
++  version = "3.10.2";
  
    src = fetchFromGitHub {
      owner = "rnwood";
      repo = "smtp4dev";
      tag = finalAttrs.version;
--    hash = "sha256-LGhx+i4PIExC6GbBwDOLi/g1TxNoMFMZomdnbtc/wNc=";
-+    hash = "sha256-bhS2/YO7jejw6+qx6EdLH98SnxeqMWajSz8i7ocNVX8=";
+-    hash = "sha256-bhS2/YO7jejw6+qx6EdLH98SnxeqMWajSz8i7ocNVX8=";
++    hash = "sha256-0j5r5YO1wHg3N/OX81UE2YCqhqIaQuSGZa2uh2y+zqs=";
    };
  
    patches = [ ./smtp4dev-npm-packages.patch ];
-@@ -33,7 +33,7 @@ buildDotnetModule (finalAttrs: {
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src patches;
--    hash = "sha256-Xjx3V5FH72D+CXBRZgmlkbp5evnp6F4zaHMWQB5o61w=";
-+    hash = "sha256-c0/6kbMv5CmLxS0S/p3+oZvZsuHP9gt4X43uvGQFjTw=";
-     postPatch = "cd ${finalAttrs.npmRoot}";
-   };
- 
-@@ -51,7 +51,7 @@ buildDotnetModule (finalAttrs: {
-   installCheckPhase = ''
-     runHook preInstallCheck
- 
--    $out/bin/smtp4dev --help | head -1 | grep -F "smtp4dev version ${finalAttrs.version}"
-+    $out/bin/smtp4dev --help > /dev/null
- 
-     runHook postInstallCheck
-   '';
