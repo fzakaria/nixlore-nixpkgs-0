@@ -1,17 +1,17 @@
-From: "atagen" <atagen@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nvidia: broken suspend with powerManagement
-Date: Sun, 28 Sep 2025 04:11:56 +0000
-Message-ID: <446671.c3342260710@nixpkgs.nixlore.dev>
-In-Reply-To: <446671@nixpkgs.nixlore.dev>
-References: <446671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluesky-pds: 0.4.169 -> 0.4.182
+Date: Sun, 28 Sep 2025 04:19:04 +0000
+Message-ID: <446601.r3275293089@nixpkgs.nixlore.dev>
+In-Reply-To: <446601@nixpkgs.nixlore.dev>
+References: <446601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446671#issuecomment-3342260710
-X-GitHub-Login: atagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446601#pullrequestreview-3275293089
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-strange - I just tried `nixosConfigurations.quiver.pkgs.linuxPackages.nvidiaPackages.latest` and it has the properly patched shebang, but the actual system toplevel still contains services using an unpatched nvidia-sleep script.
+Approved.
 
-my config is [here](https://git.atagen.co/atagen/nix) if it can provide any insight (flake is only used for pinning, system itself is built with `nix build -f ./entry.nix nixosConfigurations.quiver.config.system.build.toplevel`).
+Reviewed-by: t4ccer <t4ccer@users.noreply.github.com>
