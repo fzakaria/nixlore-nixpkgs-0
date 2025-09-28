@@ -1,36 +1,63 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox-beta-unwrapped: 144.0b4 -> 144.0b6
+Subject: [PATCH 1/1] cgal: 6.0.1 -> 6.0.2
 Date: Sun, 28 Sep 2025 17:05:57 +0000
-Message-ID: <446944.patch.065e7dd7cdd9@nixpkgs.nixlore.dev>
-In-Reply-To: <446944@nixpkgs.nixlore.dev>
-References: <446944@nixpkgs.nixlore.dev>
+Message-ID: <446945.patch.76e4496ddc15@nixpkgs.nixlore.dev>
+In-Reply-To: <446945@nixpkgs.nixlore.dev>
+References: <446945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446944/commits/065e7dd7cdd96c0757a32bb5d8cb82e8b6222349
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446945/commits/76e4496ddc156ff1a68710395bdbaf50c6912108
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cg/cgal/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-index c1ac226816ff..206d2c590902 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-@@ -10,11 +10,11 @@
- buildMozillaMach rec {
-   pname = "firefox-beta";
-   binaryName = "firefox-beta";
--  version = "144.0b4";
-+  version = "144.0b6";
-   applicationName = "Firefox Beta";
+diff --git a/pkgs/by-name/cg/cgal/package.nix b/pkgs/by-name/cg/cgal/package.nix
+index 8a4af395fa99..8ccae7b37b7e 100644
+--- a/pkgs/by-name/cg/cgal/package.nix
++++ b/pkgs/by-name/cg/cgal/package.nix
+@@ -8,13 +8,13 @@
+   mpfr,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "cgal";
+-  version = "6.0.1";
++  version = "6.0.2";
+ 
    src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "f49e852eae3c453e4de46cde42f3d23d977a71414e8193b49ceff7816d8aff4d11e915860b6c732a64922bb2b897ff39b9fe9919458eb943ffd03efbc1c75650";
-+    sha512 = "b0e8398513db7de1f16412bedba519b3d307022c0eadc1c114f3ad247ac368c027bd968f98a38c41076c1e6e06c96ec3821230d470f4f804e51ff09ede84a618";
+-    url = "https://github.com/CGAL/cgal/releases/download/v${version}/CGAL-${version}.tar.xz";
+-    sha256 = "0zwvyp096p0vx01jks9yf74nx6zjh0vjbwr6sl6n6mn52zrzpk8a";
++    url = "https://github.com/CGAL/cgal/releases/download/v${finalAttrs.version}/CGAL-${finalAttrs.version}.tar.xz";
++    sha256 = "sha256-8wxb58JaKj6iS8y6q1z2P6/aY8AnnzTX5/izISgh/tY=";
    };
  
-   meta = {
+   # note: optional component libCGAL_ImageIO would need zlib and opengl;
+@@ -30,18 +30,18 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Computational Geometry Algorithms Library";
+     homepage = "http://cgal.org";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       gpl3Plus
+       lgpl3Plus
+     ];
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [
+       raskin
+       drew-dirac
+       ylannl
+     ];
+   };
+-}
++})
