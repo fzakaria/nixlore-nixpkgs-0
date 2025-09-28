@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xeus: 5.2.3 -> 5.2.4
-Date: Sun, 28 Sep 2025 05:01:49 +0000
-Message-ID: <446831.patch.2fd97fb9b1cb@nixpkgs.nixlore.dev>
-In-Reply-To: <446831@nixpkgs.nixlore.dev>
-References: <446831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gemini-cli-bin: 0.6.0 -> 0.6.1
+Date: Sun, 28 Sep 2025 05:13:14 +0000
+Message-ID: <446606.rc2384499878@nixpkgs.nixlore.dev>
+In-Reply-To: <446606.rc2384388604@nixpkgs.nixlore.dev>
+References: <446606@nixpkgs.nixlore.dev> <446606.rc2384388604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446831/commits/2fd97fb9b1cb5678ccc364f110202f56923aa9c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446606#discussion_r2384499878
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xeus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+> @@ -36,11 +33,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> +  nativeInstallCheckInputs = [
+> +    writableTmpDirAsHomeHook
+>    ];
+> +  # versionCheckHook cannot be used because the reported version might be incorrect (e.g., 0.6.1 returns 0.6.0).
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+> +
+> +    [[ "$("$out/bin/gemini" mcp list)" == 'No MCP'* ]]
 
-diff --git a/pkgs/by-name/xe/xeus/package.nix b/pkgs/by-name/xe/xeus/package.nix
-index d2bb4afed02a..6d42b94f8589 100644
---- a/pkgs/by-name/xe/xeus/package.nix
-+++ b/pkgs/by-name/xe/xeus/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xeus";
--  version = "5.2.3";
-+  version = "5.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "jupyter-xeus";
-     repo = "xeus";
-     tag = finalAttrs.version;
--    hash = "sha256-7hT2Ellgut25R3R28nRKd6/kKmfQf9NCoJ2BV9ZGt8I=";
-+    hash = "sha256-siQzTu2IYHLbZrgLTbHPt8Ek8vLA/wXB0jx7oXC6d7k=";
-   };
- 
-   nativeBuildInputs = [
+Agreed, it seems a simple and stable way for this package.
+Updated in replaced commit https://github.com/NixOS/nixpkgs/pull/446606/commits/6a51c2d41c3064dede952736facb0d23f89556dc
