@@ -1,53 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zigpy-znp: run tests
-Date: Sun, 28 Sep 2025 10:17:34 +0000
-Message-ID: <446876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zigpy-znp: run tests
+Date: Sun, 28 Sep 2025 10:17:35 +0000
+Message-ID: <446876.patch.cc38e0a7002a@nixpkgs.nixlore.dev>
+In-Reply-To: <446876@nixpkgs.nixlore.dev>
+References: <446876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446876/commits/cc38e0a7002a77148ad72dff5fc10ed314cac8f2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/zigpy-znp/default.nix      | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/446876
-base-commit: 1482cbc7a4b7a819c0edf4007b327b9cb76e93db
+diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
+index 094530d4bb9e..618ada6fbbad 100644
+--- a/pkgs/development/python-modules/zigpy-znp/default.nix
++++ b/pkgs/development/python-modules/zigpy-znp/default.nix
+@@ -22,8 +22,6 @@ buildPythonPackage rec {
+   version = "0.14.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "zigpy";
+     repo = "zigpy-znp";
+@@ -41,15 +39,15 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    async-timeout
+     coloredlogs
+     jsonschema
+     voluptuous
+     zigpy
++  ]
++  ++ lib.optionals (pythonOlder "3.11") [
++    async-timeout
+   ];
+ 
+-  doCheck = false; # tests are not compatible with zigpy 0.65.3
+-
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-mock
+@@ -61,17 +59,6 @@ buildPythonPackage rec {
+ 
+   pytestFlags = [ "--reruns=3" ];
+ 
+-  disabledTests = [
+-    # failing since zigpy 0.60.0
+-    "test_join_device"
+-    "test_nonstandard_profile"
+-    "test_permit_join"
+-    "test_request_recovery_route_rediscovery_zdo"
+-    "test_watchdog"
+-    "test_zigpy_request"
+-    "test_zigpy_request_failure"
+-  ];
+-
+   pythonImportsCheck = [ "zigpy_znp" ];
+ 
+   meta = with lib; {
