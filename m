@@ -1,17 +1,22 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "leonm1" <leonm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: 3.10.2 -> 3.11.0
-Date: Sun, 28 Sep 2025 20:27:30 +0000
-Message-ID: <446965.r3277363052@nixpkgs.nixlore.dev>
-In-Reply-To: <446965@nixpkgs.nixlore.dev>
-References: <446965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-matter-server: bundle dashboard
+Date: Sun, 28 Sep 2025 20:27:35 +0000
+Message-ID: <446981.rc2386322033@nixpkgs.nixlore.dev>
+In-Reply-To: <446981.rc2386314766@nixpkgs.nixlore.dev>
+References: <446981@nixpkgs.nixlore.dev> <446981.rc2386314766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446965#pullrequestreview-3277363052
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446981#discussion_r2386322033
+X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/home-automation/matter-server.nix b/nixos/modules/services/home-automation/matter-server.nix
+> @@ -48,6 +48,7 @@ in
+>    };
+>  
+>    config = lib.mkIf cfg.enable {
+> +    networking.firewall.allowedTCPPorts = [ cfg.port ];
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Done, thanks for calling out. Defaulted to false.
