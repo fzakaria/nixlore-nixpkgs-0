@@ -1,78 +1,38 @@
 From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/26] didnt make it better
-Date: Sun, 28 Sep 2025 16:08:11 +0000
-Message-ID: <446934.patch.ca95dc040cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/26] Fix
+Date: Sun, 28 Sep 2025 16:08:12 +0000
+Message-ID: <446934.patch.981cd6a8ab93@nixpkgs.nixlore.dev>
 In-Reply-To: <446934@nixpkgs.nixlore.dev>
 References: <446934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934/commits/ca95dc040cfc0ee041bb9af76926e641f51757bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446934/commits/981cd6a8ab93a75ebde5f018440ba219d0830793
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ponytail/default.nix       | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ pkgs/development/python-modules/ponytail/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/ponytail/default.nix b/pkgs/development/python-modules/ponytail/default.nix
-index 1c239dd21235..3b7cd172abb4 100644
+index 3b7cd172abb4..820003c06203 100644
 --- a/pkgs/development/python-modules/ponytail/default.nix
 +++ b/pkgs/development/python-modules/ponytail/default.nix
-@@ -8,6 +8,12 @@
-   fetchFromGitLab,
-   pkg-config,
-   setuptools,
-+  dbus,
-+  at-spi2-core,
-+  gtk3,
-+  pygobject3,
-+  pyatspi,
-+  pycairo,
+@@ -14,6 +14,7 @@
+   pygobject3,
+   pyatspi,
+   pycairo,
++  dbus-python,
  }:
  
  buildPythonPackage rec {
-@@ -15,6 +21,11 @@ buildPythonPackage rec {
-   version = "0.0.12-dev";
-   pyproject = true;
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "ofourdan";
-@@ -29,6 +40,13 @@ buildPythonPackage rec {
- [project]
- name = "ponytail"
- version = "0.0.12-dev"
-+dependencies = [
-+]
-+
-+[build-system]
-+requires = ["setuptools>=42", "wheel"]
-+build-backend = "setuptools.build_meta"
-+
-     ' >> pyproject.toml
-     cat pyproject.toml
-   '';
-@@ -39,7 +57,16 @@ version = "0.0.12-dev"
-     setuptools
-   ];
- 
-+  nativeBuildInputs = [
-+    dbus
-+  ];
-+
-   propagatedBuildInputs = [
-+    at-spi2-core
-+    gtk3
-+    pygobject3
-+    pyatspi
-+    pycairo
+@@ -67,6 +68,7 @@ build-backend = "setuptools.build_meta"
+     pygobject3
+     pyatspi
+     pycairo
++    dbus-python
    ];
  
    meta = with lib; {
