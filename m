@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.4.5 -> 2.5.1
-Date: Sat, 27 Sep 2025 21:14:50 +0000
-Message-ID: <439600.merged.1759007690@nixpkgs.nixlore.dev>
-In-Reply-To: <439600@nixpkgs.nixlore.dev>
-References: <439600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semtools: init at 1.2.0
+Date: Sun, 28 Sep 2025 02:55:41 +0000
+Message-ID: <439804.r3275256593@nixpkgs.nixlore.dev>
+In-Reply-To: <439804@nixpkgs.nixlore.dev>
+References: <439804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439600
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439804#pullrequestreview-3275256593
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaab0b6baf32d87b4a2d8885d7332d6f82f44ff2.
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
