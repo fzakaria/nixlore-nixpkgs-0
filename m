@@ -1,15 +1,34 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kitty-0.42.2 broken by #446758
-Date: Sun, 28 Sep 2025 18:37:30 +0000
-Message-ID: <446894.c3344085662@nixpkgs.nixlore.dev>
-In-Reply-To: <446894@nixpkgs.nixlore.dev>
-References: <446894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.readabilipy: fix build
+Date: Sun, 28 Sep 2025 18:38:00 +0000
+Message-ID: <446889.c3344085992@nixpkgs.nixlore.dev>
+In-Reply-To: <446889@nixpkgs.nixlore.dev>
+References: <446889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446894#issuecomment-3344085662
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446889#issuecomment-3344085992
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a kitty update at https://github.com/NixOS/nixpkgs/pull/446833 that looks like it may fix this issue.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446889`
+Commit: `5e97d27d362fedbf94314cbc06b01b4e3982746d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- iocsearcher (python313Packages.iocsearcher)
+- iocsearcher.dist (python313Packages.iocsearcher.dist)
+- python312Packages.iocsearcher
+- python312Packages.iocsearcher.dist
+- python312Packages.readabilipy
+- python312Packages.readabilipy.dist
+- python313Packages.readabilipy
+- python313Packages.readabilipy.dist
