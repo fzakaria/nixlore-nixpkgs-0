@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.groq: 0.31.1 -> 0.32.0
-Date: Sun, 28 Sep 2025 07:53:00 +0000
-Message-ID: <446848.patch.ff0585b25bee@nixpkgs.nixlore.dev>
-In-Reply-To: <446848@nixpkgs.nixlore.dev>
-References: <446848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: fix tests issues
+Date: Sun, 28 Sep 2025 07:53:02 +0000
+Message-ID: <446589.rc2384899857@nixpkgs.nixlore.dev>
+In-Reply-To: <446589.rc2384387255@nixpkgs.nixlore.dev>
+References: <446589@nixpkgs.nixlore.dev> <446589.rc2384387255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446848/commits/ff0585b25bee7491a2673c73c57d73e93b33ccb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446589#discussion_r2384899857
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/groq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+> @@ -72,8 +72,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-JN4GVx5rBfNBLaMpLcKgyd+CyNDafz85BXUcfg5kDXQ=";
+>    };
+>  
+> +  patches = [ ./fix-ldb-modules-path.patch ];
 
-diff --git a/pkgs/development/python-modules/groq/default.nix b/pkgs/development/python-modules/groq/default.nix
-index cef446d47c18..70db8134153d 100644
---- a/pkgs/development/python-modules/groq/default.nix
-+++ b/pkgs/development/python-modules/groq/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "groq";
--  version = "0.31.1";
-+  version = "0.32.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "groq";
-     repo = "groq-python";
-     tag = "v${version}";
--    hash = "sha256-vckFFnk66gkxaoqKpjykkpQIbiWqUyuTDgSvhKqsC4A=";
-+    hash = "sha256-31doHBwdZWlEb1tk0OjfLciPhde0kfiMY6heiXDvnWI=";
-   };
- 
-   postPatch = ''
+Hi, 
+
+My only idea was to ask @wolfgangwalther if new method is available ?
+Because @wolfgangwalther have exaplain the issue with that : 
+
+> Using replaceVars with placeholder "..." will never work as expected. The placeholder will refer to the derivation created by replaceVars, not to the derivation that this is called from. This was the same with substituteAll previously.
+
+Best Regards
