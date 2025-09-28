@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gixy: 0.1.20 -> 0.1.21
-Date: Sun, 28 Sep 2025 14:12:47 +0000
-Message-ID: <437409.merged.1759068767@nixpkgs.nixlore.dev>
-In-Reply-To: <437409@nixpkgs.nixlore.dev>
-References: <437409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system.etc.overlay: handle case where bind mount is a symlink
+Date: Sun, 28 Sep 2025 20:22:11 +0000
+Message-ID: <437424.c3344222055@nixpkgs.nixlore.dev>
+In-Reply-To: <437424@nixpkgs.nixlore.dev>
+References: <437424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437409
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437424#issuecomment-3344222055
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb2b24034e36b0dea640c3cd30f90b191ba1b550.
+Can you explain why we should do this? I'm not sure I understand. An example use-case would help.
