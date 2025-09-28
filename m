@@ -1,15 +1,15 @@
-From: "seikeundso" <seikeundso@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Merge branch 'NixOS:master' into init-rpki-client
-Date: Sun, 28 Sep 2025 14:15:29 +0000
-Message-ID: <446920.patch.b18526a27346@nixpkgs.nixlore.dev>
-In-Reply-To: <446920@nixpkgs.nixlore.dev>
-References: <446920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.karousel: 0.13 -> 0.14
+Date: Sun, 28 Sep 2025 14:16:36 +0000
+Message-ID: <446917.merged.1759068996@nixpkgs.nixlore.dev>
+In-Reply-To: <446917@nixpkgs.nixlore.dev>
+References: <446917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446920/commits/b18526a2734654c69610e891b70a53d7959c3f7a
-X-GitHub-Login: seikeundso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446917
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b18526a2734654c69610e891b70a53d7959c3f7a is a merge and has no patch of its own.]
+Merged into master as a9c38597cf705943636867e2ab646a70e5b77207.
