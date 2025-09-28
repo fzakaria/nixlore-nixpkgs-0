@@ -1,99 +1,59 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librevna: init at 1.6.5
-Date: Sun, 28 Sep 2025 05:55:10 +0000
-Message-ID: <446590.c3342342866@nixpkgs.nixlore.dev>
-In-Reply-To: <446590@nixpkgs.nixlore.dev>
-References: <446590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.42.2 -> 0.43.0
+Date: Sun, 28 Sep 2025 06:00:48 +0000
+Message-ID: <446833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446590#issuecomment-3342342866
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446833
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just removed the patch.diff file I accidentally commited :man_facepalming:
+Changelog: https://sw.kovidgoyal.net/kitty/changelog/#detailed-list-of-changes
+Diff: https://github.com/kovidgoyal/kitty/compare/v0.42.2...v0.43.0
 
-`git diff-tree --minimal -U1 273f044 aaee767`
-```diff
-diff --git a/patch.diff b/patch.diff
-deleted file mode 100644
-index 8e8e84f7b4de..000000000000
---- a/patch.diff
-+++ /dev/null
-@@ -1,73 +0,0 @@
--diff --git i/pkgs/by-name/li/librevna/package.nix w/pkgs/by-name/li/librevna/package.nix
--index e6d607e36da7..1e830b003118 100644
----- i/pkgs/by-name/li/librevna/package.nix
--+++ w/pkgs/by-name/li/librevna/package.nix
--@@ -2,6 +2,8 @@
--   stdenv,
--   lib,
--   fetchFromGitHub,
--+  apple-sdk_14,
--+  pkg-config,
--   qt6,
--   libusb1,
--   udev,
--@@ -21,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
--   sourceRoot = "${finalAttrs.src.name}/Software/PC_Application/LibreVNA-GUI";
--
--   nativeBuildInputs = [
--+    pkg-config
--     qt6.qmake
--     qt6.wrapQtAppsHook
--   ];
--@@ -28,17 +31,32 @@ stdenv.mkDerivation (finalAttrs: {
--   buildInputs = [
--     qt6.qtbase
--     libusb1
---    udev
---  ];
--+  ]
--+  ++ lib.optional stdenv.hostPlatform.isLinux udev
--+  ++ lib.optional stdenv.hostPlatform.isDarwin apple-sdk_14;
--
---  installPhase = ''
---    runHook preInstall
---    install -Dm755 LibreVNA-GUI -t $out/bin
---    install -Dm644 ../51-vna.rules -t $out/etc/udev/rules.d
---    install -Dm644 resources/librevna.desktop -t $out/share/applications
---    install -Dm644 resources/librevna.png -t $out/share/pixmaps
---    runHook postInstall
---  '';
--+  installPhase =
--+    if stdenv.hostPlatform.isDarwin then
--+      ''
--+        runHook preInstall
--+
--+        mkdir -p $out/{Applications,bin}
--+        mv LibreVNA-GUI.app $out/Applications
--+        ln -s $out/Applications/LibreVNA-GUI.app/Contents/MacOS/LibreVNA-GUI $out/bin/LibreVNA-GUI
--+
--+        runHook postInstall
--+      ''
--+    else
--+      ''
--+        runHook preInstall
--+
--+        install -Dm755 LibreVNA-GUI -t $out/bin
--+        install -Dm644 ../51-vna.rules -t $out/etc/udev/rules.d
--+        install -Dm644 resources/librevna.desktop -t $out/share/applications
--+        install -Dm644 resources/librevna.png -t $out/share/pixmaps
--+
--+        runHook postInstall
--+      '';
--
--   meta = {
--     changelog = "https://github.com/jankae/LibreVNA/releases/tag/v${finalAttrs.version}";
--@@ -46,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
--     description = "100kHz to 6GHz 2 port USB based VNA";
--     mainProgram = "LibreVNA-GUI";
--     license = lib.licenses.gpl3;
---    platforms = lib.platforms.linux;
--+    platforms = lib.platforms.unix;
--
--     maintainers = with lib.maintainers; [
--       dunxen
+Added https://github.com/kovidgoyal/kitty/commit/2f991691f9dca291c52bd619c800d3c2f3eb0d66 as a patch to fix tests with fish >= 4.1
 
-```
+Resolves #446894
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/446833
+base-commit: 2d19c6514620a5477b8ec6363176304f776abed7
