@@ -1,27 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sun, 28 Sep 2025 16:24:00 +0000
-Message-ID: <446307.rc2386184034@nixpkgs.nixlore.dev>
-In-Reply-To: <446307.rc2384103535@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev> <446307.rc2384103535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc-controller: 0.5.2 -> 0.5.3
+Date: Sun, 28 Sep 2025 16:26:53 +0000
+Message-ID: <446478.merged.1759076813@nixpkgs.nixlore.dev>
+In-Reply-To: <446478@nixpkgs.nixlore.dev>
+References: <446478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2386184034
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446478
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -63,9 +63,99 @@ in
-> [...]
-> +
-> +    settings = lib.mkOption {
-> +      description = ''
-> +        Config options for the main config file.
-> +      '';
-> +      type = lib.types.submodule {
-> +        options = {
-> +          general = lib.mkOption {
-
-Alright, I tried to change that into a freeform.
+Merged into master as e648eae561a33514d722a81d91f8ec4b9e21197c.
