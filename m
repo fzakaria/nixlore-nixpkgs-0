@@ -1,17 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: koboldcpp: fail to run since tkinter is built separatly
-Date: Sun, 28 Sep 2025 14:12:11 +0000
-Message-ID: <444062.c3343508220@nixpkgs.nixlore.dev>
-In-Reply-To: <444062@nixpkgs.nixlore.dev>
-References: <444062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] signal-desktop-bin{-, aarch64-linux, darwin}: 7.64.0 -> 7.71.0
+Date: Sun, 28 Sep 2025 17:53:20 +0000
+Message-ID: <444379.r3277248148@nixpkgs.nixlore.dev>
+In-Reply-To: <444379@nixpkgs.nixlore.dev>
+References: <444379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444062#issuecomment-3343508220
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444379#pullrequestreview-3277248148
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to also replicate it on `aarch64-darwin`
+Approved.
 
-I'll try to investigate
+Reviewed-by: hraban <hraban@users.noreply.github.com>
