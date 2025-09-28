@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 3.1.2 -> 3.2.1
-Date: Sun, 28 Sep 2025 18:18:10 +0000
-Message-ID: <446602.merged.1759083490@nixpkgs.nixlore.dev>
-In-Reply-To: <446602@nixpkgs.nixlore.dev>
-References: <446602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.llm-{gemini,jq,openai-plugin}: hand off maintainership
+Date: Sun, 28 Sep 2025 18:21:29 +0000
+Message-ID: <446952.c3344071390@nixpkgs.nixlore.dev>
+In-Reply-To: <446952@nixpkgs.nixlore.dev>
+References: <446952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446602
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446952#issuecomment-3344071390
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0caaf1b36dc3e84c527b187793dd4e111fed9b9e.
+I'm happy to help with `llm-jq` since I use it sometimes too, so feel free to add me as a maintainer there.
