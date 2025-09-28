@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.redmine: Drop 3rdparty plugins and themes
-Date: Sun, 28 Sep 2025 16:29:22 +0000
-Message-ID: <446137.merged.1759076962@nixpkgs.nixlore.dev>
-In-Reply-To: <446137@nixpkgs.nixlore.dev>
-References: <446137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symphony: 5.7.2 -> 5.7.3
+Date: Sun, 28 Sep 2025 18:06:26 +0000
+Message-ID: <446066.r3277255098@nixpkgs.nixlore.dev>
+In-Reply-To: <446066@nixpkgs.nixlore.dev>
+References: <446066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446137
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446066#pullrequestreview-3277255098
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 771f1aaafad03c7a862c8080cad2bd4713306765.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
