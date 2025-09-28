@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.uvicorn: 0.35.0 -> 0.36.0, python313Packages.uvicorn-worker: 0.3.0 -> 0.4.0
-Date: Sun, 28 Sep 2025 00:53:46 +0000
-Message-ID: <444962.reopened.1759020826@nixpkgs.nixlore.dev>
-In-Reply-To: <444962@nixpkgs.nixlore.dev>
-References: <444962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flint, ntl: Fix pkgsStatic builds, clean-up derivations
+Date: Sun, 28 Sep 2025 01:57:09 +0000
+Message-ID: <445050.rc2384428531@nixpkgs.nixlore.dev>
+In-Reply-To: <445050.rc2383536893@nixpkgs.nixlore.dev>
+References: <445050@nixpkgs.nixlore.dev> <445050.rc2383536893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444962
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445050#discussion_r2384428531
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/fl/flint/package.nix b/pkgs/by-name/fl/flint/package.nix
+> @@ -2,34 +2,46 @@
+> [...]
+> +    url = "https://flintlib.org/download/flint-${finalAttrs.version}.tar.gz";
+>      hash = "sha256-ZNcOUTB2z6lx4EELWMHaXTURKRPppWtE4saBtFnT6vs=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix-checkPhase-linker-errors";
+> +      url = "https://patch-diff.githubusercontent.com/raw/flintlib/flint/pull/2411.patch";
+
+Makes sense
