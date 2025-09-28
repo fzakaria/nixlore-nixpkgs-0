@@ -1,240 +1,50 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] stack: provide hpack 0.38.1 to match upstream binaries
-Date: Sun, 28 Sep 2025 23:19:30 +0000
-Message-ID: <447025.patch.823113f3a98c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] haskellPackages.cabal2nix-unstable: use correct output on Darwin
+Date: Sun, 28 Sep 2025 23:19:31 +0000
+Message-ID: <447025.patch.5499b1237348@nixpkgs.nixlore.dev>
 In-Reply-To: <447025@nixpkgs.nixlore.dev>
 References: <447025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447025/commits/823113f3a98cc4c663333ef8a2f2d9027c7871c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447025/commits/5499b12373487e9256b5f9c7c301e2413ac1261d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ede35a36fc0bf48bc0ce3fe31c30c64f8427348)
----
- .../haskell-modules/configuration-common.nix  |   7 +-
- .../configuration-hackage2nix/main.yaml       |   1 +
- .../haskell-modules/configuration-nix.nix     |  27 ++--
- .../haskell-modules/hackage-packages.nix      | 135 ++++++++++++++++++
- 4 files changed, 158 insertions(+), 12 deletions(-)
+cabal2nix doesn't have a separate bin output, but cabal2nix-unstable
+does (now?), so copying over the code doesn't work. Just stop hardcoding
+the bin output in both cases.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b0e1766b4ac8..c3bbe1311e60 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2193,12 +2193,15 @@ with haskellLib;
+(cherry picked from commit ec426cc387bba05f0ee92356b06eefb2ceb0b8b2)
+---
+ pkgs/development/haskell-modules/configuration-darwin.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index d77a6dc74a06..b0a7b0d80fa7 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -352,18 +352,18 @@ self: super:
+     # the latter in the future!
+     cabal2nix = overrideCabal (old: {
+       postInstall = ''
+-        remove-references-to -t ${self.hpack} "$out/bin/cabal2nix"
++        remove-references-to -t ${self.hpack} "''${!outputBin}/bin/cabal2nix"
+         # Note: The `data` output is needed at runtime.
+-        remove-references-to -t ${self.distribution-nixpkgs.out} "$out/bin/hackage2nix"
++        remove-references-to -t ${self.distribution-nixpkgs.out} "''${!outputBin}/bin/hackage2nix"
  
-   # stack-3.7.1 requires Cabal < 3.12
-   stack =
-+    let
-+      stack' = super.stack.overrideScope (self: super: { hpack = self.hpack_0_38_1; });
-+    in
-     if lib.versionOlder self.ghc.version "9.10" then
--      super.stack
-+      stack'
-     else
-       lib.pipe
-         # to reduce rebuilds, don't override Cabal in the entire scope
--        ((super.stack.override { Cabal = self.Cabal_3_10_3_0; }).overrideScope (
-+        ((stack'.override { Cabal = self.Cabal_3_10_3_0; }).overrideScope (
-           self: super:
-           let
-             downgradeCabal =
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 035dd4d4d160..7f8e037af806 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -91,6 +91,7 @@ extra-packages:
-   - hasql-pool < 1.1                    # 2025-01-19: Needed for building postgrest
-   - hasql-transaction < 1.1.1           # 2025-01-19: Needed for building postgrest
-   - hlint == 3.6.*                      # 2025-04-14: needed for hls with ghc-lib-parser 9.6
-+  - hpack == 0.38.1                     # 2025-09-18: to match exact version upstream stack-3.7.1 uses
-   - hspec-megaparsec == 2.2.0           # 2023-11-18: Latest version compatible with ghc 9.0
-   - language-javascript == 0.7.0.0      # required by purescript
-   - network-run == 0.4.0                # 2024-10-20: for GHC 9.10/network == 3.1.*
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index c10045f76349..312bf224c2e4 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1878,16 +1878,23 @@ builtins.intersectAttrs super {
-   extensions = enableSeparateBinOutput super.extensions;
+         ${old.postInstall or ""}
+       '';
+     }) super.cabal2nix;
+     cabal2nix-unstable = overrideCabal (old: {
+       postInstall = ''
+-        remove-references-to -t ${self.hpack} "$out/bin/cabal2nix"
++        remove-references-to -t ${self.hpack} "''${!outputBin}/bin/cabal2nix"
+         # Note: The `data` output is needed at runtime.
+-        remove-references-to -t ${self.distribution-nixpkgs-unstable.out} "$out/bin/hackage2nix"
++        remove-references-to -t ${self.distribution-nixpkgs-unstable.out} "''${!outputBin}/bin/hackage2nix"
  
-   # These test cases access the network
--  hpack = overrideCabal (drv: {
--    testFlags = drv.testFlags or [ ] ++ [
--      "--skip"
--      "/Hpack.Defaults/ensureFile/with 404/does not create any files/"
--      "--skip"
--      "/Hpack.Defaults/ensureFile/downloads file if missing/"
--      "--skip"
--      "/EndToEnd/hpack/defaults/fails if defaults don't exist/"
--    ];
--  }) super.hpack;
-+  inherit
-+    (lib.mapAttrs (
-+      _:
-+      overrideCabal (drv: {
-+        testFlags = drv.testFlags or [ ] ++ [
-+          "--skip"
-+          "/Hpack.Defaults/ensureFile/with 404/does not create any files/"
-+          "--skip"
-+          "/Hpack.Defaults/ensureFile/downloads file if missing/"
-+          "--skip"
-+          "/EndToEnd/hpack/defaults/fails if defaults don't exist/"
-+        ];
-+      })
-+    ) super)
-+    hpack
-+    hpack_0_38_1
-+    ;
- 
-   doctest = overrideCabal (drv: {
-     testFlags = drv.testFlags or [ ] ++ [
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 649e211b6907..02c410053925 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -341274,6 +341274,141 @@ self: {
-     }
-   ) { };
- 
-+  hpack_0_38_1 = callPackage (
-+    {
-+      mkDerivation,
-+      aeson,
-+      base,
-+      bifunctors,
-+      bytestring,
-+      Cabal,
-+      containers,
-+      crypton,
-+      deepseq,
-+      directory,
-+      filepath,
-+      Glob,
-+      hspec,
-+      hspec-discover,
-+      http-client,
-+      http-client-tls,
-+      http-types,
-+      HUnit,
-+      infer-license,
-+      interpolate,
-+      mockery,
-+      mtl,
-+      pretty,
-+      QuickCheck,
-+      scientific,
-+      template-haskell,
-+      temporary,
-+      text,
-+      transformers,
-+      unordered-containers,
-+      vcr,
-+      vector,
-+      yaml,
-+    }:
-+    mkDerivation {
-+      pname = "hpack";
-+      version = "0.38.1";
-+      sha256 = "03qygb51jb4r6sg2bkaz7k80h11wgjr27hgpx6h08xm8axdk2gba";
-+      revision = "1";
-+      editedCabalFile = "0dyd6pp2pk62nynp0x2j9kjddfv43p9inplk4iya7hdldyjs77k0";
-+      isLibrary = true;
-+      isExecutable = true;
-+      libraryHaskellDepends = [
-+        aeson
-+        base
-+        bifunctors
-+        bytestring
-+        Cabal
-+        containers
-+        crypton
-+        deepseq
-+        directory
-+        filepath
-+        Glob
-+        http-client
-+        http-client-tls
-+        http-types
-+        infer-license
-+        mtl
-+        pretty
-+        scientific
-+        text
-+        transformers
-+        unordered-containers
-+        vector
-+        yaml
-+      ];
-+      executableHaskellDepends = [
-+        aeson
-+        base
-+        bifunctors
-+        bytestring
-+        Cabal
-+        containers
-+        crypton
-+        deepseq
-+        directory
-+        filepath
-+        Glob
-+        http-client
-+        http-client-tls
-+        http-types
-+        infer-license
-+        mtl
-+        pretty
-+        scientific
-+        text
-+        transformers
-+        unordered-containers
-+        vector
-+        yaml
-+      ];
-+      testHaskellDepends = [
-+        aeson
-+        base
-+        bifunctors
-+        bytestring
-+        Cabal
-+        containers
-+        crypton
-+        deepseq
-+        directory
-+        filepath
-+        Glob
-+        hspec
-+        http-client
-+        http-client-tls
-+        http-types
-+        HUnit
-+        infer-license
-+        interpolate
-+        mockery
-+        mtl
-+        pretty
-+        QuickCheck
-+        scientific
-+        template-haskell
-+        temporary
-+        text
-+        transformers
-+        unordered-containers
-+        vcr
-+        vector
-+        yaml
-+      ];
-+      testToolDepends = [ hspec-discover ];
-+      description = "A modern format for Haskell packages";
-+      license = lib.licenses.mit;
-+      hydraPlatforms = lib.platforms.none;
-+      mainProgram = "hpack";
-+    }
-+  ) { };
-+
-   hpack = callPackage (
-     {
-       mkDerivation,
+         ${old.postInstall or ""}
+       '';
