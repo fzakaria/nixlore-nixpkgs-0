@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos-init: init at 0.1.0
-Date: Sun, 28 Sep 2025 11:16:42 +0000
-Message-ID: <433154.rc2385494941@nixpkgs.nixlore.dev>
-In-Reply-To: <433154.patch.904a96c6540c@nixpkgs.nixlore.dev>
-References: <433154@nixpkgs.nixlore.dev> <433154.patch.904a96c6540c@nixpkgs.nixlore.dev>
+Date: Sun, 28 Sep 2025 20:34:37 +0000
+Message-ID: <433154.rc2386324662@nixpkgs.nixlore.dev>
+In-Reply-To: <433154.rc2385494941@nixpkgs.nixlore.dev>
+References: <433154@nixpkgs.nixlore.dev> <433154.rc2385494941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433154#discussion_r2385494941
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433154#discussion_r2386324662
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  - The official Nix formatter `nixfmt` is now stable and available as `pkgs.nixfmt`, deprecating the temporary `pkgs.nixfmt-rfc-style` attribute. The classic `nixfmt` will stay available for some more time as `pkgs.nixfmt-classic`.
 > +- Added `nixos-init`, a Rust-based bashless initialization system for systemd initrd. This allows to build NixOS systems without any interpreter. Enable via `system.nixos-init.enable = true;`.
 
-This entry belongs in the NixOS release notes, not the Nixpkgs release notes!
+Done: https://github.com/NixOS/nixpkgs/pull/446997
