@@ -1,31 +1,19 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmraid: fix build with gcc15
-Date: Sun, 28 Sep 2025 10:42:25 +0000
-Message-ID: <446877.c3342860950@nixpkgs.nixlore.dev>
-In-Reply-To: <446877@nixpkgs.nixlore.dev>
-References: <446877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigen_5: init at 5.0.1
+Date: Sun, 28 Sep 2025 10:44:27 +0000
+Message-ID: <446866.c3342871280@nixpkgs.nixlore.dev>
+In-Reply-To: <446866@nixpkgs.nixlore.dev>
+References: <446866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446877#issuecomment-3342860950
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446866#issuecomment-3342871280
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Upstream is retagging.  The current hash `sha256-L1KUFZsaibC/FD6abTXrT3pvaFhbYnw+GaWsxM2gaxM=`
+I see the current 5.0 tag is 3 hours ago. However archlinux has packaged it a week ago.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446877`
-Commit: `3c8da751e65c1afe086abc6149f0cbe21263e3fd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- calamares
-- calamares-nixos
-- calamares.debug
-- dmraid
-- os-prober
+Diff: https://gitlab.com/libeigen/eigen/-/compare/5.0...3.4
+Changelog: https://gitlab.com/libeigen/eigen/-/blob/5.0/CHANGELOG.md
