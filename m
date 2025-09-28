@@ -1,28 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: taffybar
-Date: Sun, 28 Sep 2025 10:45:04 +0000
-Message-ID: <446879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zigpy-znp: run tests
+Date: Sun, 28 Sep 2025 10:45:23 +0000
+Message-ID: <446876.merged.1759056323@nixpkgs.nixlore.dev>
+In-Reply-To: <446876@nixpkgs.nixlore.dev>
+References: <446876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446879
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446876
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since Stackage LTS 24 now includes GTK 4 compatible packages, dependencies of taffybar [have started to fail to build](https://hydra.nixos.org/build/307611431).
-
-Affected packages:
-
-- [ ] gtk-strut
-- [x] gi-gtk-hs
-
-See also:
-
-- https://github.com/taffybar/taffybar/issues/606
-- https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3315264888
-
-cc @rvl
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/446879
+Merged into master as 0d99d8b996d6d74d23a46fe82eb17d532b1e817b.
