@@ -1,136 +1,139 @@
 From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/29] dropbox: move to by-name
-Date: Mon, 29 Sep 2025 16:56:19 +0000
-Message-ID: <447235.patch.8f89e01540c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/29] archive: move to by-name
+Date: Mon, 29 Sep 2025 16:56:20 +0000
+Message-ID: <447235.patch.2c20eb701598@nixpkgs.nixlore.dev>
 In-Reply-To: <447235@nixpkgs.nixlore.dev>
 References: <447235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/8f89e01540c06ba64a5ff40d6772c4fadfe945e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/2c20eb701598efc2455866167bd4b22c526fa765
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dr/dropbox/package.nix           | 45 +++++++++++++++++++
- .../xfce/thunar-plugins/dropbox/default.nix   | 45 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 45 insertions(+), 46 deletions(-)
- create mode 100644 pkgs/by-name/dr/dropbox/package.nix
- delete mode 100644 pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix
+ pkgs/by-name/ar/archive/package.nix           | 53 +++++++++++++++++++
+ .../xfce/thunar-plugins/archive/default.nix   | 53 -------------------
+ 2 files changed, 53 insertions(+), 53 deletions(-)
+ create mode 100644 pkgs/by-name/ar/archive/package.nix
+ delete mode 100644 pkgs/desktops/xfce/thunar-plugins/archive/default.nix
 
-diff --git a/pkgs/by-name/dr/dropbox/package.nix b/pkgs/by-name/dr/dropbox/package.nix
+diff --git a/pkgs/by-name/ar/archive/package.nix b/pkgs/by-name/ar/archive/package.nix
 new file mode 100644
-index 000000000000..822c9d837fd8
+index 000000000000..0a544de1728c
 --- /dev/null
-+++ b/pkgs/by-name/dr/dropbox/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/ar/archive/package.nix
+@@ -0,0 +1,53 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchFromGitHub,
++  lib,
++  fetchFromGitLab,
++  meson,
++  ninja,
 +  pkg-config,
++  glib,
 +  gtk3,
 +  thunar,
-+  cmake,
-+  ninja,
-+  xfce,
++  libxfce4util,
++  gettext,
 +  gitUpdater,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "thunar-dropbox";
-+  version = "0.3.2";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "thunar-archive-plugin";
++  version = "0.6.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "Jeinzi";
-+    repo = "thunar-dropbox";
-+    rev = version;
-+    sha256 = "sha256-uYqO87ftEtnSRn/yMSF1jVGleYXR3hVj2Jb1/kAd64Y=";
++  src = fetchFromGitLab {
++    domain = "gitlab.xfce.org";
++    owner = "thunar-plugins";
++    repo = "thunar-archive-plugin";
++    tag = "thunar-archive-plugin-${finalAttrs.version}";
++    hash = "sha256-/WLkEqzFAKpB7z8mWSgufo4Qbj6KP3Ax8MWVZxIwDs0=";
 +  };
 +
++  strictDeps = true;
++
 +  nativeBuildInputs = [
-+    pkg-config
-+    cmake
++    gettext
++    meson
 +    ninja
++    pkg-config
 +  ];
 +
 +  buildInputs = [
 +    thunar
++    glib
 +    gtk3
++    libxfce4util
 +  ];
 +
-+  passthru.updateScript = gitUpdater { };
++  passthru.updateScript = gitUpdater { rev-prefix = "thunar-archive-plugin-"; };
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/Jeinzi/thunar-dropbox";
-+    description = "Plugin that adds context-menu items for Dropbox to Thunar";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    teams = [ teams.xfce ];
++  meta = {
++    description = "Thunar plugin providing file context menus for archives";
++    homepage = "https://gitlab.xfce.org/thunar-plugins/thunar-archive-plugin";
++    license = lib.licenses.lgpl2Only;
++    teams = [ lib.teams.xfce ];
++    platforms = lib.platforms.linux;
 +  };
-+}
-diff --git a/pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix b/pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix
++})
+diff --git a/pkgs/desktops/xfce/thunar-plugins/archive/default.nix b/pkgs/desktops/xfce/thunar-plugins/archive/default.nix
 deleted file mode 100644
-index 822c9d837fd8..000000000000
---- a/pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix
+index 0a544de1728c..000000000000
+--- a/pkgs/desktops/xfce/thunar-plugins/archive/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,53 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchFromGitHub,
+-  lib,
+-  fetchFromGitLab,
+-  meson,
+-  ninja,
 -  pkg-config,
+-  glib,
 -  gtk3,
 -  thunar,
--  cmake,
--  ninja,
--  xfce,
+-  libxfce4util,
+-  gettext,
 -  gitUpdater,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "thunar-dropbox";
--  version = "0.3.2";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "thunar-archive-plugin";
+-  version = "0.6.0";
 -
--  src = fetchFromGitHub {
--    owner = "Jeinzi";
--    repo = "thunar-dropbox";
--    rev = version;
--    sha256 = "sha256-uYqO87ftEtnSRn/yMSF1jVGleYXR3hVj2Jb1/kAd64Y=";
+-  src = fetchFromGitLab {
+-    domain = "gitlab.xfce.org";
+-    owner = "thunar-plugins";
+-    repo = "thunar-archive-plugin";
+-    tag = "thunar-archive-plugin-${finalAttrs.version}";
+-    hash = "sha256-/WLkEqzFAKpB7z8mWSgufo4Qbj6KP3Ax8MWVZxIwDs0=";
 -  };
 -
+-  strictDeps = true;
+-
 -  nativeBuildInputs = [
--    pkg-config
--    cmake
+-    gettext
+-    meson
 -    ninja
+-    pkg-config
 -  ];
 -
 -  buildInputs = [
 -    thunar
+-    glib
 -    gtk3
+-    libxfce4util
 -  ];
 -
--  passthru.updateScript = gitUpdater { };
+-  passthru.updateScript = gitUpdater { rev-prefix = "thunar-archive-plugin-"; };
 -
--  meta = with lib; {
--    homepage = "https://github.com/Jeinzi/thunar-dropbox";
--    description = "Plugin that adds context-menu items for Dropbox to Thunar";
--    license = licenses.gpl3Only;
--    platforms = platforms.linux;
--    teams = [ teams.xfce ];
+-  meta = {
+-    description = "Thunar plugin providing file context menus for archives";
+-    homepage = "https://gitlab.xfce.org/thunar-plugins/thunar-archive-plugin";
+-    license = lib.licenses.lgpl2Only;
+-    teams = [ lib.teams.xfce ];
+-    platforms = lib.platforms.linux;
 -  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b158434a9d84..2f66e8403f2e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12814,7 +12814,6 @@ with pkgs;
-     imlib2 = imlib2Full;
-   };
- 
--  dropbox = callPackage ../applications/networking/dropbox { };
- 
-   dropbox-cli = callPackage ../applications/networking/dropbox/cli.nix { };
- 
+-})
