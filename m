@@ -1,71 +1,138 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hol: kananaskis-14 -> trindemossen-2
-Date: Mon, 29 Sep 2025 22:54:14 +0000
-Message-ID: <447331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hol: kananaskis-14 -> trindemossen-2
+Date: Mon, 29 Sep 2025 22:54:15 +0000
+Message-ID: <447331.patch.2acf59e113f7@nixpkgs.nixlore.dev>
+In-Reply-To: <447331@nixpkgs.nixlore.dev>
+References: <447331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447331/commits/2acf59e113f7be05a93639813ddfbcbb5f575c41
 X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated hol from `kananaskis-14` to `trindemossen-2`. Also did the following:
-
-* Removed aarch64-linux as a broken platform, as it is no longer broken
-* Added mlton dependency for building faster binaries (although it's not used in some platforms where it's broken)
-* Disabled experimental kernel by default (can cause some issues)
-* Updated download URL
-* Split `buildCommand` into `buildPhase` and `installPhase` (as well as an implicit `unpackPhase`), as is standard in other derivations
-* Removed (apparently) obsolete substitutions
-* Explicitly enabled parallel building with the configured number of build jobs
-* Added an example of how to build extra theories that are not in the default build sequence
-* Implemented workaround for read-only installation directory issue: https://github.com/HOL-Theorem-Prover/HOL/issues/1670
-* Changed the HOL directory to be `$out/src` rather than `$out/src/${holsubdir}`. The additional directory nesting appears to be superfluous and it can lead to scripts, the HOL config and/or the vim plugin breaking whenever HOL is upgraded, since the directory name would change with each version upgrade
-* Updated home page
-
-This supersedes #326420.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ho/hol/package.nix | 62 +++++++++++++++++++--------------
+ 1 file changed, 36 insertions(+), 26 deletions(-)
 
-cc @laMudri
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447331
-base-commit: fc3740fdcd01d47e56b8ebec60700a27c9db4a25
+diff --git a/pkgs/by-name/ho/hol/package.nix b/pkgs/by-name/ho/hol/package.nix
+index aa3b75810fec..f14d91f85750 100644
+--- a/pkgs/by-name/ho/hol/package.nix
++++ b/pkgs/by-name/ho/hol/package.nix
+@@ -6,17 +6,29 @@
+   graphviz,
+   fontconfig,
+   liberation_ttf,
+-  experimentalKernel ? true,
++  mlton,
++  experimentalKernel ? false,
+ }:
+ 
+ let
+   pname = "hol4";
+-  vnum = "14";
++  vnum = "2";
+ 
+-  version = "k.${vnum}";
+-  longVersion = "kananaskis-${vnum}";
++  version = "t.${vnum}";
++  longVersion = "trindemossen-${vnum}";
+   holsubdir = "hol-${longVersion}";
+   kernelFlag = if experimentalKernel then "--expk" else "--stdknl";
++  buildSys = stdenv.buildPlatform.system;
++  hostSys = stdenv.hostPlatform.system;
++  # the current version of mlton doesn't support i686-linux
++  # it also fails to build with musl
++  useMlton =
++    buildSys != "i686-linux"
++    && hostSys != "i686-linux"
++    && !stdenv.buildPlatform.isMusl
++    && !stdenv.hostPlatform.isMusl
++    && lib.elem buildSys mlton.meta.platforms
++    && lib.elem hostSys mlton.meta.platforms;
+ 
+   polymlEnableShared =
+     with pkgs;
+@@ -29,8 +41,8 @@ stdenv.mkDerivation {
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/hol/hol/${longVersion}/${holsubdir}.tar.gz";
+-    sha256 = "6Mc/qsEjzxGqzt6yP6x/1Tmqpwc1UDGlwV1Gl+4pMsY=";
++    url = "https://github.com/HOL-Theorem-Prover/HOL/releases/download/${longVersion}/${holsubdir}.tar.gz";
++    hash = "sha256-Ciy6IaB7LqwKlZOnEw1H1IcVoSL/bfbQxoWPcZD3H3w=";
+   };
+ 
+   buildInputs = [
+@@ -38,10 +50,12 @@ stdenv.mkDerivation {
+     graphviz
+     fontconfig
+     liberation_ttf
+-  ];
++  ]
++  ++ lib.optional useMlton mlton;
+ 
+-  buildCommand = ''
++  enableParallelBuilding = true;
+ 
++  buildPhase = ''
+     mkdir chroot-fontconfig
+     cat ${fontconfig.out}/etc/fonts/fonts.conf > chroot-fontconfig/fonts.conf
+     sed -e 's@</fontconfig>@@' -i chroot-fontconfig/fonts.conf
+@@ -51,33 +65,29 @@ stdenv.mkDerivation {
+     export FONTCONFIG_FILE=$(pwd)/chroot-fontconfig/fonts.conf
+ 
+     mkdir -p "$out/src"
+-    cd  "$out/src"
+ 
+-    tar -xzf "$src"
+-    cd ${holsubdir}
+-
+-    substituteInPlace tools/Holmake/Holmake_types.sml \
+-      --replace "\"/bin/" "\"" \
++    cp -a . "$out/src"
++    cd "$out/src"
+ 
++    poly < tools/smart-configure.sml
+ 
+-    for f in tools/buildutils.sml help/src-sml/DOT;
+-    do
+-      substituteInPlace $f --replace "\"/usr/bin/dot\"" "\"${graphviz}/bin/dot\""
+-    done
++    jobs=''${enableParallelBuilding:+$NIX_BUILD_CORES}
+ 
+-    #sed -i -e "/compute/,999 d" tools/build-sequence # for testing
++    # Extra theories we want to build
++    echo 'examples/formal-languages/context-free' >> tools/sequences/final-examples
+ 
+-    poly < tools/smart-configure.sml
+-
+-    bin/build ${kernelFlag}
++    # We run `bin/build` twice to force HOL to generate `.hol/make-deps/*Theory.{sml,sig}.d` files
++    # See https://github.com/HOL-Theorem-Prover/HOL/issues/1670 for more info
++    bin/build ${kernelFlag} -j ''${jobs:-1}
++    bin/build ${kernelFlag} -j ''${jobs:-1}
++  '';
+ 
++  installPhase = ''
+     mkdir -p "$out/bin"
+-    ln -st $out/bin  $out/src/${holsubdir}/bin/*
+-    # ln -s $out/src/hol4.${version}/bin $out/bin
++    ln -st "$out/bin" "$out"/src/bin/*
+   '';
+ 
+   meta = with lib; {
+-    broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+     description = "Interactive theorem prover based on Higher-Order Logic";
+     longDescription = ''
+       HOL4 is the latest version of the HOL interactive proof
+@@ -91,7 +101,7 @@ stdenv.mkDerivation {
+       implementing combinations of deduction, execution and property
+       checking.
+     '';
+-    homepage = "http://hol.sourceforge.net/";
++    homepage = "https://hol-theorem-prover.org/";
+     license = licenses.bsd3;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ mudri ];
