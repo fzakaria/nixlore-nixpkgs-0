@@ -1,31 +1,49 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "mayersj1" <mayersj1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Mon, 29 Sep 2025 13:39:13 +0000
-Message-ID: <446307.rc2388023467@nixpkgs.nixlore.dev>
-In-Reply-To: <446307.rc2386273096@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev> <446307.rc2386273096@nixpkgs.nixlore.dev>
+Subject: Re: METEOR-GIT: panic - runtime error when executing 'meteor'
+Date: Mon, 29 Sep 2025 14:30:05 +0000
+Message-ID: <446362.c3347318727@nixpkgs.nixlore.dev>
+In-Reply-To: <446362@nixpkgs.nixlore.dev>
+References: <446362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2388023467
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446362#issuecomment-3347318727
+X-GitHub-Login: mayersj1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -843,119 +817,144 @@ in
-> [...]
-> +                type = "L+";
-> +                argument = lib.strings.normalizePath "${configFile}";
->                };
-> -            }) localNotificationsMap
-> -          );
-> +            };
-> +          }
-> +        ;
+After some troubleshooting, it appears that something is wrong with the handling of the config file. I have a config.json under ~/.config/meteor/config.json.  If I remove that config file, meteor loads just fine. 
 
-> (...) does not allow changing any existing entry.
+Investigating my config.json:
 
-May I ask what you mean with that? You can remove the entry from the `rules` list or change the type and so on, so I'd say that you can change existing entries? https://tornaxo7.de/emojis/thonk.png
+ ```
+bat -p config.json
+{
+    "showIntro": false,
+    "boards": [
+        { "name": "NONE" },
+        { "name": "RCARCH" },
+        { "name": "RCICD" },
+        { "name": "OHPAC" },
+        { "name": "OHAIPARENT" }
+    ]
+}
+```
+This config.json worked before the latest update.  Now, I've found that if I add one more configuration item outside of the 'boards' array, meteor will now run successfully:
 
-Nevertheless, I'll see how to clean that up.
+```
+ bat -p config.json
+{
+    "showIntro": false,
+    "boards": [
+        { "name": "NONE" },
+        { "name": "RCARCH" },
+        { "name": "RCICD" },
+        { "name": "OHPAC" },
+        { "name": "OHAIPARENT" }
+    ],
+    "readContributorsFromGit": false
+}
+
+```
+I would say this is an upstream issue.
