@@ -1,45 +1,63 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] nixos/systemd-boot-builder: clarify stale initrd secrets warning
-Date: Mon, 29 Sep 2025 13:15:29 +0000
-Message-ID: <447173.patch.30552ab00b03@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] nixos/systemd-boot-builder: use `with` for the secrets temp file
+Date: Mon, 29 Sep 2025 13:15:30 +0000
+Message-ID: <447173.patch.dff3315facda@nixpkgs.nixlore.dev>
 In-Reply-To: <447173@nixpkgs.nixlore.dev>
 References: <447173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447173/commits/30552ab00b033225943fe34ff8b22050b9110a41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447173/commits/dff3315facda625a85013c1debc483959fd24ecc
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tell the user what actually happens (the old secrets stay in place) and
-how to get rid of the warning, instead of just saying it is "normal".
-
-Suggested-by: Will Fancher <elvishjerricco@gmail.com>
+This guarantees the descriptor is closed even when copyfileobj raises,
+matching the other writer implementations. The append-initrd-secrets
+script reopens the file by path, so flush() is enough before invoking
+it and the explicit close() is no longer needed.
 ---
- .../boot/loader/systemd-boot/systemd-boot-builder.py | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../systemd-boot/systemd-boot-builder.py      | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
 diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 3ca697bfe2ea..1f2210133532 100644
+index 1f2210133532..61791019338d 100644
 --- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
 +++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -634,13 +634,11 @@ def write_boot_files(boot_files: BootFileList) -> None:
-             assert isinstance(boot_file.writer, InitrdWithSecretsWriter)
-             CopyWriter(source=boot_file.writer.source).write_boot_file(boot_path)
-             print(
--                "warning: failed to create initrd secrets for generation "
--                f"{boot_file.system_identifier.generation}, an older generation",
--                file=sys.stderr,
--            )
--            print(
--                "note: this is normal after having removed "
--                "or renamed a file in `boot.initrd.secrets`",
-+                "warning: failed to update initrd secrets for an older "
-+                f"generation ({boot_file.system_identifier.generation}). The "
-+                "previous secrets in this initrd will continue to be used. "
-+                "To silence this warning, restore the secret files to their "
-+                "original locations or delete this generation.",
-                 file=sys.stderr,
-             )
+@@ -91,24 +91,23 @@ class InitrdWithSecretsWriter:
+     def write_boot_file(self, path: Path) -> None:
+         # Secrets can change between rebuilds, so always rebuild from the
+         # pristine initrd into a temp file and rename into place.
+-        tmp = tempfile.NamedTemporaryFile(
++        with tempfile.NamedTemporaryFile(
+             mode="wb",
+             dir=path.parent,
+             delete=False,
+             prefix=path.name,
+             suffix=".tmp",
+-        )
+-        try:
+-            with open(self.source, mode="rb") as source_file:
+-                shutil.copyfileobj(source_file, tmp)
+-            tmp.close()
+-            run([self.initrd_secrets, tmp.name])
+-            with open(tmp.name, "rb") as f:
+-                os.fsync(f.fileno())
+-        except BaseException:
+-            os.unlink(tmp.name)
+-            raise
+-        os.rename(tmp.name, path)
++        ) as tmp:
++            try:
++                with open(self.source, mode="rb") as source_file:
++                    shutil.copyfileobj(source_file, tmp)
++                tmp.flush()
++                run([self.initrd_secrets, tmp.name])
++                os.fsync(tmp.fileno())
++            except BaseException:
++                os.unlink(tmp.name)
++                raise
++            os.rename(tmp.name, path)
  
+ 
+ @dataclass
