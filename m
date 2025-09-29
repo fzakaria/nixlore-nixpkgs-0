@@ -1,19 +1,36 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-systemd: 0.1.1 -> 1.1.0
-Date: Mon, 29 Sep 2025 07:09:35 +0000
-Message-ID: <447091.r3278227128@nixpkgs.nixlore.dev>
-In-Reply-To: <447091@nixpkgs.nixlore.dev>
-References: <447091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnucash: 5.12 -> 5.13
+Date: Mon, 29 Sep 2025 07:10:58 +0000
+Message-ID: <447086.c3345361730@nixpkgs.nixlore.dev>
+In-Reply-To: <447086@nixpkgs.nixlore.dev>
+References: <447086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447091#pullrequestreview-3278227128
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447086#issuecomment-3345361730
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Command: `nixpkgs-review pr 447086`
+Commit: `15ae8ba51dbaeafed09a6d7e29c402a999dc9da9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gnucash (python313Packages.gnucash)
+- python312Packages.gnucash
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gnucash (python313Packages.gnucash)
+- python312Packages.gnucash
