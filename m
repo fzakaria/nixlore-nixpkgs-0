@@ -1,45 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: 0.19.1 -> 0.20.0
-Date: Mon, 29 Sep 2025 13:13:50 +0000
-Message-ID: <447008.c3346876089@nixpkgs.nixlore.dev>
-In-Reply-To: <447008@nixpkgs.nixlore.dev>
-References: <447008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-matter-server: bundle dashboard
+Date: Mon, 29 Sep 2025 13:13:59 +0000
+Message-ID: <446981.rc2387914751@nixpkgs.nixlore.dev>
+In-Reply-To: <446981.patch.b538e81bb4a1@nixpkgs.nixlore.dev>
+References: <446981@nixpkgs.nixlore.dev> <446981.patch.b538e81bb4a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447008#issuecomment-3346876089
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446981#discussion_r2387914751
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
+> @@ -52,83 +62,132 @@ let
+> [...]
+> +  # Maintainer note: building the dashboard requires a python environment with a
+> +  # built version of python-matter-server. To support bundling the dashboard
+> +  # with the python-matter-server, the build is parameterized to build without
+> +  # a dependency on the dashboard, breaking a cyclical dependency. First,
+> +  # python-matter-server is built without the dashboard, then the dashboard is
+> +  # built, then python-matter-server is built again with the dashboard.
+> +  matterServerLib = (
+> +    withDashboard:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 447008`
-Commit: [`b30033c7593f74ece432d452224d231d05fb36ae`](https://github.com/NixOS/nixpkgs/commit/b30033c7593f74ece432d452224d231d05fb36ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b30033c7593f74ece432d452224d231d05fb36ae..pull/447008/head))
-Merge: [`a628206ee00dc4e71290c784aa292070284afab7`](https://github.com/NixOS/nixpkgs/commit/a628206ee00dc4e71290c784aa292070284afab7)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18098027319
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bolt-launcher
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bolt-launcher
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+This could be an argument of the expression instead so we can use `python-matter-server.override`.
