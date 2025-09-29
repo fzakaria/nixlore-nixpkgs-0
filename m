@@ -1,27 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynacl: 1.5.0 -> 1.6.0; adopt
-Date: Mon, 29 Sep 2025 00:17:01 +0000
-Message-ID: <446510.rc2386444209@nixpkgs.nixlore.dev>
-In-Reply-To: <446510.rc2386291455@nixpkgs.nixlore.dev>
-References: <446510@nixpkgs.nixlore.dev> <446510.rc2386291455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] scotch: sort build inputs; make ptscotch optional
+Date: Mon, 29 Sep 2025 03:06:22 +0000
+Message-ID: <446322.rc2386577222@nixpkgs.nixlore.dev>
+In-Reply-To: <446322.rc2386270887@nixpkgs.nixlore.dev>
+References: <446322@nixpkgs.nixlore.dev> <446322.rc2386270887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446510#discussion_r2386444209
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446322#discussion_r2386577222
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynacl/default.nix b/pkgs/development/python-modules/pynacl/default.nix
-> @@ -1,62 +1,65 @@
+> diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+> @@ -1,15 +1,17 @@
 > [...]
-> +  # and is indeed needed in both when cross-compiling
-> +  dependencies = [ cffi ];
-> +
->    nativeBuildInputs = [ sphinxHook ];
->  
->    buildInputs = [ libsodium ];
->  
-> -  propagatedNativeBuildInputs = [ cffi ];
+> +  gfortran,
+> +  bison,
+> +  flex,
+> +  bzip2,
+>    xz,
+> +  zlib,
+> +  mpi,
+> +  withPtScotch ? false,
 
-I'll put it back, then.
+mumps/petsc explicitly declare the scotch variant it want to use (mumps have to override scotch explicitly in case mumps-mpi need the ptscoth variant), So they dont care what the default value for withPtScotch is. 
+
+I would not guarantee override options' stablility as scotch is mainly used as a library by mumps/petsc, in such case, i prefer to keep the interface/default as simple as possilbe.
