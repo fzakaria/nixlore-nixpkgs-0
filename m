@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kafkactl: 5.12.1 -> 5.13.0
-Date: Mon, 29 Sep 2025 20:36:50 +0000
-Message-ID: <447019.merged.1759178210@nixpkgs.nixlore.dev>
-In-Reply-To: <447019@nixpkgs.nixlore.dev>
-References: <447019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yatto: init at 0.18.1
+Date: Mon, 29 Sep 2025 20:37:28 +0000
+Message-ID: <447026.r3281704944@nixpkgs.nixlore.dev>
+In-Reply-To: <447026@nixpkgs.nixlore.dev>
+References: <447026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447019
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447026#pullrequestreview-3281704944
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0ee9c6b2fe83e25384ee1e7850f4b9fc4389849.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
