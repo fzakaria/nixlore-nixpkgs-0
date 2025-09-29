@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assimp: fix build with gcc15
-Date: Mon, 29 Sep 2025 03:40:49 +0000
-Message-ID: <446108.merged.1759117249@nixpkgs.nixlore.dev>
-In-Reply-To: <446108@nixpkgs.nixlore.dev>
-References: <446108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-olm: 1.1.1 -> 1.1.2
+Date: Mon, 29 Sep 2025 05:01:28 +0000
+Message-ID: <446442.merged.1759122088@nixpkgs.nixlore.dev>
+In-Reply-To: <446442@nixpkgs.nixlore.dev>
+References: <446442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446108
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446442
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c21f9ff45e7730f8ae051d6ea08f6fc983c355d7.
+Merged into master as b59ac5a905441b79935bbb8b3f6e2f6c3632328b.
