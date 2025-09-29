@@ -1,53 +1,32 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "Jack Rosenberg" <github@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add jackr and sigmasquadron to maintaners
-Date: Mon, 29 Sep 2025 10:35:49 +0000
-Message-ID: <447135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/traefik: add jackr and sigmasquadron to maintainers Co-authored-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+Date: Mon, 29 Sep 2025 10:35:50 +0000
+Message-ID: <447135.patch.176bd69c9249@nixpkgs.nixlore.dev>
+In-Reply-To: <447135@nixpkgs.nixlore.dev>
+References: <447135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447135/commits/176bd69c9249019e47d6d279ac49ddf55a193038
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-servers/traefik.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447135
-base-commit: 80a69276826e448b8c8b9e0f27f93cf1f353249c
+diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+index 0efe7da03a2c..27ad89975353 100644
+--- a/nixos/modules/services/web-servers/traefik.nix
++++ b/nixos/modules/services/web-servers/traefik.nix
+@@ -194,4 +194,9 @@ in
+ 
+     users.groups.traefik = { };
+   };
++
++  meta.maintainers = with lib.maintainers; [
++    jackr
++    sigmasquadron
++  ];
+ }
