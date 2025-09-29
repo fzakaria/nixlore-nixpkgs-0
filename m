@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: 0.103.0 -> 0.103.1
-Date: Mon, 29 Sep 2025 17:56:20 +0000
-Message-ID: <444620.merged.1759168580@nixpkgs.nixlore.dev>
-In-Reply-To: <444620@nixpkgs.nixlore.dev>
-References: <444620@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ironbar:_0.16.1_=E2=86=92_0.17.0?=
+Date: Mon, 29 Sep 2025 18:33:40 +0000
+Message-ID: <444768.c3348493162@nixpkgs.nixlore.dev>
+In-Reply-To: <444768@nixpkgs.nixlore.dev>
+References: <444768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444620
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444768#issuecomment-3348493162
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adbb27e1356b93a06003f8e1598bc98294030cbe.
+Hmm I think v0.17.0 is failing to build on hydra:
+
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.ironbar.x86_64-linux/all
+
+https://hydra.nixos.org/build/308226022/nixlog/1
