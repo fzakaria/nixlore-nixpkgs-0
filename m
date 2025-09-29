@@ -1,22 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocmPackages.hiprt: tidy, disable kernel encryption support
-Date: Mon, 29 Sep 2025 15:09:43 +0000
-Message-ID: <443608.rc2388337309@nixpkgs.nixlore.dev>
-In-Reply-To: <443608.rc2387804555@nixpkgs.nixlore.dev>
-References: <443608@nixpkgs.nixlore.dev> <443608.rc2387804555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {openonload,tcpdirect}: init at 9.0
+Date: Mon, 29 Sep 2025 15:49:37 +0000
+Message-ID: <443738.c3347782167@nixpkgs.nixlore.dev>
+In-Reply-To: <443738@nixpkgs.nixlore.dev>
+References: <443738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443608#discussion_r2388337309
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443738#issuecomment-3347782167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/hiprt/default.nix b/pkgs/development/rocm-modules/6/hiprt/default.nix
-> @@ -20,13 +19,11 @@ stdenv.mkDerivation (finalAttrs: {
->    };
->  
->    postPatch = ''
-> -    g++ contrib/easy-encryption/cl.cpp -o contrib/easy-encryption/bin/linux/ee64 #replacing prebuilt binary
-
-Tossed the entire easy-encrypt dir
+Ups, sorry 😅😅😅
