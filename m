@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dosage-tracker: 1.9.10 -> 1.9.11
-Date: Mon, 29 Sep 2025 10:18:42 +0000
-Message-ID: <447133.patch.b31a38f35373@nixpkgs.nixlore.dev>
-In-Reply-To: <447133@nixpkgs.nixlore.dev>
-References: <447133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] jdk24: 24.0.1+9 -> 24.0.2+12
+Date: Mon, 29 Sep 2025 10:22:32 +0000
+Message-ID: <447132.merged.1759141352@nixpkgs.nixlore.dev>
+In-Reply-To: <447132@nixpkgs.nixlore.dev>
+References: <447132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447133/commits/b31a38f35373dcc1baf3154535d882e9f5b48ea7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447132
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dosage-tracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/do/dosage-tracker/package.nix b/pkgs/by-name/do/dosage-tracker/package.nix
-index 192d9017452c..705be1ce8bb4 100644
---- a/pkgs/by-name/do/dosage-tracker/package.nix
-+++ b/pkgs/by-name/do/dosage-tracker/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dosage";
--  version = "1.9.10";
-+  version = "1.9.11";
- 
-   src = fetchFromGitHub {
-     owner = "diegopvlk";
-     repo = "Dosage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aLZ1Jl2h5KmZQ8zNyNqivAkf4Gjqh2eQfoKLabdXhBI=";
-+    hash = "sha256-TS9niQd3jlALQrFu6H2SucZwwQp0k2BRHqZCYfbz+CI=";
-   };
- 
-   # https://github.com/NixOS/nixpkgs/issues/318830
+Merged into release-25.05 as 7c2c571b6e17f5d0a31cbe0a799ca683d0d61b2c.
