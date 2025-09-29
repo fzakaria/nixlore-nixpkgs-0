@@ -1,40 +1,31 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixosTests.powerdns: pkgs.powerdns -> pkgs.pdns
-Date: Mon, 29 Sep 2025 23:24:29 +0000
-Message-ID: <447341.patch.c9123aa04857@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/doc/rl-2605: add release note for pdns update to v5.0.x series
+Date: Mon, 29 Sep 2025 23:24:30 +0000
+Message-ID: <447341.patch.6d03fc7c3bbb@nixpkgs.nixlore.dev>
 In-Reply-To: <447341@nixpkgs.nixlore.dev>
 References: <447341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447341/commits/c9123aa0485784387e53c9e9cec187d6ff50185a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447341/commits/6d03fc7c3bbb526ae86d875b7da142c3abe8f257
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/powerdns.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2605.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/powerdns.nix b/nixos/tests/powerdns.nix
-index f3eea53c3367..8357007facc7 100644
---- a/nixos/tests/powerdns.nix
-+++ b/nixos/tests/powerdns.nix
-@@ -30,7 +30,7 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 432f2037c4bf..1530959a82f8 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -71,6 +71,8 @@ of pulling the upstream container image from Docker Hub. If you want the old beh
  
-       environment.systemPackages = with pkgs; [
-         dnsutils
--        powerdns
-+        pdns
-         mariadb
-       ];
-     };
-@@ -43,7 +43,7 @@
-     with subtest("Loading the MySQL schema works"):
-         server.succeed(
-             "sudo -u pdns mysql -u pdns -D powerdns <"
--            "${pkgs.powerdns}/share/doc/pdns/schema.mysql.sql"
-+            "${pkgs.pdns}/share/doc/pdns/schema.mysql.sql"
-         )
+   No functionality should have been impacted by these changes (including controlling via `wpa_cli`, integration with NetworkManager or connman), but if you find any problems, please open an issue on GitHub.
  
-     with subtest("PowerDNS server starts"):
++- `pdns` has been updated to version [v5.0.x](https://doc.powerdns.com/authoritative/changelog/5.0.html), which introduces breaking changes. Check out the [Upgrade Notes](https://doc.powerdns.com/authoritative/upgrading.html#to-5-0-0) for details.
++
+ - `services.angrr` now uses TOML for configuration. Define policies with `services.angrr.settings` (generate TOML file) or point to a file using `services.angrr.configFile`. The legacy options `services.angrr.period`, `services.angrr.ownedOnly`, and `services.angrr.removeRoot` have been removed. See `man 5 angrr` and the description of `services.angrr.settings` options for examples and details.
+ 
+ - `services.pingvin-share` has been removed as the `pingvin-share.backend` package was broken and the project was archived upstream.
