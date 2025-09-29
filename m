@@ -1,139 +1,57 @@
-From: "Lucy" <git@lucy.giving>
+From: "fmoda3" <fmoda3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/29] archive: move to by-name
-Date: Mon, 29 Sep 2025 16:56:20 +0000
-Message-ID: <447235.patch.2c20eb701598@nixpkgs.nixlore.dev>
-In-Reply-To: <447235@nixpkgs.nixlore.dev>
-References: <447235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] homebridge-config-ui-x: 5.6.0 -> 5.8.0
+Date: Mon, 29 Sep 2025 16:56:29 +0000
+Message-ID: <447236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/2c20eb701598efc2455866167bd4b22c526fa765
-X-GitHub-Login: lesbiannix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447236
+X-GitHub-Login: fmoda3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/archive/package.nix           | 53 +++++++++++++++++++
- .../xfce/thunar-plugins/archive/default.nix   | 53 -------------------
- 2 files changed, 53 insertions(+), 53 deletions(-)
- create mode 100644 pkgs/by-name/ar/archive/package.nix
- delete mode 100644 pkgs/desktops/xfce/thunar-plugins/archive/default.nix
+Updating homebridge-config-ui-x from 5.6.0 to 5.8.0.
 
-diff --git a/pkgs/by-name/ar/archive/package.nix b/pkgs/by-name/ar/archive/package.nix
-new file mode 100644
-index 000000000000..0a544de1728c
---- /dev/null
-+++ b/pkgs/by-name/ar/archive/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitLab,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  glib,
-+  gtk3,
-+  thunar,
-+  libxfce4util,
-+  gettext,
-+  gitUpdater,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "thunar-archive-plugin";
-+  version = "0.6.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.xfce.org";
-+    owner = "thunar-plugins";
-+    repo = "thunar-archive-plugin";
-+    tag = "thunar-archive-plugin-${finalAttrs.version}";
-+    hash = "sha256-/WLkEqzFAKpB7z8mWSgufo4Qbj6KP3Ax8MWVZxIwDs0=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    gettext
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    thunar
-+    glib
-+    gtk3
-+    libxfce4util
-+  ];
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "thunar-archive-plugin-"; };
-+
-+  meta = {
-+    description = "Thunar plugin providing file context menus for archives";
-+    homepage = "https://gitlab.xfce.org/thunar-plugins/thunar-archive-plugin";
-+    license = lib.licenses.lgpl2Only;
-+    teams = [ lib.teams.xfce ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/desktops/xfce/thunar-plugins/archive/default.nix b/pkgs/desktops/xfce/thunar-plugins/archive/default.nix
-deleted file mode 100644
-index 0a544de1728c..000000000000
---- a/pkgs/desktops/xfce/thunar-plugins/archive/default.nix
-+++ /dev/null
-@@ -1,53 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchFromGitLab,
--  meson,
--  ninja,
--  pkg-config,
--  glib,
--  gtk3,
--  thunar,
--  libxfce4util,
--  gettext,
--  gitUpdater,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "thunar-archive-plugin";
--  version = "0.6.0";
--
--  src = fetchFromGitLab {
--    domain = "gitlab.xfce.org";
--    owner = "thunar-plugins";
--    repo = "thunar-archive-plugin";
--    tag = "thunar-archive-plugin-${finalAttrs.version}";
--    hash = "sha256-/WLkEqzFAKpB7z8mWSgufo4Qbj6KP3Ax8MWVZxIwDs0=";
--  };
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    gettext
--    meson
--    ninja
--    pkg-config
--  ];
--
--  buildInputs = [
--    thunar
--    glib
--    gtk3
--    libxfce4util
--  ];
--
--  passthru.updateScript = gitUpdater { rev-prefix = "thunar-archive-plugin-"; };
--
--  meta = {
--    description = "Thunar plugin providing file context menus for archives";
--    homepage = "https://gitlab.xfce.org/thunar-plugins/thunar-archive-plugin";
--    license = lib.licenses.lgpl2Only;
--    teams = [ lib.teams.xfce ];
--    platforms = lib.platforms.linux;
--  };
--})
+Changelog can be found here: [homebridge/homebridge-config-ui-x/releases](https://github.com/homebridge/homebridge-config-ui-x/releases)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447236
+base-commit: 37dcee3f6fa5e94fdfee60f02b4f2e0c63291996
