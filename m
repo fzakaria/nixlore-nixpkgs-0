@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] all-the-package-names: 2.0.2208 -> 2.0.2219
-Date: Mon, 29 Sep 2025 14:44:57 +0000
-Message-ID: <447196.patch.60e6a314a85c@nixpkgs.nixlore.dev>
-In-Reply-To: <447196@nixpkgs.nixlore.dev>
-References: <447196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagiosPlugins.check_ssl_cert: fix /bin/cat
+Date: Mon, 29 Sep 2025 14:47:30 +0000
+Message-ID: <447169.rc2388265783@nixpkgs.nixlore.dev>
+In-Reply-To: <447169.rc2387877879@nixpkgs.nixlore.dev>
+References: <447169@nixpkgs.nixlore.dev> <447169.rc2387877879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447196/commits/60e6a314a85c44f08ecfeaa9c56b240b23d45e8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447169#discussion_r2388265783
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/all-the-package-names/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
+> @@ -34,6 +34,12 @@ stdenv.mkDerivation rec {
+>      "MANDIR=$(out)/share/man"
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace check_ssl_cert --replace-fail \
+> +      /bin/cat \
+> +      ${coreutils}/bin/cat
 
-diff --git a/pkgs/by-name/al/all-the-package-names/package.nix b/pkgs/by-name/al/all-the-package-names/package.nix
-index bc1b7f2ae931..091d49006ada 100644
---- a/pkgs/by-name/al/all-the-package-names/package.nix
-+++ b/pkgs/by-name/al/all-the-package-names/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "all-the-package-names";
--  version = "2.0.2208";
-+  version = "2.0.2219";
- 
-   src = fetchFromGitHub {
-     owner = "nice-registry";
-     repo = "all-the-package-names";
-     tag = "v${version}";
--    hash = "sha256-uDUPQkYptxQ1fQBfrp92dpJLnjPvq4CjAWtV76o02+E=";
-+    hash = "sha256-Bf7ea9UX8zNZJyeYjjmmbEM40a/PnQlZG0PppMLDwds=";
-   };
- 
--  npmDepsHash = "sha256-BAUXCfIkx1uSvazihjb8nKt540cfToYYuL3TiHIlUZ0=";
-+  npmDepsHash = "sha256-+PWL1tDKhsmX1+u55sJYecALwM5Z9cv6h8eAsfwcIyY=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+yeah, just `cat`
