@@ -1,54 +1,52 @@
 From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/24] swiftPackages.swift{,-corelibs-libdispatch}: fix build with modern clang
-Date: Mon, 29 Sep 2025 20:19:55 +0000
-Message-ID: <447292.patch.f3ea8478299b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/24] swiftPackages.swift-corelibs-foundation: drop upstreamed patches
+Date: Mon, 29 Sep 2025 20:19:56 +0000
+Message-ID: <447292.patch.873ea654aceb@nixpkgs.nixlore.dev>
 In-Reply-To: <447292@nixpkgs.nixlore.dev>
 References: <447292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447292/commits/f3ea8478299b7aa02a546efb46bad05d4a1fd44b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447292/commits/873ea654aceb72217198dafcfa828047e5dfe7c7
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We apply this patch to the copy of libdispatch that's copied into Swift
-and to the standalone build.
+Technically the first of these wasn't upstreamed and was instead
+superceded by
+https://github.com/swiftlang/swift-corelibs-foundation/commit/8d1a6794206637fee67f4a955853b0d1771746e2
+but that's close enough.
 ---
- pkgs/development/compilers/swift/compiler/default.nix    | 7 +++++++
- pkgs/development/compilers/swift/libdispatch/default.nix | 4 ++++
- 2 files changed, 11 insertions(+)
+ .../compilers/swift/foundation/default.nix    | 19 -------------------
+ 1 file changed, 19 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index e7b1f84d9941..49aa743d098f 100644
---- a/pkgs/development/compilers/swift/compiler/default.nix
-+++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -425,6 +425,13 @@ stdenv.mkDerivation {
-            hash = "sha256-wPZQ4wtEWk8HaKMfzjamlU6p/IW5EFiTssY63rGM+ZA=";
-          }
-        }
-+       patch -p1 -d swift-corelibs-libdispatch -i ${
-+         # Fix the build with modern Clang.
-+         fetchpatch {
-+           url = "https://github.com/swiftlang/swift-corelibs-libdispatch/commit/38872e2d44d66d2fb94186988509defc734888a5.patch";
-+           hash = "sha256-GABwDeTjciV36Sa0FS10mCfFCqRoBBstgW/OiKdPahA=";
-+         }
-+       }
-      ''}
-   '';
+diff --git a/pkgs/development/compilers/swift/foundation/default.nix b/pkgs/development/compilers/swift/foundation/default.nix
+index e2ada783ea0c..60d781ed7746 100644
+--- a/pkgs/development/compilers/swift/foundation/default.nix
++++ b/pkgs/development/compilers/swift/foundation/default.nix
+@@ -21,25 +21,6 @@ stdenv.mkDerivation {
+   inherit (sources) version;
+   src = sources.swift-corelibs-foundation;
  
-diff --git a/pkgs/development/compilers/swift/libdispatch/default.nix b/pkgs/development/compilers/swift/libdispatch/default.nix
-index 4b30a1d80673..0779b96e923e 100644
---- a/pkgs/development/compilers/swift/libdispatch/default.nix
-+++ b/pkgs/development/compilers/swift/libdispatch/default.nix
-@@ -38,6 +38,10 @@ stdenv.mkDerivation {
-       url = "https://github.com/swiftlang/swift-corelibs-libdispatch/commit/30bb8019ba79cdae0eb1dc0c967c17996dd5cc0a.patch";
-       hash = "sha256-wPZQ4wtEWk8HaKMfzjamlU6p/IW5EFiTssY63rGM+ZA=";
-     })
-+    (fetchpatch {
-+      url = "https://github.com/swiftlang/swift-corelibs-libdispatch/commit/38872e2d44d66d2fb94186988509defc734888a5.patch";
-+      hash = "sha256-GABwDeTjciV36Sa0FS10mCfFCqRoBBstgW/OiKdPahA=";
-+    })
- 
-     ./disable-swift-overlay.patch
-   ];
+-  patches = [
+-    # from https://github.com/apple/swift-corelibs-foundation/pull/4811
+-    # fix build with glibc >=2.38
+-    (fetchpatch {
+-      url = "https://github.com/apple/swift-corelibs-foundation/commit/47260803a108c6e0d639adcebeed3ac6a76e8bcd.patch";
+-      hash = "sha256-1JUSQW86IHKkBZqxvpk0P8zcSKntzOTNlMoGBfgeT4c=";
+-    })
+-
+-    # Fix the build with modern Clang.
+-    (fetchpatch {
+-      url = "https://github.com/swiftlang/swift-corelibs-foundation/commit/76058114e5f5b47e02dd4441a6389858bb599bd6.patch";
+-      hash = "sha256-N/hdTGCWMz092xh3AI28v3b+zjQHRmsb1F/2Q2u/jik=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/swiftlang/swift-corelibs-foundation/commit/5f3e896e522ff364780e6330df867e20e26269b4.patch";
+-      hash = "sha256-AaBWSysNpZ7NV10RGD4TehZqE0k8Sn+TlhlGw1PiRdI=";
+-    })
+-  ];
+-
+   outputs = [
+     "out"
+     "dev"
