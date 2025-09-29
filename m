@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-git: add --no-add-path argument
-Date: Mon, 29 Sep 2025 12:35:18 +0000
-Message-ID: <442337.merged.1759149318@nixpkgs.nixlore.dev>
-In-Reply-To: <442337@nixpkgs.nixlore.dev>
-References: <442337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libirecovery: 1.2.1 -> 1.3.0
+Date: Mon, 29 Sep 2025 18:15:37 +0000
+Message-ID: <442361.c3348362672@nixpkgs.nixlore.dev>
+In-Reply-To: <442361@nixpkgs.nixlore.dev>
+References: <442361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442337
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442361#issuecomment-3348362672
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 285ba51661a27645a252e48e7306686b8260ba94.
+Depends on #435575
