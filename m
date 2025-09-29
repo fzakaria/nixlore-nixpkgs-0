@@ -1,20 +1,15 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uncompyle6: 3.9.2 -> 3.9.3
-Date: Mon, 29 Sep 2025 17:28:29 +0000
-Message-ID: <447237.c3348169456@nixpkgs.nixlore.dev>
-In-Reply-To: <447237@nixpkgs.nixlore.dev>
-References: <447237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia-ui: fix desktop icon not showing
+Date: Mon, 29 Sep 2025 17:29:23 +0000
+Message-ID: <447225.c3348172231@nixpkgs.nixlore.dev>
+In-Reply-To: <447225@nixpkgs.nixlore.dev>
+References: <447225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447237#issuecomment-3348169456
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447225#issuecomment-3348172231
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was thinking the same thing, but:
-```Makefile
-check-3.9 check-3.10 check-3.11 check-3.12 check-3.13: check-bytecode
-	@echo "Note that we do not support decompiling this version's bytecode - no 3.9 tests run"
-```
-in https://github.com/rocky/python-uncompyle6/blob/3.9.3/test/Makefile
+It seems like it inherits the behavior from QT, which will see `kopia` as a more generic version of `kopia-ui` (it splits by dashes): https://specifications.freedesktop.org/icon-naming-spec/latest/#guidelines
