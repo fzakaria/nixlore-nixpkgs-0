@@ -1,41 +1,20 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: 0.12.1 -> 0.13.5
-Date: Mon, 29 Sep 2025 14:26:19 +0000
-Message-ID: <447191.patch.5225cc52e10a@nixpkgs.nixlore.dev>
-In-Reply-To: <447191@nixpkgs.nixlore.dev>
-References: <447191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] redis: set upper limit for parallelism in test-suite
+Date: Mon, 29 Sep 2025 14:27:38 +0000
+Message-ID: <447192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447191/commits/5225cc52e10adeca7d7547c6e93e7f7c9bc99b13
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447192
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sst/opencode/releases/tag/v0.13.2
-https://github.com/sst/opencode/releases/tag/v0.13.3
-https://github.com/sst/opencode/releases/tag/v0.13.4
-https://github.com/sst/opencode/releases/tag/v0.13.5
----
- pkgs/by-name/op/opencode/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #439197.
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 4a46904cf50a..fcab7e363bf6 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -22,12 +22,12 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "0.12.1";
-+  version = "0.13.5";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZpxHLZIc9bBzPJyvDHMjuaTEzZsHwafoBihKxe8Pr3U=";
-+    hash = "sha256-GiByJg4NpllA4N4QGSyWsBNqKqKIdxicIjQpc7mHgEs=";
-   };
- 
-   tui = buildGoModule {
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447192
+base-commit: b7622463a7499ae9ffa270362bce1410b13b7ef0
