@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.txaio: 25.6.1 -> 25.9.2
-Date: Mon, 29 Sep 2025 19:10:32 +0000
-Message-ID: <447275.patch.7a28425cf710@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.txaio: modernize
+Date: Mon, 29 Sep 2025 19:10:33 +0000
+Message-ID: <447275.patch.de51e822917a@nixpkgs.nixlore.dev>
 In-Reply-To: <447275@nixpkgs.nixlore.dev>
 References: <447275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447275/commits/7a28425cf710cd45cb7e150f72052eb56692f62c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447275/commits/de51e822917a52f77133333e084536d537b0bfbf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/txaio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/txaio/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/txaio/default.nix b/pkgs/development/python-modules/txaio/default.nix
-index 1fd17311aadf..59d22b406146 100644
+index 59d22b406146..aea06dfb90c3 100644
 --- a/pkgs/development/python-modules/txaio/default.nix
 +++ b/pkgs/development/python-modules/txaio/default.nix
-@@ -12,14 +12,14 @@
- 
+@@ -5,7 +5,7 @@
+   mock,
+   pytest-asyncio,
+   pytestCheckHook,
+-  pythonOlder,
++  setuptools,
+   twisted,
+   zope-interface,
+ }:
+@@ -13,16 +13,16 @@
  buildPythonPackage rec {
    pname = "txaio";
--  version = "25.6.1";
-+  version = "25.9.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
+   version = "25.9.2";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-2MA9yoI1Fcm8qSDfM1BJI65U8tq/R2zFqe1cwWke1oc=";
-+    hash = "sha256-5CAEoHfALrWBn/AEpJieSdsRODZwhDDVnLE9Mb0wkJk=";
+     hash = "sha256-5CAEoHfALrWBn/AEpJieSdsRODZwhDDVnLE9Mb0wkJk=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     twisted
+     zope-interface
+   ];
