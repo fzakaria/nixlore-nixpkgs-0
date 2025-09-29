@@ -1,15 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/newt: declarative resource management
-Date: Mon, 29 Sep 2025 10:02:26 +0000
-Message-ID: <445279.c3346073810@nixpkgs.nixlore.dev>
-In-Reply-To: <445279@nixpkgs.nixlore.dev>
-References: <445279@nixpkgs.nixlore.dev>
+Subject: Re: emacsPackages.cask: fails to launch (Cannot open load file: No such file or directory, package-build)
+Date: Mon, 29 Sep 2025 10:26:58 +0000
+Message-ID: <445465.c3346189408@nixpkgs.nixlore.dev>
+In-Reply-To: <445465@nixpkgs.nixlore.dev>
+References: <445465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445279#issuecomment-3346073810
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445465#issuecomment-3346189408
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame could you test/review this for me? I've seen your comments/reviews on other parts of the pangolin stack, would be nice to have another pair of eyes :)
+Please test #445674
