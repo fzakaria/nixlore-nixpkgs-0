@@ -1,47 +1,29 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: `withAddons` causes spurious config update warnings
-Date: Mon, 29 Sep 2025 16:16:27 +0000
-Message-ID: <447179.c3347906737@nixpkgs.nixlore.dev>
-In-Reply-To: <447179@nixpkgs.nixlore.dev>
-References: <447179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nunicode: fix build against CMake >= 4.0
+Date: Mon, 29 Sep 2025 16:17:07 +0000
+Message-ID: <447182.c3347913517@nixpkgs.nixlore.dev>
+In-Reply-To: <447182@nixpkgs.nixlore.dev>
+References: <447182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447179#issuecomment-3347906737
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447182#issuecomment-3347913517
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that seems to be the issue. Strangely, I'm using the theme file packaged straight from the Nix package itself. So it's odd that the version doesn't match.
+## `nixpkgs-review` result
 
-I tried removing the version:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-builtins.removeAttrs 
-  (lib.importJSON "${pkgs.ankiAddons.recolor}/share/anki/addons/recolor/themes/(dark) Catppuccin Mocha.json") 
-  [ "version" ]
-```
+Command: `nixpkgs-review pr 447182`
+Commit: `55b224c9f4ca8b36effb31276d33b0e331b16f62`
 
-But that didn't stop the warnings. What worked for me is setting the version attribute explicitly:
+---
+### `x86_64-linux`
 
-```nix
-let
-  inherit (pkgs.ankiAddons) recolor;
-  version = builtins.splitVersion recolor.version;
-in
-(lib.importJSON "${recolor}/share/anki/addons/recolor/themes/(dark) Catppuccin Mocha.json")
-// {
-  version = {
-    major = lib.toInt (builtins.elemAt version 0);
-    minor = lib.toInt (builtins.elemAt version 1);
-  };
-};
-```
+  :white_check_mark: 3 packages built:
 
-A bit of a mouthful though.
-
-Btw, I opened a PR that allows you to pass a JSON file directly:
-
-- https://github.com/NixOS/nixpkgs/pull/447208
-
-This will allow you to avoid the entirely unnecessary `lib.importJSON` IFD above.
+- audiobookshelf
+- nunicode
+- nunicode.sqlite
