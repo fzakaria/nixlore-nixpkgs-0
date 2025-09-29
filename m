@@ -1,56 +1,70 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pdns: 4.9.8 -> 5.0.2
-Date: Mon, 29 Sep 2025 23:24:25 +0000
-Message-ID: <447341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pdns: 4.9.8 -> 5.0.0
+Date: Mon, 29 Sep 2025 23:24:26 +0000
+Message-ID: <447341.patch.27d0a431770e@nixpkgs.nixlore.dev>
+In-Reply-To: <447341@nixpkgs.nixlore.dev>
+References: <447341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447341/commits/27d0a431770e699650fd588cb77632ab2a5050a7
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-> [!WARNING]
-> This is a major release with major breaking changes to the cli interface, do not merge until all the downstream projects are tested to work with this release.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://doc.powerdns.com/authoritative/changelog/5.0.html#change-5.0.0
+Upgrade Notes: https://doc.powerdns.com/authoritative/upgrading.html#to-5-0-0
 ---
+ pkgs/by-name/pd/pdns/package.nix   |  6 +++---
+ pkgs/by-name/pd/pdns/version.patch | 10 ++++------
+ 2 files changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447341
-base-commit: befb6a4e570bdc44b0a655e7e9e38351b56c39b5
+diff --git a/pkgs/by-name/pd/pdns/package.nix b/pkgs/by-name/pd/pdns/package.nix
+index e1ee413a8e2e..6f125cb1c035 100644
+--- a/pkgs/by-name/pd/pdns/package.nix
++++ b/pkgs/by-name/pd/pdns/package.nix
+@@ -24,11 +24,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdns";
+-  version = "4.9.8";
++  version = "5.0.0";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-GAtmrjMtMWaWjgE7/3y/bwxyhp1r5pfbdKAt86xuipE=";
++    hash = "sha256-DczjVdl6mazvwdRdY8EX2VIUmGfceYMjb378ngQbCjA=";
+   };
+   # redact configure flags from version output to reduce closure size
+   patches = [ ./version.patch ];
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.enableFeature stdenv.hostPlatform.is32bit "experimental-64bit-time_t-support-on-glibc")
+     (lib.enableFeature false "silent-rules")
+     (lib.enableFeature true "dns-over-tls")
+-    (lib.enableFeature true "unit-tests")
++    (lib.enableFeature finalAttrs.finalPackage.doCheck "unit-tests")
+     (lib.enableFeature true "reproducible")
+     (lib.enableFeature true "tools")
+     (lib.enableFeature true "ixfrdist")
+diff --git a/pkgs/by-name/pd/pdns/version.patch b/pkgs/by-name/pd/pdns/version.patch
+index 185d07028833..62d9298137b8 100644
+--- a/pkgs/by-name/pd/pdns/version.patch
++++ b/pkgs/by-name/pd/pdns/version.patch
+@@ -1,13 +1,11 @@
+-diff --git a/pdns/version.cc b/pdns/version.cc
+-index d8f5d40..1368481 100644
+ --- a/pdns/version.cc
+ +++ b/pdns/version.cc
+-@@ -155,7 +155,7 @@ void showBuildConfiguration()
+- #ifdef PDNS_CONFIG_ARGS
++@@ -180,7 +180,7 @@ string getBuildConfiguration()
+  #define double_escape(s) #s
+  #define escape_quotes(s) double_escape(s)
+--  g_log<<Logger::Warning<<"Configured with: "<<escape_quotes(PDNS_CONFIG_ARGS)<<endl;
+-+  g_log<<Logger::Warning<<"Configured with: "<<"redacted"<<endl;
++   // NOLINTEND(cppcoreguidelines-macro-usage)
++-  ret << "Configured with: " << escape_quotes(PDNS_CONFIG_ARGS) << endl;
+++  ret << "Configured with: " << "redacted to reduce closure size" << endl;
+  #undef escape_quotes
+  #undef double_escape
+  #endif
