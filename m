@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-matter-server: bundle dashboard
-Date: Mon, 29 Sep 2025 13:58:06 +0000
-Message-ID: <446981.rc2388094238@nixpkgs.nixlore.dev>
-In-Reply-To: <446981.rc2387886590@nixpkgs.nixlore.dev>
-References: <446981@nixpkgs.nixlore.dev> <446981.rc2387886590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {cardboard,nixos/cardboard}: drop
+Date: Mon, 29 Sep 2025 14:00:59 +0000
+Message-ID: <447042.merged.1759154459@nixpkgs.nixlore.dev>
+In-Reply-To: <447042@nixpkgs.nixlore.dev>
+References: <447042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446981#discussion_r2388094238
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447042
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/matter-server.nix b/nixos/modules/services/home-automation/matter-server.nix
-> @@ -48,6 +54,8 @@ in
->    };
->  
->    config = lib.mkIf cfg.enable {
-> +    networking.firewall.allowedTCPPorts = lib.optional (cfg.openFirewall) cfg.port;
-
-```suggestion
-    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
-```
-Otherwise we always define an empty list which creates noise when debugging the defined options.
+Merged into master as 1e1399f494e75ffba3f1378604272fde5cedc4c5.
