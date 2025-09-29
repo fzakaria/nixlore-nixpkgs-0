@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afflib: fix build on darwin, remove libiconv
-Date: Mon, 29 Sep 2025 06:38:37 +0000
-Message-ID: <446118.merged.1759127917@nixpkgs.nixlore.dev>
-In-Reply-To: <446118@nixpkgs.nixlore.dev>
-References: <446118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.3.199 -> 8.3.203
+Date: Mon, 29 Sep 2025 07:05:04 +0000
+Message-ID: <446264.r3278207829@nixpkgs.nixlore.dev>
+In-Reply-To: <446264@nixpkgs.nixlore.dev>
+References: <446264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446118
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446264#pullrequestreview-3278207829
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a18bdb1b490dc44c730d57c56bbb1aaa4fab74c.
+Approved.
+
+Approved! Thanks bot <3
+
+Reviewed-by: osbm <osbm@users.noreply.github.com>
