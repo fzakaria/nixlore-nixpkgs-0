@@ -1,15 +1,27 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "squarepear" <squarepear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picoscope: 7.1.46-1r4685 -> 7.2.6.7136
-Date: Mon, 29 Sep 2025 15:59:33 +0000
-Message-ID: <446030.merged.1759161573@nixpkgs.nixlore.dev>
-In-Reply-To: <446030@nixpkgs.nixlore.dev>
-References: <446030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdscript-formatter: init at 0.14.0
+Date: Mon, 29 Sep 2025 16:04:30 +0000
+Message-ID: <445935.rc2388506762@nixpkgs.nixlore.dev>
+In-Reply-To: <445935.rc2388486747@nixpkgs.nixlore.dev>
+References: <445935@nixpkgs.nixlore.dev> <445935.rc2388486747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446030
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445935#discussion_r2388506762
+X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7742a2309af37271ef71b83203b8c8c4dbea4dd.
+> diff --git a/pkgs/by-name/gd/gdscript-formatter/package.nix b/pkgs/by-name/gd/gdscript-formatter/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-idlMW8DcWWcYUVYDexAKGp3ByXn8hJ7+mfkItTkD/44=";
+> +
+> +  cargoBuildFlags = [
+> +    "--bin=gdscript-formatter"
+> +  ];
+> +
+
+Oh cool, didn't know that was a thing. Added!
