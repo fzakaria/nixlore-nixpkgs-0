@@ -1,15 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dm-control: 1.0.31 -> 1.0.34
-Date: Mon, 29 Sep 2025 00:10:43 +0000
-Message-ID: <444442.closed.1759104643@nixpkgs.nixlore.dev>
-In-Reply-To: <444442@nixpkgs.nixlore.dev>
-References: <444442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firezone: fix AmbientCapabilities systemd unit option typo
+Date: Mon, 29 Sep 2025 03:43:31 +0000
+Message-ID: <444259.merged.1759117411@nixpkgs.nixlore.dev>
+In-Reply-To: <444259@nixpkgs.nixlore.dev>
+References: <444259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444442
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444259
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3e5aa7dfe5fd29138d2d219b9c32b35d2913cb07.
