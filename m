@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflogs: 8.17.18 -> 8.17.68
-Date: Mon, 29 Sep 2025 21:02:43 +0000
-Message-ID: <447294.merged.1759179763@nixpkgs.nixlore.dev>
-In-Reply-To: <447294@nixpkgs.nixlore.dev>
-References: <447294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ihp{,-ide,-migrate,-postgresql-simple-extra}: add maintainer
+Date: Mon, 29 Sep 2025 21:07:04 +0000
+Message-ID: <447190.c3349058939@nixpkgs.nixlore.dev>
+In-Reply-To: <447190@nixpkgs.nixlore.dev>
+References: <447190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447294
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447190#issuecomment-3349058939
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65def1d798156d853b0ffcf826887bd94901bc62.
+> > regenerate-hackage-packages.sh
+> 
+> This seems to rebuild GHC on my macbook. Can't we just wait until it's regenerated with the next haskell-updates iteration?
+
+Yes, sure!
