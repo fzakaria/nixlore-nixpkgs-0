@@ -1,35 +1,95 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neardal: drop
-Date: Mon, 29 Sep 2025 23:23:37 +0000
-Message-ID: <447340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neardal: drop
+Date: Mon, 29 Sep 2025 23:23:38 +0000
+Message-ID: <447340.patch.f09c6835b768@nixpkgs.nixlore.dev>
+In-Reply-To: <447340@nixpkgs.nixlore.dev>
+References: <447340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447340/commits/f09c6835b76843c43c7ff99fc8d6206ac5ef964d
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No active substantial contributors.
+Has been marked broken for a full release cycle.
 
-Broken since at least 24.11 branchoff, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
-
-* Package drops:
-  * [X] `pkgs/top-level/aliases.nix` entry added.
-* [X] `rg ${pname}` run and verified to not contain references to this package (outside of aliases.nix, rename.nix, and release notes).
-* [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Dropping per RFC 180.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/447340
-base-commit: 9b046a8945a96ec44744a417af40dd5c12d456d9
+ pkgs/by-name/ne/neardal/package.nix | 54 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 54 deletions(-)
+ delete mode 100644 pkgs/by-name/ne/neardal/package.nix
+
+diff --git a/pkgs/by-name/ne/neardal/package.nix b/pkgs/by-name/ne/neardal/package.nix
+deleted file mode 100644
+index b1aa85d1f173..000000000000
+--- a/pkgs/by-name/ne/neardal/package.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoconf,
+-  automake,
+-  pkg-config,
+-  glib,
+-  readline,
+-  makeWrapper,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "neardal";
+-  version = "unstable-0.7-post-git-2015-09-30";
+-
+-  src = fetchFromGitHub {
+-    owner = "connectivity";
+-    repo = "neardal";
+-    rev = "5b1c8b5c2c45c10f11cee12fbcb397f8953850d7";
+-    sha256 = "12qwg7qiw2wfpaxfg2fjkmj5lls0g33xp6w433g8bnkvwlq4s29g";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    makeWrapper
+-    autoconf
+-    automake
+-  ];
+-  buildInputs = [
+-    glib
+-    readline
+-  ];
+-
+-  preConfigure = ''
+-    substituteInPlace "ncl/Makefile.am" --replace "noinst_PROGRAMS" "bin_PROGRAMS"
+-    substituteInPlace "demo/Makefile.am" --replace "noinst_PROGRAMS" "bin_PROGRAMS"
+-    sh autogen.sh
+-  '';
+-
+-  configureFlags = [
+-    "--disable-dependency-tracking"
+-    "--disable-traces"
+-  ];
+-
+-  meta = with lib; {
+-    broken = true; # 2022-11-13
+-    description = "C APIs to exchange datas with the NFC daemon 'Neard'";
+-    license = licenses.lgpl2;
+-    homepage = "https://01.org/linux-nfc";
+-    maintainers = [ ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b72e42479277..0eeee2eb619b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1748,6 +1748,7 @@ mapAliases {
+   namazu = throw "namazu has been removed, as it was broken"; # Added 2025-08-25
+   nanoblogger = throw "nanoblogger has been removed as upstream stopped developement in 2013"; # Added 2025-09-10
+   ncdu_2 = ncdu; # Added 2022-07-22
++  neardal = throw "neardal has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-29
+   neocities-cli = neocities; # Added 2024-07-31
+   neocomp = throw "neocomp has been remove because it fails to build and was unmaintained upstream"; # Added 2025-04-28
+   netbox_3_3 = throw "netbox 3.3 series has been removed as it was EOL"; # Added 2023-09-02
