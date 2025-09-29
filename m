@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: prune dev dependencies
-Date: Mon, 29 Sep 2025 12:26:24 +0000
-Message-ID: <446728.merged.1759148784@nixpkgs.nixlore.dev>
-In-Reply-To: <446728@nixpkgs.nixlore.dev>
-References: <446728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] thunderbird-esr-bin-unwrapped: 140.2.1esr -> 140.3.0esr
+Date: Mon, 29 Sep 2025 12:26:47 +0000
+Message-ID: <446565.r3279506472@nixpkgs.nixlore.dev>
+In-Reply-To: <446565@nixpkgs.nixlore.dev>
+References: <446565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446728
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446565#pullrequestreview-3279506472
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27e1b08eab225fe0b7f300e27870cf0aed8d35ce.
+Approved.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
