@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holo-cli: 0.5.0-unstable-2025-08-29 -> 0.5.0-unstable-2025-09-22
-Date: Mon, 29 Sep 2025 08:00:59 +0000
-Message-ID: <446881.merged.1759132859@nixpkgs.nixlore.dev>
-In-Reply-To: <446881@nixpkgs.nixlore.dev>
-References: <446881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sidekick-nvim: init at 2025-09-27
+Date: Mon, 29 Sep 2025 08:05:53 +0000
+Message-ID: <446983.c3345572780@nixpkgs.nixlore.dev>
+In-Reply-To: <446983@nixpkgs.nixlore.dev>
+References: <446983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446881
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446983#issuecomment-3345572780
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2832ea42013e888a9b453b0390a40780c9b5b260.
+> Thanks, but I meant for my local call of nixpkgs-review. Anyway, seems like it was just some problem on my side.
+
+`nixpkgs-review` gets a list of packages to build based on what hydra would build. This is not your fault, it's just unintuitive. I provided `--package vimPlugins.sidekick-nvim` argument to nixpkgs-review, which skipped evaluation entirely and built only specified package
