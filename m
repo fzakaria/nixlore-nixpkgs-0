@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gnucash: 5.12 -> 5.13
-Date: Mon, 29 Sep 2025 06:28:47 +0000
-Message-ID: <447086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnucash: 5.12 -> 5.13
+Date: Mon, 29 Sep 2025 06:28:48 +0000
+Message-ID: <447086.patch.b7894e3485ba@nixpkgs.nixlore.dev>
+In-Reply-To: <447086@nixpkgs.nixlore.dev>
+References: <447086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447086/commits/b7894e3485baee5e91543ed6186ae6426dcd8965
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/Gnucash/gnucash/releases/tag/5.13
 Diff: https://github.com/Gnucash/gnucash/compare/5.12...5.13
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gn/gnucash/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447086
-base-commit: 3813f3fcfd15bac0df363cca1fd35206e66f25a9
+diff --git a/pkgs/by-name/gn/gnucash/package.nix b/pkgs/by-name/gn/gnucash/package.nix
+index e48743dd7211..34143f76310d 100644
+--- a/pkgs/by-name/gn/gnucash/package.nix
++++ b/pkgs/by-name/gn/gnucash/package.nix
+@@ -37,12 +37,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "gnucash";
+-  version = "5.12";
++  version = "5.13";
+ 
+   # raw source code doesn't work out of box; fetchFromGitHub not usable
+   src = fetchurl {
+     url = "https://github.com/Gnucash/gnucash/releases/download/${version}/gnucash-${version}.tar.bz2";
+-    hash = "sha256-s1tHVr4SvP2+1URo8wRD+lPyOFIKnOrVveLmxHc/vzk=";
++    hash = "sha256-CC7swzK3IvIj0/JRJibr5e9j+UqvXECeh1JsZURkrvU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -125,8 +125,8 @@ stdenv.mkDerivation rec {
+     src = fetchFromGitHub {
+       owner = "Gnucash";
+       repo = "gnucash-docs";
+-      rev = version;
+-      hash = "sha256-9hXOgHdNtTcPOf44L2RrfOTXAgJi2Xu6gWnjDU7gHjU=";
++      tag = version;
++      hash = "sha256-EVK36JzK8BPe6St4FhhZEqdc07oaiePJ/EH2NHm3r1U=";
+     };
+ 
+     nativeBuildInputs = [ cmake ];
