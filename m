@@ -1,22 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check: don't check github api for owners file
-Date: Mon, 29 Sep 2025 06:44:54 +0000
-Message-ID: <446937.rc2386864768@nixpkgs.nixlore.dev>
-In-Reply-To: <446937.rc2386455752@nixpkgs.nixlore.dev>
-References: <446937@nixpkgs.nixlore.dev> <446937.rc2386455752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/swap: use btrfs mkswapfile if possible
+Date: Mon, 29 Sep 2025 06:45:02 +0000
+Message-ID: <447030.rc2386865028@nixpkgs.nixlore.dev>
+In-Reply-To: <447030.patch.b9fd04eb4d56@nixpkgs.nixlore.dev>
+References: <447030@nixpkgs.nixlore.dev> <447030.patch.b9fd04eb4d56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446937#discussion_r2386864768
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447030#discussion_r2386865028
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-> @@ -221,7 +221,6 @@ module.exports = async ({ github, context, core, dry }) => {
->  
->      const touched = []
->      if (files.includes('ci/pinned.json')) touched.push('pinned')
-> -    if (files.includes('ci/OWNERS')) touched.push('owners')
+> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+> @@ -295,13 +297,19 @@ in
+> [...]
+> -                  dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
+> -                  ${lib.optionalString (!sw.randomEncryption.enable) "mkswap ${sw.realDevice}"}
+> +                  if [[ $(stat -f -c %T $(dirname "${sw.device}")) == "btrfs" ]]; then
+> +                    # Use btrfs mkswapfile to speed up the creation of swapfile.
+> +                    rm -f "${sw.device}"
+> +                    btrfs filesystem mkswapfile --size "${toString sw.size}M" --uuid clear "${sw.device}"
+> +                  else
+> +                    # Disable CoW for CoW based filesystems like BTRFS.
 
-It was only used for `ownersCanFail: ${{ !contains(fromJSON(needs.prepare.outputs.touched), 'owners') }}`, which was removed, too.
+This comment should be updated, since there is now a special case for btrfs. Change looks good otherwise.
