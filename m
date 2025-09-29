@@ -1,44 +1,27 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cinny-desktop: 4.10.0 -> 4.10.1
-Date: Mon, 29 Sep 2025 07:01:04 +0000
-Message-ID: <447093.patch.1e430ab57e4f@nixpkgs.nixlore.dev>
-In-Reply-To: <447093@nixpkgs.nixlore.dev>
-References: <447093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-systemd: 0.1.1 -> 1.1.0
+Date: Mon, 29 Sep 2025 07:05:20 +0000
+Message-ID: <447091.rc2386910967@nixpkgs.nixlore.dev>
+In-Reply-To: <447091.patch.922ba8beb9c6@nixpkgs.nixlore.dev>
+References: <447091@nixpkgs.nixlore.dev> <447091.patch.922ba8beb9c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447093/commits/1e430ab57e4f46d43aeb7c4adf26dd0c002007a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447091#discussion_r2386910967
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cinny-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ro/rofi-systemd/package.nix b/pkgs/by-name/ro/rofi-systemd/package.nix
+> @@ -13,13 +13,13 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "IvanMalison";
+>      repo = "rofi-systemd";
+> -    rev = "v${version}";
+> -    sha256 = "0lgffb6rk1kf91j4j303lzpx8w2g9zy2gk99p8g8pk62a30c5asm";
+> +    tag = "v${version}";
+> +    sha256 = "1zwbw119mblp5b6dj4h92fi0y2ymimlgh4bawi5ks2051hpq6c1a";
 
-diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index 447fb84165d0..f6414f19a199 100644
---- a/pkgs/by-name/ci/cinny-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -18,18 +18,18 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cinny-desktop";
-   # We have to be using the same version as cinny-web or this isn't going to work.
--  version = "4.10.0";
-+  version = "4.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YEu1qTI2ExfS+WKFxNGkubr+HOCCuWGpZFk3hS3srCU=";
-+    hash = "sha256-SUbEanFIvjj2wyy/nuq+91F5on7wuLWcpVt1U8XWjRI=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src-tauri";
- 
--  cargoHash = "sha256-NksWHI2TJR0YMGRIDHBxrQPGHiir2Kn4bxnSvO7EzoA=";
-+  cargoHash = "sha256-NL5vsuSNKduRW2TaXWFA0pjszVa8EYU5cRaTZHCooLU=";
- 
-   postPatch =
-     let
+while you change rev to tag, might as well change sha256 to hash and regenerate it
