@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readsb: 3.16.2 -> 3.16.3
-Date: Sun, 28 Sep 2025 22:47:14 +0000
-Message-ID: <446552.merged.1759099634@nixpkgs.nixlore.dev>
-In-Reply-To: <446552@nixpkgs.nixlore.dev>
-References: <446552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] john: fix hash mismatch on source
+Date: Mon, 29 Sep 2025 03:16:20 +0000
+Message-ID: <446519.merged.1759115780@nixpkgs.nixlore.dev>
+In-Reply-To: <446519@nixpkgs.nixlore.dev>
+References: <446519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446552
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446519
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efa06ad70f8886e60eedcba4c097189d58e3b08f.
+Merged into master as bdd51d785bb0f2b163a0fd590be4de07a1d650c8.
