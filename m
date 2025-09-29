@@ -1,15 +1,15 @@
 From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchurl: fix downloadToTemp & hashedMirrors
-Date: Mon, 29 Sep 2025 21:44:27 +0000
-Message-ID: <445592.c3349159038@nixpkgs.nixlore.dev>
+Date: Mon, 29 Sep 2025 21:47:15 +0000
+Message-ID: <445592.r3281886154@nixpkgs.nixlore.dev>
 In-Reply-To: <445592@nixpkgs.nixlore.dev>
 References: <445592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445592#issuecomment-3349159038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445592#pullrequestreview-3281886154
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil treefmt fail
+Otherwise looks better than my version
