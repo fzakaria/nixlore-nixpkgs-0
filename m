@@ -1,17 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-dcgm-exporter: 4.3.1-4.4.0 -> 4.6.0-4.8.3
-Date: Mon, 29 Sep 2025 15:03:28 +0000
-Message-ID: <436748.r3280350498@nixpkgs.nixlore.dev>
-In-Reply-To: <436748@nixpkgs.nixlore.dev>
-References: <436748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-material: 9.6.17 -> 9.6.20
+Date: Mon, 29 Sep 2025 21:18:19 +0000
+Message-ID: <436745.merged.1759180699@nixpkgs.nixlore.dev>
+In-Reply-To: <436745@nixpkgs.nixlore.dev>
+References: <436745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436748#pullrequestreview-3280350498
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436745
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This cannot be merged until `DCGM` is also upgraded, but that will probably happen in a PR where both are upgraded together.
+Merged into master as a84efad42bef62f3e2a7202dce10c3d3c2c0c3ce.
