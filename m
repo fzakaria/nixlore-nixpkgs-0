@@ -1,17 +1,15 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.42.2 -> 0.43.0
-Date: Mon, 29 Sep 2025 05:44:28 +0000
-Message-ID: <446833.r3278001571@nixpkgs.nixlore.dev>
-In-Reply-To: <446833@nixpkgs.nixlore.dev>
-References: <446833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigen_5: init at 5.0.1
+Date: Mon, 29 Sep 2025 05:47:28 +0000
+Message-ID: <446866.c3345076651@nixpkgs.nixlore.dev>
+In-Reply-To: <446866@nixpkgs.nixlore.dev>
+References: <446866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446833#pullrequestreview-3278001571
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446866#issuecomment-3345076651
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: c2fc2f <c2fc2f@users.noreply.github.com>
+The changelog says that the release date is in the future (2025-09-30 has not yet started anywhere on Earth)… let's wait a few days?
