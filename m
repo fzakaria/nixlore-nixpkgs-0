@@ -1,17 +1,17 @@
-From: "ktf" <ktf@users.noreply.github.com>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alibuild: 1.17.28 -> 1.17.30
-Date: Mon, 29 Sep 2025 05:11:57 +0000
-Message-ID: <446870.r3277931119@nixpkgs.nixlore.dev>
-In-Reply-To: <446870@nixpkgs.nixlore.dev>
-References: <446870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.42.2 -> 0.43.0
+Date: Mon, 29 Sep 2025 05:44:28 +0000
+Message-ID: <446833.r3278001571@nixpkgs.nixlore.dev>
+In-Reply-To: <446833@nixpkgs.nixlore.dev>
+References: <446833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446870#pullrequestreview-3277931119
-X-GitHub-Login: ktf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446833#pullrequestreview-3278001571
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ktf <ktf@users.noreply.github.com>
+Reviewed-by: c2fc2f <c2fc2f@users.noreply.github.com>
