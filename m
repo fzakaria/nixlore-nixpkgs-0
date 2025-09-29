@@ -1,37 +1,33 @@
-From: "Casey Link" <unnamedrambler@gmail.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clj-kondo: 2025.07.28 -> 2025.09.22
-Date: Mon, 29 Sep 2025 15:54:14 +0000
-Message-ID: <447210.patch.b8d1d3da9c99@nixpkgs.nixlore.dev>
-In-Reply-To: <447210@nixpkgs.nixlore.dev>
-References: <447210@nixpkgs.nixlore.dev>
+Subject: Re: anki: `withAddons` causes spurious config update warnings
+Date: Mon, 29 Sep 2025 15:54:25 +0000
+Message-ID: <447179.c3347800883@nixpkgs.nixlore.dev>
+In-Reply-To: <447179@nixpkgs.nixlore.dev>
+References: <447179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447210/commits/b8d1d3da9c992639dcb45a1e3084aeef426090c6
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447179#issuecomment-3347800883
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release: https://github.com/clj-kondo/clj-kondo/releases/tag/v2025.09.22
----
- pkgs/by-name/cl/clj-kondo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'd have to see the contents of the json file, but if you're using https://github.com/AnKing-VIP/AnkiRecolor/blob/main/src/addon/themes/(dark)%20Catppuccin%20Mocha.json then the problem is this:
 
-diff --git a/pkgs/by-name/cl/clj-kondo/package.nix b/pkgs/by-name/cl/clj-kondo/package.nix
-index ba67056efcf5..8d477c1bf8de 100644
---- a/pkgs/by-name/cl/clj-kondo/package.nix
-+++ b/pkgs/by-name/cl/clj-kondo/package.nix
-@@ -6,11 +6,11 @@
- 
- buildGraalvmNativeImage (finalAttrs: {
-   pname = "clj-kondo";
--  version = "2025.07.28";
-+  version = "2025.09.22";
- 
-   src = fetchurl {
-     url = "https://github.com/clj-kondo/clj-kondo/releases/download/v${finalAttrs.version}/clj-kondo-${finalAttrs.version}-standalone.jar";
--    sha256 = "sha256-ioKRFkm+zBAAM7oyR4F6rTHEhViuRNuMXcr1xwnjcms=";
-+    sha256 = "sha256-TD7GlvYfGbFaM3qIEngIRbBVKEQ2g2sdAjE/oO1ZlHw=";
-   };
- 
-   extraNativeImageBuildArgs = [
+```json
+"version": {
+    "major": 3,
+    "minor": 0
+}
+```
+
+Re-color includes it's version number in its config file as a way of keeping track of if something needs to get migrated after a change in an update.  The version of re-color in nixpkgs is `3.1`, so you want:
+
+```json
+"version": {
+    "major": 3,
+    "minor": 1
+}
+```
+
+My guess is that if you look at the details of the warning when opening Anki, you'll see that re-color is trying to do just that.
