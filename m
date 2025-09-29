@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nickgerace" <nickgerace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: 3.2.3 -> 3.2.4
-Date: Mon, 29 Sep 2025 23:31:45 +0000
-Message-ID: <447247.merged.1759188705@nixpkgs.nixlore.dev>
-In-Reply-To: <447247@nixpkgs.nixlore.dev>
-References: <447247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: 2025.09.15.00 -> 2025.09.29.00
+Date: Mon, 29 Sep 2025 23:39:35 +0000
+Message-ID: <447342.r3282152776@nixpkgs.nixlore.dev>
+In-Reply-To: <447342@nixpkgs.nixlore.dev>
+References: <447342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447247
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447342#pullrequestreview-3282152776
+X-GitHub-Login: nickgerace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d4bf21183cd428c1fe1345ead90bafd89110987.
+Approved.
+
+Reviewed-by: nickgerace <nickgerace@users.noreply.github.com>
