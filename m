@@ -1,15 +1,27 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_clickhouse:_25.8.2.29-lts_=E2=86=92_25.9.2.1-st?= =?utf-8?q?able,_clickhouse-lts:_25.8.2.29-lts_=E2=86=92_25.8.7.3-lts?=
-Date: Mon, 29 Sep 2025 20:06:03 +0000
-Message-ID: <446089.c3348858416@nixpkgs.nixlore.dev>
-In-Reply-To: <446089@nixpkgs.nixlore.dev>
-References: <446089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] scotch: sort build inputs; make ptscotch optional
+Date: Mon, 29 Sep 2025 20:20:57 +0000
+Message-ID: <446322.rc2389178349@nixpkgs.nixlore.dev>
+In-Reply-To: <446322.rc2386270887@nixpkgs.nixlore.dev>
+References: <446322@nixpkgs.nixlore.dev> <446322.rc2386270887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446089#issuecomment-3348858416
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446322#discussion_r2389178349
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu Whoops, out of memory - fixed in #447286
+> diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+> @@ -1,15 +1,17 @@
+> [...]
+> +  gfortran,
+> +  bison,
+> +  flex,
+> +  bzip2,
+>    xz,
+> +  zlib,
+> +  mpi,
+> +  withPtScotch ? false,
+
+default true does just not work on musl/static, so default false it will be. We might have to revisit this if some user breaks though.
