@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miracle-wm: 0.7.0 -> 0.7.1
-Date: Mon, 29 Sep 2025 08:27:16 +0000
-Message-ID: <447111.patch.5544ef3e5f78@nixpkgs.nixlore.dev>
-In-Reply-To: <447111@nixpkgs.nixlore.dev>
-References: <447111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.5.5 -> 0.6.1
+Date: Mon, 29 Sep 2025 08:28:49 +0000
+Message-ID: <447110.c3345662006@nixpkgs.nixlore.dev>
+In-Reply-To: <447110@nixpkgs.nixlore.dev>
+References: <447110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447111/commits/5544ef3e5f784feb7910436279aa6ddc8f393508
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447110#issuecomment-3345662006
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miracle-wm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/miracle-wm/package.nix b/pkgs/by-name/mi/miracle-wm/package.nix
-index 6bd6597c3800..dc7bafcb9624 100644
---- a/pkgs/by-name/mi/miracle-wm/package.nix
-+++ b/pkgs/by-name/mi/miracle-wm/package.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "miracle-wm";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "miracle-wm-org";
-     repo = "miracle-wm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SAeQ7nFsr37I8XncV3eMT8JCb74CdM+xPrNBX+qf8Bc=";
-+    hash = "sha256-AgzLv6HkmHmWLQuWv2QXWhzB8jxvEKLyznVj67J6Wl8=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447110`
+Commit: [`bd67ce5663319328be1cf93c5b746c1017284528`](https://github.com/NixOS/nixpkgs/commit/bd67ce5663319328be1cf93c5b746c1017284528) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd67ce5663319328be1cf93c5b746c1017284528..pull/447110/head))
+Merge: [`8dd8e9af970cda08188109e8fd51b841dba0fe53`](https://github.com/NixOS/nixpkgs/commit/8dd8e9af970cda08188109e8fd51b841dba0fe53)
+
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/18090383374
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
