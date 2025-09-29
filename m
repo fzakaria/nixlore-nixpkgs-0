@@ -1,17 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.prometheus-client: 0.22.1 -> 0.23.1
-Date: Mon, 29 Sep 2025 08:58:31 +0000
-Message-ID: <446974.c3345791823@nixpkgs.nixlore.dev>
-In-Reply-To: <446974@nixpkgs.nixlore.dev>
-References: <446974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] element-desktop: fix taskbar icon on KDE Plasma
+Date: Mon, 29 Sep 2025 09:05:38 +0000
+Message-ID: <446898.r3278671588@nixpkgs.nixlore.dev>
+In-Reply-To: <446898@nixpkgs.nixlore.dev>
+References: <446898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446974#issuecomment-3345791823
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446898#pullrequestreview-3278671588
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes for failures:
+Approved.
 
-- https://github.com/NixOS/nixpkgs/pull/447114
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
