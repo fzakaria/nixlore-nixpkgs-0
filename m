@@ -1,65 +1,38 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gperftools:_2.17_=E2=86=92_2.17.2?=
-Date: Mon, 29 Sep 2025 18:02:35 +0000
-Message-ID: <447251@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gperftools:_2.17_=E2=86=92_2.17.2?=
+Date: Mon, 29 Sep 2025 18:02:36 +0000
+Message-ID: <447251.patch.0cf675b7a59c@nixpkgs.nixlore.dev>
+In-Reply-To: <447251@nixpkgs.nixlore.dev>
+References: <447251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447251/commits/0cf675b7a59c14c18f8ae33fa323174e529ec59e
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gperftools/gperftools/compare/gperftools-2.17...gperftools-2.17.2
-
-Fixes build for armv7l:
-```sh
-$ nix build -L .#pkgsCross.armv7l-hf-multiplatform.gperftools
-...
-gperftools-armv7l-unknown-linux-gnueabihf> src/stacktrace_libgcc-inl.h: In function '_Unwind_Reason_Code libgcc_backtrace_helper(_Unwind_Context*, void*)':
-gperftools-armv7l-unknown-linux-gnueabihf> src/stacktrace_libgcc-inl.h:69:12: error: '_URC_NORMAL_STOP' was not declared in this scope
-gperftools-armv7l-unknown-linux-gnueabihf>    69 |     return _URC_NORMAL_STOP;
-gperftools-armv7l-unknown-linux-gnueabihf>       |            ^~~~~~~~~~~~~~~~
-...
-```
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gp/gperftools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447251
-base-commit: 3ba3dc4a2fd4ef7bcdca009db919d97799169ec3
+diff --git a/pkgs/by-name/gp/gperftools/package.nix b/pkgs/by-name/gp/gperftools/package.nix
+index 5875bf80311c..5dc08804834a 100644
+--- a/pkgs/by-name/gp/gperftools/package.nix
++++ b/pkgs/by-name/gp/gperftools/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gperftools";
+-  version = "2.17";
++  version = "2.17.2";
+ 
+   src = fetchFromGitHub {
+     owner = "gperftools";
+     repo = "gperftools";
+     tag = "gperftools-${finalAttrs.version}";
+-    sha256 = "sha256-Tm+sYKwFSHAxOALgr9UGv7vBMlWqUymXsvNu7Sku6Kk=";
++    hash = "sha256-WCEuiSjNIX/KhEBWndyVhrKlWs7H60mcHoPlWd7YWC4=";
+   };
+ 
+   patches = [
