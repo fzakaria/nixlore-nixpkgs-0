@@ -1,29 +1,28 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bloodhound-ce: init at 1.8.0
-Date: Mon, 29 Sep 2025 01:36:38 +0000
-Message-ID: <446861.rc2386498278@nixpkgs.nixlore.dev>
-In-Reply-To: <446861.patch.1aea88a2a33b@nixpkgs.nixlore.dev>
-References: <446861@nixpkgs.nixlore.dev> <446861.patch.1aea88a2a33b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mudita-center: init at 3.2.0
+Date: Mon, 29 Sep 2025 01:40:04 +0000
+Message-ID: <446727.rc2386500954@nixpkgs.nixlore.dev>
+In-Reply-To: <446727.patch.89fe37f31dc9@nixpkgs.nixlore.dev>
+References: <446727@nixpkgs.nixlore.dev> <446727.patch.89fe37f31dc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446861#discussion_r2386498278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446727#discussion_r2386500954
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bloodhound-ce-python/package.nix b/pkgs/by-name/bl/bloodhound-ce-python/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/by-name/mu/mudita-center/package.nix b/pkgs/by-name/mu/mudita-center/package.nix
+> @@ -0,0 +1,81 @@
 > [...]
-> +  pythonImportsCheck = [ "bloodhound" ];
+> +          url = "https://github.com/mudita/mudita-center/releases/download/${version}/Mudita-Center.AppImage";
+> +          hash = "sha256-8eRDtUgK6ATTaQ/o1IJNbB5X0gO0lUcDbRo+LQvTun0=";
+> +        };
+> +      }
+> +      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.system}");
 > +
-> +  meta = with lib; {
-> +    description = "Python based ingestor for BloodHound (Community Edition), based on Impacket";
-> +    mainProgram = "bloodhound-ce-python";
-> +    homepage = "https://github.com/dirkjanm/BloodHound.py/tree/bloodhound-ce";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ marv963 ];
+> +  meta = {
+> +    description = "Mudita Center Electron App. Expand and update the features of Mudita Pure, while using your computer.";
 
-```suggestion
-    maintainers = with lib.maintainers; [ marv963 ];
-```
+Be short, just one sentence.
+Not end with a period
