@@ -1,59 +1,44 @@
-From: "jonhermansen" <jon@jh86.org>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ente-desktop: 1.7.11 -> 1.7.14 (#427695)
-Date: Mon, 29 Sep 2025 21:55:23 +0000
-Message-ID: <447316.patch.3c11ef33ed2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ente-desktop: bump to electron_37
+Date: Mon, 29 Sep 2025 21:55:24 +0000
+Message-ID: <447316.patch.1d3002d9336d@nixpkgs.nixlore.dev>
 In-Reply-To: <447316@nixpkgs.nixlore.dev>
 References: <447316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447316/commits/3c11ef33ed2c5ddafde2bd301909a8b7cfd64f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447316/commits/1d3002d9336da6fd4b4b370deb15ca660000cf3f
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ente-io/ente/blob/photosd-v1.7.14/desktop/CHANGELOG.md
-Diff: https://github.com/ente-io/ente/compare/photosd-v1.7.11...photosd-v1.7.14
-(cherry picked from commit 215eaa68e43e98ab500267d1e06dede7302be9f6)
+This matches the upstream, we just forgot to update it
+
+https://github.com/ente-io/ente/blob/photosd-v1.7.14/desktop/package.json#L51
+(cherry picked from commit 586de32ddc246630afb27dc9855ddc4430e1dbf8)
 ---
- pkgs/by-name/en/ente-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/en/ente-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/en/ente-desktop/package.nix b/pkgs/by-name/en/ente-desktop/package.nix
-index 4b4831c60a18..3d0eef9ea368 100644
+index 3d0eef9ea368..06e57581f319 100644
 --- a/pkgs/by-name/en/ente-desktop/package.nix
 +++ b/pkgs/by-name/en/ente-desktop/package.nix
-@@ -20,7 +20,7 @@ in
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   fetchYarnDeps,
+   nodejs,
+-  electron_35,
++  electron_37,
+   yarnConfigHook,
+   copyDesktopItems,
+   vips,
+@@ -15,7 +15,7 @@
+   imagemagick,
+ }:
+ let
+-  electron = electron_35;
++  electron = electron_37;
+ in
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "ente-desktop";
--  version = "1.7.11";
-+  version = "1.7.14";
- 
-   src = fetchFromGitHub {
-     owner = "ente-io";
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "web"
-     ];
-     tag = "photosd-v${finalAttrs.version}";
--    hash = "sha256-yEfJEe+/PnRr9in7+9l54LQqCFkGqDRhqzcsNaEZmhI=";
-+    hash = "sha256-UtKXg3SZxHo18VKuVP7W40SfZfa9ni+QJ7+GvGWptSA=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/desktop";
-@@ -39,13 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
-   offlineCache = fetchYarnDeps {
-     name = "ente-desktop-${finalAttrs.version}-offline-cache";
-     inherit (finalAttrs) src sourceRoot;
--    hash = "sha256-Cq/4OOgGp6qg2ge5NK5jcYCvS/uF5l9nLLWIslpGRDc=";
-+    hash = "sha256-6o5TaqlgEQWZjde5cthiSVLVy5JiCHXApn7uXBWmTo0=";
-   };
-   webOfflineCache = fetchYarnDeps {
-     name = "ente-desktop-${finalAttrs.version}-web-offline-cache";
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/web";
--    hash = "sha256-yoCOU4cxxHiWu1+/vGwM9VWRroymr6JTbRHomKRJhU4=";
-+    hash = "sha256-gwOeznAp4nGu4spilkFl8Dbmdye3Wg8VnBLroSdUjUo=";
-   };
- 
-   nativeBuildInputs = [
