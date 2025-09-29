@@ -1,30 +1,30 @@
 From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/29] xfce4-fsguard-plugin: move to by-name
-Date: Mon, 29 Sep 2025 16:56:05 +0000
-Message-ID: <447235.patch.ff623bf6037b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/29] xfce4-genmon-plugin: move to by-name
+Date: Mon, 29 Sep 2025 16:56:06 +0000
+Message-ID: <447235.patch.20d94bdb441b@nixpkgs.nixlore.dev>
 In-Reply-To: <447235@nixpkgs.nixlore.dev>
 References: <447235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/ff623bf6037b95806515be0627b574ff7d2e66e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/20d94bdb441bdc7ed23e580d5a704bad73cb0e51
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xf/xfce4-fsguard-plugin/package.nix       | 55 +++++++++++++++++++
- .../xfce4-fsguard-plugin/default.nix          | 55 -------------------
- 2 files changed, 55 insertions(+), 55 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce4-fsguard-plugin/package.nix
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
+ .../xf/xfce4-genmon-plugin/package.nix        | 57 +++++++++++++++++++
+ .../xfce4-genmon-plugin/default.nix           | 57 -------------------
+ 2 files changed, 57 insertions(+), 57 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-genmon-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce4-fsguard-plugin/package.nix b/pkgs/by-name/xf/xfce4-fsguard-plugin/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-genmon-plugin/package.nix b/pkgs/by-name/xf/xfce4-genmon-plugin/package.nix
 new file mode 100644
-index 000000000000..86dd2246d3d4
+index 000000000000..e3e10aa01e57
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce4-fsguard-plugin/package.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/xf/xfce4-genmon-plugin/package.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  stdenv,
@@ -35,6 +35,7 @@ index 000000000000..86dd2246d3d4
 +  pkg-config,
 +  libxfce4util,
 +  xfce4-panel,
++  xfconf,
 +  libxfce4ui,
 +  glib,
 +  gtk3,
@@ -42,12 +43,12 @@ index 000000000000..86dd2246d3d4
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfce4-fsguard-plugin";
-+  version = "1.2.0";
++  pname = "xfce4-genmon-plugin";
++  version = "4.3.0";
 +
 +  src = fetchurl {
-+    url = "mirror://xfce/src/panel-plugins/xfce4-fsguard-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-fsguard-plugin-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-nkDPPOezThwn1rRC86BniGw1FUtdDE1kSiOQOGEdpk8=";
++    url = "mirror://xfce/src/panel-plugins/xfce4-genmon-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-genmon-plugin-${finalAttrs.version}.tar.xz";
++    hash = "sha256-B3GXkR2E5boi57uJXObAONu9jo4AZ+1vTkhQK3FnooI=";
 +  };
 +
 +  strictDeps = true;
@@ -63,29 +64,30 @@ index 000000000000..86dd2246d3d4
 +    libxfce4util
 +    libxfce4ui
 +    xfce4-panel
++    xfconf
 +    glib
 +    gtk3
 +  ];
 +
 +  passthru.updateScript = gitUpdater {
-+    url = "https://gitlab.xfce.org/panel-plugins/xfce4-fsguard-plugin";
-+    rev-prefix = "xfce4-fsguard-plugin-";
++    url = "https://gitlab.xfce.org/panel-plugins/xfce4-genmon-plugin";
++    rev-prefix = "xfce4-genmon-plugin-";
 +  };
 +
 +  meta = {
-+    homepage = "https://docs.xfce.org/panel-plugins/xfce4-fsguard-plugin";
-+    description = "Filesystem usage monitor plugin for the Xfce panel";
-+    license = lib.licenses.bsd2;
++    homepage = "https://docs.xfce.org/panel-plugins/xfce4-genmon-plugin";
++    description = "Generic monitor plugin for the Xfce panel";
++    license = lib.licenses.lgpl21Plus;
 +    platforms = lib.platforms.linux;
 +    teams = [ lib.teams.xfce ];
 +  };
 +})
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
 deleted file mode 100644
-index 86dd2246d3d4..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
+index e3e10aa01e57..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
 -  lib,
 -  stdenv,
@@ -96,6 +98,7 @@ index 86dd2246d3d4..000000000000
 -  pkg-config,
 -  libxfce4util,
 -  xfce4-panel,
+-  xfconf,
 -  libxfce4ui,
 -  glib,
 -  gtk3,
@@ -103,12 +106,12 @@ index 86dd2246d3d4..000000000000
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "xfce4-fsguard-plugin";
--  version = "1.2.0";
+-  pname = "xfce4-genmon-plugin";
+-  version = "4.3.0";
 -
 -  src = fetchurl {
--    url = "mirror://xfce/src/panel-plugins/xfce4-fsguard-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-fsguard-plugin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-nkDPPOezThwn1rRC86BniGw1FUtdDE1kSiOQOGEdpk8=";
+-    url = "mirror://xfce/src/panel-plugins/xfce4-genmon-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-genmon-plugin-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-B3GXkR2E5boi57uJXObAONu9jo4AZ+1vTkhQK3FnooI=";
 -  };
 -
 -  strictDeps = true;
@@ -124,19 +127,20 @@ index 86dd2246d3d4..000000000000
 -    libxfce4util
 -    libxfce4ui
 -    xfce4-panel
+-    xfconf
 -    glib
 -    gtk3
 -  ];
 -
 -  passthru.updateScript = gitUpdater {
--    url = "https://gitlab.xfce.org/panel-plugins/xfce4-fsguard-plugin";
--    rev-prefix = "xfce4-fsguard-plugin-";
+-    url = "https://gitlab.xfce.org/panel-plugins/xfce4-genmon-plugin";
+-    rev-prefix = "xfce4-genmon-plugin-";
 -  };
 -
 -  meta = {
--    homepage = "https://docs.xfce.org/panel-plugins/xfce4-fsguard-plugin";
--    description = "Filesystem usage monitor plugin for the Xfce panel";
--    license = lib.licenses.bsd2;
+-    homepage = "https://docs.xfce.org/panel-plugins/xfce4-genmon-plugin";
+-    description = "Generic monitor plugin for the Xfce panel";
+-    license = lib.licenses.lgpl21Plus;
 -    platforms = lib.platforms.linux;
 -    teams = [ lib.teams.xfce ];
 -  };
