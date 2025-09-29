@@ -1,45 +1,59 @@
 From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libuecc: fix build with cmake 4
-Date: Mon, 29 Sep 2025 08:39:36 +0000
-Message-ID: <447115.patch.9a19283b0f9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ecdsautils: don't use pkgs
+Date: Mon, 29 Sep 2025 08:39:37 +0000
+Message-ID: <447115.patch.614ff062ae45@nixpkgs.nixlore.dev>
 In-Reply-To: <447115@nixpkgs.nixlore.dev>
 References: <447115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447115/commits/9a19283b0f9f9393b73dea644534f81b6c2d30ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447115/commits/614ff062ae45812d46b9de8af8db8f645b4b8e2e
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this is bad practise and probably breaks splicing
 ---
- pkgs/by-name/li/libuecc/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/ec/ecdsautils/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libuecc/package.nix b/pkgs/by-name/li/libuecc/package.nix
-index eebb0f2a01c4..becafcf39c36 100644
---- a/pkgs/by-name/li/libuecc/package.nix
-+++ b/pkgs/by-name/li/libuecc/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/ec/ecdsautils/package.nix b/pkgs/by-name/ec/ecdsautils/package.nix
+index ee4560b82c0a..cd3088305ec3 100644
+--- a/pkgs/by-name/ec/ecdsautils/package.nix
++++ b/pkgs/by-name/ec/ecdsautils/package.nix
+@@ -1,7 +1,11 @@
+ {
    lib,
    stdenv,
-   fetchgit,
-+  fetchpatch,
-   cmake,
+-  pkgs,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  doxygen,
++  libuecc,
  }:
  
-@@ -15,6 +16,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1sm05aql75sh13ykgsv3ns4x4zzw9lvzid6misd22gfgf6r9n5fs";
+ let
+@@ -11,19 +15,19 @@ in
+ stdenv.mkDerivation {
+   inherit pname version;
+ 
+-  src = pkgs.fetchFromGitHub {
++  src = fetchFromGitHub {
+     owner = "freifunk-gluon";
+     repo = "ecdsautils";
+     rev = "v${version}";
+     sha256 = "sha256-vGHLAX/XOtePvdT/rljCOdlILHVO20mCt6p+MUi13dg=";
    };
  
-+  patches = [
-+    # Backport CMake 4 support
-+    (fetchpatch {
-+      url = "https://github.com/neocturne/libuecc/commit/b3812bf5ab1777193c4b85863311c33997d141f9.patch";
-+      hash = "sha256-3h+LC5JlSXNiJlEQxSQzC7+5s+nMp+ll2NQQC5HzTf0=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
+-  nativeBuildInputs = with pkgs; [
++  nativeBuildInputs = [
+     cmake
+     pkg-config
+     doxygen
+   ];
+-  buildInputs = with pkgs; [ libuecc ];
++  buildInputs = [ libuecc ];
  
    meta = with lib; {
+     description = "Tiny collection of programs used for ECDSA (keygen, sign, verify)";
