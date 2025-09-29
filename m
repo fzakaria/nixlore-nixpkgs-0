@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attic-client: 0-unstable-2025-09-12 -> 0-unstable-2025-09-24
-Date: Mon, 29 Sep 2025 15:57:45 +0000
-Message-ID: <447032.merged.1759161465@nixpkgs.nixlore.dev>
-In-Reply-To: <447032@nixpkgs.nixlore.dev>
-References: <447032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rpki-client: init at 9.6
+Date: Mon, 29 Sep 2025 16:07:39 +0000
+Message-ID: <446920.rc2388514283@nixpkgs.nixlore.dev>
+In-Reply-To: <446920.rc2386325267@nixpkgs.nixlore.dev>
+References: <446920@nixpkgs.nixlore.dev> <446920.rc2386325267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447032
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446920#discussion_r2388514283
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e504f777592776ff0e6f5cc1f4feb37f574eef0.
+> diff --git a/pkgs/by-name/rp/rpki-client/package.nix b/pkgs/by-name/rp/rpki-client/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +}:
+> +
+> +let
+> +  openbsd = fetchFromGitHub {
+> +    name = "portable";
+> +    owner = "rpki-client";
+> +    repo = "rpki-client-openbsd";
+> +    rev = "master";
+
+Yes, it is a fixed commit
