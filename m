@@ -1,27 +1,51 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] llvmPackages: clean up rebuild avoidance
-Date: Mon, 29 Sep 2025 05:23:46 +0000
-Message-ID: <447071.rc2386736116@nixpkgs.nixlore.dev>
-In-Reply-To: <447071.patch.a398b4e09f0b@nixpkgs.nixlore.dev>
-References: <447071@nixpkgs.nixlore.dev> <447071.patch.a398b4e09f0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdserve: init at 0.4.0
+Date: Mon, 29 Sep 2025 05:27:39 +0000
+Message-ID: <447058.c3345001260@nixpkgs.nixlore.dev>
+In-Reply-To: <447058@nixpkgs.nixlore.dev>
+References: <447058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447071#discussion_r2386736116
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447058#issuecomment-3345001260
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-> @@ -95,37 +95,32 @@ stdenv.mkDerivation (
-> [...]
->        (lib.cmakeFeature "CLANG_TABLEGEN" "${buildLlvmTools.tblgen}/bin/clang-tblgen")
-> +      # Added in LLVM15:
-> +      # `clang-tidy-confusable-chars-gen`: https://github.com/llvm/llvm-project/commit/c3574ef739fbfcc59d405985a3a4fa6f4619ecdb
-> +      (lib.cmakeFeature "CLANG_TIDY_CONFUSABLE_CHARS_GEN" "${buildLlvmTools.tblgen}/bin/clang-tidy-confusable-chars-gen")
->      ]
-> +    ++ lib.optional (lib.versionAtLeast release_version "20") (
-> +      lib.cmakeFeature "LLVM_DIR" "${libllvm.dev}/lib/cmake/llvm"
-> +    )
+## `nixpkgs-review` result
 
-I sorted `LLVM_DIR` up to here so that when llvm 19 is dropped it will already be in the right place instead of left in an unconditional `++ [ … ]` at the bottom.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447058`
+Commit: [`79942c2b713223ceb13bbe28182ba4db50a2c35a`](https://github.com/NixOS/nixpkgs/commit/79942c2b713223ceb13bbe28182ba4db50a2c35a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79942c2b713223ceb13bbe28182ba4db50a2c35a..pull/447058/head))
+Merge: [`a955ddbb72bb43575dc7cf21540e5fc91a92c90f`](https://github.com/NixOS/nixpkgs/commit/a955ddbb72bb43575dc7cf21540e5fc91a92c90f)
+
+Logs: https://github.com/vinnymeller/nixpkgs-review-gha/actions/runs/18086495139
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdserve
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdserve
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mdserve
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mdserve
