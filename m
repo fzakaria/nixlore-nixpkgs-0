@@ -1,33 +1,47 @@
 From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/24] swiftPackages.swift: check for modern CXX interop flag in wrapper
-Date: Mon, 29 Sep 2025 20:19:46 +0000
-Message-ID: <447292.patch.b2e971ac410f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/24] swiftPackages.swift: update cxx-interop-test
+Date: Mon, 29 Sep 2025 20:19:47 +0000
+Message-ID: <447292.patch.e5aaa8c8e995@nixpkgs.nixlore.dev>
 In-Reply-To: <447292@nixpkgs.nixlore.dev>
 References: <447292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447292/commits/b2e971ac410f4757cdc7392aa36b32e927968d19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447292/commits/e5aaa8c8e995baa6bc7a0c8668674fe02dfa1ec7
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This check is what determines whether the appropriate CFLAGS are set so
-that Swift can find the C++ headers it needs for interop
 ---
- pkgs/development/compilers/swift/wrapper/wrapper.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../compilers/swift/cxx-interop-test/src/Package.swift        | 4 ++--
+ .../compilers/swift/cxx-interop-test/src/Sources/main.swift   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/wrapper/wrapper.sh b/pkgs/development/compilers/swift/wrapper/wrapper.sh
-index a0f706dfbe6c..21fba5395123 100644
---- a/pkgs/development/compilers/swift/wrapper/wrapper.sh
-+++ b/pkgs/development/compilers/swift/wrapper/wrapper.sh
-@@ -107,7 +107,7 @@ dontLink=$isFrontend
+diff --git a/pkgs/development/compilers/swift/cxx-interop-test/src/Package.swift b/pkgs/development/compilers/swift/cxx-interop-test/src/Package.swift
+index e11bf47989ba..4c664f22c467 100644
+--- a/pkgs/development/compilers/swift/cxx-interop-test/src/Package.swift
++++ b/pkgs/development/compilers/swift/cxx-interop-test/src/Package.swift
+@@ -1,4 +1,4 @@
+-// swift-tools-version: 5.8
++// swift-tools-version: 5.10
  
- for p in "${params[@]}"; do
-     case "$p" in
--        -enable-cxx-interop | -enable-experimental-cxx-interop)
-+        -cxx-interoperability-mode=default | -enable-cxx-interop | -enable-experimental-cxx-interop)
-             isCxx=1 ;;
-     esac
- done
+ import PackageDescription
+ 
+@@ -9,7 +9,7 @@ let package = Package(
+             name: "CxxInteropTest",
+             path: "Sources",
+             swiftSettings: [
+-                .unsafeFlags(["-enable-experimental-cxx-interop"])
++                .interoperabilityMode(.Cxx)
+             ]
+         )
+     ]
+diff --git a/pkgs/development/compilers/swift/cxx-interop-test/src/Sources/main.swift b/pkgs/development/compilers/swift/cxx-interop-test/src/Sources/main.swift
+index c4ea568704ff..abe1c879beba 100644
+--- a/pkgs/development/compilers/swift/cxx-interop-test/src/Sources/main.swift
++++ b/pkgs/development/compilers/swift/cxx-interop-test/src/Sources/main.swift
+@@ -1,3 +1,3 @@
+ import CxxStdlib
+ 
+-print(String(cxxString: std.string("Hello, world!")))
++print(String(std.string("Hello, world!")))
