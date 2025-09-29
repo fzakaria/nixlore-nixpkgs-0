@@ -1,78 +1,27 @@
-From: "Jack Rosenberg" <github@jackr.eu>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pangolin: fix traefik error
-Date: Mon, 29 Sep 2025 17:14:36 +0000
-Message-ID: <447242.patch.221e0ad60b1c@nixpkgs.nixlore.dev>
-In-Reply-To: <447242@nixpkgs.nixlore.dev>
-References: <447242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.255 -> 3.0.1
+Date: Mon, 29 Sep 2025 17:16:53 +0000
+Message-ID: <447109.c3348128959@nixpkgs.nixlore.dev>
+In-Reply-To: <447109@nixpkgs.nixlore.dev>
+References: <447109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447242/commits/221e0ad60b1c5553439e8157194bd33f8d25705b
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447109#issuecomment-3348128959
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/networking/pangolin.nix  | 38 ++++++++++---------
- 1 file changed, 21 insertions(+), 17 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-index d612f6953904..9b5bdb9d3690 100644
---- a/nixos/modules/services/networking/pangolin.nix
-+++ b/nixos/modules/services/networking/pangolin.nix
-@@ -515,34 +515,38 @@ in
-               tls.certResolver = "letsencrypt";
-             };
-             # Integration API router
--            int-api-router-redirect = lib.mkIf (finalSettings.flags.enable_integration_api) {
-+            int-api-router-redirect = {
-               rule = "Host(`api.${cfg.baseDomain}`)";
-               service = "int-api-service";
-               entryPoints = [ "web" ];
-               middlewares = [ "redirect-to-https" ];
-             };
--            int-api-router = lib.mkIf (finalSettings.flags.enable_integration_api) {
-+            int-api-router = {
-               rule = "Host(`api.${cfg.baseDomain}`)";
-               service = "int-api-service";
-               entryPoints = [ "websecure" ];
-               tls.certResolver = "letsencrypt";
-             };
-           };
--          # could be map
--          services = {
--            # Next.js server
--            next-service.loadBalancer.servers = [
--              { url = "http://localhost:${toString finalSettings.server.next_port}"; }
--            ];
--            # API/WebSocket server
--            api-service.loadBalancer.servers = [
--              { url = "http://localhost:${toString finalSettings.server.external_port}"; }
--            ];
--            # Integration API server
--            int-api-service.loadBalancer.servers = lib.mkIf (finalSettings.flags.enable_integration_api) [
--              { url = "http://localhost:${toString finalSettings.server.integration_port}"; }
--            ];
--          };
-+          # needs to be a mkMerge otherwise will give error about standalone element
-+          services = lib.mkMerge [
-+            {
-+              # Next.js server
-+              next-service.loadBalancer.servers = [
-+                { url = "http://localhost:${toString finalSettings.server.next_port}"; }
-+              ];
-+              # API/WebSocket server
-+              api-service.loadBalancer.servers = [
-+                { url = "http://localhost:${toString finalSettings.server.external_port}"; }
-+              ];
-+            }
-+            (lib.mkIf (finalSettings.flags.enable_integration_api) {
-+              # Integration API server
-+              int-api-service.loadBalancer.servers = [
-+                { url = "http://localhost:${toString finalSettings.server.integration_port}"; }
-+              ];
-+            })
-+          ];
-         };
-       };
-     };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447109`
+Commit: `a20ffdf70567fbb89169f5f2e9018d3ca5b02257`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
