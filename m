@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiosonic: 0.24.0 -> 0.26.0
-Date: Mon, 29 Sep 2025 18:05:53 +0000
-Message-ID: <447149.merged.1759169153@nixpkgs.nixlore.dev>
-In-Reply-To: <447149@nixpkgs.nixlore.dev>
-References: <447149@nixpkgs.nixlore.dev>
+Subject: Re: barrier: unmaintained, alternative suggested by upstream, build fails
+Date: Mon, 29 Sep 2025 18:07:23 +0000
+Message-ID: <447239.c3348336664@nixpkgs.nixlore.dev>
+In-Reply-To: <447239@nixpkgs.nixlore.dev>
+References: <447239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447149
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447239#issuecomment-3348336664
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e36cfeaada90b198c2df3bf9d59fbfb4354724c.
+I am no longer involved with Input Leap.
