@@ -1,20 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "not-mln" <not-mln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dask-awkward: mark as broken for dask > 2025.4.0
-Date: Mon, 29 Sep 2025 21:42:48 +0000
-Message-ID: <446595.r3281875373@nixpkgs.nixlore.dev>
-In-Reply-To: <446595@nixpkgs.nixlore.dev>
-References: <446595@nixpkgs.nixlore.dev>
+Subject: Re: keyboard backlight no work out off hibernate !
+Date: Mon, 29 Sep 2025 22:28:03 +0000
+Message-ID: <446562.c3349263844@nixpkgs.nixlore.dev>
+In-Reply-To: <446562@nixpkgs.nixlore.dev>
+References: <446562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446595#pullrequestreview-3281875373
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446562#issuecomment-3349263844
+X-GitHub-Login: not-mln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think I've found the reason. If you restart the hid_asus module after waking up from hibernation, the keyboard backlight starts to adjust!!!
 
-Thanks.
-For reference: https://github.com/dask-contrib/dask-awkward/pull/582#issuecomment-3339124634
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+sudo modprobe -r hid_asus
+sudo modprobe  hid_asus
