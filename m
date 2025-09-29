@@ -1,41 +1,70 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kcli: drop
-Date: Mon, 29 Sep 2025 02:24:31 +0000
-Message-ID: <447051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kcli: drop
+Date: Mon, 29 Sep 2025 02:24:32 +0000
+Message-ID: <447051.patch.ad1dd8bd547d@nixpkgs.nixlore.dev>
+In-Reply-To: <447051@nixpkgs.nixlore.dev>
+References: <447051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447051/commits/ad1dd8bd547d941e87e9793b4285989243d62660
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No active substantial contributors.
+Has been marked broken for a full release cycle.
 
-Broken since at least 24.11 branchoff, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
-
-- [X] Package drops: aliases.nix entry added.
-- [X]  `rg --word-regexp ${pname}` run and verified to not contain references to this package (outside of aliases.nix and release notes).
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Dropping per RFC 180.
 ---
+ pkgs/by-name/kc/kcli/package.nix | 29 -----------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 29 deletions(-)
+ delete mode 100644 pkgs/by-name/kc/kcli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447051
-base-commit: c7529b48293cb4d7b67246953b9eef2db3a3f404
+diff --git a/pkgs/by-name/kc/kcli/package.nix b/pkgs/by-name/kc/kcli/package.nix
+deleted file mode 100644
+index ab609f2d8752..000000000000
+--- a/pkgs/by-name/kc/kcli/package.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-}:
+-
+-buildGoModule rec {
+-  pname = "kcli";
+-  version = "1.8.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "cswank";
+-    repo = "kcli";
+-    rev = version;
+-    sha256 = "0whijr2r2j5bvfy8jgmpxsa0zvwk5kfjlpnkw4za5k35q7bjffls";
+-  };
+-
+-  vendorHash = null;
+-
+-  subPackages = [ "." ];
+-
+-  meta = with lib; {
+-    description = "Kafka command line browser";
+-    homepage = "https://github.com/cswank/kcli";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ cswank ];
+-    broken = true; # vendor isn't reproducible with go > 1.17: nix-build -A $name.goModules --check
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9be2aa75960a..fa37c831c3ea 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1251,6 +1251,7 @@ mapAliases {
+   kanidm_1_4 = throw "'kanidm_1_4' has been removed as it has reached end of life"; # Added 2025-06-18
+   kanidmWithSecretProvisioning_1_4 = throw "'kanidmWithSecretProvisioning_1_4' has been removed as it has reached end of life"; # Added 2025-06-18
+   kbibtex = throw "'kbibtex' has been removed, as it is unmaintained upstream"; # Added 2025-08-30
++  kcli = throw "kcli has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
+   kdbplus = throw "'kdbplus' has been removed from nixpkgs"; # Added 2024-05-06
+   kdeconnect = throw "'kdeconnect' has been renamed to/replaced by 'plasma5Packages.kdeconnect-kde'"; # Converted to throw 2024-10-17
+   keepkey_agent = keepkey-agent; # added 2024-01-06
