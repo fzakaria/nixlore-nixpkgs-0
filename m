@@ -1,420 +1,147 @@
 From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/29] xfce: move to by-name
-Date: Mon, 29 Sep 2025 16:55:52 +0000
-Message-ID: <447235.patch.4f450c0fae68@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/29] xfce4-cpufreq-plugin: move to by-name
+Date: Mon, 29 Sep 2025 16:55:53 +0000
+Message-ID: <447235.patch.dfb47f5501bf@nixpkgs.nixlore.dev>
 In-Reply-To: <447235@nixpkgs.nixlore.dev>
 References: <447235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/4f450c0fae685ed568d9eb68691932cd3854bcfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/dfb47f5501bfac25591fcaf0c5b0504d0aeba51d
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xf/xfce/package.nix | 187 +++++++++++++++++++++++++++++++
- pkgs/desktops/xfce/default.nix   | 187 -------------------------------
- pkgs/top-level/all-packages.nix  |   1 -
- 3 files changed, 187 insertions(+), 188 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce/package.nix
- delete mode 100644 pkgs/desktops/xfce/default.nix
+ .../xf/xfce4-cpufreq-plugin/package.nix       | 57 +++++++++++++++++++
+ .../xfce4-cpufreq-plugin/default.nix          | 57 -------------------
+ 2 files changed, 57 insertions(+), 57 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-cpufreq-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce/package.nix b/pkgs/by-name/xf/xfce/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-cpufreq-plugin/package.nix b/pkgs/by-name/xf/xfce4-cpufreq-plugin/package.nix
 new file mode 100644
-index 000000000000..c74183e49995
+index 000000000000..e7d31cffa48e
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce/package.nix
-@@ -0,0 +1,187 @@
++++ b/pkgs/by-name/xf/xfce4-cpufreq-plugin/package.nix
+@@ -0,0 +1,57 @@
 +{
-+  config,
++  stdenv,
 +  lib,
-+  linuxPackages,
-+  pkgs,
-+  generateSplicesForMkScope,
-+  makeScopeWithSplicing',
++  fetchFromGitLab,
++  gettext,
++  meson,
++  ninja,
++  pkg-config,
++  glib,
++  gtk3,
++  libxfce4ui,
++  libxfce4util,
++  xfce4-panel,
++  xfconf,
++  gitUpdater,
 +}:
 +
-+makeScopeWithSplicing' {
-+  otherSplices = generateSplicesForMkScope "xfce";
-+  f = (
-+    self:
-+    let
-+      inherit (self) callPackage;
-+    in
-+    {
-+      #### NixOS support
-+
-+      genericUpdater = pkgs.genericUpdater;
-+
-+      mkXfceDerivation = callPackage ./mkXfceDerivation.nix { };
-+
-+      #### CORE
-+
-+      exo = callPackage ./core/exo { };
-+
-+      garcon = callPackage ./core/garcon { };
-+
-+      libxfce4ui = callPackage ./core/libxfce4ui { };
-+
-+      libxfce4util = callPackage ./core/libxfce4util { };
-+
-+      libxfce4windowing = callPackage ./core/libxfce4windowing { };
-+
-+      thunar-unwrapped = callPackage ./core/thunar { };
-+
-+      thunar = callPackage ./core/thunar/wrapper.nix { };
-+
-+      thunar-volman = callPackage ./core/thunar-volman { };
-+
-+      thunar-archive-plugin = callPackage ./thunar-plugins/archive { };
-+
-+      thunar-dropbox-plugin = callPackage ./thunar-plugins/dropbox { };
-+
-+      thunar-media-tags-plugin = callPackage ./thunar-plugins/media-tags { };
-+
-+      thunar-vcs-plugin = callPackage ./thunar-plugins/vcs { };
-+
-+      tumbler = callPackage ./core/tumbler { };
-+
-+      xfce4-panel = callPackage ./core/xfce4-panel { };
-+
-+      xfce4-session = callPackage ./core/xfce4-session { };
-+
-+      xfce4-settings = callPackage ./core/xfce4-settings { };
-+
-+      xfce4-power-manager = callPackage ./core/xfce4-power-manager { };
-+
-+      xfconf = callPackage ./core/xfconf { };
-+
-+      xfdesktop = callPackage ./core/xfdesktop { };
-+
-+      xfwm4 = callPackage ./core/xfwm4 { };
-+
-+      xfce4-appfinder = callPackage ./core/xfce4-appfinder { };
-+
-+      xfce4-dev-tools = callPackage ./core/xfce4-dev-tools { };
-+
-+      #### APPLICATIONS
-+
-+      catfish = callPackage ./applications/catfish { };
-+
-+      gigolo = callPackage ./applications/gigolo { };
-+
-+      mousepad = callPackage ./applications/mousepad { };
-+
-+      orage = callPackage ./applications/orage { };
-+
-+      parole = callPackage ./applications/parole { };
-+
-+      ristretto = callPackage ./applications/ristretto { };
-+
-+      xfmpc = callPackage ./applications/xfmpc { };
-+
-+      xfce4-taskmanager = callPackage ./applications/xfce4-taskmanager { };
-+
-+      xfce4-dict = callPackage ./applications/xfce4-dict { };
-+
-+      xfce4-terminal = callPackage ./applications/xfce4-terminal { };
-+
-+      xfce4-screensaver = callPackage ./applications/xfce4-screensaver { };
-+
-+      xfce4-screenshooter = callPackage ./applications/xfce4-screenshooter { };
-+
-+      xfdashboard = callPackage ./applications/xfdashboard { };
-+
-+      xfce4-volumed-pulse = callPackage ./applications/xfce4-volumed-pulse { };
-+
-+      xfce4-notifyd = callPackage ./applications/xfce4-notifyd { };
-+
-+      xfburn = callPackage ./applications/xfburn { };
-+
-+      xfce4-panel-profiles = callPackage ./applications/xfce4-panel-profiles { };
-+
-+      #### ART
-+
-+      xfce4-icon-theme = callPackage ./art/xfce4-icon-theme { };
-+
-+      xfwm4-themes = callPackage ./art/xfwm4-themes { };
-+
-+      #### PANEL PLUGINS
-+
-+      xfce4-alsa-plugin = callPackage ./panel-plugins/xfce4-alsa-plugin { };
-+
-+      xfce4-battery-plugin = callPackage ./panel-plugins/xfce4-battery-plugin { };
-+
-+      xfce4-clipman-plugin = callPackage ./panel-plugins/xfce4-clipman-plugin { };
-+
-+      xfce4-cpufreq-plugin = callPackage ./panel-plugins/xfce4-cpufreq-plugin { };
-+
-+      xfce4-cpugraph-plugin = callPackage ./panel-plugins/xfce4-cpugraph-plugin { };
-+
-+      xfce4-dockbarx-plugin = callPackage ./panel-plugins/xfce4-dockbarx-plugin { };
-+
-+      xfce4-docklike-plugin = callPackage ./panel-plugins/xfce4-docklike-plugin { };
-+
-+      xfce4-eyes-plugin = callPackage ./panel-plugins/xfce4-eyes-plugin { };
-+
-+      xfce4-fsguard-plugin = callPackage ./panel-plugins/xfce4-fsguard-plugin { };
-+
-+      xfce4-genmon-plugin = callPackage ./panel-plugins/xfce4-genmon-plugin { };
-+
-+      xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin { };
-+
-+      xfce4-netload-plugin = callPackage ./panel-plugins/xfce4-netload-plugin { };
-+
-+      xfce4-notes-plugin = callPackage ./panel-plugins/xfce4-notes-plugin { };
-+
-+      xfce4-mailwatch-plugin = callPackage ./panel-plugins/xfce4-mailwatch-plugin { };
-+
-+      xfce4-mpc-plugin = callPackage ./panel-plugins/xfce4-mpc-plugin { };
-+
-+      xfce4-sensors-plugin = callPackage ./panel-plugins/xfce4-sensors-plugin {
-+        libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
-+      };
-+
-+      xfce4-systemload-plugin = callPackage ./panel-plugins/xfce4-systemload-plugin { };
-+
-+      xfce4-time-out-plugin = callPackage ./panel-plugins/xfce4-time-out-plugin { };
-+
-+      xfce4-timer-plugin = callPackage ./panel-plugins/xfce4-timer-plugin { };
-+
-+      xfce4-verve-plugin = callPackage ./panel-plugins/xfce4-verve-plugin { };
-+
-+      xfce4-xkb-plugin = callPackage ./panel-plugins/xfce4-xkb-plugin { };
-+
-+      xfce4-weather-plugin = callPackage ./panel-plugins/xfce4-weather-plugin { };
-+
-+      xfce4-whiskermenu-plugin = callPackage ./panel-plugins/xfce4-whiskermenu-plugin { };
-+
-+      xfce4-windowck-plugin = callPackage ./panel-plugins/xfce4-windowck-plugin { };
-+
-+      xfce4-pulseaudio-plugin = callPackage ./panel-plugins/xfce4-pulseaudio-plugin { };
-+
-+    }
-+    // lib.optionalAttrs config.allowAliases {
-+      #### ALIASES
-+
-+      automakeAddFlags = throw "xfce.automakeAddFlags has been removed: this setup-hook is no longer used in Nixpkgs"; # added 2024-03-24
-+
-+      xinitrc = self.xfce4-session.xinitrc; # added 2019-11-04
-+
-+      thunar-bare = self.thunar-unwrapped; # added 2019-11-04
-+
-+      xfce4-datetime-plugin = throw ''
-+        xfce4-datetime-plugin has been removed: this plugin has been merged into the xfce4-panel's built-in clock
-+        plugin and thus no longer maintained upstream, see https://gitlab.xfce.org/xfce/xfce4-panel/-/issues/563.
-+      ''; # Added 2025-05-20
-+
-+      xfce4-embed-plugin = throw "xfce4-embed-plugin has been removed, as it was broken"; # Added 2024-07-15
-+
-+      xfce4-hardware-monitor-plugin = throw "xfce.xfce4-hardware-monitor-plugin has been removed: abandoned by upstream and does not build"; # added 2023-01-15
-+      xfce4-namebar-plugin = throw "xfce.xfce4-namebar-plugin has been removed: abandoned by upstream and does not build"; # added 2024-05-08
-+    }
-+  );
-+}
-diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xfce4-cpufreq-plugin";
++  version = "1.3.0";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.xfce.org";
++    owner = "panel-plugins";
++    repo = "xfce4-cpufreq-plugin";
++    tag = "xfce4-cpufreq-plugin-${finalAttrs.version}";
++    hash = "sha256-IJ0gOzMs2JBS8KIlD5NHyUOf53PtTytm8J/j+5AEh5E=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    gettext
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    libxfce4ui
++    libxfce4util
++    xfce4-panel
++    xfconf
++  ];
++
++  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-cpufreq-plugin-"; };
++
++  meta = {
++    description = "CPU Freq load plugin for Xfce panel";
++    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-cpufreq-plugin";
++    license = lib.licenses.gpl2Plus;
++    teams = [ lib.teams.xfce ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix
 deleted file mode 100644
-index c74183e49995..000000000000
---- a/pkgs/desktops/xfce/default.nix
+index e7d31cffa48e..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix
 +++ /dev/null
-@@ -1,187 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
--  config,
+-  stdenv,
 -  lib,
--  linuxPackages,
--  pkgs,
--  generateSplicesForMkScope,
--  makeScopeWithSplicing',
+-  fetchFromGitLab,
+-  gettext,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  glib,
+-  gtk3,
+-  libxfce4ui,
+-  libxfce4util,
+-  xfce4-panel,
+-  xfconf,
+-  gitUpdater,
 -}:
 -
--makeScopeWithSplicing' {
--  otherSplices = generateSplicesForMkScope "xfce";
--  f = (
--    self:
--    let
--      inherit (self) callPackage;
--    in
--    {
--      #### NixOS support
--
--      genericUpdater = pkgs.genericUpdater;
--
--      mkXfceDerivation = callPackage ./mkXfceDerivation.nix { };
--
--      #### CORE
--
--      exo = callPackage ./core/exo { };
--
--      garcon = callPackage ./core/garcon { };
--
--      libxfce4ui = callPackage ./core/libxfce4ui { };
--
--      libxfce4util = callPackage ./core/libxfce4util { };
--
--      libxfce4windowing = callPackage ./core/libxfce4windowing { };
--
--      thunar-unwrapped = callPackage ./core/thunar { };
--
--      thunar = callPackage ./core/thunar/wrapper.nix { };
--
--      thunar-volman = callPackage ./core/thunar-volman { };
--
--      thunar-archive-plugin = callPackage ./thunar-plugins/archive { };
--
--      thunar-dropbox-plugin = callPackage ./thunar-plugins/dropbox { };
--
--      thunar-media-tags-plugin = callPackage ./thunar-plugins/media-tags { };
--
--      thunar-vcs-plugin = callPackage ./thunar-plugins/vcs { };
--
--      tumbler = callPackage ./core/tumbler { };
--
--      xfce4-panel = callPackage ./core/xfce4-panel { };
--
--      xfce4-session = callPackage ./core/xfce4-session { };
--
--      xfce4-settings = callPackage ./core/xfce4-settings { };
--
--      xfce4-power-manager = callPackage ./core/xfce4-power-manager { };
--
--      xfconf = callPackage ./core/xfconf { };
--
--      xfdesktop = callPackage ./core/xfdesktop { };
--
--      xfwm4 = callPackage ./core/xfwm4 { };
--
--      xfce4-appfinder = callPackage ./core/xfce4-appfinder { };
--
--      xfce4-dev-tools = callPackage ./core/xfce4-dev-tools { };
--
--      #### APPLICATIONS
--
--      catfish = callPackage ./applications/catfish { };
--
--      gigolo = callPackage ./applications/gigolo { };
--
--      mousepad = callPackage ./applications/mousepad { };
--
--      orage = callPackage ./applications/orage { };
--
--      parole = callPackage ./applications/parole { };
--
--      ristretto = callPackage ./applications/ristretto { };
--
--      xfmpc = callPackage ./applications/xfmpc { };
--
--      xfce4-taskmanager = callPackage ./applications/xfce4-taskmanager { };
--
--      xfce4-dict = callPackage ./applications/xfce4-dict { };
--
--      xfce4-terminal = callPackage ./applications/xfce4-terminal { };
--
--      xfce4-screensaver = callPackage ./applications/xfce4-screensaver { };
--
--      xfce4-screenshooter = callPackage ./applications/xfce4-screenshooter { };
--
--      xfdashboard = callPackage ./applications/xfdashboard { };
--
--      xfce4-volumed-pulse = callPackage ./applications/xfce4-volumed-pulse { };
--
--      xfce4-notifyd = callPackage ./applications/xfce4-notifyd { };
--
--      xfburn = callPackage ./applications/xfburn { };
--
--      xfce4-panel-profiles = callPackage ./applications/xfce4-panel-profiles { };
--
--      #### ART
--
--      xfce4-icon-theme = callPackage ./art/xfce4-icon-theme { };
--
--      xfwm4-themes = callPackage ./art/xfwm4-themes { };
--
--      #### PANEL PLUGINS
--
--      xfce4-alsa-plugin = callPackage ./panel-plugins/xfce4-alsa-plugin { };
--
--      xfce4-battery-plugin = callPackage ./panel-plugins/xfce4-battery-plugin { };
--
--      xfce4-clipman-plugin = callPackage ./panel-plugins/xfce4-clipman-plugin { };
--
--      xfce4-cpufreq-plugin = callPackage ./panel-plugins/xfce4-cpufreq-plugin { };
--
--      xfce4-cpugraph-plugin = callPackage ./panel-plugins/xfce4-cpugraph-plugin { };
--
--      xfce4-dockbarx-plugin = callPackage ./panel-plugins/xfce4-dockbarx-plugin { };
--
--      xfce4-docklike-plugin = callPackage ./panel-plugins/xfce4-docklike-plugin { };
--
--      xfce4-eyes-plugin = callPackage ./panel-plugins/xfce4-eyes-plugin { };
--
--      xfce4-fsguard-plugin = callPackage ./panel-plugins/xfce4-fsguard-plugin { };
--
--      xfce4-genmon-plugin = callPackage ./panel-plugins/xfce4-genmon-plugin { };
--
--      xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin { };
--
--      xfce4-netload-plugin = callPackage ./panel-plugins/xfce4-netload-plugin { };
--
--      xfce4-notes-plugin = callPackage ./panel-plugins/xfce4-notes-plugin { };
--
--      xfce4-mailwatch-plugin = callPackage ./panel-plugins/xfce4-mailwatch-plugin { };
--
--      xfce4-mpc-plugin = callPackage ./panel-plugins/xfce4-mpc-plugin { };
--
--      xfce4-sensors-plugin = callPackage ./panel-plugins/xfce4-sensors-plugin {
--        libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
--      };
--
--      xfce4-systemload-plugin = callPackage ./panel-plugins/xfce4-systemload-plugin { };
--
--      xfce4-time-out-plugin = callPackage ./panel-plugins/xfce4-time-out-plugin { };
--
--      xfce4-timer-plugin = callPackage ./panel-plugins/xfce4-timer-plugin { };
--
--      xfce4-verve-plugin = callPackage ./panel-plugins/xfce4-verve-plugin { };
--
--      xfce4-xkb-plugin = callPackage ./panel-plugins/xfce4-xkb-plugin { };
--
--      xfce4-weather-plugin = callPackage ./panel-plugins/xfce4-weather-plugin { };
--
--      xfce4-whiskermenu-plugin = callPackage ./panel-plugins/xfce4-whiskermenu-plugin { };
--
--      xfce4-windowck-plugin = callPackage ./panel-plugins/xfce4-windowck-plugin { };
--
--      xfce4-pulseaudio-plugin = callPackage ./panel-plugins/xfce4-pulseaudio-plugin { };
--
--    }
--    // lib.optionalAttrs config.allowAliases {
--      #### ALIASES
--
--      automakeAddFlags = throw "xfce.automakeAddFlags has been removed: this setup-hook is no longer used in Nixpkgs"; # added 2024-03-24
--
--      xinitrc = self.xfce4-session.xinitrc; # added 2019-11-04
--
--      thunar-bare = self.thunar-unwrapped; # added 2019-11-04
--
--      xfce4-datetime-plugin = throw ''
--        xfce4-datetime-plugin has been removed: this plugin has been merged into the xfce4-panel's built-in clock
--        plugin and thus no longer maintained upstream, see https://gitlab.xfce.org/xfce/xfce4-panel/-/issues/563.
--      ''; # Added 2025-05-20
--
--      xfce4-embed-plugin = throw "xfce4-embed-plugin has been removed, as it was broken"; # Added 2024-07-15
--
--      xfce4-hardware-monitor-plugin = throw "xfce.xfce4-hardware-monitor-plugin has been removed: abandoned by upstream and does not build"; # added 2023-01-15
--      xfce4-namebar-plugin = throw "xfce.xfce4-namebar-plugin has been removed: abandoned by upstream and does not build"; # added 2024-05-08
--    }
--  );
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3b820574ef8..b158434a9d84 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14207,7 +14207,6 @@ with pkgs;
-   # Needed for elementary's gala, wingpanel and greeter until support for higher versions is provided
-   pantheon = recurseIntoAttrs (callPackage ../desktops/pantheon { });
- 
--  xfce = recurseIntoAttrs (callPackage ../desktops/xfce { });
- 
-   inherit
-     (callPackages ../applications/misc/redshift {
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "xfce4-cpufreq-plugin";
+-  version = "1.3.0";
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.xfce.org";
+-    owner = "panel-plugins";
+-    repo = "xfce4-cpufreq-plugin";
+-    tag = "xfce4-cpufreq-plugin-${finalAttrs.version}";
+-    hash = "sha256-IJ0gOzMs2JBS8KIlD5NHyUOf53PtTytm8J/j+5AEh5E=";
+-  };
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    gettext
+-    meson
+-    ninja
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gtk3
+-    libxfce4ui
+-    libxfce4util
+-    xfce4-panel
+-    xfconf
+-  ];
+-
+-  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-cpufreq-plugin-"; };
+-
+-  meta = {
+-    description = "CPU Freq load plugin for Xfce panel";
+-    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-cpufreq-plugin";
+-    license = lib.licenses.gpl2Plus;
+-    teams = [ lib.teams.xfce ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
