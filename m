@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_clickhouse:_25.8.2.29-lts_=E2=86=92_25.9.2.1-st?= =?utf-8?q?able,_clickhouse-lts:_25.8.2.29-lts_=E2=86=92_25.8.7.3-lts?=
-Date: Mon, 29 Sep 2025 09:32:55 +0000
-Message-ID: <446089.c3345955409@nixpkgs.nixlore.dev>
-In-Reply-To: <446089@nixpkgs.nixlore.dev>
-References: <446089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cook-cli: 0.14.0 -> 0.18.1
+Date: Mon, 29 Sep 2025 09:36:48 +0000
+Message-ID: <446071.c3345974279@nixpkgs.nixlore.dev>
+In-Reply-To: <446071@nixpkgs.nixlore.dev>
+References: <446071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446089#issuecomment-3345955409
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446071#issuecomment-3345974279
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu Done
+I've now bumped this to `0.18.1` which fixed a major bug and also doesn't require the packaging workarounds it did before.
