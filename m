@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cakeforcat" <cakeforcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.exercism-cli-fish-wrapper: 0-unstable-2025-09-04 -> 0-unstable-2025-09-28
-Date: Mon, 29 Sep 2025 10:09:14 +0000
-Message-ID: <447130.patch.05dd4a615026@nixpkgs.nixlore.dev>
-In-Reply-To: <447130@nixpkgs.nixlore.dev>
-References: <447130@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vscode-extensions.ndonfris.fish-lsp_0.1.14_?= =?utf-8?q?=E2=86=92_0.1.15?=
+Date: Mon, 29 Sep 2025 10:11:19 +0000
+Message-ID: <447131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447130/commits/05dd4a615026ef8dced6606573be82dfaa38dbcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447131
+X-GitHub-Login: cakeforcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-index d38ce32b8e06..1c1c68379677 100644
---- a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-+++ b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-@@ -6,13 +6,13 @@
- }:
- buildFishPlugin {
-   pname = "exercism-cli-fish-wrapper";
--  version = "0-unstable-2025-09-04";
-+  version = "0-unstable-2025-09-28";
- 
-   src = fetchFromGitHub {
-     owner = "glennj";
-     repo = "exercism-cli-fish-wrapper";
--    rev = "446420f62144aa6b1cbdd64d0429ba8bd4123dfc";
--    hash = "sha256-HTRC47BMQaVkxXr2f81enL2Tr9ZoFN3X5RZdmAiGXtU=";
-+    rev = "f6627c00324b2599239e3835af39adce04e1091c";
-+    hash = "sha256-bS1NN6oWi5j9uPwhuMApDRZlVYwOwlIC9NcdBZ9noL8=";
-   };
- 
-   passthru.updateScript = unstableGitUpdater { };
+- Unstable (25.11)
+
+### Package name
+
+vscode-extensions.ndonfris.fish-lsp
+
+### Upstream version
+
+0.1.15
+
+### Nixpkgs version
+
+0.1.14
+
+### Changelog
+
+https://github.com/ndonfris/vscode-fish-lsp/releases/tag/v0.1.15
+
+### Additional context
+
+Fixes the missing "chalk" dependency missing
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/447131
