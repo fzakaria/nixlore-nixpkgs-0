@@ -1,86 +1,53 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "haskellPackages.kmonad: mark as broken on darwin"
-Date: Mon, 29 Sep 2025 10:33:38 +0000
-Message-ID: <447134.patch.09c0832e17b8@nixpkgs.nixlore.dev>
-In-Reply-To: <447134@nixpkgs.nixlore.dev>
-References: <447134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add jackr and sigmasquadron to maintaners
+Date: Mon, 29 Sep 2025 10:35:49 +0000
+Message-ID: <447135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447134/commits/09c0832e17b8d4f972452857f0e328354c6fb4cb
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447135
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit bee4fcb001334bf98cfe158e7a9b91e3adb78cf1.
+## Things done
 
-Reason for revert: Seems like the build failures have been resolved in
-the meantime (thanks ivy for the report).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml      | 1 -
- .../configuration-hackage2nix/transitive-broken.yaml         | 5 -----
- pkgs/development/haskell-modules/hackage-packages.nix        | 2 --
- 3 files changed, 8 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index bebe29afabe4..0f06aa577172 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -711,7 +711,6 @@ unsupported-platforms:
-   iwlib:                                        [ platforms.darwin ]
-   Jazzkell:                                     [ platforms.darwin ] # depends on Euterpea
-   jsaddle-webkit2gtk:                           [ platforms.darwin ]
--  kmonad:                                       [ platforms.darwin ]
-   Kulitta:                                      [ platforms.darwin ] # depends on Euterpea
-   LambdaHack:                                   [ platforms.darwin ]
-   libmodbus:                                    [ platforms.darwin ]
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index 6c2b389503a2..41803d6cd10e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -35,7 +35,6 @@ dont-distribute-packages:
-  - AERN-RnToRm
-  - AERN-RnToRm-Plot
-  - aeson-native
-- - aeson_1_5_6_0
-  - affine
-  - afis
-  - afv
-@@ -313,7 +312,6 @@ dont-distribute-packages:
-  - boots-cloud
-  - boots-web
-  - borel
-- - botan-low
-  - both
-  - bound-gen
-  - BPS
-@@ -1649,9 +1647,6 @@ dont-distribute-packages:
-  - hsql-odbc
-  - hsql-postgresql
-  - hsql-sqlite3
-- - hsqml-datamodel-vinyl
-- - hsqml-demo-morris
-- - hsqml-morris
-  - hsreadability
-  - hssourceinfo
-  - hssqlppp-th
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 27b38ff129d6..06b7b99e5cd7 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -114355,7 +114355,6 @@ self: {
-       ];
-       description = "Low-level Botan bindings";
-       license = lib.licenses.bsd3;
--      hydraPlatforms = lib.platforms.none;
-       maintainers = [ lib.maintainers.mikatammi ];
-     }
-   ) { };
-@@ -401807,7 +401806,6 @@ self: {
-       testToolDepends = [ hspec-discover ];
-       description = "Advanced keyboard remapping utility";
-       license = lib.licenses.mit;
--      badPlatforms = lib.platforms.darwin;
-       mainProgram = "kmonad";
-       maintainers = [ lib.maintainers.slotThe ];
-     }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447135
+base-commit: 80a69276826e448b8c8b9e0f27f93cf1f353249c
