@@ -1,55 +1,97 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openlist: 4.1.0 -> 4.1.4
-Date: Mon, 29 Sep 2025 05:45:42 +0000
-Message-ID: <447080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openlist: 4.1.0 -> 4.1.3
+Date: Mon, 29 Sep 2025 05:45:43 +0000
+Message-ID: <447080.patch.a4533710cf9f@nixpkgs.nixlore.dev>
+In-Reply-To: <447080@nixpkgs.nixlore.dev>
+References: <447080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447080/commits/a4533710cf9f8d37122a41b209b97674cf7cbe50
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Downgrade pnpm to v9 to fix openlist.frontend.pnpmDeps
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/openlist/frontend.nix | 16 ++++++++--------
+ pkgs/by-name/op/openlist/package.nix  |  6 +++---
+ 2 files changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447080
-base-commit: 5b1cf226634af66e0d55b5230fcf480c85a61379
+diff --git a/pkgs/by-name/op/openlist/frontend.nix b/pkgs/by-name/op/openlist/frontend.nix
+index e77a1a611279..b6e51683576a 100644
+--- a/pkgs/by-name/op/openlist/frontend.nix
++++ b/pkgs/by-name/op/openlist/frontend.nix
+@@ -5,35 +5,35 @@
+   fetchzip,
+ 
+   nodejs,
+-  pnpm_10,
++  pnpm_9,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "openlist-frontend";
+-  version = "4.1.0";
++  version = "4.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenListTeam";
+     repo = "OpenList-Frontend";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-E1kdoTLL9SloSJBYB277BVYwgKp8rmFYmCj9yb6Otuw=";
++    hash = "sha256-HYXYBK+7/Tbov55vqVmxb4Vb5yy0qqW2WheOJSfgwEs=";
+   };
+ 
+   i18n = fetchzip {
+     url = "https://github.com/OpenListTeam/OpenList-Frontend/releases/download/v${finalAttrs.version}/i18n.tar.gz";
+-    hash = "sha256-/g6TXeCo+tkqE5xF2foghATErGEWUZuxtg70uDA5UFA=";
++    hash = "sha256-zj3LQ9NfFYQavcD/W8qwLCLahsDXdaen+noFVZ8NcBg=";
+     stripRoot = false;
+   };
+ 
+   nativeBuildInputs = [
+     nodejs
+-    pnpm_10.configHook
++    pnpm_9.configHook
+   ];
+ 
+-  pnpmDeps = pnpm_10.fetchDeps {
++  pnpmDeps = pnpm_9.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    fetcherVersion = 1;
+-    hash = "sha256-lWrh7jRx8DkwPZkk5Eh9YndfLsPIwCOUeLdieonZBgI=";
++    fetcherVersion = 2;
++    hash = "sha256-0XmUcM+sZnoHF1N9gdnScGwEqH55eLv9I+7xYN7CnIA=";
+   };
+ 
+   buildPhase = ''
+diff --git a/pkgs/by-name/op/openlist/package.nix b/pkgs/by-name/op/openlist/package.nix
+index 3132672e117f..adfba471baa8 100644
+--- a/pkgs/by-name/op/openlist/package.nix
++++ b/pkgs/by-name/op/openlist/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "openlist";
+-  version = "4.1.0";
++  version = "4.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenListTeam";
+     repo = "OpenList";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-505rEnqIwn1EGhzqhcVWYgYqyPsV/obJzaHaK9W2tVA=";
++    hash = "sha256-Pz6sW7cF3PTTPi4xyJEPkKVpN9tLP17n4O9dW5bGnUU=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
+   frontend = callPackage ./frontend.nix { };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-J8ssJbILb3Gf6Br/PYkRAn4Haduf82iCYCfSAEi3nO4=";
++  vendorHash = "sha256-HMUP6u5JXnj9My/8GxGex0GsJE96W/Ez6wzYSbDP8aU=";
+ 
+   buildInputs = [ fuse ];
+ 
