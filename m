@@ -1,183 +1,157 @@
 From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/29] xfce4-clipman-plugin: move to by-name
-Date: Mon, 29 Sep 2025 16:55:56 +0000
-Message-ID: <447235.patch.f19ae77739c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/29] xfce4-windowck-plugin: move to by-name
+Date: Mon, 29 Sep 2025 16:55:57 +0000
+Message-ID: <447235.patch.6b4bf7c09d3b@nixpkgs.nixlore.dev>
 In-Reply-To: <447235@nixpkgs.nixlore.dev>
 References: <447235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/f19ae77739c917468091841a9e21b872ab22e5d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/6b4bf7c09d3b5b233ee2764a49823e781faa856d
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xf/xfce4-clipman-plugin/package.nix       | 75 +++++++++++++++++++
- .../xfce4-clipman-plugin/default.nix          | 75 -------------------
- 2 files changed, 75 insertions(+), 75 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce4-clipman-plugin/package.nix
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
+ .../xf/xfce4-windowck-plugin/package.nix      | 62 +++++++++++++++++++
+ .../xfce4-windowck-plugin/default.nix         | 62 -------------------
+ 2 files changed, 62 insertions(+), 62 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-windowck-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce4-clipman-plugin/package.nix b/pkgs/by-name/xf/xfce4-clipman-plugin/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-windowck-plugin/package.nix b/pkgs/by-name/xf/xfce4-windowck-plugin/package.nix
 new file mode 100644
-index 000000000000..91228bf7e6ba
+index 000000000000..638db060387b
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce4-clipman-plugin/package.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/by-name/xf/xfce4-windowck-plugin/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  stdenv,
 +  lib,
-+  fetchFromGitLab,
++  fetchurl,
 +  gettext,
 +  meson,
 +  ninja,
 +  pkg-config,
-+  wayland-scanner,
-+  wrapGAppsHook3,
++  python3,
 +  glib,
 +  gtk3,
-+  libX11,
-+  libXtst,
++  libwnck,
 +  libxfce4ui,
 +  libxfce4util,
-+  qrencode,
 +  xfce4-panel,
 +  xfconf,
-+  wayland,
-+  wlr-protocols,
 +  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfce4-clipman-plugin";
-+  version = "1.7.0";
++  pname = "xfce4-windowck-plugin";
++  version = "0.6.1";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.xfce.org";
-+    owner = "panel-plugins";
-+    repo = "xfce4-clipman-plugin";
-+    tag = "xfce4-clipman-plugin-${finalAttrs.version}";
-+    hash = "sha256-w9axHJJnTQrkN9s3RQyvkOcK0FOqsvWpoJ+UCDntnZk=";
++  src = fetchurl {
++    url = "mirror://xfce/src/panel-plugins/xfce4-windowck-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-windowck-plugin-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Ay4wXXTxe9ZbKL0mDPGS/PiqDfM9EWCH5IX9E2i3zzk=";
 +  };
 +
 +  strictDeps = true;
 +
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
 +  nativeBuildInputs = [
 +    gettext
++    glib # glib-compile-resources
 +    meson
 +    ninja
 +    pkg-config
-+    wayland-scanner
-+    wrapGAppsHook3
++    python3
 +  ];
 +
 +  buildInputs = [
 +    glib
 +    gtk3
-+    libX11
-+    libXtst
++    libwnck
 +    libxfce4ui
 +    libxfce4util
-+    qrencode
 +    xfce4-panel
 +    xfconf
-+    wayland
-+    wlr-protocols
 +  ];
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-clipman-plugin-"; };
++  passthru.updateScript = gitUpdater {
++    url = "https://gitlab.xfce.org/panel-plugins/xfce4-windowck-plugin";
++    rev-prefix = "xfce4-windowck-plugin-";
++  };
 +
 +  meta = {
-+    description = "Clipboard manager for Xfce panel";
-+    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-clipman-plugin";
-+    license = lib.licenses.gpl2Plus;
-+    teams = [ lib.teams.xfce ];
++    description = "Xfce panel plugin for displaying window title and buttons";
++    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-windowck-plugin";
++    license = lib.licenses.gpl3Plus;
 +    platforms = lib.platforms.linux;
++    teams = [ lib.teams.xfce ];
 +  };
 +})
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
 deleted file mode 100644
-index 91228bf7e6ba..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
+index 638db060387b..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
 +++ /dev/null
-@@ -1,75 +0,0 @@
+@@ -1,62 +0,0 @@
 -{
 -  stdenv,
 -  lib,
--  fetchFromGitLab,
+-  fetchurl,
 -  gettext,
 -  meson,
 -  ninja,
 -  pkg-config,
--  wayland-scanner,
--  wrapGAppsHook3,
+-  python3,
 -  glib,
 -  gtk3,
--  libX11,
--  libXtst,
+-  libwnck,
 -  libxfce4ui,
 -  libxfce4util,
--  qrencode,
 -  xfce4-panel,
 -  xfconf,
--  wayland,
--  wlr-protocols,
 -  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "xfce4-clipman-plugin";
--  version = "1.7.0";
+-  pname = "xfce4-windowck-plugin";
+-  version = "0.6.1";
 -
--  src = fetchFromGitLab {
--    domain = "gitlab.xfce.org";
--    owner = "panel-plugins";
--    repo = "xfce4-clipman-plugin";
--    tag = "xfce4-clipman-plugin-${finalAttrs.version}";
--    hash = "sha256-w9axHJJnTQrkN9s3RQyvkOcK0FOqsvWpoJ+UCDntnZk=";
+-  src = fetchurl {
+-    url = "mirror://xfce/src/panel-plugins/xfce4-windowck-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-windowck-plugin-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Ay4wXXTxe9ZbKL0mDPGS/PiqDfM9EWCH5IX9E2i3zzk=";
 -  };
 -
 -  strictDeps = true;
 -
--  depsBuildBuild = [
--    pkg-config
--  ];
--
 -  nativeBuildInputs = [
 -    gettext
+-    glib # glib-compile-resources
 -    meson
 -    ninja
 -    pkg-config
--    wayland-scanner
--    wrapGAppsHook3
+-    python3
 -  ];
 -
 -  buildInputs = [
 -    glib
 -    gtk3
--    libX11
--    libXtst
+-    libwnck
 -    libxfce4ui
 -    libxfce4util
--    qrencode
 -    xfce4-panel
 -    xfconf
--    wayland
--    wlr-protocols
 -  ];
 -
--  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-clipman-plugin-"; };
+-  passthru.updateScript = gitUpdater {
+-    url = "https://gitlab.xfce.org/panel-plugins/xfce4-windowck-plugin";
+-    rev-prefix = "xfce4-windowck-plugin-";
+-  };
 -
 -  meta = {
--    description = "Clipboard manager for Xfce panel";
--    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-clipman-plugin";
--    license = lib.licenses.gpl2Plus;
--    teams = [ lib.teams.xfce ];
+-    description = "Xfce panel plugin for displaying window title and buttons";
+-    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-windowck-plugin";
+-    license = lib.licenses.gpl3Plus;
 -    platforms = lib.platforms.linux;
+-    teams = [ lib.teams.xfce ];
 -  };
 -})
