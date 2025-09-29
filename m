@@ -1,28 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] claude-code: 1.0.126 -> 1.0.128
-Date: Mon, 29 Sep 2025 09:14:50 +0000
-Message-ID: <446609.c3345870971@nixpkgs.nixlore.dev>
-In-Reply-To: <446609@nixpkgs.nixlore.dev>
-References: <446609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nuclear: 2.4.0 -> 2.5.0
+Date: Mon, 29 Sep 2025 09:29:16 +0000
+Message-ID: <446999.merged.1759138156@nixpkgs.nixlore.dev>
+In-Reply-To: <446999@nixpkgs.nixlore.dev>
+References: <446999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446609#issuecomment-3345870971
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446999
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446609`
-Commit: `745e31d84d8a6859bce2201e9fb51b85742c7ec1`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Merged into master as f677a941dc82dec844cdd0ead769256af966e3b5.
