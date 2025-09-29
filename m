@@ -1,16 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cockpit-{files,machines,podman}: init packages
-Date: Mon, 29 Sep 2025 18:55:50 +0000
-Message-ID: <447043.c3348616589@nixpkgs.nixlore.dev>
-In-Reply-To: <447043@nixpkgs.nixlore.dev>
-References: <447043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: init at 0.0.328
+Date: Mon, 29 Sep 2025 18:58:51 +0000
+Message-ID: <446946.r3281329679@nixpkgs.nixlore.dev>
+In-Reply-To: <446946@nixpkgs.nixlore.dev>
+References: <446946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447043#issuecomment-3348616589
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446946#pullrequestreview-3281329679
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, did you manage to get it working?
-To be sure before starting my own research.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
