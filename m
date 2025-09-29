@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dsl2html: 0.1.5 -> 0.2.0
-Date: Mon, 29 Sep 2025 07:33:32 +0000
-Message-ID: <447099.patch.095fc1042c75@nixpkgs.nixlore.dev>
-In-Reply-To: <447099@nixpkgs.nixlore.dev>
-References: <447099@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_22?= =?utf-8?q?.0.0-unstable-2025-09-21_->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 29 Sep 2025 07:35:19 +0000
+Message-ID: <447098.merged.1759131319@nixpkgs.nixlore.dev>
+In-Reply-To: <447098@nixpkgs.nixlore.dev>
+References: <447098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447099/commits/095fc1042c75763aa6693917d32f29697ca735f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447098
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dsl2html/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dsl2html/default.nix b/pkgs/development/python-modules/dsl2html/default.nix
-index 258f7a389a94..69af6cca431f 100644
---- a/pkgs/development/python-modules/dsl2html/default.nix
-+++ b/pkgs/development/python-modules/dsl2html/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "dsl2html";
--  version = "0.1.5";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LUtTMqQuwahIeMm9QvMe6rdHEw5LEjMQdyZFZvf/HRU=";
-+    hash = "sha256-GIJgkUbnU3eRkBgkguAINgMH1YnDSs5I9gIdQWvmVc0=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into release-25.05 as 0b44f2d5fccb71d71fc3e232a464b32025eb683d.
