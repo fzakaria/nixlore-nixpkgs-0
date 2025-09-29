@@ -1,27 +1,17 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] samrewritten: 20250802.1 -> 20250919.1
-Date: Mon, 29 Sep 2025 00:04:46 +0000
-Message-ID: <444394.c3344422805@nixpkgs.nixlore.dev>
+Date: Mon, 29 Sep 2025 00:04:50 +0000
+Message-ID: <444394.r3277536834@nixpkgs.nixlore.dev>
 In-Reply-To: <444394@nixpkgs.nixlore.dev>
 References: <444394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444394#issuecomment-3344422805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444394#pullrequestreview-3277536834
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 444394`
-Commit: `e951c37b4745f86be845c9495649552aa73f4c03`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- samrewritten
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
