@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-{devedition,beta}-unwrapped: 144.0b4 -> 144.0b6
-Date: Mon, 29 Sep 2025 17:11:02 +0000
-Message-ID: <446944.c3348107066@nixpkgs.nixlore.dev>
-In-Reply-To: <446944@nixpkgs.nixlore.dev>
-References: <446944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs/top-level/release.nix: add jobs for packages rebuilt by enableRocm
+Date: Mon, 29 Sep 2025 17:16:57 +0000
+Message-ID: <446976.c3348129161@nixpkgs.nixlore.dev>
+In-Reply-To: <446976@nixpkgs.nixlore.dev>
+References: <446976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446944#issuecomment-3348107066
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446976#issuecomment-3348129161
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> [Eval Summary](https://github.com/NixOS/nixpkgs/actions/runs/18079734252?pr=446976) — Package: added 0, removed 83, changed 0 — Rebuild: linux 0, darwin 0
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-446944-to-release-25.05 origin/release-25.05
-cd .worktree/backport-446944-to-release-25.05
-git switch --create backport-446944-to-release-25.05
-git cherry-pick -x b4a263d74ea20e2098d8724cad1d5201b2522079 065e7dd7cdd96c0757a32bb5d8cb82e8b6222349
-```
+I'm a bit sad that our CI apparently won't count `pkgsRocm` well, but I primarily blame the CI.
