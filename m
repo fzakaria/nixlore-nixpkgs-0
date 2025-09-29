@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash_unit: 2.3.2 -> 2.3.3
-Date: Sun, 28 Sep 2025 10:41:51 +0000
-Message-ID: <437991.merged.1759056111@nixpkgs.nixlore.dev>
-In-Reply-To: <437991@nixpkgs.nixlore.dev>
-References: <437991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
+Date: Mon, 29 Sep 2025 06:35:16 +0000
+Message-ID: <437723.c3345226496@nixpkgs.nixlore.dev>
+In-Reply-To: <437723@nixpkgs.nixlore.dev>
+References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437991
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#issuecomment-3345226496
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b151a5df7a31074bcf3b3aa04ace70bf919d5ca3.
+Touched up the CUDA capabilities and rebased on master/fixed a merge conflict in `onnxruntime`.
+
+Still haven't had a chance to rework the capability handling to support Thor. I'm fairly certain I'm going to need to rewrite `_cuda.lib.getRedistSystem` so it takes a CUDA version, list of CUDA capabilities, and Nix system instead of just a boolean for presence of a Jetson capability and Nix system.
