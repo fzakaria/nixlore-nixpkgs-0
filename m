@@ -1,27 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: prune dev dependencies
-Date: Mon, 29 Sep 2025 09:14:22 +0000
-Message-ID: <446728.rc2387252983@nixpkgs.nixlore.dev>
-In-Reply-To: <446728.rc2386881174@nixpkgs.nixlore.dev>
-References: <446728@nixpkgs.nixlore.dev> <446728.rc2386881174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] claude-code: 1.0.126 -> 1.0.128
+Date: Mon, 29 Sep 2025 09:14:50 +0000
+Message-ID: <446609.c3345870971@nixpkgs.nixlore.dev>
+In-Reply-To: <446609@nixpkgs.nixlore.dev>
+References: <446609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446728#discussion_r2387252983
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446609#issuecomment-3345870971
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
-> @@ -37,6 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
->    '';
->  
->    preInstall = ''
-> +    # the mv commands are workaround for https://github.com/pnpm/pnpm/issues/8307
-> +    mv packages packages.dontpruneme
-> +    CI=true pnpm prune --prod
-> +    find packages.dontprune/**/node_modules -xtype l -delete
+## `nixpkgs-review` result
 
-Yes, thanks for noticing!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This line is there to remove broken symlinks and prevent a build failure with messages "ERROR: noBrokenSymlinks: found 13 dangling symlinks, 0 reflexive symlinks and 0 unreadable symlinks" which I get without the `find` command. However I don't understand why didn't this error happen with the incorrect `dontprune` argument.
+Command: `nixpkgs-review pr 446609`
+Commit: `745e31d84d8a6859bce2201e9fb51b85742c7ec1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
