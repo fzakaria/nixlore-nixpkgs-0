@@ -1,27 +1,15 @@
-From: "tye-exe" <tye-exe@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-lsp: init at 0.1.18
-Date: Mon, 29 Sep 2025 13:34:29 +0000
-Message-ID: <447175.rc2387999706@nixpkgs.nixlore.dev>
-In-Reply-To: <447175.rc2387956127@nixpkgs.nixlore.dev>
-References: <447175@nixpkgs.nixlore.dev> <447175.rc2387956127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: switch to binary releases
+Date: Mon, 29 Sep 2025 13:34:33 +0000
+Message-ID: <447180.c3346988855@nixpkgs.nixlore.dev>
+In-Reply-To: <447180@nixpkgs.nixlore.dev>
+References: <447180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447175#discussion_r2387999706
-X-GitHub-Login: tye-exe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447180#issuecomment-3346988855
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amber-lsp/package.nix b/pkgs/by-name/am/amber-lsp/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    owner = "amber-lang";
-> +    repo = "amber-lsp";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-rVh79myF1kfYY0P8hq8ZPNXOkhGvyZZzv8SFYfRJKy8=";
-> +  };
-> +
-> +  cargoLock = {
-> +    # Upstream does not include lock file
-
-I asked in [this PR](https://github.com/amber-lang/amber-lsp/pull/89).
+sorry, was not ready yet, i clicked on "create" by accident!
