@@ -1,17 +1,21 @@
 From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: patch getopt path at build time
-Date: Mon, 29 Sep 2025 16:56:13 +0000
-Message-ID: <440224.c3348060564@nixpkgs.nixlore.dev>
-In-Reply-To: <440224@nixpkgs.nixlore.dev>
-References: <440224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: compile with systemd support flag
+Date: Mon, 29 Sep 2025 17:03:55 +0000
+Message-ID: <440226.c3348083627@nixpkgs.nixlore.dev>
+In-Reply-To: <440226@nixpkgs.nixlore.dev>
+References: <440226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440224#issuecomment-3348060564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440226#issuecomment-3348083627
 X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tweaked the grep flags as suggested.
+> That is, if the patch included here is taken verbatim from upstream, if changes had to be made for it to apply then vendoring it is of course reasonable.
 
-The primary `ceph-osd-prestart.sh` script used by the osd service is the one I encountered. What is nice is that the existing ceph NixOS vm tests excerise this path. I can confirm there will be a test failure there starting a osd if getopt isn’t patched correctly. Thanks to whoever wrote those!
+Yeah, unfortunately I did have to make a small tweak to get it to apply cleanly.
+
+> given that my cluster setup takes pains to side-step some of the systemd logic (for reasons)
+
+Ah yes, I feel like I can guess what some of those reasons might be 😁. I'm hoping to help smooth some of those other ceph tooling systemd expectations in the future. Thanks!
