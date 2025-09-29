@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 0.90 -> 0.91
-Date: Mon, 29 Sep 2025 18:37:29 +0000
-Message-ID: <447259.c3348529356@nixpkgs.nixlore.dev>
-In-Reply-To: <447259@nixpkgs.nixlore.dev>
-References: <447259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdserve: init at 0.4.0
+Date: Mon, 29 Sep 2025 18:37:45 +0000
+Message-ID: <447058.r3281251505@nixpkgs.nixlore.dev>
+In-Reply-To: <447058@nixpkgs.nixlore.dev>
+References: <447058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447259#issuecomment-3348529356
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447058#pullrequestreview-3281251505
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-447259-to-release-25.05 origin/release-25.05
-cd .worktree/backport-447259-to-release-25.05
-git switch --create backport-447259-to-release-25.05
-git cherry-pick -x 7a17bd36c7ac30d2cbff98c655d5ce8550c75f95
-```
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
