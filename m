@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.05] shadps4: 0.10.0 -> 0.11.0, xbyak: init at 7.30
-Date: Mon, 29 Sep 2025 20:36:32 +0000
-Message-ID: <446839.merged.1759178192@nixpkgs.nixlore.dev>
-In-Reply-To: <446839@nixpkgs.nixlore.dev>
-References: <446839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafkactl: 5.12.1 -> 5.13.0
+Date: Mon, 29 Sep 2025 20:36:50 +0000
+Message-ID: <447019.merged.1759178210@nixpkgs.nixlore.dev>
+In-Reply-To: <447019@nixpkgs.nixlore.dev>
+References: <447019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446839
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447019
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d4975d24d06add4fae70fbfddc7222ad8d342eb2.
+Merged into master as e0ee9c6b2fe83e25384ee1e7850f4b9fc4389849.
