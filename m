@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcli: drop
-Date: Mon, 29 Sep 2025 03:08:27 +0000
-Message-ID: <447051.merged.1759115307@nixpkgs.nixlore.dev>
-In-Reply-To: <447051@nixpkgs.nixlore.dev>
-References: <447051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {cardboard,nixos/cardboard}: drop
+Date: Mon, 29 Sep 2025 03:18:24 +0000
+Message-ID: <447042.r3277741074@nixpkgs.nixlore.dev>
+In-Reply-To: <447042@nixpkgs.nixlore.dev>
+References: <447042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447051
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447042#pullrequestreview-3277741074
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb870381a828e3ecadf54f10a9b2db7e54549512.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
