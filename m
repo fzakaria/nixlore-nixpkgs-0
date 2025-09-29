@@ -1,23 +1,20 @@
-From: "chrisheib" <chrisheib@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shutdown-or-switch: init at 1.1.3
-Date: Mon, 29 Sep 2025 17:31:25 +0000
-Message-ID: <447227.r3280944433@nixpkgs.nixlore.dev>
-In-Reply-To: <447227@nixpkgs.nixlore.dev>
-References: <447227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] firefly-iii-data-importer: 1.7.10 -> 1.8.0
+Date: Mon, 29 Sep 2025 17:32:01 +0000
+Message-ID: <447246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447227#pullrequestreview-3280944433
-X-GitHub-Login: chrisheib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447246
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #447067.
 
-Derivation looks good and plasmoid works fine on my end, lgtm!
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-https://github.com/user-attachments/assets/43aa9ead-85e7-412b-a96f-985675d8c57c
-
-https://github.com/user-attachments/assets/8df118ec-9137-47b2-9282-585104df5f84
-
-Reviewed-by: chrisheib <chrisheib@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447246
+base-commit: b7622463a7499ae9ffa270362bce1410b13b7ef0
