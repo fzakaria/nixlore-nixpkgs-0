@@ -1,135 +1,155 @@
 From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/29] xfce4-alsa-plugin: move to by-name
-Date: Mon, 29 Sep 2025 16:55:59 +0000
-Message-ID: <447235.patch.23478d640791@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/29] xfce4-mailwatch-plugin: move to by-name
+Date: Mon, 29 Sep 2025 16:56:00 +0000
+Message-ID: <447235.patch.92a0bc4dfc22@nixpkgs.nixlore.dev>
 In-Reply-To: <447235@nixpkgs.nixlore.dev>
 References: <447235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/23478d640791b73bad7a7521fc6174caffed69f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/92a0bc4dfc2243c86fb651ee769310ae82c40e1d
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xf/xfce4-alsa-plugin/package.nix | 51 +++++++++++++++++++
- .../xfce4-alsa-plugin/default.nix             | 51 -------------------
- 2 files changed, 51 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce4-alsa-plugin/package.nix
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-alsa-plugin/default.nix
+ .../xf/xfce4-mailwatch-plugin/package.nix     | 61 +++++++++++++++++++
+ .../xfce4-mailwatch-plugin/default.nix        | 61 -------------------
+ 2 files changed, 61 insertions(+), 61 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce4-alsa-plugin/package.nix b/pkgs/by-name/xf/xfce4-alsa-plugin/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix b/pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix
 new file mode 100644
-index 000000000000..ab02e517467e
+index 000000000000..aba48cca097a
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce4-alsa-plugin/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  vala,
-+  pkg-config,
++  fetchurl,
 +  gettext,
++  meson,
 +  ninja,
-+  alsa-lib,
++  pkg-config,
 +  xfce4-panel,
-+  nix-update-script,
++  libxfce4ui,
++  libxfce4util,
++  exo,
++  glib,
++  gtk3,
++  gnutls,
++  libgcrypt,
++  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfce4-alsa-plugin";
-+  version = "0.4.0";
++  pname = "xfce4-mailwatch-plugin";
++  version = "1.4.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "equeim";
-+    repo = "xfce4-alsa-plugin";
-+    tag = finalAttrs.version;
-+    hash = "sha256-95uVHDyXji8dut7qfE5V/uBBt6DPYF/YfudHe7HJcE8=";
++  src = fetchurl {
++    url = "mirror://xfce/src/panel-plugins/xfce4-mailwatch-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-mailwatch-plugin-${finalAttrs.version}.tar.xz";
++    hash = "sha256-XCEQJdsQlmY/prjMQSE0ZKbXHyTnYyZJnYV/+B6jhh8=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    meson
-+    vala
-+    pkg-config
 +    gettext
++    meson
 +    ninja
++    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    alsa-lib
++    libxfce4ui
++    libxfce4util
 +    xfce4-panel
++    exo
++    glib
++    gtk3
++    gnutls
++    libgcrypt
 +  ];
 +
-+  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = gitUpdater {
++    url = "https://gitlab.xfce.org/panel-plugins/xfce4-mailwatch-plugin";
++    rev-prefix = "xfce4-mailwatch-plugin-";
++  };
 +
 +  meta = {
-+    homepage = "https://github.com/equeim/xfce4-alsa-plugin";
-+    description = "Simple ALSA volume control for xfce4-panel";
-+    license = lib.licenses.gpl3Plus;
++    homepage = "https://docs.xfce.org/panel-plugins/xfce4-mailwatch-plugin";
++    description = "Mail watcher plugin for Xfce panel";
++    license = lib.licenses.gpl2Plus;
 +    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ ProxyVT ];
 +    teams = [ lib.teams.xfce ];
 +  };
 +})
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-alsa-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-alsa-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
 deleted file mode 100644
-index ab02e517467e..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-alsa-plugin/default.nix
+index aba48cca097a..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
+@@ -1,61 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
--  meson,
--  vala,
--  pkg-config,
+-  fetchurl,
 -  gettext,
+-  meson,
 -  ninja,
--  alsa-lib,
+-  pkg-config,
 -  xfce4-panel,
--  nix-update-script,
+-  libxfce4ui,
+-  libxfce4util,
+-  exo,
+-  glib,
+-  gtk3,
+-  gnutls,
+-  libgcrypt,
+-  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "xfce4-alsa-plugin";
--  version = "0.4.0";
+-  pname = "xfce4-mailwatch-plugin";
+-  version = "1.4.0";
 -
--  src = fetchFromGitHub {
--    owner = "equeim";
--    repo = "xfce4-alsa-plugin";
--    tag = finalAttrs.version;
--    hash = "sha256-95uVHDyXji8dut7qfE5V/uBBt6DPYF/YfudHe7HJcE8=";
+-  src = fetchurl {
+-    url = "mirror://xfce/src/panel-plugins/xfce4-mailwatch-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-mailwatch-plugin-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-XCEQJdsQlmY/prjMQSE0ZKbXHyTnYyZJnYV/+B6jhh8=";
 -  };
 -
 -  strictDeps = true;
 -
 -  nativeBuildInputs = [
--    meson
--    vala
--    pkg-config
 -    gettext
+-    meson
 -    ninja
+-    pkg-config
 -  ];
 -
 -  buildInputs = [
--    alsa-lib
+-    libxfce4ui
+-    libxfce4util
 -    xfce4-panel
+-    exo
+-    glib
+-    gtk3
+-    gnutls
+-    libgcrypt
 -  ];
 -
--  passthru.updateScript = nix-update-script { };
+-  passthru.updateScript = gitUpdater {
+-    url = "https://gitlab.xfce.org/panel-plugins/xfce4-mailwatch-plugin";
+-    rev-prefix = "xfce4-mailwatch-plugin-";
+-  };
 -
 -  meta = {
--    homepage = "https://github.com/equeim/xfce4-alsa-plugin";
--    description = "Simple ALSA volume control for xfce4-panel";
--    license = lib.licenses.gpl3Plus;
+-    homepage = "https://docs.xfce.org/panel-plugins/xfce4-mailwatch-plugin";
+-    description = "Mail watcher plugin for Xfce panel";
+-    license = lib.licenses.gpl2Plus;
 -    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ ProxyVT ];
 -    teams = [ lib.teams.xfce ];
 -  };
 -})
