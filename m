@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ktf" <ktf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-wanxiang: 12.4.1 -> 12.6.13
-Date: Mon, 29 Sep 2025 05:09:51 +0000
-Message-ID: <446893.merged.1759122591@nixpkgs.nixlore.dev>
-In-Reply-To: <446893@nixpkgs.nixlore.dev>
-References: <446893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alibuild: 1.17.28 -> 1.17.30
+Date: Mon, 29 Sep 2025 05:11:57 +0000
+Message-ID: <446870.r3277931119@nixpkgs.nixlore.dev>
+In-Reply-To: <446870@nixpkgs.nixlore.dev>
+References: <446870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446893
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446870#pullrequestreview-3277931119
+X-GitHub-Login: ktf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b1cf226634af66e0d55b5230fcf480c85a61379.
+Approved.
+
+Reviewed-by: ktf <ktf@users.noreply.github.com>
