@@ -1,40 +1,59 @@
-From: "Giel van Schijndel" <giel@mortis.eu>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hash-slinger: fix $PATH to make 'openssl' discoverable for it
-Date: Mon, 29 Sep 2025 16:41:49 +0000
-Message-ID: <447228.patch.812dcda57399@nixpkgs.nixlore.dev>
-In-Reply-To: <447228@nixpkgs.nixlore.dev>
-References: <447228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsoncons: 1.4.1 -> 1.4.2
+Date: Mon, 29 Sep 2025 16:42:05 +0000
+Message-ID: <447209.c3348006128@nixpkgs.nixlore.dev>
+In-Reply-To: <447209@nixpkgs.nixlore.dev>
+References: <447209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447228/commits/812dcda57399d68da994b8c5f22e2e1bb7f4b2ef
-X-GitHub-Login: muggenhor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447209#issuecomment-3348006128
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this it depends on the user injecting openssl in PATH when
-attempting to use the 'tlsa --create --certificate $localFile' option.
----
- pkgs/by-name/ha/hash-slinger/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/hash-slinger/package.nix b/pkgs/by-name/ha/hash-slinger/package.nix
-index 2cd281fc1565..3e79f81d31c0 100644
---- a/pkgs/by-name/ha/hash-slinger/package.nix
-+++ b/pkgs/by-name/ha/hash-slinger/package.nix
-@@ -5,6 +5,7 @@
-   python3,
-   unbound,
-   libreswan,
-+  openssl,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -21,6 +22,7 @@ stdenv.mkDerivation rec {
-   pythonPath = with python3.pkgs; [
-     dnspython
-     m2crypto
-+    openssl
-     python-gnupg
-     pyunbound
-   ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447209`
+Commit: [`7147236c0815ee92fecfc6d549435e1b3b432a56`](https://github.com/NixOS/nixpkgs/commit/7147236c0815ee92fecfc6d549435e1b3b432a56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7147236c0815ee92fecfc6d549435e1b3b432a56..pull/447209/head))
+Merge: [`cf40f71097ce4a33d3bf138bb08e4de7f9b194d2`](https://github.com/NixOS/nixpkgs/commit/cf40f71097ce4a33d3bf138bb08e4de7f9b194d2)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18102938207
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- bt-migrate
+- irods
+- irods-icommands
+- jsoncons
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- bt-migrate
+- irods
+- irods-icommands
+- jsoncons
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- bt-migrate
+- jsoncons
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- bt-migrate
+- jsoncons
