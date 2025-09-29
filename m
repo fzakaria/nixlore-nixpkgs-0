@@ -1,17 +1,52 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: enable DMABUF_MOVE_NOTIFY and HSA_AMD_P2P
-Date: Mon, 29 Sep 2025 15:10:41 +0000
-Message-ID: <447016.r3280389093@nixpkgs.nixlore.dev>
-In-Reply-To: <447016@nixpkgs.nixlore.dev>
-References: <447016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attic-client: 0-unstable-2025-09-12 -> 0-unstable-2025-09-24
+Date: Mon, 29 Sep 2025 15:44:13 +0000
+Message-ID: <447032.c3347737335@nixpkgs.nixlore.dev>
+In-Reply-To: <447032@nixpkgs.nixlore.dev>
+References: <447032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447016#pullrequestreview-3280389093
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447032#issuecomment-3347737335
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447032`
+Commit: `c945d08faf64a8c995311f28ef5fa8345c364b53`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- attic-client
+- attic-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- attic-client
+- attic-server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- attic-client
+- attic-server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- attic-client
+- attic-server
