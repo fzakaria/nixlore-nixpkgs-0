@@ -1,35 +1,30 @@
 From: "Lu Wang" <rebmit@rebmit.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] maintainers: add rebmit
-Date: Mon, 29 Sep 2025 15:58:56 +0000
-Message-ID: <447212.patch.7cc3406497de@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] mtxclient: add rebmit to maintainers
+Date: Mon, 29 Sep 2025 15:58:57 +0000
+Message-ID: <447212.patch.618883d36d9c@nixpkgs.nixlore.dev>
 In-Reply-To: <447212@nixpkgs.nixlore.dev>
 References: <447212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447212/commits/7cc3406497de62c64ca54cbb72844608dc3470c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447212/commits/618883d36d9cc17ba26fadd33b0188309398fce0
 X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/mt/mtxclient/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ad373cd39fc5..7e9ff268bb4f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21577,6 +21577,12 @@
-     github = "i-am-logger";
-     githubId = 1440852;
-   };
-+  rebmit = {
-+    name = "Lu Wang";
-+    email = "rebmit@rebmit.moe";
-+    github = "rebmit";
-+    githubId = 188659765;
-+  };
-   reckenrode = {
-     name = "Randy Eckenrode";
-     email = "randy@largeandhighquality.com";
+diff --git a/pkgs/by-name/mt/mtxclient/package.nix b/pkgs/by-name/mt/mtxclient/package.nix
+index d52a70e75f33..dba49625017a 100644
+--- a/pkgs/by-name/mt/mtxclient/package.nix
++++ b/pkgs/by-name/mt/mtxclient/package.nix
+@@ -62,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with maintainers; [
+       fpletz
+       pstn
++      rebmit
+       rnhmjoj
+     ];
+     platforms = platforms.all;
