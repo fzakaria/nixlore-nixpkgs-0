@@ -1,53 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheButlah" <TheButlah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefly-iii-data-importer: 1.7.10 -> 1.8.0
-Date: Mon, 29 Sep 2025 04:03:46 +0000
-Message-ID: <447067.patch.a73cc0889220@nixpkgs.nixlore.dev>
-In-Reply-To: <447067@nixpkgs.nixlore.dev>
-References: <447067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oscgoesbrrr: init at 1.42.0
+Date: Mon, 29 Sep 2025 04:04:54 +0000
+Message-ID: <447061.rc2386631121@nixpkgs.nixlore.dev>
+In-Reply-To: <447061.rc2386608673@nixpkgs.nixlore.dev>
+References: <447061@nixpkgs.nixlore.dev> <447061.rc2386608673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447067/commits/a73cc088922025b1ae5c5d0bb010f5f5a53ee20f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447061#discussion_r2386631121
+X-GitHub-Login: TheButlah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefly-iii-data-importer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/os/oscgoesbrrr/package.nix b/pkgs/by-name/os/oscgoesbrrr/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  env = {
+> +    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+> +  };
+> +
+> +  postInstall = ''
+> +    makeWrapper ${electron}/bin/electron $out/bin/${mainProgram} \
+> +      --add-flags $out/lib/node_modules/${mainProgram} \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
 
-diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-index 3db6fcdf3220..9f048d2803cb 100644
---- a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii-data-importer";
--  version = "1.7.10";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "data-importer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6C9ztbmYONhnNPZtZC0dQzU5qM8fqyigPVDKBhO7x8Y=";
-+    hash = "sha256-MCHJ0rvFuUVdcmS0orrI/yvTBP4yZU467wSrUJT9asw=";
-   };
- 
-   buildInputs = [ php84 ];
-@@ -38,12 +38,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   composerStrictValidation = true;
-   strictDeps = true;
- 
--  vendorHash = "sha256-WCh0NeTfunWrh2gur7+2Otcoa3U21ldi4JvualiatG8=";
-+  vendorHash = "sha256-FiSnAsqRCWfugbmXEirLBUT6jyjr3OtlewTyv4oUfPc=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     name = "${finalAttrs.pname}-npm-deps";
--    hash = "sha256-NELRAxCnvUNC1LTfktufkcNc/R8gkn6S/jt7VlOWRtg=";
-+    hash = "sha256-S5fGoXsbsV1aJsZuMV235GJiGrXgExJeZ2Q4K4/2D+g=";
-   };
- 
-   composerRepository = php84.mkComposerRepository {
+OK. Do I understand correctly that this is resolved now?
