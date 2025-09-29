@@ -1,15 +1,23 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "chrisheib" <chrisheib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia-ui: fix desktop icon not showing
-Date: Mon, 29 Sep 2025 17:29:23 +0000
-Message-ID: <447225.c3348172231@nixpkgs.nixlore.dev>
-In-Reply-To: <447225@nixpkgs.nixlore.dev>
-References: <447225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shutdown-or-switch: init at 1.1.3
+Date: Mon, 29 Sep 2025 17:31:25 +0000
+Message-ID: <447227.r3280944433@nixpkgs.nixlore.dev>
+In-Reply-To: <447227@nixpkgs.nixlore.dev>
+References: <447227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447225#issuecomment-3348172231
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447227#pullrequestreview-3280944433
+X-GitHub-Login: chrisheib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like it inherits the behavior from QT, which will see `kopia` as a more generic version of `kopia-ui` (it splits by dashes): https://specifications.freedesktop.org/icon-naming-spec/latest/#guidelines
+Approved.
+
+Derivation looks good and plasmoid works fine on my end, lgtm!
+
+https://github.com/user-attachments/assets/43aa9ead-85e7-412b-a96f-985675d8c57c
+
+https://github.com/user-attachments/assets/8df118ec-9137-47b2-9282-585104df5f84
+
+Reviewed-by: chrisheib <chrisheib@users.noreply.github.com>
