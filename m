@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dbt-extractor: 0.5.1 -> 0.6.0
-Date: Mon, 29 Sep 2025 21:46:04 +0000
-Message-ID: <436839.closed.1759182364@nixpkgs.nixlore.dev>
-In-Reply-To: <436839@nixpkgs.nixlore.dev>
-References: <436839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.json-stream-rs-tokenizer: 0.4.29 -> 0.4.30
+Date: Mon, 29 Sep 2025 22:44:41 +0000
+Message-ID: <436901.merged.1759185881@nixpkgs.nixlore.dev>
+In-Reply-To: <436901@nixpkgs.nixlore.dev>
+References: <436901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436901
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b41bba22d84fcf344a2adc5138d553f7e6215339.
