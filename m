@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] firefly-iii-data-importer: 1.7.10 -> 1.8.0
-Date: Mon, 29 Sep 2025 17:32:01 +0000
-Message-ID: <447246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.7.10 -> 1.8.0
+Date: Mon, 29 Sep 2025 17:32:02 +0000
+Message-ID: <447067.c3348181596@nixpkgs.nixlore.dev>
+In-Reply-To: <447067@nixpkgs.nixlore.dev>
+References: <447067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447067#issuecomment-3348181596
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #447067.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447246
-base-commit: b7622463a7499ae9ffa270362bce1410b13b7ef0
+Successfully created backport PR for `release-25.05`:
+- #447246
