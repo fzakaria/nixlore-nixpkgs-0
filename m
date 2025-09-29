@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 1.10.0 -> 1.11.2
-Date: Mon, 29 Sep 2025 04:52:01 +0000
-Message-ID: <446846.merged.1759121521@nixpkgs.nixlore.dev>
-In-Reply-To: <446846@nixpkgs.nixlore.dev>
-References: <446846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.5.0 -> 1.5.1
+Date: Mon, 29 Sep 2025 04:59:04 +0000
+Message-ID: <447044.r3277899323@nixpkgs.nixlore.dev>
+In-Reply-To: <447044@nixpkgs.nixlore.dev>
+References: <447044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446846
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447044#pullrequestreview-3277899323
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0e2fc692b28c13298fbf4f26a05cd48eab28774.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
