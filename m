@@ -1,31 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacsPackages.cask: 0.9.0 -> 0.9.1
-Date: Mon, 29 Sep 2025 08:25:33 +0000
-Message-ID: <445674.rc2387110620@nixpkgs.nixlore.dev>
-In-Reply-To: <445674.r3278499734@nixpkgs.nixlore.dev>
-References: <445674@nixpkgs.nixlore.dev> <445674.r3278499734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aseprite: 1.3.13 -> 1.3.15.3
+Date: Mon, 29 Sep 2025 08:28:08 +0000
+Message-ID: <445859.rc2387116864@nixpkgs.nixlore.dev>
+In-Reply-To: <445859@nixpkgs.nixlore.dev>
+References: <445859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445674#discussion_r2387110620
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445859#discussion_r2387116864
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/0002-cask-cli-upgrade-cask-disable.diff b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/0002-cask-cli-upgrade-cask-disable.diff
-> @@ -0,0 +1,32 @@
-> [...]
-> +-    (require 'git)
-> +-    (let ((git-repo cask-directory))
-> +-      (if (s-present? (git-run "status" "--porcelain"))
-> +-          (error "Cannot update Cask because of dirty tree")
-> +-        (git-pull)))))
-> ++  "Disabled in Nixpkgs as this function requires that Cask is installed using Git."
-> ++  (princ "Upgrade not available when installed via Nixpkgs.\n")
-> ++)
+> diff --git a/pkgs/by-name/as/aseprite/package.nix b/pkgs/by-name/as/aseprite/package.nix
+> @@ -116,9 +118,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+>      "-DUSE_SHARED_FREETYPE=ON"
+>      "-DUSE_SHARED_GIFLIB=ON"
+>      "-DUSE_SHARED_HARFBUZZ=ON"
+> -    "-DUSE_SHARED_JPEGLIB=ON"
+>      "-DUSE_SHARED_LIBPNG=ON"
+> -    "-DUSE_SHARED_LIBWEBP=ON"
 
-```suggestion
-+  (princ "Upgrade not available when installed via Nixpkgs.\n"))
-```
-
-This format is more idiomatic.
+Why is that not working anymore?
