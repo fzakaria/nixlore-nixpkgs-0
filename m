@@ -1,106 +1,93 @@
 From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/24] swiftPackages.swiftpm: drop upstreamed patches
-Date: Mon, 29 Sep 2025 20:19:59 +0000
-Message-ID: <447292.patch.d18cfb105888@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/24] swiftPackages.swiftpm: add bootstrap derivations for new dependencies
+Date: Mon, 29 Sep 2025 20:20:00 +0000
+Message-ID: <447292.patch.4744337c52d0@nixpkgs.nixlore.dev>
 In-Reply-To: <447292@nixpkgs.nixlore.dev>
 References: <447292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447292/commits/d18cfb1058888b9df101d3109e63e5d5d489760d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447292/commits/4744337c52d0906d38f51b6a174ef0cb3b1252e6
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of these were not technically upstreamed but all have been fixed
 ---
- .../compilers/swift/swiftpm/default.nix       | 31 -------------------
- .../swiftpm/patches/cmake-fix-quoting.patch   | 12 -------
- 2 files changed, 43 deletions(-)
- delete mode 100644 pkgs/development/compilers/swift/swiftpm/patches/cmake-fix-quoting.patch
+ .../compilers/swift/swiftpm/cmake-glue.nix    | 10 +++++++
+ .../compilers/swift/swiftpm/default.nix       | 30 +++++++++++++++++++
+ 2 files changed, 40 insertions(+)
 
+diff --git a/pkgs/development/compilers/swift/swiftpm/cmake-glue.nix b/pkgs/development/compilers/swift/swiftpm/cmake-glue.nix
+index 1f07ed1838ed..c4dfea8bafee 100644
+--- a/pkgs/development/compilers/swift/swiftpm/cmake-glue.nix
++++ b/pkgs/development/compilers/swift/swiftpm/cmake-glue.nix
+@@ -89,4 +89,14 @@ lib.mapAttrs mkInstallScript {
+     add_library(Crypto SHARED IMPORTED)
+     set_property(TARGET Crypto PROPERTY IMPORTED_LOCATION "@out@/lib/swift/@swiftOs@/libCrypto@sharedLibExt@")
+   '';
++
++  SwiftASN1 = ''
++    add_library(SwiftASN1 SHARED IMPORTED)
++    set_property(TARGET SwiftASN1 PROPERTY IMPORTED_LOCATION "@out@/lib/swift/@swiftOs@/libSwiftASN1@sharedLibExt@")
++  '';
++
++  SwiftCertificates = ''
++    add_library(SwiftCertificates SHARED IMPORTED)
++    set_property(TARGET SwiftCertificates PROPERTY IMPORTED_LOCATION "@out@/lib/swift/@swiftOs@/libCertificates@sharedLibExt@")
++  '';
+ }
 diff --git a/pkgs/development/compilers/swift/swiftpm/default.nix b/pkgs/development/compilers/swift/swiftpm/default.nix
-index 0ec4409dddf6..ff9d1d97ab6f 100644
+index ff9d1d97ab6f..b6bc0686b0ba 100644
 --- a/pkgs/development/compilers/swift/swiftpm/default.nix
 +++ b/pkgs/development/compilers/swift/swiftpm/default.nix
-@@ -39,7 +39,6 @@ let
-     propagatedBuildInputs = [ Foundation ];
-     patches = [
-       ./patches/cmake-disable-rpath.patch
--      ./patches/cmake-fix-quoting.patch
-       ./patches/disable-index-store.patch
-       ./patches/disable-sandbox.patch
-       ./patches/disable-xctest.patch
-@@ -59,21 +58,6 @@ let
-         --replace-fail \
-           'librariesPath = applicationPath.parentDirectory' \
-           "librariesPath = try AbsolutePath(validating: \"$out\")"
--
--      # Fix case-sensitivity issues.
--      # Upstream PR: https://github.com/apple/swift-package-manager/pull/6500
--      substituteInPlace Sources/CMakeLists.txt \
--        --replace \
--          'packageCollectionsSigning' \
--          'PackageCollectionsSigning'
--      substituteInPlace Sources/PackageCollectionsSigning/CMakeLists.txt \
--        --replace \
--          'SubjectPublickeyInfo' \
--          'SubjectPublicKeyInfo'
--      substituteInPlace Sources/PackageCollections/CMakeLists.txt \
--        --replace \
--          'FilepackageCollectionsSourcesStorage' \
--          'FilePackageCollectionsSourcesStorage'
+@@ -101,6 +101,8 @@ let
+           + lib.optionalString stdenv.hostPlatform.isDarwin ''
+             # On Darwin only, Swift uses arm64 as cpu arch.
+             if [ -e cmake/modules/SwiftSupport.cmake ]; then
++              # At least in swift-asn1, this has been removed and the module uses the full target triple as the name
++              # (https://github.com/apple/swift-asn1/pull/103)
+               substituteInPlace cmake/modules/SwiftSupport.cmake \
+                 --replace '"aarch64" PARENT_SCOPE' '"arm64" PARENT_SCOPE'
+             fi
+@@ -331,6 +333,32 @@ let
      '';
    };
  
-@@ -201,24 +185,10 @@ let
-       '';
-   };
- 
--  # Part of this patch fixes for glibc 2.39: glibc patch 64b1a44183a3094672ed304532bedb9acc707554
--  # marks the `FILE*` argument to a few functions including `ferror` & `fread` as non-null. However
--  # the code passes an `Optional<T>` to these functions.
--  # This patch uses a `guard` which effectively unwraps the type (or throws an exception).
--  swift-tools-support-core-glibc-fix = fetchpatch {
--    url = "https://github.com/apple/swift-tools-support-core/commit/990afca47e75cce136d2f59e464577e68a164035.patch";
--    hash = "sha256-PLzWsp+syiUBHhEFS8+WyUcSae5p0Lhk7SSRdNvfouE=";
--    includes = [ "Sources/TSCBasic/FileSystem.swift" ];
--  };
--
-   swift-tools-support-core = mkBootstrapDerivation {
-     name = "swift-tools-support-core";
-     src = generated.sources.swift-tools-support-core;
- 
--    patches = [
--      swift-tools-support-core-glibc-fix
--    ];
--
-     buildInputs = [
-       swift-system
-       sqlite
-@@ -414,7 +384,6 @@ stdenv.mkDerivation (
-       swiftpmMakeMutable swift-tools-support-core
-       substituteInPlace .build/checkouts/swift-tools-support-core/Sources/TSCTestSupport/XCTestCasePerf.swift \
-         --replace-fail 'canImport(Darwin)' 'false'
--      patch -p1 -d .build/checkouts/swift-tools-support-core -i ${swift-tools-support-core-glibc-fix}
- 
-       # Prevent a warning about SDK directories we don't have.
-       swiftpmMakeMutable swift-driver
-diff --git a/pkgs/development/compilers/swift/swiftpm/patches/cmake-fix-quoting.patch b/pkgs/development/compilers/swift/swiftpm/patches/cmake-fix-quoting.patch
-deleted file mode 100644
-index 04f51e9ec835..000000000000
---- a/pkgs/development/compilers/swift/swiftpm/patches/cmake-fix-quoting.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
----- a/Sources/PackageCollectionsSigning/CMakeLists.txt
--+++ b/Sources/PackageCollectionsSigning/CMakeLists.txt
--@@ -43,6 +43,7 @@ target_link_libraries(PackageCollectionsSigning PUBLIC
--   PackageCollectionsModel
--   TSCBasic)
-- target_link_libraries(PackageCollectionsSigning PRIVATE
---  PackageCollectionsSigningLibc
---  $<$<PLATFORM_ID:Darwin>:SHELL:-Xlinker -framework -Xlinker Security>)
--+  PackageCollectionsSigningLibc)
--+target_link_options(PackageCollectionsSigning PRIVATE
--+  "$<$<PLATFORM_ID:Darwin>:SHELL:-Xlinker -framework -Xlinker Security>")
-- 
++  swift-asn1 = mkBootstrapDerivation {
++    name = "swift-asn1";
++    src = generated.sources.swift-asn1;
++
++    postInstall =
++      cmakeGlue.SwiftASN1
++      + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++        # SwiftASN1 uses the full target triple as the name of the swiftmodule
++        # (https://github.com/apple/swift-asn1/pull/103)
++        mkdir -p $out/${swiftModuleSubdir}
++        cp swift/*.swift{module,doc} $out/${swiftModuleSubdir}/
++      '';
++  };
++
++  swift-certificates = mkBootstrapDerivation {
++    name = "swift-certificates";
++    src = generated.sources.swift-certificates;
++
++    buildInputs = [
++      swift-asn1
++      swift-crypto
++    ];
++
++    postInstall = cmakeGlue.SwiftCertificates;
++  };
++
+   # Build a bootrapping swiftpm using CMake.
+   swiftpm-bootstrap = mkBootstrapDerivation (
+     commonAttrs
+@@ -341,6 +369,8 @@ let
+         llbuild
+         sqlite
+         swift-argument-parser
++        swift-asn1
++        swift-certificates
+         swift-collections
+         swift-crypto
+         swift-driver
