@@ -1,59 +1,48 @@
 From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.geoarrow-pyarrow: 0.1.2 -> 0.2.0
-Date: Mon, 29 Sep 2025 14:09:09 +0000
-Message-ID: <447186.patch.fdfc7a33cff0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.geoarrow-pandas: add a missing dependency and mark as broken
+Date: Mon, 29 Sep 2025 14:09:10 +0000
+Message-ID: <447186.patch.364b6bbd9917@nixpkgs.nixlore.dev>
 In-Reply-To: <447186@nixpkgs.nixlore.dev>
 References: <447186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447186/commits/fdfc7a33cff0883922a9fc32ad959268a32f3b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447186/commits/364b6bbd9917d93d3736c193776c0e10f8a43768
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/geoarrow-pyarrow/default.nix          | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/geoarrow-pandas/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/geoarrow-pyarrow/default.nix b/pkgs/development/python-modules/geoarrow-pyarrow/default.nix
-index 371c6b2614e1..87ac659eeacb 100644
---- a/pkgs/development/python-modules/geoarrow-pyarrow/default.nix
-+++ b/pkgs/development/python-modules/geoarrow-pyarrow/default.nix
-@@ -9,6 +9,7 @@
-   pyarrow-hotfix,
-   numpy,
+diff --git a/pkgs/development/python-modules/geoarrow-pandas/default.nix b/pkgs/development/python-modules/geoarrow-pandas/default.nix
+index 3ade7c417748..13ce64540391 100644
+--- a/pkgs/development/python-modules/geoarrow-pandas/default.nix
++++ b/pkgs/development/python-modules/geoarrow-pandas/default.nix
+@@ -7,6 +7,7 @@
    pandas,
+   pyarrow,
+   geoarrow-pyarrow,
 +  geoarrow-types,
-   geopandas,
-   pyogrio,
-   pyproj,
-@@ -16,7 +17,7 @@
+   setuptools-scm,
  }:
  buildPythonPackage rec {
-   pname = "geoarrow-pyarrow";
--  version = "0.1.2";
-+  version = "0.2.0";
-   pyproject = true;
+@@ -31,6 +32,7 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.8";
-@@ -25,7 +26,7 @@ buildPythonPackage rec {
-     repo = "geoarrow-python";
-     owner = "geoarrow";
-     tag = "geoarrow-pyarrow-${version}";
--    hash = "sha256-Ni+GKTRhRDRHip1us3OZPuUhHQCNU7Nap865T/+CU8Y=";
-+    hash = "sha256-tgeWrVpGIyRqRGk1y9OdS/eYMJjt80sXHt6VCx8RWys=";
-   };
- 
-   sourceRoot = "${src.name}/geoarrow-pyarrow";
-@@ -57,6 +58,10 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+  ];
-+
-+  checkInputs = [
+   dependencies = [
+     geoarrow-pyarrow
 +    geoarrow-types
-     numpy
      pandas
-     geopandas
+     pyarrow
+   ];
+@@ -49,5 +51,9 @@ buildPythonPackage rec {
+       cpcloud
+     ];
+     teams = [ lib.teams.geospatial ];
++    # its removal upstream is in question
++    # https://github.com/geoarrow/geoarrow-python/issues/75
++    # please unbreak it if the author decides to release a new version
++    broken = true;
+   };
+ }
