@@ -1,58 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cirq-core: 1.6.0 -> 1.6.1
-Date: Mon, 29 Sep 2025 12:39:41 +0000
-Message-ID: <447153.c3346713703@nixpkgs.nixlore.dev>
-In-Reply-To: <447153@nixpkgs.nixlore.dev>
-References: <447153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] time: fix build on non-glibc
+Date: Mon, 29 Sep 2025 12:42:10 +0000
+Message-ID: <447166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447153#issuecomment-3346713703
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447166
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Turns out that the patch applied in the previous change breaks musl, so I've made it conditional that we are not using musl before applying the patch.
 
-Command: `nixpkgs-review pr 447153`
-Commit: `ad86278a6733e78e6074c979bb00bad2f1b3939d`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 32 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.cirq
-- python312Packages.cirq-aqt
-- python312Packages.cirq-aqt.dist
-- python312Packages.cirq-core
-- python312Packages.cirq-core.dist
-- python312Packages.cirq-google
-- python312Packages.cirq-google.dist
-- python312Packages.cirq-ionq
-- python312Packages.cirq-ionq.dist
-- python312Packages.cirq-pasqal
-- python312Packages.cirq-pasqal.dist
-- python312Packages.cirq-web
-- python312Packages.cirq-web.dist
-- python312Packages.cirq.dist
-- python312Packages.stim
-- python312Packages.stim.dist
-- python313Packages.cirq
-- python313Packages.cirq-aqt
-- python313Packages.cirq-aqt.dist
-- python313Packages.cirq-core
-- python313Packages.cirq-core.dist
-- python313Packages.cirq-google
-- python313Packages.cirq-google.dist
-- python313Packages.cirq-ionq
-- python313Packages.cirq-ionq.dist
-- python313Packages.cirq-pasqal
-- python313Packages.cirq-pasqal.dist
-- python313Packages.cirq-web
-- python313Packages.cirq-web.dist
-- python313Packages.cirq.dist
-- python313Packages.stim
-- python313Packages.stim.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447166
+base-commit: df25fa6341d9b01e3f365354c4737f3e400e8e61
