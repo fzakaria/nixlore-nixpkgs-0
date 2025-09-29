@@ -1,33 +1,28 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl.pkgs.Test2Harness: disable tests on riscv
-Date: Mon, 29 Sep 2025 17:42:30 +0000
-Message-ID: <447249.patch.4f223067fcc2@nixpkgs.nixlore.dev>
-In-Reply-To: <447249@nixpkgs.nixlore.dev>
-References: <447249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grow-partition: add support for btrfs fileSystem
+Date: Mon, 29 Sep 2025 17:45:15 +0000
+Message-ID: <447165.rc2388744537@nixpkgs.nixlore.dev>
+In-Reply-To: <447165.rc2388719746@nixpkgs.nixlore.dev>
+References: <447165@nixpkgs.nixlore.dev> <447165.rc2388719746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447249/commits/4f223067fcc2120628b2805d9e2e06172f1f7365
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447165#discussion_r2388744537
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/nixos/modules/system/boot/grow-partition.nix b/nixos/modules/system/boot/grow-partition.nix
+> @@ -9,30 +9,49 @@
+> [...]
+> +  cfg = config.boot.growPartition;
+> +  rootIsBtrfs = config.fileSystems.${cfg.mountPoint}.fsType or null == "btrfs";
+> +in
+>  
+>  {
+>    imports = [
+> -    (mkRenamedOptionModule [ "virtualisation" "growPartition" ] [ "boot" "growPartition" ])
+> +    (lib.mkRenamedOptionModule [ "virtualisation" "growPartition" ] [ "boot" "growPartition" "enable" ])
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e380e032a556..a8cd02a767ed 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -33228,6 +33228,10 @@ with self;
-       ./scripts/yath test -j $NIX_BUILD_CORES
-     '';
- 
-+    # The t/integration/preload.t test is broken on riscv64
-+    # https://github.com/Test-More/Test2-Harness/issues/290
-+    doCheck = !stdenv.hostPlatform.isRiscV;
-+
-     propagatedBuildInputs = [
-       DataUUID
-       Importer
+`(lib.mkRenamedOptionModule [ "boot" "growPartition" ] [ "boot" "growPartition" "enable" ])`
+will cause an error evaluation module system. boot.growPartition is already used as the upper-level scope of boot.growPartition.{enable mountPoint}.
