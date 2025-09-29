@@ -1,57 +1,44 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fltk14: add libdecor to buildInputs for Wayland
-Date: Mon, 29 Sep 2025 21:09:03 +0000
-Message-ID: <447303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fltk14: add libdecor to buildInputs
+Date: Mon, 29 Sep 2025 21:09:04 +0000
+Message-ID: <447303.patch.41c43b7c2142@nixpkgs.nixlore.dev>
+In-Reply-To: <447303@nixpkgs.nixlore.dev>
+References: <447303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447303/commits/41c43b7c21427e0a86991ecfbd26383e78f15af9
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FLTK_USE_SYSTEM_LIBDECOR is set, but it is not adhered to because libdecor is not provided in the build environment. This causes FLTK to use bundled libdecor, which causes an unexpected link-time dependency on GTK+3, which causes a lot of issues. (FLTK itself builds fine, but most things can't successfully link to it.)
+FLTK_USE_SYSTEM_LIBDECOR is set, but it is not adhered to because libdecor is
+not provided in the build environment. This causes FLTK to use bundled libdecor,
+which causes an unexpected link-time dependency on GTK+3, which causes a lot of
+issues.
 
 Fix this by adding libdecor to the build environment.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/fltk/1.4.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447303
-base-commit: 9d99c21a0f6e10d312d27b161b6a76cc12ffb782
+diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
+index ff8f8734926b..b6da2c585748 100644
+--- a/pkgs/development/libraries/fltk/1.4.nix
++++ b/pkgs/development/libraries/fltk/1.4.nix
+@@ -41,6 +41,7 @@
+   wayland-protocols,
+   libxkbcommon,
+   wayland-scanner,
++  libdecor,
+ 
+   withExamples ? (stdenv.buildPlatform == stdenv.hostPlatform),
+ 
+@@ -118,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland
+     wayland-protocols
+     libxkbcommon
++    libdecor
+   ]
+   ++ lib.optionals withCairo [
+     cairo
