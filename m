@@ -1,35 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wyoming/piper: relax ProcSubset to all
-Date: Mon, 29 Sep 2025 22:31:32 +0000
-Message-ID: <447326.patch.3a4e4f6c3db7@nixpkgs.nixlore.dev>
-In-Reply-To: <447326@nixpkgs.nixlore.dev>
-References: <447326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: Fix on big-endian POWER
+Date: Mon, 29 Sep 2025 22:35:55 +0000
+Message-ID: <447126.c3349279644@nixpkgs.nixlore.dev>
+In-Reply-To: <447126@nixpkgs.nixlore.dev>
+References: <447126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447326/commits/3a4e4f6c3db746c872d09b856d2cbcf887148bd9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447126#issuecomment-3349279644
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The onnxruntime library wants to query cpuinfo, which fails when the proc
-subset is restricted.
-
-Close: #445723
----
- nixos/modules/services/home-automation/wyoming/piper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/home-automation/wyoming/piper.nix b/nixos/modules/services/home-automation/wyoming/piper.nix
-index 39add1192c05..e21b4f881e7f 100644
---- a/nixos/modules/services/home-automation/wyoming/piper.nix
-+++ b/nixos/modules/services/home-automation/wyoming/piper.nix
-@@ -190,7 +190,7 @@ in
-             ProtectKernelTunables = true;
-             ProtectControlGroups = true;
-             ProtectProc = "invisible";
--            ProcSubset = "pid";
-+            ProcSubset = "all"; # for onnxruntime, which queries cpuinfo
-             RestrictAddressFamilies = [
-               "AF_INET"
-               "AF_INET6"
+Doesn't cause any rebuilds outside of POWER, so I'll do CI's job of pinging the `ffmpeg` maintainers: @Atemu @jopejoe1 @emilazy
