@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swww: 0.10.3 -> 0.11.2
-Date: Mon, 29 Sep 2025 16:43:18 +0000
-Message-ID: <441535.merged.1759164198@nixpkgs.nixlore.dev>
-In-Reply-To: <441535@nixpkgs.nixlore.dev>
-References: <441535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-qrcode: 0.0.18 -> 0.0.19
+Date: Mon, 29 Sep 2025 22:07:53 +0000
+Message-ID: <441271.merged.1759183673@nixpkgs.nixlore.dev>
+In-Reply-To: <441271@nixpkgs.nixlore.dev>
+References: <441271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441535
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441271
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62dcd47b7b6e8c1311497c012258aa707993effb.
+Merged into master as f1f3de23fb4ce94eaed218c6d45d5243a81d8d49.
