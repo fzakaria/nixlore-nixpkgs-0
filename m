@@ -1,102 +1,187 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/cardboard: drop
-Date: Mon, 29 Sep 2025 01:32:28 +0000
-Message-ID: <447042.patch.66b171eeec57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cardboard: drop
+Date: Mon, 29 Sep 2025 01:32:29 +0000
+Message-ID: <447042.patch.e7b674ebe449@nixpkgs.nixlore.dev>
 In-Reply-To: <447042@nixpkgs.nixlore.dev>
 References: <447042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447042/commits/66b171eeec5741d600b369312d7495f6c3be6af7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447042/commits/e7b674ebe44906867a6bec50e3eaaeabe7659dfc
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Corresponding package has been marked broken for a full release cycle.
+Has been marked broken for a full release cycle.
 
 Dropping per RFC 180.
 ---
- .../manual/release-notes/rl-2511.section.md   |  2 ++
- nixos/modules/module-list.nix                 |  1 -
- nixos/modules/programs/wayland/cardboard.nix  | 31 -------------------
- nixos/modules/rename.nix                      |  4 +++
- 4 files changed, 6 insertions(+), 32 deletions(-)
- delete mode 100644 nixos/modules/programs/wayland/cardboard.nix
+ pkgs/by-name/ca/cardboard/package.nix | 146 --------------------------
+ pkgs/top-level/aliases.nix            |   1 +
+ 2 files changed, 1 insertion(+), 146 deletions(-)
+ delete mode 100644 pkgs/by-name/ca/cardboard/package.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 73317da2b100..904fe270a5fb 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -174,6 +174,8 @@
- 
- - `programs.goldwarden` has been removed, due to the software not working with newer versions of the Bitwarden and Vaultwarden servers, as well as it being abandoned upstream.
- 
-+- The `cardboard` package and `programs.cardboard` module were removed due to the package having been broken since at least November 2024.
-+
- - The default `kops` version is now 1.33.0 and versions 1.30 and older have been dropped. See [Upgrading Kubernetes](https://kops.sigs.k8s.io/tutorial/upgrading-kubernetes/) for instructions on how to update kOps.
- 
- - `programs.skim.fuzzyCompletions` has been removed in favor of adding the completions to the package itself.
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 043132db23c2..2a11cee90566 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -337,7 +337,6 @@
-   ./programs/vivid.nix
-   ./programs/vscode.nix
-   ./programs/wavemon.nix
--  ./programs/wayland/cardboard.nix
-   ./programs/wayland/dwl.nix
-   ./programs/wayland/gtklock.nix
-   ./programs/wayland/hyprland.nix
-diff --git a/nixos/modules/programs/wayland/cardboard.nix b/nixos/modules/programs/wayland/cardboard.nix
+diff --git a/pkgs/by-name/ca/cardboard/package.nix b/pkgs/by-name/ca/cardboard/package.nix
 deleted file mode 100644
-index 84fe878dc1f8..000000000000
---- a/nixos/modules/programs/wayland/cardboard.nix
+index 2c966d891715..000000000000
+--- a/pkgs/by-name/ca/cardboard/package.nix
 +++ /dev/null
-@@ -1,31 +0,0 @@
+@@ -1,146 +0,0 @@
 -{
--  config,
 -  lib,
--  pkgs,
--  ...
+-  stdenv,
+-  fetchFromGitLab,
+-  fetchurl,
+-  fetchgit,
+-  ffmpeg,
+-  libGL,
+-  libX11,
+-  libcap,
+-  libdrm,
+-  libinput,
+-  libpng,
+-  libxcb,
+-  libxkbcommon,
+-  libgbm,
+-  meson,
+-  ninja,
+-  pandoc,
+-  pixman,
+-  pkg-config,
+-  unzip,
+-  wayland,
+-  wayland-protocols,
+-  wayland-scanner,
+-  xcbutilerrors,
+-  xcbutilimage,
+-  xcbutilwm,
 -}:
 -
 -let
--  cfg = config.programs.cardboard;
+-  allSources = {
+-    # cereal.wrap
+-    cereal-wrap = fetchurl {
+-      name = "cereal-1.3.0.tar.gz";
+-      url = "https://github.com/USCiLab/cereal/archive/v1.3.0.tar.gz";
+-      hash = "sha256-Mp6j4xMLAmwDpKzFDhaOfa/05uZhvGp9/sDXe1cIUdU=";
+-    };
+-    cereal-wrapdb = fetchurl {
+-      name = "cereal-1.3.0-1-wrap.zip";
+-      url = "https://wrapdb.mesonbuild.com/v1/projects/cereal/1.3.0/1/get_zip";
+-      hash = "sha256-QYck5UT7fPLqtLDb1iOSX4Hnnns48Jj23Ae/LCfLSKY=";
+-    };
+-
+-    # expected.wrap
+-    expected-wrap = fetchgit {
+-      name = "expected";
+-      url = "https://gitlab.com/cardboardwm/expected";
+-      rev = "0ee13cb2b058809aa9708c45ca18d494e72a759e";
+-      hash = "sha256-gYr4/pjuLlr3k6Jcrg2/SzJLtbgyA+ZN2oMHkHXANDo=";
+-    };
+-
+-    # wlroots.wrap
+-    wlroots-wrap = fetchgit {
+-      name = "wlroots";
+-      url = "https://github.com/swaywm/wlroots";
+-      rev = "0.12.0";
+-      hash = "sha256-1rE3D+kQprjcjobc95/mQkUa5y1noY0MdoYJ/SpFQwY=";
+-    };
+-
+-    # the source itself
+-    cardboard = fetchFromGitLab {
+-      owner = "cardboardwm";
+-      repo = "cardboard";
+-      rev = "b54758d85164fb19468f5ca52588ebea576cd027";
+-      hash = "sha256-Kn5NyQSDyX7/nn2bKZPnsuepkoppi5XIkdu7IDy5r4w=";
+-    };
+-  };
 -in
--{
--  meta.maintainers = with lib.maintainers; [ ];
+-stdenv.mkDerivation {
+-  pname = "cardboard";
+-  version = "unstable-2021-05-10";
 -
--  options.programs.cardboard = {
--    enable = lib.mkEnableOption "cardboard";
+-  src = allSources.cardboard;
 -
--    package = lib.mkPackageOption pkgs "cardboard" { };
+-  outputs = [
+-    "out"
+-    "dev"
+-    "lib"
+-    "man"
+-  ];
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pandoc
+-    pkg-config
+-    unzip
+-    wayland-scanner
+-  ];
+-
+-  buildInputs = [
+-    ffmpeg
+-    libGL
+-    libX11
+-    libcap
+-    libdrm
+-    libinput
+-    libpng
+-    libxcb
+-    libxkbcommon
+-    libgbm
+-    pixman
+-    wayland
+-    wayland-protocols
+-    xcbutilerrors
+-    xcbutilimage
+-    xcbutilwm
+-  ];
+-
+-  postPatch = ''
+-    pushd subprojects
+-    tar xvf ${allSources.cereal-wrap}
+-    unzip ${allSources.cereal-wrapdb}
+-    cp -r ${allSources.expected-wrap} ${allSources.expected-wrap.name}
+-    cp -r ${allSources.wlroots-wrap} ${allSources.wlroots-wrap.name}
+-    popd
+-
+-    # gcc12
+-    sed '1i#include <functional>' -i cardboard/ViewAnimation.h
+-  '';
+-
+-  # "Inherited" from Nixpkgs expression for wlroots
+-  mesonFlags = [
+-    (lib.mesonBool "man" true)
+-    (lib.mesonOption "wlroots:logind-provider" "systemd")
+-    (lib.mesonEnable "wlroots:libseat" false)
+-  ];
+-
+-  # gcc12
+-  env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error=array-bounds" ];
+-
+-  passthru = {
+-    providedSessions = [ "cardboard" ];
 -  };
 -
--  config = lib.mkIf cfg.enable (
--    lib.mkMerge [
--      {
--        environment.systemPackages = [ cfg.package ];
--
--        # To make a cardboard session available for certain DMs like SDDM
--        services.displayManager.sessionPackages = [ cfg.package ];
--      }
--      (import ./wayland-session.nix { inherit lib pkgs; })
--    ]
--  );
+-  meta = {
+-    broken = true; # Upstream is archived, fails to build on gcc-13.
+-    homepage = "https://gitlab.com/cardboardwm/cardboard";
+-    description = "Scrollable, tiling Wayland compositor inspired on PaperWM";
+-    license = lib.licenses.gpl3Only;
+-    mainProgram = "cardboard";
+-    maintainers = with lib.maintainers; [ ];
+-    inherit (wayland.meta) platforms;
+-  };
 -}
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 10651b211405..c675b14374f0 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -58,6 +58,10 @@ in
-       "networking"
-       "wicd"
-     ] "The corresponding package was removed from nixpkgs.")
-+    (mkRemovedOptionModule [
-+      "programs"
-+      "cardboard"
-+    ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [
-       "programs"
-       "gnome-documents"
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9be2aa75960a..c8b1d937376c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -580,6 +580,7 @@ mapAliases {
+   cask = emacs.pkgs.cask; # Added 2022-11-12
+   catcli = throw "catcli has been superseded by gocatcli"; # Added 2025-04-19
+   canonicalize-jars-hook = stripJavaArchivesHook; # Added 2024-03-17
++  cardboard = throw "cardboard has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
+   cargo-deps = throw "cargo-deps has been removed as the repository is deleted"; # Added 2024-04-09
+   cargo-espflash = espflash; # Added 2024-02-09
+   cargo-kcov = throw "'cargo-kcov' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
