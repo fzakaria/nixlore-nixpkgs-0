@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: always include libc++ in the search path
-Date: Mon, 29 Sep 2025 01:14:14 +0000
-Message-ID: <445095.c3344518247@nixpkgs.nixlore.dev>
-In-Reply-To: <445095@nixpkgs.nixlore.dev>
-References: <445095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] karabiner-elements: fix notarization for drivers, karabiner-dk: init at 6.2.0, kanata: Fix darwin drivers based on karabiner-elements, haskellPackages.kmonad: add output for darwinDriver
+Date: Mon, 29 Sep 2025 03:46:38 +0000
+Message-ID: <445407.c3344751202@nixpkgs.nixlore.dev>
+In-Reply-To: <445407@nixpkgs.nixlore.dev>
+References: <445407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445095#issuecomment-3344518247
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445407#issuecomment-3344751202
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rust built.
+theres the weird sourceVersion stuff here but thats because of this https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/tree/main/dist and containing all past versions, the hash changes because the version changes, and when a program uses an old version, it can refer to it
