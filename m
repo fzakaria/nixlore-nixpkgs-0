@@ -1,29 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson-tm-t88vi: init at 3.0.0.0
-Date: Mon, 29 Sep 2025 01:31:35 +0000
-Message-ID: <446904.rc2386493943@nixpkgs.nixlore.dev>
-In-Reply-To: <446904.patch.ac07cc261b80@nixpkgs.nixlore.dev>
-References: <446904@nixpkgs.nixlore.dev> <446904.patch.ac07cc261b80@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {cardboard,nixos/cardboard}: drop
+Date: Mon, 29 Sep 2025 01:32:27 +0000
+Message-ID: <447042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446904#discussion_r2386493943
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447042
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epson-tm-t88vi/package.nix b/pkgs/by-name/ep/epson-tm-t88vi/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +}:
-> +stdenv.mkDerivation rec {
-> +  pname = "epson-tm-t88vi";
-> +  version = "3.0.0.0";
-> +
-> +  src = fetchzip {
-> +    url = "https://download3.ebz.epson.net/dsc/f/03/00/15/35/42/b1a708bb8b21d7a68ae7394287db440974b68a0e/tmx-cups-src-ImpactReceipt-${version}_pck_e.zip";
-> +    sha256 = "sha256-c6VpnNXYebkDkK9kcTZ/ILE8pD/qSWKCHYqkHV+WIkc=";
+Cc @AndersonTorres as the sole substantial contributor.
 
-```suggestion
-    hash = "sha256-c6VpnNXYebkDkK9kcTZ/ILE8pD/qSWKCHYqkHV+WIkc=";
-```
+Broken since 24.11 branchoff, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
+
+* Package drops:
+  * [X] aliases.nix entry added.
+* Module drops:
+  * [X] release notes entry added.
+  * [X] rename.nix entry added.
+* [X] `rg ${pname}` run and verified to not contain references to this package (outside of aliases.nix, rename.nix and release notes).
+* [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447042
+base-commit: 9dfe83a11717dff5ee450c6762e32c529474bd71
