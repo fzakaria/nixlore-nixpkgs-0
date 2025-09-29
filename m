@@ -1,104 +1,74 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] obs-studio: 31.1.2 -> 32.0.1
-Date: Mon, 29 Sep 2025 00:54:12 +0000
-Message-ID: <447035.patch.641f60cfe3ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] obs-studio-plugins.input-overlay: 5.0.6 -> 5.1.0-unstable-2025-09-23
+Date: Mon, 29 Sep 2025 00:54:13 +0000
+Message-ID: <447035.patch.ec04cd3082e7@nixpkgs.nixlore.dev>
 In-Reply-To: <447035@nixpkgs.nixlore.dev>
 References: <447035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447035/commits/641f60cfe3ab2b442bb021f5a855914b5138a597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447035/commits/ec04cd3082e7dc3e9227f104bb53f732ff576b41
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes build with obs-studio 32.
 ---
- ...ss-and-universal-access-for-file-URL.patch | 33 -------------------
- .../applications/video/obs-studio/default.nix |  9 ++---
- 2 files changed, 5 insertions(+), 37 deletions(-)
- delete mode 100644 pkgs/applications/video/obs-studio/Enable-file-access-and-universal-access-for-file-URL.patch
+ .../video/obs-studio/plugins/input-overlay.nix  | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/Enable-file-access-and-universal-access-for-file-URL.patch b/pkgs/applications/video/obs-studio/Enable-file-access-and-universal-access-for-file-URL.patch
-deleted file mode 100644
-index b0c9650ddb90..000000000000
---- a/pkgs/applications/video/obs-studio/Enable-file-access-and-universal-access-for-file-URL.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--From 0de0a90f8fe5e1e48fa4ec7aa7c825ef88770f9d Mon Sep 17 00:00:00 2001
--From: Ryan Foster <RytoEX@gmail.com>
--Date: Mon, 9 Sep 2019 23:55:02 -0400
--Subject: [PATCH] Enable file access and universal access for file URLs
--
--When loading a local file, instead of disabling CEF's web security,
--enable file access and universal access for file URLs. This should allow
--local files to make CORS requests without completely disabling CEF's
--security model.
-----
-- obs-browser-source.cpp | 9 ++++++---
-- 1 file changed, 6 insertions(+), 3 deletions(-)
--
--diff --git a/obs-browser-source.cpp b/obs-browser-source.cpp
--index 09b3017..1094340 100644
----- a/plugins/obs-browser/obs-browser-source.cpp
--+++ b/plugins/obs-browser/obs-browser-source.cpp
--@@ -239,9 +239,12 @@ bool BrowserSource::CreateBrowser()
-- 
-- #if ENABLE_LOCAL_FILE_URL_SCHEME && CHROME_VERSION_BUILD < 4430
-- 		if (is_local) {
---			/* Disable web security for file:// URLs to allow
---			 * local content access to remote APIs */
---			cefBrowserSettings.web_security = STATE_DISABLED;
--+			/* Enable file access and universal access from file://
--+			 * URLs to allow local content access to remote APIs */
--+			cefBrowserSettings.file_access_from_file_urls =
--+				STATE_ENABLED;
--+			cefBrowserSettings.universal_access_from_file_urls =
--+				STATE_ENABLED;
-- 		}
-- #endif
-- 		auto browser = CefBrowserHost::CreateBrowserSync(
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index 06b0b1f64d0e..850d6b5a520d 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -59,6 +59,7 @@
-   libdatachannel,
-   libvpl,
-   qrcodegencpp,
-+  simde,
-   nix-update-script,
-   extra-cmake-modules,
+diff --git a/pkgs/applications/video/obs-studio/plugins/input-overlay.nix b/pkgs/applications/video/obs-studio/plugins/input-overlay.nix
+index d556e6838f57..1c9d80391b65 100644
+--- a/pkgs/applications/video/obs-studio/plugins/input-overlay.nix
++++ b/pkgs/applications/video/obs-studio/plugins/input-overlay.nix
+@@ -6,23 +6,22 @@
+   pkg-config,
+   ninja,
+   obs-studio,
+-  libuiohook,
+   qtbase,
+   xorg,
+   libxkbcommon,
+   libxkbfile,
+-  SDL2,
++  sdl3,
  }:
-@@ -82,21 +83,19 @@ let
- in
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-studio";
--  version = "31.1.2";
-+  version = "32.0.1";
+   pname = "obs-input-overlay";
+-  version = "5.0.6";
++  version = "5.1.0-unstable-2025-09-23";
  
    src = fetchFromGitHub {
-     owner = "obsproject";
-     repo = "obs-studio";
-     rev = finalAttrs.version;
--    hash = "sha256-QZoIyjliVruDPZj8hzTABaDn+nCTVs5qQCdBLtSOKvI=";
-+    hash = "sha256-99VAVV3hEMDI2R30OrX/in/9KtesUxMGOPg6yT5e4oM=";
+     owner = "univrsal";
+     repo = "input-overlay";
+-    tag = finalAttrs.version;
+-    hash = "sha256-ju4u7hhx+hTuq7Oh0DBPV8RRM8zqyyvYV74KymU0+2c=";
++    rev = "4d62e7d0c55f8ff62c3a0e7b1a8f3092086b23b7";
++    hash = "sha256-cUULaOoV4fffEvsHkcG3lnFCIHSvnv3LHg+SDuuVLao=";
      fetchSubmodules = true;
    };
  
-   separateDebugInfo = true;
+@@ -34,9 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   patches = [
--    # Lets obs-browser build against CEF 90.1.0+
--    ./Enable-file-access-and-universal-access-for-file-URL.patch
-     ./fix-nix-plugin-path.patch
-   ];
+   buildInputs = [
+     obs-studio
+-    libuiohook
+     qtbase
+-    SDL2
++    sdl3
+     xorg.libX11
+     xorg.libXau
+     xorg.libXdmcp
+@@ -57,6 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
+     sed -i '/set(CMAKE_CXX_FLAGS "-march=native")/d' 'source/CMakeLists.txt'
+   '';
  
-@@ -156,6 +155,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ optional browserSupport cef
-   ++ optional withFdk fdk_aac;
- 
-+  propagatedBuildInputs = [ simde ];
++  preFixup = ''
++    # Remove broken uiohook development files
++    rm -r $out/lib/cmake $out/lib/pkgconfig
++  '';
 +
-   # Copied from the obs-linuxbrowser
-   postUnpack = lib.optionalString browserSupport ''
-     ln -s ${cef} cef
+   dontWrapQtApps = true;
+ 
+   meta = {
