@@ -1,22 +1,19 @@
-From: "squarepear" <squarepear@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdscript-formatter: init at 0.14.0
-Date: Mon, 29 Sep 2025 15:45:30 +0000
-Message-ID: <445935.c3347748137@nixpkgs.nixlore.dev>
-In-Reply-To: <445935@nixpkgs.nixlore.dev>
-References: <445935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softhsm: switch backend to openssl
+Date: Mon, 29 Sep 2025 15:53:28 +0000
+Message-ID: <445878.r3280598552@nixpkgs.nixlore.dev>
+In-Reply-To: <445878@nixpkgs.nixlore.dev>
+References: <445878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445935#issuecomment-3347748137
-X-GitHub-Login: squarepear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445878#pullrequestreview-3280598552
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, seems to work! I did notice that the version still shows as `0.10.1` from the cli. It doesn't change any functionality though, so it is not necessarily a blocker.
+Approved.
 
-```bash
-> ./result/bin/gdscript-formatter -V
-gdscript-formatter 0.10.1
-```
+LGTM
 
-Still not 100% sure about using `deepClone`, but since it works, I think it might be worth just getting this merged and coming back with a new PR and solution later. I'll unmark this PR as a draft, then it just needs reviews and it can be merged!
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
