@@ -1,34 +1,17 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] geos: 3.13.1 -> 3.14.0
-Date: Mon, 29 Sep 2025 08:40:15 +0000
-Message-ID: <445802.c3345713147@nixpkgs.nixlore.dev>
-In-Reply-To: <445802@nixpkgs.nixlore.dev>
-References: <445802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacsPackages.cask: 0.9.0 -> 0.9.1
+Date: Mon, 29 Sep 2025 08:42:01 +0000
+Message-ID: <445674.rc2387155476@nixpkgs.nixlore.dev>
+In-Reply-To: <445674.rc2383830051@nixpkgs.nixlore.dev>
+References: <445674@nixpkgs.nixlore.dev> <445674.rc2383830051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445802#issuecomment-3345713147
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445674#discussion_r2387155476
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Results on master, all those packages are already broken there:
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/0001-cask-bootstrap.diff b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/0001-cask-bootstrap.diff
 
-
-
-| PACKAGE                                            | STATUS               | URL                                                                              |
-| --------------------                               | -------------------- | --------------------                                                             |
-| python312Packages.ax-platform                      | Failed               | https://hydra.nixos.org/job/nixpkgs/trunk/python312Packages.ax-platform.x86_64-linux/all |
-| python312Packages.geoarrow-pandas                  | Dependency failed    | https://hydra.nixos.org/job/nixpkgs/trunk/python312Packages.geoarrow-pandas.x86_64-linux/all |
-| python312Packages.geoarrow-pyarrow                 | Dependency failed    | https://hydra.nixos.org/job/nixpkgs/trunk/python312Packages.geoarrow-pyarrow.x86_64-linux/all |
-| python312Packages.sasmodels                        | Failed               | https://hydra.nixos.org/job/nixpkgs/trunk/python312Packages.sasmodels.x86_64-linux/all |
-| python312Packages.visions                          | Failed               | https://hydra.nixos.org/job/nixpkgs/trunk/python312Packages.visions.x86_64-linux/all |
-| python312Packages.ydata-profiling                  | Dependency failed    | https://hydra.nixos.org/job/nixpkgs/trunk/python312Packages.ydata-profiling.x86_64-linux/all |
-| python313Packages.ax-platform                      | Failed               | https://hydra.nixos.org/job/nixpkgs/trunk/python313Packages.ax-platform.x86_64-linux/all |
-| python313Packages.geoarrow-pandas                  | Dependency failed    | https://hydra.nixos.org/job/nixpkgs/trunk/python313Packages.geoarrow-pandas.x86_64-linux/all |
-| python313Packages.geoarrow-pyarrow                 | Dependency failed    | https://hydra.nixos.org/job/nixpkgs/trunk/python313Packages.geoarrow-pyarrow.x86_64-linux/all |
-| python313Packages.sasmodels                        | Failed               | https://hydra.nixos.org/job/nixpkgs/trunk/python313Packages.sasmodels.x86_64-linux/all |
-| python313Packages.visions                          | Failed               | https://hydra.nixos.org/job/nixpkgs/trunk/python313Packages.visions.x86_64-linux/all |
-| python313Packages.ydata-profiling                  | Dependency failed    | https://hydra.nixos.org/job/nixpkgs/trunk/python313Packages.ydata-profiling.x86_64-linux/all |
-
-@NixOS/geospatial I think this is ready for a review, thanks!
+The infinite recursion can be avoided by using `placeholder "out"` after changing some other code related to the patch.  However, I think the current implementation is good enough and the `cask` native comp load path can be added in the future PR. Could use a TODO comment though.
