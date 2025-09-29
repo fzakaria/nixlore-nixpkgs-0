@@ -1,165 +1,136 @@
 From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/29] media-tags: move to by-name
-Date: Mon, 29 Sep 2025 16:56:18 +0000
-Message-ID: <447235.patch.357372f34ef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/29] dropbox: move to by-name
+Date: Mon, 29 Sep 2025 16:56:19 +0000
+Message-ID: <447235.patch.8f89e01540c0@nixpkgs.nixlore.dev>
 In-Reply-To: <447235@nixpkgs.nixlore.dev>
 References: <447235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/357372f34ef2df5bed500abef8c7deb6cc02dfd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/8f89e01540c06ba64a5ff40d6772c4fadfe945e5
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/media-tags/package.nix        | 66 +++++++++++++++++++
- .../thunar-plugins/media-tags/default.nix     | 66 -------------------
- 2 files changed, 66 insertions(+), 66 deletions(-)
- create mode 100644 pkgs/by-name/me/media-tags/package.nix
- delete mode 100644 pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
+ pkgs/by-name/dr/dropbox/package.nix           | 45 +++++++++++++++++++
+ .../xfce/thunar-plugins/dropbox/default.nix   | 45 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 45 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/by-name/dr/dropbox/package.nix
+ delete mode 100644 pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix
 
-diff --git a/pkgs/by-name/me/media-tags/package.nix b/pkgs/by-name/me/media-tags/package.nix
+diff --git a/pkgs/by-name/dr/dropbox/package.nix b/pkgs/by-name/dr/dropbox/package.nix
 new file mode 100644
-index 000000000000..7f6eb45d72f4
+index 000000000000..822c9d837fd8
 --- /dev/null
-+++ b/pkgs/by-name/me/media-tags/package.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/by-name/dr/dropbox/package.nix
+@@ -0,0 +1,45 @@
 +{
-+  stdenv,
 +  lib,
-+  fetchFromGitLab,
-+  fetchpatch,
-+  meson,
-+  ninja,
++  stdenv,
++  fetchFromGitHub,
 +  pkg-config,
-+  glib,
 +  gtk3,
 +  thunar,
-+  libxfce4util,
-+  gettext,
-+  taglib,
++  cmake,
++  ninja,
++  xfce,
 +  gitUpdater,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "thunar-media-tags-plugin";
-+  version = "0.6.0";
++stdenv.mkDerivation rec {
++  pname = "thunar-dropbox";
++  version = "0.3.2";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.xfce.org";
-+    owner = "thunar-plugins";
-+    repo = "thunar-media-tags-plugin";
-+    tag = "thunar-media-tags-plugin-${finalAttrs.version}";
-+    hash = "sha256-qEoBga+JSxpByOjqhOspjYknF0p74oXZnpoDz2MSBOA=";
++  src = fetchFromGitHub {
++    owner = "Jeinzi";
++    repo = "thunar-dropbox";
++    rev = version;
++    sha256 = "sha256-uYqO87ftEtnSRn/yMSF1jVGleYXR3hVj2Jb1/kAd64Y=";
 +  };
 +
-+  patches = [
-+    # meson-build: Fix typo libxfce4ui -> libxfce4util
-+    # https://gitlab.xfce.org/thunar-plugins/thunar-media-tags-plugin/-/merge_requests/14
-+    (fetchpatch {
-+      url = "https://gitlab.xfce.org/thunar-plugins/thunar-media-tags-plugin/-/commit/4e19a56deeeefa6d913f7b15a12b30a5d99119d4.patch";
-+      hash = "sha256-ASVknxEiGOWbE82hVlgEAOqE+8TknAh/ULQg55mfs9o=";
-+    })
-+  ];
-+
-+  strictDeps = true;
-+
 +  nativeBuildInputs = [
-+    gettext
-+    meson
-+    ninja
 +    pkg-config
++    cmake
++    ninja
 +  ];
 +
 +  buildInputs = [
 +    thunar
-+    glib
 +    gtk3
-+    libxfce4util
-+    taglib
 +  ];
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "thunar-media-tags-plugin-"; };
++  passthru.updateScript = gitUpdater { };
 +
-+  meta = {
-+    description = "Thunar plugin providing tagging and renaming features for media files";
-+    homepage = "https://gitlab.xfce.org/thunar-plugins/thunar-media-tags-plugin";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ ncfavier ];
-+    teams = [ lib.teams.xfce ];
-+    platforms = lib.platforms.linux;
++  meta = with lib; {
++    homepage = "https://github.com/Jeinzi/thunar-dropbox";
++    description = "Plugin that adds context-menu items for Dropbox to Thunar";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    teams = [ teams.xfce ];
 +  };
-+})
-diff --git a/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix b/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
++}
+diff --git a/pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix b/pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix
 deleted file mode 100644
-index 7f6eb45d72f4..000000000000
---- a/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
+index 822c9d837fd8..000000000000
+--- a/pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix
 +++ /dev/null
-@@ -1,66 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
--  stdenv,
 -  lib,
--  fetchFromGitLab,
--  fetchpatch,
--  meson,
--  ninja,
+-  stdenv,
+-  fetchFromGitHub,
 -  pkg-config,
--  glib,
 -  gtk3,
 -  thunar,
--  libxfce4util,
--  gettext,
--  taglib,
+-  cmake,
+-  ninja,
+-  xfce,
 -  gitUpdater,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "thunar-media-tags-plugin";
--  version = "0.6.0";
+-stdenv.mkDerivation rec {
+-  pname = "thunar-dropbox";
+-  version = "0.3.2";
 -
--  src = fetchFromGitLab {
--    domain = "gitlab.xfce.org";
--    owner = "thunar-plugins";
--    repo = "thunar-media-tags-plugin";
--    tag = "thunar-media-tags-plugin-${finalAttrs.version}";
--    hash = "sha256-qEoBga+JSxpByOjqhOspjYknF0p74oXZnpoDz2MSBOA=";
+-  src = fetchFromGitHub {
+-    owner = "Jeinzi";
+-    repo = "thunar-dropbox";
+-    rev = version;
+-    sha256 = "sha256-uYqO87ftEtnSRn/yMSF1jVGleYXR3hVj2Jb1/kAd64Y=";
 -  };
 -
--  patches = [
--    # meson-build: Fix typo libxfce4ui -> libxfce4util
--    # https://gitlab.xfce.org/thunar-plugins/thunar-media-tags-plugin/-/merge_requests/14
--    (fetchpatch {
--      url = "https://gitlab.xfce.org/thunar-plugins/thunar-media-tags-plugin/-/commit/4e19a56deeeefa6d913f7b15a12b30a5d99119d4.patch";
--      hash = "sha256-ASVknxEiGOWbE82hVlgEAOqE+8TknAh/ULQg55mfs9o=";
--    })
--  ];
--
--  strictDeps = true;
--
 -  nativeBuildInputs = [
--    gettext
--    meson
--    ninja
 -    pkg-config
+-    cmake
+-    ninja
 -  ];
 -
 -  buildInputs = [
 -    thunar
--    glib
 -    gtk3
--    libxfce4util
--    taglib
 -  ];
 -
--  passthru.updateScript = gitUpdater { rev-prefix = "thunar-media-tags-plugin-"; };
+-  passthru.updateScript = gitUpdater { };
 -
--  meta = {
--    description = "Thunar plugin providing tagging and renaming features for media files";
--    homepage = "https://gitlab.xfce.org/thunar-plugins/thunar-media-tags-plugin";
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ ncfavier ];
--    teams = [ lib.teams.xfce ];
--    platforms = lib.platforms.linux;
+-  meta = with lib; {
+-    homepage = "https://github.com/Jeinzi/thunar-dropbox";
+-    description = "Plugin that adds context-menu items for Dropbox to Thunar";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+-    teams = [ teams.xfce ];
 -  };
--})
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b158434a9d84..2f66e8403f2e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12814,7 +12814,6 @@ with pkgs;
+     imlib2 = imlib2Full;
+   };
+ 
+-  dropbox = callPackage ../applications/networking/dropbox { };
+ 
+   dropbox-cli = callPackage ../applications/networking/dropbox/cli.nix { };
+ 
