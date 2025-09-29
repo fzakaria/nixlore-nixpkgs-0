@@ -1,15 +1,15 @@
-From: "phryneas" <phryneas@users.noreply.github.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: barrier: unmaintained, alternative suggested by upstream, build fails
-Date: Mon, 29 Sep 2025 22:06:48 +0000
-Message-ID: <447239.c3349215281@nixpkgs.nixlore.dev>
-In-Reply-To: <447239@nixpkgs.nixlore.dev>
-References: <447239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add esch
+Date: Mon, 29 Sep 2025 22:07:09 +0000
+Message-ID: <447317.closed.1759183629@nixpkgs.nixlore.dev>
+In-Reply-To: <447317@nixpkgs.nixlore.dev>
+References: <447317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447239#issuecomment-3349215281
-X-GitHub-Login: phryneas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447317
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to remove barrier - no complaints from my side.
+Closed without merging.
