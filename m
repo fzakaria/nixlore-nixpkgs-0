@@ -1,27 +1,15 @@
-From: "seikeundso" <seikeundso@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rpki-client: init at 9.6
-Date: Mon, 29 Sep 2025 09:35:06 +0000
-Message-ID: <446920.rc2387312940@nixpkgs.nixlore.dev>
-In-Reply-To: <446920.rc2386325267@nixpkgs.nixlore.dev>
-References: <446920@nixpkgs.nixlore.dev> <446920.rc2386325267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worldpainter: 2.26.0 -> 2.26.1
+Date: Mon, 29 Sep 2025 09:37:46 +0000
+Message-ID: <447039.merged.1759138666@nixpkgs.nixlore.dev>
+In-Reply-To: <447039@nixpkgs.nixlore.dev>
+References: <447039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446920#discussion_r2387312940
-X-GitHub-Login: seikeundso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447039
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rp/rpki-client/package.nix b/pkgs/by-name/rp/rpki-client/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +}:
-> +
-> +let
-> +  openbsd = fetchFromGitHub {
-> +    name = "portable";
-> +    owner = "rpki-client";
-> +    repo = "rpki-client-openbsd";
-> +    rev = "master";
-
-Using the tag is okay?
+Merged into master as 230b2e3a65647a8a214872881180bcf112ddd20f.
