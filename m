@@ -1,147 +1,177 @@
 From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/29] xfce4-cpufreq-plugin: move to by-name
-Date: Mon, 29 Sep 2025 16:55:53 +0000
-Message-ID: <447235.patch.dfb47f5501bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/29] xfce4-dockbarx-plugin: move to by-name
+Date: Mon, 29 Sep 2025 16:55:54 +0000
+Message-ID: <447235.patch.51c597cbf9cb@nixpkgs.nixlore.dev>
 In-Reply-To: <447235@nixpkgs.nixlore.dev>
 References: <447235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/dfb47f5501bfac25591fcaf0c5b0504d0aeba51d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/51c597cbf9cb9d64951341adf9f8d1f9c5b6a021
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xf/xfce4-cpufreq-plugin/package.nix       | 57 +++++++++++++++++++
- .../xfce4-cpufreq-plugin/default.nix          | 57 -------------------
- 2 files changed, 57 insertions(+), 57 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce4-cpufreq-plugin/package.nix
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix
+ .../xf/xfce4-dockbarx-plugin/package.nix      | 72 +++++++++++++++++++
+ .../xfce4-dockbarx-plugin/default.nix         | 72 -------------------
+ 2 files changed, 72 insertions(+), 72 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-dockbarx-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce4-cpufreq-plugin/package.nix b/pkgs/by-name/xf/xfce4-cpufreq-plugin/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-dockbarx-plugin/package.nix b/pkgs/by-name/xf/xfce4-dockbarx-plugin/package.nix
 new file mode 100644
-index 000000000000..e7d31cffa48e
+index 000000000000..04c9ca7dc66c
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce4-cpufreq-plugin/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/xf/xfce4-dockbarx-plugin/package.nix
+@@ -0,0 +1,72 @@
 +{
-+  stdenv,
 +  lib,
-+  fetchFromGitLab,
-+  gettext,
-+  meson,
-+  ninja,
++  stdenv,
++  fetchFromGitHub,
++  bash,
++  cmake,
++  dockbarx,
++  gobject-introspection,
++  keybinder3,
 +  pkg-config,
-+  glib,
-+  gtk3,
-+  libxfce4ui,
-+  libxfce4util,
-+  xfce4-panel,
-+  xfconf,
-+  gitUpdater,
++  python3Packages,
++  wrapGAppsHook3,
++  xfce,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfce4-cpufreq-plugin";
-+  version = "1.3.0";
++stdenv.mkDerivation rec {
++  pname = "xfce4-dockbarx-plugin";
++  version = "0.7.2";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.xfce.org";
-+    owner = "panel-plugins";
-+    repo = "xfce4-cpufreq-plugin";
-+    tag = "xfce4-cpufreq-plugin-${finalAttrs.version}";
-+    hash = "sha256-IJ0gOzMs2JBS8KIlD5NHyUOf53PtTytm8J/j+5AEh5E=";
++  src = fetchFromGitHub {
++    owner = "xuzhen";
++    repo = "xfce4-dockbarx-plugin";
++    rev = "v${version}";
++    sha256 = "sha256-ZxaWORqA8LiM4CzakxClg5C6AsyHrzCGydgboCrC45g=";
 +  };
 +
-+  strictDeps = true;
++  pythonPath = [
++    dockbarx
++    python3Packages.pygobject3
++  ];
 +
 +  nativeBuildInputs = [
-+    gettext
-+    meson
-+    ninja
++    cmake
++    gobject-introspection
 +    pkg-config
++    python3Packages.wrapPython
++    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
-+    glib
-+    gtk3
-+    libxfce4ui
-+    libxfce4util
-+    xfce4-panel
-+    xfconf
-+  ];
++    keybinder3
++    python3Packages.python
++    xfce.xfce4-panel
++    xfce.xfconf
++  ]
++  ++ pythonPath;
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-cpufreq-plugin-"; };
++  postPatch = ''
++    # We execute the wrapped xfce4-panel-plug directly.
++    # Since argv is used for g_free() we also need to shift the indexes.
++    substituteInPlace src/xfce_panel_plugin.c \
++      --replace '"python3",' "" \
++      --replace "g_free(argv[3]);" "g_free(argv[2]);" \
++      --replace "g_free(argv[5]);" "g_free(argv[4]);"
 +
-+  meta = {
-+    description = "CPU Freq load plugin for Xfce panel";
-+    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-cpufreq-plugin";
-+    license = lib.licenses.gpl2Plus;
-+    teams = [ lib.teams.xfce ];
-+    platforms = lib.platforms.linux;
++    patchShebangs src/xfce4-dockbarx-plug.py
++  '';
++
++  postFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++    chmod +x $out/share/dockbarx/xfce4-panel-plug
++    wrapPythonProgramsIn "$out/share/dockbarx" "$out $pythonPath"
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/xuzhen/xfce4-dockbarx-plugin";
++    description = "Plugins to embed DockbarX into xfce4-panel";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    teams = [ teams.xfce ];
 +  };
-+})
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix
++}
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix
 deleted file mode 100644
-index e7d31cffa48e..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix
+index 04c9ca7dc66c..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
+@@ -1,72 +0,0 @@
 -{
--  stdenv,
 -  lib,
--  fetchFromGitLab,
--  gettext,
--  meson,
--  ninja,
+-  stdenv,
+-  fetchFromGitHub,
+-  bash,
+-  cmake,
+-  dockbarx,
+-  gobject-introspection,
+-  keybinder3,
 -  pkg-config,
--  glib,
--  gtk3,
--  libxfce4ui,
--  libxfce4util,
--  xfce4-panel,
--  xfconf,
--  gitUpdater,
+-  python3Packages,
+-  wrapGAppsHook3,
+-  xfce,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "xfce4-cpufreq-plugin";
--  version = "1.3.0";
+-stdenv.mkDerivation rec {
+-  pname = "xfce4-dockbarx-plugin";
+-  version = "0.7.2";
 -
--  src = fetchFromGitLab {
--    domain = "gitlab.xfce.org";
--    owner = "panel-plugins";
--    repo = "xfce4-cpufreq-plugin";
--    tag = "xfce4-cpufreq-plugin-${finalAttrs.version}";
--    hash = "sha256-IJ0gOzMs2JBS8KIlD5NHyUOf53PtTytm8J/j+5AEh5E=";
+-  src = fetchFromGitHub {
+-    owner = "xuzhen";
+-    repo = "xfce4-dockbarx-plugin";
+-    rev = "v${version}";
+-    sha256 = "sha256-ZxaWORqA8LiM4CzakxClg5C6AsyHrzCGydgboCrC45g=";
 -  };
 -
--  strictDeps = true;
+-  pythonPath = [
+-    dockbarx
+-    python3Packages.pygobject3
+-  ];
 -
 -  nativeBuildInputs = [
--    gettext
--    meson
--    ninja
+-    cmake
+-    gobject-introspection
 -    pkg-config
+-    python3Packages.wrapPython
+-    wrapGAppsHook3
 -  ];
 -
 -  buildInputs = [
--    glib
--    gtk3
--    libxfce4ui
--    libxfce4util
--    xfce4-panel
--    xfconf
--  ];
+-    keybinder3
+-    python3Packages.python
+-    xfce.xfce4-panel
+-    xfce.xfconf
+-  ]
+-  ++ pythonPath;
 -
--  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-cpufreq-plugin-"; };
+-  postPatch = ''
+-    # We execute the wrapped xfce4-panel-plug directly.
+-    # Since argv is used for g_free() we also need to shift the indexes.
+-    substituteInPlace src/xfce_panel_plugin.c \
+-      --replace '"python3",' "" \
+-      --replace "g_free(argv[3]);" "g_free(argv[2]);" \
+-      --replace "g_free(argv[5]);" "g_free(argv[4]);"
 -
--  meta = {
--    description = "CPU Freq load plugin for Xfce panel";
--    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-cpufreq-plugin";
--    license = lib.licenses.gpl2Plus;
--    teams = [ lib.teams.xfce ];
--    platforms = lib.platforms.linux;
+-    patchShebangs src/xfce4-dockbarx-plug.py
+-  '';
+-
+-  postFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-    chmod +x $out/share/dockbarx/xfce4-panel-plug
+-    wrapPythonProgramsIn "$out/share/dockbarx" "$out $pythonPath"
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/xuzhen/xfce4-dockbarx-plugin";
+-    description = "Plugins to embed DockbarX into xfce4-panel";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    teams = [ teams.xfce ];
 -  };
--})
+-}
