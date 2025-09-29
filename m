@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-dt: 0.4.8 -> 0.4.9
-Date: Mon, 29 Sep 2025 23:50:15 +0000
-Message-ID: <447348.patch.6c9a1a3f0b1d@nixpkgs.nixlore.dev>
-In-Reply-To: <447348@nixpkgs.nixlore.dev>
-References: <447348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] npingler: unstable-2025-08-24 -> 0.4.0
+Date: Mon, 29 Sep 2025 23:51:18 +0000
+Message-ID: <447345.merged.1759189878@nixpkgs.nixlore.dev>
+In-Reply-To: <447345@nixpkgs.nixlore.dev>
+References: <447345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447348/commits/6c9a1a3f0b1d9e10f1f83f328bdc6ec0ade77e50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447345
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helm/plugins/helm-dt.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-dt.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-dt.nix
-index c39f04f22148..817036f96933 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-dt.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-dt.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "helm-dt";
--  version = "0.4.8";
-+  version = "0.4.9";
- 
-   src = fetchFromGitHub {
-     owner = "vmware-labs";
-     repo = "distribution-tooling-for-helm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-G2gJNsrw3NIQaZf+htSLHHCPeKWtbXQw5B7d+yI53uE=";
-+    hash = "sha256-3zEu4fnvjM1SvyOyj6NzQteyfEh5X7ro/G0gkzt7ghY=";
-   };
- 
-   vendorHash = "sha256-CIVgNS74V75etC9WBzoxu6aoMHlUYxWd22h2NG1uNn0=";
+Merged into master as fc3740fdcd01d47e56b8ebec60700a27c9db4a25.
