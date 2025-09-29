@@ -1,31 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-kernel-module: Nest within bcachefs-tools
-Date: Mon, 29 Sep 2025 14:45:05 +0000
-Message-ID: <446975.rc2388258603@nixpkgs.nixlore.dev>
-In-Reply-To: <446975.patch.6e331d90bd42@nixpkgs.nixlore.dev>
-References: <446975@nixpkgs.nixlore.dev> <446975.patch.6e331d90bd42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.80.0 -> 0.80.2
+Date: Mon, 29 Sep 2025 14:59:33 +0000
+Message-ID: <446768.c3347491452@nixpkgs.nixlore.dev>
+In-Reply-To: <446768@nixpkgs.nixlore.dev>
+References: <446768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446975#discussion_r2388258603
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446768#issuecomment-3347491452
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -178,8 +178,15 @@ let
-> [...]
-> -    description = "Configured Bcachefs userspace package.";
-> +  options.boot.bcachefs = {
-> +    package = lib.mkPackageOption pkgs "bcachefs-tools" { };
-> +
-> +    modulePackage = lib.mkOption {
-> +      type = lib.types.package;
-> +      # See NOTE in linux-kernels.nix
-> +      default = config.boot.kernelPackages.callPackage cfg.package.kernelModule { };
+## `nixpkgs-review` result
 
-```suggestion
-      description = "Bcachefs out of tree kernel module to use. By default this uses the same source as the `bcachefs-tools` package.";
-      default = config.boot.kernelPackages.callPackage cfg.package.kernelModule { };
-      example = lib.literalExpression "config.boot.kernelPackages.bcachefs";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446768`
+Commit: `77467ba947249b697ee7c13ad084dcae2d6c1fe5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- portfolio
