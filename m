@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rzls: 10.0.0-preview.25424.9 -> 10.0.0-preview.25464.2
-Date: Sun, 28 Sep 2025 10:54:50 +0000
-Message-ID: <440857.merged.1759056890@nixpkgs.nixlore.dev>
-In-Reply-To: <440857@nixpkgs.nixlore.dev>
-References: <440857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] warp-terminal: 0.2025.08.27.08.11.stable_03 -> 0.2025.09.03.08.11.stable_03
+Date: Mon, 29 Sep 2025 18:18:16 +0000
+Message-ID: <441030.c3348379951@nixpkgs.nixlore.dev>
+In-Reply-To: <441030@nixpkgs.nixlore.dev>
+References: <441030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440857
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441030#issuecomment-3348379951
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfde87e70d776162d63819f09ae063ad963eec22.
+Superseded by already merged PR https://github.com/NixOS/nixpkgs/pull/440361, also this PR has empty diff?
