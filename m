@@ -1,30 +1,29 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "rebmit" <rebmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smithy: init at 1.62.0
-Date: Mon, 29 Sep 2025 16:29:52 +0000
-Message-ID: <447158.rc2388569860@nixpkgs.nixlore.dev>
-In-Reply-To: <447158.patch.148b4a29474b@nixpkgs.nixlore.dev>
-References: <447158@nixpkgs.nixlore.dev> <447158.patch.148b4a29474b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nheko: fix build on darwin, add myself to maintainers
+Date: Mon, 29 Sep 2025 16:30:09 +0000
+Message-ID: <447212.c3347963796@nixpkgs.nixlore.dev>
+In-Reply-To: <447212@nixpkgs.nixlore.dev>
+References: <447212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447158#discussion_r2388569860
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447212#issuecomment-3347963796
+X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smithy/package.nix b/pkgs/by-name/sm/smithy/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "smithy";
-> +  version = "1.62.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/smithy-lang/smithy/releases/download/${version}/smithy-cli-${platform.arch}.zip";
-> +    sha256 = platform.hash;
+## `nixpkgs-review` result
 
-Nixpkgs has mostly moved to SRI hashes to it is recommended to use `hash`
-```suggestion
-    hash = platform.hash;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447212 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
+Commit: `158dc4d7a33b0a6bfa44bf339e6ae766d09a0684`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- mtxclient
+- nheko
+- nixpkgs-manual
