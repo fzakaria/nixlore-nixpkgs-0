@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msbuild-structured-log-viewer: 2.3.42 -> 2.3.60
-Date: Mon, 29 Sep 2025 15:06:22 +0000
-Message-ID: <447201.patch.024b4c9b18d6@nixpkgs.nixlore.dev>
-In-Reply-To: <447201@nixpkgs.nixlore.dev>
-References: <447201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] time: fix build on non-glibc
+Date: Mon, 29 Sep 2025 15:11:17 +0000
+Message-ID: <447166.c3347562911@nixpkgs.nixlore.dev>
+In-Reply-To: <447166@nixpkgs.nixlore.dev>
+References: <447166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447201/commits/024b4c9b18d64628a62b9c89466dc2cf4fd61ab5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447166#issuecomment-3347562911
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ms/msbuild-structured-log-viewer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ms/msbuild-structured-log-viewer/package.nix b/pkgs/by-name/ms/msbuild-structured-log-viewer/package.nix
-index 6d9651656416..3b88692c8a6a 100644
---- a/pkgs/by-name/ms/msbuild-structured-log-viewer/package.nix
-+++ b/pkgs/by-name/ms/msbuild-structured-log-viewer/package.nix
-@@ -14,13 +14,13 @@
- }:
- buildDotnetModule (finalAttrs: {
-   pname = "msbuild-structured-log-viewer";
--  version = "2.3.42";
-+  version = "2.3.60";
- 
-   src = fetchFromGitHub {
-     owner = "KirillOsenkov";
-     repo = "MSBuildStructuredLog";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-C6fArtGQd6XugbzI2TjTKQj0O6JGFz+kjsBF5pVJpPY=";
-+    hash = "sha256-IjiZfsrkaTgqNBPD4Zw9t6DzAlMjnXZgkpFk7pwgsWI=";
-   };
- 
-   dotnet-sdk = dotnetCorePackages.sdk_8_0;
+Uh, that doesn't seem great… what about musl with GCC 15?
