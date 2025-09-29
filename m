@@ -1,31 +1,30 @@
-From: "felissedano" <contact@felissedano.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kopia-ui: fix desktop icon not showing
-Date: Mon, 29 Sep 2025 16:29:33 +0000
-Message-ID: <447225.patch.bf2ca35c92bd@nixpkgs.nixlore.dev>
-In-Reply-To: <447225@nixpkgs.nixlore.dev>
-References: <447225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smithy: init at 1.62.0
+Date: Mon, 29 Sep 2025 16:29:52 +0000
+Message-ID: <447158.rc2388569860@nixpkgs.nixlore.dev>
+In-Reply-To: <447158.patch.148b4a29474b@nixpkgs.nixlore.dev>
+References: <447158@nixpkgs.nixlore.dev> <447158.patch.148b4a29474b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447225/commits/bf2ca35c92bd8d0be7446e1fce7c8c53a6014e19
-X-GitHub-Login: felissedano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447158#discussion_r2388569860
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kopia-ui/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/sm/smithy/package.nix b/pkgs/by-name/sm/smithy/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "smithy";
+> +  version = "1.62.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/smithy-lang/smithy/releases/download/${version}/smithy-cli-${platform.arch}.zip";
+> +    sha256 = platform.hash;
 
-diff --git a/pkgs/by-name/ko/kopia-ui/package.nix b/pkgs/by-name/ko/kopia-ui/package.nix
-index 754bc9e9d1b9..4f9f4bebcbaf 100644
---- a/pkgs/by-name/ko/kopia-ui/package.nix
-+++ b/pkgs/by-name/ko/kopia-ui/package.nix
-@@ -73,7 +73,7 @@ buildNpmPackage {
-       type = "Application";
-       desktopName = "KopiaUI";
-       comment = "Fast and secure open source backup.";
--      icon = "kopia-ui";
-+      icon = "kopia";
-       exec = "kopia-ui";
-       categories = [ "Utility" ];
-     })
+Nixpkgs has mostly moved to SRI hashes to it is recommended to use `hash`
+```suggestion
+    hash = platform.hash;
+```
