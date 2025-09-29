@@ -1,17 +1,17 @@
-From: "SUPERCILEX" <SUPERCILEX@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add Ringboard pkg and service module
-Date: Mon, 29 Sep 2025 22:11:43 +0000
-Message-ID: <445583.r3281962411@nixpkgs.nixlore.dev>
-In-Reply-To: <445583@nixpkgs.nixlore.dev>
-References: <445583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteor-git: 0.28.2 -> 0.29.0
+Date: Mon, 29 Sep 2025 22:28:07 +0000
+Message-ID: <445582.c3349263990@nixpkgs.nixlore.dev>
+In-Reply-To: <445582@nixpkgs.nixlore.dev>
+References: <445582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445583#pullrequestreview-3281962411
-X-GitHub-Login: SUPERCILEX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445582#issuecomment-3349263990
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @NickCao #446362
 
-Reviewed-by: SUPERCILEX <SUPERCILEX@users.noreply.github.com>
+See https://github.com/NixOS/nixpkgs/pull/447325
