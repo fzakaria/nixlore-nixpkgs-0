@@ -1,39 +1,17 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.pytest-regressions: remove disabled
-Date: Mon, 29 Sep 2025 19:03:43 +0000
-Message-ID: <447269.patch.23790f313a35@nixpkgs.nixlore.dev>
-In-Reply-To: <447269@nixpkgs.nixlore.dev>
-References: <447269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librttopo,libspatialite: fix cross compilation
+Date: Mon, 29 Sep 2025 19:06:26 +0000
+Message-ID: <447241.r3281351476@nixpkgs.nixlore.dev>
+In-Reply-To: <447241@nixpkgs.nixlore.dev>
+References: <447241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447269/commits/23790f313a35ca45c3c4840c45caa56c75a3c532
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447241#pullrequestreview-3281351476
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-regressions/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pytest-regressions/default.nix b/pkgs/development/python-modules/pytest-regressions/default.nix
-index c6e7cf635d35..54292c9213e4 100644
---- a/pkgs/development/python-modules/pytest-regressions/default.nix
-+++ b/pkgs/development/python-modules/pytest-regressions/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-   matplotlib,
-   numpy,
-   pandas,
-@@ -19,8 +18,6 @@ buildPythonPackage rec {
-   version = "2.8.3";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "ESSS";
-     repo = "pytest-regressions";
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
