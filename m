@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tektoncd-cli-pac: 0.37.0 -> 0.38.0
-Date: Mon, 29 Sep 2025 18:12:13 +0000
-Message-ID: <447256.patch.b58612508841@nixpkgs.nixlore.dev>
-In-Reply-To: <447256@nixpkgs.nixlore.dev>
-References: <447256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.tbm-utils: relax pendulum
+Date: Mon, 29 Sep 2025 18:12:42 +0000
+Message-ID: <447096.merged.1759169562@nixpkgs.nixlore.dev>
+In-Reply-To: <447096@nixpkgs.nixlore.dev>
+References: <447096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447256/commits/b586125088418c916776c3d77351c954ee5130f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447096
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tektoncd-cli-pac/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/te/tektoncd-cli-pac/package.nix b/pkgs/by-name/te/tektoncd-cli-pac/package.nix
-index d205e517dcc8..718643366ae2 100644
---- a/pkgs/by-name/te/tektoncd-cli-pac/package.nix
-+++ b/pkgs/by-name/te/tektoncd-cli-pac/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tektoncd-cli-pac";
--  version = "0.37.0";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "openshift-pipelines";
-     repo = "pipelines-as-code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ti8IDslgSPTITrzjVRio1zsV92u505ySr16GfRKxtp8=";
-+    hash = "sha256-ti2IVI6ECXOhSxeeW7ufD1XjsOtr1R2J5Beq/ADRHaA=";
-   };
- 
-   vendorHash = null;
+Merged into master as b8e15adea41960f4893e6501b2f73110567082b1.
