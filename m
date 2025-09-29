@@ -1,68 +1,58 @@
 From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.rakopy: init at 0.0.5
-Date: Mon, 29 Sep 2025 19:41:07 +0000
-Message-ID: <447283.patch.ad70a1499be9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant.custom-components.rako: init at 0.0.6
+Date: Mon, 29 Sep 2025 19:41:08 +0000
+Message-ID: <447283.patch.5264372851a0@nixpkgs.nixlore.dev>
 In-Reply-To: <447283@nixpkgs.nixlore.dev>
 References: <447283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447283/commits/ad70a1499be95c03df52207a65bd8048f7d1bbbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447283/commits/5264372851a02f6553243a1e4bd583d5d0efba13
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rakopy/default.nix         | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/rakopy/default.nix
+ .../custom-components/rako/package.nix        | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/rako/package.nix
 
-diff --git a/pkgs/development/python-modules/rakopy/default.nix b/pkgs/development/python-modules/rakopy/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/rako/package.nix b/pkgs/servers/home-assistant/custom-components/rako/package.nix
 new file mode 100644
-index 000000000000..46e93f6b6645
+index 000000000000..80a7a22424ca
 --- /dev/null
-+++ b/pkgs/development/python-modules/rakopy/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/servers/home-assistant/custom-components/rako/package.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  hatchling,
++  fetchFromGitHub,
++  buildHomeAssistantComponent,
++  rakopy,
++  nix-update-script,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "rakopy";
-+  version = "0.0.5";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "princekama";
++  domain = "rako";
++  version = "0.0.6";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-gl9PsOSMhei2gVVDgJzoaqDT5l/4fP7fM+ANjUInqvw=";
++  src = fetchFromGitHub {
++    owner = "princekama";
++    repo = "home-assistant-rako";
++    rev = "v${version}";
++    hash = "sha256-IwtYigUflnXgISrP/+F75Jy7G2WrgIxoyzqG4zoYP34=";
 +  };
 +
-+  build-system = [ hatchling ];
++  dependencies = [ rakopy ];
 +
-+  pythonImportsCheck = [ "rakopy" ];
++  passthru.updateScript = nix-update-script { };
 +
-+  meta = {
-+    description = "Python library that allows you to control Rako Controls system programmatically";
-+    homepage = "https://github.com/princekama/rakopy";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ graham33 ];
++  meta = with lib; {
++    description = "Home Assistant integration for Rako Controls";
++    changelog = "https://github.com/princekama/home-assistant-rako/releases/tag/v${version}";
++    homepage = "https://github.com/princekama/home-assistant-rako";
++    license = licenses.mit;
++    maintainers = with maintainers; [ graham33 ];
 +  };
 +}
 \ No newline at end of file
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 868696153ff8..80b25352e076 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15565,6 +15565,8 @@ self: super: with self; {
- 
-   radon = callPackage ../development/python-modules/radon { };
- 
-+  rakopy = callPackage ../development/python-modules/rakopy { };
-+
-   railroad-diagrams = callPackage ../development/python-modules/railroad-diagrams { };
- 
-   rainbowstream = callPackage ../development/python-modules/rainbowstream { };
