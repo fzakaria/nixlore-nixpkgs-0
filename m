@@ -1,35 +1,41 @@
 From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.catkin-pkg: Set myself as a maintainer
-Date: Mon, 29 Sep 2025 10:45:19 +0000
-Message-ID: <447138.patch.8c69f8c3a867@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.catkin-pkg: 1.0.0 -> 1.1.0
+Date: Mon, 29 Sep 2025 10:45:20 +0000
+Message-ID: <447138.patch.b1e8ec65f859@nixpkgs.nixlore.dev>
 In-Reply-To: <447138@nixpkgs.nixlore.dev>
 References: <447138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447138/commits/8c69f8c3a867fb2a86627b79431e1391b4127277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447138/commits/b1e8ec65f859b081f81868560ba0219df611f3df
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was suggested by a former maintainer:
-https://github.com/NixOS/nixpkgs/pull/443998#issuecomment-3345661682.
+Changelog: https://github.com/ros-infrastructure/catkin_pkg/blob/1.1.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/catkin-pkg/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/catkin-pkg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/catkin-pkg/default.nix b/pkgs/development/python-modules/catkin-pkg/default.nix
-index c48d1b054b7b..da3644de735b 100644
+index da3644de735b..82e3aeea62ad 100644
 --- a/pkgs/development/python-modules/catkin-pkg/default.nix
 +++ b/pkgs/development/python-modules/catkin-pkg/default.nix
-@@ -43,9 +43,7 @@ buildPythonPackage rec {
-     homepage = "http://wiki.ros.org/catkin_pkg";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
--      adhityaravi
--      bepri
--      dstathis
-+      wentasah
-     ];
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "catkin-pkg";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   pyproject = true;
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "ros-infrastructure";
+     repo = "catkin_pkg";
+     rev = version;
+-    hash = "sha256-lHUKhE9dQLO1MbkstUEiGrHc9Rm+bY/AmgLyh7AbvFQ=";
++    hash = "sha256-V4iurFt1WmY2jXy0A4Qa2eKMCWmR+Hs3d9pru0/zUSM=";
    };
- }
+ 
+   build-system = [ setuptools ];
