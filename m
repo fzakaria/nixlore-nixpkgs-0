@@ -1,20 +1,15 @@
-From: "fhennig42" <fhennig42@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] element-{web-unwrapped,desktop}: 1.11.112 -> 1.12.0
-Date: Mon, 29 Sep 2025 09:15:51 +0000
-Message-ID: <445603.c3345876601@nixpkgs.nixlore.dev>
-In-Reply-To: <445603@nixpkgs.nixlore.dev>
-References: <445603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.eheimdigital: 1.3.0 -> 1.3.2
+Date: Mon, 29 Sep 2025 11:46:00 +0000
+Message-ID: <445854.merged.1759146360@nixpkgs.nixlore.dev>
+In-Reply-To: <445854@nixpkgs.nixlore.dev>
+References: <445854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445603#issuecomment-3345876601
-X-GitHub-Login: fhennig42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445854
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here (on KDE too) the tray icon is working, but the icon in the taskbar and in the launcher is not:
-https://github.com/user-attachments/assets/65f20977-a343-4f51-bb90-d391f18e8a44
-
-https://github.com/user-attachments/assets/415bd0b8-414b-4a89-b981-95e0fd78bf69
-
-https://github.com/user-attachments/assets/e3be7db3-9f22-4432-8d66-d1501dec1a6e
+Merged into master as da2213cd0e48e99577492c0de6f18cfddc71f46b.
