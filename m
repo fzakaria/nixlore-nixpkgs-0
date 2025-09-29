@@ -1,46 +1,54 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.audio-metadata: add pendulum
-Date: Mon, 29 Sep 2025 07:18:05 +0000
-Message-ID: <447096.patch.67a463c4bc5c@nixpkgs.nixlore.dev>
-In-Reply-To: <447096@nixpkgs.nixlore.dev>
-References: <447096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helmfile: 1.1.5 -> 1.1.7
+Date: Mon, 29 Sep 2025 07:23:36 +0000
+Message-ID: <447097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447096/commits/67a463c4bc5cb6d177847cf0e7b58e54ba597afe
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447097
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/audio-metadata/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Continuation from #442290 as I closed it to avoid mass ping
 
-diff --git a/pkgs/development/python-modules/audio-metadata/default.nix b/pkgs/development/python-modules/audio-metadata/default.nix
-index cbee0a61aacb..6e589f4ff4f4 100644
---- a/pkgs/development/python-modules/audio-metadata/default.nix
-+++ b/pkgs/development/python-modules/audio-metadata/default.nix
-@@ -7,6 +7,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   more-itertools,
-+  pendulum,
-   poetry-core,
-   pprintpp,
-   pythonOlder,
-@@ -39,6 +40,7 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [
-     "attrs"
-     "more-itertools"
-+    "pendulum"
-   ];
- 
-   build-system = [ poetry-core ];
-@@ -48,6 +50,7 @@ buildPythonPackage rec {
-     bidict
-     bitstruct
-     more-itertools
-+    pendulum
-     pprintpp
-     tbm-utils
-   ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447097
+base-commit: e94033356e69e3944d42e206cc5da4fe61cfe4f3
