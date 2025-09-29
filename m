@@ -1,22 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nunicode: fix build against CMake >= 4.0
-Date: Mon, 29 Sep 2025 13:54:18 +0000
-Message-ID: <447182.r3279977129@nixpkgs.nixlore.dev>
-In-Reply-To: <447182@nixpkgs.nixlore.dev>
-References: <447182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-mysqld-exporter: 0.17.2 -> 0.18.0
+Date: Mon, 29 Sep 2025 13:56:55 +0000
+Message-ID: <447176.rc2388090342@nixpkgs.nixlore.dev>
+In-Reply-To: <447176.patch.ae968b82ac31@nixpkgs.nixlore.dev>
+References: <447176@nixpkgs.nixlore.dev> <447176.patch.ae968b82ac31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447182#pullrequestreview-3279977129
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447176#discussion_r2388090342
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-next`, but 28 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-next` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-next HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto e94033356e69e3944d42e206cc5da4fe61cfe4f3 7ba106c912ac95e816f72e97c883bbf1493fcb57
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/servers/monitoring/prometheus/mysqld-exporter.nix b/pkgs/servers/monitoring/prometheus/mysqld-exporter.nix
+> @@ -6,16 +6,16 @@
+> [...]
+> +  version = "0.18.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "prometheus";
+>      repo = "mysqld_exporter";
+>      rev = "v${version}";
+> -    sha256 = "sha256-vkbjOWVV79fDBdCa6/ueY9QhPDkFCApR/EZn20SYHYU=";
+> +    sha256 = "sha256-uHr9hVjnQx1DIr7ByaqgmR4YOvCYo49+b+Ikh+Vlh+o=";
+
+```suggestion
+    hash = "sha256-uHr9hVjnQx1DIr7ByaqgmR4YOvCYo49+b+Ikh+Vlh+o=";
+```
