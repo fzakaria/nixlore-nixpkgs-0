@@ -1,29 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: barrier: unmaintained, alternative suggested by upstream, build fails
-Date: Mon, 29 Sep 2025 17:07:16 +0000
-Message-ID: <447239@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.packages.linux_zen.nvidia_x11: Failed to compile
+Date: Mon, 29 Sep 2025 17:08:09 +0000
+Message-ID: <447120.c3348096409@nixpkgs.nixlore.dev>
+In-Reply-To: <447120@nixpkgs.nixlore.dev>
+References: <447120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447239
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447120#issuecomment-3348096409
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-barrier is unmaintained and suggests moving to input-leap
+I'm not sure why that is broken on the open driver but not the proprietary one.
 
-> WARNING
-> Barrier is no longer maintained and no longer receives improvements and _security fixes_. The primary developers have moved to the [InputLeap project](https://github.com/input-leap/input-leap). The newest release of InputLeap is [3.0.2](https://github.com/input-leap/input-leap/releases/tag/v3.0.2)
+But in general the drivers on nixos-stable are starting to become too outdated for the versions of the kernel that are being backported, so I recommend importing the `latest` driver from `nvidia-unstable` into your own configuration using `config.kernelPackages.nvidiaPackages.mkDriver`.
 
-barrier has started failing to build in staging-next as it's incompatible with CMake 4.
-
-Should we drop barrier in favor of input-leap, or keep it around for now and patch it for CMake 4 compat?
-
-barrier being unmaintained was noted earlier in #194432, at the time input-leap had not yet had a stable release. input-leap now has stable releases and has been in nixpkgs since 2023.
-
-Tagging maintainers: @phryneas, input-leap maintainers @kovirobi @twey @shymega since you may have thoughts on whether input-leap is safe to push people to/migration strategies.
-
-See also: CMake 4 tracking issue #445447
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/447239
+Drivers on unstable: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/os-specific/linux/nvidia-x11/default.nix
