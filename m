@@ -1,19 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk,nixos/amdvlk: drop
-Date: Mon, 29 Sep 2025 13:04:04 +0000
-Message-ID: <444693.r3279701300@nixpkgs.nixlore.dev>
-In-Reply-To: <444693@nixpkgs.nixlore.dev>
-References: <444693@nixpkgs.nixlore.dev>
+Subject: Re: `services.wyoming.piper.<name>.useCuda` uses unknown option `config.cudaSupport`
+Date: Mon, 29 Sep 2025 13:10:35 +0000
+Message-ID: <444597.c3346852247@nixpkgs.nixlore.dev>
+In-Reply-To: <444597@nixpkgs.nixlore.dev>
+References: <444597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444693#pullrequestreview-3279701300
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444597#issuecomment-3346852247
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+@mweinelt is it possible that the `--user` version works because the user instance of systemd doesn't have enough permissions to actually enforce `ProcSubset=pid`?
