@@ -1,30 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker-server: 3.9.0 -> 3.10.0
-Date: Mon, 29 Sep 2025 13:38:39 +0000
-Message-ID: <447015.rc2388020648@nixpkgs.nixlore.dev>
-In-Reply-To: <447015.patch.e5504f90deb7@nixpkgs.nixlore.dev>
-References: <447015@nixpkgs.nixlore.dev> <447015.patch.e5504f90deb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discord: refactor; add client mod tests
+Date: Mon, 29 Sep 2025 13:55:07 +0000
+Message-ID: <446990.rc2388082770@nixpkgs.nixlore.dev>
+In-Reply-To: <446990.rc2386392643@nixpkgs.nixlore.dev>
+References: <446990@nixpkgs.nixlore.dev> <446990.rc2386392643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447015#discussion_r2388020648
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446990#discussion_r2388082770
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/woodpecker/cli.nix b/pkgs/development/tools/continuous-integration/woodpecker/cli.nix
-> @@ -8,13 +12,21 @@ buildGoModule {
-> [...]
->    subPackages = "cmd/cli";
->  
-> +  nativeBuildInputs = [ installShellFiles ];
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+> @@ -116,5 +117,20 @@ stdenv.mkDerivation {
+>          lib.optionalString (!stdenv.buildPlatform.isDarwin) "pkgsCross.aarch64-darwin."
+>        }${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
+>      '';
 > +
->    env.CGO_ENABLED = 0;
-> +  postInstall = ''
-> +    ${common.postInstall}
-> +    installShellCompletion --cmd woodpecker-cli \
+> +    tests = {
+> +      withVencord = self.override {
 
-```suggestion
-  '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd woodpecker-cli \
-```
+It is invalid due to the way one of the fixpoints works
