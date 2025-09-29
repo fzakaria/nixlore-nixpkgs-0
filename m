@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_clickhouse:_25.8.2.29-lts_=E2=86=92_25.9.2.1-st?= =?utf-8?q?able,_clickhouse-lts:_25.8.2.29-lts_=E2=86=92_25.8.7.3-lts?=
-Date: Mon, 29 Sep 2025 12:35:18 +0000
-Message-ID: <446089.merged.1759149318@nixpkgs.nixlore.dev>
-In-Reply-To: <446089@nixpkgs.nixlore.dev>
-References: <446089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sidequest: 0.10.33 -> 0.10.42
+Date: Mon, 29 Sep 2025 12:37:26 +0000
+Message-ID: <446266.merged.1759149446@nixpkgs.nixlore.dev>
+In-Reply-To: <446266@nixpkgs.nixlore.dev>
+References: <446266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446089
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446266
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 763b973e925bd5b9860baed1a31a924d394e583e.
+Merged into master as 9dfe83a11717dff5ee450c6762e32c529474bd71.
