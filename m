@@ -1,35 +1,125 @@
 From: "Szymon Pajka" <szymon.pajka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add szympajka
-Date: Mon, 29 Sep 2025 12:06:47 +0000
-Message-ID: <447158.patch.ac03007766f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] smithy: init as 1.62.0
+Date: Mon, 29 Sep 2025 12:06:48 +0000
+Message-ID: <447158.patch.148b4a29474b@nixpkgs.nixlore.dev>
 In-Reply-To: <447158@nixpkgs.nixlore.dev>
 References: <447158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447158/commits/ac03007766f4e572ba53adfc52988fb39bd8d5f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447158/commits/148b4a29474bf60637468980fff56d3ab03133a6
 X-GitHub-Login: szympajka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/sm/smithy/package.nix | 100 +++++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/sm/smithy/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e22f136b52fd..0f8dbc6f91cc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25121,6 +25121,12 @@
-     githubId = 143103;
-     name = "Attila Sztupak";
-   };
-+  szympajka = {
-+    email = "szymon.pajka@gmail.com";
-+    github = "szympajka";
-+    githubId = 19807209;
-+    name = "Szymon Pajka";
+diff --git a/pkgs/by-name/sm/smithy/package.nix b/pkgs/by-name/sm/smithy/package.nix
+new file mode 100644
+index 000000000000..6bc8d15562b5
+--- /dev/null
++++ b/pkgs/by-name/sm/smithy/package.nix
+@@ -0,0 +1,100 @@
++{
++  fetchurl,
++  jre,
++  lib,
++  makeBinaryWrapper,
++  stdenv,
++  testers,
++  unzip,
++}:
++
++let
++  platformMap = {
++    "x86_64-linux" = {
++      arch = "linux-x86_64";
++      hash = "sha256-y2Ryl/HbVsq0V1HNyqTWpehfqrJ2jNmfk2np8izAClo=";
++    };
++    "aarch64-linux" = {
++      arch = "linux-aarch64";
++      hash = "sha256-7zkIYKvnLKIaGqybJYMw5cTtHkN06VuifttsxK2R54c=";
++    };
++    "x86_64-darwin" = {
++      arch = "darwin-x86_64";
++      hash = "sha256-6087IQSVCJ6AG+y797hlTySwdTgOSyrJbX9GZYKdP14=";
++    };
++    "aarch64-darwin" = {
++      arch = "darwin-aarch64";
++      hash = "sha256-w7Jc3zKi+jXRmi9CQEg1RQ+QBpzRDniY2UtaawT2Ai0=";
++    };
 +  };
-   t-monaghan = {
-     email = "tomaghan@gmail.com";
-     github = "t-monaghan";
++
++  platform =
++    platformMap.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "smithy";
++  version = "1.62.0";
++
++  src = fetchurl {
++    url = "https://github.com/smithy-lang/smithy/releases/download/${finalAttrs.version}/smithy-cli-${platform.arch}.zip";
++    hash = platform.hash;
++  };
++
++  nativeBuildInputs = [
++    unzip
++    makeBinaryWrapper
++  ];
++
++  buildInputs = [ jre ];
++
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++    command = "smithy --version";
++    version = finalAttrs.version;
++  };
++
++  strictDeps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r bin/ lib/ conf/ $out/
++
++    # Replace bundled Java binaries with symlinks to Nix-provided JRE
++    ln -sf ${jre}/bin/java $out/bin/java
++    ln -sf ${jre}/bin/keytool $out/bin/keytool
++
++    if [ -f $out/bin/smithy ]; then
++      wrapProgram $out/bin/smithy \
++        --set JAVA_HOME "${jre}" \
++        --set JAVACMD "${jre}/bin/java" \
++        --set DEFAULT_JVM_OPTS ""
++    else
++      echo "Could not find smithy binary at bin/smithy"
++      exit 1
++    fi
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "CLI for Smithy, a language for defining services and SDKs";
++    mainProgram = "smithy";
++    longDescription = ''
++      Smithy is a language for defining services and SDKs. The Smithy CLI
++      provides commands to build, validate, and generate code from Smithy models.
++    '';
++    homepage = "https://smithy.io/";
++    changelog = "https://github.com/smithy-lang/smithy/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ szympajka ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [
++      binaryNativeCode
++      binaryBytecode
++    ];
++  };
++})
