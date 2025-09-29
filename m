@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20250916 -> 20250925
-Date: Mon, 29 Sep 2025 01:55:29 +0000
-Message-ID: <447023.merged.1759110929@nixpkgs.nixlore.dev>
-In-Reply-To: <447023@nixpkgs.nixlore.dev>
-References: <447023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cockpit-{files,machines,podman}: init packages
+Date: Mon, 29 Sep 2025 01:58:22 +0000
+Message-ID: <447043.r3277648854@nixpkgs.nixlore.dev>
+In-Reply-To: <447043@nixpkgs.nixlore.dev>
+References: <447043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447023
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447043#pullrequestreview-3277648854
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7529b48293cb4d7b67246953b9eef2db3a3f404.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>
