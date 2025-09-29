@@ -1,17 +1,58 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] colmap: 3.9.1 -> 3.12.5-unstable-openimageio, poselib: init at 2.0.5
-Date: Mon, 29 Sep 2025 19:58:06 +0000
-Message-ID: <438672.r3281566137@nixpkgs.nixlore.dev>
-In-Reply-To: <438672@nixpkgs.nixlore.dev>
-References: <438672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.peft: 0.17.0 -> 0.17.1
+Date: Mon, 29 Sep 2025 21:09:07 +0000
+Message-ID: <438567.c3349066439@nixpkgs.nixlore.dev>
+In-Reply-To: <438567@nixpkgs.nixlore.dev>
+References: <438567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438672#pullrequestreview-3281566137
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438567#issuecomment-3349066439
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Generally looks good but the mega-patch needs some handling. Godo to merged after that in my opinion.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438567`
+Commit: `fd5fe1ca4f6d32128527191c9849423e0070d648`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.lm-eval
+- python312Packages.lm-eval.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.lm-eval
+- python313Packages.lm-eval.dist
+- python313Packages.peft
+- python313Packages.peft.dist
+- python313Packages.stanza
+- python313Packages.stanza.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
