@@ -1,30 +1,30 @@
 From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/29] xfce4-notes-plugin: move to by-name
-Date: Mon, 29 Sep 2025 16:56:01 +0000
-Message-ID: <447235.patch.7362be5d397c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/29] xfce4-netload-plugin: move to by-name
+Date: Mon, 29 Sep 2025 16:56:02 +0000
+Message-ID: <447235.patch.30f74819a839@nixpkgs.nixlore.dev>
 In-Reply-To: <447235@nixpkgs.nixlore.dev>
 References: <447235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/7362be5d397c7d06a259ea3c8c680aff34b576d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/30f74819a839514e3c06ecbadc1e9a372faef19d
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/xf/xfce4-notes-plugin/package.nix | 63 +++++++++++++++++++
- .../xfce4-notes-plugin/default.nix            | 63 -------------------
- 2 files changed, 63 insertions(+), 63 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce4-notes-plugin/package.nix
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix
+ .../xf/xfce4-netload-plugin/package.nix       | 55 +++++++++++++++++++
+ .../xfce4-netload-plugin/default.nix          | 55 -------------------
+ 2 files changed, 55 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-netload-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce4-notes-plugin/package.nix b/pkgs/by-name/xf/xfce4-notes-plugin/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-netload-plugin/package.nix b/pkgs/by-name/xf/xfce4-netload-plugin/package.nix
 new file mode 100644
-index 000000000000..61dedff5b9a1
+index 000000000000..43d64ea5672a
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce4-notes-plugin/package.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/by-name/xf/xfce4-netload-plugin/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  stdenv,
 +  lib,
@@ -33,28 +33,24 @@ index 000000000000..61dedff5b9a1
 +  meson,
 +  ninja,
 +  pkg-config,
-+  vala,
-+  wrapGAppsHook3,
 +  glib,
 +  gtk3,
-+  gtksourceview4,
 +  libxfce4ui,
 +  libxfce4util,
 +  xfce4-panel,
-+  xfconf,
 +  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfce4-notes-plugin";
-+  version = "1.12.0";
++  pname = "xfce4-netload-plugin";
++  version = "1.5.0";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.xfce.org";
 +    owner = "panel-plugins";
-+    repo = "xfce4-notes-plugin";
-+    tag = "xfce4-notes-plugin-${finalAttrs.version}";
-+    hash = "sha256-q8XQSLhnD7rnRfmNEunc4rKpFSWg9Ja4W7fs5lrnhZ0=";
++    repo = "xfce4-netload-plugin";
++    tag = "xfce4-netload-plugin-${finalAttrs.version}";
++    hash = "sha256-iZnfPCOHg0+eo8ubfIsweH2T/DSLeL2Q+giWK/Vkpko=";
 +  };
 +
 +  strictDeps = true;
@@ -64,36 +60,32 @@ index 000000000000..61dedff5b9a1
 +    meson
 +    ninja
 +    pkg-config
-+    vala
-+    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
 +    glib
 +    gtk3
-+    gtksourceview4
 +    libxfce4ui
 +    libxfce4util
 +    xfce4-panel
-+    xfconf
 +  ];
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-notes-plugin-"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-netload-plugin-"; };
 +
 +  meta = {
-+    homepage = "https://docs.xfce.org/panel-plugins/xfce4-notes-plugin";
-+    description = "Sticky notes plugin for Xfce panel";
++    description = "Internet load speed plugin for Xfce4 panel";
++    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-netload-plugin";
 +    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
 +    teams = [ lib.teams.xfce ];
++    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
 deleted file mode 100644
-index 61dedff5b9a1..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix
+index 43d64ea5672a..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,55 +0,0 @@
 -{
 -  stdenv,
 -  lib,
@@ -102,28 +94,24 @@ index 61dedff5b9a1..000000000000
 -  meson,
 -  ninja,
 -  pkg-config,
--  vala,
--  wrapGAppsHook3,
 -  glib,
 -  gtk3,
--  gtksourceview4,
 -  libxfce4ui,
 -  libxfce4util,
 -  xfce4-panel,
--  xfconf,
 -  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "xfce4-notes-plugin";
--  version = "1.12.0";
+-  pname = "xfce4-netload-plugin";
+-  version = "1.5.0";
 -
 -  src = fetchFromGitLab {
 -    domain = "gitlab.xfce.org";
 -    owner = "panel-plugins";
--    repo = "xfce4-notes-plugin";
--    tag = "xfce4-notes-plugin-${finalAttrs.version}";
--    hash = "sha256-q8XQSLhnD7rnRfmNEunc4rKpFSWg9Ja4W7fs5lrnhZ0=";
+-    repo = "xfce4-netload-plugin";
+-    tag = "xfce4-netload-plugin-${finalAttrs.version}";
+-    hash = "sha256-iZnfPCOHg0+eo8ubfIsweH2T/DSLeL2Q+giWK/Vkpko=";
 -  };
 -
 -  strictDeps = true;
@@ -133,27 +121,23 @@ index 61dedff5b9a1..000000000000
 -    meson
 -    ninja
 -    pkg-config
--    vala
--    wrapGAppsHook3
 -  ];
 -
 -  buildInputs = [
 -    glib
 -    gtk3
--    gtksourceview4
 -    libxfce4ui
 -    libxfce4util
 -    xfce4-panel
--    xfconf
 -  ];
 -
--  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-notes-plugin-"; };
+-  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-netload-plugin-"; };
 -
 -  meta = {
--    homepage = "https://docs.xfce.org/panel-plugins/xfce4-notes-plugin";
--    description = "Sticky notes plugin for Xfce panel";
+-    description = "Internet load speed plugin for Xfce4 panel";
+-    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-netload-plugin";
 -    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
 -    teams = [ lib.teams.xfce ];
+-    platforms = lib.platforms.linux;
 -  };
 -})
