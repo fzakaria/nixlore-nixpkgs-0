@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscan: init at 0.2.0
-Date: Mon, 29 Sep 2025 04:30:19 +0000
-Message-ID: <447054.c3344823974@nixpkgs.nixlore.dev>
-In-Reply-To: <447054@nixpkgs.nixlore.dev>
-References: <447054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sops: 3.10.2 -> 3.11.0
+Date: Mon, 29 Sep 2025 04:41:38 +0000
+Message-ID: <446965.r3277860092@nixpkgs.nixlore.dev>
+In-Reply-To: <446965@nixpkgs.nixlore.dev>
+References: <446965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447054#issuecomment-3344823974
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446965#pullrequestreview-3277860092
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You'll have to check the deps that are built to ensure Cargo doesn't duplicate it if features don't unify correctly, as it may try to build it with `vendor` and `novendor` since they aren't purely additive. That would require slightly more patching but not much.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
