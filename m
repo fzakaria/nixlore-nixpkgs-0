@@ -1,15 +1,17 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "felissedano" <felissedano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutls: enable PQC support
-Date: Mon, 29 Sep 2025 17:20:48 +0000
-Message-ID: <447221.c3348144331@nixpkgs.nixlore.dev>
-In-Reply-To: <447221@nixpkgs.nixlore.dev>
-References: <447221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia-ui: fix desktop icon not showing
+Date: Mon, 29 Sep 2025 17:21:28 +0000
+Message-ID: <447225.c3348146533@nixpkgs.nixlore.dev>
+In-Reply-To: <447225@nixpkgs.nixlore.dev>
+References: <447225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447221#issuecomment-3348144331
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447225#issuecomment-3348146533
+X-GitHub-Login: felissedano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Red Hat granted permission to publish the X.509 and ASN.1 code under BSD license in the mean time: https://github.com/smuellerDD/leancrypto/commit/2d37afb686d9275cdb7ccd15e7bae02a79c2a75a
+My pleasure! 
+
+I am using Gnome 48, interesting to see different DE behaving differently with .desktop files
