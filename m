@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-mysqld-exporter: 0.17.2 -> 0.18.0
-Date: Mon, 29 Sep 2025 13:56:55 +0000
-Message-ID: <447176.rc2388090342@nixpkgs.nixlore.dev>
-In-Reply-To: <447176.patch.ae968b82ac31@nixpkgs.nixlore.dev>
-References: <447176@nixpkgs.nixlore.dev> <447176.patch.ae968b82ac31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superhtml: 0.5.3 -> 0.6.0
+Date: Mon, 29 Sep 2025 13:57:34 +0000
+Message-ID: <447118.merged.1759154254@nixpkgs.nixlore.dev>
+In-Reply-To: <447118@nixpkgs.nixlore.dev>
+References: <447118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447176#discussion_r2388090342
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447118
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/mysqld-exporter.nix b/pkgs/servers/monitoring/prometheus/mysqld-exporter.nix
-> @@ -6,16 +6,16 @@
-> [...]
-> +  version = "0.18.0";
->  
->    src = fetchFromGitHub {
->      owner = "prometheus";
->      repo = "mysqld_exporter";
->      rev = "v${version}";
-> -    sha256 = "sha256-vkbjOWVV79fDBdCa6/ueY9QhPDkFCApR/EZn20SYHYU=";
-> +    sha256 = "sha256-uHr9hVjnQx1DIr7ByaqgmR4YOvCYo49+b+Ikh+Vlh+o=";
-
-```suggestion
-    hash = "sha256-uHr9hVjnQx1DIr7ByaqgmR4YOvCYo49+b+Ikh+Vlh+o=";
-```
+Merged into master as 41ae3405e73cf3f4e3152625f840698f6467c12c.
