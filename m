@@ -1,45 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nchat: enable WhatsApp support on darwin
-Date: Mon, 29 Sep 2025 19:40:23 +0000
-Message-ID: <446621.c3348764981@nixpkgs.nixlore.dev>
-In-Reply-To: <446621@nixpkgs.nixlore.dev>
-References: <446621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cockpit-{files,machines,podman}: init packages
+Date: Mon, 29 Sep 2025 19:56:28 +0000
+Message-ID: <447043.c3348818949@nixpkgs.nixlore.dev>
+In-Reply-To: <447043@nixpkgs.nixlore.dev>
+References: <447043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446621#issuecomment-3348764981
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447043#issuecomment-3348818949
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Not yet, the `python.spawn` seems to fail with "No such file or directory", not sure why. From the error it looks like it's interpreting the script as a file maybe, for some reason? (The `#!/usr/bin/python3` shebang should have no significance because the script is passed to a Python executable on the command line)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 446621`
-Commit: [`773f39c08fdf3233c6218f564481a32d593e4429`](https://github.com/NixOS/nixpkgs/commit/773f39c08fdf3233c6218f564481a32d593e4429) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/773f39c08fdf3233c6218f564481a32d593e4429..pull/446621/head))
-Merge: [`6436b5fe9b8b66a09d6b662492bd7a0c8cb8a5e9`](https://github.com/NixOS/nixpkgs/commit/6436b5fe9b8b66a09d6b662492bd7a0c8cb8a5e9)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/18107550378
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nchat
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nchat
+![error](https://github.com/user-attachments/assets/7d7e7a60-2d70-4840-8a97-c15397c66f1b)
