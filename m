@@ -1,48 +1,35 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] nixos/systemd-boot-builder: verify content of existing entry files
-Date: Mon, 29 Sep 2025 13:15:26 +0000
-Message-ID: <447173.patch.3ff32972f819@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] nixos/systemd-boot-builder: fall back to pristine initrd when secrets fail
+Date: Mon, 29 Sep 2025 13:15:27 +0000
+Message-ID: <447173.patch.76673e273639@nixpkgs.nixlore.dev>
 In-Reply-To: <447173@nixpkgs.nixlore.dev>
 References: <447173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447173/commits/3ff32972f8193c02cdcfde6fd579ade9706db16c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447173/commits/76673e2736395156676302ae3d2293f679ae9bb8
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A file named nixos-<hash>.conf whose content no longer hashes to <hash>
-is corrupt. Skip it so GC removes it and a fresh entry is written.
+Otherwise the .conf for that generation references a missing initrd and
+the boot entry fails to load.
 ---
- .../loader/systemd-boot/systemd-boot-builder.py   | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ .../system/boot/loader/systemd-boot/systemd-boot-builder.py   | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 2a0693f4d237..8194f771c5bb 100644
+index 8194f771c5bb..35799e1c458d 100644
 --- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
 +++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -194,14 +194,17 @@ class BootFile:
-     ) -> tuple["BootFile", str]:
-         contents_hash = hashlib.sha256(contents).hexdigest()
-         path_prefix = f"nixos-{contents_hash}"
-+        pat = re.compile(rf"{re.escape(path_prefix)}(\+[0-9]+(-[0-9]+)?)?\.conf")
-         path = None
-         for e in os.scandir(path=BOOT_MOUNT_POINT / "loader" / "entries"):
--            mat = re.fullmatch(
--                rf"{re.escape(path_prefix)}(\+[0-9]+(-[0-9]+)?)?\.conf", e.name
--            )
--            if mat is not None:
--                path = Path("loader/entries") / e.name
--                break
-+            if pat.fullmatch(e.name) is None:
-+                continue
-+            # Ignore files whose content does not match the hash in their
-+            # name so GC removes them and a fresh entry is written.
-+            if hashlib.sha256(Path(e.path).read_bytes()).hexdigest() != contents_hash:
-+                continue
-+            path = Path("loader/entries") / e.name
-+            break
-         if path is None:
-             counters = f"+{BOOT_COUNTING_TRIES}" if BOOT_COUNTING else ""
-             path = Path(f"loader/entries/{path_prefix}{counters}.conf")
+@@ -622,6 +622,10 @@ def write_boot_files(boot_files: BootFileList) -> None:
+             if boot_file.current:
+                 print("failed to create initrd secrets!", file=sys.stderr)
+                 sys.exit(1)
++            # Keep the entry bootable by leaving at least a pristine initrd
++            # in place. CopyWriter is a no-op if one already exists.
++            assert isinstance(boot_file.writer, InitrdWithSecretsWriter)
++            CopyWriter(source=boot_file.writer.source).write_boot_file(boot_path)
+             print(
+                 "warning: failed to create initrd secrets for generation "
+                 f"{boot_file.system_identifier.generation}, an older generation",
