@@ -1,22 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk,nixos/amdvlk: drop
-Date: Mon, 29 Sep 2025 13:30:19 +0000
-Message-ID: <444693.rc2387975942@nixpkgs.nixlore.dev>
-In-Reply-To: <444693.rc2387883805@nixpkgs.nixlore.dev>
-References: <444693@nixpkgs.nixlore.dev> <444693.rc2387883805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chez: Use Nixpkgs deps, make more cross-compatible
+Date: Mon, 29 Sep 2025 13:38:31 +0000
+Message-ID: <444854.rc2388019729@nixpkgs.nixlore.dev>
+In-Reply-To: <444854.rc2387921491@nixpkgs.nixlore.dev>
+References: <444854@nixpkgs.nixlore.dev> <444854.rc2387921491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444693#discussion_r2387975942
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444854#discussion_r2388019729
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -431,6 +431,7 @@ mapAliases {
->    alsaTools = throw "'alsaTools' has been renamed to/replaced by 'alsa-tools'"; # Converted to throw 2024-10-17
->    alsaUtils = throw "'alsaUtils' has been renamed to/replaced by 'alsa-utils'"; # Converted to throw 2024-10-17
->    amazon-qldb-shell = throw "'amazon-qldb-shell' has been removed due to being unmaintained upstream"; # Added 2025-07-30
-> +  amdvlk = throw "'amdvlk' has been removed since it was deprecated by AMD. They suggest using RADV instead"; # Added 2025-09-20
+> diff --git a/pkgs/by-name/ch/chez/package.nix b/pkgs/by-name/ch/chez/package.nix
+> @@ -72,18 +110,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      license = lib.licenses.asl20;
+> -    maintainers = with lib.maintainers; [ thoughtpolice ];
+> -    platforms = lib.platforms.unix;
+> +    maintainers = with lib.maintainers; [
+> +      thoughtpolice
+> +      RossSmyth
+> +    ];
+> +    platforms = lib.platforms.all;
 
-That's a good point.
+Good point
