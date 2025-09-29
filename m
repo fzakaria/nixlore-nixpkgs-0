@@ -1,17 +1,15 @@
-From: "dennisoderwald" <dennisoderwald@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: incus: package update restarts all instances
-Date: Mon, 29 Sep 2025 09:23:17 +0000
-Message-ID: <438214.c3345910213@nixpkgs.nixlore.dev>
-In-Reply-To: <438214@nixpkgs.nixlore.dev>
-References: <438214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-storages: 1.14.5 -> 1.14.6
+Date: Mon, 29 Sep 2025 19:50:57 +0000
+Message-ID: <438261.merged.1759175457@nixpkgs.nixlore.dev>
+In-Reply-To: <438261@nixpkgs.nixlore.dev>
+References: <438261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438214#issuecomment-3345910213
-X-GitHub-Login: dennisoderwald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438261
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm the problem, I have no deviations from the standard - but the VM/LXC are restarted during Incus updates.
-
-Edit: Oh, sorry, I just saw the pull request :) Thanks for fixing it!
+Merged into master as 870c04f7d111efa937e61a1d57e3a9194019e206.
