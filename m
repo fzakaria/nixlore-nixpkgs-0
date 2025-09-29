@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] guile: fix build with gcc15
-Date: Mon, 29 Sep 2025 16:59:59 +0000
-Message-ID: <447233.closed.1759165199@nixpkgs.nixlore.dev>
+Date: Mon, 29 Sep 2025 17:00:00 +0000
+Message-ID: <447233.reopened.1759165200@nixpkgs.nixlore.dev>
 In-Reply-To: <447233@nixpkgs.nixlore.dev>
 References: <447233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
