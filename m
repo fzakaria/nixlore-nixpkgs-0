@@ -1,25 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgsUnfree: init
-Date: Mon, 29 Sep 2025 15:05:47 +0000
-Message-ID: <435082.r3280361746@nixpkgs.nixlore.dev>
+Date: Mon, 29 Sep 2025 15:27:26 +0000
+Message-ID: <435082.c3347645284@nixpkgs.nixlore.dev>
 In-Reply-To: <435082@nixpkgs.nixlore.dev>
 References: <435082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435082#pullrequestreview-3280361746
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435082#issuecomment-3347645284
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@wolfgangwalther I do agree that from a strict perspective this sort of thing is somewhat out of place. Just like lib/pkgsUnfree/pkgsStatic/pkgsCUDA/pkgsi686Linux/config/__splicedPackages/callPackage/etc all being in the top-level isn't quite right. The reality is that we do have them. I'd be happy to have all of these things more organized (i believe this was the intention of the "packages" top-level in flakes, to separate this stuff) and move all of them into whatever place they should be in. Having another one doesn't make that job much easier/harder at this point.
 
-This adds a new package set as a variant purely for "better UX". See my comment in https://github.com/NixOS/nixpkgs/pull/400351#issuecomment-2827478701 on why I think that this is entirely the wrong idea.
+Until then, this provides a marked improvement and UX over the current state. This isn't a flakes/non-flakes issue. Either way you would have to either go write Nix import+configuration statements somewhere, or rely upon impure eval's action-at-a-distance with env vars or files.
 
-We should not be adding new variants - the whole idea of moving this *into* variants was to eventually get rid of them.
+> Free software is our priority, but we also support our users' needs to use non-free software, when practical.
 
-This specific case is just a simple config option. There is literally no useful information encoded (compared to e.g. `pkgsStatic` or `pkgsExtraHardening`). Just flip the config switch and you get the same result. Most importantly this is a **config option that doesn't even change the whole package set**.
-
-This means that a lot of `pkgsUnfree` and `pkgs` are actually the same thing. This is not what package sets are about.
-
-Personally, I think this should be closed, because the idea is just wrong.
+It comes down to a tradeoff in usability. I would never suggest we should turn on non-free by default - we should prioritize free software - but this is an opt-in mechanism that makes sense to me. This is an annoyance that comes up often as beginners try to use some software; this is part of our "learning cliff" that makes it much harder to use the overall system, especially when they are still learning. Considering that we have other similar non-compliant/lazy/redundant package sets, how often this comes up, and how much it would improve the UX, I think it would be a good addition that would be quite practical.
