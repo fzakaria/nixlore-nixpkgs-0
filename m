@@ -1,38 +1,29 @@
-From: "Jennings Zhang" <dev@sl.jennin.xyz>
+From: "TheButlah" <TheButlah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grimblast: fix getopt dependency
-Date: Mon, 29 Sep 2025 03:51:07 +0000
-Message-ID: <447066.patch.0c45175bbb0e@nixpkgs.nixlore.dev>
-In-Reply-To: <447066@nixpkgs.nixlore.dev>
-References: <447066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oscgoesbrrr: init at 1.42.0
+Date: Mon, 29 Sep 2025 03:57:25 +0000
+Message-ID: <447061.rc2386624993@nixpkgs.nixlore.dev>
+In-Reply-To: <447061.rc2386608673@nixpkgs.nixlore.dev>
+References: <447061@nixpkgs.nixlore.dev> <447061.rc2386608673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447066/commits/0c45175bbb0e9bc3cbabd6c1ff5f80e3f8c03c32
-X-GitHub-Login: jennydaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447061#discussion_r2386624993
+X-GitHub-Login: TheButlah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grimblast/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/os/oscgoesbrrr/package.nix b/pkgs/by-name/os/oscgoesbrrr/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  env = {
+> +    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+> +  };
+> +
+> +  postInstall = ''
+> +    makeWrapper ${electron}/bin/electron $out/bin/${mainProgram} \
+> +      --add-flags $out/lib/node_modules/${mainProgram} \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
 
-diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
-index 7cfe020022fd..8b67de42d3d2 100644
---- a/pkgs/by-name/gr/grimblast/package.nix
-+++ b/pkgs/by-name/gr/grimblast/package.nix
-@@ -12,6 +12,7 @@
-   libnotify,
-   slurp,
-   wl-clipboard,
-+  unixtools,
-   bash,
-   nix-update-script,
- }:
-@@ -54,6 +55,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-           libnotify
-           slurp
-           wl-clipboard
-+          unixtools.getopt
-         ]
-       }"
-   '';
+the actual program name that users are used to is capitalized as OscGoesBrrr, so thats why I was using `mainProgram` here.
+
+Do I understand correctly that I should instead rename the filename to `oscgoesbrrr`?
