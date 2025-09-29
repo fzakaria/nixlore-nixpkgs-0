@@ -1,52 +1,41 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.openai: 1.101.0 -> 2.6.0
-Date: Mon, 29 Sep 2025 02:18:13 +0000
-Message-ID: <447050.patch.229f87f627c3@nixpkgs.nixlore.dev>
-In-Reply-To: <447050@nixpkgs.nixlore.dev>
-References: <447050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kcli: drop
+Date: Mon, 29 Sep 2025 02:24:31 +0000
+Message-ID: <447051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447050/commits/229f87f627c3b6d7dda6f01218619aebc14627c7
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447051
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openai/openai-python/compare/v1.101.0...v2.6.0
+No active substantial contributors.
 
-Changelog: https://github.com/openai/openai-python/blob/v2.6.0/CHANGELOG.md
+Broken since at least 24.11 branchoff, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
+
+- [X] Package drops: aliases.nix entry added.
+- [X]  `rg --word-regexp ${pname}` run and verified to not contain references to this package (outside of aliases.nix and release notes).
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/openai/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index c127e68c1923..eb10831bfcde 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -51,14 +51,14 @@
- 
- buildPythonPackage rec {
-   pname = "openai";
--  version = "1.101.0";
-+  version = "2.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "openai-python";
-     tag = "v${version}";
--    hash = "sha256-XCstUYM2jiq3PbNiRmLnguzQtvrGk0Ik5K0tk37bq2U=";
-+    hash = "sha256-GD9+81r0vw4n5jdpJW72cmtfqfz7zGs01YuwiziC3h4=";
-   };
- 
-   postPatch = ''substituteInPlace pyproject.toml --replace-fail "hatchling==1.26.3" "hatchling"'';
-@@ -120,7 +120,9 @@ buildPythonPackage rec {
-     "tests/api_resources"
-     # E   TypeError: Unexpected type for 'content', <class 'inline_snapshot._external.external'>
-     # This seems to be due to `inline-snapshot` being disabled when `pytest-xdist` is used.
-+    "tests/lib/chat/test_completions.py"
-     "tests/lib/chat/test_completions_streaming.py"
-+    "tests/lib/responses/test_responses.py"
-   ];
- 
-   meta = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447051
+base-commit: c7529b48293cb4d7b67246953b9eef2db3a3f404
