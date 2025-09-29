@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code-acp: init at 0.4.5
-Date: Mon, 29 Sep 2025 01:12:48 +0000
-Message-ID: <447029.rc2386481358@nixpkgs.nixlore.dev>
-In-Reply-To: <447029.patch.6e0d51b96438@nixpkgs.nixlore.dev>
-References: <447029@nixpkgs.nixlore.dev> <447029.patch.6e0d51b96438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] parallel{,-full}: move to `by-name`, modernize a bit
+Date: Mon, 29 Sep 2025 01:14:26 +0000
+Message-ID: <446868.merged.1759108466@nixpkgs.nixlore.dev>
+In-Reply-To: <446868@nixpkgs.nixlore.dev>
+References: <446868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447029#discussion_r2386481358
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446868
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code-acp/package.nix b/pkgs/by-name/cl/claude-code-acp/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "zed-industries";
-> +    repo = "claude-code-acp";
-> +    rev = "v${version}";
-> +    hash = "sha256-kkAQuYP2S5EwIGJV8TLrlYzHOC54vmxEHwwuZD5P1hI=";
-> +  };
-> +
-> +  postPatch = ''
-
-why need this?
+Merged into master as 893544111fbcd327f4db46ebc648e5b91f08035f.
