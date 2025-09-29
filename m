@@ -1,15 +1,15 @@
-From: "dot-file" <dot-file@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ly: use iniFmt.lib.types.atom in settings
-Date: Mon, 29 Sep 2025 22:14:45 +0000
-Message-ID: <446119.c3349235146@nixpkgs.nixlore.dev>
-In-Reply-To: <446119@nixpkgs.nixlore.dev>
-References: <446119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rdkit: 2024.09.1 -> 2025.03.1
+Date: Mon, 29 Sep 2025 23:18:19 +0000
+Message-ID: <446340.c3349360815@nixpkgs.nixlore.dev>
+In-Reply-To: <446340@nixpkgs.nixlore.dev>
+References: <446340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446119#issuecomment-3349235146
-X-GitHub-Login: dot-file
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446340#issuecomment-3349360815
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do we currently need to have this pushed?
+@GaetanLepage version in commit is wrong, should be 2024.09.1
