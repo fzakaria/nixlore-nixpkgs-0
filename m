@@ -1,19 +1,26 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-desktop: 1.9.0 -> 1.9.1
-Date: Mon, 29 Sep 2025 09:48:55 +0000
-Message-ID: <447123.r3278862062@nixpkgs.nixlore.dev>
-In-Reply-To: <447123@nixpkgs.nixlore.dev>
-References: <447123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow disabling the sudoers rule of SSM
+Date: Mon, 29 Sep 2025 09:50:04 +0000
+Message-ID: <447125.rc2387350104@nixpkgs.nixlore.dev>
+In-Reply-To: <447125.patch.ed75ae95a837@nixpkgs.nixlore.dev>
+References: <447125@nixpkgs.nixlore.dev> <447125.patch.ed75ae95a837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447123#pullrequestreview-3278862062
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447125#discussion_r2387350104
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/amazon-ssm-agent.nix b/nixos/modules/services/misc/amazon-ssm-agent.nix
+> @@ -74,8 +75,10 @@ in
+>  
+>      # Add user that Session Manager needs, and give it sudo.
+>      # This is consistent with Amazon Linux 2 images.
+> -    security.sudo.extraRules = [ sudoRule ];
+> -    security.sudo-rs.extraRules = [ sudoRule ];
+> +    security = lib.mkIf (!cfg.disableSudoersRule) {
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+```suggestion
+    security = lib.mkIf cfg.disableSudoersRule {
+```
