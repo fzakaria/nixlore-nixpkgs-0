@@ -1,23 +1,28 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "AdrienLemaire" <AdrienLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lldap: use systemd's LoadCredential for secrets
-Date: Mon, 29 Sep 2025 12:18:46 +0000
-Message-ID: <445260.rc2387739142@nixpkgs.nixlore.dev>
-In-Reply-To: <445260.rc2370303283@nixpkgs.nixlore.dev>
-References: <445260@nixpkgs.nixlore.dev> <445260.rc2370303283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/n8n: use env vars instead of config file
+Date: Mon, 29 Sep 2025 13:54:10 +0000
+Message-ID: <445176.c3347104700@nixpkgs.nixlore.dev>
+In-Reply-To: <445176@nixpkgs.nixlore.dev>
+References: <445176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445260#discussion_r2387739142
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445176#issuecomment-3347104700
+X-GitHub-Login: AdrienLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
-> @@ -149,6 +187,8 @@ in
->              default = null;
->              description = ''
->                Path to a file containing the JWT secret.
-> +
-> +              **Deprecated**: Use `credentials.LLDAP_JWT_SECRET_FILE` instead.
+## `nixpkgs-review` result
 
-Okay, removed the deprecation.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445176`
+Commit: `6699ee9af98afc57503f0177349e74d61e9b65b8`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
