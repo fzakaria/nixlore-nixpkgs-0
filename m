@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/immich: Default host does not match Immich default, leading to IPv6-only listening
-Date: Mon, 29 Sep 2025 11:28:50 +0000
-Message-ID: <446995.closed.1759145330@nixpkgs.nixlore.dev>
-In-Reply-To: <446995@nixpkgs.nixlore.dev>
-References: <446995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.42.2 -> 0.43.0
+Date: Mon, 29 Sep 2025 11:35:50 +0000
+Message-ID: <446833.r3279276860@nixpkgs.nixlore.dev>
+In-Reply-To: <446833@nixpkgs.nixlore.dev>
+References: <446833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446995
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446833#pullrequestreview-3279276860
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: leiserfg <leiserfg@users.noreply.github.com>
