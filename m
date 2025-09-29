@@ -1,57 +1,60 @@
 From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/29] xfce4-battery-plugin: move to by-name
-Date: Mon, 29 Sep 2025 16:56:13 +0000
-Message-ID: <447235.patch.2c126c3a73d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/29] xfce4-sensors-plugin: move to by-name
+Date: Mon, 29 Sep 2025 16:56:14 +0000
+Message-ID: <447235.patch.7f02df6c6137@nixpkgs.nixlore.dev>
 In-Reply-To: <447235@nixpkgs.nixlore.dev>
 References: <447235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/2c126c3a73d44fc4e2c69984830975be67064872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/7f02df6c6137f05ef5e178ccfcd4f03b36e5775f
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xf/xfce4-battery-plugin/package.nix       | 57 +++++++++++++++++++
- .../xfce4-battery-plugin/default.nix          | 57 -------------------
- 2 files changed, 57 insertions(+), 57 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce4-battery-plugin/package.nix
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
+ .../xf/xfce4-sensors-plugin/package.nix       | 73 +++++++++++++++++++
+ .../xfce4-sensors-plugin/default.nix          | 73 -------------------
+ 2 files changed, 73 insertions(+), 73 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-sensors-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce4-battery-plugin/package.nix b/pkgs/by-name/xf/xfce4-battery-plugin/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-sensors-plugin/package.nix b/pkgs/by-name/xf/xfce4-sensors-plugin/package.nix
 new file mode 100644
-index 000000000000..9c07356f1fc9
+index 000000000000..a0d57d814510
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce4-battery-plugin/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/xf/xfce4-sensors-plugin/package.nix
+@@ -0,0 +1,73 @@
 +{
 +  stdenv,
 +  lib,
-+  fetchFromGitLab,
++  fetchurl,
 +  gettext,
 +  meson,
 +  ninja,
 +  pkg-config,
++  wrapGAppsHook3,
 +  glib,
 +  gtk3,
++  libX11,
++  libXext,
 +  libxfce4ui,
 +  libxfce4util,
 +  xfce4-panel,
-+  xfconf,
++  libnotify,
++  lm_sensors,
++  libXNVCtrl,
++  nvidiaSupport ? lib.meta.availableOn stdenv.hostPlatform libXNVCtrl,
 +  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfce4-battery-plugin";
-+  version = "1.2.0";
++  pname = "xfce4-sensors-plugin";
++  version = "1.5.0";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.xfce.org";
-+    owner = "panel-plugins";
-+    repo = "xfce4-battery-plugin";
-+    tag = "xfce4-battery-plugin-${finalAttrs.version}";
-+    hash = "sha256-I4x2QRYp6H5mR4J7nQ+VZ/T3r/dj4r4M9JbgN+oZHWQ=";
++  src = fetchurl {
++    url = "mirror://xfce/src/panel-plugins/xfce4-sensors-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-sensors-plugin-${finalAttrs.version}.tar.xz";
++    hash = "sha256-hARCuH/d3NhZW9n4Pqi4H3cf4pa7nSq/Dhl54ghyeuk=";
 +  };
 +
 +  strictDeps = true;
@@ -61,60 +64,76 @@ index 000000000000..9c07356f1fc9
 +    meson
 +    ninja
 +    pkg-config
++    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
 +    glib
 +    gtk3
++    libX11
++    libXext
 +    libxfce4ui
 +    libxfce4util
 +    xfce4-panel
-+    xfconf
++    libnotify
++    lm_sensors
++  ]
++  ++ lib.optionals nvidiaSupport [ libXNVCtrl ];
++
++  mesonFlags = [
++    (lib.mesonEnable "xnvctrl" nvidiaSupport)
 +  ];
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-battery-plugin-"; };
++  passthru.updateScript = gitUpdater {
++    url = "https://gitlab.xfce.org/panel-plugins/xfce4-sensors-plugin";
++    rev-prefix = "xfce4-sensors-plugin-";
++  };
 +
 +  meta = {
-+    description = "Battery plugin for Xfce panel";
-+    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-battery-plugin";
++    homepage = "https://docs.xfce.org/panel-plugins/xfce4-sensors-plugin";
++    description = "Panel plug-in for different sensors using acpi, lm_sensors and hddtemp";
++    mainProgram = "xfce4-sensors";
 +    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
 +    teams = [ lib.teams.xfce ];
-+    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
 deleted file mode 100644
-index 9c07356f1fc9..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
+index a0d57d814510..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
+@@ -1,73 +0,0 @@
 -{
 -  stdenv,
 -  lib,
--  fetchFromGitLab,
+-  fetchurl,
 -  gettext,
 -  meson,
 -  ninja,
 -  pkg-config,
+-  wrapGAppsHook3,
 -  glib,
 -  gtk3,
+-  libX11,
+-  libXext,
 -  libxfce4ui,
 -  libxfce4util,
 -  xfce4-panel,
--  xfconf,
+-  libnotify,
+-  lm_sensors,
+-  libXNVCtrl,
+-  nvidiaSupport ? lib.meta.availableOn stdenv.hostPlatform libXNVCtrl,
 -  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "xfce4-battery-plugin";
--  version = "1.2.0";
+-  pname = "xfce4-sensors-plugin";
+-  version = "1.5.0";
 -
--  src = fetchFromGitLab {
--    domain = "gitlab.xfce.org";
--    owner = "panel-plugins";
--    repo = "xfce4-battery-plugin";
--    tag = "xfce4-battery-plugin-${finalAttrs.version}";
--    hash = "sha256-I4x2QRYp6H5mR4J7nQ+VZ/T3r/dj4r4M9JbgN+oZHWQ=";
+-  src = fetchurl {
+-    url = "mirror://xfce/src/panel-plugins/xfce4-sensors-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-sensors-plugin-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-hARCuH/d3NhZW9n4Pqi4H3cf4pa7nSq/Dhl54ghyeuk=";
 -  };
 -
 -  strictDeps = true;
@@ -124,24 +143,37 @@ index 9c07356f1fc9..000000000000
 -    meson
 -    ninja
 -    pkg-config
+-    wrapGAppsHook3
 -  ];
 -
 -  buildInputs = [
 -    glib
 -    gtk3
+-    libX11
+-    libXext
 -    libxfce4ui
 -    libxfce4util
 -    xfce4-panel
--    xfconf
+-    libnotify
+-    lm_sensors
+-  ]
+-  ++ lib.optionals nvidiaSupport [ libXNVCtrl ];
+-
+-  mesonFlags = [
+-    (lib.mesonEnable "xnvctrl" nvidiaSupport)
 -  ];
 -
--  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-battery-plugin-"; };
+-  passthru.updateScript = gitUpdater {
+-    url = "https://gitlab.xfce.org/panel-plugins/xfce4-sensors-plugin";
+-    rev-prefix = "xfce4-sensors-plugin-";
+-  };
 -
 -  meta = {
--    description = "Battery plugin for Xfce panel";
--    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-battery-plugin";
+-    homepage = "https://docs.xfce.org/panel-plugins/xfce4-sensors-plugin";
+-    description = "Panel plug-in for different sensors using acpi, lm_sensors and hddtemp";
+-    mainProgram = "xfce4-sensors";
 -    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.unix;
 -    teams = [ lib.teams.xfce ];
--    platforms = lib.platforms.linux;
 -  };
 -})
