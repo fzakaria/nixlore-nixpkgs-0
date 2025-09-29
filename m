@@ -1,41 +1,112 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lizardfs: drop
-Date: Mon, 29 Sep 2025 02:39:07 +0000
-Message-ID: <447053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lizardfs: drop
+Date: Mon, 29 Sep 2025 02:39:08 +0000
+Message-ID: <447053.patch.b61e00d75e12@nixpkgs.nixlore.dev>
+In-Reply-To: <447053@nixpkgs.nixlore.dev>
+References: <447053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447053/commits/b61e00d75e12307b9ed23232ad51abe64c505feb
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc substantial contributors to this package: @rushmorem @r-burns @Mic92
+Has been marked broken for a full release cycle.
 
-Broken since at least 24.11 branchoff, dropping per [RFC 180](https://github.com/NixOS/rfcs/blob/master/rfcs/0180-broken-package-removal.md).
-
-- [x] Package drops: aliases.nix entry added.
-- [x] `rg ${pname}` or `rg --word-regexp ${pname}` run and verified to not contain references to this package (outside of aliases.nix and release notes).
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Dropping per RFC 180.
 ---
+ pkgs/by-name/li/lizardfs/package.nix | 70 ----------------------------
+ pkgs/top-level/aliases.nix           |  2 +
+ 2 files changed, 2 insertions(+), 70 deletions(-)
+ delete mode 100644 pkgs/by-name/li/lizardfs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447053
-base-commit: c7529b48293cb4d7b67246953b9eef2db3a3f404
+diff --git a/pkgs/by-name/li/lizardfs/package.nix b/pkgs/by-name/li/lizardfs/package.nix
+deleted file mode 100644
+index a7aead761da0..000000000000
+--- a/pkgs/by-name/li/lizardfs/package.nix
++++ /dev/null
+@@ -1,70 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  makeWrapper,
+-  python3,
+-  db,
+-  fuse,
+-  asciidoc,
+-  libxml2,
+-  libxslt,
+-  docbook_xml_dtd_412,
+-  docbook_xsl,
+-  boost,
+-  pkg-config,
+-  judy,
+-  pam,
+-  spdlog,
+-  systemdMinimal,
+-  zlib, # optional
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "lizardfs";
+-  version = "3.13.0-rc3";
+-
+-  src = fetchFromGitHub {
+-    owner = "lizardfs";
+-    repo = "lizardfs";
+-    rev = version;
+-    sha256 = "sha256-rgaFhJvmA1RVDL4+vQLMC0GrdlgUlvJeZ5/JJ67C20Q=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [
+-    db
+-    fuse
+-    asciidoc
+-    libxml2
+-    libxslt
+-    docbook_xml_dtd_412
+-    docbook_xsl
+-    zlib
+-    boost
+-    judy
+-    pam
+-    spdlog
+-    python3
+-    systemdMinimal
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://lizardfs.com";
+-    description = "Highly reliable, scalable and efficient distributed file system";
+-    platforms = platforms.linux;
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [
+-      rushmorem
+-      shamilton
+-    ];
+-    # 'fprintf' was not declared in this scope
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9be2aa75960a..14fb18c9ac9e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1488,6 +1488,8 @@ mapAliases {
+ 
+   lixVersions = lixPackageSets.renamedDeprecatedLixVersions; # Added 2025-03-20, warning in ../tools/package-management/lix/default.nix
+ 
++  lizardfs = throw "lizardfs has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
++
+   llvmPackages_git = (callPackages ../development/compilers/llvm { }).git; # Added 2024-08-02
+ 
+   llvmPackages_9 = throw "llvmPackages_9 has been removed from nixpkgs"; # Added 2024-04-08
