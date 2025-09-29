@@ -1,56 +1,35 @@
-From: "szympajka" <szympajka@users.noreply.github.com>
+From: "Szymon Pajka" <szymon.pajka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] smithy: init at 1.62.0
-Date: Mon, 29 Sep 2025 12:06:46 +0000
-Message-ID: <447158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add szympajka
+Date: Mon, 29 Sep 2025 12:06:47 +0000
+Message-ID: <447158.patch.ac03007766f4@nixpkgs.nixlore.dev>
+In-Reply-To: <447158@nixpkgs.nixlore.dev>
+References: <447158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447158/commits/ac03007766f4e572ba53adfc52988fb39bd8d5f7
 X-GitHub-Login: szympajka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added package [smithy](https://smithy.io/):
-A command line tool that provides commands to build, validate, and generate code from Smithy models.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447158
-base-commit: 79969e66e77ef71848c31704f86bf509ef04f9ce
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e22f136b52fd..0f8dbc6f91cc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25121,6 +25121,12 @@
+     githubId = 143103;
+     name = "Attila Sztupak";
+   };
++  szympajka = {
++    email = "szymon.pajka@gmail.com";
++    github = "szympajka";
++    githubId = 19807209;
++    name = "Szymon Pajka";
++  };
+   t-monaghan = {
+     email = "tomaghan@gmail.com";
+     github = "t-monaghan";
