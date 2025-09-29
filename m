@@ -1,55 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.13.26 -> 0.13.28
-Date: Mon, 29 Sep 2025 09:09:22 +0000
-Message-ID: <447001.c3345844953@nixpkgs.nixlore.dev>
-In-Reply-To: <447001@nixpkgs.nixlore.dev>
-References: <447001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: prune dev dependencies
+Date: Mon, 29 Sep 2025 09:14:22 +0000
+Message-ID: <446728.rc2387252983@nixpkgs.nixlore.dev>
+In-Reply-To: <446728.rc2386881174@nixpkgs.nixlore.dev>
+References: <446728@nixpkgs.nixlore.dev> <446728.rc2386881174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447001#issuecomment-3345844953
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446728#discussion_r2387252983
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
+> @@ -37,6 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    preInstall = ''
+> +    # the mv commands are workaround for https://github.com/pnpm/pnpm/issues/8307
+> +    mv packages packages.dontpruneme
+> +    CI=true pnpm prune --prod
+> +    find packages.dontprune/**/node_modules -xtype l -delete
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Yes, thanks for noticing!
 
-Command: `nixpkgs-review pr 447001`
-Commit: [`772c742a205f16e9b7612e7a1a5363f6e9546123`](https://github.com/NixOS/nixpkgs/commit/772c742a205f16e9b7612e7a1a5363f6e9546123) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/772c742a205f16e9b7612e7a1a5363f6e9546123..pull/447001/head))
-Merge: [`5d039fefc4d39b535794dcc7b39de7185237822f`](https://github.com/NixOS/nixpkgs/commit/5d039fefc4d39b535794dcc7b39de7185237822f)
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/18090435131
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
+This line is there to remove broken symlinks and prevent a build failure with messages "ERROR: noBrokenSymlinks: found 13 dangling symlinks, 0 reflexive symlinks and 0 unreadable symlinks" which I get without the `find` command. However I don't understand why didn't this error happen with the incorrect `dontprune` argument.
