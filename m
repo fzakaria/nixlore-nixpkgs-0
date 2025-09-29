@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.12.32 -> 0.12.37
-Date: Mon, 29 Sep 2025 20:40:15 +0000
-Message-ID: <447217.r3281715660@nixpkgs.nixlore.dev>
-In-Reply-To: <447217@nixpkgs.nixlore.dev>
-References: <447217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.exercism-cli-fish-wrapper: 0-unstable-2025-09-04 -> 0-unstable-2025-09-28
+Date: Mon, 29 Sep 2025 20:40:51 +0000
+Message-ID: <447130.merged.1759178451@nixpkgs.nixlore.dev>
+In-Reply-To: <447130@nixpkgs.nixlore.dev>
+References: <447130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447217#pullrequestreview-3281715660
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447130
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-No regressions.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 268fbcf0591ed05b25dc00e133ae58e24d468c3d.
