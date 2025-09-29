@@ -1,25 +1,17 @@
-From: "storopoli" <storopoli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code-acp: init at 0.4.5
-Date: Mon, 29 Sep 2025 08:42:12 +0000
-Message-ID: <447029.rc2387155990@nixpkgs.nixlore.dev>
-In-Reply-To: <447029.rc2386480756@nixpkgs.nixlore.dev>
-References: <447029@nixpkgs.nixlore.dev> <447029.rc2386480756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.13.26 -> 0.13.28
+Date: Mon, 29 Sep 2025 08:46:09 +0000
+Message-ID: <447001.r3278588078@nixpkgs.nixlore.dev>
+In-Reply-To: <447001@nixpkgs.nixlore.dev>
+References: <447001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447029#discussion_r2387155990
-X-GitHub-Login: storopoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447001#pullrequestreview-3278588078
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code-acp/package.nix b/pkgs/by-name/cl/claude-code-acp/package.nix
-> @@ -0,0 +1,31 @@
-> +{
-> +  lib,
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +buildNpmPackage rec {
+Approved.
 
-Done in 3460b9fa222d54dde4a072e399c70452baf3a5dc
+Reviewed-by: drupol <drupol@users.noreply.github.com>
