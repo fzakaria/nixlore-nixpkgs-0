@@ -1,56 +1,60 @@
 From: "Lucy" <git@lucy.giving>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/29] xfce4-mailwatch-plugin: move to by-name
-Date: Mon, 29 Sep 2025 16:56:00 +0000
-Message-ID: <447235.patch.92a0bc4dfc22@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/29] xfce4-notes-plugin: move to by-name
+Date: Mon, 29 Sep 2025 16:56:01 +0000
+Message-ID: <447235.patch.7362be5d397c@nixpkgs.nixlore.dev>
 In-Reply-To: <447235@nixpkgs.nixlore.dev>
 References: <447235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/92a0bc4dfc2243c86fb651ee769310ae82c40e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447235/commits/7362be5d397c7d06a259ea3c8c680aff34b576d9
 X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xf/xfce4-mailwatch-plugin/package.nix     | 61 +++++++++++++++++++
- .../xfce4-mailwatch-plugin/default.nix        | 61 -------------------
- 2 files changed, 61 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
+ .../by-name/xf/xfce4-notes-plugin/package.nix | 63 +++++++++++++++++++
+ .../xfce4-notes-plugin/default.nix            | 63 -------------------
+ 2 files changed, 63 insertions(+), 63 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-notes-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix b/pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-notes-plugin/package.nix b/pkgs/by-name/xf/xfce4-notes-plugin/package.nix
 new file mode 100644
-index 000000000000..aba48cca097a
+index 000000000000..61dedff5b9a1
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce4-mailwatch-plugin/package.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/by-name/xf/xfce4-notes-plugin/package.nix
+@@ -0,0 +1,63 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchurl,
++  lib,
++  fetchFromGitLab,
 +  gettext,
 +  meson,
 +  ninja,
 +  pkg-config,
-+  xfce4-panel,
-+  libxfce4ui,
-+  libxfce4util,
-+  exo,
++  vala,
++  wrapGAppsHook3,
 +  glib,
 +  gtk3,
-+  gnutls,
-+  libgcrypt,
++  gtksourceview4,
++  libxfce4ui,
++  libxfce4util,
++  xfce4-panel,
++  xfconf,
 +  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfce4-mailwatch-plugin";
-+  version = "1.4.0";
++  pname = "xfce4-notes-plugin";
++  version = "1.12.0";
 +
-+  src = fetchurl {
-+    url = "mirror://xfce/src/panel-plugins/xfce4-mailwatch-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-mailwatch-plugin-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-XCEQJdsQlmY/prjMQSE0ZKbXHyTnYyZJnYV/+B6jhh8=";
++  src = fetchFromGitLab {
++    domain = "gitlab.xfce.org";
++    owner = "panel-plugins";
++    repo = "xfce4-notes-plugin";
++    tag = "xfce4-notes-plugin-${finalAttrs.version}";
++    hash = "sha256-q8XQSLhnD7rnRfmNEunc4rKpFSWg9Ja4W7fs5lrnhZ0=";
 +  };
 +
 +  strictDeps = true;
@@ -60,64 +64,66 @@ index 000000000000..aba48cca097a
 +    meson
 +    ninja
 +    pkg-config
++    vala
++    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
++    glib
++    gtk3
++    gtksourceview4
 +    libxfce4ui
 +    libxfce4util
 +    xfce4-panel
-+    exo
-+    glib
-+    gtk3
-+    gnutls
-+    libgcrypt
++    xfconf
 +  ];
 +
-+  passthru.updateScript = gitUpdater {
-+    url = "https://gitlab.xfce.org/panel-plugins/xfce4-mailwatch-plugin";
-+    rev-prefix = "xfce4-mailwatch-plugin-";
-+  };
++  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-notes-plugin-"; };
 +
 +  meta = {
-+    homepage = "https://docs.xfce.org/panel-plugins/xfce4-mailwatch-plugin";
-+    description = "Mail watcher plugin for Xfce panel";
++    homepage = "https://docs.xfce.org/panel-plugins/xfce4-notes-plugin";
++    description = "Sticky notes plugin for Xfce panel";
 +    license = lib.licenses.gpl2Plus;
 +    platforms = lib.platforms.linux;
 +    teams = [ lib.teams.xfce ];
 +  };
 +})
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix
 deleted file mode 100644
-index aba48cca097a..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
+index 61dedff5b9a1..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchurl,
+-  lib,
+-  fetchFromGitLab,
 -  gettext,
 -  meson,
 -  ninja,
 -  pkg-config,
--  xfce4-panel,
--  libxfce4ui,
--  libxfce4util,
--  exo,
+-  vala,
+-  wrapGAppsHook3,
 -  glib,
 -  gtk3,
--  gnutls,
--  libgcrypt,
+-  gtksourceview4,
+-  libxfce4ui,
+-  libxfce4util,
+-  xfce4-panel,
+-  xfconf,
 -  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "xfce4-mailwatch-plugin";
--  version = "1.4.0";
+-  pname = "xfce4-notes-plugin";
+-  version = "1.12.0";
 -
--  src = fetchurl {
--    url = "mirror://xfce/src/panel-plugins/xfce4-mailwatch-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-mailwatch-plugin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-XCEQJdsQlmY/prjMQSE0ZKbXHyTnYyZJnYV/+B6jhh8=";
+-  src = fetchFromGitLab {
+-    domain = "gitlab.xfce.org";
+-    owner = "panel-plugins";
+-    repo = "xfce4-notes-plugin";
+-    tag = "xfce4-notes-plugin-${finalAttrs.version}";
+-    hash = "sha256-q8XQSLhnD7rnRfmNEunc4rKpFSWg9Ja4W7fs5lrnhZ0=";
 -  };
 -
 -  strictDeps = true;
@@ -127,27 +133,25 @@ index aba48cca097a..000000000000
 -    meson
 -    ninja
 -    pkg-config
+-    vala
+-    wrapGAppsHook3
 -  ];
 -
 -  buildInputs = [
+-    glib
+-    gtk3
+-    gtksourceview4
 -    libxfce4ui
 -    libxfce4util
 -    xfce4-panel
--    exo
--    glib
--    gtk3
--    gnutls
--    libgcrypt
+-    xfconf
 -  ];
 -
--  passthru.updateScript = gitUpdater {
--    url = "https://gitlab.xfce.org/panel-plugins/xfce4-mailwatch-plugin";
--    rev-prefix = "xfce4-mailwatch-plugin-";
--  };
+-  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-notes-plugin-"; };
 -
 -  meta = {
--    homepage = "https://docs.xfce.org/panel-plugins/xfce4-mailwatch-plugin";
--    description = "Mail watcher plugin for Xfce panel";
+-    homepage = "https://docs.xfce.org/panel-plugins/xfce4-notes-plugin";
+-    description = "Sticky notes plugin for Xfce panel";
 -    license = lib.licenses.gpl2Plus;
 -    platforms = lib.platforms.linux;
 -    teams = [ lib.teams.xfce ];
