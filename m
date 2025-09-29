@@ -1,17 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove Java 23
-Date: Mon, 29 Sep 2025 23:02:49 +0000
-Message-ID: <444846.c3349328887@nixpkgs.nixlore.dev>
-In-Reply-To: <444846@nixpkgs.nixlore.dev>
-References: <444846@nixpkgs.nixlore.dev>
+Subject: Re: `services.wyoming.piper.<name>.useCuda` uses unknown option `config.cudaSupport`
+Date: Mon, 29 Sep 2025 23:31:40 +0000
+Message-ID: <444597.c3349385581@nixpkgs.nixlore.dev>
+In-Reply-To: <444597@nixpkgs.nixlore.dev>
+References: <444597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444846#issuecomment-3349328887
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/444597#issuecomment-3349385581
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following PR removes a dependency on JDK 23 in `gradle`:
-
-* PR #447333
+Possible, but I now relaxed `ProcSubset` in #447326.
