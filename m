@@ -1,13 +1,13 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "tnytown" <tnytown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
-Date: Mon, 29 Sep 2025 14:39:35 +0000
-Message-ID: <433247.rc2388238788@nixpkgs.nixlore.dev>
+Date: Mon, 29 Sep 2025 14:41:14 +0000
+Message-ID: <433247.rc2388244790@nixpkgs.nixlore.dev>
 In-Reply-To: <433247.rc2384434505@nixpkgs.nixlore.dev>
 References: <433247@nixpkgs.nixlore.dev> <433247.rc2384434505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2388238788
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2388244790
+X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    dependencies = [ vtk ];
 
-it should be in 
-```
-      (mkPythonMetaPackage {
-        inherit (finalAttrs) pname version meta;
-        dependencies = [ vtk ];
-      })
-```
+Ah gotcha, I completely misunderstood you. Sorry!
