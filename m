@@ -1,44 +1,40 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] nixos/systemd-boot-builder: use a set for GC root lookup
-Date: Mon, 29 Sep 2025 13:15:24 +0000
-Message-ID: <447173.patch.85d59c4f3dfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] nixos/systemd-boot-builder: cache boot_path()
+Date: Mon, 29 Sep 2025 13:15:25 +0000
+Message-ID: <447173.patch.820d20f8b90c@nixpkgs.nixlore.dev>
 In-Reply-To: <447173@nixpkgs.nixlore.dev>
 References: <447173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447173/commits/85d59c4f3dfdd9c61e47a0e7e2ced83fb64f1baa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447173/commits/820d20f8b90c6b1cedfa5980a24d012e4769246f
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-has_gc_root() iterated the entire BootFileList for every file on the
-ESP, giving O(files * roots) comparisons. Build the set of kept paths
-once and use O(1) membership tests instead.
+It calls Path.resolve() and is invoked several times per generation for
+the same store paths.
 ---
- .../boot/loader/systemd-boot/systemd-boot-builder.py   | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../system/boot/loader/systemd-boot/systemd-boot-builder.py     | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 6f46d38286c3..1d2feb0d3dc9 100644
+index 1d2feb0d3dc9..2a0693f4d237 100644
 --- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
 +++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -593,16 +593,10 @@ def remove_extra_files() -> None:
+@@ -3,6 +3,7 @@ import argparse
+ import ctypes
+ import datetime
+ import errno
++import functools
+ import hashlib
+ import os
+ import re
+@@ -330,6 +331,7 @@ def bootspec_from_json(bootspec_json: dict[str, Any]) -> BootSpec:
+     )
  
  
- def garbage_collect(gc_roots: BootFileList) -> None:
--    # Check if a file is in the list of gc roots.
--    def has_gc_root(p: Path) -> bool:
--        for gc_root in gc_roots:
--            gc_root_path = BOOT_MOUNT_POINT / gc_root.path
--            if gc_root_path == p:
--                return True
--        return False
-+    keep = {BOOT_MOUNT_POINT / gc_root.path for gc_root in gc_roots}
- 
-     def delete_path(e: os.DirEntry) -> None:
--        if e.is_file(follow_symlinks=True) and not has_gc_root(Path(e.path)):
-+        if e.is_file(follow_symlinks=True) and Path(e.path) not in keep:
-             os.remove(e.path)
- 
-     for e in os.scandir(BOOT_MOUNT_POINT / NIXOS_DIR):
++@functools.lru_cache(maxsize=None)
+ def boot_path(file: Path) -> Path:
+     store_file_path = file.resolve()
+     suffix = store_file_path.name
