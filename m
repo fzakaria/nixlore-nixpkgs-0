@@ -1,62 +1,50 @@
 From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.geoarrow-c: 0.1.3 -> 0.3.1
-Date: Mon, 29 Sep 2025 14:09:07 +0000
-Message-ID: <447186.patch.d944995ddaa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.geoarrow-types: 0.2.0 -> 0.3.0
+Date: Mon, 29 Sep 2025 14:09:08 +0000
+Message-ID: <447186.patch.f2ca6f9b4472@nixpkgs.nixlore.dev>
 In-Reply-To: <447186@nixpkgs.nixlore.dev>
 References: <447186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447186/commits/d944995ddaa922025f76e21e88d408595441ccb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447186/commits/f2ca6f9b44725dac4fcf5225ffa6091c86cdee61
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/geoarrow-c/default.nix        | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/geoarrow-types/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/geoarrow-c/default.nix b/pkgs/development/python-modules/geoarrow-c/default.nix
-index c6832a88715a..ae46efd013bb 100644
---- a/pkgs/development/python-modules/geoarrow-c/default.nix
-+++ b/pkgs/development/python-modules/geoarrow-c/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/geoarrow-types/default.nix b/pkgs/development/python-modules/geoarrow-types/default.nix
+index e0b2fdb36387..6b142da9cfba 100644
+--- a/pkgs/development/python-modules/geoarrow-types/default.nix
++++ b/pkgs/development/python-modules/geoarrow-types/default.nix
+@@ -9,7 +9,7 @@
  }:
  buildPythonPackage rec {
-   pname = "geoarrow-c";
--  version = "0.1.3";
-+  version = "0.3.1";
+   pname = "geoarrow-types";
+-  version = "0.2.0";
++  version = "0.3.0";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -21,17 +21,29 @@ buildPythonPackage rec {
-     repo = "geoarrow-c";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     repo = "geoarrow-python";
      owner = "geoarrow";
-     tag = "geoarrow-c-python-${version}";
--    hash = "sha256-kQCD3Vptl7GtRFigr4darvdtwnaHRLZWvBBpZ0xHMgM=";
-+    hash = "sha256-cSvFCIMHuwDh83DT3R3V86S+RjPzhqcnTaFXqKL43Ns=";
+     tag = "geoarrow-types-${version}";
+-    hash = "sha256-LySb4AsRuSirDJ73MAPpnMwPM2WFfG6X82areR4Y4lI=";
++    hash = "sha256-ciElwh94ukFyFdOBuQWyOUVpn4jBM1RKfxiBCcM+nmE=";
    };
  
-   sourceRoot = "${src.name}/python/geoarrow-c";
- 
-+  preConfigure = ''
-+    export CFLAGS="-I../../src/src/geoarrow"
-+  '';
-+
-   build-system = [
-     cython
-     setuptools
-     setuptools-scm
-   ];
- 
-+  # upstream needs a bootstrap.py file to copy some source around to build the project.
-+  # This file is executed by setup.py, so at build time, when sources are readonly!
-+  # So we execute this file at patch time instead, and remove it to prevent setup.py to execute it again.
-+  postPatch = ''
-+    python ./bootstrap.py
-+    rm -v ./bootstrap.py
-+  '';
-+
-   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   sourceRoot = "${src.name}/geoarrow-types";
+@@ -29,6 +29,9 @@ buildPythonPackage rec {
  
    nativeCheckInputs = [
+     pytestCheckHook
++  ];
++
++  checkInputs = [
+     pyarrow
+   ];
+ 
