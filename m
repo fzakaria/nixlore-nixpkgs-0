@@ -1,10 +1,12 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mumble: fix build with gcc15
-Date: Mon, 29 Sep 2025 12:10:13 +0000
-Message-ID: <447159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mumble: fix build with gcc15
+Date: Mon, 29 Sep 2025 12:10:14 +0000
+Message-ID: <447159.patch.286d6359dae4@nixpkgs.nixlore.dev>
+In-Reply-To: <447159@nixpkgs.nixlore.dev>
+References: <447159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447159/commits/286d6359dae47f1627736bcb70e6fd43c56c8504
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,52 +28,25 @@ In file included from /build/source/build/overlay_gl/CMakeFiles/overlay_gl.dir/U
       | ^~~~~~~
 ```
 ---
+ pkgs/applications/networking/mumble/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Tested build with:
-```bash
-nix-build --expr 'with import ./. {}; mumble.override { stdenv = gcc15Stdenv; }'
-```
-Part of fixes for gcc15 update:
-https://github.com/NixOS/nixpkgs/pull/440456
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447159
-base-commit: e94033356e69e3944d42e206cc5da4fe61cfe4f3
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index 957313668a15..535c4945e36c 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -161,6 +161,14 @@ let
+           url = "https://github.com/mumble-voip/mumble/commit/fbd21bd422367bed19f801bf278562f567cbb8b7.patch";
+           sha256 = "sha256-qFhC2j/cOWzAhs+KTccDIdcgFqfr4y4VLjHiK458Ucs=";
+         })
++
++        # Fix build with gcc15
++        # https://github.com/mumble-voip/mumble/pull/6775
++        (fetchpatch {
++          name = "mumble-fix-build-with-gcc15.patch";
++          url = "https://github.com/mumble-voip/mumble/commit/f4259722553335d79e9d28948ab7bdb00293a5ec.patch";
++          hash = "sha256-9vrejtyYk448/Z/fHsbGd4pyGJf4IPq7QYNH0kzaY3U=";
++        })
+       ];
+ 
+       postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
