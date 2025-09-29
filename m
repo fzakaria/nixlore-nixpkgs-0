@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trelby: Update homepage
-Date: Mon, 29 Sep 2025 20:24:06 +0000
-Message-ID: <443308.c3348917353@nixpkgs.nixlore.dev>
-In-Reply-To: <443308@nixpkgs.nixlore.dev>
-References: <443308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uproot: 5.6.4 -> 5.6.5
+Date: Mon, 29 Sep 2025 21:08:40 +0000
+Message-ID: <443508.c3349064795@nixpkgs.nixlore.dev>
+In-Reply-To: <443508@nixpkgs.nixlore.dev>
+References: <443508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443308#issuecomment-3348917353
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443508#issuecomment-3349064795
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cprice11 You accidentally set an uppercase on the package name
+Done in https://github.com/NixOS/nixpkgs/commit/dbf6982f435b54a9889d3cbb8c1326166a4cf3e0.
