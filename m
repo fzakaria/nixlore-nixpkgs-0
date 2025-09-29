@@ -1,48 +1,20 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.geoarrow-pandas: add a missing dependency and mark as broken
-Date: Mon, 29 Sep 2025 14:09:10 +0000
-Message-ID: <447186.patch.364b6bbd9917@nixpkgs.nixlore.dev>
-In-Reply-To: <447186@nixpkgs.nixlore.dev>
-References: <447186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.catkin-pkg: (re)init at 1.1.0
+Date: Mon, 29 Sep 2025 14:09:22 +0000
+Message-ID: <447138.c3347193760@nixpkgs.nixlore.dev>
+In-Reply-To: <447138@nixpkgs.nixlore.dev>
+References: <447138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447186/commits/364b6bbd9917d93d3736c193776c0e10f8a43768
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447138#issuecomment-3347193760
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geoarrow-pandas/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> > Before merging, can you rebase to make the revert commit read as:
+> > `python3Packages.catkin-pkg: revert package removal`
+> 
+> It's very common to use the standard commit message git generates for reverts, so I suggest you keep it. Maybe this should be documented as an acceptable commit message.
 
-diff --git a/pkgs/development/python-modules/geoarrow-pandas/default.nix b/pkgs/development/python-modules/geoarrow-pandas/default.nix
-index 3ade7c417748..13ce64540391 100644
---- a/pkgs/development/python-modules/geoarrow-pandas/default.nix
-+++ b/pkgs/development/python-modules/geoarrow-pandas/default.nix
-@@ -7,6 +7,7 @@
-   pandas,
-   pyarrow,
-   geoarrow-pyarrow,
-+  geoarrow-types,
-   setuptools-scm,
- }:
- buildPythonPackage rec {
-@@ -31,6 +32,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     geoarrow-pyarrow
-+    geoarrow-types
-     pandas
-     pyarrow
-   ];
-@@ -49,5 +51,9 @@ buildPythonPackage rec {
-       cpcloud
-     ];
-     teams = [ lib.teams.geospatial ];
-+    # its removal upstream is in question
-+    # https://github.com/geoarrow/geoarrow-python/issues/75
-+    # please unbreak it if the author decides to release a new version
-+    broken = true;
-   };
- }
+Ah fair enough. I couldn't see it documented anywhere so I took a quick grep through recent `git log` - if you're happy to keep the revert then all good!
