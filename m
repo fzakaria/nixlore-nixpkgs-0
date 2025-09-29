@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] scotch: sort build inputs; make ptscotch optional
-Date: Mon, 29 Sep 2025 10:38:23 +0000
-Message-ID: <446322.rc2387481918@nixpkgs.nixlore.dev>
+Date: Mon, 29 Sep 2025 10:55:01 +0000
+Message-ID: <446322.rc2387520678@nixpkgs.nixlore.dev>
 In-Reply-To: <446322.rc2386270887@nixpkgs.nixlore.dev>
 References: <446322@nixpkgs.nixlore.dev> <446322.rc2386270887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446322#discussion_r2387481918
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446322#discussion_r2387520678
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  mpi,
 > +  withPtScotch ? false,
 
-static is always musl. Musl is a strict superset (because glibc insists on dlopen, which is inherently broken on static)
+Thanks for fix me on static/musl terminology.
+Still, i hold me view to keep the default either true or false: i think it's more important to keep scotch consistent with pkgsMusl.scotch than keep scotch consistent over time.
