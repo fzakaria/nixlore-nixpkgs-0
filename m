@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cinny: 4.10.0 -> 4.10.1
-Date: Mon, 29 Sep 2025 07:01:03 +0000
-Message-ID: <447093.patch.652002e5d45d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cinny-desktop: 4.10.0 -> 4.10.1
+Date: Mon, 29 Sep 2025 07:01:04 +0000
+Message-ID: <447093.patch.1e430ab57e4f@nixpkgs.nixlore.dev>
 In-Reply-To: <447093@nixpkgs.nixlore.dev>
 References: <447093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447093/commits/652002e5d45d30531ed74ec74fc6bcfb81e458fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447093/commits/1e430ab57e4f46d43aeb7c4adf26dd0c002007a3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ pkgs/by-name/ci/cinny-desktop/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index 0d19a7278a25..3b2220d8588b 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage rec {
-   pname = "cinny-unwrapped";
+diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+index 447fb84165d0..f6414f19a199 100644
+--- a/pkgs/by-name/ci/cinny-desktop/package.nix
++++ b/pkgs/by-name/ci/cinny-desktop/package.nix
+@@ -18,18 +18,18 @@
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cinny-desktop";
+   # We have to be using the same version as cinny-web or this isn't going to work.
 -  version = "4.10.0";
 +  version = "4.10.1";
  
    src = fetchFromGitHub {
      owner = "cinnyapp";
-     repo = "cinny";
-     tag = "v${version}";
--    hash = "sha256-KpN6ul+kzGarBKnXXSP3gf9KlRII869xnfT95mzacRc=";
-+    hash = "sha256-Hn49a+nGtF5kJ1ZM+rOXWH+dFG1nMSI/rIDF+9qlQk4=";
+     repo = "cinny-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YEu1qTI2ExfS+WKFxNGkubr+HOCCuWGpZFk3hS3srCU=";
++    hash = "sha256-SUbEanFIvjj2wyy/nuq+91F5on7wuLWcpVt1U8XWjRI=";
    };
  
--  npmDepsHash = "sha256-N5xHu4AmgRdd3gM+YTu+fbtAw1YDp4SMXdXUbbJnIZc=";
-+  npmDepsHash = "sha256-896W5XbAGUcUa8gxeR72hg9fwTaUOR5a5hex8vS33gU=";
+   sourceRoot = "${finalAttrs.src.name}/src-tauri";
  
-   nativeBuildInputs = [
-     python3
+-  cargoHash = "sha256-NksWHI2TJR0YMGRIDHBxrQPGHiir2Kn4bxnSvO7EzoA=";
++  cargoHash = "sha256-NL5vsuSNKduRW2TaXWFA0pjszVa8EYU5cRaTZHCooLU=";
+ 
+   postPatch =
+     let
