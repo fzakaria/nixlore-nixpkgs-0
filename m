@@ -1,25 +1,15 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-exporter: init at 1.12.1
-Date: Mon, 29 Sep 2025 10:18:39 +0000
-Message-ID: <440033.rc2387435667@nixpkgs.nixlore.dev>
-In-Reply-To: <440033.r3278671073@nixpkgs.nixlore.dev>
-References: <440033@nixpkgs.nixlore.dev> <440033.r3278671073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: updated zfs snapshotter support for k3s
+Date: Mon, 29 Sep 2025 13:59:25 +0000
+Message-ID: <439993.c3347133664@nixpkgs.nixlore.dev>
+In-Reply-To: <439993@nixpkgs.nixlore.dev>
+References: <439993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440033#discussion_r2387435667
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439993#issuecomment-3347133664
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbittorrent-exporter/package.nix b/pkgs/by-name/qb/qbittorrent-exporter/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildGo125Module,
-> +  nix-update-script,
-> +}:
-> +buildGo125Module rec {
-
-We could also use buildGoModule, right?
+CC @Mic92
