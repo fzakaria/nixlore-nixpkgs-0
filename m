@@ -1,28 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagiosPlugins.check_ssl_cert: fix /bin/cat
-Date: Mon, 29 Sep 2025 13:01:31 +0000
-Message-ID: <447169.rc2387877879@nixpkgs.nixlore.dev>
-In-Reply-To: <447169.patch.7542a465283e@nixpkgs.nixlore.dev>
-References: <447169@nixpkgs.nixlore.dev> <447169.patch.7542a465283e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny{,-unwrapped,-desktop}: 4.10.0 -> 4.10.1
+Date: Mon, 29 Sep 2025 13:02:32 +0000
+Message-ID: <447093.c3346816875@nixpkgs.nixlore.dev>
+In-Reply-To: <447093@nixpkgs.nixlore.dev>
+References: <447093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447169#discussion_r2387877879
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447093#issuecomment-3346816875
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
-> @@ -34,6 +34,12 @@ stdenv.mkDerivation rec {
->      "MANDIR=$(out)/share/man"
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace check_ssl_cert --replace-fail \
-> +      /bin/cat \
-> +      ${coreutils}/bin/cat
+## `nixpkgs-review` result
 
-```suggestion
-      ${lib.getExe' coreutils "cat"}
-```
-But why not just `cat` since coreutils is added to the PATH anyway?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447093 --extra-nixpkgs-config '{ permittedInsecurePackages = [ "libsoup-2.74.3" ]; }'`
+Commit: `1e430ab57e4f46d43aeb7c4adf26dd0c002007a3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cinny (cinny-unwrapped)
+- cinny-desktop
+- nixpkgs-manual
