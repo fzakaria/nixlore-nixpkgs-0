@@ -1,87 +1,59 @@
 From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/48] lib/types: refactor submoduleWith
-Date: Tue, 30 Sep 2025 17:02:35 +0000
-Message-ID: <447536.patch.5dcafceb1dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/48] lib/types: refactor enum
+Date: Tue, 30 Sep 2025 17:02:36 +0000
+Message-ID: <447536.patch.2db8cf2108d7@nixpkgs.nixlore.dev>
 In-Reply-To: <447536@nixpkgs.nixlore.dev>
 References: <447536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/5dcafceb1dd1e774bbd1f2e967d7993ea005ee55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/2db8cf2108d72768411f34989f5dbec7dd95c6eb
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ lib/types.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/lib/types.nix b/lib/types.nix
-index 5b3c2d3c407d..7df538bd4202 100644
+index 7df538bd4202..546e307a7109 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -1239,7 +1239,8 @@ let
-             mergedOption.type;
-       };
+@@ -1422,8 +1422,8 @@ let
+       );
  
--      submoduleWith =
-+      submoduleWith = mkOptionType (
-+        self:
-         {
-           modules,
-           specialArgs ? { },
-@@ -1297,7 +1298,7 @@ let
- 
-           check = x: isAttrs x || isFunction x || path.check x;
+       # A value from a set of allowed ones.
+-      enum =
+-        values:
++      enum = mkOptionType (
++        self: values:
+         let
+           inherit (lib.lists) unique;
+           show =
+@@ -1437,7 +1437,7 @@ let
+             else
+               ''<${builtins.typeOf v}>'';
          in
--        mkOptionType {
+-        mkOptionType rec {
 +        {
-           inherit name;
+           name = "enum";
            description =
-             if description != null then
-@@ -1339,12 +1340,10 @@ let
-           getSubOptions =
-             prefix:
-             let
--              docsEval = (
--                base.extendModules {
--                  inherit prefix;
--                  modules = [ noCheckForDocsModule ];
--                }
--              );
-+              docsEval = base.extendModules {
-+                inherit prefix;
-+                modules = [ noCheckForDocsModule ];
-+              };
-               # Intentionally shadow the freeformType from the possibly *checked*
-               # configuration. See `noCheckForDocsModule` comment.
-               inherit (docsEval._module) freeformType;
-@@ -1359,7 +1358,7 @@ let
-           getSubModules = modules;
-           substSubModules =
-             m:
--            submoduleWith (
-+            self.__constructor__ (
-               attrs
-               // {
-                 modules = m;
-@@ -1368,8 +1367,7 @@ let
-           nestedTypes = lib.optionalAttrs (freeformType != null) {
-             freeformType = freeformType;
-           };
--          functor = defaultFunctor name // {
--            type = types.submoduleWith;
+             # Length 0 or 1 enums may occur in a design pattern with type merging
+@@ -1453,12 +1453,13 @@ let
+           descriptionClass = if builtins.length values < 2 then "noun" else "conjunction";
+           check = flip elem values;
+           merge = mergeEqualOption;
+-          functor = (defaultFunctor name) // {
 +          functor = defaultFunctor self // {
-             payload = {
-               inherit
-                 modules
-@@ -1420,7 +1418,8 @@ let
-                   throw "A submoduleWith option is declared multiple times with conflicting descriptions";
-             };
++            type = payload: self.__constructor__ payload.values;
+             payload = { inherit values; };
+-            type = payload: types.enum payload.values;
+             binOp = a: b: { values = unique (a.values ++ b.values); };
            };
 -        };
 +        }
 +      );
  
-       # A value from a set of allowed ones.
-       enum =
+       # Either value of type `t1` or `t2`.
+       either =
