@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-dt: 0.4.8 -> 0.4.9
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1758297686-ge5ccb5 -> 0.0.1759233723-gf92434
 Date: Tue, 30 Sep 2025 14:55:38 +0000
-Message-ID: <447348.merged.1759244138@nixpkgs.nixlore.dev>
-In-Reply-To: <447348@nixpkgs.nixlore.dev>
-References: <447348@nixpkgs.nixlore.dev>
+Message-ID: <447490.merged.1759244138@nixpkgs.nixlore.dev>
+In-Reply-To: <447490@nixpkgs.nixlore.dev>
+References: <447490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447348
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447490
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fa6e67b5d99da444ee37bce80ae533a1828d6d5.
+Merged into master as ad9344d74b45f0ae008083bb2be3f583c1a66378.
