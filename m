@@ -1,50 +1,31 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memray: 1.18.0 -> 1.19.0
-Date: Tue, 30 Sep 2025 16:24:15 +0000
-Message-ID: <447521.patch.407d5affde51@nixpkgs.nixlore.dev>
-In-Reply-To: <447521@nixpkgs.nixlore.dev>
-References: <447521@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] treewide: undo changes causing rebuilds
+Date: Tue, 30 Sep 2025 16:24:16 +0000
+Message-ID: <447520.patch.c4e05431d7f8@nixpkgs.nixlore.dev>
+In-Reply-To: <447520@nixpkgs.nixlore.dev>
+References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447521/commits/407d5affde518a0aa682d209992a359c054d09be
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/c4e05431d7f82ff939493f5c0db32a08100a1786
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bloomberg/memray/releases/tag/v1.19.0
 ---
- pkgs/by-name/me/memray/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/tools/parsing/flex/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/me/memray/package.nix b/pkgs/by-name/me/memray/package.nix
-index bae7b8412c1c..28bcc83c412d 100644
---- a/pkgs/by-name/me/memray/package.nix
-+++ b/pkgs/by-name/me/memray/package.nix
-@@ -10,24 +10,16 @@
+diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
+index 6f1c69680ce7..e6e50149c385 100644
+--- a/pkgs/development/tools/parsing/flex/default.nix
++++ b/pkgs/development/tools/parsing/flex/default.nix
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+     export ac_cv_func_realloc_0_nonnull=yes
+   '';
  
- python3Packages.buildPythonApplication rec {
-   pname = "memray";
--  version = "1.18.0";
-+  version = "1.19.0";
-   pyproject = true;
+-  configureFlags =
++  ${if stdenv.hostPlatform.isCygwin then "configureFlags" else null} =
+     # from flex.cygport
+     lib.optional stdenv.hostPlatform.isCygwin "--disable-shared";
  
-   src = fetchFromGitHub {
-     owner = "bloomberg";
-     repo = "memray";
-     tag = "v${version}";
--    hash = "sha256-bShFMuDJlvBA3rQJRwXlsgRk4q+gdFQjOpDzOrp4/8k=";
-+    hash = "sha256-yOiN4KES+zCHp/n0pN73Yv6ibEtUGy1pqiH/3WECqkA=";
-   };
- 
--  # AttributeError: 'Label' object has no attribute 'renderable'.
--  # In textual==0.6.0, the `renderable` property was renamed to `content`
--  # https://github.com/Textualize/textual/pull/6041
--  postPatch = ''
--    substituteInPlace tests/unit/test_tui_reporter.py \
--      --replace-fail ".renderable" ".content"
--  '';
--
-   build-system = with python3Packages; [
-     distutils
-     setuptools
