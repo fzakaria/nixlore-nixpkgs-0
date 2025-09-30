@@ -1,37 +1,35 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sloth-app: 3.3 -> 3.4
-Date: Tue, 30 Sep 2025 21:09:09 +0000
-Message-ID: <447583.patch.94bc1d45d416@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sloth-app: add maintainer iedame
+Date: Tue, 30 Sep 2025 21:09:10 +0000
+Message-ID: <447583.patch.064f0fb4e742@nixpkgs.nixlore.dev>
 In-Reply-To: <447583@nixpkgs.nixlore.dev>
 References: <447583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447583/commits/94bc1d45d416ef83cce0a97e0822bb1b97dea554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447583/commits/064f0fb4e74292ca6063438e9fa1c7b7ac02a9a0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eb27a87132553f5fbbe14fa3699fd5fc34650768)
+(cherry picked from commit 054c4a69b198e5c9f1626437504bef9c8b46dc8a)
 ---
- pkgs/by-name/sl/sloth-app/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sl/sloth-app/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sl/sloth-app/package.nix b/pkgs/by-name/sl/sloth-app/package.nix
-index 1b9a2bbb8934..0d069c4d7fda 100644
+index 0d069c4d7fda..b494bf0c8443 100644
 --- a/pkgs/by-name/sl/sloth-app/package.nix
 +++ b/pkgs/by-name/sl/sloth-app/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sloth-app";
--  version = "3.3";
-+  version = "3.4";
- 
-   src = fetchurl {
-     url = "https://github.com/sveinbjornt/Sloth/releases/download/${finalAttrs.version}/sloth-${finalAttrs.version}.zip";
--    hash = "sha256-LGaL7+NqoPqXZdYWq9x+yNEZFlZZmsZw+qcELC4rdjY=";
-+    hash = "sha256-K8DweBFAILEQyqri6NO+p5qRam+BHjIk1tl43gcseNs=";
+@@ -37,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://sveinbjorn.org/sloth";
+     license = lib.licenses.bsd3;
+     mainProgram = "Sloth";
+-    maintainers = with lib.maintainers; [ emilytrau ];
++    maintainers = with lib.maintainers; [
++      emilytrau
++      iedame
++    ];
+     platforms = lib.platforms.darwin;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
    };
- 
-   dontUnpack = true;
