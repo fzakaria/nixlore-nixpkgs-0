@@ -1,55 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.hatch-regex-commit: 0.0.3 -> 0.0.4
-Date: Tue, 30 Sep 2025 16:46:23 +0000
-Message-ID: <447533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.hatch-regex-commit: 0.0.3 -> 0.0.4
+Date: Tue, 30 Sep 2025 16:46:24 +0000
+Message-ID: <447533.patch.3af1d1148d0b@nixpkgs.nixlore.dev>
+In-Reply-To: <447533@nixpkgs.nixlore.dev>
+References: <447533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447533/commits/3af1d1148d0be9a99ea2f06a10c69c59c091690e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/frankie567/hatch-regex-commit/releases/tag/v0.0.4
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/hatch-regex-commit/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447533
-base-commit: 90b8554d0e4cc8f7218d5e4b66e683ba2dfc1483
+diff --git a/pkgs/development/python-modules/hatch-regex-commit/default.nix b/pkgs/development/python-modules/hatch-regex-commit/default.nix
+index 451455b6d4c2..807aee21df30 100644
+--- a/pkgs/development/python-modules/hatch-regex-commit/default.nix
++++ b/pkgs/development/python-modules/hatch-regex-commit/default.nix
+@@ -3,34 +3,32 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatchling,
+-  pythonOlder,
++  pytest-cov-stub,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hatch-regex-commit";
+-  version = "0.0.3";
++  version = "0.0.4";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "frankie567";
+     repo = "hatch-regex-commit";
+     tag = "v${version}";
+-    hash = "sha256-E0DIBBaDmTCsZQ41NcjcbzgJ16BwhdexlrGWBdf77oA=";
++    hash = "sha256-xdt3qszigdCudt2+EpUZPkJzL+XQ6TnVEAMm0sV3zwY=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail 'dynamic = ["version"]' 'version = "${version}"' \
+-      --replace-fail ', "hatch-regex-commit"' "" \
+-      --replace-fail " --cov-report=term-missing --cov-config=pyproject.toml --cov=hatch_regex_commit --cov=tests" ""
++      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
+   '';
+ 
+   build-system = [ hatchling ];
+ 
+   dependencies = [ hatchling ];
+ 
++  nativeCheckInputs = [ pytest-cov-stub ];
++
+   # Module has no tests
+   doCheck = false;
+ 
+@@ -39,6 +37,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Hatch plugin to create a commit and tag when bumping version";
+     homepage = "https://github.com/frankie567/hatch-regex-commit";
++    changelog = "https://github.com/frankie567/hatch-regex-commit/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
