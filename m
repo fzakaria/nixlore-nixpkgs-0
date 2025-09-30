@@ -1,29 +1,57 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
-Date: Tue, 30 Sep 2025 09:17:45 +0000
-Message-ID: <447265.rc2390499107@nixpkgs.nixlore.dev>
-In-Reply-To: <447265.rc2390406185@nixpkgs.nixlore.dev>
-References: <447265@nixpkgs.nixlore.dev> <447265.rc2390406185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pwntools: disable update checking
+Date: Tue, 30 Sep 2025 09:18:15 +0000
+Message-ID: <447428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#discussion_r2390499107
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447428
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-> @@ -1,63 +1,103 @@
-> [...]
->        markus1189
-> +      mirkolenz
->        omarjatoi
->        xiaoxiangmoe
->      ];
-> +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
->      mainProgram = "claude";
-> +    platforms = lib.attrNames platforms;
+Disable update checking and printing of messages like:
 
-Good idea, but I'm not sure if it's worth it to maintain two separate derivations that effectively do the same thing. One reason to propose this new package was to reduce the overall complexity, function-wise they should be the same. If now we need to update two packages for each update, I think it may even be better to drop my proposal altogether and stick to the node-based build.
+`Update with: $ pip install -U pwntools==4.14.1`
 
-The only platform not supported by the native installation seems to be i686, but I'm not sure if there is a significant number of users still on a 32bit system that want to use claude-code. What do you think?
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447428
+base-commit: a3af30abf97d9316211905353a219fb462c54434
