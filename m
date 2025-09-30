@@ -1,17 +1,27 @@
-From: "traversaro" <traversaro@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
-Date: Tue, 30 Sep 2025 08:20:53 +0000
-Message-ID: <447375.c3350612708@nixpkgs.nixlore.dev>
-In-Reply-To: <447375@nixpkgs.nixlore.dev>
-References: <447375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
+Date: Tue, 30 Sep 2025 08:21:27 +0000
+Message-ID: <447265.rc2390301591@nixpkgs.nixlore.dev>
+In-Reply-To: <447265.rc2390292225@nixpkgs.nixlore.dev>
+References: <447265@nixpkgs.nixlore.dev> <447265.rc2390292225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#issuecomment-3350612708
-X-GitHub-Login: traversaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#discussion_r2390301591
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Still, cc @traversaro , we can customize freecad with makeCustomizable to add py-slvs to freecad's environment.
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -1,63 +1,103 @@
+> [...]
+>    ];
+>    versionCheckKeepEnvironment = [ "HOME" ];
+>    versionCheckProgramArg = "--version";
+> +  doInstallCheck = true;
+>  
+> -  passthru.updateScript = ./update.sh;
+> +  passthru.updateScript = writeShellScript "update-claude-code" ''
+> +    #!/usr/bin/env nix-shell
 
-I am not sure why I was mentioned here?
+A more simple way is just extract it to ./update.sh, more simple and more reliable.
