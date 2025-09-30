@@ -1,21 +1,15 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "tsheinen" <tsheinen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: compile with systemd support flag
-Date: Mon, 29 Sep 2025 17:03:55 +0000
-Message-ID: <440226.c3348083627@nixpkgs.nixlore.dev>
-In-Reply-To: <440226@nixpkgs.nixlore.dev>
-References: <440226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irtt: init at 0.9.1
+Date: Tue, 30 Sep 2025 12:04:23 +0000
+Message-ID: <440150.c3351699702@nixpkgs.nixlore.dev>
+In-Reply-To: <440150@nixpkgs.nixlore.dev>
+References: <440150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440226#issuecomment-3348083627
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440150#issuecomment-3351699702
+X-GitHub-Login: tsheinen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That is, if the patch included here is taken verbatim from upstream, if changes had to be made for it to apply then vendoring it is of course reasonable.
-
-Yeah, unfortunately I did have to make a small tweak to get it to apply cleanly.
-
-> given that my cluster setup takes pains to side-step some of the systemd logic (for reasons)
-
-Ah yes, I feel like I can guess what some of those reasons might be 😁. I'm hoping to help smooth some of those other ceph tooling systemd expectations in the future. Thanks!
+I guess I should mark in the metadata that this is linux only not all unix? I'm not especially familiar mac dev but that looks like just an incompatibility not something I can fix in the build script?
