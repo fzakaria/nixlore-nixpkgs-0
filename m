@@ -1,17 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"switch-to-configuration-ng:_wait_for_Na?= =?utf-8?q?meOwnerChanged_after_s=E2=80=A6?=
-Date: Tue, 30 Sep 2025 15:58:25 +0000
-Message-ID: <447487.r3285724608@nixpkgs.nixlore.dev>
-In-Reply-To: <447487@nixpkgs.nixlore.dev>
-References: <447487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: remove optional builtins prefixes from prelude functions
+Date: Tue, 30 Sep 2025 15:58:48 +0000
+Message-ID: <447401.merged.1759247928@nixpkgs.nixlore.dev>
+In-Reply-To: <447401@nixpkgs.nixlore.dev>
+References: <447401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447487#pullrequestreview-3285724608
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447401
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
+Merged into master as b50da098117870e48cba6c110d290cb2a2dadf93.
