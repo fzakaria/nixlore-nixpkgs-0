@@ -1,27 +1,51 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
-Date: Tue, 30 Sep 2025 08:38:15 +0000
-Message-ID: <447265.rc2390353611@nixpkgs.nixlore.dev>
-In-Reply-To: <447265.rc2390335736@nixpkgs.nixlore.dev>
-References: <447265@nixpkgs.nixlore.dev> <447265.rc2390335736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: 0.16.1 -> 0.18.0
+Date: Tue, 30 Sep 2025 08:46:51 +0000
+Message-ID: <447415.c3350742545@nixpkgs.nixlore.dev>
+In-Reply-To: <447415@nixpkgs.nixlore.dev>
+References: <447415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#discussion_r2390353611
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447415#issuecomment-3350742545
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-> @@ -1,63 +1,103 @@
-> [...]
-> +        version: .version,
-> +        hashes: .platforms | with_entries(
-> +          select(.key | test("^(darwin|linux)-(x64|arm64)$"))
-> +          | .value = "sha256:\(.value.checksum)"
-> +        )
-> +      }'
-> +    )"
-> +    echo "$output" > "${toString manifestFile}"
+## `nixpkgs-review` result
 
-in my tests it did not make a difference, but we could also inline `./manifest.json` instead of using `manifestFile` if desired 😄
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447415`
+Commit: [`67941eb7ec7c68146054ea51e6b006e4590884d7`](https://github.com/NixOS/nixpkgs/commit/67941eb7ec7c68146054ea51e6b006e4590884d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67941eb7ec7c68146054ea51e6b006e4590884d7..pull/447415/head))
+Merge: [`677b2758870959a0eba09062d3bdef553cfc9027`](https://github.com/NixOS/nixpkgs/commit/677b2758870959a0eba09062d3bdef553cfc9027)
+
+Logs: https://github.com/vinnymeller/nixpkgs-review-gha/actions/runs/18123884248
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-spice
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-spice
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- git-spice
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- git-spice
