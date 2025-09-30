@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memray: 1.18.0 -> 1.19.0
-Date: Tue, 30 Sep 2025 23:26:56 +0000
-Message-ID: <447521.merged.1759274816@nixpkgs.nixlore.dev>
-In-Reply-To: <447521@nixpkgs.nixlore.dev>
-References: <447521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] pocket-casts: pocket-casts: 0.10.3 -> 0.10.4, use electron_36
+Date: Tue, 30 Sep 2025 23:37:12 +0000
+Message-ID: <447537.r3287030409@nixpkgs.nixlore.dev>
+In-Reply-To: <447537@nixpkgs.nixlore.dev>
+References: <447537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447521
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447537#pullrequestreview-3287030409
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86c666446f3dd62f33b46e5b1a0ba5ad73a46f75.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
