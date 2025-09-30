@@ -1,62 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "deephack1982" <deephack1982@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman-desktop: 1.18.1 -> 1.19.1
-Date: Tue, 30 Sep 2025 12:53:34 +0000
-Message-ID: <447472.patch.96eec2cd4577@nixpkgs.nixlore.dev>
-In-Reply-To: <447472@nixpkgs.nixlore.dev>
-References: <447472@nixpkgs.nixlore.dev>
+Subject: intune-portal: Unable to initialize GTK+
+Date: Tue, 30 Sep 2025 12:56:25 +0000
+Message-ID: <447473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447472/commits/96eec2cd4577ea0f1a5abdc31b674232546e1c49
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447473
+X-GitHub-Login: deephack1982
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e0fbca30ee61f679ac75aaa8a9caa09e1d56b5f)
----
- pkgs/by-name/po/podman-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index 7f6b9f8bf4aa..92a673f11ed8 100644
---- a/pkgs/by-name/po/podman-desktop/package.nix
-+++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   makeWrapper,
-   copyDesktopItems,
--  electron_35,
-+  electron_36,
-   nodejs,
-   pnpm_10,
-   makeDesktopItem,
-@@ -18,11 +18,11 @@
- }:
- 
- let
--  electron = electron_35;
-+  electron = electron_36;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "podman-desktop";
--  version = "1.18.1";
-+  version = "1.19.1";
- 
-   passthru.updateScript = _experimental-update-script-combinators.sequence [
-     (nix-update-script { })
-@@ -55,13 +55,13 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "containers";
-     repo = "podman-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GYdetO/WiEQAvVSvu81tKqkOH7YUgkB7RVW0Crd/2ww=";
-+    hash = "sha256-HTfrbMwXw+GGseVzJR2eagBJ7AmuPeFMuy/lO7EADmY=";
-   };
- 
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-IjCO2mLDHhb1fB92plBAFcH1RpmOtiUGlFHEEAAHOJ8=";
-+    hash = "sha256-6xXTzqEeWpDKhZN6z4dSHrU7qWK9AAlD2DXnr7ac0So=";
-   };
- 
-   patches = [
+- Stable (25.05)
+
+### Describe the bug
+
+If I install intune-portal in my config or start a nix shell with it referenced trying to start the application produces the following error message.
+
+thread 'main' panicked at intune-portal/src/main.rs:21:17:
+Unable to initialize GTK+, make sure GTK3 is installed: BoolError { message: "Failed to initialize GTK", filename: "/home/vscode/.cargo/registry/src/pkgs.dev.azure.com-e85e406ce28526e8/gtk-0.18.1/src/rt.rs", function: "gtk::rt::init", line: 141 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Aborted (core dumped)
+
+### Steps to reproduce
+
+1. nix shell nixpkgs#intune-portal
+2. intune-portal
+
+### Expected behaviour
+
+The application should start
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.8, NixOS, 25.05 (Warbler), 25.05.20250923.d1d8831`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos-25.05, nixos-hardware"`
+ - nixpkgs: `/nix/store/8f82n9hqi52fk1i2fvznh4qd85a4g595-source`
+
+### Notify maintainers
+
+
+@rhysmdnz 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/447473
