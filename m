@@ -1,52 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyvisa-py: modernize
-Date: Tue, 30 Sep 2025 16:57:40 +0000
-Message-ID: <447535.patch.b8fbc226729f@nixpkgs.nixlore.dev>
-In-Reply-To: <447535@nixpkgs.nixlore.dev>
-References: <447535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.hatch-regex-commit: 0.0.3 -> 0.0.4
+Date: Tue, 30 Sep 2025 16:59:29 +0000
+Message-ID: <447533.rc2392269082@nixpkgs.nixlore.dev>
+In-Reply-To: <447533.patch.3af1d1148d0b@nixpkgs.nixlore.dev>
+References: <447533@nixpkgs.nixlore.dev> <447533.patch.3af1d1148d0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447535/commits/b8fbc226729f821c9168ce319c8168bfb750f977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447533#discussion_r2392269082
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvisa-py/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/python-modules/hatch-regex-commit/default.nix b/pkgs/development/python-modules/hatch-regex-commit/default.nix
+> @@ -3,27 +3,23 @@
+> [...]
+> +    hash = "sha256-xdt3qszigdCudt2+EpUZPkJzL+XQ6TnVEAMm0sV3zwY=";
+>    };
+>  
+>    postPatch = ''
+>      substituteInPlace pyproject.toml \
+>        --replace-fail 'dynamic = ["version"]' 'version = "${version}"' \
+> -      --replace-fail ', "hatch-regex-commit"' "" \
+>        --replace-fail " --cov-report=term-missing --cov-config=pyproject.toml --cov=hatch_regex_commit --cov=tests" ""
 
-diff --git a/pkgs/development/python-modules/pyvisa-py/default.nix b/pkgs/development/python-modules/pyvisa-py/default.nix
-index fe994e8fdaea..12ab592aaaed 100644
---- a/pkgs/development/python-modules/pyvisa-py/default.nix
-+++ b/pkgs/development/python-modules/pyvisa-py/default.nix
-@@ -26,12 +26,12 @@ buildPythonPackage rec {
-     hash = "sha256-fXLT3W48HQ744LkwZn784KKmUE8gxDCR+lkcL9xX45g=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     pyvisa
-     typing-extensions
-   ];
-@@ -47,11 +47,11 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Module that implements the Virtual Instrument Software Architecture";
-     homepage = "https://github.com/pyvisa/pyvisa-py";
-     changelog = "https://github.com/pyvisa/pyvisa-py/blob/${src.tag}/CHANGES";
--    license = licenses.mit;
--    maintainers = with maintainers; [ mvnetbiz ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mvnetbiz ];
-   };
- }
+It would be nice to use pytest-cov-stub instead.
