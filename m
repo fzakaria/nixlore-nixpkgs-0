@@ -1,17 +1,17 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacsPackages.cask: 0.9.0 -> 0.9.1
-Date: Tue, 30 Sep 2025 02:30:33 +0000
-Message-ID: <445674.c3349711811@nixpkgs.nixlore.dev>
-In-Reply-To: <445674@nixpkgs.nixlore.dev>
-References: <445674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-iam: revert broken update and disable bulk updates
+Date: Tue, 30 Sep 2025 02:32:56 +0000
+Message-ID: <445858.c3349715770@nixpkgs.nixlore.dev>
+In-Reply-To: <445858@nixpkgs.nixlore.dev>
+References: <445858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445674#issuecomment-3349711811
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445858#issuecomment-3349715770
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nice work!
+> Should this to go to staging?
 
-Thank you for the review and help.
+I thought the lower bound for staging is 5000+.
