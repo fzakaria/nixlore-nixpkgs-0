@@ -1,40 +1,34 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/61] doc/stdenv/platform-notes: update Xcode version to SDK version table
-Date: Tue, 30 Sep 2025 01:44:49 +0000
-Message-ID: <447364.patch.56ac9bffa3b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/61] doc/release-notes-25.11: add note about Darwin platform updates
+Date: Tue, 30 Sep 2025 01:44:50 +0000
+Message-ID: <447364.patch.c422ce6874c3@nixpkgs.nixlore.dev>
 In-Reply-To: <447364@nixpkgs.nixlore.dev>
 References: <447364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/56ac9bffa3b56b30fe01cd177bf04372dbf907c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/c422ce6874c303100d6b80f862a31329a12d0dc9
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv/platform-notes.chapter.md | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ doc/release-notes/rl-2511.section.md | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-index a6174b3e2008..99d7cf33fa48 100644
---- a/doc/stdenv/platform-notes.chapter.md
-+++ b/doc/stdenv/platform-notes.chapter.md
-@@ -117,13 +117,10 @@ The following is a list of Xcode versions, the SDK version in Nixpkgs, and the a
- Check your package’s documentation (platform support or installation instructions) to find which Xcode or SDK version to use.
- Generally, only the last SDK release for a major version is packaged.
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 1d32eabf6ea8..21ffab0b5009 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -16,6 +16,11 @@
+   If a newer C++ library feature is not available on the default deployment target, you will need to increase the deployment target.
+   See the Darwin platform documentation for more details.
  
--| Xcode version      | SDK version        | Nixpkgs attribute            |
--|--------------------|--------------------|------------------------------|
--| 12.0–12.5.1        | 11.3               | `apple-sdk_11` / `apple-sdk` |
--| 13.0–13.4.1        | 12.3               | `apple-sdk_12`               |
--| 14.0–14.3.1        | 13.3               | `apple-sdk_13`               |
--| 15.0–15.4          | 14.4               | `apple-sdk_14`               |
--| 16.0               | 15.0               | `apple-sdk_15`               |
-+| Xcode version      | SDK version        | Nixpkgs attribute             |
-+|--------------------|--------------------|-------------------------------|
-+| 15.0–15.4          | 14.4               | `apple-sdk_14` / `apple-sdk`  |
-+| 16.0               | 15.0               | `apple-sdk_15`                |
++- **This release of Nixpkgs requires macOS Sonoma 14.0 or newer, as announced in the 25.05 release notes.**
++  The default SDK is now 14.4, but the minimum version is 14.0.
++  cc-wrapper will enforce that availability annotations are used or an appropriate deployment target is set.
++  See the Darwin platform notes for details.
++
+ - LLVM has been updated from 19 to 21.
  
- 
- #### Darwin Default SDK versions {#sec-darwin-troubleshooting-darwin-defaults}
+ ## Backward Incompatibilities {#sec-nixpkgs-release-25.11-incompatibilities}
