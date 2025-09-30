@@ -1,17 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.kicost: init at 1.1.20
-Date: Tue, 30 Sep 2025 19:28:59 +0000
-Message-ID: <447551.rc2392624458@nixpkgs.nixlore.dev>
-In-Reply-To: <447551.patch.f134aa7f9844@nixpkgs.nixlore.dev>
-References: <447551@nixpkgs.nixlore.dev> <447551.patch.f134aa7f9844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: Add option `wrapper`
+Date: Tue, 30 Sep 2025 19:29:45 +0000
+Message-ID: <447400.rc2392626175@nixpkgs.nixlore.dev>
+In-Reply-To: <447400.patch.ecb103a306a2@nixpkgs.nixlore.dev>
+References: <447400@nixpkgs.nixlore.dev> <447400.patch.ecb103a306a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447551#discussion_r2392624458
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447400#discussion_r2392626175
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kicost-digikey-api-v3/default.nix b/pkgs/development/python-modules/kicost-digikey-api-v3/default.nix
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -488,6 +489,15 @@ in
+> [...]
+>  
+> +            wrapper = lib.mkOption {
+> +              type = lib.types.nullOr lib.types.str;
+> +              description = ''
+> +                Name of the wrapper that is installed into {env}`PATH`.
+> +                Set to `null` or `""` to disable it altogether.
+> +              '';
+> +              default = "borg-job-${name}";
 
-Please set either `gpl3Only` or `gpl3Plus`
+This needs a defaultText:
+```suggestion
+              default = "borg-job-${name}";
+              defaultText = "borg-job-<name>";
+```
