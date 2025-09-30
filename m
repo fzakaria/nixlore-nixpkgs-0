@@ -1,27 +1,15 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
-Date: Tue, 30 Sep 2025 18:22:21 +0000
-Message-ID: <447265.rc2392467061@nixpkgs.nixlore.dev>
-In-Reply-To: <447265.rc2391969106@nixpkgs.nixlore.dev>
-References: <447265@nixpkgs.nixlore.dev> <447265.rc2391969106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.meilisearch: restrict write paths and add hardening option RemoveIPC
+Date: Tue, 30 Sep 2025 18:22:39 +0000
+Message-ID: <447087.merged.1759256559@nixpkgs.nixlore.dev>
+In-Reply-To: <447087@nixpkgs.nixlore.dev>
+References: <447087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#discussion_r2392467061
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447087
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code-bin/package.nix b/pkgs/by-name/cl/claude-code-bin/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +    versionCheckHook
-> +    writableTmpDirAsHomeHook
-> +  ];
-> +  versionCheckKeepEnvironment = [ "HOME" ];
-> +  versionCheckProgramArg = "--version";
-> +  doInstallCheck = true;
-> +
-> +  passthru.updateScript = writeScript "update-claude-code" ''
-
-Thanks for your suggestions, I'll go through them tomorrow.
+Merged into master as a118cba259f212a0dbbd07252feedba2ca7562e5.
