@@ -1,26 +1,31 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "Jaakkonen" <Jaakkonen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] ente-desktop: 1.7.11 -> 1.7.14
-Date: Tue, 30 Sep 2025 06:52:43 +0000
-Message-ID: <447316.c3350238823@nixpkgs.nixlore.dev>
-In-Reply-To: <447316@nixpkgs.nixlore.dev>
-References: <447316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
+Date: Tue, 30 Sep 2025 06:52:47 +0000
+Message-ID: <447265.c3350239025@nixpkgs.nixlore.dev>
+In-Reply-To: <447265@nixpkgs.nixlore.dev>
+References: <447265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447316#issuecomment-3350238823
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#issuecomment-3350239025
+X-GitHub-Login: Jaakkonen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuyuyureka I was very confused by your comment. 
+I tried running this and it shows warnings that the installation method is native but the `.local/bin/claude` binary doues not exist. Just FYI that all users are gonna get this and possibly question it.
 
-Yeah im aware there is a difference, like probably most people would be, but im not familiar with the history of the package or the package itself, like i mentioned above. So i dont know if it was already broken for a long time, or if this backport broke it. 
+```
 
-Seems like you know more about that than i do: https://github.com/NixOS/nixpkgs/pull/427695#issuecomment-3141174213
+ ▐▛███▜▌   Claude Code v2.0.0
+▝▜█████▛▘  Sonnet 4.5 · Claude Max
+  ▘▘ ▝▝    /home/user/dir
 
-So assuming this is known and accepted as is, i dont really understand what the comment you send is supposed to tell me or others, seems pretty irrelevant to the comment i wrote and this discussion, unless im misunderstanding something.
+ ● installMethod is native, but directory /home/user/.local/bin does not exist
 
-Sorry in advance if im just misunderstanding, i dont mean to start anything, but without more context for the intention behind it, the only way i can read that comment in my head and actually make the words mean something, is as a snarky response to me trying to offer a bit of help. Could just be that text is text and im misunderstanding, or that im too tired to come up with another way to interpret it, or literally anything else.
+ ● installMethod is native, but claude command not found at /home/user/.local/bin/claude
 
-Sidenote: Shouldnt the build be fixed or if not possible the support for darwin be removed? Not sure what the policy on that kind of stuff is. I know marking something as broken is a thing, but im unsure if thats usable for a platform or just the entire package as a whole. 
-Either way, not my place to decide and not my place to consider either honestly. I just saw this backport, saw it had no build log for all available platforms, so i wanted to help by providing one.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> Try "edit main.py to..."
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ? for shortcuts
+```
