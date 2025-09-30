@@ -1,55 +1,32 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "Blake North" <blakelysnorth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: improve detection of non-bash shells
-Date: Tue, 30 Sep 2025 22:27:28 +0000
-Message-ID: <447600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: improve detection of non-bash shells
+Date: Tue, 30 Sep 2025 22:27:29 +0000
+Message-ID: <447600.patch.053d98565bd4@nixpkgs.nixlore.dev>
+In-Reply-To: <447600@nixpkgs.nixlore.dev>
+References: <447600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447600/commits/053d98565bd4f65c9d420f95f13b24963c1a9f90
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This improves the stdenv's setup script to detect when it's being run in a shell other than bash. Notably, this fix detects zsh, preventing users from running into unclear error messages, like in #415487.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Resolves NixOS#415487
 ---
+ pkgs/stdenv/generic/setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447600
-base-commit: 34bae270e3c61a78f772f91ec9250e86890de8be
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index f051ae6c7d44..523237558a62 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -4,7 +4,7 @@ __nixpkgs_setup_set_original=$-
+ set -eu
+ set -o pipefail
+ 
+-if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 5 ]]; then
++if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 5 ]] && ! command -v shopt &> /dev/null; then
+     echo "Detected Bash version that isn't supported by Nixpkgs (${BASH_VERSION})"
+     echo "Please install Bash 5 or greater to continue."
+     exit 1
