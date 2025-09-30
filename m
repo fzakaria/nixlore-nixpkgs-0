@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcs: 5.39.0 -> 5.41.1
-Date: Tue, 30 Sep 2025 02:49:54 +0000
-Message-ID: <447371.patch.f994ecf6482d@nixpkgs.nixlore.dev>
-In-Reply-To: <447371@nixpkgs.nixlore.dev>
-References: <447371@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.ndonfris.fish-lsp_0.1.14_?= =?utf-8?q?=E2=86=92_0.1.15?=
+Date: Tue, 30 Sep 2025 02:59:10 +0000
+Message-ID: <447353.c3349757202@nixpkgs.nixlore.dev>
+In-Reply-To: <447353@nixpkgs.nixlore.dev>
+References: <447353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447371/commits/f994ecf6482d4acfb08098f5945b417606db0b80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447353#issuecomment-3349757202
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
-index b08444957347..3a8641224673 100644
---- a/pkgs/by-name/gc/gcs/package.nix
-+++ b/pkgs/by-name/gc/gcs/package.nix
-@@ -19,13 +19,13 @@
- 
- buildGoModule rec {
-   pname = "gcs";
--  version = "5.39.0";
-+  version = "5.41.1";
- 
-   src = fetchFromGitHub {
-     owner = "richardwilkes";
-     repo = "gcs";
-     tag = "v${version}";
--    hash = "sha256-R0IFIGDSpKxNmcDUMVdtKV+M3I8tglBhyHj5XXe2rjg=";
-+    hash = "sha256-PPlz3DRwkKN0nZSFKJvl/axow6LxqyA3JPzZmfEkIsM=";
-   };
- 
-   modPostBuild = ''
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     sed -i 's|-lmupdf[^ ]* |-lmupdf |g' vendor/github.com/richardwilkes/pdf/pdf.go
-   '';
- 
--  vendorHash = "sha256-llbBYO1dNPm+k8WEfao6qyDtQZbcmueNwFBuIpaMvFQ=";
-+  vendorHash = "sha256-LfRzNmjJe6hBhWuN5fUfFpB3nKmURZhM/wpdrcYr9jU=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447353`
+Commit: [`cac8cead5fe02d1a1b69fa564d8d2e2bbfe990c7`](https://github.com/NixOS/nixpkgs/commit/cac8cead5fe02d1a1b69fa564d8d2e2bbfe990c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cac8cead5fe02d1a1b69fa564d8d2e2bbfe990c7..pull/447353/head))
+Merge: [`8f0bc3ae1decb504ea8972b15dba38a8482d7078`](https://github.com/NixOS/nixpkgs/commit/8f0bc3ae1decb504ea8972b15dba38a8482d7078)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/18116866187
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.ndonfris.fish-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.ndonfris.fish-lsp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.ndonfris.fish-lsp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.ndonfris.fish-lsp
