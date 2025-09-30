@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "lesbiannix" <lesbiannix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: always include libc++ in the search path
-Date: Tue, 30 Sep 2025 06:57:11 +0000
-Message-ID: <445095.r3282881379@nixpkgs.nixlore.dev>
-In-Reply-To: <445095@nixpkgs.nixlore.dev>
-References: <445095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: generate resolv.conf when resolved is disabled
+Date: Tue, 30 Sep 2025 08:29:10 +0000
+Message-ID: <445510.c3350658082@nixpkgs.nixlore.dev>
+In-Reply-To: <445510@nixpkgs.nixlore.dev>
+References: <445510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445095#pullrequestreview-3282881379
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445510#issuecomment-3350658082
+X-GitHub-Login: lesbiannix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> pr title should be updated too :3
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+updated :3
