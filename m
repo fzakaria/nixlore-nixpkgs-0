@@ -1,15 +1,15 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtnbdbackup: 2.35 -> 2.37
-Date: Tue, 30 Sep 2025 13:15:16 +0000
-Message-ID: <447414.c3352095813@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 13:15:26 +0000
+Message-ID: <447414.c3352096665@nixpkgs.nixlore.dev>
 In-Reply-To: <447414@nixpkgs.nixlore.dev>
 References: <447414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447414#issuecomment-3352095813
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447414#issuecomment-3352096665
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merge completed (#306934)
