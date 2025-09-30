@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] stats: 2.11.54 -> 2.11.55
-Date: Tue, 30 Sep 2025 23:00:56 +0000
-Message-ID: <447605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stats: 2.11.54 -> 2.11.55
+Date: Tue, 30 Sep 2025 23:00:57 +0000
+Message-ID: <447605.patch.8a86ee57d1a7@nixpkgs.nixlore.dev>
+In-Reply-To: <447605@nixpkgs.nixlore.dev>
+References: <447605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447605/commits/8a86ee57d1a775f431648b022963204928994233
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #447506.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 492417d477c344fef841e6fddf0ba4f1e227c35a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/447605
-base-commit: fc266698f17a5dcafc6d58fc6c25d74e1f4754df
+ pkgs/by-name/st/stats/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+index 3d5f7e311e18..b396f1f9ee75 100644
+--- a/pkgs/by-name/st/stats/package.nix
++++ b/pkgs/by-name/st/stats/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "stats";
+-  version = "2.11.54";
++  version = "2.11.55";
+ 
+   src = fetchurl {
+     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
+-    hash = "sha256-Oo/4/xXwweFh01e19NN5HgfUBHkr/AxyoxMyfN6D93g=";
++    hash = "sha256-akjQxThXcfEfY2EvSPMmLO8ZAHeG4iS83iu7LNBHguE=";
+   };
+ 
+   sourceRoot = ".";
