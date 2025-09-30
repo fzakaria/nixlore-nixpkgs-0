@@ -1,34 +1,32 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] git: fix cygwin build
-Date: Tue, 30 Sep 2025 16:24:51 +0000
-Message-ID: <447520.patch.1060da313efc@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] gcc: enable threads on cygwin
+Date: Tue, 30 Sep 2025 16:24:52 +0000
+Message-ID: <447520.patch.d9f6ad8febfb@nixpkgs.nixlore.dev>
 In-Reply-To: <447520@nixpkgs.nixlore.dev>
 References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/1060da313efcc5ab8f9f2e078f677b9fed4e5434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/d9f6ad8febfbdcbb79332cdf4faba3a8c3b8077c
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/git/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/compilers/gcc/common/configure-flags.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-index a1bc5aca526c..0462747005a3 100644
---- a/pkgs/by-name/gi/git/package.nix
-+++ b/pkgs/by-name/gi/git/package.nix
-@@ -559,6 +559,11 @@ stdenv.mkDerivation (finalAttrs: {
-     # Fails largely due to assumptions about BOM
-     # Tested to fail: 2.18.0
-     disable_test t0028-working-tree-encoding
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isCygwin ''
-+    disable_test t0006-date
-+    disable_test t0610-reftable-basics
-+    disable_test t6137-pathspec-wildcards-literal
-   '';
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index 15e5b8133cdd..b112db0beea3 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -298,6 +298,9 @@ let
+       # Workaround build failures like:
+       #   cc1: error: fp software completion requires '-mtrap-precision=i' [-Werror]
+       "--disable-werror"
++    ]
++    ++ lib.optionals targetPlatform.isCygwin [
++      "--enable-threads"
+     ];
  
-   stripDebugList = [
+ in
