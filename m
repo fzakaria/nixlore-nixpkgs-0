@@ -1,56 +1,50 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] flex: fix cygwin build
+Subject: [PATCH 1/1] memray: 1.18.0 -> 1.19.0
 Date: Tue, 30 Sep 2025 16:24:15 +0000
-Message-ID: <447520.patch.e846b2b78ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <447520@nixpkgs.nixlore.dev>
-References: <447520@nixpkgs.nixlore.dev>
+Message-ID: <447521.patch.407d5affde51@nixpkgs.nixlore.dev>
+In-Reply-To: <447521@nixpkgs.nixlore.dev>
+References: <447521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/e846b2b78ba99324f7264bb682f55c6a35855717
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447521/commits/407d5affde518a0aa682d209992a359c054d09be
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/bloomberg/memray/releases/tag/v1.19.0
 ---
- pkgs/development/tools/parsing/flex/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/memray/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
-index fb1b9a601ac3..6f1c69680ce7 100644
---- a/pkgs/development/tools/parsing/flex/default.nix
-+++ b/pkgs/development/tools/parsing/flex/default.nix
-@@ -7,6 +7,7 @@
-   m4,
-   autoreconfHook,
-   help2man,
-+  gettext,
- }:
+diff --git a/pkgs/by-name/me/memray/package.nix b/pkgs/by-name/me/memray/package.nix
+index bae7b8412c1c..28bcc83c412d 100644
+--- a/pkgs/by-name/me/memray/package.nix
++++ b/pkgs/by-name/me/memray/package.nix
+@@ -10,24 +10,16 @@
  
- # Avoid 'fetchpatch' to allow 'flex' to be used as a possible 'gcc'
-@@ -51,7 +52,11 @@ stdenv.mkDerivation rec {
-     autoreconfHook
-     help2man
-   ];
--  buildInputs = [ bison ];
-+  # TODO: instead of adding gettext, maybe just enable strictDeps?
-+  # gettext on cygwin includes libintl, which is found through
-+  # nativeBuildInputs, but if it's not in buildInputs it's unable to find
-+  # cygintl-8.dll.
-+  buildInputs = [ bison ] ++ lib.optional stdenv.hostPlatform.isCygwin gettext;
-   propagatedBuildInputs = [ m4 ];
+ python3Packages.buildPythonApplication rec {
+   pname = "memray";
+-  version = "1.18.0";
++  version = "1.19.0";
+   pyproject = true;
  
-   preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-@@ -59,7 +64,11 @@ stdenv.mkDerivation rec {
-     export ac_cv_func_realloc_0_nonnull=yes
-   '';
+   src = fetchFromGitHub {
+     owner = "bloomberg";
+     repo = "memray";
+     tag = "v${version}";
+-    hash = "sha256-bShFMuDJlvBA3rQJRwXlsgRk4q+gdFQjOpDzOrp4/8k=";
++    hash = "sha256-yOiN4KES+zCHp/n0pN73Yv6ibEtUGy1pqiH/3WECqkA=";
+   };
  
--  postConfigure = lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isCygwin) ''
-+  configureFlags =
-+    # from flex.cygport
-+    lib.optional stdenv.hostPlatform.isCygwin "--disable-shared";
-+
-+  postConfigure = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-     sed -i Makefile -e 's/-no-undefined//;'
-   '';
- 
+-  # AttributeError: 'Label' object has no attribute 'renderable'.
+-  # In textual==0.6.0, the `renderable` property was renamed to `content`
+-  # https://github.com/Textualize/textual/pull/6041
+-  postPatch = ''
+-    substituteInPlace tests/unit/test_tui_reporter.py \
+-      --replace-fail ".renderable" ".content"
+-  '';
+-
+   build-system = with python3Packages; [
+     distutils
+     setuptools
