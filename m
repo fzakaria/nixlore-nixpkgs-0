@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.8.20 -> 0.8.22
-Date: Tue, 30 Sep 2025 12:32:51 +0000
-Message-ID: <447433.c3351852370@nixpkgs.nixlore.dev>
-In-Reply-To: <447433@nixpkgs.nixlore.dev>
-References: <447433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/netbird/server: make 'stateDir' configurable
+Date: Tue, 30 Sep 2025 12:33:54 +0000
+Message-ID: <447461.c3351859462@nixpkgs.nixlore.dev>
+In-Reply-To: <447461@nixpkgs.nixlore.dev>
+References: <447461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447433#issuecomment-3351852370
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447461#issuecomment-3351859462
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 447433 --package uv --package uv.tests`
-Commit: `b16d25f75b96c0076d6d8de5540d11e11056d388`
+Command: `nixpkgs-review pr 447461`
+Commit: `8a3131da164905820ec90916aa2fdc3b98154cce`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
