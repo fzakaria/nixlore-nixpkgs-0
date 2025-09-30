@@ -1,67 +1,17 @@
-From: "yunfachi" <yunfachi@gmail.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/48] lib/types: refactor either
-Date: Tue, 30 Sep 2025 17:02:46 +0000
-Message-ID: <447536.patch.6e6727acf193@nixpkgs.nixlore.dev>
-In-Reply-To: <447536@nixpkgs.nixlore.dev>
-References: <447536@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tuxedo-drivers-6.16.9-4.12.2
+Date: Tue, 30 Sep 2025 17:02:47 +0000
+Message-ID: <447483.c3353069146@nixpkgs.nixlore.dev>
+In-Reply-To: <447483@nixpkgs.nixlore.dev>
+References: <447483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/6e6727acf193e0462befb30f3fad03754d0ff670
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447483#issuecomment-3353069146
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/types.nix | 29 ++++++++++++++++++-----------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+Yes a backport would fix this, we would have to backport quite a few version bumps to catch up with unstable.
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 0a35a6587c46..166c505d9375 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -1468,9 +1468,8 @@ let
-       );
- 
-       # Either value of type `t1` or `t2`.
--      either =
--        t1: t2:
--        mkOptionType rec {
-+      either = mkOptionType (
-+        self: t1: t2: {
-           name = "either";
-           description =
-             if t1.descriptionClass or null == "nonRestrictiveClause" then
-@@ -1541,16 +1540,24 @@ let
-               mt1 = t1.typeMerge (elemAt f'.payload.elemType 0).functor;
-               mt2 = t2.typeMerge (elemAt f'.payload.elemType 1).functor;
-             in
--            if (name == f'.name) && (mt1 != null) && (mt2 != null) then functor.type mt1 mt2 else null;
--          functor = elemTypeFunctor name {
--            elemType = [
--              t1
--              t2
--            ];
--          };
-+            if (self.name == f'.name) && (mt1 != null) && (mt2 != null) then
-+              self.functor.type mt1 mt2
-+            else
-+              null;
-+          functor =
-+            elemTypeFunctor self.name {
-+              elemType = [
-+                t1
-+                t2
-+              ];
-+            }
-+            // {
-+              type = self.__constructor__;
-+            };
-           nestedTypes.left = t1;
-           nestedTypes.right = t2;
--        };
-+        }
-+      );
- 
-       # Any of the types in the given list
-       oneOf =
+The error that you get when building on unstable is from `pkgs/build-support/kernel/modules-closure.sh`. But funny enough, the path that you get for the kernel modules is different from the one I get locally when building on the unstable branch, I get `/nix/store/dz8jc3dm1iwj9r1s0ksm55kdqys0pafn-linux-6.16.9-modules` which also does contain the `nvme` module
