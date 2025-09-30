@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] solanum: 0-unstable-2025-09-11 -> 0-unstable-2025-09-20
-Date: Tue, 30 Sep 2025 21:31:57 +0000
-Message-ID: <447586.patch.6896a7ef312d@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] radicle-node: 1.4.0 -> 1.5.0
+Date: Tue, 30 Sep 2025 21:31:58 +0000
+Message-ID: <447586.patch.8b399523a79f@nixpkgs.nixlore.dev>
 In-Reply-To: <447586@nixpkgs.nixlore.dev>
 References: <447586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/6896a7ef312d5b227346c7490898260be9eb0c1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/8b399523a79f8710fa070a451ec3aaf90af00422
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/solanum/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/radicle.nix                  | 2 +-
+ pkgs/by-name/ra/radicle-node/package.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/so/solanum/package.nix b/pkgs/by-name/so/solanum/package.nix
-index f171d45dc089..fb624bffbd3e 100644
---- a/pkgs/by-name/so/solanum/package.nix
-+++ b/pkgs/by-name/so/solanum/package.nix
-@@ -18,13 +18,13 @@
+diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
+index 397a3b5a7b8f..0c7c93359dae 100644
+--- a/nixos/tests/radicle.nix
++++ b/nixos/tests/radicle.nix
+@@ -203,7 +203,7 @@ in
+       with subtest("alice can receive the patch"):
+         alice.wait_until_succeeds("test 1 = \"$(rad stats | jq .local.patches)\"")
+         alice.succeed(
+-          f"cd /tmp/repo && rad patch show {bob_repo_patch1_pid} | grep 'opened by bob'",
++          f"cd /tmp/repo && rad patch show {bob_repo_patch1_pid} | grep -E '{bob_repo_patch1_pid[:7]} @ .+ by bob'",
+           f"cd /tmp/repo && rad patch checkout {bob_repo_patch1_pid}"
+         )
+         assert alice.succeed("cat /tmp/repo/testfile") == "hello alice\n"
+diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
+index 83afa3b0755f..ee91336d5ada 100644
+--- a/pkgs/by-name/ra/radicle-node/package.nix
++++ b/pkgs/by-name/ra/radicle-node/package.nix
+@@ -21,13 +21,13 @@
  
- stdenv.mkDerivation {
-   pname = "solanum";
--  version = "0-unstable-2025-09-11";
-+  version = "0-unstable-2025-09-20";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-node";
+-  version = "1.4.0";
++  version = "1.5.0";
  
-   src = fetchFromGitHub {
-     owner = "solanum-ircd";
-     repo = "solanum";
--    rev = "994e753fed3916b159b4bc4945b7de700643b0ad";
--    hash = "sha256-hJOM7ZiJDAgkQ2/tqeHF6Qiw7M+cuBgUAIMiuwX7DYk=";
-+    rev = "380dca67c2f270f1b60634b6ed9a90c80884684d";
-+    hash = "sha256-R+TXRFzTVWxWVRSmPgmFjYplEonDKszsBckPWUS+gOU=";
+   src = fetchFromRadicle {
+     seed = "seed.radicle.xyz";
+     repo = "z3gqcJUoA1n9HaHKufZs5FCSGazv5";
+     tag = "releases/${finalAttrs.version}";
+-    hash = "sha256-e5Zelu3g8m9u5NtyABkIV4wOed9cq58xSaxginoDb2Q=";
++    hash = "sha256-/dWeG2jKCnfg7fwPP+BbRmEvM7rCppGYh2aeftcg3SY=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse HEAD > $out/.git_head
+@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
    };
  
-   patches = [
+-  cargoHash = "sha256-64SDz0wHKcp/tPGDDOlCRFr3Z1q6cWOafhP0howSFhA=";
++  cargoHash = "sha256-4URBtN5lyzFPaLJUf/HPAL2ugRUa6sZhpDeiFR0W7cc=";
+ 
+   env.RADICLE_VERSION = finalAttrs.version;
+ 
