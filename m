@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Andrei Lapshin" <alapshin@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] phpPackages.php-codesniffer: 3.13.2 -> 4.0.0
-Date: Tue, 30 Sep 2025 21:30:33 +0000
-Message-ID: <447586.patch.06d8dff9fb16@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] beanprice: 2.0.0 -> 2.1.0
+Date: Tue, 30 Sep 2025 21:30:34 +0000
+Message-ID: <447586.patch.18d33c67a32e@nixpkgs.nixlore.dev>
 In-Reply-To: <447586@nixpkgs.nixlore.dev>
 References: <447586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/06d8dff9fb16981dc1123943b6c9d66b42e3cd55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/18d33c67a32eb7df53afac061786945b8365e612
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/php-codesniffer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/be/beanprice/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/php-codesniffer/default.nix b/pkgs/development/php-packages/php-codesniffer/default.nix
-index fb77f15451b1..c05c79048294 100644
---- a/pkgs/development/php-packages/php-codesniffer/default.nix
-+++ b/pkgs/development/php-packages/php-codesniffer/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/be/beanprice/package.nix b/pkgs/by-name/be/beanprice/package.nix
+index 58e2fa5a0ec7..e5bd5fba72aa 100644
+--- a/pkgs/by-name/be/beanprice/package.nix
++++ b/pkgs/by-name/be/beanprice/package.nix
+@@ -6,20 +6,22 @@
  
- php.buildComposerProject2 (finalAttrs: {
-   pname = "php-codesniffer";
--  version = "3.13.2";
-+  version = "4.0.0";
+ python3Packages.buildPythonApplication rec {
+   pname = "beanprice";
+-  version = "2.0.0";
++  version = "2.1.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "PHPCSStandards";
-     repo = "PHP_CodeSniffer";
-     tag = finalAttrs.version;
--    hash = "sha256-W+svoVatRY53KM7ZJQmFxyDf+N738TrCljv1erZUFuU=";
-+    hash = "sha256-2fubJMn44pS+++QgK66vm4YTT+0zdgtAJVHKvvWO/QA=";
+     owner = "beancount";
+     repo = "beanprice";
+     tag = "v${version}";
+-    hash = "sha256-+bqYnTzZByJlCPUhThM2B9UjgdWzjF21Yiw3fQAZ6k4=";
++    hash = "sha256-Lhr8CRysZbI6dpPwRSN6DgvnKrxsIzH5YyZXRLU1l3Q=";
    };
  
--  vendorHash = "sha256-y1tC9owXaa/l6M4RH/DEIuqTWgcU7zjrWi//zjwMvuo=";
-+  vendorHash = "sha256-SswaHYkDhuW2HZX7QiBd7K6wTmt42z2/TpB7HP68b7k=";
+   build-system = with python3Packages; [ setuptools ];
+ 
+   dependencies = with python3Packages; [
+     beancount
++    curl-cffi
++    diskcache
+     python-dateutil
+     regex
+     requests
+@@ -31,6 +33,12 @@ python3Packages.buildPythonApplication rec {
+     regex
+   ];
+ 
++  # Disable tests that require internet access
++  disabledTestPaths = [
++    "beanprice/price_test.py"
++    "beanprice/sources/yahoo_test.py"
++  ];
++
+   pythonImportsCheck = [ "beanprice" ];
  
    meta = {
-     changelog = "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/tag/${finalAttrs.version}";
