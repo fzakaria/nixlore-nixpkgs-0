@@ -1,15 +1,32 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] protonmail-desktop: 1.8.0 -> 1.8.1
-Date: Tue, 30 Sep 2025 06:19:43 +0000
-Message-ID: <446192.merged.1759213183@nixpkgs.nixlore.dev>
-In-Reply-To: <446192@nixpkgs.nixlore.dev>
-References: <446192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openjdk25: init at 25+36
+Date: Tue, 30 Sep 2025 07:22:28 +0000
+Message-ID: <446346.c3350367245@nixpkgs.nixlore.dev>
+In-Reply-To: <446346@nixpkgs.nixlore.dev>
+References: <446346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446192
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446346#issuecomment-3350367245
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 1cacfad85f2e2a26a63a1517ef613f2bb18b7ed3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446346`
+Commit: `06fa0a1e64215e5cbbcabe77fc84c78a5bb33abf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- jdk25
+- jdk25.debug
+- jdk25_headless
+- jdk25_headless.debug
+- jre25_minimal
+- openjfx25
