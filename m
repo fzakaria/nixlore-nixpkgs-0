@@ -1,199 +1,130 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] groff: fix cygwin build
-Date: Tue, 30 Sep 2025 16:24:18 +0000
-Message-ID: <447520.patch.9e8923dbd37f@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] popt: fix cygwin build
+Date: Tue, 30 Sep 2025 16:24:19 +0000
+Message-ID: <447520.patch.a61e24c5a8bc@nixpkgs.nixlore.dev>
 In-Reply-To: <447520@nixpkgs.nixlore.dev>
 References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/9e8923dbd37fc9900c99ab1e541c8e449f609a2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/a61e24c5a8bc24b4de3634b2058c2d0b7a316b8c
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/groff/fix-cygwin-build.patch | 159 +++++++++++++++++++
- pkgs/by-name/gr/groff/package.nix            |   3 +-
- 2 files changed, 161 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/gr/groff/fix-cygwin-build.patch
+ pkgs/by-name/po/popt/1.16-cygwin.patch | 11 --------
+ pkgs/by-name/po/popt/1.16-vpath.patch  | 34 ----------------------
+ pkgs/by-name/po/popt/package.nix       | 39 +++++++++++---------------
+ 3 files changed, 17 insertions(+), 67 deletions(-)
+ delete mode 100644 pkgs/by-name/po/popt/1.16-cygwin.patch
+ delete mode 100644 pkgs/by-name/po/popt/1.16-vpath.patch
 
-diff --git a/pkgs/by-name/gr/groff/fix-cygwin-build.patch b/pkgs/by-name/gr/groff/fix-cygwin-build.patch
-new file mode 100644
-index 000000000000..ff63cd98e3c0
---- /dev/null
-+++ b/pkgs/by-name/gr/groff/fix-cygwin-build.patch
-@@ -0,0 +1,159 @@
-+diff --git a/Makefile.am b/Makefile.am
-+index f7ab410..2b26b93 100644
-+--- a/Makefile.am
-++++ b/Makefile.am
-+@@ -564,9 +564,9 @@ endif
-+ 
-+ # Path to binaries and flags used by contribs and doc to generated doc.
-+ # These may be overridden if cross-compiling.
-+-GROFFBIN = $(abs_top_builddir)/groff
-++GROFFBIN = $(abs_top_builddir)/groff$(EXEEXT)
-+ GROFF_BIN_PATH = $(abs_top_builddir)
-+-PDFMOMBIN = $(abs_top_builddir)/pdfmom
-++PDFMOMBIN = $(abs_top_builddir)/pdfmom$(EXEEXT)
-+ # Search for macro files and device/font description directories in
-+ # source _and_ build trees; some of each are generated.
-+ FFLAG=-F$(abs_top_builddir)/font -F$(abs_top_srcdir)/font
-+diff --git a/contrib/hdtbl/hdtbl.am b/contrib/hdtbl/hdtbl.am
-+index 3dd60cf..e0dfa0c 100644
-+--- a/contrib/hdtbl/hdtbl.am
-++++ b/contrib/hdtbl/hdtbl.am
-+@@ -119,8 +119,8 @@ SUFFIXES += .roff .in .ps
-+ 	       -e "s|[@]EGREP[@]|$(EGREP)|" $< >$@
-+ 
-+ 
-+-$(HDTBLPROCESSEDEXAMPLEFILES): $(DOC_GNU_EPS) groff troff eqn pic tbl \
-+-  grops font/devps/stamp contrib/hdtbl/examples/common.roff
-++$(HDTBLPROCESSEDEXAMPLEFILES): $(DOC_GNU_EPS) groff$(EXEEXT) troff$(EXEEXT) eqn$(EXEEXT) pic$(EXEEXT) tbl$(EXEEXT) \
-++  grops$(EXEEXT) font/devps/stamp contrib/hdtbl/examples/common.roff
-+ 
-+ uninstall_groffdirs: uninstall-hdtbl-hook
-+ uninstall-hdtbl-hook:
-+diff --git a/contrib/mom/mom.am b/contrib/mom/mom.am
-+index 3bbbc9a..7813699 100644
-+--- a/contrib/mom/mom.am
-++++ b/contrib/mom/mom.am
-+@@ -145,7 +145,7 @@ SUFFIXES += .mom .pdf
-+ 	&& LC_ALL=C $(MOMPDFMOM) $< >$@
-+ 
-+ $(MOMPROCESSEDEXAMPLEFILES): $(MOMNORMALFILES) \
-+-  groff troff gropdf pdfmom penguin.ps penguin.pdf font/devpdf/stamp
-++  groff$(EXEEXT) troff$(EXEEXT) gropdf$(EXEEXT) pdfmom$(EXEEXT) penguin.ps penguin.pdf font/devpdf/stamp
-+ 
-+ penguin.ps:
-+ 	$(AM_V_at)cp $(mom_srcdir)/examples/penguin.ps $@
-+diff --git a/contrib/pdfmark/pdfmark.am b/contrib/pdfmark/pdfmark.am
-+index 15eec8c..2135450 100644
-+--- a/contrib/pdfmark/pdfmark.am
-++++ b/contrib/pdfmark/pdfmark.am
-+@@ -68,7 +68,7 @@ contrib/pdfmark/pdfmark.pdf: contrib/pdfmark/pdfmark.ms
-+ 	  $(top_srcdir)/contrib/pdfmark/pdfmark.ms >$@
-+ 
-+ # The pdf files use the local script to generate.
-+-$(PDFDOCFILES): pdfroff groff troff gropdf
-++$(PDFDOCFILES): pdfroff$(EXEEXT) groff$(EXEEXT) troff$(EXEEXT) gropdf$(EXEEXT)
-+ $(PDFDOCFILES): $(dist_devpsfont_DATA) $(nodist_devpsfont_DATA) \
-+   $(DOC_GNU_EPS)
-+ 
-+diff --git a/contrib/sboxes/sboxes.am b/contrib/sboxes/sboxes.am
-+index 7786337..b2b93bb 100644
-+--- a/contrib/sboxes/sboxes.am
-++++ b/contrib/sboxes/sboxes.am
-+@@ -54,7 +54,7 @@ $(sboxes_builddir)/msboxes.ms: $(SBOXES_EXAMPLEFILES) $(sboxesnotquine)
-+ 	$(AM_V_GEN)mv $@.tmp $@
-+ 
-+ $(sboxes_builddir)/msboxes.pdf: $(sboxes_builddir)/msboxes.ms \
-+-  $(dist_sboxestmac_DATA) groff troff gropdf font/devpdf/stamp
-++  $(dist_sboxestmac_DATA) groff$(EXEEXT) troff$(EXEEXT) gropdf$(EXEEXT) font/devpdf/stamp
-+ 	$(GROFF_V)$(DOC_GROFF) -M$(sboxes_srcdir) -ms -msboxes -Tpdf \
-+ 	  $(sboxes_builddir)/msboxes.ms > $@
-+ 
-+diff --git a/doc/doc.am b/doc/doc.am
-+index cddc519..a42622a 100644
-+--- a/doc/doc.am
-++++ b/doc/doc.am
-+@@ -81,11 +81,11 @@ PROCESSEDDOCFILES = \
-+   $(PROCESSEDDOCFILES_TXT)
-+ 
-+ # Declare minimal dependencies for documents by output driver.
-+-PROCESSEDFILES_DEPS_HTML = pre-grohtml groff troff post-grohtml \
-++PROCESSEDFILES_DEPS_HTML = pre-grohtml$(EXEEXT) groff$(EXEEXT) troff$(EXEEXT) post-grohtml$(EXEEXT) \
-+   font/devhtml/stamp font/devps/stamp
-+-PROCESSEDFILES_DEPS_PS = groff troff grops font/devps/stamp
-+-PROCESSEDFILES_DEPS_PDF = groff troff gropdf font/devpdf/stamp
-+-PROCESSEDFILES_DEPS_TXT = groff troff grotty font/devutf8/stamp
-++PROCESSEDFILES_DEPS_PS = groff$(EXEEXT) troff$(EXEEXT) grops$(EXEEXT) font/devps/stamp
-++PROCESSEDFILES_DEPS_PDF = groff$(EXEEXT) troff$(EXEEXT) gropdf$(EXEEXT) font/devpdf/stamp
-++PROCESSEDFILES_DEPS_TXT = groff$(EXEEXT) troff$(EXEEXT) grotty$(EXEEXT) font/devutf8/stamp
-+ 
-+ if USE_GROHTML
-+ $(PROCESSEDDOCFILES_HTML): $(PROCESSEDFILES_DEPS_HTML)
-+@@ -254,7 +254,7 @@ man-clean:
-+ # We embed the fonts (-P-e) to (1) honor the current PDF standard, (2)
-+ # ensure consistent rendering of the document, and (3) exercise this
-+ # feature of gropdf.
-+-doc/groff-man-pages.pdf: $(GROFF_MAN_PAGES_ALL) eqn pic tbl \
-++doc/groff-man-pages.pdf: $(GROFF_MAN_PAGES_ALL) eqn$(EXEEXT) pic$(EXEEXT) tbl$(EXEEXT) \
-+   $(TMAC_PACKAGE_MAN) $(TMAC_PACKAGE_MDOC) font/devps/freeeuro.pfa
-+ 	$(GROFF_V)$(DOC_GROFF) -pet -mandoc -dHF=HB -rC1 \
-+ 	  -rCHECKSTYLE=3 -Tpdf -P-e \
-+@@ -262,7 +262,7 @@ doc/groff-man-pages.pdf: $(GROFF_MAN_PAGES_ALL) eqn pic tbl \
-+ 	  $(tmac_srcdir)/sv.tmac $(GROFF_MAN_PAGES2) \
-+ 	  $(tmac_srcdir)/en.tmac $(GROFF_MAN_PAGES3) > $@
-+ 
-+-doc/groff-man-pages.utf8.txt: $(GROFF_MAN_PAGES_ALL) eqn pic tbl \
-++doc/groff-man-pages.utf8.txt: $(GROFF_MAN_PAGES_ALL) eqn$(EXEEXT) pic$(EXEEXT) tbl$(EXEEXT) \
-+   $(TMAC_PACKAGE_MAN) $(TMAC_PACKAGE_MDOC)
-+ 	$(GROFF_V)$(DOC_GROFF) -pet -Tutf8 -mandoc \
-+ 	  -rCHECKSTYLE=3 $(GROFF_MAN_PAGES1) \
-+@@ -270,7 +270,7 @@ doc/groff-man-pages.utf8.txt: $(GROFF_MAN_PAGES_ALL) eqn pic tbl \
-+ 	  $(tmac_srcdir)/en.tmac $(GROFF_MAN_PAGES3) > $@
-+ 
-+ doc/grnexmpl.ps: $(doc_srcdir)/grnexmpl.me $(doc_srcdir)/grnexmpl.g \
-+-  grn eqn
-++  grn$(EXEEXT) eqn$(EXEEXT)
-+ 	$(GROFF_V)$(MKDIR_P) `dirname $@` \
-+ 	&& $(DOC_GROFF) -Tps -ge -me $(doc_srcdir)/grnexmpl.me >$@
-+ 
-+@@ -334,19 +334,19 @@ SUFFIXES += .me.in .me
-+ 
-+ # Use '-K utf8', not '-k', in case 'configure' didn't find uchardet.
-+ # The French translation uses tbl; its English counterpart does not.
-+-doc/meintro_fr.ps: doc/meintro_fr.me preconv
-++doc/meintro_fr.ps: doc/meintro_fr.me preconv$(EXEEXT)
-+ 	$(GROFF_V)$(MKDIR_P) `dirname $@` \
-+ 	&& $(DOC_GROFF) -K utf8 -t -Tps -me -mfr $< >$@
-+ 
-+-doc/ms.ps: $(doc_srcdir)/ms.ms eqn tbl
-++doc/ms.ps: $(doc_srcdir)/ms.ms eqn$(EXEEXT) tbl$(EXEEXT)
-+ 	$(GROFF_V)$(MKDIR_P) `dirname $@` \
-+ 	&& $(DOC_GROFF) -et -Tps -ms $(doc_srcdir)/ms.ms >$@
-+ 
-+-doc/pic.ps: $(doc_srcdir)/pic.ms eqn pic tbl
-++doc/pic.ps: $(doc_srcdir)/pic.ms eqn$(EXEEXT) pic$(EXEEXT) tbl$(EXEEXT)
-+ 	$(GROFF_V)$(MKDIR_P) `dirname $@` \
-+ 	&& $(DOC_GROFF) -pet -Tps -ms $(doc_srcdir)/pic.ms >$@
-+ 
-+-doc/webpage.ps: $(DOC_GNU_EPS) tmac/www.tmac tbl
-++doc/webpage.ps: $(DOC_GNU_EPS) tmac/www.tmac tbl$(EXEEXT)
-+ doc/webpage.ps: $(doc_srcdir)/webpage.ms
-+ 	$(GROFF_V)$(MKDIR_P) `dirname $@` \
-+ 	&& $(DOC_GROFF) -I $(doc_srcdir) -I $(doc_builddir) -t -Tps \
-+@@ -357,7 +357,7 @@ doc/webpage.ps: $(doc_srcdir)/webpage.ms
-+ #	$(GROFF_V)$(MKDIR_P) `dirname $@` \
-+ #	&& $(DOC_GROFF) -Tps -ms $< >$@
-+ 
-+-doc/pic.html: eqn pic tbl
-++doc/pic.html: eqn$(EXEEXT) pic$(EXEEXT) tbl$(EXEEXT)
-+ doc/pic.html: tmac/www.tmac
-+ doc/pic.html: $(doc_srcdir)/pic.ms
-+ 	$(GROFF_V)$(MKDIR_P) $(doc_builddir) \
-+@@ -365,7 +365,7 @@ doc/pic.html: $(doc_srcdir)/pic.ms
-+ 	&& $(DOC_GROFF) -pet -P-Ipic -P-Dimg -P-jpic -Thtml -ms \
-+ 	  $(doc_srcdir)/pic.ms > pic.html
-+ 
-+-doc/webpage.html: tbl
-++doc/webpage.html: tbl$(EXEEXT)
-+ doc/webpage.html: tmac/www.tmac
-+ doc/webpage.html: $(DOC_GNU_EPS)
-+ doc/webpage.html: $(doc_srcdir)/groff.css
-diff --git a/pkgs/by-name/gr/groff/package.nix b/pkgs/by-name/gr/groff/package.nix
-index ec203ed3902f..8e6913dbf8bb 100644
---- a/pkgs/by-name/gr/groff/package.nix
-+++ b/pkgs/by-name/gr/groff/package.nix
-@@ -38,7 +38,8 @@ stdenv.mkDerivation rec {
-     # Backport e49b934 "Fix underspecified `getenv()` prototype." for non-glibc systems with C23
-     # This can be dropped in the next release, when the local getopt implementation in libgroff is removed
-     ./fix-underspecified-getenv-prototype.patch
--  ];
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isCygwin ./fix-cygwin-build.patch;
+diff --git a/pkgs/by-name/po/popt/1.16-cygwin.patch b/pkgs/by-name/po/popt/1.16-cygwin.patch
+deleted file mode 100644
+index 9c084f0b8eaa..000000000000
+--- a/pkgs/by-name/po/popt/1.16-cygwin.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- origsrc/poptconfig.c	2009-05-20 08:18:07.000000000 -0500
+-+++ src/poptconfig.c	2012-03-29 18:13:46.869286100 -0500
+-@@ -42,7 +42,7 @@ extern int glob_pattern_p (const char *_
+- /*@=declundef =exportheader =incondefs =protoparammatch =redecl =type @*/
+- #endif	/* __LCLINT__ */
+- 
+--#if !defined(__GLIBC__)
+-+#if !defined(__GLIBC__) && !defined(__CYGWIN__)
+- /* Return nonzero if PATTERN contains any metacharacters.
+-    Metacharacters can be quoted with backslashes if QUOTE is nonzero.  */
+- static int
+diff --git a/pkgs/by-name/po/popt/1.16-vpath.patch b/pkgs/by-name/po/popt/1.16-vpath.patch
+deleted file mode 100644
+index 4cfa1c8fb4db..000000000000
+--- a/pkgs/by-name/po/popt/1.16-vpath.patch
++++ /dev/null
+@@ -1,34 +0,0 @@
+---- origsrc/Doxyfile.in	2008-04-26 16:57:32.000000000 -0500
+-+++ src/Doxyfile.in	2012-03-29 18:15:56.649709100 -0500
+-@@ -460,14 +460,14 @@ WARN_LOGFILE           =
+- # with spaces.
+- 
+- INPUT                  = \
+--                        ./popt.c \
+--                        ./popt.h \
+--                        ./poptconfig.c \
+--                        ./popthelp.c \
+--                        ./poptint.c \
+--                        ./poptint.h \
+--                        ./poptparse.c \
+--			./system.h
+-+                        @srcdir@/popt.c \
+-+                        @srcdir@/popt.h \
+-+                        @srcdir@/poptconfig.c \
+-+                        @srcdir@/popthelp.c \
+-+                        @srcdir@/poptint.c \
+-+                        @srcdir@/poptint.h \
+-+                        @srcdir@/poptparse.c \
+-+			@srcdir@/system.h
+- 
+- # If the value of the INPUT tag contains directories, you can use the 
+- # FILE_PATTERNS tag to specify one or more wildcard pattern (like *.cpp 
+-@@ -658,7 +658,7 @@ HTML_HEADER            =
+- # each generated HTML page. If it is left blank doxygen will generate a 
+- # standard footer.
+- 
+--HTML_FOOTER            = footer_no_timestamp.html
+-+HTML_FOOTER            = @srcdir@/footer_no_timestamp.html
+- 
+- # The HTML_STYLESHEET tag can be used to specify a user-defined cascading 
+- # style sheet that is used by each HTML page. It can be used to 
+diff --git a/pkgs/by-name/po/popt/package.nix b/pkgs/by-name/po/popt/package.nix
+index dffe05a33b42..fdb3d2fcc714 100644
+--- a/pkgs/by-name/po/popt/package.nix
++++ b/pkgs/by-name/po/popt/package.nix
+@@ -17,29 +17,24 @@ stdenv.mkDerivation rec {
  
-   outputs = [
-     "out"
+   nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
+ 
+-  patches =
+-    lib.optionals stdenv.hostPlatform.isCygwin [
+-      ./1.16-cygwin.patch
+-      ./1.16-vpath.patch
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isMinGW [
+-      # Do not require <sys/ioctl.h>
+-      (fetchpatch2 {
+-        url = "https://aur.archlinux.org/cgit/aur.git/plain/get-w32-console-maxcols.mingw32.patch?h=mingw-w64-popt&id=63f2cdb0de116362c49681cef20f7a8b4355e85a";
+-        sha256 = "zv43l1RBqNzT/JG+jQaMVFaFv+ZYPuIiAtKUDzJJBbc=";
+-        stripLen = 1;
+-        extraPrefix = "src/";
+-      })
++  patches = lib.optionals stdenv.hostPlatform.isMinGW [
++    # Do not require <sys/ioctl.h>
++    (fetchpatch2 {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/get-w32-console-maxcols.mingw32.patch?h=mingw-w64-popt&id=63f2cdb0de116362c49681cef20f7a8b4355e85a";
++      sha256 = "zv43l1RBqNzT/JG+jQaMVFaFv+ZYPuIiAtKUDzJJBbc=";
++      stripLen = 1;
++      extraPrefix = "src/";
++    })
+ 
+-      # Do not try to detect setuid, it is not a thing.
+-      (fetchpatch2 {
+-        url = "https://github.com/rpm-software-management/popt/commit/905544c5d9767894edaf71a1e3ce5126944c5695.patch";
+-        sha256 = "3PmcxeiEZ/Hof0zoVFSytEXvQ8gE8Sp5UdagExPVICU=";
+-        stripLen = 1;
+-        extraPrefix = "src/";
+-        revert = true;
+-      })
+-    ];
++    # Do not try to detect setuid, it is not a thing.
++    (fetchpatch2 {
++      url = "https://github.com/rpm-software-management/popt/commit/905544c5d9767894edaf71a1e3ce5126944c5695.patch";
++      sha256 = "3PmcxeiEZ/Hof0zoVFSytEXvQ8gE8Sp5UdagExPVICU=";
++      stripLen = 1;
++      extraPrefix = "src/";
++      revert = true;
++    })
++  ];
+ 
+   doCheck = false; # fails
+ 
