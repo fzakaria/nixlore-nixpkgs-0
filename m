@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnick: 2025.8.0 -> 2025.9.4
-Date: Tue, 30 Sep 2025 16:39:49 +0000
-Message-ID: <447417.closed.1759250389@nixpkgs.nixlore.dev>
-In-Reply-To: <447417@nixpkgs.nixlore.dev>
-References: <447417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "vagrant: 2.4.8 -> 2.4.9"
+Date: Tue, 30 Sep 2025 16:40:12 +0000
+Message-ID: <447409.c3352999039@nixpkgs.nixlore.dev>
+In-Reply-To: <447409@nixpkgs.nixlore.dev>
+References: <447409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447417
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447409#issuecomment-3352999039
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am planing to merge #447420
