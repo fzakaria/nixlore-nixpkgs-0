@@ -1,40 +1,46 @@
 From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/48] lib/types: refactor numbers.between
-Date: Tue, 30 Sep 2025 17:02:52 +0000
-Message-ID: <447536.patch.eb500e2afb78@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/48] lib/types: refactor numbers.nonnegative
+Date: Tue, 30 Sep 2025 17:02:53 +0000
+Message-ID: <447536.patch.185ec2fb80c5@nixpkgs.nixlore.dev>
 In-Reply-To: <447536@nixpkgs.nixlore.dev>
 References: <447536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/eb500e2afb78abe3ed9b30dcd975ff2e631631d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/185ec2fb80c5f996a7ff0fd92ffa7f9fa501bf93
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ lib/types.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/lib/types.nix b/lib/types.nix
-index 284e02e20274..aae7a4246a28 100644
+index aae7a4246a28..8e1d1edaa821 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -558,11 +558,12 @@ let
-           between =
-             lowest: highest:
-             assert lib.assertMsg (lowest <= highest) "numbers.between: lowest must be smaller than highest";
--            addCheck number (x: x >= lowest && x <= highest)
--            // {
--              name = "numberBetween";
--              description = "integer or floating point number between ${betweenDesc lowest highest}";
--            };
-+            (addCheck number (x: x >= lowest && x <= highest)).extend (
-+              final: prev: {
-+                name = "numberBetween";
-+                description = "integer or floating point number between ${betweenDesc lowest highest}";
-+              }
-+            );
+@@ -565,16 +565,18 @@ let
+               }
+             );
  
-           nonnegative = addCheck number (x: x >= 0) // {
-             name = "numberNonnegative";
+-          nonnegative = addCheck number (x: x >= 0) // {
+-            name = "numberNonnegative";
+-            description = "nonnegative integer or floating point number, meaning >=0";
+-            descriptionClass = "nonRestrictiveClause";
+-          };
+           positive = addCheck number (x: x > 0) // {
+             name = "numberPositive";
+             description = "positive integer or floating point number, meaning >0";
+             descriptionClass = "nonRestrictiveClause";
+           };
++          nonnegative = (addCheck number (x: x >= 0)).extend (
++            final: prev: {
++              name = "numberNonnegative";
++              description = "nonnegative integer or floating point number, meaning >=0";
++              descriptionClass = "nonRestrictiveClause";
++            }
++          );
+         };
+ 
+       str = mkOptionType {
