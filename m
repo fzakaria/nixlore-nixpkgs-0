@@ -1,43 +1,47 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/61] swift: mark broken until the 5.10.1 update can be done
-Date: Tue, 30 Sep 2025 01:45:42 +0000
-Message-ID: <447364.patch.e61f6d162f21@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/61] whisper-cpp: use default SDK on Darwin (14.4)
+Date: Tue, 30 Sep 2025 01:45:43 +0000
+Message-ID: <447364.patch.3c201e0f0e9e@nixpkgs.nixlore.dev>
 In-Reply-To: <447364@nixpkgs.nixlore.dev>
 References: <447364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/e61f6d162f213b705866e7edb65de8cb90bc0c7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/3c201e0f0e9e2f3d568218b37ee2535ea0002e9c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/swift/compiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wh/whisper-cpp/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index 25d7f37c4089..96d410972bf2 100644
---- a/pkgs/development/compilers/swift/compiler/default.nix
-+++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -35,12 +35,11 @@
-   cctools, # libtool
-   sigtool,
-   DarwinTools,
+diff --git a/pkgs/by-name/wh/whisper-cpp/package.nix b/pkgs/by-name/wh/whisper-cpp/package.nix
+index bd24a2f1e976..e8f72715cad8 100644
+--- a/pkgs/by-name/wh/whisper-cpp/package.nix
++++ b/pkgs/by-name/wh/whisper-cpp/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   cmake,
+   git,
 -  apple-sdk_13,
-   darwinMinVersionHook,
- }:
+   ninja,
+   fetchFromGitHub,
+   SDL2,
+@@ -47,8 +46,6 @@ let
+     optionals
+     ;
  
- let
--  apple-sdk_swift = apple-sdk_13; # Use the SDK that was available when Swift shipped.
-+  apple-sdk_swift = builtins.throw "Swift 5.8 requires the 13.3 SDK, which has been removed";
+-  darwinBuildInputs = [ apple-sdk_13 ];
+-
+   cudaBuildInputs = with cudaPackages; [
+     cuda_cccl # <nv/target>
  
-   deploymentVersion =
-     if lib.versionOlder (targetPlatform.darwinMinVersion or "0") "10.15" then
-@@ -824,5 +823,6 @@ stdenv.mkDerivation {
-     # Swift doesn't support 32-bit Linux, unknown on other platforms.
-     badPlatforms = lib.platforms.i686;
-     timeout = 86400; # 24 hours.
-+    broken = true; # Needs updated to 5.10.1 to build with the 14.4 SDK.
-   };
- }
+@@ -111,7 +108,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs =
+     optional withSDL SDL2
+-    ++ optionals effectiveStdenv.hostPlatform.isDarwin darwinBuildInputs
+     ++ optionals cudaSupport cudaBuildInputs
+     ++ optionals rocmSupport rocmBuildInputs
+     ++ optionals vulkanSupport vulkanBuildInputs;
