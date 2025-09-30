@@ -1,19 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.33.4+k3s1 -> 1.33.5+k3s1
-Date: Tue, 30 Sep 2025 09:21:33 +0000
-Message-ID: <447102.r3283497234@nixpkgs.nixlore.dev>
-In-Reply-To: <447102@nixpkgs.nixlore.dev>
-References: <447102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-09-26 -> 0-unstable-2025-09-29
+Date: Tue, 30 Sep 2025 09:21:37 +0000
+Message-ID: <447367.merged.1759224097@nixpkgs.nixlore.dev>
+In-Reply-To: <447367@nixpkgs.nixlore.dev>
+References: <447367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447102#pullrequestreview-3283497234
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447367
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-All tests pass locally with this patch applied
-
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+Merged into master as 275c896fc49da6b72d2ae38ce38f1d8fa890e732.
