@@ -1,62 +1,35 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] vim: fix cygwin build
-Date: Tue, 30 Sep 2025 16:25:08 +0000
-Message-ID: <447520.patch.e0700a1a5850@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] toml11: fix cygwin build
+Date: Tue, 30 Sep 2025 16:25:09 +0000
+Message-ID: <447520.patch.5f9b03e88674@nixpkgs.nixlore.dev>
 In-Reply-To: <447520@nixpkgs.nixlore.dev>
 References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/e0700a1a58507b33e2f506a907b2096961f0f9bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/5f9b03e886743c6336bd30011cdb10568ff71fa2
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/default.nix | 32 ++++++++++++++---------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+ pkgs/by-name/to/toml11/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vim/default.nix b/pkgs/applications/editors/vim/default.nix
-index 809e9808b1be..d10513080d25 100644
---- a/pkgs/applications/editors/vim/default.nix
-+++ b/pkgs/applications/editors/vim/default.nix
-@@ -78,20 +78,26 @@ stdenv.mkDerivation {
-     substituteInPlace src/which.sh --replace '$PATH' '$HOST_PATH'
-   '';
- 
--  postInstall = ''
--    ln -s $out/bin/vim $out/bin/vi
--    mkdir -p $out/share/vim
--    cp "${vimrc}" $out/share/vim/vimrc
-+  postInstall =
-+    let
-+      exeSuffix = stdenv.hostPlatform.extensions.executable;
-+    in
-+    ''
-+      ln -s $out/bin/vim${exeSuffix} $out/bin/vi
-+      mkdir -p $out/share/vim
-+      cp "${vimrc}" $out/share/vim/vimrc
- 
--    # Prevent bugs in the upstream makefile from silently failing and missing outputs.
--    # Some of those are build-time requirements for other packages.
--    for tool in ex xxd vi view vimdiff; do
--      if [ ! -e "$out/bin/$tool" ]; then
--        echo "ERROR: install phase did not install '$tool'."
--        exit 1
--      fi
--    done
--  '';
-+      # Prevent bugs in the upstream makefile from silently failing and missing outputs.
-+      # Some of those are build-time requirements for other packages.
-+      for tool in ex xxd${exeSuffix} vi view vimdiff; do
-+        if [ ! -e "$out/bin/$tool" ]; then
-+          echo "ERROR: install phase did not install '$tool'."
-+          exit 1
-+        fi
-+      done
-+    '';
+diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
+index dd5924edd489..5527949ee13c 100644
+--- a/pkgs/by-name/to/toml11/package.nix
++++ b/pkgs/by-name/to/toml11/package.nix
+@@ -38,7 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   cmakeFlags = [
+     (lib.cmakeBool "TOML11_BUILD_TOML_TESTS" finalAttrs.finalPackage.doCheck)
+-  ];
++  ]
++  ++ lib.optional stdenv.hostPlatform.isCygwin (
++    lib.cmakeFeature "CMAKE_CXX_FLAGS" "-D_POSIX_C_SOURCE=200809L"
++  );
 +
-+  allowedImpureDLLs = [ "USER32.dll" ];
- 
-   __impureHostDeps = [ "/dev/ptmx" ];
- }
+   checkInputs = [
+     doctest
+     nlohmann_json
