@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alexphanna" <alexphanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.icoextract: 0.1.5 -> 0.2.0
-Date: Tue, 30 Sep 2025 06:57:16 +0000
-Message-ID: <437741.merged.1759215436@nixpkgs.nixlore.dev>
-In-Reply-To: <437741@nixpkgs.nixlore.dev>
-References: <437741@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: stremio
+Date: Tue, 30 Sep 2025 23:32:01 +0000
+Message-ID: <437992.c3354117626@nixpkgs.nixlore.dev>
+In-Reply-To: <437992@nixpkgs.nixlore.dev>
+References: <437992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437741
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437992#issuecomment-3354117626
+X-GitHub-Login: alexphanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c57da208f77fcc91ab100a19406f2643af81e36f.
+Okay, I also tried the [beta Stremio 5 flatpak](https://blog.stremio.com/stremio-5-released-for-linux/) using [nix-flatpak](https://github.com/gmodena/nix-flatpak), but that didn't work for either.
