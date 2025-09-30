@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rdkit: 2024.09.1 -> 2025.03.1
-Date: Tue, 30 Sep 2025 02:49:35 +0000
-Message-ID: <446340.merged.1759200575@nixpkgs.nixlore.dev>
-In-Reply-To: <446340@nixpkgs.nixlore.dev>
-References: <446340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.11.1 -> 1.11.2
+Date: Tue, 30 Sep 2025 04:34:26 +0000
+Message-ID: <446128.merged.1759206866@nixpkgs.nixlore.dev>
+In-Reply-To: <446128@nixpkgs.nixlore.dev>
+References: <446128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446340
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446128
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d218c31af3d869bf293586f7c0f7b58d86ed1ea.
+Merged into master as fc7a69690c0e2bf0210fafef9c4068d3e9e16cce.
