@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bmrips" <bmrips@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycparser: 2.22 -> 2.23, adopt
-Date: Tue, 30 Sep 2025 18:21:27 +0000
-Message-ID: <447497.r3286205704@nixpkgs.nixlore.dev>
-In-Reply-To: <447497@nixpkgs.nixlore.dev>
-References: <447497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-cli: add python3 as build input
+Date: Tue, 30 Sep 2025 18:21:32 +0000
+Message-ID: <447485.rc2392465342@nixpkgs.nixlore.dev>
+In-Reply-To: <447485.rc2392229761@nixpkgs.nixlore.dev>
+References: <447485@nixpkgs.nixlore.dev> <447485.rc2392229761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447497#pullrequestreview-3286205704
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447485#discussion_r2392465342
+X-GitHub-Login: bmrips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ar/arduino-cli/package.nix b/pkgs/by-name/ar/arduino-cli/package.nix
+> @@ -72,6 +77,7 @@ let
+>          --bash <($out/bin/arduino-cli completion bash) \
+>          --zsh <($out/bin/arduino-cli completion zsh) \
+>          --fish <($out/bin/arduino-cli completion fish)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Ok, why? To separate independent units?
