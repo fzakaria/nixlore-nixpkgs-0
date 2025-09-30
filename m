@@ -1,23 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: avoid builtin libraries where possible
-Date: Tue, 30 Sep 2025 13:22:50 +0000
-Message-ID: <444063.c3352139962@nixpkgs.nixlore.dev>
-In-Reply-To: <444063@nixpkgs.nixlore.dev>
-References: <444063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.16.4 -> 0.17.2
+Date: Tue, 30 Sep 2025 13:50:30 +0000
+Message-ID: <444233.c3352280463@nixpkgs.nixlore.dev>
+In-Reply-To: <444233@nixpkgs.nixlore.dev>
+References: <444233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444063#issuecomment-3352139962
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444233#issuecomment-3352280463
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > decide what to do about "System-provided icu4c or harfbuzz cause known issues for GDExtension (see github.com/
-> 
-> This was the only outstanding thing for me, but nobody has brought up any concerns.
+> We now have 0.17.2 released. We just need to run the update script again
 
-I've been busy so I wasn't able to review your PR. But I think, this kind of PR is really needed. Godot builds take too long.
+Done.
 
->  I think I'll leave it in this state in the hope that this won't be a practical problem with nixpkgs builds.
-
-Seems an upstream issue. And to be fixed at upstream?
+I've built `nexusmods-app.tests` locally, and am currently [running](https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/18132172780) a nixpkgs-review.
