@@ -1,53 +1,102 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: migrate rev to tag
-Date: Tue, 30 Sep 2025 14:09:10 +0000
-Message-ID: <447368.c3352387072@nixpkgs.nixlore.dev>
-In-Reply-To: <447368@nixpkgs.nixlore.dev>
-References: <447368@nixpkgs.nixlore.dev>
+Subject: lib:*recursive*: Mapping and filtering functions dont give enough control
+Date: Tue, 30 Sep 2025 14:10:04 +0000
+Message-ID: <447489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447368#issuecomment-3352387072
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447489
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+As described already in this [PR](https://github.com/NixOS/nixpkgs/pull/395160#issuecomment-3279847134)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The current recurse** functions don't give enough control.
 
-Command: `nixpkgs-review pr 447368`
-Commit: [`5ca7c1b0723e440cda3c34860bd5baaca4a321a8`](https://github.com/NixOS/nixpkgs/commit/5ca7c1b0723e440cda3c34860bd5baaca4a321a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ca7c1b0723e440cda3c34860bd5baaca4a321a8..pull/447368/head))
-Merge: [`9392dabd1175f4982239a136dc453d4ee03e4b77`](https://github.com/NixOS/nixpkgs/commit/9392dabd1175f4982239a136dc453d4ee03e4b77)
+- mapAttrsRecursiveCond
+- mapAttrsToListRecursiveCond 
+  - Always collects primitives, always collects when recursion stops.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18132413488
+- collect
+- collect' (not merged yet) 
+  -  recursion always stops when collecting, Always recurses otherwise. (The second point means the user MUST collect to prevent unwanted recursion, and maybe filter in a second pass) 
+
+There is no way to prevent / control this behavior due to a design mistake/limitation.
+
+There are two orthogonal aspects controlling the flow: 
+
+- `collecting` often also combined with `mapping` 
+- `recursing` based on a `pred`
+
+The problem is that in these functions we try to control two independent behaviors using one `pred`
+
+For example:.
+
+```nix
+mapAttrsRecursiveCond
+  # pred: Has access to some attribute set. But lacks the path context.
+  (as: !(as ? "type" && as.type == "derivation")) 
+  # map: Has access to both path and value
+  (path: value: value.name) 
+  attrs
+```
+
+This leads to usage limitations, when using the `recurse`/`collect` functions, one needs to decide which *two* of the presented drawbacks are acceptable.
+If the use case required both or a combination of them, the use case cannot be covered and requires custom downstream crafting of something that should already be covered by a lib. function 
+
+To resolve the problem one could imagine the following solution space:
+
+## Use short op-codes
+
+For example make the pred return an operation type as string or int, instead of a one dimensional bool.
+
+| - | recurse | stop recurse |
+| - | - | - |
+| **collect** | "rc" | "c" |
+| **don't collect** | "r" | null |
+
+```nix
+# Recurse and collect:
+  (path: value: "rc"  )
+# Only collect
+   (path: value: "c"  ) 
+# Only recurse
+   (path: value: "r"  ) 
+# No op
+   (path: value: null  ) 
+```
+
+- Simple character comparison
+- Avoids allocating complex attribute sets
+- Extensible ? Questionable if needed, since it covers all logical cases.
+- Less expressive than using longer string op-codes (`recurse`, `collect`, `recurseAndCollect`), but we are saving a bit of memory and string comparison operations.
+- More complex that using one bool.
+
+## Use two seperate functions `shouldCollect` and `shouldRecurse`
+
+Cons: 
+- Requires passing another argument
+
+Pro:
+- No op codes needed
+
+## Use structured op-codes
+
+Either: Same as above, just with attribute set describing the operation
+Or: Same as above with opcode enum like `lib.op.RECURSE`, ... ( can probably be combined ) 
+
+Cons: 
+- Allocates an extra attrset for every step
+
+
+Related PRs / issues:
+
+- https://github.com/NixOS/nixpkgs/issues/237776 (collecting issue)
+- https://github.com/NixOS/nixpkgs/pull/395160
+- https://github.com/NixOS/nixpkgs/pull/342330
+
+cc: @h7x4, @illdefined , @roberth , @infinisil
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- appindicator-sharp
-- tests.fetchgit.prefetch-git-no-add-path
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- appindicator-sharp
-- tests.fetchgit.prefetch-git-no-add-path
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tests.fetchgit.prefetch-git-no-add-path
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tests.fetchgit.prefetch-git-no-add-path
+GitHub: https://github.com/NixOS/nixpkgs/issues/447489
