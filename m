@@ -1,27 +1,19 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: init at 0.0.328
-Date: Tue, 30 Sep 2025 01:05:12 +0000
-Message-ID: <446946.c3349567567@nixpkgs.nixlore.dev>
-In-Reply-To: <446946@nixpkgs.nixlore.dev>
-References: <446946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.5.6 -> 2.5.7
+Date: Tue, 30 Sep 2025 01:31:37 +0000
+Message-ID: <446779.r3282302555@nixpkgs.nixlore.dev>
+In-Reply-To: <446779@nixpkgs.nixlore.dev>
+References: <446779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446946#issuecomment-3349567567
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446779#pullrequestreview-3282302555
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works on `x86_64-linux`
 
-Command: `nixpkgs-review pr 446946`
-Commit: `ec1d9408594e5923f7ffee02e22ff2b949f3c8fd`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- github-copilot-cli
+Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
