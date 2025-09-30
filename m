@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.kicost: init at 1.1.20
-Date: Tue, 30 Sep 2025 19:39:01 +0000
-Message-ID: <447551.rc2392646356@nixpkgs.nixlore.dev>
-In-Reply-To: <447551.patch.0f169741c475@nixpkgs.nixlore.dev>
-References: <447551@nixpkgs.nixlore.dev> <447551.patch.0f169741c475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.stdenv: use system from stdenv.{build,host}Platform
+Date: Tue, 30 Sep 2025 19:39:20 +0000
+Message-ID: <447555.c3353546041@nixpkgs.nixlore.dev>
+In-Reply-To: <447555@nixpkgs.nixlore.dev>
+References: <447555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447551#discussion_r2392646356
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447555#issuecomment-3353546041
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kicost-digikey-api-v4/default.nix b/pkgs/development/python-modules/kicost-digikey-api-v4/default.nix
-
-Please set either `gpl3Only` or `gpl3Plus`
+I doubt it — that very much looks like the "minimal derivation" pattern I have committed to memory, so I probably just typed it out without thinking much about it.
