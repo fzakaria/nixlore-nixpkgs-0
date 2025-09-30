@@ -1,41 +1,39 @@
 From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/48] nixos/modules/misc/nixpkgs: refactor pkgsType
-Date: Tue, 30 Sep 2025 17:03:02 +0000
-Message-ID: <447536.patch.3a9a7303d921@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/48] nixos/modules/services/backup/znapzend: refactor mbufferSizeType
+Date: Tue, 30 Sep 2025 17:03:03 +0000
+Message-ID: <447536.patch.9d827f3dcd6f@nixpkgs.nixlore.dev>
 In-Reply-To: <447536@nixpkgs.nixlore.dev>
 References: <447536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/3a9a7303d9210353d4e366a923232362cae25abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/9d827f3dcd6f410fc5b0fef8f8d727d5e7688e37
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/nixpkgs.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ nixos/modules/services/backup/znapzend.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 07845a4ece8e..b56f48c22c92 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -51,11 +51,13 @@ let
-     merge = lib.mergeOneOption;
-   };
+diff --git a/nixos/modules/services/backup/znapzend.nix b/nixos/modules/services/backup/znapzend.nix
+index 4deb34e50ec5..3d04050ca577 100644
+--- a/nixos/modules/services/backup/znapzend.nix
++++ b/nixos/modules/services/backup/znapzend.nix
+@@ -30,10 +30,12 @@ let
+   planExample = "1h=>10min,1d=>1h,1w=>1d,1m=>1w,1y=>1m";
  
--  pkgsType = lib.types.pkgs // {
--    # This type is only used by itself, so let's elaborate the description a bit
--    # for the purpose of documentation.
--    description = "An evaluation of Nixpkgs; the top level attribute set of packages";
+   # A type for a string of the form number{b|k|M|G}
+-  mbufferSizeType = lib.types.str // {
+-    check = x: lib.types.str.check x && builtins.isList (builtins.match "^[0-9]+[bkMG]$" x);
+-    description = "string of the form number{b|k|M|G}";
 -  };
-+  pkgsType = lib.types.pkgs.extend (
++  mbufferSizeType = lib.types.str.extend (
 +    final: prev: {
-+      # This type is only used by itself, so let's elaborate the description a bit
-+      # for the purpose of documentation.
-+      description = "An evaluation of Nixpkgs; the top level attribute set of packages";
++      check = x: prev.check x && builtins.isList (builtins.match "^[0-9]+[bkMG]$" x);
++      description = "string of the form number{b|k|M|G}";
 +    }
 +  );
  
-   hasBuildPlatform = opt.buildPlatform.highestPrio < (lib.mkOptionDefault { }).priority;
-   hasHostPlatform = opt.hostPlatform.isDefined;
+   enabledFeatures = lib.concatLists (
+     lib.mapAttrsToList (name: enabled: lib.optional enabled name) cfg.features
