@@ -1,19 +1,25 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] docs: gitlab-runner with example & VM test (shell-runner & podman-runner)
-Date: Tue, 30 Sep 2025 16:44:56 +0000
-Message-ID: <441161.c3353014814@nixpkgs.nixlore.dev>
-In-Reply-To: <441161@nixpkgs.nixlore.dev>
-References: <441161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/firmware: remove restrictive hardware.enableAllFirmware assertion
+Date: Tue, 30 Sep 2025 17:50:04 +0000
+Message-ID: <441240.rc2392392420@nixpkgs.nixlore.dev>
+In-Reply-To: <441240.rc2331538967@nixpkgs.nixlore.dev>
+References: <441240@nixpkgs.nixlore.dev> <441240.rc2331538967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441161#issuecomment-3353014814
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441240#discussion_r2392392420
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xanderio: Thanks: jeah I was thinking about the VM Test could we just make the VM test run without Gitlab ? By basically just making sure it just starts, but probably it wont cause of the registration token etc ? 
+> diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+> @@ -36,7 +36,7 @@ in
+>  
+>    options = {
+>  
+> -    hardware.enableAllFirmware = lib.mkEnableOption "all firmware regardless of license";
+> +    hardware.enableAllFirmware = lib.mkEnableOption "all firmware, including unfree packages that must be explictly allowed. Alternatively, use the hardware.enableRedistributableFirmware option";
 
-The think with the wiki is basically it just gets out of date cause its no more close to the source ... but jeah without a small VM test its kind of the same, any idea I could do a simple test without Gitlab? Maybe I just wait till the gitlab-runner service is started and active thats probably enough. I mean running CI and testing a test run is pretty huuge gigantic test and probably not worth.
+> This one looks good to me
 
-Could you point me where the VM test should be placed and registered?
+This is done in commit https://github.com/NixOS/nixpkgs/pull/441240/commits/aa047cc668e925fe6dbc8c4e5b166ff07fc0c038 ("nixos/firmware: mention enableAllFirmware including unfree packages").
