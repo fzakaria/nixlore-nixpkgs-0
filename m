@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.19.0 -> 22.20.0
-Date: Tue, 30 Sep 2025 15:32:20 +0000
-Message-ID: <445791.c3352766170@nixpkgs.nixlore.dev>
-In-Reply-To: <445791@nixpkgs.nixlore.dev>
-References: <445791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacsPackages.cask: 0.9.0 -> 0.9.1
+Date: Tue, 30 Sep 2025 17:31:39 +0000
+Message-ID: <445674.rc2392352628@nixpkgs.nixlore.dev>
+In-Reply-To: <445674.rc2383830051@nixpkgs.nixlore.dev>
+References: <445674@nixpkgs.nixlore.dev> <445674.rc2383830051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445791#issuecomment-3352766170
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445674#discussion_r2392352628
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/0001-cask-bootstrap.diff b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/0001-cask-bootstrap.diff
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-25.05
-git worktree add -d .worktree/backport-445791-to-staging-25.05 origin/staging-25.05
-cd .worktree/backport-445791-to-staging-25.05
-git switch --create backport-445791-to-staging-25.05
-git cherry-pick -x b7b1ce197f43b6b916ac8e8cc4b2cc736a5e8f05
-```
+I was not aware of `placeholder` existing (I thought the term above was generic) and I was trying to continue using `replaceVars`. I think your method is better because I do not need to set `null` in replaceVars.
+
+I have applied both of your commits to the PR.
