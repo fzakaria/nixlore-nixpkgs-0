@@ -1,15 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] ente-desktop: 1.7.11 -> 1.7.14
-Date: Tue, 30 Sep 2025 07:40:46 +0000
-Message-ID: <447316.c3350432747@nixpkgs.nixlore.dev>
-In-Reply-To: <447316@nixpkgs.nixlore.dev>
-References: <447316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: remove optional builtins prefixes from prelude functions
+Date: Tue, 30 Sep 2025 07:42:04 +0000
+Message-ID: <447401.r3283044234@nixpkgs.nixlore.dev>
+In-Reply-To: <447401@nixpkgs.nixlore.dev>
+References: <447401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447316#issuecomment-3350432747
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447401#pullrequestreview-3283044234
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahhh that makes a lot more sense, thanks for the clarification, i will run the same thing over the previous version without the changes included in this backport.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
