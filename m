@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] posting: 2.7.1 -> 2.9.0
-Date: Mon, 29 Sep 2025 21:18:35 +0000
-Message-ID: <445174.merged.1759180715@nixpkgs.nixlore.dev>
-In-Reply-To: <445174@nixpkgs.nixlore.dev>
-References: <445174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: generate resolv.conf when resolved is disabled
+Date: Tue, 30 Sep 2025 02:27:39 +0000
+Message-ID: <445510.c3349706511@nixpkgs.nixlore.dev>
+In-Reply-To: <445510@nixpkgs.nixlore.dev>
+References: <445510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445174
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445510#issuecomment-3349706511
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94fb86ea135a26769232d62aafa092481c329563.
+pr title should be updated too :3
