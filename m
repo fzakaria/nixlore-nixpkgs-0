@@ -1,46 +1,60 @@
-From: "Bu Kun" <65808665+pokon548@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wechat: 4.0.1.11 -> 4.1.0.10 for {aarch64,x86_64}-linux
-Date: Tue, 30 Sep 2025 12:30:37 +0000
-Message-ID: <447465.patch.2527d577f50f@nixpkgs.nixlore.dev>
-In-Reply-To: <447465@nixpkgs.nixlore.dev>
-References: <447465@nixpkgs.nixlore.dev>
+Subject: Update Request: util-linux 2.41.1 -> 2.41.2
+Date: Tue, 30 Sep 2025 12:32:23 +0000
+Message-ID: <447466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447465/commits/2527d577f50f5662739f8dc49df13aa85e6eeaaf
-X-GitHub-Login: pokon548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447466
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wechat/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index 1849187a4b0c..945a202f9c78 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -45,17 +45,17 @@ let
-       aarch64-darwin = any-darwin;
-       x86_64-darwin = any-darwin;
-       aarch64-linux = {
--        version = "4.0.1.11";
-+        version = "4.1.0.10";
-         src = fetchurl {
--          url = "https://web.archive.org/web/20250512112413if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
--          hash = "sha256-Rg+FWNgOPC02ILUskQqQmlz1qNb9AMdvLcRWv7NQhGk=";
-+          url = "https://web.archive.org/web/20250930121708/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
-+          hash = "sha256-qkNLA8nILsIi2ciIzr9pb3PejhbEvZ5fe4GlmjyjrEI=";
-         };
-       };
-       x86_64-linux = {
--        version = "4.0.1.11";
-+        version = "4.1.0.10";
-         src = fetchurl {
--          url = "https://web.archive.org/web/20250512110825if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
--          hash = "sha256-gBWcNQ1o1AZfNsmu1Vi1Kilqv3YbR+wqOod4XYAeVKo=";
-+          url = "https://web.archive.org/web/20250930121506/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
-+          hash = "sha256-d/zdb69gmIcgAFCbWLKGfmD8ZFfuDlYdOy7vUJ7SiXc=";
-         };
-       };
-     };
+- Unstable (25.11)
+
+### Package name
+
+util-linux
+
+### Upstream version
+
+2.41.2
+
+### Nixpkgs version
+
+2.41.1
+
+### Changelog
+
+https://lore.kernel.org/util-linux/cphv3swx7a3nqmzgxroyezzpxf2rrvfdxrbev55tm6ioeczki3@plvbxfgxkvl4/T/#u
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@numinit
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/447466
