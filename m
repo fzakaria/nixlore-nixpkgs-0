@@ -1,20 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] discord: refactor; add client mod tests
-Date: Tue, 30 Sep 2025 11:51:36 +0000
-Message-ID: <446990.c3351641536@nixpkgs.nixlore.dev>
-In-Reply-To: <446990@nixpkgs.nixlore.dev>
-References: <446990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/README: mention GitHub team creation
+Date: Tue, 30 Sep 2025 12:01:02 +0000
+Message-ID: <446969.merged.1759233662@nixpkgs.nixlore.dev>
+In-Reply-To: <446969@nixpkgs.nixlore.dev>
+References: <446969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446990#issuecomment-3351641536
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446969
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446990`
-Commit: `9e846ebd3a1665e69ebe57093cc00c4f4d88c1de`
+Merged into master as 9235c7df5daebe53538fe0eb438ca40a26378520.
