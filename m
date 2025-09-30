@@ -1,38 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ksmbd-tools: 3.5.3 -> 3.5.4
-Date: Tue, 30 Sep 2025 07:50:52 +0000
-Message-ID: <447411.patch.034ef85e1365@nixpkgs.nixlore.dev>
-In-Reply-To: <447411@nixpkgs.nixlore.dev>
-References: <447411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prek: 0.2.2 -> 0.2.3
+Date: Tue, 30 Sep 2025 07:52:28 +0000
+Message-ID: <447412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447411/commits/034ef85e1365b76ba4c326aaeb85b1ae94b202b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447412
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ks/ksmbd-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release notes: https://github.com/j178/prek/releases/tag/v0.2.3
 
-diff --git a/pkgs/by-name/ks/ksmbd-tools/package.nix b/pkgs/by-name/ks/ksmbd-tools/package.nix
-index 9c885eb6e2ca..08507db5d269 100644
---- a/pkgs/by-name/ks/ksmbd-tools/package.nix
-+++ b/pkgs/by-name/ks/ksmbd-tools/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ksmbd-tools";
--  version = "3.5.3";
-+  version = "3.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "cifsd-team";
-     repo = "ksmbd-tools";
-     rev = version;
--    sha256 = "sha256-f2B+24AboAWLIrtuHWn8YMEPzWahIafc3kfx0zKyz8g=";
-+    sha256 = "sha256-O8JqAu2aZ+SkK+rkL2Q7jikN2/pJZcfeG7tDVdrrO4Y=";
-   };
- 
-   buildInputs = [
+Released on 2025-09-29.
+Enhancements
+
+    Add --dry-run to prek auto-update (#806)
+    Add a global --log-file flag to specify the log file path (#817)
+    Implement hook health check (#798)
+    Show error message in quiet mode (#807)
+
+Bug fixes
+
+    Write fail entry into output directly (#811)
+
+Documentation
+
+    Update docs about uv in prek (#810)
+
+Other changes
+
+    Add a security policy for reporting vulnerabilities (#804)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447412
+base-commit: d31888f485ba45e8ecd4dd04b5194dce405bdbb6
