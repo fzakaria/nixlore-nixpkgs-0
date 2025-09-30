@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harbor-cli: 0.0.11 -> 0.0.12
-Date: Tue, 30 Sep 2025 16:25:13 +0000
-Message-ID: <447524.patch.1fdd82d2a3f3@nixpkgs.nixlore.dev>
-In-Reply-To: <447524@nixpkgs.nixlore.dev>
-References: <447524@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] lowdown: move dlls to bin/
+Date: Tue, 30 Sep 2025 16:25:14 +0000
+Message-ID: <447520.patch.aa2d3208cf84@nixpkgs.nixlore.dev>
+In-Reply-To: <447520@nixpkgs.nixlore.dev>
+References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447524/commits/1fdd82d2a3f36067072ede66eb2cf4e4a17ca693
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/aa2d3208cf84f562f277ee36eb787e3ebcc65240
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/harbor-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lo/lowdown/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ha/harbor-cli/package.nix b/pkgs/by-name/ha/harbor-cli/package.nix
-index ddd2ed5bfdc5..a2b4efeaa48a 100644
---- a/pkgs/by-name/ha/harbor-cli/package.nix
-+++ b/pkgs/by-name/ha/harbor-cli/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/lo/lowdown/package.nix b/pkgs/by-name/lo/lowdown/package.nix
+index 684ca14b0cd9..d74416a0cba6 100644
+--- a/pkgs/by-name/lo/lowdown/package.nix
++++ b/pkgs/by-name/lo/lowdown/package.nix
+@@ -92,6 +92,12 @@ stdenv.mkDerivation rec {
+     "install_static"
+   ];
  
- buildGoModule (finalAttrs: {
-   pname = "harbor-cli";
--  version = "0.0.11";
-+  version = "0.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "goharbor";
-     repo = "harbor-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Mfy1v6uefaFI059o11/GKaiswXwJJKAH1w6kbzd2Vkk=";
-+    hash = "sha256-wdUXLgmdxkWzvLCuIJSkos1z7nyETZv3mNzGtBBJVUM=";
-   };
- 
--  vendorHash = "sha256-/pBLFEGPewRNi/h5EyUueTyp5iTu2R5wLppiHSF3XxE=";
-+  vendorHash = "sha256-OJTyX+HXyC6avsgUCzEfU0ej493J8p77r59j+X/Vqwk=";
- 
-   excludedPackages = [
-     "dagger"
++  postInstall = lib.optionalString stdenv.hostPlatform.isCygwin ''
++    mkdir -p "$lib"/bin
++    mv "$lib"/lib/*.dll "$lib"/bin/
++    chmod +x "$lib"/bin/*.dll
++  '';
++
+   doInstallCheck = !stdenv.hostPlatform.isDarwin || !enableDarwinSandbox;
+   installCheckPhase = ''
+     runHook preInstallCheck
