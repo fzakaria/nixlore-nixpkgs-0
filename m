@@ -1,48 +1,70 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] cmake: fix eval on native stdenv
-Date: Tue, 30 Sep 2025 16:23:47 +0000
-Message-ID: <447520.patch.998a838ad9c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] cmake: fix feature flags when bintools.bintools is missing
+Date: Tue, 30 Sep 2025 16:23:48 +0000
+Message-ID: <447520.patch.1d5849f3b452@nixpkgs.nixlore.dev>
 In-Reply-To: <447520@nixpkgs.nixlore.dev>
 References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/998a838ad9c2e2b6b090706e7c7d7e953b0aed1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/1d5849f3b452d96f7bb54392312534152108be9d
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cm/cmake/package.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/by-name/cm/cmake/package.nix | 41 ++++++++++++++++++-------------
+ 1 file changed, 24 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-index 3f099d56c7f9..c8737086a9c9 100644
+index c8737086a9c9..fc039fa5e4db 100644
 --- a/pkgs/by-name/cm/cmake/package.nix
 +++ b/pkgs/by-name/cm/cmake/package.nix
-@@ -124,14 +124,17 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optional cursesUI ncurses
-     ++ lib.optional qt5UI qtbase;
+@@ -162,23 +162,30 @@ stdenv.mkDerivation (finalAttrs: {
+     "--sphinx-info"
+     "--sphinx-man"
+   ]
+-  ++ [
+-    "--"
+-    # We should set the proper `CMAKE_SYSTEM_NAME`.
+-    # http://www.cmake.org/Wiki/CMake_Cross_Compiling
+-    #
+-    # Unfortunately cmake seems to expect absolute paths for ar, ranlib, and
+-    # strip. Otherwise they are taken to be relative to the source root of the
+-    # package being built.
+-    (lib.cmakeFeature "CMAKE_CXX_COMPILER" "${stdenv.cc.targetPrefix}c++")
+-    (lib.cmakeFeature "CMAKE_C_COMPILER" "${stdenv.cc.targetPrefix}cc")
+-    (lib.cmakeFeature "CMAKE_AR" "${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar")
+-    (lib.cmakeFeature "CMAKE_RANLIB" "${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib")
+-    (lib.cmakeFeature "CMAKE_STRIP" "${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip")
+-
+-    (lib.cmakeBool "CMAKE_USE_OPENSSL" useOpenSSL)
+-    (lib.cmakeBool "BUILD_CursesDialog" cursesUI)
+-  ];
++  ++ (
++    let
++      cc = stdenv.cc;
++      bintools = lib.getBin (if cc.bintools.bintools != null then cc.bintools.bintools else cc.bintools);
++      targetPrefix = cc.targetPrefix;
++    in
++    [
++      "--"
++      # We should set the proper `CMAKE_SYSTEM_NAME`.
++      # http://www.cmake.org/Wiki/CMake_Cross_Compiling
++      #
++      # Unfortunately cmake seems to expect absolute paths for ar, ranlib, and
++      # strip. Otherwise they are taken to be relative to the source root of the
++      # package being built.
++      (lib.cmakeFeature "CMAKE_CXX_COMPILER" "${targetPrefix}c++")
++      (lib.cmakeFeature "CMAKE_C_COMPILER" "${targetPrefix}cc")
++      (lib.cmakeFeature "CMAKE_AR" "${bintools}/bin/${targetPrefix}ar")
++      (lib.cmakeFeature "CMAKE_RANLIB" "${bintools}/bin/${targetPrefix}ranlib")
++      (lib.cmakeFeature "CMAKE_STRIP" "${bintools}/bin/${targetPrefix}strip")
++
++      (lib.cmakeBool "CMAKE_USE_OPENSSL" useOpenSSL)
++      (lib.cmakeBool "BUILD_CursesDialog" cursesUI)
++    ]
++  );
  
--  preConfigure = ''
--    substituteInPlace Modules/Platform/UnixPaths.cmake \
--      --subst-var-by libc_bin ${lib.getBin stdenv.cc.libc} \
--      --subst-var-by libc_dev ${lib.getDev stdenv.cc.libc} \
--      --subst-var-by libc_lib ${lib.getLib stdenv.cc.libc}
--    # CC_FOR_BUILD and CXX_FOR_BUILD are used to bootstrap cmake
--    configureFlags="--parallel=''${NIX_BUILD_CORES:-1} CC=$CC_FOR_BUILD CXX=$CXX_FOR_BUILD $configureFlags $cmakeFlags"
--  '';
-+  preConfigure =
-+    lib.optionalString (stdenv.cc.libc != null) ''
-+      substituteInPlace Modules/Platform/UnixPaths.cmake \
-+        --subst-var-by libc_bin ${lib.getBin stdenv.cc.libc} \
-+        --subst-var-by libc_dev ${lib.getDev stdenv.cc.libc} \
-+        --subst-var-by libc_lib ${lib.getLib stdenv.cc.libc}
-+    ''
-+    + ''
-+      # CC_FOR_BUILD and CXX_FOR_BUILD are used to bootstrap cmake
-+      configureFlags="--parallel=''${NIX_BUILD_CORES:-1} CC=$CC_FOR_BUILD CXX=$CXX_FOR_BUILD $configureFlags $cmakeFlags"
-+    '';
- 
-   # The configuration script is not autoconf-based, although being similar;
-   # triples and other interesting info are passed via CMAKE_* environment
+   # make install attempts to use the just-built cmake
+   preInstall = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
