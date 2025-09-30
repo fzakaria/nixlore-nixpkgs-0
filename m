@@ -1,43 +1,64 @@
-From: "Jon Hermansen" <jon@jh86.org>
+From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pocket-casts: 0.10.3 -> 0.10.4
-Date: Tue, 30 Sep 2025 17:02:33 +0000
-Message-ID: <447537.patch.d638d7bec6fe@nixpkgs.nixlore.dev>
-In-Reply-To: <447537@nixpkgs.nixlore.dev>
-References: <447537@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/48] lib/types: refactor deferredModuleWith
+Date: Tue, 30 Sep 2025 17:02:34 +0000
+Message-ID: <447536.patch.da30bd9c1b07@nixpkgs.nixlore.dev>
+In-Reply-To: <447536@nixpkgs.nixlore.dev>
+References: <447536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447537/commits/d638d7bec6fe1c17a774d5e4cbc6c9b9b1f97cd0
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/da30bd9c1b07585add073afd417b2c6d39c05ef3
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 55c16901c35a3e320070803851cfd1d921a1c6cc)
 ---
- pkgs/by-name/po/pocket-casts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/types.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/po/pocket-casts/package.nix b/pkgs/by-name/po/pocket-casts/package.nix
-index 1f9b0af02a86..2cb63dabe04a 100644
---- a/pkgs/by-name/po/pocket-casts/package.nix
-+++ b/pkgs/by-name/po/pocket-casts/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/lib/types.nix b/lib/types.nix
+index c7f2ac2b29d1..5b3c2d3c407d 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -1167,11 +1167,12 @@ let
+       # A module to be imported in some other part of the configuration.
+       # `staticModules`' options will be added to the documentation, unlike
+       # options declared via `config`.
+-      deferredModuleWith =
++      deferredModuleWith = mkOptionType (
++        self:
+         attrs@{
+           staticModules ? [ ],
+         }:
+-        mkOptionType {
++        {
+           name = "deferredModule";
+           description = "module";
+           descriptionClass = "noun";
+@@ -1189,14 +1190,13 @@ let
+             ;
+           substSubModules =
+             m:
+-            deferredModuleWith (
++            self.__constructor__ (
+               attrs
+               // {
+                 staticModules = m;
+               }
+             );
+-          functor = defaultFunctor "deferredModuleWith" // {
+-            type = types.deferredModuleWith;
++          functor = defaultFunctor self // {
+             payload = {
+               inherit staticModules;
+             };
+@@ -1204,7 +1204,8 @@ let
+               staticModules = lhs.staticModules ++ rhs.staticModules;
+             };
+           };
+-        };
++        }
++      );
  
- buildNpmPackage rec {
-   pname = "pocket-casts";
--  version = "0.10.3";
-+  version = "0.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "felicianotech";
-     repo = "pocket-casts-desktop-app";
-     rev = "v${version}";
--    hash = "sha256-IhH5nZ2kXVW2D8cMmVyMX4xZLnzfMAp2gwQgZgHOItY=";
-+    hash = "sha256-Wg08X0GPdWDgVNK7na14hU+3WCeEBRviWyL7K3MOrfY=";
-   };
- 
--  npmDepsHash = "sha256-oLZ81SA+eO20sUc2cwba3cc6vu1Qf/lNkIfzK2CQdrw=";
-+  npmDepsHash = "sha256-64O3NTWxMN9fxYlBao5COeMFwDnKfbyKI5+/quRb8O0=";
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
+       # The type of a type!
+       optionType = mkOptionType {
