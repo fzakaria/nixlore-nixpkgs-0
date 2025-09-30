@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] tektoncd-cli-pac: 0.37.0 -> 0.38.0
-Date: Tue, 30 Sep 2025 21:31:28 +0000
-Message-ID: <447586.patch.b58612508841@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] nixos/k3s: run etcd test with correct k3s package
+Date: Tue, 30 Sep 2025 21:31:29 +0000
+Message-ID: <447586.patch.a7bc9869c20d@nixpkgs.nixlore.dev>
 In-Reply-To: <447586@nixpkgs.nixlore.dev>
 References: <447586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/b586125088418c916776c3d77351c954ee5130f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/a7bc9869c20d85869db96041bdd45c4f5c74e7d0
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/tektoncd-cli-pac/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/k3s/etcd.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/te/tektoncd-cli-pac/package.nix b/pkgs/by-name/te/tektoncd-cli-pac/package.nix
-index d205e517dcc8..718643366ae2 100644
---- a/pkgs/by-name/te/tektoncd-cli-pac/package.nix
-+++ b/pkgs/by-name/te/tektoncd-cli-pac/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tektoncd-cli-pac";
--  version = "0.37.0";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "openshift-pipelines";
-     repo = "pipelines-as-code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ti8IDslgSPTITrzjVRio1zsV92u505ySr16GfRKxtp8=";
-+    hash = "sha256-ti2IVI6ECXOhSxeeW7ufD1XjsOtr1R2J5Beq/ADRHaA=";
-   };
- 
-   vendorHash = null;
+diff --git a/nixos/tests/k3s/etcd.nix b/nixos/tests/k3s/etcd.nix
+index c858dd4e0283..a44de1f6233f 100644
+--- a/nixos/tests/k3s/etcd.nix
++++ b/nixos/tests/k3s/etcd.nix
+@@ -50,6 +50,7 @@ import ../make-test-python.nix (
+           services.k3s = {
+             enable = true;
+             role = "server";
++            package = k3s;
+             extraFlags = [
+               "--datastore-endpoint=\"http://192.168.1.1:2379\""
+               "--disable coredns"
