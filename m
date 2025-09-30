@@ -1,55 +1,91 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] pocket-casts: pocket-casts: 0.10.3 -> 0.10.4, use electron_36
-Date: Tue, 30 Sep 2025 17:02:32 +0000
-Message-ID: <447537@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/48] lib/types: refactor attrTag
+Date: Tue, 30 Sep 2025 17:02:33 +0000
+Message-ID: <447536.patch.a0c821a85631@nixpkgs.nixlore.dev>
+In-Reply-To: <447536@nixpkgs.nixlore.dev>
+References: <447536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447537
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/a0c821a856311ae1336fa014268df4e1d4e0d98e
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/427691 and https://github.com/NixOS/nixpkgs/pull/447494.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ lib/types.nix | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447537
-base-commit: 6a3127dff101b7f25e6c77129b273d53e7bae5f6
+diff --git a/lib/types.nix b/lib/types.nix
+index 66e6b4b455ac..c7f2ac2b29d1 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -950,16 +950,13 @@ let
+           nestedTypes.elemType = elemType;
+         };
+ 
+-      attrTag =
+-        tags:
+-        let
+-          tags_ = tags;
+-        in
++      attrTag = mkOptionType (
++        self: tags':
+         let
+           tags = mapAttrs (
+             n: opt:
+             builtins.addErrorContext
+-              "while checking that attrTag tag ${lib.strings.escapeNixIdentifier n} is an option with a type${inAttrPosSuffix tags_ n}"
++              "while checking that attrTag tag ${lib.strings.escapeNixIdentifier n} is an option with a type${inAttrPosSuffix tags' n}"
+               (
+                 throwIf (opt._type or null != "option")
+                   "In attrTag, each tag value must be an option, but tag ${lib.strings.escapeNixIdentifier n} ${
+@@ -976,23 +973,23 @@ let
+                   declarations =
+                     opt.declarations or (
+                       let
+-                        pos = builtins.unsafeGetAttrPos n tags_;
++                        pos = builtins.unsafeGetAttrPos n tags';
+                       in
+                       if pos == null then [ ] else [ pos.file ]
+                     );
+                   declarationPositions =
+                     opt.declarationPositions or (
+                       let
+-                        pos = builtins.unsafeGetAttrPos n tags_;
++                        pos = builtins.unsafeGetAttrPos n tags';
+                       in
+                       if pos == null then [ ] else [ pos ]
+                     );
+                 }
+               )
+-          ) tags_;
++          ) tags';
+           choicesStr = concatMapStringsSep ", " lib.strings.escapeNixIdentifier (attrNames tags);
+         in
+-        mkOptionType {
++        {
+           name = "attrTag";
+           description = "attribute-tagged union";
+           descriptionClass = "noun";
+@@ -1022,8 +1019,8 @@ let
+             else
+               throw "The option `${showOption loc}` is defined as ${lib.strings.escapeNixIdentifier choice}, but ${lib.strings.escapeNixIdentifier choice} is not among the valid choices (${choicesStr}). Value ${choice} was defined in ${showFiles (getFiles defs)}.";
+           nestedTypes = tags;
+-          functor = defaultFunctor "attrTag" // {
+-            type = { tags, ... }: types.attrTag tags;
++          functor = defaultFunctor self // {
++            type = { tags, ... }: self.__constructor__ tags;
+             payload = { inherit tags; };
+             binOp =
+               let
+@@ -1057,7 +1054,8 @@ let
+                   ) (builtins.intersectAttrs a.tags b.tags);
+               };
+           };
+-        };
++        }
++      );
+ 
+       # A value produced by `lib.mkLuaInline`
+       luaInline = mkOptionType {
