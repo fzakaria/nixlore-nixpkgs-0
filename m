@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sloth-app: 3.3 -> 3.4, add myself to maintainers
-Date: Tue, 30 Sep 2025 21:09:09 +0000
-Message-ID: <445175.c3353815390@nixpkgs.nixlore.dev>
-In-Reply-To: <445175@nixpkgs.nixlore.dev>
-References: <445175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcec: enable build on darwin platform
+Date: Tue, 30 Sep 2025 22:01:31 +0000
+Message-ID: <445550.r3286837463@nixpkgs.nixlore.dev>
+In-Reply-To: <445550@nixpkgs.nixlore.dev>
+References: <445550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445175#issuecomment-3353815390
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445550#pullrequestreview-3286837463
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #447583
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
