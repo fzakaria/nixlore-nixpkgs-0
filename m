@@ -1,42 +1,42 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] emacsPackages.cask: 0.9.0 -> 0.9.1
-Date: Tue, 30 Sep 2025 19:00:54 +0000
-Message-ID: <447561.patch.60e41baf4495@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] emacsPackages.cask: improve patch substitution
+Date: Tue, 30 Sep 2025 19:00:55 +0000
+Message-ID: <447561.patch.ac7cb9a8458c@nixpkgs.nixlore.dev>
 In-Reply-To: <447561@nixpkgs.nixlore.dev>
 References: <447561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447561/commits/60e41baf4495dfa50821cec928ed9d0e8f2f160d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447561/commits/ac7cb9a8458cbd5084f8c6ed17d7a02689c155f3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/cask/cask/compare/v0.9.0...v0.9.1
-(cherry picked from commit 6d7351801cf49a5a065f5acd867188a9d9210b0f)
+- use --replace-fail to fail fast
+- use shell variable melpaVersion to avoid a string interperation
+- use shell variable ename to be consistent with other code and to
+  avoid hardcoding
+
+(cherry picked from commit be406552d6d46b5619eefe6f006b3647747e1a3c)
 ---
- .../emacs/elisp-packages/manual-packages/cask/package.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../emacs/elisp-packages/manual-packages/cask/package.nix   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
-index cdf142086385..5cc1b63a38ba 100644
+index 5cc1b63a38ba..27a93c3fb898 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
-@@ -40,14 +40,14 @@ melpaBuild (
-   in
-   {
-     pname = "cask";
--    version = "0.9.0";
-+    version = "0.9.1";
+@@ -74,10 +74,10 @@ melpaBuild (
+       shut-up
+     ];
  
-     src = fetchFromGitHub {
-       name = "cask-source-${finalAttrs.version}";
-       owner = "cask";
-       repo = "cask";
-       rev = "v${finalAttrs.version}";
--      hash = "sha256-91rJFsp2SLk/JY+v6G5JmXH5bg9QnT+qhI8ccNJlI4A=";
-+      hash = "sha256-/vinpQ51AuaTbXW4L4MnVonyfzTMvHUF4HViSPBKZxs=";
-     };
+-    # use melpaVersion so that it works for unstable releases too
+     postPatch = ''
+-      lispdir=$out/share/emacs/site-lisp/elpa/cask-${finalAttrs.melpaVersion} \
+-        substituteAllInPlace bin/cask
++      # use melpaVersion so that it works for unstable releases too
++      substituteInPlace bin/cask \
++        --replace-fail @lispdir@ $out/share/emacs/site-lisp/elpa/$ename-$melpaVersion
+     '';
  
-     nativeBuildInputs = [ installShellFiles ];
+     postInstall = ''
