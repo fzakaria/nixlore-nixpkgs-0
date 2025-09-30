@@ -1,19 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librttopo,libspatialite: fix cross compilation
-Date: Tue, 30 Sep 2025 08:23:11 +0000
-Message-ID: <447241.r3283216839@nixpkgs.nixlore.dev>
-In-Reply-To: <447241@nixpkgs.nixlore.dev>
-References: <447241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
+Date: Tue, 30 Sep 2025 08:23:23 +0000
+Message-ID: <447375.c3350634439@nixpkgs.nixlore.dev>
+In-Reply-To: <447375@nixpkgs.nixlore.dev>
+References: <447375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447241#pullrequestreview-3283216839
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#issuecomment-3350634439
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I am not sure why I was mentioned here?
 
-Looks good. Thank you Nikolay.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Sorry miss pinned, meant to pin @traverseda since traverseda is the maintainer of py-slvs.
