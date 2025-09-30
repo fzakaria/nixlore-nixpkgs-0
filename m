@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulu21: 21.0.4 -> 21.0.8
-Date: Tue, 30 Sep 2025 07:38:18 +0000
-Message-ID: <435705.c3350419362@nixpkgs.nixlore.dev>
-In-Reply-To: <435705@nixpkgs.nixlore.dev>
-References: <435705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geos: 3.13.1 -> 3.14.0
+Date: Tue, 30 Sep 2025 08:28:58 +0000
+Message-ID: <435608.c3350657264@nixpkgs.nixlore.dev>
+In-Reply-To: <435608@nixpkgs.nixlore.dev>
+References: <435608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435705#issuecomment-3350419362
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435608#issuecomment-3350657264
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #447408
+Done in https://github.com/NixOS/nixpkgs/pull/445802
