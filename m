@@ -1,55 +1,70 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-25.05 backport] nodejs_22: 22.19.0 -> 22.20.0
-Date: Tue, 30 Sep 2025 16:15:51 +0000
-Message-ID: <447518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_22: 22.19.0 -> 22.20.0
+Date: Tue, 30 Sep 2025 16:15:52 +0000
+Message-ID: <447518.patch.99598ac71b10@nixpkgs.nixlore.dev>
+In-Reply-To: <447518@nixpkgs.nixlore.dev>
+References: <447518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447518/commits/99598ac71b10d57bb5bcf7d237ebe07f383467c5
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/445791. The added patch is necessary on 25.05 as we're not going to backport the GYP update out of precaution.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit b7b1ce197f43b6b916ac8e8cc4b2cc736a5e8f05)
 ---
+ pkgs/development/web/nodejs/nodejs.nix |  4 ++++
+ pkgs/development/web/nodejs/v22.nix    | 15 ++++++++++++---
+ 2 files changed, 16 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447518
-base-commit: b9ea3c54cfa90ca05293600bcb794a18085c9c57
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index fd84c71c0159..4afd9b058240 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -442,6 +442,10 @@ let
+             ]
+             # Those are annoyingly flaky, but not enough to be marked as such upstream.
+             ++ lib.optional (majorVersion == "22") "test-child-process-stdout-flush-exit"
++            ++ lib.optionals (majorVersion == "22" && stdenv.buildPlatform.isDarwin) [
++              "test-cluster-dgram-1"
++              "test/sequential/test-http-server-request-timeouts-mixed.js"
++            ]
+           )
+         }"
+       ];
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index 19440edf6a8d..f88c22b409de 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -17,8 +17,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "22.19.0";
+-  sha256 = "0272acfce50ce9ad060288321b1092719a7f19966f81419835410c59c09daa46";
++  version = "22.20.0";
++  sha256 = "ff7a6a6e8a1312af5875e40058351c4f890d28ab64c32f12b2cc199afa22002d";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+@@ -47,9 +47,18 @@ buildNodejs {
+     ++ [
+       ./configure-armv6-vfpv2.patch
+       ./disable-darwin-v8-system-instrumentation-node19.patch
+-      ./bypass-darwin-xcrun-node16.patch
+       ./node-npm-build-npm-package-logic.patch
+       ./use-correct-env-in-tests.patch
+       ./bin-sh-node-run-v22.patch
++
++      # TODO: newer GYP versions have been patched to be more compatible with Nix sandbox. We need
++      # to adapt our patch to this newer version, see https://github.com/NixOS/nixpkgs/pull/434742.
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/886e4b3b534a9f3ad2facbc99097419e06615900.patch?full_index=1";
++        hash = "sha256-dg/wVkD3iFS7RNjmvMDGw+ONScEjynlkRXqVxdF45TM=";
++        includes = [ "tools/gyp/pylib/gyp/xcode_emulation.py" ];
++        revert = true;
++      })
++      ./bypass-darwin-xcrun-node16.patch
+     ];
+ }
