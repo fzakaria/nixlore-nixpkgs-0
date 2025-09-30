@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vytautassurvila.csharp-ls: init at 0.0.27
-Date: Tue, 30 Sep 2025 15:09:54 +0000
-Message-ID: <443838.merged.1759244994@nixpkgs.nixlore.dev>
-In-Reply-To: <443838@nixpkgs.nixlore.dev>
-References: <443838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-plugins: init at 0.2.3
+Date: Tue, 30 Sep 2025 19:50:56 +0000
+Message-ID: <443828.c3353576484@nixpkgs.nixlore.dev>
+In-Reply-To: <443828@nixpkgs.nixlore.dev>
+References: <443828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443838
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828#issuecomment-3353576484
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56c70eb5d4559bbe3644e4ebecdb26a0f27fa395.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5899
