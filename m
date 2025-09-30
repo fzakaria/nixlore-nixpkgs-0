@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pykka: 4.3.0 -> 4.4.0
-Date: Tue, 30 Sep 2025 06:35:00 +0000
-Message-ID: <447330.merged.1759214100@nixpkgs.nixlore.dev>
-In-Reply-To: <447330@nixpkgs.nixlore.dev>
-References: <447330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.126 -> 2.0.0
+Date: Tue, 30 Sep 2025 06:35:17 +0000
+Message-ID: <447262.r3282807408@nixpkgs.nixlore.dev>
+In-Reply-To: <447262@nixpkgs.nixlore.dev>
+References: <447262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447330
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447262#pullrequestreview-3282807408
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84447cb7f7ddfbf8047a0babed895f5cf45af156.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
