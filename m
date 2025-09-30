@@ -1,17 +1,20 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.asyncssh: 2.21.0 -> 2.21.1
-Date: Tue, 30 Sep 2025 21:49:06 +0000
-Message-ID: <447146.r3286809855@nixpkgs.nixlore.dev>
-In-Reply-To: <447146@nixpkgs.nixlore.dev>
-References: <447146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] cygwin: add a system builder with a working nix
+Date: Tue, 30 Sep 2025 21:50:08 +0000
+Message-ID: <447520.c3353912625@nixpkgs.nixlore.dev>
+In-Reply-To: <447520@nixpkgs.nixlore.dev>
+References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447146#pullrequestreview-3286809855
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520#issuecomment-3353912625
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Could make a SFX archive with 7zip
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Maybe worth a look if it can:
+
+- run some custom commands before extracting (e.g. `fsutil file setCaseSensitiveInfo`)
+- create symlinks properly
