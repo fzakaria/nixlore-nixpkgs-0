@@ -1,38 +1,47 @@
 From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/podman: Add test for rootful --userns=auto
-Date: Tue, 30 Sep 2025 09:03:41 +0000
-Message-ID: <447424.patch.ef434965056e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/podman: Create user 'containers'
+Date: Tue, 30 Sep 2025 09:03:42 +0000
+Message-ID: <447424.patch.e95a85fac64a@nixpkgs.nixlore.dev>
 In-Reply-To: <447424@nixpkgs.nixlore.dev>
 References: <447424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447424/commits/ef434965056e577342bbd9a4e89e6d5de885216b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447424/commits/e95a85fac64a082f1426817f9c9d96751452cf70
 X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This user is required by podman for running containers with
+--userns=auto: It uses it acquire the necessary subuid ranges from.
+
+See https://docs.podman.io/en/latest/markdown/podman-run.1.html#userns-mode
+
+Without it, running a rootful --userns=auto results in:
+ERRO[0002] Cannot find mappings for user "containers": no subuid ranges found for user "containers" in /etc/subuid
+
+Fixes #444449.
 ---
- nixos/tests/podman/default.nix | 9 +++++++++
+ nixos/modules/virtualisation/podman/default.nix | 9 +++++++++
  1 file changed, 9 insertions(+)
 
-diff --git a/nixos/tests/podman/default.nix b/nixos/tests/podman/default.nix
-index 2f2788591574..cea4e73427c1 100644
---- a/nixos/tests/podman/default.nix
-+++ b/nixos/tests/podman/default.nix
-@@ -119,6 +119,15 @@ import ../make-test-python.nix (
-           rootful.succeed("podman stop sleeping")
-           rootful.succeed("podman rm sleeping")
+diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+index b6ab82b1acb5..a33a7ff2a3c0 100644
+--- a/nixos/modules/virtualisation/podman/default.nix
++++ b/nixos/modules/virtualisation/podman/default.nix
+@@ -315,6 +315,15 @@ in
  
-+      with subtest("Run container with --userns=auto"):
-+          rootful.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-+          rootful.succeed(
-+              "podman run -d --userns=auto --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-+          )
-+          rootful.succeed("podman ps | grep sleeping")
-+          rootful.succeed("podman stop sleeping")
-+          rootful.succeed("podman rm sleeping")
+       users.groups.podman = { };
+ 
++      # User 'containers' is required by podman when running in rootful mode with --userns=auto
++      users.users.containers = {
++        isSystemUser = true;
++        autoSubUidGidRange = true;
++        description = "User required by podman to get subuids from.";
++        group = "containers";
++      };
++      users.groups.containers = { };
 +
-       # now without installed runc
-       with subtest("Run runc-less container as root with runc"):
-           rootful_norunc.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
+       assertions = [
+         {
+           assertion = cfg.dockerCompat -> !config.virtualisation.docker.enable;
