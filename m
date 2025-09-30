@@ -1,75 +1,55 @@
-From: "yunfachi" <yunfachi@gmail.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/48] lib/types: refactor pathWith
+Subject: [PATCH 0/2] [25.05] pocket-casts: pocket-casts: 0.10.3 -> 0.10.4, use electron_36
 Date: Tue, 30 Sep 2025 17:02:32 +0000
-Message-ID: <447536.patch.3cfe656f4cd8@nixpkgs.nixlore.dev>
-In-Reply-To: <447536@nixpkgs.nixlore.dev>
-References: <447536@nixpkgs.nixlore.dev>
+Message-ID: <447537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/3cfe656f4cd84b5dc20cb237fe812701f6fab842
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447537
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/types.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/427691 and https://github.com/NixOS/nixpkgs/pull/447494.
 
-diff --git a/lib/types.nix b/lib/types.nix
-index e53a9c61fa87..66e6b4b455ac 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -717,28 +717,26 @@ let
-         inStore = true;
-       };
- 
--      pathWith =
-+      pathWith = mkOptionType (
-+        self:
-         {
-           inStore ? null,
-           absolute ? null,
-         }:
-         throwIf (inStore != null && absolute != null && inStore && !absolute)
-           "In pathWith, inStore means the path must be absolute"
--          mkOptionType
-           {
-             name = "path";
--            description = (
-+            description =
-               (if absolute == null then "" else (if absolute then "absolute " else "relative "))
-               + "path"
-               + (
-                 if inStore == null then "" else (if inStore then " in the Nix store" else " not in the Nix store")
--              )
--            );
-+              );
-             descriptionClass = "noun";
- 
-             merge = mergeEqualOption;
--            functor = defaultFunctor "path" // {
--              type = pathWith;
-+            functor = defaultFunctor self // {
-               payload = { inherit inStore absolute; };
-               binOp = lhs: rhs: if lhs == rhs then lhs else null;
-             };
-@@ -755,14 +753,15 @@ let
-                     /. + builtins.unsafeDiscardStringContext x
-                 );
-                 isAbsolute = builtins.substring 0 1 (toString x) == "/";
--                isExpectedType = (
-+                isExpectedType =
-                   if inStore == null || inStore then isStringLike x else isString x # Do not allow a true path, which could be copied to the store later on.
--                );
-+                ;
-               in
-               isExpectedType
-               && (inStore == null || inStore == isInStore)
-               && (absolute == null || absolute == isAbsolute);
--          };
-+          }
-+      );
- 
-       listOf =
-         elemType:
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447537
+base-commit: 6a3127dff101b7f25e6c77129b273d53e7bae5f6
