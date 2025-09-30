@@ -1,91 +1,43 @@
-From: "yunfachi" <yunfachi@gmail.com>
+From: "Jon Hermansen" <jon@jh86.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/48] lib/types: refactor attrTag
+Subject: [PATCH 1/2] pocket-casts: 0.10.3 -> 0.10.4
 Date: Tue, 30 Sep 2025 17:02:33 +0000
-Message-ID: <447536.patch.a0c821a85631@nixpkgs.nixlore.dev>
-In-Reply-To: <447536@nixpkgs.nixlore.dev>
-References: <447536@nixpkgs.nixlore.dev>
+Message-ID: <447537.patch.d638d7bec6fe@nixpkgs.nixlore.dev>
+In-Reply-To: <447537@nixpkgs.nixlore.dev>
+References: <447537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/a0c821a856311ae1336fa014268df4e1d4e0d98e
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447537/commits/d638d7bec6fe1c17a774d5e4cbc6c9b9b1f97cd0
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 55c16901c35a3e320070803851cfd1d921a1c6cc)
 ---
- lib/types.nix | 24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+ pkgs/by-name/po/pocket-casts/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 66e6b4b455ac..c7f2ac2b29d1 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -950,16 +950,13 @@ let
-           nestedTypes.elemType = elemType;
-         };
+diff --git a/pkgs/by-name/po/pocket-casts/package.nix b/pkgs/by-name/po/pocket-casts/package.nix
+index 1f9b0af02a86..2cb63dabe04a 100644
+--- a/pkgs/by-name/po/pocket-casts/package.nix
++++ b/pkgs/by-name/po/pocket-casts/package.nix
+@@ -10,16 +10,16 @@
  
--      attrTag =
--        tags:
--        let
--          tags_ = tags;
--        in
-+      attrTag = mkOptionType (
-+        self: tags':
-         let
-           tags = mapAttrs (
-             n: opt:
-             builtins.addErrorContext
--              "while checking that attrTag tag ${lib.strings.escapeNixIdentifier n} is an option with a type${inAttrPosSuffix tags_ n}"
-+              "while checking that attrTag tag ${lib.strings.escapeNixIdentifier n} is an option with a type${inAttrPosSuffix tags' n}"
-               (
-                 throwIf (opt._type or null != "option")
-                   "In attrTag, each tag value must be an option, but tag ${lib.strings.escapeNixIdentifier n} ${
-@@ -976,23 +973,23 @@ let
-                   declarations =
-                     opt.declarations or (
-                       let
--                        pos = builtins.unsafeGetAttrPos n tags_;
-+                        pos = builtins.unsafeGetAttrPos n tags';
-                       in
-                       if pos == null then [ ] else [ pos.file ]
-                     );
-                   declarationPositions =
-                     opt.declarationPositions or (
-                       let
--                        pos = builtins.unsafeGetAttrPos n tags_;
-+                        pos = builtins.unsafeGetAttrPos n tags';
-                       in
-                       if pos == null then [ ] else [ pos ]
-                     );
-                 }
-               )
--          ) tags_;
-+          ) tags';
-           choicesStr = concatMapStringsSep ", " lib.strings.escapeNixIdentifier (attrNames tags);
-         in
--        mkOptionType {
-+        {
-           name = "attrTag";
-           description = "attribute-tagged union";
-           descriptionClass = "noun";
-@@ -1022,8 +1019,8 @@ let
-             else
-               throw "The option `${showOption loc}` is defined as ${lib.strings.escapeNixIdentifier choice}, but ${lib.strings.escapeNixIdentifier choice} is not among the valid choices (${choicesStr}). Value ${choice} was defined in ${showFiles (getFiles defs)}.";
-           nestedTypes = tags;
--          functor = defaultFunctor "attrTag" // {
--            type = { tags, ... }: types.attrTag tags;
-+          functor = defaultFunctor self // {
-+            type = { tags, ... }: self.__constructor__ tags;
-             payload = { inherit tags; };
-             binOp =
-               let
-@@ -1057,7 +1054,8 @@ let
-                   ) (builtins.intersectAttrs a.tags b.tags);
-               };
-           };
--        };
-+        }
-+      );
+ buildNpmPackage rec {
+   pname = "pocket-casts";
+-  version = "0.10.3";
++  version = "0.10.4";
  
-       # A value produced by `lib.mkLuaInline`
-       luaInline = mkOptionType {
+   src = fetchFromGitHub {
+     owner = "felicianotech";
+     repo = "pocket-casts-desktop-app";
+     rev = "v${version}";
+-    hash = "sha256-IhH5nZ2kXVW2D8cMmVyMX4xZLnzfMAp2gwQgZgHOItY=";
++    hash = "sha256-Wg08X0GPdWDgVNK7na14hU+3WCeEBRviWyL7K3MOrfY=";
+   };
+ 
+-  npmDepsHash = "sha256-oLZ81SA+eO20sUc2cwba3cc6vu1Qf/lNkIfzK2CQdrw=";
++  npmDepsHash = "sha256-64O3NTWxMN9fxYlBao5COeMFwDnKfbyKI5+/quRb8O0=";
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
