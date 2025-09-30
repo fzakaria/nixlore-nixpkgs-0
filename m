@@ -1,15 +1,29 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrooge: switch to qt6
-Date: Tue, 30 Sep 2025 18:21:36 +0000
-Message-ID: <438581.closed.1759256496@nixpkgs.nixlore.dev>
-In-Reply-To: <438581@nixpkgs.nixlore.dev>
-References: <438581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calceph: init at 4.0.5
+Date: Tue, 30 Sep 2025 21:04:52 +0000
+Message-ID: <438803.rc2392832686@nixpkgs.nixlore.dev>
+In-Reply-To: <438803.patch.aaf94dac7257@nixpkgs.nixlore.dev>
+References: <438803@nixpkgs.nixlore.dev> <438803.patch.aaf94dac7257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438581
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438803#discussion_r2392832686
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ca/calceph/package.nix b/pkgs/by-name/ca/calceph/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "calceph";
+> +  version = "4.0.5";
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.obspm.fr";
+> +    owner = "imcce_calceph";
+> +    repo = pname;
+
+```suggestion
+    repo = "calceph";
+```
