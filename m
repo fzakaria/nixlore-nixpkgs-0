@@ -1,844 +1,153 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] various: migrate rev to tag
-Date: Tue, 30 Sep 2025 02:28:31 +0000
-Message-ID: <447368.patch.5ca7c1b0723e@nixpkgs.nixlore.dev>
-In-Reply-To: <447368@nixpkgs.nixlore.dev>
-References: <447368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openobserve: skip tests requiring database setup
+Date: Tue, 30 Sep 2025 02:31:40 +0000
+Message-ID: <447344.c3349713679@nixpkgs.nixlore.dev>
+In-Reply-To: <447344@nixpkgs.nixlore.dev>
+References: <447344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447368/commits/5ca7c1b0723e440cda3c34860bd5baaca4a321a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447344#issuecomment-3349713679
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_3/_3proxy/package.nix                | 2 +-
- pkgs/by-name/_6/_6tunnel/package.nix               | 2 +-
- pkgs/by-name/_9/_9pfs/package.nix                  | 2 +-
- pkgs/by-name/aa/aarch64-esr-decoder/package.nix    | 4 ++--
- pkgs/by-name/ab/aba/package.nix                    | 2 +-
- pkgs/by-name/ab/abi-compliance-checker/package.nix | 2 +-
- pkgs/by-name/ab/abi-dumper/package.nix             | 2 +-
- pkgs/by-name/ad/adapta-backgrounds/package.nix     | 2 +-
- pkgs/by-name/ad/adapta-gtk-theme/package.nix       | 2 +-
- pkgs/by-name/ad/adapta-kde-theme/package.nix       | 2 +-
- pkgs/by-name/ad/adementary-theme/package.nix       | 2 +-
- pkgs/by-name/ad/adguardian/package.nix             | 2 +-
- pkgs/by-name/ae/aeron-cpp/package.nix              | 2 +-
- pkgs/by-name/ah/aha/package.nix                    | 2 +-
- pkgs/by-name/ah/ahoviewer/package.nix              | 2 +-
- pkgs/by-name/ai/aircrack-ng/package.nix            | 2 +-
- pkgs/by-name/ai/airspyhf/package.nix               | 2 +-
- pkgs/by-name/al/alacarte/package.nix               | 2 +-
- pkgs/by-name/al/alarm-clock-applet/package.nix     | 2 +-
- pkgs/by-name/al/alejandra/package.nix              | 2 +-
- pkgs/by-name/al/alembic/package.nix                | 2 +-
- pkgs/by-name/al/alice-lg/package.nix               | 2 +-
- pkgs/by-name/al/alpnpass/package.nix               | 2 +-
- pkgs/by-name/am/amd-libflame/package.nix           | 2 +-
- pkgs/by-name/an/analog/package.nix                 | 2 +-
- pkgs/by-name/an/anders/package.nix                 | 2 +-
- pkgs/by-name/an/anewer/package.nix                 | 2 +-
- pkgs/by-name/an/angsd/package.nix                  | 2 +-
- pkgs/by-name/an/anime-downloader/package.nix       | 2 +-
- pkgs/by-name/an/ansible-cmdb/package.nix           | 2 +-
- pkgs/by-name/ao/aoc-cli/package.nix                | 2 +-
- pkgs/by-name/ao/aocl-utils/package.nix             | 2 +-
- pkgs/by-name/ap/apfel/package.nix                  | 2 +-
- pkgs/by-name/ap/appeditor/package.nix              | 2 +-
- pkgs/by-name/ap/appindicator-sharp/package.nix     | 4 ++--
- pkgs/by-name/ar/arc-icon-theme/package.nix         | 2 +-
- pkgs/by-name/ar/arc-kde-theme/package.nix          | 2 +-
- pkgs/by-name/ar/arc-theme/package.nix              | 2 +-
- pkgs/by-name/ar/arduino-mk/package.nix             | 2 +-
- pkgs/by-name/ar/arduinoOTA/package.nix             | 2 +-
- pkgs/by-name/ar/argp-standalone/package.nix        | 2 +-
- pkgs/by-name/ar/ariang/package.nix                 | 2 +-
- pkgs/by-name/ar/aribb25/package.nix                | 2 +-
- pkgs/by-name/ar/arkade/package.nix                 | 2 +-
- pkgs/by-name/ar/arp-scan/package.nix               | 2 +-
- pkgs/by-name/as/asusctl/package.nix                | 2 +-
- pkgs/by-name/at/atomic-operator/package.nix        | 2 +-
- pkgs/by-name/at/atomicparsley/package.nix          | 2 +-
- pkgs/by-name/au/audiowaveform/package.nix          | 2 +-
- pkgs/by-name/au/autologin/package.nix              | 2 +-
- pkgs/by-name/au/automysqlbackup/package.nix        | 2 +-
- pkgs/by-name/au/autotrace/package.nix              | 2 +-
- pkgs/by-name/av/avra/package.nix                   | 2 +-
- pkgs/by-name/aw/await/package.nix                  | 2 +-
- pkgs/by-name/aw/aws-gate/package.nix               | 2 +-
- pkgs/by-name/aw/aws-sdk-cpp/package.nix            | 2 +-
- pkgs/by-name/aw/awslogs/package.nix                | 2 +-
- pkgs/by-name/ay/ayatana-ido/package.nix            | 2 +-
- 58 files changed, 60 insertions(+), 60 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/_3/_3proxy/package.nix b/pkgs/by-name/_3/_3proxy/package.nix
-index c85a8cb392c2..2403efe6b346 100644
---- a/pkgs/by-name/_3/_3proxy/package.nix
-+++ b/pkgs/by-name/_3/_3proxy/package.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "3proxy";
-     repo = "3proxy";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-uy6flZ1a7o02pr5O0pgl9zCjh8mE9W5JxotJeBMB16A=";
-   };
- 
-diff --git a/pkgs/by-name/_6/_6tunnel/package.nix b/pkgs/by-name/_6/_6tunnel/package.nix
-index ac9b5d2f3881..4e4da7039586 100644
---- a/pkgs/by-name/_6/_6tunnel/package.nix
-+++ b/pkgs/by-name/_6/_6tunnel/package.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "wojtekka";
-     repo = "6tunnel";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-ftTAFjHlXRrXH6co8bX0RY092lAmv15svZn4BKGVuq0=";
-   };
- 
-diff --git a/pkgs/by-name/_9/_9pfs/package.nix b/pkgs/by-name/_9/_9pfs/package.nix
-index 7305505aecb2..9d31973a4a52 100644
---- a/pkgs/by-name/_9/_9pfs/package.nix
-+++ b/pkgs/by-name/_9/_9pfs/package.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "ftrvxmtrx";
-     repo = "9pfs";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-nlJ4Zh13T78r0Dn3Ky/XLhipeMbMFbn0qGCJnUCBd3Y=";
-   };
- 
-diff --git a/pkgs/by-name/aa/aarch64-esr-decoder/package.nix b/pkgs/by-name/aa/aarch64-esr-decoder/package.nix
-index c47ce2d356b3..e64a4e7adaa5 100644
---- a/pkgs/by-name/aa/aarch64-esr-decoder/package.nix
-+++ b/pkgs/by-name/aa/aarch64-esr-decoder/package.nix
-@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "aarch64-esr-decoder";
--    rev = version;
-+    tag = version;
-     hash = "sha256-ZpSrz7iwwzNrK+bFTMn5MPx4Zjceao9NKhjAyjuPLWY=";
-   };
- 
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Utility for decoding aarch64 ESR register values";
-     homepage = "https://github.com/google/aarch64-esr-decoder";
--    changelog = "https://github.com/google/aarch64-esr-decoder/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/google/aarch64-esr-decoder/blob/${version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ jmbaur ];
-     mainProgram = "aarch64-esr-decoder";
-diff --git a/pkgs/by-name/ab/aba/package.nix b/pkgs/by-name/ab/aba/package.nix
-index 768b176a3429..50b022ae117f 100644
---- a/pkgs/by-name/ab/aba/package.nix
-+++ b/pkgs/by-name/ab/aba/package.nix
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage {
-   src = fetchFromSourcehut {
-     owner = "~onemoresuza";
-     repo = "aba";
--    rev = version;
-+    tag = version;
-     hash = "sha256-2zVQNchL4DFh2v2/kwupJTBSmXiKqlxzUMrP9TbfCMs=";
-   };
- 
-diff --git a/pkgs/by-name/ab/abi-compliance-checker/package.nix b/pkgs/by-name/ab/abi-compliance-checker/package.nix
-index 4351670a8c6e..08b0161b220f 100644
---- a/pkgs/by-name/ab/abi-compliance-checker/package.nix
-+++ b/pkgs/by-name/ab/abi-compliance-checker/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "lvc";
-     repo = "abi-compliance-checker";
--    rev = version;
-+    tag = version;
-     sha256 = "1f1f9j2nf9j83sfl2ljadch99v6ha8rq8xm7ax5akc05hjpyckij";
-   };
- 
-diff --git a/pkgs/by-name/ab/abi-dumper/package.nix b/pkgs/by-name/ab/abi-dumper/package.nix
-index 863a42df406d..fc0eaffc4e55 100644
---- a/pkgs/by-name/ab/abi-dumper/package.nix
-+++ b/pkgs/by-name/ab/abi-dumper/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "lvc";
-     repo = "abi-dumper";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-BefDMeKHx4MNU6SyX5UpQnwdI+zqap7zunsgdWG/2xc=";
-   };
- 
-diff --git a/pkgs/by-name/ad/adapta-backgrounds/package.nix b/pkgs/by-name/ad/adapta-backgrounds/package.nix
-index bf4cc0ab8f10..18aac63bf065 100644
---- a/pkgs/by-name/ad/adapta-backgrounds/package.nix
-+++ b/pkgs/by-name/ad/adapta-backgrounds/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "adapta-project";
-     repo = "adapta-backgrounds";
--    rev = version;
-+    tag = version;
-     sha256 = "04hmbmzf97rsii8gpwy3wkljy5xhxmlsl34d63s6hfy05knclydj";
-   };
- 
-diff --git a/pkgs/by-name/ad/adapta-gtk-theme/package.nix b/pkgs/by-name/ad/adapta-gtk-theme/package.nix
-index 02542511e9e8..7bb6862f0463 100644
---- a/pkgs/by-name/ad/adapta-gtk-theme/package.nix
-+++ b/pkgs/by-name/ad/adapta-gtk-theme/package.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "adapta-project";
-     repo = "adapta-gtk-theme";
--    rev = version;
-+    tag = version;
-     sha256 = "19skrhp10xx07hbd0lr3d619vj2im35d8p9rmb4v4zacci804q04";
-   };
- 
-diff --git a/pkgs/by-name/ad/adapta-kde-theme/package.nix b/pkgs/by-name/ad/adapta-kde-theme/package.nix
-index 67ba82d42556..54c5cb2de524 100644
---- a/pkgs/by-name/ad/adapta-kde-theme/package.nix
-+++ b/pkgs/by-name/ad/adapta-kde-theme/package.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "PapirusDevelopmentTeam";
-     repo = "adapta-kde";
--    rev = version;
-+    tag = version;
-     sha256 = "1q85678sff8is2kwvgd703ckcns42gdga2c1rqlp61gb6bqf09j8";
-   };
- 
-diff --git a/pkgs/by-name/ad/adementary-theme/package.nix b/pkgs/by-name/ad/adementary-theme/package.nix
-index 9c844a14655f..f3602d778131 100644
---- a/pkgs/by-name/ad/adementary-theme/package.nix
-+++ b/pkgs/by-name/ad/adementary-theme/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "hrdwrrsk";
-     repo = "adementary-theme";
--    rev = version;
-+    tag = version;
-     sha256 = "14y5s18g9r2c1ciw1skfksn09gvqgy8vjvwbr0z8gacf0jc2apqk";
-   };
- 
-diff --git a/pkgs/by-name/ad/adguardian/package.nix b/pkgs/by-name/ad/adguardian/package.nix
-index 1e3331099c55..803b80a15027 100644
---- a/pkgs/by-name/ad/adguardian/package.nix
-+++ b/pkgs/by-name/ad/adguardian/package.nix
-@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "Lissy93";
-     repo = "AdGuardian-Term";
--    rev = version;
-+    tag = version;
-     hash = "sha256-WxrSmCwLnXXs5g/hN3xWE66P5n0RD/L9MJpf5N2iNtY=";
-   };
- 
-diff --git a/pkgs/by-name/ae/aeron-cpp/package.nix b/pkgs/by-name/ae/aeron-cpp/package.nix
-index 4504ed3d2781..015ff45435e7 100644
---- a/pkgs/by-name/ae/aeron-cpp/package.nix
-+++ b/pkgs/by-name/ae/aeron-cpp/package.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "real-logic";
-     repo = "aeron";
--    rev = version;
-+    tag = version;
-     hash = "sha256-sROEZVOfScrlqMLbfrPtw3LQCQ5TfMcrLiP6j/Z9rSM=";
-   };
- 
-diff --git a/pkgs/by-name/ah/aha/package.nix b/pkgs/by-name/ah/aha/package.nix
-index ebbdd7ca7348..943246c3a193 100644
---- a/pkgs/by-name/ah/aha/package.nix
-+++ b/pkgs/by-name/ah/aha/package.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchFromGitHub {
-     sha256 = "1gywad0rvvz3c5balz8cxsnx0562hj2ngzqyr8zsy2mb4pn0lpgv";
--    rev = version;
-+    tag = version;
-     repo = "aha";
-     owner = "theZiz";
-   };
-diff --git a/pkgs/by-name/ah/ahoviewer/package.nix b/pkgs/by-name/ah/ahoviewer/package.nix
-index bf811cf6347d..94e344065c89 100644
---- a/pkgs/by-name/ah/ahoviewer/package.nix
-+++ b/pkgs/by-name/ah/ahoviewer/package.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "ahodesuka";
-     repo = "ahoviewer";
--    rev = version;
-+    tag = version;
-     sha256 = "1avdl4qcpznvf3s2id5qi1vnzy4wgh6vxpnrz777a1s4iydxpcd8";
-   };
- 
-diff --git a/pkgs/by-name/ai/aircrack-ng/package.nix b/pkgs/by-name/ai/aircrack-ng/package.nix
-index fa846eb32859..da9e31f3d1c1 100644
---- a/pkgs/by-name/ai/aircrack-ng/package.nix
-+++ b/pkgs/by-name/ai/aircrack-ng/package.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "aircrack-ng";
-     repo = "aircrack-ng";
--    rev = version;
-+    tag = version;
-     hash = "sha256-niQDwiqi5GtBW5HIn0endnqPb/MqllcjsjXw4pTyFKY=";
-   };
- 
-diff --git a/pkgs/by-name/ai/airspyhf/package.nix b/pkgs/by-name/ai/airspyhf/package.nix
-index cc545cc91c12..972a80ebe038 100644
---- a/pkgs/by-name/ai/airspyhf/package.nix
-+++ b/pkgs/by-name/ai/airspyhf/package.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "airspy";
-     repo = "airspyhf";
--    rev = version;
-+    tag = version;
-     hash = "sha256-RKTMEDPeKcerJZtXTn8eAShxDcZUMgeQg/+7pEpMyVg=";
-   };
- 
-diff --git a/pkgs/by-name/al/alacarte/package.nix b/pkgs/by-name/al/alacarte/package.nix
-index a39f8f9435f2..697494c31942 100644
---- a/pkgs/by-name/al/alacarte/package.nix
-+++ b/pkgs/by-name/al/alacarte/package.nix
-@@ -23,7 +23,7 @@ python3.pkgs.buildPythonApplication rec {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "alacarte";
--    rev = version;
-+    tag = version;
-     hash = "sha256-sH/2ULI1QEqmgFIFFnOwsx2/+TMt+bPu0l0LUcnBgWg=";
-   };
- 
-diff --git a/pkgs/by-name/al/alarm-clock-applet/package.nix b/pkgs/by-name/al/alarm-clock-applet/package.nix
-index 1648badc73fd..36fc05d4e453 100644
---- a/pkgs/by-name/al/alarm-clock-applet/package.nix
-+++ b/pkgs/by-name/al/alarm-clock-applet/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "alarm-clock";
--    rev = version;
-+    tag = version;
-     hash = "sha256-10hkWWEsAUJnGeu35bR5d0RFKd9CKDZI7WGMzmEM3rI=";
-   };
- 
-diff --git a/pkgs/by-name/al/alejandra/package.nix b/pkgs/by-name/al/alejandra/package.nix
-index 7db35ca4d8fb..39e8a326200c 100644
---- a/pkgs/by-name/al/alejandra/package.nix
-+++ b/pkgs/by-name/al/alejandra/package.nix
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "kamadorueda";
-     repo = "alejandra";
--    rev = version;
-+    tag = version;
-     hash = "sha256-Oi1n2ncF4/AWeY6X55o2FddIRICokbciqFYK64XorYk=";
-   };
- 
-diff --git a/pkgs/by-name/al/alembic/package.nix b/pkgs/by-name/al/alembic/package.nix
-index 08a804fa1514..efbdecd13497 100644
---- a/pkgs/by-name/al/alembic/package.nix
-+++ b/pkgs/by-name/al/alembic/package.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "alembic";
-     repo = "alembic";
--    rev = version;
-+    tag = version;
-     hash = "sha256-R69UYyvLnMwv1JzEQ6S6elvR83Rmvc8acBJwSV/+hCk=";
-   };
- 
-diff --git a/pkgs/by-name/al/alice-lg/package.nix b/pkgs/by-name/al/alice-lg/package.nix
-index 52e26fd73e11..18f94a435d8e 100644
---- a/pkgs/by-name/al/alice-lg/package.nix
-+++ b/pkgs/by-name/al/alice-lg/package.nix
-@@ -18,7 +18,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "alice-lg";
-     repo = "alice-lg";
--    rev = version;
-+    tag = version;
-     hash = "sha256-DlmUurpu/bs/91fLsSQ3xJ8I8NWJweynMgV6Svkf0Uo=";
-   };
- 
-diff --git a/pkgs/by-name/al/alpnpass/package.nix b/pkgs/by-name/al/alpnpass/package.nix
-index a8d77f9d8cbc..d6a4511d628d 100644
---- a/pkgs/by-name/al/alpnpass/package.nix
-+++ b/pkgs/by-name/al/alpnpass/package.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "VerSprite";
-     repo = "alpnpass";
--    rev = version;
-+    tag = version;
-     hash = "sha256-hNZqGTV17rFSKLhZzNqH2E4SSb6Jhk7YQ4TN0HnE+9g=";
-   };
- 
-diff --git a/pkgs/by-name/am/amd-libflame/package.nix b/pkgs/by-name/am/amd-libflame/package.nix
-index 2ace3bcf5ff0..35453a68c634 100644
---- a/pkgs/by-name/am/amd-libflame/package.nix
-+++ b/pkgs/by-name/am/amd-libflame/package.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "amd";
-     repo = "libflame";
--    rev = version;
-+    tag = version;
-     hash = "sha256-9Z0e6RCJfqQlq3oT4fBu8rwPH1OWEKQ52rVDa0Y0rJU=";
-   };
- 
-diff --git a/pkgs/by-name/an/analog/package.nix b/pkgs/by-name/an/analog/package.nix
-index add6dff6eebd..6bfb07561a27 100644
---- a/pkgs/by-name/an/analog/package.nix
-+++ b/pkgs/by-name/an/analog/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "c-amie";
-     repo = "analog-ce";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-NCturEibnpl6+paUZezksHzP33WtAzfIolvBLeEHXjY=";
-   };
- 
-diff --git a/pkgs/by-name/an/anders/package.nix b/pkgs/by-name/an/anders/package.nix
-index 9943da5a735d..4c512c9629be 100644
---- a/pkgs/by-name/an/anders/package.nix
-+++ b/pkgs/by-name/an/anders/package.nix
-@@ -13,7 +13,7 @@ ocamlPackages.buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "groupoid";
-     repo = "anders";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-JUiZoo2rNLfgs94TlJqUNzul/7ODisCjSFAzhgSp1z4=";
-   };
- 
-diff --git a/pkgs/by-name/an/anewer/package.nix b/pkgs/by-name/an/anewer/package.nix
-index ced157d208e9..5a42a3887571 100644
---- a/pkgs/by-name/an/anewer/package.nix
-+++ b/pkgs/by-name/an/anewer/package.nix
-@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "ysf";
-     repo = "anewer";
--    rev = version;
-+    tag = version;
-     sha256 = "181mi674354bddnq894yyq587w7skjh35vn61i41vfi6lqz5dy3d";
-   };
- 
-diff --git a/pkgs/by-name/an/angsd/package.nix b/pkgs/by-name/an/angsd/package.nix
-index 3a63cced6076..f9c6d2775d62 100644
---- a/pkgs/by-name/an/angsd/package.nix
-+++ b/pkgs/by-name/an/angsd/package.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     owner = "ANGSD";
-     repo = "angsd";
-     sha256 = "sha256-Ppxgy54pAnqJUzNX5c12NHjKTQyEEcPSpCEEVOyZ/LA=";
--    rev = version;
-+    tag = version;
-   };
- 
-   patches = [
-diff --git a/pkgs/by-name/an/anime-downloader/package.nix b/pkgs/by-name/an/anime-downloader/package.nix
-index 5167e9414b94..e65d02551123 100644
---- a/pkgs/by-name/an/anime-downloader/package.nix
-+++ b/pkgs/by-name/an/anime-downloader/package.nix
-@@ -16,7 +16,7 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "anime-dl";
-     repo = "anime-downloader";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-Uk2mtsSrb8fCD9JCFzvLBzMEB7ViVDrKPSOKy9ALJ6o=";
-   };
- 
-diff --git a/pkgs/by-name/an/ansible-cmdb/package.nix b/pkgs/by-name/an/ansible-cmdb/package.nix
-index d88ae7ec2f63..99cf731a88da 100644
---- a/pkgs/by-name/an/ansible-cmdb/package.nix
-+++ b/pkgs/by-name/an/ansible-cmdb/package.nix
-@@ -26,7 +26,7 @@ buildPythonApplication {
-   src = fetchFromGitHub {
-     owner = "fboender";
-     repo = "ansible-cmdb";
--    rev = version;
-+    tag = version;
-     hash = "sha256-HOFLX8fiid+xJOVYNyVbz5FunrhteAUPlvS3ctclVHo=";
-   };
- 
-diff --git a/pkgs/by-name/ao/aoc-cli/package.nix b/pkgs/by-name/ao/aoc-cli/package.nix
-index c7cd4ba8476f..526a9b7dbd86 100644
---- a/pkgs/by-name/ao/aoc-cli/package.nix
-+++ b/pkgs/by-name/ao/aoc-cli/package.nix
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "scarvalhojr";
-     repo = "aoc-cli";
--    rev = version;
-+    tag = version;
-     hash = "sha256-UdeCKhEWr1BjQ6OMLP19OLWPlvvP7FGAO+mi+bQUPQA=";
-   };
- 
-diff --git a/pkgs/by-name/ao/aocl-utils/package.nix b/pkgs/by-name/ao/aocl-utils/package.nix
-index bdeb5ce95216..663fb89c6496 100644
---- a/pkgs/by-name/ao/aocl-utils/package.nix
-+++ b/pkgs/by-name/ao/aocl-utils/package.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "amd";
-     repo = "aocl-utils";
--    rev = version;
-+    tag = version;
-     hash = "sha256-1g5gERVxXKAeCyNR9/HheUfj+MPxJso3NzqDonvuyMo=";
-   };
- 
-diff --git a/pkgs/by-name/ap/apfel/package.nix b/pkgs/by-name/ap/apfel/package.nix
-index 7c8ca609fd27..5afecc9172ae 100644
---- a/pkgs/by-name/ap/apfel/package.nix
-+++ b/pkgs/by-name/ap/apfel/package.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "scarrazza";
-     repo = "apfel";
--    rev = version;
-+    tag = version;
-     hash = "sha256-0Ix7KwEZUG/NmGJ380DVJbUA0PcoEJDlcGSc09l5Tbc=";
-   };
- 
-diff --git a/pkgs/by-name/ap/appeditor/package.nix b/pkgs/by-name/ap/appeditor/package.nix
-index c5265297083d..4ab3c865f91f 100644
---- a/pkgs/by-name/ap/appeditor/package.nix
-+++ b/pkgs/by-name/ap/appeditor/package.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "donadigo";
-     repo = "appeditor";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-A0YasHw5osGrgUPiUPuRBnv1MR/Pth6jVHGEx/klOGY=";
-   };
- 
-diff --git a/pkgs/by-name/ap/appindicator-sharp/package.nix b/pkgs/by-name/ap/appindicator-sharp/package.nix
-index 40373d4e61af..24e8c314e7b1 100644
---- a/pkgs/by-name/ap/appindicator-sharp/package.nix
-+++ b/pkgs/by-name/ap/appindicator-sharp/package.nix
-@@ -11,12 +11,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "appindicator-sharp";
--  version = "5a79cde93da6d68a4b1373f1ce5796c3c5fe1b37";
-+  version = "0-unstable-2016-01-18";
- 
-   src = fetchFromGitHub {
-     owner = "stsundermann";
-     repo = "appindicator-sharp";
--    rev = version;
-+    rev = "5a79cde93da6d68a4b1373f1ce5796c3c5fe1b37";
-     sha256 = "sha256:1i0vqbp05l29f5v9ygp7flm4s05pcnn5ivl578mxmhb51s7ncw6l";
-   };
- 
-diff --git a/pkgs/by-name/ar/arc-icon-theme/package.nix b/pkgs/by-name/ar/arc-icon-theme/package.nix
-index 646a0d14c7da..7d17fdfc09c7 100644
---- a/pkgs/by-name/ar/arc-icon-theme/package.nix
-+++ b/pkgs/by-name/ar/arc-icon-theme/package.nix
-@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "horst3180";
-     repo = "arc-icon-theme";
--    rev = version;
-+    tag = version;
-     hash = "sha256-TfYtzwo69AC5hHbzEqB4r5Muqvn/eghCGSlmjMCFA7I=";
-   };
- 
-diff --git a/pkgs/by-name/ar/arc-kde-theme/package.nix b/pkgs/by-name/ar/arc-kde-theme/package.nix
-index 2cc355efbe6d..b1cb4b83928e 100644
---- a/pkgs/by-name/ar/arc-kde-theme/package.nix
-+++ b/pkgs/by-name/ar/arc-kde-theme/package.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "PapirusDevelopmentTeam";
-     repo = "arc-kde";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-dxk8YpJB4XaZHD/O+WvQUFKJD2TE38VZyC5orn4N7BA=";
-   };
- 
-diff --git a/pkgs/by-name/ar/arc-theme/package.nix b/pkgs/by-name/ar/arc-theme/package.nix
-index d92f85e0c870..ce38dabf68ac 100644
---- a/pkgs/by-name/ar/arc-theme/package.nix
-+++ b/pkgs/by-name/ar/arc-theme/package.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "jnsh";
-     repo = "arc-theme";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-7VmqsUCeG5GwmrVdt9BJj0eZ/1v+no/05KwGFb7E9ns=";
-   };
- 
-diff --git a/pkgs/by-name/ar/arduino-mk/package.nix b/pkgs/by-name/ar/arduino-mk/package.nix
-index eb03147af25b..9f6b8168aeb8 100644
---- a/pkgs/by-name/ar/arduino-mk/package.nix
-+++ b/pkgs/by-name/ar/arduino-mk/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "sudar";
-     repo = "Arduino-Makefile";
--    rev = version;
-+    tag = version;
-     sha256 = "0flpl97d2231gp51n3y4qvf3y1l8xzafi1sgpwc305vwc2h4dl2x";
-   };
- 
-diff --git a/pkgs/by-name/ar/arduinoOTA/package.nix b/pkgs/by-name/ar/arduinoOTA/package.nix
-index ac86e5fac134..8147d512dafa 100644
---- a/pkgs/by-name/ar/arduinoOTA/package.nix
-+++ b/pkgs/by-name/ar/arduinoOTA/package.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "arduino";
-     repo = "arduinoOTA";
--    rev = version;
-+    tag = version;
-     hash = "sha256-HaNMkeV/PDEotYp8+rUKFaBxGbZO8qA99Yp2sa6glz8=";
-   };
- 
-diff --git a/pkgs/by-name/ar/argp-standalone/package.nix b/pkgs/by-name/ar/argp-standalone/package.nix
-index 893aded31cff..eb566ed184b9 100644
---- a/pkgs/by-name/ar/argp-standalone/package.nix
-+++ b/pkgs/by-name/ar/argp-standalone/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "argp-standalone";
-     repo = "argp-standalone";
--    rev = version;
-+    tag = version;
-     sha256 = "jWnoWVnUVDQlsC9ru7oB9PdtZuyCCNqGnMqF/f2m0ZY=";
-   };
- 
-diff --git a/pkgs/by-name/ar/ariang/package.nix b/pkgs/by-name/ar/ariang/package.nix
-index 06dab7c14e24..0c74265af293 100644
---- a/pkgs/by-name/ar/ariang/package.nix
-+++ b/pkgs/by-name/ar/ariang/package.nix
-@@ -16,7 +16,7 @@ buildNpmPackage rec {
-   src = fetchFromGitHub {
-     owner = "mayswind";
-     repo = "AriaNg";
--    rev = version;
-+    tag = version;
-     hash = "sha256-TisgE5VFOe/1LbDq43AHASMVhC85BglETYFcvsQpwMw=";
-   };
- 
-diff --git a/pkgs/by-name/ar/aribb25/package.nix b/pkgs/by-name/ar/aribb25/package.nix
-index 211d2c548b6a..8af9c4f65b6e 100644
---- a/pkgs/by-name/ar/aribb25/package.nix
-+++ b/pkgs/by-name/ar/aribb25/package.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
-     domain = "code.videolan.org";
-     owner = "videolan";
-     repo = "aribb25";
--    # rev = version; FIXME: uncomment in next release
-+    # tag = version; FIXME: uncomment in next release
-     rev = "c14938692b313b5ba953543fd94fd1cad0eeef18"; # 0.2.7 with build fixes
-     sha256 = "1kb9crfqib0npiyjk4zb63zqlzbhqm35nz8nafsvdjd71qbd2amp";
-   };
-diff --git a/pkgs/by-name/ar/arkade/package.nix b/pkgs/by-name/ar/arkade/package.nix
-index db7b6f9c4c85..037dcbffd0f1 100644
---- a/pkgs/by-name/ar/arkade/package.nix
-+++ b/pkgs/by-name/ar/arkade/package.nix
-@@ -13,7 +13,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
--    rev = version;
-+    tag = version;
-     hash = "sha256-aWIMnqpf7HehGingl0z7lpUnr7P3k5tiD7+PVjF0Uso=";
-   };
- 
-diff --git a/pkgs/by-name/ar/arp-scan/package.nix b/pkgs/by-name/ar/arp-scan/package.nix
-index 3f41678c5b21..a1216e9d8876 100644
---- a/pkgs/by-name/ar/arp-scan/package.nix
-+++ b/pkgs/by-name/ar/arp-scan/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "royhills";
-     repo = "arp-scan";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-BS+ItZd6cSMX92M6XGYrIeAiCB2iBdvbMvKdLfwawLQ=";
-   };
- 
-diff --git a/pkgs/by-name/as/asusctl/package.nix b/pkgs/by-name/as/asusctl/package.nix
-index 12e2fa59c7d6..b406469e77fa 100644
---- a/pkgs/by-name/as/asusctl/package.nix
-+++ b/pkgs/by-name/as/asusctl/package.nix
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitLab {
-     owner = "asus-linux";
-     repo = "asusctl";
--    rev = version;
-+    tag = version;
-     hash = "sha256-E/tDd7wQKDgC91x1rGa8Ltn4GMPk3DJDvmMQNafVLyM=";
-   };
- 
-diff --git a/pkgs/by-name/at/atomic-operator/package.nix b/pkgs/by-name/at/atomic-operator/package.nix
-index c289a06a56fb..3d77523dff28 100644
---- a/pkgs/by-name/at/atomic-operator/package.nix
-+++ b/pkgs/by-name/at/atomic-operator/package.nix
-@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "swimlane";
-     repo = "atomic-operator";
--    rev = version;
-+    tag = version;
-     hash = "sha256-DyNqu3vndyLkmfybCfTbgxk3t/ALg7IAkAMg4kBkH7Q=";
-   };
- 
-diff --git a/pkgs/by-name/at/atomicparsley/package.nix b/pkgs/by-name/at/atomicparsley/package.nix
-index 75f736148ea2..0e50d3f862d4 100644
---- a/pkgs/by-name/at/atomicparsley/package.nix
-+++ b/pkgs/by-name/at/atomicparsley/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "wez";
-     repo = "atomicparsley";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-VhrOMpGNMkNNYjcfCqlHI8gdApWr1ThtcxDwQ6gyV/g=";
-   };
- 
-diff --git a/pkgs/by-name/au/audiowaveform/package.nix b/pkgs/by-name/au/audiowaveform/package.nix
-index 4416dd8dd556..b03ab73e9b9f 100644
---- a/pkgs/by-name/au/audiowaveform/package.nix
-+++ b/pkgs/by-name/au/audiowaveform/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "bbc";
-     repo = "audiowaveform";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-7pcYxl6m7mkoXGawA3gr8NTfkJlkgl+DtK79CA8dRec=";
-   };
- 
-diff --git a/pkgs/by-name/au/autologin/package.nix b/pkgs/by-name/au/autologin/package.nix
-index 091a2cb8ad5b..0711999710cb 100644
---- a/pkgs/by-name/au/autologin/package.nix
-+++ b/pkgs/by-name/au/autologin/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromSourcehut {
-     owner = "~kennylevinsen";
-     repo = "autologin";
--    rev = version;
-+    tag = version;
-     hash = "sha256-Cy4v/1NuaiSr5Bl6SQMWk5rga8h1QMBUkHpN6M3bWOc=";
-   };
- 
-diff --git a/pkgs/by-name/au/automysqlbackup/package.nix b/pkgs/by-name/au/automysqlbackup/package.nix
-index 24f8dea0e6cd..da92e32ccfb2 100644
---- a/pkgs/by-name/au/automysqlbackup/package.nix
-+++ b/pkgs/by-name/au/automysqlbackup/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "sixhop";
-     repo = "automysqlbackup";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-C0p1AY4yIxybQ6a/HsE3ZTHumtvQw5kKM51Ap+Se0ZI=";
-   };
- 
-diff --git a/pkgs/by-name/au/autotrace/package.nix b/pkgs/by-name/au/autotrace/package.nix
-index 0db4a5c722cc..8e910f39d80e 100644
---- a/pkgs/by-name/au/autotrace/package.nix
-+++ b/pkgs/by-name/au/autotrace/package.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "autotrace";
-     repo = "autotrace";
--    rev = version;
-+    tag = version;
-     hash = "sha256-PbEK5+7jcYIwYmgxBIOpNyj2KJNPfqKBKb+wYwoLKSo=";
-   };
- 
-diff --git a/pkgs/by-name/av/avra/package.nix b/pkgs/by-name/av/avra/package.nix
-index 1d7c1556380a..61f106ce8517 100644
---- a/pkgs/by-name/av/avra/package.nix
-+++ b/pkgs/by-name/av/avra/package.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "Ro5bert";
-     repo = "avra";
--    rev = version;
-+    tag = version;
-     hash = "sha256-joOj89WZ9Si5fcu1w1VHj5fOcnB9N2313Yb29A+nCCY=";
-   };
- 
-diff --git a/pkgs/by-name/aw/await/package.nix b/pkgs/by-name/aw/await/package.nix
-index 006cb27558a5..f1e60d1a16c2 100644
---- a/pkgs/by-name/aw/await/package.nix
-+++ b/pkgs/by-name/aw/await/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "slavaGanzin";
-     repo = "await";
--    rev = version;
-+    tag = version;
-     hash = "sha256-p0rB1fPfBL1Vj4p7IZtmLhfB5LwwyRaiCVSeDZAXJAo=";
-   };
- 
-diff --git a/pkgs/by-name/aw/aws-gate/package.nix b/pkgs/by-name/aw/aws-gate/package.nix
-index 6e72b6a6616f..0508bc26cfcc 100644
---- a/pkgs/by-name/aw/aws-gate/package.nix
-+++ b/pkgs/by-name/aw/aws-gate/package.nix
-@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "xen0l";
-     repo = "aws-gate";
--    rev = version;
-+    tag = version;
-     hash = "sha256-9w2jP4s1HXf1gYiXX05Dt2iXt0bR0U48yc8h9T5M+EQ=";
-   };
- 
-diff --git a/pkgs/by-name/aw/aws-sdk-cpp/package.nix b/pkgs/by-name/aw/aws-sdk-cpp/package.nix
-index d17b9b16ae36..28b2e2bb146c 100644
---- a/pkgs/by-name/aw/aws-sdk-cpp/package.nix
-+++ b/pkgs/by-name/aw/aws-sdk-cpp/package.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-sdk-cpp";
--    rev = version;
-+    tag = version;
-     hash = "sha256-W4eKgUvN2NLYEOO47HTJYJpEmyn10gNK29RIrvoXkek=";
-   };
- 
-diff --git a/pkgs/by-name/aw/awslogs/package.nix b/pkgs/by-name/aw/awslogs/package.nix
-index 173e59944b61..596e9c3727d1 100644
---- a/pkgs/by-name/aw/awslogs/package.nix
-+++ b/pkgs/by-name/aw/awslogs/package.nix
-@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "jorgebastida";
-     repo = "awslogs";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-o6xZqwlqAy01P+TZ0rB5rpEddWNUBzzHp7/cycpcwes=";
-   };
- 
-diff --git a/pkgs/by-name/ay/ayatana-ido/package.nix b/pkgs/by-name/ay/ayatana-ido/package.nix
-index 6d50bbecd4f4..a8ce5c744536 100644
---- a/pkgs/by-name/ay/ayatana-ido/package.nix
-+++ b/pkgs/by-name/ay/ayatana-ido/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "AyatanaIndicators";
-     repo = "ayatana-ido";
--    rev = version;
-+    tag = version;
-     sha256 = "sha256-KeErrT2umMaIVfLDr4CcQCmFrMb8/h6pNYbunuC/JtI=";
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447344`
+Commit: [`d1003447f791d78ee982ece7900c79855b39283f`](https://github.com/NixOS/nixpkgs/commit/d1003447f791d78ee982ece7900c79855b39283f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1003447f791d78ee982ece7900c79855b39283f..pull/447344/head))
+Merge: [`42b8f45edd21a22ebef1c56834afab75c1602527`](https://github.com/NixOS/nixpkgs/commit/42b8f45edd21a22ebef1c56834afab75c1602527)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/18113715264
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- openobserve
+
+---
+
+Error logs: `x86_64-linux`
+
+openobserve
+<pre>   Compiling openobserve v0.14.6 (/build/source)
+warning: unused import: `self`
+  --&gt; tests/integration_test.rs:46:19
+   |
+46 |         service::{self, alerts::scheduler::handlers::handle_triggers, search::SEARCH_SERVER},
+   |                   ^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+thread &#x27;main&#x27; panicked at cargo-auditable/src/rustc_wrapper.rs:109:39:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: `openobserve` (lib test) generated 1 warning (1 duplicate)
+error: could not compile `openobserve` (lib test); 1 warning emitted
+
+Caused by:
+  process didn&#x27;t exit successfully: `/nix/store/wwg0dja74scm2nwqb2l28n87pazcaf8h-cargo-auditable-0.6.5/bin/cargo-auditable rustc --crate-name openobserve --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=3 -C embed-bitcode=no --test --cfg &#x27;feature=&quot;default&quot;&#x27; --check-cfg &#x27;cfg(docsrs,test)&#x27; --check-cfg &#x27;cfg(feature, values(&quot;default&quot;, &quot;enterprise&quot;, &quot;jemalloc&quot;, &quot;mimalloc&quot;, &quot;profiling&quot;, &quot;pyroscope&quot;, &quot;tokio-console&quot;))&#x27; -C metadata=859f18a246b4f624 -C extra-filename=-b3a16ba67d2e7066 --out-dir /build/source/target/x86_64-unknown-linux-gnu/release/deps --target x86_64-unknown-linux-gnu -C linker=/nix/store/95k9rsn1zsw1yvir8mj824ldhf90i4qw-gcc-wrapper-14.3.0/bin/cc -L dependency=/build/source/target/x86_64-unknown-linux-gnu/release/deps -L dependency=/build/source/target/release/deps --extern actix=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix-d40479a6e3932240.rlib --extern actix_cors=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_cors-281685e8cf7ea025.rlib --extern actix_http=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_http-6aa342b04866f3db.rlib --extern actix_multipart=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_multipart-568171c1ae6c4171.rlib --extern actix_tls=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_tls-e7aaf0f1bdae2b3c.rlib --extern actix_web=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_web-5deab5e465d20c94.rlib --extern actix_web_actors=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_web_actors-d0cafd66f5aeb36f.rlib --extern actix_web_httpauth=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_web_httpauth-dbc9e924f663a1b6.rlib --extern actix_web_lab=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_web_lab-00726737061367ff.rlib --extern actix_web_opentelemetry=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_web_opentelemetry-cd483df53dff1276.rlib --extern actix_web_rust_embed_responder=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_web_rust_embed_responder-421bc406a52fa9ac.rlib --extern actix_ws=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libactix_ws-51cfbca7ac57a7b5.rlib --extern ahash=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libahash-fa2809de3ef66472.rlib --extern anyhow=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libanyhow-40c5f0cc59d5e158.rlib --extern argon2=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libargon2-c136029bf9f61a5d.rlib --extern arrow=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libarrow-5771f6bb2db59b44.rlib --extern arrow_flight=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libarrow_flight-f1b6cac86b0e9b96.rlib --extern arrow_schema=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libarrow_schema-b374740afb7a1c4f.rlib --extern async_recursion=/build/source/target/release/deps/libasync_recursion-4fb5b5de6677f528.so --extern async_trait=/build/source/target/release/deps/libasync_trait-5f4f49ac96c478de.so --extern async_walkdir=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libasync_walkdir-485987f1dc4e38c5.rlib --extern awc=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libawc-348fae641115c018.rlib --extern aws_sdk_sns=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libaws_sdk_sns-70b3d166e5f42bf4.rlib --extern base64=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libbase64-6dd22a3a62cb8c40.rlib --extern bitflags=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libbitflags-1c4ffafa42b575e7.rlib --extern bitvec=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libbitvec-085cfeda99b1b415.rlib --extern blake3=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libblake3-43ad680344bdfb82.rlib --extern byteorder=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libbyteorder-4398e74d8155ec66.rlib --extern bytes=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libbytes-d7d47ffb7bfe9d16.rlib --extern chromiumoxide=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libchromiumoxide-a714fd111d6a2c49.rlib --extern chrono=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libchrono-2228c7044685e86c.rlib --extern clap=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libclap-1f197aa893b66581.rlib --extern cloudevents=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libcloudevents-edc451d5cb38e574.rlib --extern config=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libconfig-c78065b25d988051.rlib --extern cron=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libcron-b27f28b12f6be8ed.rlib --extern csv=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libcsv-630707a6e62b9158.rlib --extern dashmap=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libdashmap-b8cefb5852b5114b.rlib --extern datafusion=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libdatafusion-38884df8f34d98b1.rlib --extern datafusion_functions_aggregate_common=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions_aggregate_common-a3335fd77add4d01.rlib --extern datafusion_functions_json=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions_json-a4ebe276e1fd6634.rlib --extern datafusion_proto=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_proto-39d318295db06c45.rlib --extern vector_enrichment=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libenrichment-b7e4f0cea83505aa.rlib --extern env_logger=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libenv_logger-3890cfbda2bdc090.rlib --extern etcd_client=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libetcd_client-28154bd84c4063fb.rlib --extern expect_test=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libexpect_test-16d506b378f29d6f.rlib --extern faststr=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libfaststr-19c6dc1f1e566009.rlib --extern flate2=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libflate2-09441488b5522836.rlib --extern float_cmp=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libfloat_cmp-55543932c7061a52.rlib --extern futures=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libfutures-e72ee29a0d493d64.rlib --extern futures_util=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libfutures_util-6a1a3055f2223112.rlib --extern getrandom=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libgetrandom-2f0efb490eb45111.rlib --extern hashbrown=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libhashbrown-cb76fd38c6e1b015.rlib --extern hex=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libhex-3be3ef934019cb55.rlib --extern http_auth_basic=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libhttp_auth_basic-ee622dade39b7222.rlib --extern infra=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libinfra-8fe32775e853d772.rlib --extern ingester=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libingester-9bee7a96920a477a.rlib --extern ipnetwork=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libipnetwork-dca57d35dcaec894.rlib --extern itertools=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libitertools-24ef7be8fff2ced7.rlib --extern jsonwebtoken=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libjsonwebtoken-d7c768c33be8dc80.rlib --extern lettre=/build/source/target/x86_64-unknown-linux-gnu/release/deps/liblettre-7dffcdf73df0922c.rlib --extern log=/build/source/target/x86_64-unknown-linux-gnu/release/deps/liblog-4ec51b65fb9f646f.rlib --extern maxminddb=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libmaxminddb-0af6911f495387f7.rlib --extern memchr=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libmemchr-cbbe48a5a5c0d573.rlib --extern object_store=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libobject_store-4b3fd0c360e42476.rlib --extern once_cell=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libonce_cell-0386df315f68f07f.rlib --extern opentelemetry=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libopentelemetry-69a758b60923009e.rlib --extern opentelemetry_otlp=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libopentelemetry_otlp-de6dfbe6ab1d2eff.rlib --extern opentelemetry_proto=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libopentelemetry_proto-c5957312aead58e5.rlib --extern opentelemetry_sdk=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libopentelemetry_sdk-ba49f89b81fdf064.rlib --extern parking_lot=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libparking_lot-5c835e7f17606d6f.rlib --extern parquet=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libparquet-a230496ffe0b5bbe.rlib --extern prettytable=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libprettytable-dab87670177ea7a8.rlib --extern prometheus=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libprometheus-5eaf87f3f10daac4.rlib --extern promql_parser=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libpromql_parser-3e0f698caf87d0b5.rlib --extern prost=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libprost-b7daea3024c64783.rlib --extern proto=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libproto-977e9e8fdcab9eb2.rlib --extern rand=/build/source/target/x86_64-unknown-linux-gnu/release/deps/librand-4d60a9dd573bffba.rlib --extern rayon=/build/source/target/x86_64-unknown-linux-gnu/release/deps/librayon-3a8e38942f4734ad.rlib --extern regex=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libregex-078d5c82f771ef45.rlib --extern regex_syntax=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libregex_syntax-a3d9d0e36f29b871.rlib --extern report_server=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libreport_server-e3410224d23a81f0.rlib --extern reqwest=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libreqwest-12206fc9ea908817.rlib --extern rust_embed_for_web=/build/source/target/x86_64-unknown-linux-gnu/release/deps/librust_embed_for_web-713cd93985032af5.rlib --extern rustls=/build/source/target/x86_64-unknown-linux-gnu/release/deps/librustls-30503cc785da4323.rlib --extern rustls_pemfile=/build/source/target/x86_64-unknown-linux-gnu/release/deps/librustls_pemfile-762e346a957f0e72.rlib --extern sea_orm=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libsea_orm-aa01b09fa8b0208e.rlib --extern segment=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libsegment-94209ad3ac34cfc7.rlib --extern serde=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libserde-4bba6af7e017e091.rlib --extern serde_json=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libserde_json-53da0bf205da6cc5.rlib --extern sha256=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libsha256-a202f09e175a338a.rlib --extern snafu=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libsnafu-d97eadcc8a6709ad.rlib --extern snap=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libsnap-3a53015f3867d94d.rlib --extern sqlparser=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libsqlparser-5a2e28953974128e.rlib --extern strum=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libstrum-2160480053878e06.rlib --extern svix_ksuid=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libsvix_ksuid-bc74b8948867b628.rlib --extern syslog_loose=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libsyslog_loose-43a4a0c8d6ab3b25.rlib --extern tantivy=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtantivy-837f9b9f5143cc6a.rlib --extern tempfile=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtempfile-0501afe507b003d5.rlib --extern thiserror=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libthiserror-9de98ad4d2b30510.rlib --extern time=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtime-0033489cfdebb914.rlib --extern tokio=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtokio-d0f06ab41047bbec.rlib --extern tokio_tungstenite=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtokio_tungstenite-4856fddb3236ff72.rlib --extern tokio_util=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtokio_util-90203af092e8bab2.rlib --extern tonic=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtonic-5dd070405a47c636.rlib --extern tracing=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtracing-1464e0fb3c547b00.rlib --extern tracing_appender=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtracing_appender-5e54009afa36ae56.rlib --extern tracing_opentelemetry=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtracing_opentelemetry-f1a0cd9b54f92c35.rlib --extern tracing_subscriber=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtracing_subscriber-cc6c6e56cce939ec.rlib --extern uaparser=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libuaparser-3a0eb29e0490176a.rlib --extern url=/build/source/target/x86_64-unknown-linux-gnu/release/deps/liburl-0764de433201ba03.rlib --extern utoipa=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libutoipa-95dde80e14c2f99d.rlib --extern utoipa_swagger_ui=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libutoipa_swagger_ui-c290bd045f50292e.rlib --extern version_compare=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libversion_compare-f67fecaab2554fbf.rlib --extern vrl=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libvrl-e983bc3cd7f0501b.rlib --extern wal=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libwal-e27e4e40ae5d8f2a.rlib --extern zip=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libzip-113d4b1ec8c05cab.rlib --extern zstd=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libzstd-b24a921a59720365.rlib -Cforce-frame-pointers=yes -C target-feature=+aes,+sse2,+ssse3,+sse4.1,+sse4.2 -L native=/build/source/target/x86_64-unknown-linux-gnu/release/build/ring-71d918d066f6baa7/out -L native=/build/source/target/x86_64-unknown-linux-gnu/release/build/blake3-06a5c611c8f501e8/out -L native=/build/source/target/x86_64-unknown-linux-gnu/release/build/blake3-06a5c611c8f501e8/out -L native=/build/source/target/x86_64-unknown-linux-gnu/release/build/lzma-sys-6c64b8d4b1b7279c/out -L native=/build/source/target/x86_64-unknown-linux-gnu/release/build/psm-e7a05862dd649568/out -L native=/build/source/target/x86_64-unknown-linux-gnu/release/build/libsqlite3-sys-3f2413355b67a902/out -L native=/nix/store/09sifcahf0j1xnw80k9l33jzcs1p2qbw-zlib-1.3.1/lib -L native=/nix/store/bxn7mqdrckhjkmvy5ynhybmj0lmdlgb4-zstd-1.5.7/lib -L native=/nix/store/x1nn5jrx1im7wmmn1xmpjvyf072s5k75-bzip2-1.0.8/lib -L native=/nix/store/z6fss9k317dzj5mm8zccs8xlr870zswi-oniguruma-6.9.10-lib/lib` (exit status: 101)
+warning: build failed, waiting for other jobs to finish...
+warning: `openobserve` (test &quot;integration_test&quot;) generated 1 warning (run `cargo fix --test &quot;integration_test&quot;` to apply 1 suggestion)</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- openobserve
+
+---
+
+Error logs: `aarch64-linux`
+
+openobserve
+<pre>   Compiling version-compare v0.2.0
+   Compiling openobserve v0.14.6 (/build/source)
+warning: the feature `async_drop` is incomplete and may not be safe to use and/or cause compiler crashes
+  --&gt; src/lib.rs:16:12
+   |
+16 | #![feature(async_drop)]
+   |            ^^^^^^^^^^
+   |
+   = note: see issue #126482 &lt;https://github.com/rust-lang/rust/issues/126482&gt; for more information
+   = note: `#[warn(incomplete_features)]` on by default
+
+thread &#x27;main&#x27; panicked at cargo-auditable/src/rustc_wrapper.rs:109:39:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: `openobserve` (lib) generated 1 warning
+error: could not compile `openobserve` (lib); 1 warning emitted
+
+Caused by:
+  process didn&#x27;t exit successfully: `/nix/store/1mh6dr81914lbczyh636w1w6lkcq10wp-cargo-auditable-0.6.5/bin/cargo-auditable rustc --crate-name openobserve --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C embed-bitcode=no --cfg &#x27;feature=&quot;default&quot;&#x27; --check-cfg &#x27;cfg(docsrs,test)&#x27; --check-cfg &#x27;cfg(feature, values(&quot;default&quot;, &quot;enterprise&quot;, &quot;jemalloc&quot;, &quot;mimalloc&quot;, &quot;profiling&quot;, &quot;pyroscope&quot;, &quot;tokio-console&quot;))&#x27; -C metadata=9a954c8e8f14b12b -C extra-filename=-b97388986f0aba82 --out-dir /build/source/target/aarch64-unknown-linux-gnu/release/deps --target aarch64-unknown-linux-gnu -C linker=/nix/store/hf8w753nxqwkc5y5kjx33fx8fxw2dczp-gcc-wrapper-14.3.0/bin/cc -L dependency=/build/source/target/aarch64-unknown-linux-gnu/release/deps -L dependency=/build/source/target/release/deps --extern actix=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix-ad43486030b109f5.rmeta --extern actix_cors=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_cors-f995458e1c039e37.rmeta --extern actix_http=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_http-c7c2dc73d5400181.rmeta --extern actix_multipart=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_multipart-fc16a4dbe0283a2f.rmeta --extern actix_tls=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_tls-ce75c6572f535f6e.rmeta --extern actix_web=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_web-808e606961385b5d.rmeta --extern actix_web_actors=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_web_actors-79a69ece52dadc6e.rmeta --extern actix_web_httpauth=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_web_httpauth-0978ea2422e7e6c0.rmeta --extern actix_web_lab=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_web_lab-928caaeb765621b8.rmeta --extern actix_web_opentelemetry=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_web_opentelemetry-cb1f805144015fd5.rmeta --extern actix_web_rust_embed_responder=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_web_rust_embed_responder-2adc979c32b37e46.rmeta --extern actix_ws=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libactix_ws-a2eecac571111e03.rmeta --extern ahash=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libahash-5550cc9cbf204504.rmeta --extern anyhow=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libanyhow-ab5e5314f47e2084.rmeta --extern argon2=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libargon2-0546c94c16f8c144.rmeta --extern arrow=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libarrow-619c2f3528cf4e16.rmeta --extern arrow_flight=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libarrow_flight-d3b70653804a233c.rmeta --extern arrow_schema=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libarrow_schema-79a8bf4f07bf3b66.rmeta --extern async_recursion=/build/source/target/release/deps/libasync_recursion-282df3bd9bbb1b15.so --extern async_trait=/build/source/target/release/deps/libasync_trait-9aa49d3932018868.so --extern async_walkdir=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libasync_walkdir-f95b211f9f1d6aa9.rmeta --extern awc=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libawc-3f74d98ad7a59c96.rmeta --extern aws_sdk_sns=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libaws_sdk_sns-a392110d5a38d30d.rmeta --extern base64=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libbase64-be33f13795a9781a.rmeta --extern bitflags=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libbitflags-a1777c2f26fbc5ad.rmeta --extern bitvec=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libbitvec-c7c884ad48bca0d1.rmeta --extern blake3=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libblake3-5523d3c5376a2a49.rmeta --extern byteorder=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libbyteorder-80f4dfa2ad122f61.rmeta --extern bytes=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libbytes-4936282be0a19b0c.rmeta --extern chromiumoxide=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libchromiumoxide-1eee1e820a68cf79.rmeta --extern chrono=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libchrono-6aca2e4d6b0d828c.rmeta --extern clap=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libclap-9be55bdf8669b748.rmeta --extern cloudevents=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libcloudevents-9dcf3b4f3105b578.rmeta --extern config=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libconfig-05a9e7a76c06f17d.rmeta --extern cron=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libcron-7e51440c1af95f51.rmeta --extern csv=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libcsv-7ea042b78984618c.rmeta --extern dashmap=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libdashmap-93ac673b9b882a4f.rmeta --extern datafusion=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libdatafusion-b5529d9733163b01.rmeta --extern datafusion_functions_aggregate_common=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libdatafusion_functions_aggregate_common-7cf39901fd5b4f1c.rmeta --extern datafusion_functions_json=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libdatafusion_functions_json-c056089538b929ca.rmeta --extern datafusion_proto=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libdatafusion_proto-b681104a88f2a2c4.rmeta --extern vector_enrichment=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libenrichment-f39042d1a14e69a9.rmeta --extern env_logger=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libenv_logger-cb85197ea8477390.rmeta --extern etcd_client=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libetcd_client-dea7d2bf03004644.rmeta --extern faststr=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libfaststr-7242e4eba3a36700.rmeta --extern flate2=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libflate2-68713a710c944c77.rmeta --extern futures=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libfutures-11aaa59fabfc5eb1.rmeta --extern futures_util=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libfutures_util-4e0903be4277e02e.rmeta --extern getrandom=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libgetrandom-73ad621f0e99f59b.rmeta --extern hashbrown=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libhashbrown-c17d28f1052723bf.rmeta --extern hex=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libhex-9388112401aaf448.rmeta --extern http_auth_basic=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libhttp_auth_basic-bfea7bda071b75bb.rmeta --extern infra=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libinfra-d9a81a4ba68b275f.rmeta --extern ingester=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libingester-5398c2cf81dbb120.rmeta --extern ipnetwork=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libipnetwork-259081ba400d1a07.rmeta --extern itertools=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libitertools-065b3dec95cb48bf.rmeta --extern jsonwebtoken=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libjsonwebtoken-ba3a8398ef97355a.rmeta --extern lettre=/build/source/target/aarch64-unknown-linux-gnu/release/deps/liblettre-ded47d0c0ee1eef3.rmeta --extern log=/build/source/target/aarch64-unknown-linux-gnu/release/deps/liblog-5941e91efd6f05c5.rmeta --extern maxminddb=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libmaxminddb-210127683dbfe134.rmeta --extern memchr=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libmemchr-082acbfda4487028.rmeta --extern object_store=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libobject_store-e98c770012177a71.rmeta --extern once_cell=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libonce_cell-11be744cd60ce0e9.rmeta --extern opentelemetry=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libopentelemetry-3a0a106515692bae.rmeta --extern opentelemetry_otlp=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libopentelemetry_otlp-6c69b7c838174d54.rmeta --extern opentelemetry_proto=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libopentelemetry_proto-301488f506c8f1cf.rmeta --extern opentelemetry_sdk=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libopentelemetry_sdk-174927e5ed12f64a.rmeta --extern parking_lot=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libparking_lot-c321b9378c2058a1.rmeta --extern parquet=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libparquet-e864da1b17fb26a4.rmeta --extern prettytable=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libprettytable-cbe94b07bb46994f.rmeta --extern prometheus=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libprometheus-4a65c910b422a54d.rmeta --extern promql_parser=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libpromql_parser-efa787c23e8dccb7.rmeta --extern prost=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libprost-e4e75a2bc323c464.rmeta --extern proto=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libproto-51cd072140e5f643.rmeta --extern rand=/build/source/target/aarch64-unknown-linux-gnu/release/deps/librand-67f42b957ad63457.rmeta --extern rayon=/build/source/target/aarch64-unknown-linux-gnu/release/deps/librayon-1d6f8c42e17d55e4.rmeta --extern regex=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libregex-2fa5bde870f27f50.rmeta --extern regex_syntax=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libregex_syntax-8504f01ce2c8d5dd.rmeta --extern report_server=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libreport_server-5e586b0b8b4f2311.rmeta --extern reqwest=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libreqwest-7ba55541d60bd300.rmeta --extern rust_embed_for_web=/build/source/target/aarch64-unknown-linux-gnu/release/deps/librust_embed_for_web-278992df6fe98781.rmeta --extern rustls=/build/source/target/aarch64-unknown-linux-gnu/release/deps/librustls-f63cb9eb0ee87530.rmeta --extern rustls_pemfile=/build/source/target/aarch64-unknown-linux-gnu/release/deps/librustls_pemfile-09aaad019d4342aa.rmeta --extern sea_orm=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libsea_orm-5274c5a30bae2493.rmeta --extern segment=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libsegment-e8e2b80f4084aa05.rmeta --extern serde=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libserde-db7df58fd0262326.rmeta --extern serde_json=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libserde_json-c5b9b6277cf1cce2.rmeta --extern sha256=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libsha256-94d6f9a0c5eb0c6f.rmeta --extern snafu=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libsnafu-eec2d8eafc090e94.rmeta --extern snap=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libsnap-4ea2c8aae6c1636e.rmeta --extern sqlparser=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libsqlparser-ab24214d92498603.rmeta --extern strum=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libstrum-2df55d8b3783c7ec.rmeta --extern svix_ksuid=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libsvix_ksuid-22136ac220e4fb5b.rmeta --extern syslog_loose=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libsyslog_loose-06cbb4a67a2d1dac.rmeta --extern tantivy=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtantivy-602a635736743465.rmeta --extern tempfile=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtempfile-dbfdc591fd52625f.rmeta --extern thiserror=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libthiserror-b03677582305e7c6.rmeta --extern time=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtime-e66ae8baaec99ad4.rmeta --extern tokio=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtokio-f0283777a332cebc.rmeta --extern tokio_tungstenite=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtokio_tungstenite-5674da8a185b6544.rmeta --extern tokio_util=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtokio_util-3d09adda32fd80f0.rmeta --extern tonic=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtonic-aa22240cb64f5d0c.rmeta --extern tracing=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtracing-4a920cf55a6ddb97.rmeta --extern tracing_appender=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtracing_appender-ce85325665d52cb5.rmeta --extern tracing_opentelemetry=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtracing_opentelemetry-77e8eb098180c68f.rmeta --extern tracing_subscriber=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libtracing_subscriber-d996181e32452068.rmeta --extern uaparser=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libuaparser-547ccd3c03502cc1.rmeta --extern url=/build/source/target/aarch64-unknown-linux-gnu/release/deps/liburl-d6bb5652ccb131e8.rmeta --extern utoipa=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libutoipa-d4529c900c9dcfb8.rmeta --extern utoipa_swagger_ui=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libutoipa_swagger_ui-e9237e6a98c87e1a.rmeta --extern version_compare=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libversion_compare-227b8fd74c0c958c.rmeta --extern vrl=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libvrl-64edac608b2821c3.rmeta --extern wal=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libwal-39e98598c8769145.rmeta --extern zip=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libzip-b9221b339b7a0a76.rmeta --extern zstd=/build/source/target/aarch64-unknown-linux-gnu/release/deps/libzstd-a1a5b5f8f27d40f8.rmeta -Cforce-frame-pointers=yes -C target-feature=+aes,+neon -L native=/build/source/target/aarch64-unknown-linux-gnu/release/build/ring-2dc6e859f394e81f/out -L native=/build/source/target/aarch64-unknown-linux-gnu/release/build/blake3-812e93894c23727e/out -L native=/build/source/target/aarch64-unknown-linux-gnu/release/build/lzma-sys-e478b7065182b5cd/out -L native=/build/source/target/aarch64-unknown-linux-gnu/release/build/psm-e5c913c17c6fa111/out -L native=/build/source/target/aarch64-unknown-linux-gnu/release/build/libsqlite3-sys-141b2512a94eba6c/out -L native=/nix/store/7432dh2mawhlg0wxx59jihwcjhydl7ha-zlib-1.3.1/lib -L native=/nix/store/fy1cxgmixwgkis7s8zsr1i6xma2za2si-zstd-1.5.7/lib -L native=/nix/store/h891bg49kczhak7fdjzdx447cqglqhk9-bzip2-1.0.8/lib -L native=/nix/store/3k9pzdcr47w4qzingsxwzrx33j06mz96-oniguruma-6.9.10-lib/lib` (exit status: 101)</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- openobserve
+
+---
+
+Error logs: `x86_64-darwin`
+
+openobserve
+<pre>     Running unittests src/lib.rs (target/x86_64-apple-darwin/release/deps/openobserve-28200c1307014abf)
+
+running 254 tests
+test common::infra::cluster::scheduler::tests::test_select_best_node_all_unhealthy ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_basic_load_balancing ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_empty_list ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_one_partially_unhealthy ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_prefers_more_cpu_usage_nodes ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_prefers_more_powerful_nodes ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_prioritizes_connections ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_prioritizes_cpu ... ok
+test cli::data::tests::test_import_operator ... ok
+test common::infra::cluster::tests::test_list_nodes ... ignored
+
+thread &#x27;cli::data::tests::test_export_operator&#x27; has overflowed its stack
+fatal runtime error: stack overflow, aborting
+error: test failed, to rerun pass `--lib`
+
+Caused by:
+  process didn&#x27;t exit successfully: `/nix/build/nix-12619-1818145488/source/target/x86_64-apple-darwin/release/deps/openobserve-28200c1307014abf &#x27;--skip=handler::http::router::tests::test_get_proxy_routes&#x27; &#x27;--skip=tests::e2e_test&#x27; &#x27;--skip=service::organization::tests::test_organization&#x27; &#x27;--skip=handler::http::request::search::saved_view::tests::test_create_view_post&#x27; &#x27;--skip=service::metadata::trace_list_index::tests::test_write&#x27;` (signal: 6, SIGABRT: process abort signal)</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- openobserve
+
+---
+
+Error logs: `aarch64-darwin`
+
+openobserve
+<pre>warning: `openobserve` (lib test) generated 34 warnings (22 duplicates)
+    Finished `release` profile [optimized] target(s) in 28m 17s
+     Running unittests src/lib.rs (target/aarch64-apple-darwin/release/deps/openobserve-d54c03653f41b73f)
+
+running 254 tests
+test common::infra::cluster::scheduler::tests::test_select_best_node_all_unhealthy ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_basic_load_balancing ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_empty_list ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_one_partially_unhealthy ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_prefers_more_cpu_usage_nodes ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_prefers_more_powerful_nodes ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_prioritizes_connections ... ok
+test common::infra::cluster::scheduler::tests::test_select_best_node_prioritizes_cpu ... ok
+
+thread &#x27;cli::data::tests::test_export_operator&#x27; has overflowed its stack
+fatal runtime error: stack overflow, aborting
+error: test failed, to rerun pass `--lib`
+
+Caused by:
+  process didn&#x27;t exit successfully: `/nix/build/nix-23987-393855450/source/target/aarch64-apple-darwin/release/deps/openobserve-d54c03653f41b73f &#x27;--skip=handler::http::router::tests::test_get_proxy_routes&#x27; &#x27;--skip=tests::e2e_test&#x27; &#x27;--skip=service::organization::tests::test_organization&#x27; &#x27;--skip=handler::http::request::search::saved_view::tests::test_create_view_post&#x27; &#x27;--skip=service::metadata::trace_list_index::tests::test_write&#x27;` (signal: 6, SIGABRT: process abort signal)</pre>
