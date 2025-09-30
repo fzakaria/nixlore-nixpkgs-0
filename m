@@ -1,113 +1,90 @@
 From: "Kajus Naujokaitis" <kajusn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/power-management: fix powerDownCommands to also run before shutdown
-Date: Tue, 30 Sep 2025 09:13:38 +0000
-Message-ID: <447426.patch.ffff2a5f11dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/power-management: add bootCommands option and adjust examples
+Date: Tue, 30 Sep 2025 09:13:39 +0000
+Message-ID: <447426.patch.59aab770201b@nixpkgs.nixlore.dev>
 In-Reply-To: <447426@nixpkgs.nixlore.dev>
 References: <447426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447426/commits/ffff2a5f11dc084db60555359500cb3f74921896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447426/commits/59aab770201ba9f1a7ca00213834b3a4caff649e
 X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- add new bootCommands option:
+  - runs the specified commands once after boot
+  - runs before powerUpCommands
+- adjusted some example commands to avoid duplicates
 ---
- nixos/modules/config/power-management.nix | 81 ++++++++++++++---------
- 1 file changed, 48 insertions(+), 33 deletions(-)
+ nixos/modules/config/power-management.nix | 27 ++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
-index b5ae488697a2..8fc4e5329591 100644
+index 8fc4e5329591..47b3ad908f0a 100644
 --- a/nixos/modules/config/power-management.nix
 +++ b/nixos/modules/config/power-management.nix
-@@ -83,42 +83,57 @@ in
-       unitConfig.StopWhenUnneeded = true;
-     };
- 
--    # Service executed before suspending/hibernating.
--    systemd.services.pre-sleep = {
--      description = "Pre-Sleep Actions";
--      wantedBy = [ "sleep.target" ];
--      before = [ "sleep.target" ];
--      script = ''
--        ${cfg.powerDownCommands}
--      '';
--      serviceConfig.Type = "oneshot";
--    };
-+    systemd.services = {
-+      # Service executed before suspending/hibernating.
-+      pre-sleep = {
-+        description = "Pre-Sleep Actions";
-+        wantedBy = [ "sleep.target" ];
-+        before = [ "sleep.target" ];
-+        script = cfg.powerDownCommands;
-+        serviceConfig.Type = "oneshot";
-+      };
- 
--    systemd.services.post-boot = {
--      description = "Post-boot Actions";
--      # It's not well defined at what point in the bootup sequence this should run
--      # we should eventually just remove this.
--      wantedBy = [ "multi-user.target" ];
--      restartIfChanged = false;
--      serviceConfig = {
--        Type = "oneshot";
--        RemainAfterExit = true;
-+      # Service executed after resuming from suspend/hibernate
-+      post-resume = {
-+        description = "Post-Resume Actions";
-+        # Pulled in by post-resume.service above
-+        after = [ "sleep.target" ];
-+        script = ''
-+          /run/current-system/systemd/bin/systemctl try-restart --no-block post-resume.target
-+          ${cfg.resumeCommands}
-+          ${cfg.powerUpCommands}
+@@ -25,6 +25,9 @@ in
+       resumeCommands = lib.mkOption {
+         type = lib.types.lines;
+         default = "";
++        example = lib.literalExpression ''
++          "''${pkgs.util-linux}/bin/rfkill unblock all"
 +        '';
-+        serviceConfig.Type = "oneshot";
+         description = "Commands executed after the system resumes from suspend-to-RAM.";
        };
--      script = ''
--        ${cfg.powerUpCommands}
--      '';
--    };
  
--    systemd.services.post-resume = {
--      description = "Post-Resume Actions";
--      # Pulled in by post-resume.service above
--      after = [ "sleep.target" ];
--      script = ''
--        /run/current-system/systemd/bin/systemctl try-restart --no-block post-resume.target
--        ${cfg.resumeCommands}
--        ${cfg.powerUpCommands}
--      '';
--      serviceConfig.Type = "oneshot";
-+      # Service executed before shutdown
-+      pre-shutdown = {
-+        description = "Pre-Shutdown Actions";
-+        wantedBy = [
-+          "shutdown.target"
-+        ];
-+        before = [
-+          "shutdown.target"
-+        ];
-+        script = cfg.powerDownCommands;
-+        serviceConfig.Type = "oneshot";
-+        unitConfig.DefaultDependencies = false;
+@@ -32,7 +35,7 @@ in
+         type = lib.types.lines;
+         default = "";
+         example = lib.literalExpression ''
+-          "''${pkgs.hdparm}/sbin/hdparm -B 255 /dev/sda"
++          "''${pkgs.powertop}/bin/powertop --auto-tune"
+         '';
+         description = ''
+           Commands executed when the machine powers up.  That is,
+@@ -54,6 +57,18 @@ in
+         '';
+       };
+ 
++      bootCommands = lib.mkOption {
++        type = lib.types.lines;
++        default = "";
++        example = lib.literalExpression ''
++          "''${pkgs.networkmanager}/bin/nmcli radio wifi on"
++        '';
++        description = ''
++          Commands executed only once after initial boot.
++          These commands are executed before `powerUpCommands`.
++        '';
 +      };
 +
-+      post-boot = {
-+        description = "Post-boot Actions";
-+        # It's not well defined at what point in the bootup sequence this should run
-+        # we should eventually just remove this.
-+        wantedBy = [ "multi-user.target" ];
-+        restartIfChanged = false;
-+        serviceConfig = {
-+          Type = "oneshot";
-+          RemainAfterExit = true;
-+        };
-+        script = ''
-+          ${cfg.powerUpCommands}
-+        '';
-+      };
      };
  
    };
+@@ -120,19 +135,21 @@ in
+         unitConfig.DefaultDependencies = false;
+       };
+ 
++      # Service executed after boot
+       post-boot = {
+-        description = "Post-boot Actions";
++        description = "Post-Boot Actions";
+         # It's not well defined at what point in the bootup sequence this should run
+         # we should eventually just remove this.
+         wantedBy = [ "multi-user.target" ];
+         restartIfChanged = false;
++        script = ''
++          ${cfg.bootCommands}
++          ${cfg.powerUpCommands}
++        '';
+         serviceConfig = {
+           Type = "oneshot";
+           RemainAfterExit = true;
+         };
+-        script = ''
+-          ${cfg.powerUpCommands}
+-        '';
+       };
+     };
+ 
