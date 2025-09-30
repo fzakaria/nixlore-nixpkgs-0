@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprlax: init at 1.3.2
-Date: Tue, 30 Sep 2025 14:36:24 +0000
-Message-ID: <447482.r3285135889@nixpkgs.nixlore.dev>
-In-Reply-To: <447482@nixpkgs.nixlore.dev>
-References: <447482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [25.05] trillium-{desktop,server}: 0.93.0 -> 0.99.0, aliases: add trillium-next-*
+Date: Tue, 30 Sep 2025 14:38:07 +0000
+Message-ID: <447469.merged.1759243087@nixpkgs.nixlore.dev>
+In-Reply-To: <447469@nixpkgs.nixlore.dev>
+References: <447469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447482#pullrequestreview-3285135889
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447469
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-evening and welcome to Nixpkgs. here's a couple of notes for your consideration. make sure to keep this branch within 2 commits (maintainer and package).
-
-may `git commit --amend --no-edit` be with you :vulcan_salute:
+Merged into release-25.05 as 30c40e736c42608443e26ebd8d12f31f3798cdbe.
