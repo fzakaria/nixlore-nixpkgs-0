@@ -1,47 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.timescaledb-apache: 2.22.0 -> 2.22.1
-Date: Tue, 30 Sep 2025 13:41:53 +0000
-Message-ID: <447486.patch.45d61b67c778@nixpkgs.nixlore.dev>
-In-Reply-To: <447486@nixpkgs.nixlore.dev>
-References: <447486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [25.05] shogihome: 1.22.1 -> 1.25.0
+Date: Tue, 30 Sep 2025 13:46:17 +0000
+Message-ID: <447475.r3284936949@nixpkgs.nixlore.dev>
+In-Reply-To: <447475@nixpkgs.nixlore.dev>
+References: <447475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447486/commits/45d61b67c778bc51ed44105ae883fb42e74658b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447475#pullrequestreview-3284936949
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index e0fd4ca55469..207e1577328c 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -13,13 +13,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.22.0";
-+  version = "2.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = "timescaledb";
-     tag = finalAttrs.version;
--    hash = "sha256-6VXS/vTBXlFbEtzm7FfLBtD57GI+QHStDmFv2AvUdSs=";
-+    hash = "sha256-SEuxHbSxgTC4Uk6nnznVzUqvoZMGgF+KSMNzkYfgfpI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -106,7 +106,7 @@ postgresqlBuildExtension (finalAttrs: {
-       ||
-         # PostgreSQL 18 support issue upstream: https://github.com/timescale/timescaledb/issues/8233
-         # Check after next package update.
--        lib.warnIf (finalAttrs.version != "2.22.0") "Is postgresql18Packages.timescaledb still broken?" (
-+        lib.warnIf (finalAttrs.version != "2.22.1") "Is postgresql18Packages.timescaledb still broken?" (
-           lib.versionAtLeast postgresql.version "18"
-         );
-   };
+Thanks for your work! I understand this PR contains everything from master branch except for the cherry-pick of c00a9089374d41bb6f04c856ef05a9cdd37b2bff.
+
+`nix run github:teutat3s/nixpkgs/shogihome-backports#shogihome`
+
+https://github.com/user-attachments/assets/d24e5233-1663-431a-91b8-f740d3697cee
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447475`
+Commit: `1621b87d5cb29ffa8e2560fbfee08d6619fb5d84`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
