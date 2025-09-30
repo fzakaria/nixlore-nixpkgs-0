@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnmic: 0.41.0 -> 0.42.0
-Date: Tue, 30 Sep 2025 18:37:36 +0000
-Message-ID: <447557.patch.6e65747b8f4b@nixpkgs.nixlore.dev>
-In-Reply-To: <447557@nixpkgs.nixlore.dev>
-References: <447557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasm-language-tools: 0.5.1 -> 0.6.0
+Date: Tue, 30 Sep 2025 18:43:44 +0000
+Message-ID: <447558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447557/commits/6e65747b8f4b1947397f91379be3853c0cf9d52c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447558
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnmic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR updates wasm-language-tools to v0.6.0 which was released yesterday: https://github.com/g-plane/wasm-language-tools/releases/tag/v0.6.0
 
-diff --git a/pkgs/by-name/gn/gnmic/package.nix b/pkgs/by-name/gn/gnmic/package.nix
-index 34e558286453..deca628d8c34 100644
---- a/pkgs/by-name/gn/gnmic/package.nix
-+++ b/pkgs/by-name/gn/gnmic/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "gnmic";
--  version = "0.41.0";
-+  version = "0.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "openconfig";
-     repo = "gnmic";
-     tag = "v${version}";
--    hash = "sha256-tuEkpuUs245jj0/wzZjqTWeMZNJhiylZD7e0XOc/c14=";
-+    hash = "sha256-qN5EnZR1sXni2m1nyH61xLIX7c9sk5SGtAxrolfNHzs=";
-   };
- 
--  vendorHash = "sha256-piHSVATQjHjKIWNIjm8p2A0ivQzDR2PQj0ovfYDk/FA=";
-+  vendorHash = "sha256-QHqsL2XMkIB+CN7uXdn3gpVoaxEfDjdf1ADhd/bYVis=";
- 
-   ldflags = [
-     "-s"
+cc @ethancedwards8
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447558
+base-commit: ff1c3b95364bca8eb16f09860baa703500210900
