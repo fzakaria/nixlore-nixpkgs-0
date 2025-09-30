@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
-Date: Tue, 30 Sep 2025 23:34:45 +0000
-Message-ID: <431371.rc2393060758@nixpkgs.nixlore.dev>
-In-Reply-To: <431371.rc2391166676@nixpkgs.nixlore.dev>
-References: <431371@nixpkgs.nixlore.dev> <431371.rc2391166676@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 23:35:42 +0000
+Message-ID: <431371.rc2393061884@nixpkgs.nixlore.dev>
+In-Reply-To: <431371.rc2393042126@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev> <431371.rc2393042126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2393060758
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2393061884
+X-GitHub-Login: Nyxvectar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/di/dingtalk/package.nix b/pkgs/by-name/di/dingtalk/package.nix
 > @@ -0,0 +1,192 @@
 > [...]
-> +      "''${qtWrapperArgs[@]}" \
-> +      --chdir $out/libexec \
-> +      --unset WAYLAND_DISPLAY \
-> +      --prefix LD_PRELOAD : "$out/libexec/libcef.so" \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath libraries}"
+> +    rm -f release/{libgtk*,libgtk-x11-2.0.so.*,libharfbuzz*,libicu*,libidn2*,libjpeg*,libm.so.*,libnghttp2*}
+> +    rm -f release/{libpango-1.0.*,libpangocairo-1.0.*,libpangoft2-1.0.*,libpcre2*,libpng*,libpsl*,libQt5*,libssh2*}
+> +    rm -f release/{libssl.*,libstdc++.so.6,libstdc++*,libunistring*,libvk*,libvulkan*,libxcb*,libz*}
+> +    rm -rf release/{engines-1_1,imageformats,platform*,swiftshader,xcbglintegrations}
+> +    rm -rf release/Resources/{i18n/tool/*.exe,qss/mac}
 > +
-> +    # Install icon
-> +    install -Dm644 $out/libexec/Resources/image/common/about/logo.png $out/share/pixmaps/dingtalk.png
+> +    # Install files
+> +    install -Dm644 version $out/version
 
-good, `mkdir -p` no need
+Oh, i have defined `finalAttrs.version` at once
