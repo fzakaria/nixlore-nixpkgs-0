@@ -1,21 +1,27 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/system/switch: can't switch system using root account after #442756
-Date: Tue, 30 Sep 2025 06:53:48 +0000
-Message-ID: <447360.c3350243203@nixpkgs.nixlore.dev>
-In-Reply-To: <447360@nixpkgs.nixlore.dev>
-References: <447360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
+Date: Tue, 30 Sep 2025 06:54:18 +0000
+Message-ID: <447375.rc2390057132@nixpkgs.nixlore.dev>
+In-Reply-To: <447375.patch.dc44762f4cd4@nixpkgs.nixlore.dev>
+References: <447375@nixpkgs.nixlore.dev> <447375.patch.dc44762f4cd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447360#issuecomment-3350243203
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#discussion_r2390057132
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you know of anything "special" in your NixOS configuration that I could try reproducing the error with? Anything that would want to restart the systemd user manager?
+> diff --git a/pkgs/by-name/so/soqt/package.nix b/pkgs/by-name/so/soqt/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    coin3d
+> +    qt6.qtbase
+> +  ];
+> +
+> +  dontWrapQtApps = true;
+> +
+> +  passthru.tests = {
 
-Here's some private things in my config. If @beviu need, I can give you my repo access without these private things. Please contact me via my e-mail (You can get it via my commit message).
-
-> It looks like this only happens when sudo-ing in the remote machine with `--ask-sudo-password`
-
-I encounter it when I use root account to switch system. But the problem disappear when I use `sudo` or use `--target-host` with `--sudo`. I think the situation you described is another possible triggering scenario.
+Now that this package is in a good shape, a `nix-update-script` may make sense.
