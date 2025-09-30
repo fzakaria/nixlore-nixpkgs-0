@@ -1,19 +1,19 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Sorixelle" <Sorixelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] ente-desktop: 1.7.11 -> 1.7.14
-Date: Tue, 30 Sep 2025 07:32:30 +0000
-Message-ID: <447316.c3350397550@nixpkgs.nixlore.dev>
-In-Reply-To: <447316@nixpkgs.nixlore.dev>
-References: <447316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove srxl
+Date: Tue, 30 Sep 2025 07:33:53 +0000
+Message-ID: <447406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447316#issuecomment-3350397550
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447406
+X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me re-phrase it: Could you please test if the previous version of this package does or doesn't build on darwin?
+Writing this commit for the second time now, as I once again no longer have any desire to continue contributing to Nixpkgs, or any NixOS-org projects.
 
-If the version without/before this PR does build, there is something wrong being introduced in this PR and it should be fixed before the PR is merged.
+To all who remain: I wish you the best of luck in rebuilding this organization's legitimacy. The way things are tracking, you're going to need it.
 
-If it doesn't build, there is still something wrong but it doesn't have anything to do with this PR and shouldn't block it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447406
+base-commit: d31888f485ba45e8ecd4dd04b5194dce405bdbb6
