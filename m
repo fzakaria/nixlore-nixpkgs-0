@@ -1,31 +1,30 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] treewide: undo changes causing rebuilds
-Date: Tue, 30 Sep 2025 16:24:16 +0000
-Message-ID: <447520.patch.c4e05431d7f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] cmake: fix cygwin build
+Date: Tue, 30 Sep 2025 16:24:17 +0000
+Message-ID: <447520.patch.dd75a323f53e@nixpkgs.nixlore.dev>
 In-Reply-To: <447520@nixpkgs.nixlore.dev>
 References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/c4e05431d7f82ff939493f5c0db32a08100a1786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/dd75a323f53e209268e29201970c3e695043a076
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/flex/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/cm/cmake/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
-index 6f1c69680ce7..e6e50149c385 100644
---- a/pkgs/development/tools/parsing/flex/default.nix
-+++ b/pkgs/development/tools/parsing/flex/default.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-     export ac_cv_func_realloc_0_nonnull=yes
-   '';
+diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
+index fc039fa5e4db..2663187c76db 100644
+--- a/pkgs/by-name/cm/cmake/package.nix
++++ b/pkgs/by-name/cm/cmake/package.nix
+@@ -185,6 +185,7 @@ stdenv.mkDerivation (finalAttrs: {
+       (lib.cmakeBool "CMAKE_USE_OPENSSL" useOpenSSL)
+       (lib.cmakeBool "BUILD_CursesDialog" cursesUI)
+     ]
++    ++ lib.optional stdenv.hostPlatform.isCygwin (lib.cmakeFeature "CMAKE_C_FLAGS" "-D_GNU_SOURCE")
+   );
  
--  configureFlags =
-+  ${if stdenv.hostPlatform.isCygwin then "configureFlags" else null} =
-     # from flex.cygport
-     lib.optional stdenv.hostPlatform.isCygwin "--disable-shared";
- 
+   # make install attempts to use the just-built cmake
