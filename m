@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nvdlib: 0.8.1 -> 0.8.3
-Date: Mon, 29 Sep 2025 22:47:19 +0000
-Message-ID: <437756.closed.1759186039@nixpkgs.nixlore.dev>
-In-Reply-To: <437756@nixpkgs.nixlore.dev>
-References: <437756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.icoextract: 0.1.5 -> 0.2.0
+Date: Tue, 30 Sep 2025 06:57:16 +0000
+Message-ID: <437741.merged.1759215436@nixpkgs.nixlore.dev>
+In-Reply-To: <437741@nixpkgs.nixlore.dev>
+References: <437741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437756
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437741
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c57da208f77fcc91ab100a19406f2643af81e36f.
