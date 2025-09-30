@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.petsc4py: 3.23.6 -> 3.23.7
-Date: Tue, 30 Sep 2025 04:04:23 +0000
-Message-ID: <447366.merged.1759205063@nixpkgs.nixlore.dev>
-In-Reply-To: <447366@nixpkgs.nixlore.dev>
-References: <447366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] aider-chat: fix aider-chat's flake8 lint invocation for python
+Date: Tue, 30 Sep 2025 04:20:00 +0000
+Message-ID: <447377.c3349902219@nixpkgs.nixlore.dev>
+In-Reply-To: <447377@nixpkgs.nixlore.dev>
+References: <447377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447366
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447377#issuecomment-3349902219
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7df203c202474c2c6e8bd6335874b131e3823a83.
+close #447336
