@@ -1,57 +1,87 @@
 From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/48] lib/types: use __constructor__ in defaultFunctor
-Date: Tue, 30 Sep 2025 17:02:28 +0000
-Message-ID: <447536.patch.48b30f2c1d1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/48] lib/types: fix addCheck by extending types
+Date: Tue, 30 Sep 2025 17:02:29 +0000
+Message-ID: <447536.patch.a2667adadc0d@nixpkgs.nixlore.dev>
 In-Reply-To: <447536@nixpkgs.nixlore.dev>
 References: <447536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/48b30f2c1d1f443f1ab9c8252c6b6c467ed88c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/a2667adadc0d00963dcaffe2c2f4c44aadd8d390
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ lib/types.nix | 53 ++++++++++++++++++++++++---------------------------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
 
 diff --git a/lib/types.nix b/lib/types.nix
-index 3be0f8a5da97..9ab4d2b563a6 100644
+index 9ab4d2b563a6..8610fea1e3f0 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -161,13 +161,27 @@ let
-         f.type;
+@@ -1626,39 +1626,36 @@ let
  
-     # Default type functor
--    defaultFunctor = name: {
--      inherit name;
--      type = types.${name} or null;
--      wrapped = null;
--      payload = null;
--      binOp = a: b: null;
--    };
-+    defaultFunctor =
-+      self:
-+      lib.warnIfNot (isAttrs self)
-+        ''
-+          Passing name to `types.defaultFunctor` is deprecated.
-+          You should pass `self` of the function instead:
-+          ```nix
-+            lib.types.mkOptionType (self: {
-+              name = "${lib.escape [ "\"" ] self}";
-+              functor = lib.types.defaultFunctor self;
-+              # ...
-+            })
-+          ```
-+        ''
-+        {
-+          name = if isAttrs self then self.name else self;
-+          type = if isAttrs self then self.__constructor__ else types.${self} or null;
-+          wrapped = null;
-+          payload = null;
-+          binOp = a: b: null;
-+        };
+       /**
+         Augment the given type with an additional type check function.
+-
+-        :::{.warning}
+-        This function has some broken behavior see: [#396021](https://github.com/NixOS/nixpkgs/issues/396021)
+-        Fixing is not trivial, we appreciate any help!
+-        :::
+       */
+       addCheck =
+         elemType: check:
+         if elemType.merge ? v2 then
+-          elemType
+-          // {
+-            check = x: elemType.check x && check x;
+-            merge = {
+-              __functor =
+-                self: loc: defs:
+-                (self.v2 { inherit loc defs; }).value;
+-              v2 =
+-                { loc, defs }:
+-                let
+-                  orig = elemType.merge.v2 { inherit loc defs; };
+-                  headError' = if orig.headError != null then orig.headError else checkDefsForError check loc defs;
+-                in
+-                orig
+-                // {
+-                  headError = headError';
+-                };
+-            };
+-          }
++          elemType.extend (
++            final: prev: {
++              check = x: prev.check x && check x;
++              merge = {
++                __functor =
++                  self: loc: defs:
++                  (self.v2 { inherit loc defs; }).value;
++                v2 =
++                  { loc, defs }:
++                  let
++                    orig = prev.merge.v2 { inherit loc defs; };
++                    headError' = if orig.headError != null then orig.headError else checkDefsForError check loc defs;
++                  in
++                  orig
++                  // {
++                    headError = headError';
++                  };
++              };
++            }
++          )
+         else
+-          elemType
+-          // {
+-            check = x: elemType.check x && check x;
+-          };
++          elemType.extend (
++            final: prev: {
++              check = x: prev.check x && check x;
++            }
++          );
+     };
  
-     isOptionType = isType "option-type";
-     mkOptionType =
+     /**
