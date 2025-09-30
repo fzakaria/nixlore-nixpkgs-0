@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rubyPackages: update, pin rails
-Date: Tue, 30 Sep 2025 11:33:37 +0000
-Message-ID: <443679.c3351563600@nixpkgs.nixlore.dev>
-In-Reply-To: <443679@nixpkgs.nixlore.dev>
-References: <443679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vytautassurvila.csharp-ls: init at 0.0.27
+Date: Tue, 30 Sep 2025 15:06:51 +0000
+Message-ID: <443838.r3285489509@nixpkgs.nixlore.dev>
+In-Reply-To: <443838@nixpkgs.nixlore.dev>
+References: <443838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443679#issuecomment-3351563600
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443838#pullrequestreview-3285489509
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will ping @avrahamappel and @h0nIg who recently touched these files. Hopefully this will be attract some attention, (else in a few days ping me and I can look at the .nix changes and merge)
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
