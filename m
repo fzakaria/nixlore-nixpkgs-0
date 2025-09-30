@@ -1,45 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vue-language-server: 3.0.7 -> 3.1.1
-Date: Tue, 30 Sep 2025 15:24:30 +0000
-Message-ID: <447501.patch.981279cac2c2@nixpkgs.nixlore.dev>
-In-Reply-To: <447501@nixpkgs.nixlore.dev>
-References: <447501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] llvmPackages: clean up rebuild avoidance
+Date: Tue, 30 Sep 2025 15:25:59 +0000
+Message-ID: <447071.rc2392013783@nixpkgs.nixlore.dev>
+In-Reply-To: <447071.rc2387015304@nixpkgs.nixlore.dev>
+References: <447071@nixpkgs.nixlore.dev> <447071.rc2387015304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447501/commits/981279cac2c2ea19919dfb588d4261839aaf6acb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447071#discussion_r2392013783
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vu/vue-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
+> @@ -95,37 +95,32 @@ stdenv.mkDerivation (
+>        (lib.cmakeFeature "CLANG_INSTALL_PACKAGE_DIR" "${placeholder "dev"}/lib/cmake/clang")
+>        (lib.cmakeBool "CLANGD_BUILD_XPC" false)
+>        (lib.cmakeBool "LLVM_ENABLE_RTTI" true)
+> +      (lib.cmakeBool "LLVM_INCLUDE_TESTS" false)
+>        (lib.cmakeFeature "LLVM_TABLEGEN_EXE" "${buildLlvmTools.tblgen}/bin/llvm-tblgen")
+>        (lib.cmakeFeature "CLANG_TABLEGEN" "${buildLlvmTools.tblgen}/bin/clang-tblgen")
+> +      # Added in LLVM15:
+> +      # `clang-tidy-confusable-chars-gen`: https://github.com/llvm/llvm-project/commit/c3574ef739fbfcc59d405985a3a4fa6f4619ecdb
 
-diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
-index 59b45da99668..a3118cef43b7 100644
---- a/pkgs/by-name/vu/vue-language-server/package.nix
-+++ b/pkgs/by-name/vu/vue-language-server/package.nix
-@@ -9,19 +9,19 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vue-language-server";
--  version = "3.0.7";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "vuejs";
-     repo = "language-tools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-oiQUEUBOZrTB7BhRmc4HEGTpbOGGSCiTlO/Cn0sBNtU=";
-+    hash = "sha256-/dTNfQdgDFJ8m7t8QnTghE5CGgVm0eGSriocFiEgoCw=";
-   };
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-BKiTGANch9phNN+zVpPzA+E4MtpM/G3yLiEQObtKLmI=";
-+    hash = "sha256-BBhTx5pAM+7MlMig11fjodJ2YL1SP+zvdI0JSCLv5lo=";
-   };
- 
-   nativeBuildInputs = [
+Removed
