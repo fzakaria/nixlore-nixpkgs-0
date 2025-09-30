@@ -1,15 +1,15 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuist: 4.53.4 -> 4.79.7
-Date: Tue, 30 Sep 2025 10:42:40 +0000
-Message-ID: <447229.closed.1759228960@nixpkgs.nixlore.dev>
-In-Reply-To: <447229@nixpkgs.nixlore.dev>
-References: <447229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.deep-chainmap: update build-system
+Date: Tue, 30 Sep 2025 10:43:20 +0000
+Message-ID: <447392.merged.1759229000@nixpkgs.nixlore.dev>
+In-Reply-To: <447392@nixpkgs.nixlore.dev>
+References: <447392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447229
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447392
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 1e96d5b7863b9825bc04abe519d6dbd44a858972.
