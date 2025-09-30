@@ -1,42 +1,58 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] linuxPackages.nvidiaPackages.beta: 575.51.02 -> 580.65.06
-Date: Tue, 30 Sep 2025 18:49:40 +0000
-Message-ID: <447560.patch.ec7c1b4d9f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] linuxPackages.nvidiaPackages.dc_570: init at 570.172.08
+Date: Tue, 30 Sep 2025 18:49:41 +0000
+Message-ID: <447560.patch.ffef948bf9db@nixpkgs.nixlore.dev>
 In-Reply-To: <447560@nixpkgs.nixlore.dev>
 References: <447560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447560/commits/ec7c1b4d9f37d192ff29577202242d4ee0f0230c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447560/commits/ffef948bf9db5077c5150d9988d01410a3b65598
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8eab7d19b69fae2f4093e29f4b68948be48d7c91)
+(cherry picked from commit 72629f772bf2aec6d4ed862b0f1b5e8f32d0c259)
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index fa6689fd9d67..e6e712602f81 100644
+index e6e712602f81..8eafcf209932 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -90,12 +90,12 @@ rec {
-   });
+@@ -112,7 +112,7 @@ rec {
+   };
  
-   beta = selectHighestVersion latest (generic {
--    version = "575.51.02";
--    sha256_64bit = "sha256-XZ0N8ISmoAC8p28DrGHk/YN1rJsInJ2dZNL8O+Tuaa0=";
--    sha256_aarch64 = "sha256-NNeQU9sPfH1sq3d5RUq1MWT6+7mTo1SpVfzabYSVMVI=";
--    openSha256 = "sha256-NQg+QDm9Gt+5bapbUO96UFsPnz1hG1dtEwT/g/vKHkw=";
--    settingsSha256 = "sha256-6n9mVkEL39wJj5FB1HBml7TTJhNAhS/j5hqpNGFQE4w=";
--    persistencedSha256 = "sha256-dgmco+clEIY8bedxHC4wp+fH5JavTzyI1BI8BxoeJJI=";
-+    version = "580.65.06";
-+    sha256_64bit = "sha256-BLEIZ69YXnZc+/3POe1fS9ESN1vrqwFy6qGHxqpQJP8=";
-+    sha256_aarch64 = "sha256-4CrNwNINSlQapQJr/dsbm0/GvGSuOwT/nLnIknAM+cQ=";
-+    openSha256 = "sha256-BKe6LQ1ZSrHUOSoV6UCksUE0+TIa0WcCHZv4lagfIgA=";
-+    settingsSha256 = "sha256-9PWmj9qG/Ms8Ol5vLQD3Dlhuw4iaFtVHNC0hSyMCU24=";
-+    persistencedSha256 = "sha256-ETRfj2/kPbKYX1NzE0dGr/ulMuzbICIpceXdCRDkAxA=";
-   });
+   # data center driver compatible with current default cudaPackages
+-  dc = dc_565;
++  dc = dc_570;
  
-   # Vulkan developer beta driver
+   dc_535 = generic rec {
+     version = "535.261.03";
+@@ -125,6 +125,7 @@ rec {
+     useFabricmanager = true;
+   };
+ 
++  # Drop after next nixos release
+   dc_565 = generic rec {
+     version = "565.57.01";
+     url = "https://us.download.nvidia.com/tesla/${version}/NVIDIA-Linux-x86_64-${version}.run";
+@@ -136,6 +137,17 @@ rec {
+     useFabricmanager = true;
+   };
+ 
++  dc_570 = generic rec {
++    version = "570.172.08";
++    url = "https://us.download.nvidia.com/tesla/${version}/NVIDIA-Linux-x86_64-${version}.run";
++    sha256_64bit = "sha256-AlaGfggsr5PXsl+nyOabMWBiqcbHLG4ij617I4xvoX0=";
++    persistencedSha256 = "sha256-x4K0Gp89LdL5YJhAI0AydMRxl6fyBylEnj+nokoBrK8=";
++    fabricmanagerSha256 = "sha256-jSTKzeRVTUcYma1Cb0ajSdXKCi6KzUXCp2OByPSWSR4=";
++    useSettings = false;
++    usePersistenced = true;
++    useFabricmanager = true;
++  };
++
+   # Update note:
+   # If you add a legacy driver here, also update `top-level/linux-kernels.nix`,
+   # adding to the `nvidia_x11_legacy*` entries.
