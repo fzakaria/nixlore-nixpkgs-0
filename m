@@ -1,16 +1,28 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [kernel] 6.16.9 - x1 carbon gen 13 not booting
-Date: Tue, 30 Sep 2025 04:46:33 +0000
-Message-ID: <447381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
+Date: Tue, 30 Sep 2025 05:05:46 +0000
+Message-ID: <447265.rc2389860710@nixpkgs.nixlore.dev>
+In-Reply-To: <447265.patch.6ea57741517b@nixpkgs.nixlore.dev>
+References: <447265@nixpkgs.nixlore.dev> <447265.patch.6ea57741517b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447381
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#discussion_r2389860710
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After updating from 6.16.8 -> 6.16.9, X1 Carbon Gen 13 freezes quickly after stage 2 starts (right after LUKS decryption). Confirmed downgrading the kernel to 6.16.8 and using nixpkgs-unstable for everything else works, but using latest kernel from unstable doesn't.
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -1,63 +1,102 @@
+> [...]
+> +    writableTmpDirAsHomeHook
+>    ];
+>    versionCheckKeepEnvironment = [ "HOME" ];
+>    versionCheckProgramArg = "--version";
+> +  doInstallCheck = true;
+>  
+> -  passthru.updateScript = ./update.sh;
+> +  passthru.updateScript = writeShellScript "update-claude-code" ''
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/447381
+move it to update.sh and keep the script `nix-update vscode-extensions.anthropic.claude-code --use-update-script --version "$version"`
+Also, add `--pure` command for nix-shell
