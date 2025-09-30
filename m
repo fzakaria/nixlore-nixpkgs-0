@@ -1,38 +1,84 @@
-From: "Peter Waller" <p@pwaller.net>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] llvmPackages.libunwind: condition doFakeLibgcc on !stdenv.hostPlatform.isStatic
-Date: Tue, 30 Sep 2025 21:30:22 +0000
-Message-ID: <447586.patch.8f10f4f46933@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] restic: add openssh to PATH, refactor
+Date: Tue, 30 Sep 2025 21:30:23 +0000
+Message-ID: <447586.patch.08e220283a99@nixpkgs.nixlore.dev>
 In-Reply-To: <447586@nixpkgs.nixlore.dev>
 References: <447586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/8f10f4f46933b60711e16ef2fd9bf7e33f69dae7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/08e220283a9930e861675546043aa3865aa375d8
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #380683, broken symlinks prevent the package from building on
-pkgsStatic.pkgsLLVM.
-
-So far as I know, isStatic builds don't have shared objects, so don't
-emit these broken symlinks for them.
-
-Signed-off-by: Peter Waller <p@pwaller.net>
 ---
- pkgs/development/compilers/llvm/common/libunwind/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/re/restic/package.nix | 26 +++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-index 25520428bacb..b30b7947c502 100644
---- a/pkgs/development/compilers/llvm/common/libunwind/default.nix
-+++ b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/re/restic/package.nix b/pkgs/by-name/re/restic/package.nix
+index 795389d734b2..8cca32806880 100644
+--- a/pkgs/by-name/re/restic/package.nix
++++ b/pkgs/by-name/re/restic/package.nix
+@@ -4,8 +4,10 @@
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
+-  makeWrapper,
++  makeBinaryWrapper,
++  versionCheckHook,
+   nixosTests,
++  openssh,
+   rclone,
    python3,
-   libcxx,
-   enableShared ? !stdenv.hostPlatform.isStatic,
--  doFakeLibgcc ? stdenv.hostPlatform.useLLVM,
-+  doFakeLibgcc ? stdenv.hostPlatform.useLLVM && !stdenv.hostPlatform.isStatic,
-   devExtraCmakeFlags ? [ ],
-   getVersionFile,
  }:
+@@ -32,11 +34,15 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [
+     installShellFiles
+-    makeWrapper
++    makeBinaryWrapper
+   ];
+ 
+   nativeCheckInputs = [ python3 ];
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++
+   passthru.tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+     restic = nixosTests.restic;
+   };
+@@ -46,7 +52,13 @@ buildGoModule rec {
+   '';
+ 
+   postInstall = ''
+-    wrapProgram $out/bin/restic --prefix PATH : '${rclone}/bin'
++    wrapProgram $out/bin/restic \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          openssh
++          rclone
++        ]
++      }"
+   ''
+   + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+     $out/bin/restic generate \
+@@ -58,13 +70,13 @@ buildGoModule rec {
+     installManPage *.1
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://restic.net";
+     changelog = "https://github.com/restic/restic/blob/${src.rev}/CHANGELOG.md";
+     description = "Backup program that is fast, efficient and secure";
+-    platforms = platforms.linux ++ platforms.darwin;
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [
++    platforms = with lib.platforms; linux ++ darwin;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [
+       mbrgm
+       dotlambda
+       ryan4yin
