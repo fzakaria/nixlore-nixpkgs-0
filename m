@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] epson-tm-t88vi: init at 3.0.0.0
-Date: Tue, 30 Sep 2025 22:59:11 +0000
-Message-ID: <446904.rc2393013937@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 22:59:25 +0000
+Message-ID: <446904.rc2393014157@nixpkgs.nixlore.dev>
 In-Reply-To: <446904.patch.ac07cc261b80@nixpkgs.nixlore.dev>
 References: <446904@nixpkgs.nixlore.dev> <446904.patch.ac07cc261b80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446904#discussion_r2393013937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446904#discussion_r2393014157
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ep/epson-tm-t88vi/package.nix b/pkgs/by-name/ep/epson-tm-t88vi/package.nix
 > @@ -0,0 +1,50 @@
 > [...]
-> +    runHook postInstall
+> +    substituteInPlace ./ppd/*.ppd --replace-fail "rastertotmtr" "$out/lib/cups/filter/rastertotmtr"
 > +  '';
 > +
-> +  meta = {
-> +    description = "EPSON TM Series T88VI Series Printer Driver for Linux";
-> +    downloadPage = "https://epson.com/Support/Point-of-Sale/OmniLink-Printers/Epson-TM-T88VI-Series/s/SPT_C31CE94061?review-filter=Linux";
-> +    homepage = "https://www.epson.com/";
-> +    license = lib.licenses.gpl2;
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Ds ./rastertotmtr $out/lib/cups/filter/rastertotmtr
+> +    install -d $out/share/cups/model/EPSON
 
-use gpl2Only or gpl2Plus
+```suggestion
+```
