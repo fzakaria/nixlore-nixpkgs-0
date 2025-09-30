@@ -1,57 +1,82 @@
-From: "Lunkentuss" <Lunkentuss@users.noreply.github.com>
+From: "Peter Hansson" <peter.hansson17@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tfctl: init at 0.16.5
-Date: Tue, 30 Sep 2025 17:57:04 +0000
-Message-ID: <447549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tfctl: init at 0.16.5
+Date: Tue, 30 Sep 2025 17:57:05 +0000
+Message-ID: <447549.patch.483f6dc0d811@nixpkgs.nixlore.dev>
+In-Reply-To: <447549@nixpkgs.nixlore.dev>
+References: <447549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447549/commits/483f6dc0d811f387e2850ffc212f973d04e4fcc8
 X-GitHub-Login: Lunkentuss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the CLI utiliy `tfctl` used to to control [tofu controller](https://github.com/flux-iac/tofu-controller).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tf/tfctl/package.nix | 57 +++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/tf/tfctl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-edit: Added the pull request template since the new package `tfctl` was included in the PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447549
-base-commit: 297d25d54f18838d747bde2cfb0efd52566b507e
+diff --git a/pkgs/by-name/tf/tfctl/package.nix b/pkgs/by-name/tf/tfctl/package.nix
+new file mode 100644
+index 000000000000..245d2b93954a
+--- /dev/null
++++ b/pkgs/by-name/tf/tfctl/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  makeWrapper,
++  kubectl,
++}:
++buildGoModule (finalAttrs: {
++  pname = "tfctl";
++  version = "0.16.5";
++  src = fetchFromGitHub {
++    owner = "flux-iac";
++    repo = "tofu-controller";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-I2gWdTJHmPXvuqomsoD2ufWdPGG95+8NNf6DOVw/W9c=";
++  };
++  vendorHash = "sha256-6gwkIbvddIwKwvq7y6Oj90oMTeKgI0jDghLSQ1cVEe0=";
++
++  subPackages = [ "cmd/tfctl" ];
++  ldflags = [
++    "-X main.BuildSHA=${finalAttrs.src.tag}"
++    "-X main.BuildVersion=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
++
++  # Wrap with kubectl since tfctl/break_glass.go executes kubectl
++  postInstall = ''
++    wrapProgram $out/bin/tfctl \
++      --prefix PATH : ${lib.makeBinPath [ kubectl ]}
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    for shell in bash zsh fish ; do
++      $out/bin/tfctl completion "$shell" > "tfctl.$shell"
++    done
++
++    installShellCompletion tfctl.{bash,zsh,fish}
++  '';
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    homepage = "https://github.com/flux-iac/tofu-controller";
++    description = "Cli for managing tofu-controller";
++    mainProgram = "tfctl";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      lunkentuss
++    ];
++  };
++})
