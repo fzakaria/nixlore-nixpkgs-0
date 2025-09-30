@@ -1,47 +1,39 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/61] kanata: use default SDK on Darwin (14.4)
-Date: Tue, 30 Sep 2025 01:45:18 +0000
-Message-ID: <447364.patch.8d2b795e205e@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/61] koboldcpp: use default SDK on Darwin (14.4)
+Date: Tue, 30 Sep 2025 01:45:19 +0000
+Message-ID: <447364.patch.b9eab368aff3@nixpkgs.nixlore.dev>
 In-Reply-To: <447364@nixpkgs.nixlore.dev>
 References: <447364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/8d2b795e205e61af108559c526a2dae2f040a328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/b9eab368aff3a451cbbf0f189b05de04ecb26046
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ka/kanata/package.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ pkgs/by-name/ko/koboldcpp/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/ka/kanata/package.nix b/pkgs/by-name/ka/kanata/package.nix
-index 509fc4cd0a21..73f0b9eeeb64 100644
---- a/pkgs/by-name/ka/kanata/package.nix
-+++ b/pkgs/by-name/ka/kanata/package.nix
-@@ -1,8 +1,6 @@
- {
-   stdenv,
-   lib,
--  apple-sdk_13,
--  darwinMinVersionHook,
-   rustPlatform,
-   fetchFromGitHub,
-   versionCheckHook,
-@@ -23,14 +21,9 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+index 8069cd12f86e..a617042d71a0 100644
+--- a/pkgs/by-name/ko/koboldcpp/package.nix
++++ b/pkgs/by-name/ko/koboldcpp/package.nix
+@@ -7,8 +7,6 @@
+   tk,
+   addDriverRunpath,
  
-   cargoHash = "sha256-LfjuQHR3vVUr2e0efVymnfCnyYkFRx7ZiNdSIjBZc5s=";
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    apple-sdk_13
--    (darwinMinVersionHook "13.0")
--  ];
+-  apple-sdk_12,
 -
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     (writeShellScriptBin "sw_vers" ''
--      echo 'ProductVersion: 13.0'
-+      echo 'ProductVersion: ${stdenv.hostPlatform.darwinMinVersion}'
-     '')
-   ];
+   koboldLiteSupport ? true,
  
+   config,
+@@ -63,7 +61,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     tk
+   ]
+   ++ finalAttrs.pythonInputs
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_12 ]
+   ++ lib.optionals cublasSupport [
+     cudaPackages.libcublas
+     cudaPackages.cuda_nvcc
