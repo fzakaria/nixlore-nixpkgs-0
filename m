@@ -1,15 +1,15 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.16.1 -> 0.18.0
-Date: Tue, 30 Sep 2025 14:53:15 +0000
-Message-ID: <447415.merged.1759243995@nixpkgs.nixlore.dev>
-In-Reply-To: <447415@nixpkgs.nixlore.dev>
-References: <447415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: 0.51.0 -> 0.52.0
+Date: Tue, 30 Sep 2025 14:55:38 +0000
+Message-ID: <447140.merged.1759244138@nixpkgs.nixlore.dev>
+In-Reply-To: <447140@nixpkgs.nixlore.dev>
+References: <447140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447140
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfe51b19e56e115b356bcbcf13bc989f5a62fc95.
+Merged into master as deba4ae9bbf17bfff4a03dc3c349f24e5246086b.
