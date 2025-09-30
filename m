@@ -1,55 +1,68 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flaresolverr: 3.3.25 -> 3.4.1
-Date: Tue, 30 Sep 2025 12:29:03 +0000
-Message-ID: <447463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flaresolverr: 3.3.25 -> 3.4.1
+Date: Tue, 30 Sep 2025 12:29:04 +0000
+Message-ID: <447463.patch.8f23adc074c3@nixpkgs.nixlore.dev>
+In-Reply-To: <447463@nixpkgs.nixlore.dev>
+References: <447463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447463/commits/8f23adc074c363ea8aa873219253aa374e4b6940
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added backports label, because current version (v3.3.25) is non-functional.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fl/flaresolverr/package.nix | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447463
-base-commit: f50499cbdd097d1cd7a2e72e21a0b007b58b7b6b
+diff --git a/pkgs/by-name/fl/flaresolverr/package.nix b/pkgs/by-name/fl/flaresolverr/package.nix
+index 030a84a9e190..3e7c92e96a45 100644
+--- a/pkgs/by-name/fl/flaresolverr/package.nix
++++ b/pkgs/by-name/fl/flaresolverr/package.nix
+@@ -17,38 +17,32 @@ let
+   python = python3.withPackages (
+     ps: with ps; [
+       bottle
++      waitress
++      selenium
+       func-timeout
+       prometheus-client
+-      selenium
+-      waitress
+-      xvfbwrapper
+-
+-      # For `undetected_chromedriver`
+-      looseversion
+       requests
++      certifi
+       websockets
++      packaging
++      xvfbwrapper
+     ]
+   );
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flaresolverr";
+-  version = "3.3.25";
++  version = "3.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "FlareSolverr";
+     repo = "FlareSolverr";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-AGRqJOIIePaJH0j0eyMFJ6Kddul3yXF6uw6dPMnskmY=";
++    hash = "sha256-ySYH4Ty6Z1mZWPIhIIX0+78RiozEHJ++3C4kBj7MfU0=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   postPatch = ''
+-    substituteInPlace src/undetected_chromedriver/patcher.py \
+-      --replace-fail \
+-        "from distutils.version import LooseVersion" \
+-        "from looseversion import LooseVersion"
+-
+     substituteInPlace src/utils.py \
+       --replace-fail \
+         'CHROME_EXE_PATH = None' \
