@@ -1,75 +1,127 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/borgbackup: Add option `wrapper`
-Date: Tue, 30 Sep 2025 07:11:13 +0000
-Message-ID: <447400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/borgbackup: Add option `wrapper`
+Date: Tue, 30 Sep 2025 07:11:14 +0000
+Message-ID: <447400.patch.ecb103a306a2@nixpkgs.nixlore.dev>
+In-Reply-To: <447400@nixpkgs.nixlore.dev>
+References: <447400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447400/commits/ecb103a306a2f979a27aaf4f066e94b5d4265320
 X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an option `service.borgbackup.jobs.<name>.wrapper` that allows to control the name of the installed wrapper script -- or even to disable its installation at all.
+Add an option `service.borgbackup.jobs.<name>.wrapper` that allows to
+control the name of the installed wrapper script -- or even to disable
+its installation at all.
 
-Rationale: If you have lots of different backup jobs that all backup to the same location, it clutters $PATH with identical scripts. This way, one can disable all but one and rename the remaining.
-```nix
-services.borgbackup.jobs =
-    let
-      default = {
-        wrapper = null;
-        compression = "zstd";
-        /* more defaults */
-      };
-    in
-    {
-      logs = default // {
-        paths = "/var/log";
-        wrapper = "borg-wrap";
-      };
-      /* more jobs */
-     };
-```
-In an ideal world, this would also not install into `environment.systemPackages` but only into `users.users.${job.user}.packages`. As this breaks backwards compatibility, I've not done this change yet.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ nixos/modules/services/backup/borgbackup.nix | 19 +++++++++++++++----
+ nixos/tests/borgbackup.nix                   | 12 ++++++++++++
+ 2 files changed, 27 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447400
-base-commit: d8ea5ccf2cc2e00dff5c49398e6b47113ea767b6
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index 2dffe39ba49f..759a4ae2b9ad 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -216,17 +216,18 @@ let
+         ''
+       );
+ 
++  # Returns a singleton list, due to usage of lib.optional
+   mkBorgWrapper =
+     name: cfg:
+-    mkWrapperDrv {
++    lib.optional (cfg.wrapper != "" && cfg.wrapper != null) (mkWrapperDrv {
+       original = lib.getExe config.services.borgbackup.package;
+-      name = "borg-job-${name}";
++      name = cfg.wrapper;
+       set = {
+         BORG_REPO = cfg.repo;
+       }
+       // (mkPassEnv cfg)
+       // cfg.environment;
+-    };
++    });
+ 
+   # Paths listed in ReadWritePaths must exist before service is started
+   mkTmpfiles =
+@@ -488,6 +489,16 @@ in
+               default = "root";
+             };
+ 
++            wrapper = lib.mkOption {
++              type = with lib.types; nullOr str;
++              description = ''
++                Name of the wrapper that is installed into {env}`PATH`.
++                Set to `null` or `""` to disable it altogether.
++              '';
++              default = "borg-job-${name}";
++              defaultText = "borg-job-<name>";
++            };
++
+             encryption.mode = lib.mkOption {
+               type = lib.types.enum [
+                 "repokey"
+@@ -898,7 +909,7 @@ in
+       environment.systemPackages = [
+         config.services.borgbackup.package
+       ]
+-      ++ (lib.mapAttrsToList mkBorgWrapper jobs);
++      ++ (lib.flatten (lib.mapAttrsToList mkBorgWrapper jobs));
+     }
+   );
+ }
+diff --git a/nixos/tests/borgbackup.nix b/nixos/tests/borgbackup.nix
+index 88d67c09f031..ae9f4f51bef5 100644
+--- a/nixos/tests/borgbackup.nix
++++ b/nixos/tests/borgbackup.nix
+@@ -79,6 +79,8 @@ in
+               "--exclude-if-present"
+               ".dont backup"
+             ];
++
++            wrapper = "borg-main";
+             postHook = "echo post";
+             startAt = [ ]; # Do not run automatically
+           };
+@@ -87,6 +89,7 @@ in
+             paths = dataDir;
+             repo = localRepoMount;
+             encryption.mode = "none";
++            wrapper = null;
+             startAt = [ ];
+           };
+ 
+@@ -211,6 +214,9 @@ in
+             "cat /mnt/borg/${dataDir}/${keepFile}"
+         )
+ 
++        # Make sure custom wrapper name works
++        client.succeed("command -v borg-main")
++
+     with subtest("localMount"):
+         # the file system for the repo should not be already mounted
+         client.fail("mount | grep ${localRepoMount}")
+@@ -222,6 +228,9 @@ in
+         # Make sure exactly one archive has been created
+         assert int(client.succeed("{} list '${localRepoMount}' | wc -l".format(borg))) > 0
+ 
++        # Make sure disabling wrapper works
++        client.fail("command -v borg-job-localMount")
++
+     with subtest("remote"):
+         borg = "BORG_RSH='ssh -oStrictHostKeyChecking=no -i /root/id_ed25519' borg"
+         server.wait_for_unit("sshd.service")
+@@ -232,6 +241,9 @@ in
+         # Make sure we can't access repos other than the specified one
+         client.fail("{} list borg\@server:wrong".format(borg))
+ 
++        # Make sure default wrapper works
++        client.succeed("command -v borg-job-remote")
++
+         # TODO: Make sure that data is actually deleted
+ 
+     with subtest("remoteAppendOnly"):
