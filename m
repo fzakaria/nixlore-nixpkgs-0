@@ -1,36 +1,62 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] doctest: fix cygwin build
-Date: Tue, 30 Sep 2025 16:25:07 +0000
-Message-ID: <447520.patch.eb85f9a42451@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] vim: fix cygwin build
+Date: Tue, 30 Sep 2025 16:25:08 +0000
+Message-ID: <447520.patch.e0700a1a5850@nixpkgs.nixlore.dev>
 In-Reply-To: <447520@nixpkgs.nixlore.dev>
 References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/eb85f9a42451f81481c549c267b4b5077212ef7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/e0700a1a58507b33e2f506a907b2096961f0f9bf
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/doctest/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/vim/default.nix | 32 ++++++++++++++---------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/do/doctest/package.nix b/pkgs/by-name/do/doctest/package.nix
-index 6eae43308fbf..6aa3bdc8b3b4 100644
---- a/pkgs/by-name/do/doctest/package.nix
-+++ b/pkgs/by-name/do/doctest/package.nix
-@@ -25,7 +25,12 @@ stdenv.mkDerivation rec {
-       excludes = [ ".github/workflows/main.yml" ];
-       hash = "sha256-kOBy0om6MPM2vLXZjNLXiezZqVgNr/viBI7mXrOZts8=";
-     })
--  ];
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isCygwin (fetchpatch {
-+    name = "doctest-fix-cygwin-tests.patch";
-+    url = "https://github.com/doctest/doctest/commit/0e174a246558a8f5ef7299a3fd870c30281fd8d1.patch";
-+    hash = "sha256-M7ByNFHCUb0ahsfNr4oUGTbR45qfdS9d5N8bGdQl/+Q=";
-+  });
+diff --git a/pkgs/applications/editors/vim/default.nix b/pkgs/applications/editors/vim/default.nix
+index 809e9808b1be..d10513080d25 100644
+--- a/pkgs/applications/editors/vim/default.nix
++++ b/pkgs/applications/editors/vim/default.nix
+@@ -78,20 +78,26 @@ stdenv.mkDerivation {
+     substituteInPlace src/which.sh --replace '$PATH' '$HOST_PATH'
+   '';
  
-   nativeBuildInputs = [ cmake ];
+-  postInstall = ''
+-    ln -s $out/bin/vim $out/bin/vi
+-    mkdir -p $out/share/vim
+-    cp "${vimrc}" $out/share/vim/vimrc
++  postInstall =
++    let
++      exeSuffix = stdenv.hostPlatform.extensions.executable;
++    in
++    ''
++      ln -s $out/bin/vim${exeSuffix} $out/bin/vi
++      mkdir -p $out/share/vim
++      cp "${vimrc}" $out/share/vim/vimrc
  
+-    # Prevent bugs in the upstream makefile from silently failing and missing outputs.
+-    # Some of those are build-time requirements for other packages.
+-    for tool in ex xxd vi view vimdiff; do
+-      if [ ! -e "$out/bin/$tool" ]; then
+-        echo "ERROR: install phase did not install '$tool'."
+-        exit 1
+-      fi
+-    done
+-  '';
++      # Prevent bugs in the upstream makefile from silently failing and missing outputs.
++      # Some of those are build-time requirements for other packages.
++      for tool in ex xxd${exeSuffix} vi view vimdiff; do
++        if [ ! -e "$out/bin/$tool" ]; then
++          echo "ERROR: install phase did not install '$tool'."
++          exit 1
++        fi
++      done
++    '';
++
++  allowedImpureDLLs = [ "USER32.dll" ];
+ 
+   __impureHostDeps = [ "/dev/ptmx" ];
+ }
