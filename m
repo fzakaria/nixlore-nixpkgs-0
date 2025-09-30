@@ -1,19 +1,35 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux/common-config: disable Bcachefs configs for version >= 6.18
-Date: Tue, 30 Sep 2025 10:03:23 +0000
-Message-ID: <447434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/common-config: only enable BCACHEFS things between versions 6.7 and 6.17
+Date: Tue, 30 Sep 2025 10:03:24 +0000
+Message-ID: <447434.patch.eb37ad938690@nixpkgs.nixlore.dev>
+In-Reply-To: <447434@nixpkgs.nixlore.dev>
+References: <447434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447434/commits/eb37ad93869091ee69bb8f1eb00f8484497e85f6
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bcachefs core code has been removed from upstream linux for 6.18.
-
 Link: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f2c61db29f277b9c80de92102fc532cc247495cd
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/447434
-base-commit: 2eb04b6bab957c40c9c834f0cdb7a793ea632543
+ pkgs/os-specific/linux/kernel/common-config.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 069f4b6c94a3..e5016ccb87fa 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -708,8 +708,8 @@ let
+ 
+       BTRFS_FS_POSIX_ACL = yes;
+ 
+-      BCACHEFS_QUOTA = whenAtLeast "6.7" (option yes);
+-      BCACHEFS_POSIX_ACL = whenAtLeast "6.7" (option yes);
++      BCACHEFS_QUOTA = whenBetween "6.7" "6.18" (option yes);
++      BCACHEFS_POSIX_ACL = whenBetween "6.7" "6.18" (option yes);
+ 
+       UBIFS_FS_ADVANCED_COMPR = option yes;
+ 
