@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter335: 3.35.4 -> 3.35.5
-Date: Tue, 30 Sep 2025 22:24:35 +0000
-Message-ID: <447372.merged.1759271075@nixpkgs.nixlore.dev>
-In-Reply-To: <447372@nixpkgs.nixlore.dev>
-References: <447372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipePackages.steampipe-plugin-aws: 1.23.0 -> 1.24.0
+Date: Tue, 30 Sep 2025 22:25:21 +0000
+Message-ID: <447094.merged.1759271121@nixpkgs.nixlore.dev>
+In-Reply-To: <447094@nixpkgs.nixlore.dev>
+References: <447094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447372
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447094
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18052c6ee3d6d8eba1dde3e75e219da156ed741b.
+Merged into master as 16c56af97f1d8efe315b8c797a29448df90320c9.
