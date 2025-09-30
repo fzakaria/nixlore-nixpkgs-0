@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xdoctest: 1.2.0 -> 1.3.0
-Date: Tue, 30 Sep 2025 16:32:41 +0000
-Message-ID: <443553.merged.1759249961@nixpkgs.nixlore.dev>
-In-Reply-To: <443553@nixpkgs.nixlore.dev>
-References: <443553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trelby: Update homepage
+Date: Tue, 30 Sep 2025 18:30:06 +0000
+Message-ID: <443308.merged.1759257006@nixpkgs.nixlore.dev>
+In-Reply-To: <443308@nixpkgs.nixlore.dev>
+References: <443308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443553
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443308
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c53d122ab522668fb53cb908b2a7e2c7875b9279.
+Merged into master as 66e2676c344d2cdf41f8cbf1b5a3cf26c48bae15.
