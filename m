@@ -1,17 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] ente-desktop: 1.7.11 -> 1.7.14
-Date: Tue, 30 Sep 2025 03:08:39 +0000
-Message-ID: <447316.c3349772828@nixpkgs.nixlore.dev>
-In-Reply-To: <447316@nixpkgs.nixlore.dev>
-References: <447316@nixpkgs.nixlore.dev>
+Subject: Re: nixos/system/switch: can't switch system using root account after #442756
+Date: Tue, 30 Sep 2025 03:13:50 +0000
+Message-ID: <447360.c3349780450@nixpkgs.nixlore.dev>
+In-Reply-To: <447360@nixpkgs.nixlore.dev>
+References: <447360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447316#issuecomment-3349772828
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447360#issuecomment-3349780450
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like darwin build is broken, something with "cp" seems to resolve to an empty string and make "cp" think it wasnt given a second argument. 
-
-Not familiar enough with this to know more, just pointing it out.
+Given the proximity to the critical packages freeze, I would propose reverting that PR unless it can be fixed before Saturday.
