@@ -1,45 +1,62 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/61] python3Packages.torchvision: use default SDK on Darwin (14.4)
-Date: Tue, 30 Sep 2025 01:45:29 +0000
-Message-ID: <447364.patch.28f33de7dd9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/61] qemu: use default SDK on Darwin (14.4)
+Date: Tue, 30 Sep 2025 01:45:30 +0000
+Message-ID: <447364.patch.968bc7dfb4ef@nixpkgs.nixlore.dev>
 In-Reply-To: <447364@nixpkgs.nixlore.dev>
 References: <447364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/28f33de7dd9e92a21cc754b0187b1375d4edb209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/968bc7dfb4ef40bd4a825818c4a3c19c7aaffe55
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torchvision/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/applications/virtualization/qemu/default.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-index bec58361183e..50997ca76193 100644
---- a/pkgs/development/python-modules/torchvision/default.nix
-+++ b/pkgs/development/python-modules/torchvision/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   torch,
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 00521e0feb27..ec4acef94d96 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -32,8 +32,6 @@
+   socat,
+   libslirp,
+   libcbor,
 -  apple-sdk_13,
-   buildPythonPackage,
-   darwinMinVersionHook,
-   fetchFromGitHub,
-@@ -55,14 +54,6 @@ buildPythonPackage {
-     libjpeg_turbo
-     libpng
-     torch.cxxdev
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # This should match the SDK used by `torch` above
--    apple-sdk_13
--
--    # error: unknown type name 'MPSGraphCompilationDescriptor'; did you mean 'MPSGraphExecutionDescriptor'?
--    # https://developer.apple.com/documentation/metalperformanceshadersgraph/mpsgraphcompilationdescriptor/
--    (darwinMinVersionHook "12.0")
-   ];
+-  darwinMinVersionHook,
+   guestAgentSupport ?
+     (with stdenv.hostPlatform; isLinux || isNetBSD || isOpenBSD || isSunOS || isWindows) && !minimal,
+   numaSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch32 && !minimal,
+@@ -128,14 +126,6 @@ assert lib.assertMsg (
  
-   dependencies = [
+ let
+   hexagonSupport = hostCpuTargets == null || lib.elem "hexagon" hostCpuTargets;
+-
+-  # needed in buildInputs and depsBuildBuild
+-  # check log for warnings eg: `warning: 'hv_vm_config_get_max_ipa_size' is only available on macOS 13.0`
+-  # to indicate if min version needs to get bumped.
+-  darwinSDK = [
+-    apple-sdk_13
+-    (darwinMinVersionHook "13")
+-  ];
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -156,7 +146,6 @@ stdenv.mkDerivation (finalAttrs: {
+   depsBuildBuild = [
+     buildPackages.stdenv.cc
+   ]
+-  ++ lib.optionals stdenv.buildPlatform.isDarwin darwinSDK
+   ++ lib.optionals hexagonSupport [ pkg-config ];
+ 
+   nativeBuildInputs = [
+@@ -205,7 +194,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (!userOnly) [ curl ]
+   ++ lib.optionals ncursesSupport [ ncurses ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin darwinSDK
+   ++ lib.optionals seccompSupport [ libseccomp ]
+   ++ lib.optionals numaSupport [ numactl ]
+   ++ lib.optionals alsaSupport [ alsa-lib ]
