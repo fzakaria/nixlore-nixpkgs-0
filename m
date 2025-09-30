@@ -1,27 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix compiler-rt builds for Android
-Date: Tue, 30 Sep 2025 20:34:28 +0000
-Message-ID: <431477.rc2392771611@nixpkgs.nixlore.dev>
-In-Reply-To: <431477.rc2257546725@nixpkgs.nixlore.dev>
-References: <431477@nixpkgs.nixlore.dev> <431477.rc2257546725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
+Date: Tue, 30 Sep 2025 22:49:28 +0000
+Message-ID: <431371.rc2393003051@nixpkgs.nixlore.dev>
+In-Reply-To: <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev> <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431477#discussion_r2392771611
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2393003051
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-> @@ -512,7 +514,14 @@ let
+> diff --git a/pkgs/by-name/di/dingtalk/package.nix b/pkgs/by-name/di/dingtalk/package.nix
+> @@ -0,0 +1,192 @@
 > [...]
-> -                overrideCC args.stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
-> +                if args.stdenv.hostPlatform.isAndroid then
-> +                  # There's a hacky approach to build compiler-rt-no-libc on
-> +                  # aarch64-android, but libunwind fails.
-> +                  # But these aren't required for compiler-rt-libc's build, so let's skip them.
-> +                  overrideCC args.stdenv buildLlvmTools.clangNoCompilerRtWithLibc
-> +                else
-> +                  # TODO: make this not use compiler-rt-no-libc either? will cause rebuilds.
+> +    rm -rf release/Resources/{i18n/tool/*.exe,qss/mac}
+> +
+> +    # Install files
+> +    install -Dm644 version $out/version
+> +    # Use libexec directory for application binaries as it's more suitable than lib
+> +    mv release $out/libexec
+> +    mkdir -p $out/bin
+> +    ln -s $out/libexec/com.alibabainc.dingtalk $out/bin/dingtalk
 
-I finally got around to looking into this properly, and it turns out the compiler-rt libxcrypt dependency is no longer necessary, so hopefully that makes the problem go away? https://github.com/NixOS/nixpkgs/pull/447574
+```suggestion
+    ln -s $out/libexec/dingtalk/com.alibabainc.dingtalk $out/bin/dingtalk
+```
+use $out/libexec/dingtalk
