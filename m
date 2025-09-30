@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 2.5.8 -> 2.5.9
-Date: Tue, 30 Sep 2025 22:33:42 +0000
-Message-ID: <447601.patch.bbc92543036b@nixpkgs.nixlore.dev>
-In-Reply-To: <447601@nixpkgs.nixlore.dev>
-References: <447601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merkaartor: update to qt6
+Date: Tue, 30 Sep 2025 22:34:14 +0000
+Message-ID: <447572.c3354006616@nixpkgs.nixlore.dev>
+In-Reply-To: <447572@nixpkgs.nixlore.dev>
+References: <447572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447601/commits/bbc92543036b1929dab2a9adb586ef319ea5e7b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447572#issuecomment-3354006616
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index a1f44825f2cd..11672f311e36 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "2.5.8";
-+  version = "2.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-yBIIKkB488PW7sqj+xkfR/I9JqFeWb12o8pLFW21Og0=";
-+    hash = "sha256-gbkTQFj2PJw381ISrdxm0BwzO+Zzkh4qDIU31KbWM1Q=";
-   };
- 
--  npmDepsHash = "sha256-iX84hsb1N4bELFgspBu9wMmc5xMdRnHJcTzSzRNnrOk=";
-+  npmDepsHash = "sha256-8YzWf62VAzZggbBSMUp2NlUVHN8SAzWVUEeVNPctvik=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447572`
+Commit: [`cff954f0c3b689679c361b3000e1058c882d8e1e`](https://github.com/NixOS/nixpkgs/commit/cff954f0c3b689679c361b3000e1058c882d8e1e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cff954f0c3b689679c361b3000e1058c882d8e1e..pull/447572/head))
+Merge: [`35b5cbf10669ca012f7199870ab2acf837fbed03`](https://github.com/NixOS/nixpkgs/commit/35b5cbf10669ca012f7199870ab2acf837fbed03)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/18142788155
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- merkaartor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- merkaartor
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- merkaartor
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- merkaartor
