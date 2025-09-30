@@ -1,97 +1,60 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/modules/netbird/server: make 'stateDir' configurable
-Date: Tue, 30 Sep 2025 12:25:42 +0000
-Message-ID: <447461.patch.5e2ec2403a0d@nixpkgs.nixlore.dev>
-In-Reply-To: <447461@nixpkgs.nixlore.dev>
-References: <447461@nixpkgs.nixlore.dev>
+Subject: Update Request: python3Packages.pycparser 2.22 -> 2.23
+Date: Tue, 30 Sep 2025 12:28:41 +0000
+Message-ID: <447462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447461/commits/5e2ec2403a0d60c6076c88546de62b900988bfad
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447462
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expose 'stateDir' in module options instead of an unreachable 'let' block;
-with the same default as the previously unconfigurable value.
+### Nixpkgs version
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
+- Unstable (25.11)
+
+### Package name
+
+python3Packages.pycparser
+
+### Upstream version
+
+2.23
+
+### Nixpkgs version
+
+2.22
+
+### Changelog
+
+https://github.com/eliben/pycparser/releases/tag/release_v2.23
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
 ---
- .../networking/netbird/management.nix         | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/networking/netbird/management.nix b/nixos/modules/services/networking/netbird/management.nix
-index 8d65e2e20aa6..0ff41fb2783d 100644
---- a/nixos/modules/services/networking/netbird/management.nix
-+++ b/nixos/modules/services/networking/netbird/management.nix
-@@ -30,8 +30,6 @@ let
- 
-   inherit (utils) escapeSystemdExecArgs genJqSecretsReplacementSnippet;
- 
--  stateDir = "/var/lib/netbird-mgmt";
--
-   settingsFormat = pkgs.formats.json { };
- 
-   defaultSettings = {
-@@ -72,7 +70,7 @@ let
-       TrustedPeers = [ "0.0.0.0/0" ];
-     };
- 
--    Datadir = "${stateDir}/data";
-+    Datadir = "${cfg.stateDir}/data";
-     DataStoreEncryptionKey = "very-insecure-key";
-     StoreConfig = {
-       Engine = "sqlite";
-@@ -141,6 +139,12 @@ in
- 
-     package = mkPackageOption pkgs "netbird-management" { };
- 
-+    stateDir = mkOption {
-+      type = str;
-+      description = "Toplevel directory containing management server persistent state";
-+      default = "/var/lib/netbird-mgmt";
-+    };
-+
-     domain = mkOption {
-       type = str;
-       description = "The domain under which the management API runs.";
-@@ -258,7 +262,7 @@ in
-             TrustedPeers = [ "0.0.0.0/0" ];
-           };
- 
--          Datadir = "''${stateDir}/data";
-+          Datadir = "''${cfg.stateDir}/data";
-           DataStoreEncryptionKey = "genEVP6j/Yp2EeVujm0zgqXrRos29dQkpvX0hHdEUlQ=";
-           StoreConfig = { Engine = "sqlite"; };
- 
-@@ -381,7 +385,7 @@ in
-       wantedBy = [ "multi-user.target" ];
-       restartTriggers = [ managementFile ];
- 
--      preStart = genJqSecretsReplacementSnippet managementConfig "${stateDir}/management.json";
-+      preStart = genJqSecretsReplacementSnippet managementConfig "${cfg.stateDir}/management.json";
- 
-       serviceConfig = {
-         ExecStart = escapeSystemdExecArgs (
-@@ -390,10 +394,10 @@ in
-             "management"
-             # Config file
-             "--config"
--            "${stateDir}/management.json"
-+            "${cfg.stateDir}/management.json"
-             # Data directory
-             "--datadir"
--            "${stateDir}/data"
-+            "${cfg.stateDir}/data"
-             # DNS domain
-             "--dns-domain"
-             cfg.dnsDomain
-@@ -427,7 +431,7 @@ in
-         ];
-         StateDirectoryMode = "0750";
-         RuntimeDirectoryMode = "0750";
--        WorkingDirectory = stateDir;
-+        WorkingDirectory = cfg.stateDir;
- 
-         # hardening
-         LockPersonality = true;
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/447462
