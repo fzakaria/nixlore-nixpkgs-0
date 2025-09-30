@@ -1,84 +1,74 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "Parrot7483" <parrot7483@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] restic: add openssh to PATH, refactor
-Date: Tue, 30 Sep 2025 21:30:23 +0000
-Message-ID: <447586.patch.08e220283a99@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] bash-git-prompt: init at 2.7.1-unstable-2025-04-23
+Date: Tue, 30 Sep 2025 21:30:24 +0000
+Message-ID: <447586.patch.922f0e98a799@nixpkgs.nixlore.dev>
 In-Reply-To: <447586@nixpkgs.nixlore.dev>
 References: <447586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/08e220283a9930e861675546043aa3865aa375d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/922f0e98a799ae06ba3cc938897423bfe27c9f28
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/restic/package.nix | 26 +++++++++++++++++++-------
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ pkgs/by-name/ba/bash-git-prompt/package.nix | 49 +++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ba/bash-git-prompt/package.nix
 
-diff --git a/pkgs/by-name/re/restic/package.nix b/pkgs/by-name/re/restic/package.nix
-index 795389d734b2..8cca32806880 100644
---- a/pkgs/by-name/re/restic/package.nix
-+++ b/pkgs/by-name/re/restic/package.nix
-@@ -4,8 +4,10 @@
-   buildGoModule,
-   fetchFromGitHub,
-   installShellFiles,
--  makeWrapper,
-+  makeBinaryWrapper,
-+  versionCheckHook,
-   nixosTests,
-+  openssh,
-   rclone,
-   python3,
- }:
-@@ -32,11 +34,15 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [
-     installShellFiles
--    makeWrapper
-+    makeBinaryWrapper
-   ];
- 
-   nativeCheckInputs = [ python3 ];
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
+diff --git a/pkgs/by-name/ba/bash-git-prompt/package.nix b/pkgs/by-name/ba/bash-git-prompt/package.nix
+new file mode 100644
+index 000000000000..9bcee20b24b3
+--- /dev/null
++++ b/pkgs/by-name/ba/bash-git-prompt/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  python3,
++}:
 +
-   passthru.tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-     restic = nixosTests.restic;
-   };
-@@ -46,7 +52,13 @@ buildGoModule rec {
-   '';
- 
-   postInstall = ''
--    wrapProgram $out/bin/restic --prefix PATH : '${rclone}/bin'
-+    wrapProgram $out/bin/restic \
-+      --prefix PATH : "${
-+        lib.makeBinPath [
-+          openssh
-+          rclone
-+        ]
-+      }"
-   ''
-   + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
-     $out/bin/restic generate \
-@@ -58,13 +70,13 @@ buildGoModule rec {
-     installManPage *.1
-   '';
- 
--  meta = with lib; {
++stdenv.mkDerivation {
++  pname = "bash-git-prompt";
++  version = "2.7.1-unstable-2025-04-23";
++
++  src = fetchFromGitHub {
++    owner = "magicmonty";
++    repo = "bash-git-prompt";
++    rev = "e733ada3e93fd9fdb6e9d1890e38e6e523522da7";
++    hash = "sha256-FWeYzISY4+cS2xg6skfcpTXgbkBs41E/EzEb3JNdFoQ=";
++  };
++
++  buildInputs = [ python3 ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++
++    # Copy all shell scripts
++    cp *.sh $out/
++
++    # Copy fish script
++    cp *.fish $out/
++
++    # Copy themes directory
++    cp -r themes $out/
++
++    # Copy documentation
++    cp README.md $out/
++    cp LICENSE.txt $out/
++
++    runHook postInstall
++  '';
++
 +  meta = {
-     homepage = "https://restic.net";
-     changelog = "https://github.com/restic/restic/blob/${src.rev}/CHANGELOG.md";
-     description = "Backup program that is fast, efficient and secure";
--    platforms = platforms.linux ++ platforms.darwin;
--    license = licenses.bsd2;
--    maintainers = with maintainers; [
-+    platforms = with lib.platforms; linux ++ darwin;
++    description = "Informative, fancy bash prompt for Git users";
++    homepage = "https://github.com/magicmonty/bash-git-prompt";
 +    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [
-       mbrgm
-       dotlambda
-       ryan4yin
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.parrot7483 ];
++  };
++}
