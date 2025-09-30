@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etlegacy-unwrapped: cleanup, remove obsolete things, restore `fakeGit`
-Date: Tue, 30 Sep 2025 19:27:20 +0000
-Message-ID: <445740.merged.1759260440@nixpkgs.nixlore.dev>
-In-Reply-To: <445740@nixpkgs.nixlore.dev>
-References: <445740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsidp: init at 0.0.4, nixos/tsidp: init module
+Date: Tue, 30 Sep 2025 19:28:20 +0000
+Message-ID: <446033.c3353516529@nixpkgs.nixlore.dev>
+In-Reply-To: <446033@nixpkgs.nixlore.dev>
+References: <446033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445740
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446033#issuecomment-3353516529
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65dba0362d4a87601dd077d209dc525053915c05.
+I've updated the package to [v0.0.4](https://github.com/tailscale/tsidp/releases/tag/v0.0.4).
