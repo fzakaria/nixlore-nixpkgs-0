@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] config, fetchNpmDeps: add npmRegistryOverrides
-Date: Tue, 30 Sep 2025 14:38:29 +0000
-Message-ID: <447451.rc2391827404@nixpkgs.nixlore.dev>
-In-Reply-To: <447451.patch.712a4af338eb@nixpkgs.nixlore.dev>
-References: <447451@nixpkgs.nixlore.dev> <447451.patch.712a4af338eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: fix broken gemdir that caused build failure
+Date: Tue, 30 Sep 2025 14:39:33 +0000
+Message-ID: <447420.r3285332843@nixpkgs.nixlore.dev>
+In-Reply-To: <447420@nixpkgs.nixlore.dev>
+References: <447420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447451#discussion_r2391827404
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447420#pullrequestreview-3285332843
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-> @@ -139,6 +139,34 @@ let
-> [...]
-> +      type = types.nullOr types.str;
-> +      description = ''
-> +        A string containing a string with a JSON representation of NPM registry overrides for `fetchNpmDeps`.
-> +
-> +        This overrides the [`npmRegistryOverrides`](#opt-npmRegistryOverrides) option, see its documentation for more details.
-> +      '';
-> +      default =
-> +        if config.npmRegistryOverrides != { } then builtins.toJSON config.npmRegistryOverrides else null;
+Changes requested.
 
-Probably no need to have a separate `null` here, because there's not much cost to just using `{}` as the default throughout.
+note that we have title conventions (same for both commits and PRs). the format here should be `PROGRAM: CHANGES`
