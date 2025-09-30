@@ -1,48 +1,52 @@
 From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/48] lib/types: refactor loaOf
-Date: Tue, 30 Sep 2025 17:02:42 +0000
-Message-ID: <447536.patch.dd865ce40d50@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/48] lib/types: refactor unique
+Date: Tue, 30 Sep 2025 17:02:43 +0000
+Message-ID: <447536.patch.35e1b5768364@nixpkgs.nixlore.dev>
 In-Reply-To: <447536@nixpkgs.nixlore.dev>
 References: <447536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/dd865ce40d50864a2df4545d92ea3a05c125814a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/35e1b57683648ab7e804bc016ca75413d8c5cec1
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ lib/types.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/lib/types.nix b/lib/types.nix
-index 5e2af26377e4..779a536269cf 100644
+index 779a536269cf..9395a90f9585 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -944,15 +944,16 @@ let
-       # TODO: deprecate this in the future:
-       loaOf =
-         elemType:
--        types.attrsOf elemType
--        // {
--          name = "loaOf";
--          deprecationMessage =
--            "Mixing lists with attribute values is no longer"
--            + " possible; please use `types.attrsOf` instead. See"
--            + " https://github.com/NixOS/nixpkgs/issues/1800 for the motivation.";
--          nestedTypes.elemType = elemType;
--        };
-+        (types.attrsOf elemType).extend (
-+          final: prev: {
-+            name = "loaOf";
-+            deprecationMessage =
-+              "Mixing lists with attribute values is no longer"
-+              + " possible; please use `types.attrsOf` instead. See"
-+              + " https://github.com/NixOS/nixpkgs/issues/1800 for the motivation.";
-+            nestedTypes.elemType = elemType;
-+          }
-+        );
+@@ -1073,10 +1073,10 @@ let
  
-       attrTag = mkOptionType (
-         self: tags':
+       uniq = unique { message = ""; };
+ 
+-      unique =
++      unique = mkOptionType (
++        self:
+         { message }:
+-        type:
+-        mkOptionType rec {
++        type: {
+           name = "unique";
+           inherit (type) description descriptionClass check;
+           merge = mergeUniqueOption {
+@@ -1087,11 +1087,12 @@ let
+           getSubOptions = type.getSubOptions;
+           getSubModules = type.getSubModules;
+           substSubModules = m: uniq (type.substSubModules m);
+-          functor = elemTypeFunctor name { elemType = type; } // {
+-            type = payload: types.unique { inherit message; } payload.elemType;
++          functor = elemTypeFunctor self.name { elemType = type; } // {
++            type = payload: self.__constructor__ { inherit message; } payload.elemType;
+           };
+           nestedTypes.elemType = type;
+-        };
++        }
++      );
+ 
+       # Null or value of ...
+       nullOr =
