@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monado: use opencv with protobuf_21
-Date: Mon, 29 Sep 2025 23:26:07 +0000
-Message-ID: <442919.merged.1759188367@nixpkgs.nixlore.dev>
-In-Reply-To: <442919@nixpkgs.nixlore.dev>
-References: <442919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvisa-py: 0.8.0 -> 0.8.1
+Date: Tue, 30 Sep 2025 06:56:10 +0000
+Message-ID: <442937.r3282877268@nixpkgs.nixlore.dev>
+In-Reply-To: <442937@nixpkgs.nixlore.dev>
+References: <442937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442919
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442937#pullrequestreview-3282877268
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7c415cc0ea985b96e5ac89fe0c3e67971df1a31.
+Changes requested.
+
+Remove `pythonOlder` from inputs.
