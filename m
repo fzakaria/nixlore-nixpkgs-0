@@ -1,107 +1,42 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] WIP: add hydra VM
+Subject: [PATCH 1/1] harbor-cli: 0.0.11 -> 0.0.12
 Date: Tue, 30 Sep 2025 16:25:13 +0000
-Message-ID: <447520.patch.2d001642702a@nixpkgs.nixlore.dev>
-In-Reply-To: <447520@nixpkgs.nixlore.dev>
-References: <447520@nixpkgs.nixlore.dev>
+Message-ID: <447524.patch.1fdd82d2a3f3@nixpkgs.nixlore.dev>
+In-Reply-To: <447524@nixpkgs.nixlore.dev>
+References: <447524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/2d001642702a560509504bf60901d8c170d559c8
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447524/commits/1fdd82d2a3f36067072ede66eb2cf4e4a17ca693
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- hydra/flake.lock | 25 ++++++++++++++++++++++++
- hydra/flake.nix  | 49 ++++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 74 insertions(+)
- create mode 100644 hydra/flake.lock
- create mode 100644 hydra/flake.nix
+ pkgs/by-name/ha/harbor-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/hydra/flake.lock b/hydra/flake.lock
-new file mode 100644
-index 000000000000..b1c86ff77884
---- /dev/null
-+++ b/hydra/flake.lock
-@@ -0,0 +1,25 @@
-+{
-+  "nodes": {
-+    "nixpkgs": {
-+      "locked": {
-+        "lastModified": 1764587062,
-+        "narHash": "sha256-hdFa0TAVQAQLDF31cEW3enWmBP+b592OvHs6WVe3D8k=",
-+        "owner": "NixOS",
-+        "repo": "nixpkgs",
-+        "rev": "c1cb7d097cb250f6e1904aacd5f2ba5ffd8a49ce",
-+        "type": "github"
-+      },
-+      "original": {
-+        "id": "nixpkgs",
-+        "type": "indirect"
-+      }
-+    },
-+    "root": {
-+      "inputs": {
-+        "nixpkgs": "nixpkgs"
-+      }
-+    }
-+  },
-+  "root": "root",
-+  "version": 7
-+}
-diff --git a/hydra/flake.nix b/hydra/flake.nix
-new file mode 100644
-index 000000000000..1327ee59199c
---- /dev/null
-+++ b/hydra/flake.nix
-@@ -0,0 +1,49 @@
-+{
-+  outputs =
-+    { nixpkgs, ... }:
-+    {
-+      nixosConfigurations.container = nixpkgs.lib.nixosSystem {
-+        system = "x86_64-linux";
-+        modules = [
-+          {
-+            boot.isNspawnContainer = true;
-+
-+            services.hydra = {
-+              enable = true;
-+              hydraURL = "http://localhost:3000";
-+              notificationSender = "hydra@localhost";
-+              useSubstitutes = true;
-+            };
-+
-+            networking.firewall.allowedTCPPorts = [ 3000 ];
-+            networking.useHostResolvConf = nixpkgs.lib.mkForce false;
-+            networking.nameservers = [ "8.8.8.8" ];
-+
-+            programs.ssh.extraConfig = nixpkgs.lib.mkAfter ''
-+              Host cygwin-vm
-+                User Quickemu
-+                HostName 10.233.1.1
-+                Port = 22220
-+            '';
-+
-+            services.openssh = {
-+              knownHosts = {
-+                cygwin-vm = {
-+                  hostNames = [ "[10.233.1.1]:22220" ];
-+                  publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHJGc5UkkNeYGjBLpgvdZZ8GeW8QtZsvC9IuTMNzLJ/N";
-+                };
-+              };
-+            };
-+
-+            nix.distributedBuilds = true;
-+            nix.buildMachines = [
-+              {
-+                hostName = "cygwin-vm";
-+                system = "x86_64-cygwin";
-+              }
-+            ];
-+          }
-+        ];
-+      };
-+    };
-+}
+diff --git a/pkgs/by-name/ha/harbor-cli/package.nix b/pkgs/by-name/ha/harbor-cli/package.nix
+index ddd2ed5bfdc5..a2b4efeaa48a 100644
+--- a/pkgs/by-name/ha/harbor-cli/package.nix
++++ b/pkgs/by-name/ha/harbor-cli/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "harbor-cli";
+-  version = "0.0.11";
++  version = "0.0.12";
+ 
+   src = fetchFromGitHub {
+     owner = "goharbor";
+     repo = "harbor-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Mfy1v6uefaFI059o11/GKaiswXwJJKAH1w6kbzd2Vkk=";
++    hash = "sha256-wdUXLgmdxkWzvLCuIJSkos1z7nyETZv3mNzGtBBJVUM=";
+   };
+ 
+-  vendorHash = "sha256-/pBLFEGPewRNi/h5EyUueTyp5iTu2R5wLppiHSF3XxE=";
++  vendorHash = "sha256-OJTyX+HXyC6avsgUCzEfU0ej493J8p77r59j+X/Vqwk=";
+ 
+   excludedPackages = [
+     "dagger"
