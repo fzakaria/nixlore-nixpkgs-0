@@ -1,47 +1,40 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fffuu: use sourceRoot instead of cd-ing in preCompileBuildDriver
-Date: Tue, 30 Sep 2025 14:04:31 +0000
-Message-ID: <447488.patch.ee751e3bdbdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskellPackages.vaultenv: run hpack in prePatch
+Date: Tue, 30 Sep 2025 14:04:32 +0000
+Message-ID: <447488.patch.7c76fbf6afbb@nixpkgs.nixlore.dev>
 In-Reply-To: <447488@nixpkgs.nixlore.dev>
 References: <447488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447488/commits/ee751e3bdbdf74d6a5dcfb1e7a6fde6a71cd5461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447488/commits/7c76fbf6afbb7a1b0b31fca5f315a20412aa2d79
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(prePatch assumes it is executed in the same directory as the cabal
-file.)
+This matches cabal2nix generated expressions. We assume that the cabal
+file exists after the user supplied prePatch.
 ---
- pkgs/tools/misc/fffuu/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/haskell/vaultenv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/fffuu/default.nix b/pkgs/tools/misc/fffuu/default.nix
-index 2b6172d852fc..9a9d57f15425 100644
---- a/pkgs/tools/misc/fffuu/default.nix
-+++ b/pkgs/tools/misc/fffuu/default.nix
-@@ -16,17 +16,17 @@ mkDerivation {
-     sha256 = "1qc7p44dqja6qrjbjdc2xn7n9v41j5v59sgjnxjj5k0mxp58y1ch";
-   };
- 
-+  postUnpack = ''
-+    sourceRoot="$sourceRoot/haskell_tool"
-+  '';
-+
-   postPatch = ''
--    substituteInPlace haskell_tool/fffuu.cabal \
-+    substituteInPlace fffuu.cabal \
-       --replace "containers >=0.5 && <0.6" "containers >= 0.6" \
-       --replace "optparse-generic >= 1.2.3 && < 1.3" "optparse-generic >= 1.2.3" \
-       --replace "split >= 0.2.3 && <= 0.2.4" "split >= 0.2.3"
+diff --git a/pkgs/development/tools/haskell/vaultenv/default.nix b/pkgs/development/tools/haskell/vaultenv/default.nix
+index ee9d867c128d..ad645ef016ec 100644
+--- a/pkgs/development/tools/haskell/vaultenv/default.nix
++++ b/pkgs/development/tools/haskell/vaultenv/default.nix
+@@ -46,6 +46,7 @@ mkDerivation rec {
+   prePatch = ''
+     substituteInPlace package.yaml \
+         --replace -Werror ""
++    hpack
    '';
  
--  preCompileBuildDriver = ''
--    cd haskell_tool
--  '';
--
    isLibrary = false;
- 
-   isExecutable = true;
+@@ -82,7 +83,6 @@ mkDerivation rec {
+     hspec-expectations
+     quickcheck-instances
+   ];
+-  preConfigure = "hpack";
+   homepage = "https://github.com/channable/vaultenv#readme";
+   description = "Runs processes with secrets from HashiCorp Vault";
+   license = lib.licenses.bsd3;
