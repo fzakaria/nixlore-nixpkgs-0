@@ -1,24 +1,48 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/README: mention GitHub team creation
-Date: Tue, 30 Sep 2025 10:48:14 +0000
-Message-ID: <446969.rc2390867390@nixpkgs.nixlore.dev>
-In-Reply-To: <446969.rc2387875750@nixpkgs.nixlore.dev>
-References: <446969@nixpkgs.nixlore.dev> <446969.rc2387875750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scopehal-apps: 0-unstable-2024-09-16 -> 0.1
+Date: Tue, 30 Sep 2025 11:04:29 +0000
+Message-ID: <446585.c3351403530@nixpkgs.nixlore.dev>
+In-Reply-To: <446585@nixpkgs.nixlore.dev>
+References: <446585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446969#discussion_r2390867390
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446585#issuecomment-3351403530
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -157,6 +157,9 @@ If the team lists no specific membership policy, feel free to merge changes to t
->  
->  *Important:* If a team says it is a closed group, do not merge additions to the team without an approval by at least one existing member.
->  
-> +A corresponding GitHub team can be created by any org member.
-> +When creating the team it should be created with the `nixpkgs-maintainers` team as parent.
-> +Once approved, the team will have the right privileges to be pinged and requested for review in Nixpkgs.
+## `nixpkgs-review` result
 
-You asked for a note to shorten things, thus I took your suggestion and shortened it!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446585`
+Commit: `75949348e753cfc591215ee572b4f1888b5beaca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
