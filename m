@@ -1,21 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.11.10 -> 8.11.12
-Date: Tue, 30 Sep 2025 18:09:09 +0000
-Message-ID: <447513.r3286168575@nixpkgs.nixlore.dev>
-In-Reply-To: <447513@nixpkgs.nixlore.dev>
-References: <447513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] ente-desktop: 1.7.11 -> 1.7.14
+Date: Tue, 30 Sep 2025 18:12:01 +0000
+Message-ID: <447316.c3353289032@nixpkgs.nixlore.dev>
+In-Reply-To: <447316@nixpkgs.nixlore.dev>
+References: <447316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447513#pullrequestreview-3286168575
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447316#issuecomment-3353289032
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-> We’ve fixed an issue that prevented rich SSH and CLI prompts from appearing on Wayland. 
-
-Nice.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+OK, just checked the logs after waking up. Seems like this package never worked on Darwin. So this backport can go ahead, but there needs to be a separate issue or PR about the Darwin build failure
