@@ -1,29 +1,27 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
-Date: Tue, 30 Sep 2025 07:27:51 +0000
-Message-ID: <447265.rc2390147238@nixpkgs.nixlore.dev>
-In-Reply-To: <447265.patch.6ea57741517b@nixpkgs.nixlore.dev>
-References: <447265@nixpkgs.nixlore.dev> <447265.patch.6ea57741517b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
+Date: Tue, 30 Sep 2025 07:27:59 +0000
+Message-ID: <447375.rc2390147582@nixpkgs.nixlore.dev>
+In-Reply-To: <447375.rc2390048112@nixpkgs.nixlore.dev>
+References: <447375@nixpkgs.nixlore.dev> <447375.rc2390048112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#discussion_r2390147238
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#discussion_r2390147582
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-> @@ -1,63 +1,102 @@
+> diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
+> @@ -1,74 +1,61 @@
 > [...]
-> +    aarch64-darwin = "darwin-arm64";
-> +  };
-> +  platform = platforms.${system};
-> +in
-> +stdenvNoCC.mkDerivation (finalAttrs: {
->    pname = "claude-code";
-> -  version = "1.0.128";
-> +  version = manifestContents.version or "unstable";
+> +
+> +    nativeBuildInputs = [
+> +      swig
+> +      cmake
+> +      python
+> +      pythonRecompileBytecodeHook
+> +    ]
+> +    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
 
-```suggestion
-  version = manifestContents.version;
-```
+most usages of `pythonImportsCheckHook` are entirely unconditional. I won't block on this, it does not change the package behavior, but imo this check is too rigid.
