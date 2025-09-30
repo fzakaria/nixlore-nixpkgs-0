@@ -1,15 +1,20 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.126 -> 2.0.0
-Date: Tue, 30 Sep 2025 07:38:15 +0000
-Message-ID: <447262.closed.1759217895@nixpkgs.nixlore.dev>
-In-Reply-To: <447262@nixpkgs.nixlore.dev>
-References: <447262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] zulu21: 21.0.4 -> 21.0.8
+Date: Tue, 30 Sep 2025 07:38:17 +0000
+Message-ID: <447408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447262
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `staging-25.05`, triggered by a label in #435705.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447408
+base-commit: f3cbc71ee8ff3f8912aaccee3709ca15f797747b
