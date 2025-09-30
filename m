@@ -1,66 +1,46 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildEnv: make name optional
-Date: Tue, 30 Sep 2025 16:28:59 +0000
-Message-ID: <447526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildEnv: make name optional
+Date: Tue, 30 Sep 2025 16:29:00 +0000
+Message-ID: <447526.patch.19f546749c67@nixpkgs.nixlore.dev>
+In-Reply-To: <447526@nixpkgs.nixlore.dev>
+References: <447526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447526/commits/19f546749c67a741a9a5770ad93417a4d7116911
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As title.
-
-`name` defaults to `${pname}-${version}` when not provided.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
+Co-authored-by: Yueh-Shun Li <shamrocklee@posteo.net>
 ---
+ pkgs/build-support/buildenv/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 447526`
-Commit: `0567e4d7e9e808d7784ec20ad5122712f2d5aa3e`
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447526
-base-commit: 56614179d1cfabae2e45e1b3dab0bcbcc67b315c
+diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+index 5996239a16b4..e694a9b838e1 100644
+--- a/pkgs/build-support/buildenv/default.nix
++++ b/pkgs/build-support/buildenv/default.nix
+@@ -17,7 +17,11 @@ in
+ 
+ lib.makeOverridable (
+   {
+-    name,
++    name ? lib.throwIf (
++      pname == null || version == null
++    ) "buildEnv: expect arguments 'pname' and 'version' or 'name'" "${pname}-${version}",
++    pname ? null,
++    version ? null,
+ 
+     # The manifest file (if any).  A symlink $out/manifest will be
+     # created to it.
+@@ -60,8 +64,6 @@ lib.makeOverridable (
+ 
+     passthru ? { },
+     meta ? { },
+-    pname ? null,
+-    version ? null,
+   }:
+   let
+     chosenOutputs = map (drv: {
