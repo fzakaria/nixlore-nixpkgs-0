@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtnbdbackup: 2.35 -> 2.37
-Date: Tue, 30 Sep 2025 07:53:46 +0000
-Message-ID: <447414.patch.f948e9825b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <447414@nixpkgs.nixlore.dev>
-References: <447414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
+Date: Tue, 30 Sep 2025 07:53:58 +0000
+Message-ID: <447265.c3350484279@nixpkgs.nixlore.dev>
+In-Reply-To: <447265@nixpkgs.nixlore.dev>
+References: <447265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447414/commits/f948e9825b0a9188317e13d4af92741077b4b308
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#issuecomment-3350484279
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/virtnbdbackup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update script exist some error.
 
-diff --git a/pkgs/by-name/vi/virtnbdbackup/package.nix b/pkgs/by-name/vi/virtnbdbackup/package.nix
-index 74f277e6a71d..5e502efc2162 100644
---- a/pkgs/by-name/vi/virtnbdbackup/package.nix
-+++ b/pkgs/by-name/vi/virtnbdbackup/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "virtnbdbackup";
--  version = "2.35";
-+  version = "2.37";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "abbbi";
-     repo = "virtnbdbackup";
-     tag = "v${version}";
--    hash = "sha256-wWRtOXCagpxcpwbTXhqVVRxbOSdELv2ZgnidSXdt7Ao=";
-+    hash = "sha256-G3nDaAIWxSA6EsqiVpdouBRWprSbogcMTTroquK8Big=";
-   };
- 
-   build-system = with python3Packages; [
+Change your manifest.json to version 2.0.0 then
+
+You can try run `nix-shell maintainers/scripts/update.nix --argstr commit true --argstr package claude-code`
+
+Then you'll see build error.
+
+```
+building '/nix/store/nyqa0l0yj8zhcjijfzazqsiw2l97rjlp-treefmt.drv'...
+/nix/store/mq2r63cw2980d9zm33sw6vkf90pfcyxl-update-claude-code: line 20: nix-update: command not found
+```
