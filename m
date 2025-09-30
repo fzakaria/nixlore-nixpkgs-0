@@ -1,68 +1,31 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tests.stdenv: use system from stdenv.{build,host}Platform
-Date: Tue, 30 Sep 2025 18:29:13 +0000
-Message-ID: <447555.patch.d9dbfc0a6c02@nixpkgs.nixlore.dev>
-In-Reply-To: <447555@nixpkgs.nixlore.dev>
-References: <447555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: remove optional builtins prefixes from prelude functions
+Date: Tue, 30 Sep 2025 18:30:49 +0000
+Message-ID: <447402.c3353342132@nixpkgs.nixlore.dev>
+In-Reply-To: <447402@nixpkgs.nixlore.dev>
+References: <447402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447555/commits/d9dbfc0a6c022ec717075b3ee33fbba528cb9bac
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447402#issuecomment-3353342132
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
----
- pkgs/test/stdenv/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> Q: does the release test still cover various implementations of nix, e.g. lix & snix? I know historically they haven't had full parity with builtins, e.g. lix doesn't (didn't?) have `builtins.warn`.
 
-diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
-index 45205734dd4c..cf09258d6fbc 100644
---- a/pkgs/test/stdenv/default.nix
-+++ b/pkgs/test/stdenv/default.nix
-@@ -279,7 +279,7 @@ in
-               "-c"
-               ": > $out"
-             ];
--            system = builtins.currentSystem;
-+            inherit (stdenv.buildPlatform) system;
-           };
-           dep2 = derivation {
-             name = "dep2";
-@@ -288,7 +288,7 @@ in
-               "-c"
-               ": > $out"
-             ];
--            system = builtins.currentSystem;
-+            inherit (stdenv.buildPlatform) system;
-           };
-           passAsFile = [ "dep2" ];
-         })
-@@ -319,7 +319,7 @@ in
-               "-c"
-               ": > $out"
-             ];
--            system = builtins.currentSystem;
-+            inherit (stdenv.buildPlatform) system;
-           };
-           dep2 = derivation {
-             name = "dep2";
-@@ -328,7 +328,7 @@ in
-               "-c"
-               ": > $out"
-             ];
--            system = builtins.currentSystem;
-+            inherit (stdenv.buildPlatform) system;
-           };
-           name = "meow";
-           outputHash = "sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=";
-@@ -386,7 +386,7 @@ in
-   ensure-no-execve-in-setup-sh =
-     derivation {
-       name = "ensure-no-execve-in-setup-sh";
--      system = stdenv.system;
-+      inherit (stdenv.hostPlatform) system;
-       builder = "${stdenv.bootstrapTools}/bin/bash";
-       PATH = "${pkgs.strace}/bin:${stdenv.bootstrapTools}/bin";
-       initialPath = [
+IIUC, https://gerrit.lix.systems/c/lix/+/2248 is supposed to, or will, fix this.
+
+> This makes me wonder if they have full parity with the prelude.
+
+Good point. I suggest halting merging of the remaining PRs until we know the answer to this, although they can still be reviewed. I marked them as draft to indicate this.
+
+Since I am unfamiliar with Lix, pinging the following people hopefully brings more qualified people into the discussion: @lf-, @Qyriad.
+
+Seems like this is not a totally "safe" PR after all:
+
+> I've been burned merging "safe" PRs in the `nixos/` directory several times before. If you split the PR as asked, it will reduce the scope and I will be able to merge those.
+>
+> -- https://github.com/NixOS/nixpkgs/pull/444432#issuecomment-3349363702
+
+Hopefully, my lack of experience and foresight with such large-scale projects has not caused any trouble. If it did, feel free to revert https://github.com/NixOS/nixpkgs/pull/447401 and https://github.com/NixOS/nixpkgs/pull/447402 ASAP.
