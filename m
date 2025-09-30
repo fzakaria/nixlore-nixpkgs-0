@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacsPackages.cask: 0.9.0 -> 0.9.1
-Date: Tue, 30 Sep 2025 19:00:52 +0000
-Message-ID: <445674.c3353432010@nixpkgs.nixlore.dev>
-In-Reply-To: <445674@nixpkgs.nixlore.dev>
-References: <445674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etlegacy-unwrapped: cleanup, remove obsolete things, restore `fakeGit`
+Date: Tue, 30 Sep 2025 19:24:48 +0000
+Message-ID: <445740.c3353505982@nixpkgs.nixlore.dev>
+In-Reply-To: <445740@nixpkgs.nixlore.dev>
+References: <445740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445674#issuecomment-3353432010
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445740#issuecomment-3353505982
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #447561
+Indeed, everything works so much better, I was missing `hardware.graphics.enable32Bit = true;` !
