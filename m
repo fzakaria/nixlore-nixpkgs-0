@@ -1,15 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
-Date: Tue, 30 Sep 2025 08:24:47 +0000
-Message-ID: <447375.c3350640898@nixpkgs.nixlore.dev>
-In-Reply-To: <447375@nixpkgs.nixlore.dev>
-References: <447375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.40.10 -> 3.40.11
+Date: Tue, 30 Sep 2025 08:24:49 +0000
+Message-ID: <447121.r3283224716@nixpkgs.nixlore.dev>
+In-Reply-To: <447121@nixpkgs.nixlore.dev>
+References: <447121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#issuecomment-3350640898
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447121#pullrequestreview-3283224716
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-even then, the freecad cleanup will be seperate from this PR. I can just edit freecad on top of this PR to produce a build which i can test.
+Approved.
+
+Looks good.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
