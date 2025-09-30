@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.apispec: 6.8.3 -> 6.8.4
-Date: Tue, 30 Sep 2025 17:08:01 +0000
-Message-ID: <447541.patch.361f4839ff80@nixpkgs.nixlore.dev>
-In-Reply-To: <447541@nixpkgs.nixlore.dev>
-References: <447541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windows: makeScope -> makeScopeWithSplicing
+Date: Tue, 30 Sep 2025 17:09:20 +0000
+Message-ID: <447492.c3353088412@nixpkgs.nixlore.dev>
+In-Reply-To: <447492@nixpkgs.nixlore.dev>
+References: <447492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447541/commits/361f4839ff80a0eff4a50a70655dc60f185654e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447492#issuecomment-3353088412
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apispec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Is the use of `__splicedPackages` just to make `buildPackages` work properly within the scope?
 
-diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
-index f3744f6ec2a8..7d6e14079f73 100644
---- a/pkgs/development/python-modules/apispec/default.nix
-+++ b/pkgs/development/python-modules/apispec/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "apispec";
--  version = "6.8.3";
-+  version = "6.8.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-CCMjWqFxGH/A+x39KCEevPX+d2iyp+GSnQZnHhYkOa4=";
-+    hash = "sha256-/Q7RSvcaKUnZrrlrcs4VF8tKSKXFVmfNBIO37TMVaio=";
-   };
- 
-   build-system = [ flit-core ];
+We have `pkgs/os-specific/cygwin/newlib-cygwin/default.nix` which uses `buildPackages`, but it doesn't need anything from the cygwin scope.
