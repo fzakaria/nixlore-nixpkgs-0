@@ -1,15 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.11.0 -> 0.11.1
-Date: Tue, 30 Sep 2025 19:24:14 +0000
-Message-ID: <447187.c3353504250@nixpkgs.nixlore.dev>
-In-Reply-To: <447187@nixpkgs.nixlore.dev>
-References: <447187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] freeipa: 4.12.4 -> 4.12.5
+Date: Tue, 30 Sep 2025 19:26:57 +0000
+Message-ID: <447546.merged.1759260417@nixpkgs.nixlore.dev>
+In-Reply-To: <447546@nixpkgs.nixlore.dev>
+References: <447546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447187#issuecomment-3353504250
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447546
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference https://nixpkgs-tracker.ocfox.me/?pr=447187
+Merged into release-25.05 as e997e57d01b9d2e1a47f401af46c02a978f35f17.
