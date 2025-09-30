@@ -1,17 +1,49 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik: 2025.8.3 -> 2025.8.4
-Date: Tue, 30 Sep 2025 14:41:14 +0000
-Message-ID: <447455.r3285342777@nixpkgs.nixlore.dev>
-In-Reply-To: <447455@nixpkgs.nixlore.dev>
-References: <447455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengist: 1.10.0 -> 1.11.1
+Date: Tue, 30 Sep 2025 14:42:16 +0000
+Message-ID: <447459.c3352544596@nixpkgs.nixlore.dev>
+In-Reply-To: <447459@nixpkgs.nixlore.dev>
+References: <447459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447455#pullrequestreview-3285342777
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447459#issuecomment-3352544596
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: B4dM4n <B4dM4n@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447459`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/18133475325
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opengist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opengist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opengist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opengist
