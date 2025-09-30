@@ -1,19 +1,19 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustical: 0.9.8 -> 0.9.9
-Date: Tue, 30 Sep 2025 19:07:27 +0000
-Message-ID: <447484.r3286359304@nixpkgs.nixlore.dev>
-In-Reply-To: <447484@nixpkgs.nixlore.dev>
-References: <447484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs: remove optional builtins prefixes from prelude functions
+Date: Tue, 30 Sep 2025 19:13:52 +0000
+Message-ID: <447404.c3353474939@nixpkgs.nixlore.dev>
+In-Reply-To: <447404@nixpkgs.nixlore.dev>
+References: <447404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447484#pullrequestreview-3286359304
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447404#issuecomment-3353474939
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Anything that uses `./.` as `src` will get an unintentional rebuild with refactoring.
 
-It works well for me.
+Off topic, I know, but I thought we'd done treewides in the past to wrap such `src`s with `filterSource` (or one of its abstractions)? _(EDIT: I see you in fact linked to one of those!)_ I wonder if this is something we could enforce with nixpkgs-vet?
 
-Reviewed-by: wrvsrx <wrvsrx@users.noreply.github.com>
+Also: did the [issues](https://github.com/NixOS/nixpkgs/pull/369694) with `lib.fileset` ever get resolved so that _that_ can be used again in nixpkgs?
