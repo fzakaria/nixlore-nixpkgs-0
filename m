@@ -1,37 +1,31 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stats: 2.11.51 -> 2.11.54
-Date: Tue, 30 Sep 2025 14:56:20 +0000
-Message-ID: <447493.patch.97c574f47db9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stats: add iedame to maintainers
+Date: Tue, 30 Sep 2025 14:56:21 +0000
+Message-ID: <447493.patch.44d61f414e7e@nixpkgs.nixlore.dev>
 In-Reply-To: <447493@nixpkgs.nixlore.dev>
 References: <447493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447493/commits/97c574f47db9b80a2bc966f98fcf160806eb9ef7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447493/commits/44d61f414e7ea8ff0297cf893489533a1e972752
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd53585ce25952b88866842ce1d5dc15c41014c9)
+(cherry picked from commit 8c57cc63690fdc3354404be61c396d51f47b334f)
 ---
- pkgs/by-name/st/stats/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/st/stats/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index 75657e93be4e..d7a7e400bdfb 100644
+index d7a7e400bdfb..3d5f7e311e18 100644
 --- a/pkgs/by-name/st/stats/package.nix
 +++ b/pkgs/by-name/st/stats/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.11.51";
-+  version = "2.11.54";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-oFRS60LPIscqBPMUfK1WvWi7eDv3VpAUaaAKyrpzN2s=";
-+    hash = "sha256-Oo/4/xXwweFh01e19NN5HgfUBHkr/AxyoxMyfN6D93g=";
-   };
- 
-   sourceRoot = ".";
+@@ -37,6 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       FlameFlag
+       emilytrau
++      iedame
+     ];
+     platforms = lib.platforms.darwin;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
