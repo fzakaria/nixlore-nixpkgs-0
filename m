@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "micash545" <micash545@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mdadm: 4.3 -> 4.4
-Date: Tue, 30 Sep 2025 15:59:09 +0000
-Message-ID: <438382.c3352864467@nixpkgs.nixlore.dev>
-In-Reply-To: <438382@nixpkgs.nixlore.dev>
-References: <438382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitea nixos/forgejo: add dump.skip option
+Date: Tue, 30 Sep 2025 17:18:07 +0000
+Message-ID: <438333.closed.1759252687@nixpkgs.nixlore.dev>
+In-Reply-To: <438333@nixpkgs.nixlore.dev>
+References: <438333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438382#issuecomment-3352864467
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438333
+X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I regret to inform you that `nixosTests.systemd-initrd-swraid` passes before this PR and fails afterwards. It's the only integration test of `mdadm` in the `nixos/` directory, I think.
-
-Thank you for catching it! Let's convert to draft. I'll try to debug it today.
+Closed without merging.
