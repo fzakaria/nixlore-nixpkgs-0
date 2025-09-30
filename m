@@ -1,64 +1,116 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] Revert "cygwin: add hook to create executable links without .exe extension"
-Date: Tue, 30 Sep 2025 16:23:55 +0000
-Message-ID: <447520.patch.37d30157f7eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] {cc,bintools}-wrapper: use executable extension when set
+Date: Tue, 30 Sep 2025 16:23:56 +0000
+Message-ID: <447520.patch.cbfb0a737264@nixpkgs.nixlore.dev>
 In-Reply-To: <447520@nixpkgs.nixlore.dev>
 References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/37d30157f7ebdf6761d25826378a15770e191be0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/cbfb0a7372646f38e1fdcb41c2cd1958d1590888
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 81e4c5c1a496d5a570842e33a0eb6b66eba30664.
 ---
- pkgs/os-specific/cygwin/create-exe-links.sh | 21 ---------------------
- pkgs/stdenv/generic/make-derivation.nix     |  5 +----
- 2 files changed, 1 insertion(+), 25 deletions(-)
- delete mode 100644 pkgs/os-specific/cygwin/create-exe-links.sh
+ .../bintools-wrapper/default.nix              | 13 +++++----
+ pkgs/build-support/cc-wrapper/default.nix     | 29 ++++++++++---------
+ 2 files changed, 22 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/os-specific/cygwin/create-exe-links.sh b/pkgs/os-specific/cygwin/create-exe-links.sh
-deleted file mode 100644
-index 22858d6000bc..000000000000
---- a/pkgs/os-specific/cygwin/create-exe-links.sh
-+++ /dev/null
-@@ -1,21 +0,0 @@
--linkEXEs() {
--  if [ ! -d "$prefix" ]; then return; fi
--  (
--    set -e
--    shopt -s globstar nullglob
--
--    cd "$prefix"
--
--    local target
--    for target in {bin,libexec}/**/*.exe; do
--      if [[ -f "$target" && ! -e "${target%.exe}" ]]; then
--         local link
--         link=$(basename "$target")
--         echo "linkEXEs: creating link for $target" >&2
--         ln -s "$link" "${target%.exe}"
--      fi
--    done
--  )
--}
--
--fixupOutputHooks+=(linkEXEs)
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index b1b520c73121..cdfeb34a2411 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -475,10 +475,7 @@ let
-           nativeBuildInputs
-           ++ optional separateDebugInfo' ../../build-support/setup-hooks/separate-debug-info.sh
-           ++ optional isWindows ../../build-support/setup-hooks/win-dll-link.sh
--          ++ optionals isCygwin [
--            ../../build-support/setup-hooks/cygwin-dll-link.sh
--            ../../os-specific/cygwin/create-exe-links.sh
--          ]
-+          ++ optional isCygwin ../../build-support/setup-hooks/cygwin-dll-link.sh
-           ++ optionals doCheck nativeCheckInputs
-           ++ optionals doInstallCheck nativeInstallCheckInputs;
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 8f5613e9e7bb..36b121378be4 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -92,6 +92,7 @@ let
+   # TODO(@Ericson2314) Make unconditional, or optional but always true by
+   # default.
+   targetPrefix = optionalString (targetPlatform != hostPlatform) (targetPlatform.config + "-");
++  exeSuffix = stdenvNoCC.hostPlatform.extensions.executable;
+ 
+   bintoolsVersion = getVersion bintools;
+   bintoolsName = removePrefix targetPrefix (getName bintools);
+@@ -257,17 +258,17 @@ stdenvNoCC.mkDerivation {
+   + ''
+     for binary in objdump objcopy size strings as ar nm gprof dwp c++filt addr2line \
+         ranlib readelf elfedit dlltool dllwrap windmc windres; do
+-      if [ -e $ldPath/${targetPrefix}''${binary} ]; then
+-        ln -s $ldPath/${targetPrefix}''${binary} $out/bin/${targetPrefix}''${binary}
++      if [ -e $ldPath/${targetPrefix}''${binary}${exeSuffix} ]; then
++        ln -s $ldPath/${targetPrefix}''${binary}${exeSuffix} $out/bin/${targetPrefix}''${binary}${exeSuffix}
+       fi
+     done
+ 
+-    if [ -e ''${ld:-$ldPath/${targetPrefix}ld} ]; then
+-      wrap ${targetPrefix}ld ${./ld-wrapper.sh} ''${ld:-$ldPath/${targetPrefix}ld}
++    if [ -e ''${ld:-$ldPath/${targetPrefix}ld}${exeSuffix} ]; then
++      wrap ${targetPrefix}ld ${./ld-wrapper.sh} ''${ld:-$ldPath/${targetPrefix}ld}${exeSuffix}
+     fi
+ 
+-    for variant in $ldPath/${targetPrefix}ld.*; do
+-      basename=$(basename "$variant")
++    for variant in $ldPath/${targetPrefix}ld.*${exeSuffix}; do
++      basename=$(basename "${if exeSuffix != "" then "\${variant%${exeSuffix}}" else "$variant"}")
+       wrap $basename ${./ld-wrapper.sh} $variant
+     done
+   '';
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 07efab5e75c1..9bb07456e8f2 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -118,6 +118,7 @@ let
+   #
+   # TODO(@Ericson2314) Make unconditional, or optional but always true by default.
+   targetPrefix = optionalString (targetPlatform != hostPlatform) (targetPlatform.config + "-");
++  exeSuffix = stdenvNoCC.hostPlatform.extensions.executable;
+ 
+   ccVersion = getVersion cc;
+   ccName = removePrefix targetPrefix (getName cc);
+@@ -524,34 +525,34 @@ stdenvNoCC.mkDerivation {
+     export named_cc=${targetPrefix}cc
+     export named_cxx=${targetPrefix}c++
+ 
+-    if [ -e $ccPath/${targetPrefix}gcc ]; then
+-      wrap ${targetPrefix}gcc $wrapper $ccPath/${targetPrefix}gcc
++    if [ -e $ccPath/${targetPrefix}gcc${exeSuffix} ]; then
++      wrap ${targetPrefix}gcc $wrapper $ccPath/${targetPrefix}gcc${exeSuffix}
+       ln -s ${targetPrefix}gcc $out/bin/${targetPrefix}cc
+       export named_cc=${targetPrefix}gcc
+       export named_cxx=${targetPrefix}g++
+-    elif [ -e $ccPath/clang ]; then
+-      wrap ${targetPrefix}clang $wrapper $ccPath/clang
++    elif [ -e $ccPath/clang${exeSuffix} ]; then
++      wrap ${targetPrefix}clang $wrapper $ccPath/clang${exeSuffix}
+       ln -s ${targetPrefix}clang $out/bin/${targetPrefix}cc
+       export named_cc=${targetPrefix}clang
+       export named_cxx=${targetPrefix}clang++
+-    elif [ -e $ccPath/arocc ]; then
+-      wrap ${targetPrefix}arocc $wrapper $ccPath/arocc
++    elif [ -e $ccPath/arocc${exeSuffix} ]; then
++      wrap ${targetPrefix}arocc $wrapper $ccPath/arocc${exeSuffix}
+       ln -s ${targetPrefix}arocc $out/bin/${targetPrefix}cc
+       export named_cc=${targetPrefix}arocc
+     fi
+ 
+-    if [ -e $ccPath/${targetPrefix}g++ ]; then
+-      wrap ${targetPrefix}g++ $wrapper $ccPath/${targetPrefix}g++
++    if [ -e $ccPath/${targetPrefix}g++${exeSuffix} ]; then
++      wrap ${targetPrefix}g++ $wrapper $ccPath/${targetPrefix}g++${exeSuffix}
+       ln -s ${targetPrefix}g++ $out/bin/${targetPrefix}c++
+-    elif [ -e $ccPath/clang++ ]; then
+-      wrap ${targetPrefix}clang++ $wrapper $ccPath/clang++
++    elif [ -e $ccPath/clang++${exeSuffix} ]; then
++      wrap ${targetPrefix}clang++ $wrapper $ccPath/clang++${exeSuffix}
+       ln -s ${targetPrefix}clang++ $out/bin/${targetPrefix}c++
+     fi
+ 
+-    if [ -e $ccPath/${targetPrefix}cpp ]; then
+-      wrap ${targetPrefix}cpp $wrapper $ccPath/${targetPrefix}cpp
+-    elif [ -e $ccPath/cpp ]; then
+-      wrap ${targetPrefix}cpp $wrapper $ccPath/cpp
++    if [ -e $ccPath/${targetPrefix}cpp${exeSuffix} ]; then
++      wrap ${targetPrefix}cpp $wrapper $ccPath/${targetPrefix}cpp${exeSuffix}
++    elif [ -e $ccPath/cpp${exeSuffix} ]; then
++      wrap ${targetPrefix}cpp $wrapper $ccPath/cpp${exeSuffix}
+     fi
+   ''
  
