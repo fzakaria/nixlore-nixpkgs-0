@@ -1,35 +1,76 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: only enable BCACHEFS things between versions 6.7 and 6.17
-Date: Tue, 30 Sep 2025 10:03:24 +0000
-Message-ID: <447434.patch.eb37ad938690@nixpkgs.nixlore.dev>
-In-Reply-To: <447434@nixpkgs.nixlore.dev>
-References: <447434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfortran: init at 0.68.0
+Date: Tue, 30 Sep 2025 10:03:39 +0000
+Message-ID: <447407.c3351087220@nixpkgs.nixlore.dev>
+In-Reply-To: <447407@nixpkgs.nixlore.dev>
+References: <447407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447434/commits/eb37ad93869091ee69bb8f1eb00f8484497e85f6
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447407#issuecomment-3351087220
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bcachefs core code has been removed from upstream linux for 6.18.
-Link: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f2c61db29f277b9c80de92102fc532cc247495cd
----
- pkgs/os-specific/linux/kernel/common-config.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 069f4b6c94a3..e5016ccb87fa 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -708,8 +708,8 @@ let
- 
-       BTRFS_FS_POSIX_ACL = yes;
- 
--      BCACHEFS_QUOTA = whenAtLeast "6.7" (option yes);
--      BCACHEFS_POSIX_ACL = whenAtLeast "6.7" (option yes);
-+      BCACHEFS_QUOTA = whenBetween "6.7" "6.18" (option yes);
-+      BCACHEFS_POSIX_ACL = whenBetween "6.7" "6.18" (option yes);
- 
-       UBIFS_FS_ADVANCED_COMPR = option yes;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447407`
+Commit: [`50e89bd362c422447543845c42ca770832c91917`](https://github.com/NixOS/nixpkgs/commit/50e89bd362c422447543845c42ca770832c91917) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50e89bd362c422447543845c42ca770832c91917..pull/447407/head))
+Merge: [`9aee134906f9bd8d93ae3a41aa87eb08261b0f45`](https://github.com/NixOS/nixpkgs/commit/9aee134906f9bd8d93ae3a41aa87eb08261b0f45)
+
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/18122462144
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lfortran
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- lfortran
+
+---
+
+Error logs: `aarch64-linux`
+
+lfortran
+<pre>/build/source/src/lfortran/tests/ir.ll:5:20: error: &#x27;%b&#x27; defined with type &#x27;i64&#x27; but expected &#x27;i32&#x27;
+  %s = add i32 %a, %b
+                   ^
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+===============================================================================
+[doctest] test cases:  95 |  94 passed | 1 failed | 0 skipped
+[doctest] assertions: 674 | 673 passed | 1 failed |
+[doctest] Status: FAILURE!
+
+75% tests passed, 1 tests failed out of 4
+
+Total Test time (real) =   0.20 sec
+
+The following tests FAILED:
+	  3 - test_lfortran (Failed)
+Errors while running CTest
+FAILED: [code=8] CMakeFiles/test.util
+cd /build/source/build &amp;&amp; /nix/store/9v4ip3df0nx55vwqm1gvfiff0j0as7ik-cmake-3.31.7/bin/ctest --force-new-ctest-process
+ninja: build stopped: subcommand failed.</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lfortran
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- lfortran
