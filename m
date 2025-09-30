@@ -1,82 +1,57 @@
-From: "deephack1982" <deephack1982@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: intune-portal: Unable to initialize GTK+
-Date: Tue, 30 Sep 2025 12:56:25 +0000
-Message-ID: <447473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [25.05] koodo-reader: 1.7.4 -> 2.0.9
+Date: Tue, 30 Sep 2025 12:57:59 +0000
+Message-ID: <447474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447473
-X-GitHub-Login: deephack1982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447474
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Manual backports of https://github.com/NixOS/nixpkgs/pull/395560, https://github.com/NixOS/nixpkgs/pull/432381, https://github.com/NixOS/nixpkgs/pull/443886
 
-- Stable (25.05)
+The reason for the backport is that `electron_35` is EOL. See: https://github.com/NixOS/nixpkgs/pull/445467
 
-### Describe the bug
+## Things done
 
-If I install intune-portal in my config or start a nix shell with it referenced trying to start the application produces the following error message.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-thread 'main' panicked at intune-portal/src/main.rs:21:17:
-Unable to initialize GTK+, make sure GTK3 is installed: BoolError { message: "Failed to initialize GTK", filename: "/home/vscode/.cargo/registry/src/pkgs.dev.azure.com-e85e406ce28526e8/gtk-0.18.1/src/rt.rs", function: "gtk::rt::init", line: 141 }
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-Aborted (core dumped)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-1. nix shell nixpkgs#intune-portal
-2. intune-portal
-
-### Expected behaviour
-
-The application should start
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.8, NixOS, 25.05 (Warbler), 25.05.20250923.d1d8831`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - channels(root): `"nixos-25.05, nixos-hardware"`
- - nixpkgs: `/nix/store/8f82n9hqi52fk1i2fvznh4qd85a4g595-source`
-
-### Notify maintainers
-
-
-@rhysmdnz 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/447473
+GitHub: https://github.com/NixOS/nixpkgs/pull/447474
+base-commit: 6a976061fb5305de938de2571af78755a7ec09ee
