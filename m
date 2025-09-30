@@ -1,15 +1,15 @@
-From: "VenomousSteam81" <VenomousSteam81@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs.steam.enable: Not launching at all
-Date: Tue, 30 Sep 2025 11:34:55 +0000
-Message-ID: <447318.c3351569071@nixpkgs.nixlore.dev>
-In-Reply-To: <447318@nixpkgs.nixlore.dev>
-References: <447318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] smtp4dev: 3.10.2 -> 3.10.3
+Date: Tue, 30 Sep 2025 11:37:08 +0000
+Message-ID: <447448.merged.1759232228@nixpkgs.nixlore.dev>
+In-Reply-To: <447448@nixpkgs.nixlore.dev>
+References: <447448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447318#issuecomment-3351569071
-X-GitHub-Login: VenomousSteam81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447448
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have an AMD gpu, and I don't have that config set anywhere for an AMD gpu.
+Merged into release-25.05 as 0938070cfdf8b0e756c93036169f8f8ca4a47f62.
