@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.16.7 -> 6.16.9
-Date: Tue, 30 Sep 2025 06:56:14 +0000
-Message-ID: <447383.merged.1759215374@nixpkgs.nixlore.dev>
-In-Reply-To: <447383@nixpkgs.nixlore.dev>
-References: <447383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
+Date: Tue, 30 Sep 2025 06:56:17 +0000
+Message-ID: <447375.r3282839536@nixpkgs.nixlore.dev>
+In-Reply-To: <447375@nixpkgs.nixlore.dev>
+References: <447375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447383
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#pullrequestreview-3282839536
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46d166670ea9bf2ed5030eff5ffdc7238abf4e63.
+Changes requested.
+
+Update is required, but there is too much weird stuff going on here. So no, not in its current form.
