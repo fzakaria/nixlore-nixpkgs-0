@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.98.1 -> 0.99.0
-Date: Tue, 30 Sep 2025 12:04:39 +0000
-Message-ID: <447437.merged.1759233879@nixpkgs.nixlore.dev>
-In-Reply-To: <447437@nixpkgs.nixlore.dev>
-References: <447437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] google-chrome: 140.0.7339.185 -> 140.0.7339.207
+Date: Tue, 30 Sep 2025 12:05:39 +0000
+Message-ID: <447456.merged.1759233939@nixpkgs.nixlore.dev>
+In-Reply-To: <447456@nixpkgs.nixlore.dev>
+References: <447456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447437
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447456
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc436604da5e47175f404bdc370b1423db057b6f.
+Merged into release-25.05 as 6a976061fb5305de938de2571af78755a7ec09ee.
