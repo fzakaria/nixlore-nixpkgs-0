@@ -1,15 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsgenbind: 0.8 -> 0.9
-Date: Tue, 30 Sep 2025 07:24:03 +0000
-Message-ID: <447354.merged.1759217043@nixpkgs.nixlore.dev>
-In-Reply-To: <447354@nixpkgs.nixlore.dev>
-References: <447354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
+Date: Tue, 30 Sep 2025 07:27:51 +0000
+Message-ID: <447265.rc2390147238@nixpkgs.nixlore.dev>
+In-Reply-To: <447265.patch.6ea57741517b@nixpkgs.nixlore.dev>
+References: <447265@nixpkgs.nixlore.dev> <447265.patch.6ea57741517b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447354
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#discussion_r2390147238
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12f2f49b891ed94b7ebc38a113ada43db4b33ae8.
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -1,63 +1,102 @@
+> [...]
+> +    aarch64-darwin = "darwin-arm64";
+> +  };
+> +  platform = platforms.${system};
+> +in
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+>    pname = "claude-code";
+> -  version = "1.0.128";
+> +  version = manifestContents.version or "unstable";
+
+```suggestion
+  version = manifestContents.version;
+```
