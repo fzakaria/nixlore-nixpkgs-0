@@ -1,39 +1,54 @@
 From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/48] nixos/modules/services/networking/syncthing: refactor path type
-Date: Tue, 30 Sep 2025 17:03:09 +0000
-Message-ID: <447536.patch.f20b7787851e@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/48] nixos/modules/system/boot/kernel_config: refactor freeform and optional types
+Date: Tue, 30 Sep 2025 17:03:10 +0000
+Message-ID: <447536.patch.af391d4912ae@nixpkgs.nixlore.dev>
 In-Reply-To: <447536@nixpkgs.nixlore.dev>
 References: <447536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/f20b7787851ec05d1d518aa1fae48fda24b49448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/af391d4912aedec2be45dbf61b8d8a9af35e2972
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/syncthing.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ nixos/modules/system/boot/kernel_config.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index aa4d08a7f74a..ccc4ff311d24 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -473,10 +473,12 @@ in
-                       path = mkOption {
-                         # TODO for release 23.05: allow relative paths again and set
-                         # working directory to cfg.dataDir
--                        type = types.str // {
--                          check = x: types.str.check x && (substring 0 1 x == "/" || substring 0 2 x == "~/");
--                          description = types.str.description + " starting with / or ~/";
--                        };
-+                        type = types.str.extend (
-+                          final: prev: {
-+                            check = x: prev.check x && (substring 0 1 x == "/" || substring 0 2 x == "~/");
-+                            description = prev.description + " starting with / or ~/";
-+                          }
-+                        );
-                         default = name;
-                         description = ''
-                           The path to the folder which should be shared.
+diff --git a/nixos/modules/system/boot/kernel_config.nix b/nixos/modules/system/boot/kernel_config.nix
+index 8ca9c96006a4..d9cb94f64083 100644
+--- a/nixos/modules/system/boot/kernel_config.nix
++++ b/nixos/modules/system/boot/kernel_config.nix
+@@ -29,9 +29,13 @@ let
+       };
+ 
+       freeform = mkOption {
+-        type = types.nullOr types.str // {
+-          merge = mergeEqualOption;
+-        };
++        type = types.nullOr (
++          types.str.extend (
++            final: prev: {
++              merge = mergeEqualOption;
++            }
++          )
++        );
+         default = null;
+         example = ''MMC_BLOCK_MINORS.freeform = "32";'';
+         description = ''
+@@ -40,9 +44,11 @@ let
+       };
+ 
+       optional = mkOption {
+-        type = types.bool // {
+-          merge = mergeFalseByDefault;
+-        };
++        type = types.bool.extend (
++          final: prev: {
++            merge = mergeFalseByDefault;
++          }
++        );
+         default = false;
+         description = ''
+           Whether option should generate a failure when unused.
