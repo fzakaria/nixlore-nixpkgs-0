@@ -1,57 +1,87 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cdncheck: 1.2.2 -> 1.2.3
-Date: Tue, 30 Sep 2025 16:24:24 +0000
-Message-ID: <447522@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] w3m: fix cygwin build
+Date: Tue, 30 Sep 2025 16:24:25 +0000
+Message-ID: <447520.patch.fd08fab69740@nixpkgs.nixlore.dev>
+In-Reply-To: <447520@nixpkgs.nixlore.dev>
+References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447522
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/fd08fab697400b9a7cbdea751f952871222ad9ab
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/cdncheck/compare/v1.2.2...v1.2.3
-
-Changelog: https://github.com/projectdiscovery/cdncheck/releases/tag/v1.2.3
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/w3/w3m/fix-cygwin-build.patch | 34 ++++++++++++++++++++++
+ pkgs/by-name/w3/w3m/package.nix            |  9 +++++-
+ 2 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/w3/w3m/fix-cygwin-build.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447522
-base-commit: 96c31456d59b42898cb7ca01bf07bc91b896bfb1
+diff --git a/pkgs/by-name/w3/w3m/fix-cygwin-build.patch b/pkgs/by-name/w3/w3m/fix-cygwin-build.patch
+new file mode 100644
+index 000000000000..39aa7d6d0fdd
+--- /dev/null
++++ b/pkgs/by-name/w3/w3m/fix-cygwin-build.patch
+@@ -0,0 +1,34 @@
++diff --git a/config.h.in b/config.h.in
++index 623b5f9..26376fe 100644
++--- a/config.h.in
+++++ b/config.h.in
++@@ -198,7 +198,6 @@
++ 
++ #if defined( __CYGWIN__ )
++ #define SUPPORT_NETBIOS_SHARE 1
++-#define SUPPORT_WIN9X_CONSOLE_MBCS 1
++ #endif
++ 
++ #if defined(__CYGWIN__) && defined(__x86_64__)
++diff --git a/terms.c b/terms.c
++index c77b87a..56b9306 100644
++--- a/terms.c
+++++ b/terms.c
++@@ -2112,17 +2112,6 @@ term_title(const char *s)
++  * TERM=cygwin special handle announced deprecation and
++  * no one complains
++  */
++-#ifdef __CYGWIN__
++-	if (isLocalConsole && title_str == CYGWIN_TITLE) {
++-	    Str buff;
++-	    buff = Sprintf(title_str, s);
++-	    if (buff->length > 1024) {
++-		Strtruncate(buff, 1024);
++-	    }
++-	    SetConsoleTitle(buff->ptr);
++-	}
++-	else if (isLocalConsole || !isWinConsole)
++-#endif
++         fprintf(ttyf, title_str, s);
++     }
++ }
+diff --git a/pkgs/by-name/w3/w3m/package.nix b/pkgs/by-name/w3/w3m/package.nix
+index 73e82859bf63..fdc99ce10fc6 100644
+--- a/pkgs/by-name/w3/w3m/package.nix
++++ b/pkgs/by-name/w3/w3m/package.nix
+@@ -66,7 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     ./RAND_egd.libressl.patch
+     ./https.patch
+-  ];
++  ]
++  ++ lib.optional stdenv.hostPlatform.isCygwin ./fix-cygwin-build.patch;
+ 
+   postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+     ln -s ${mktable}/bin/mktable mktable
+@@ -117,6 +118,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = false;
+ 
++  allowedImpureDLLs = [
++    "USER32.dll"
++    "GDI32.dll"
++    "gdiplus.dll"
++  ];
++
+   passthru.tests.version = testers.testVersion {
+     inherit (finalAttrs) version;
+     package = w3m;
