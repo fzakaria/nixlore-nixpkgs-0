@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-vm-tools: 13.0.0 -> 13.0.5
-Date: Tue, 30 Sep 2025 17:25:52 +0000
-Message-ID: <447508.merged.1759253152@nixpkgs.nixlore.dev>
-In-Reply-To: <447508@nixpkgs.nixlore.dev>
-References: <447508@nixpkgs.nixlore.dev>
+Subject: Re: First-class GitHub team support for review requests
+Date: Tue, 30 Sep 2025 17:26:37 +0000
+Message-ID: <447514.c3353159709@nixpkgs.nixlore.dev>
+In-Reply-To: <447514@nixpkgs.nixlore.dev>
+References: <447514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447508
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3353159709
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3139ab469a0a1a51f2d8cbd8e53871dcee8cce4f.
+Oh I see what you meant now: Having `lib.teams` without a GitHub team (this would be `githubTeams = [ ]`). This avoids the question of whether companies should be allowed to have GitHub teams, but also wouldn't work for my use case.
+
+Glad this was brought up though, allowing company-associated teams (in [whichever form](https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3352989347)) should definitely need approval by the SC, because it's more visible than just `lib.teams`.
