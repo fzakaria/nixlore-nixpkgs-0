@@ -1,33 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "user-name-is-taken" <user-name-is-taken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.momongo: init at 0.1.5
-Date: Tue, 30 Sep 2025 21:07:51 +0000
-Message-ID: <447450.rc2392838365@nixpkgs.nixlore.dev>
-In-Reply-To: <447450.patch.ca9ad858fb1e@nixpkgs.nixlore.dev>
-References: <447450@nixpkgs.nixlore.dev> <447450.patch.ca9ad858fb1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] App-Fatpacker-simple and dependnecies
+Date: Tue, 30 Sep 2025 21:08:58 +0000
+Message-ID: <447359.closed.1759266538@nixpkgs.nixlore.dev>
+In-Reply-To: <447359@nixpkgs.nixlore.dev>
+References: <447359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447450#discussion_r2392838365
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447359
+X-GitHub-Login: user-name-is-taken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/momonga/default.nix b/pkgs/development/python-modules/momonga/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    pyserial
-> +  ];
-> +
-
-```suggestion
-
-  nativeCheckInputs = [
-    pytestCheckHook
-  ];
-  
-```
+Closed without merging.
