@@ -1,63 +1,41 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] casadi: 3.7.1 -> 3.7.2, drop abandoned clang_compiler interface, hpipm: unbreak casadi
-Date: Tue, 30 Sep 2025 17:16:52 +0000
-Message-ID: <447543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] hpipm: 0.1.3-unstable-2025-09-25 -> 0.1.3-unstable-2025-07-25
+Date: Tue, 30 Sep 2025 17:16:53 +0000
+Message-ID: <447543.patch.dd4e5b4a6510@nixpkgs.nixlore.dev>
+In-Reply-To: <447543@nixpkgs.nixlore.dev>
+References: <447543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447543/commits/dd4e5b4a6510c977b0383b9c30cb35c5fe8c5dfd
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- casadi: drop abandoned clang_compiler interface
-ref. https://github.com/casadi/casadi/issues/4225#issuecomment-3352552113
-
-- hpipm: unbreak casadi.
+Back in time to unbreak casadi.
 I must have failed something while retesting after https://github.com/NixOS/nixpkgs/pull/444660#discussion_r2379636210
-
-Now both seems OK on x86_64-linux & aarch64-darwin.
-
-cc @vcunat  @LordGrimmauld
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hp/hpipm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447543
-base-commit: 100015447bd5651186263ba3b1bd51d459bedb27
+diff --git a/pkgs/by-name/hp/hpipm/package.nix b/pkgs/by-name/hp/hpipm/package.nix
+index ad220cdb2b50..d818a4c05140 100644
+--- a/pkgs/by-name/hp/hpipm/package.nix
++++ b/pkgs/by-name/hp/hpipm/package.nix
+@@ -10,13 +10,13 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hpipm";
+   #version = "0.1.3";  not building, use master instead
+-  version = "0.1.3-unstable-2025-09-25";
++  version = "0.1.3-unstable-2025-07-25";
+ 
+   src = fetchFromGitHub {
+     owner = "giaf";
+     repo = "hpipm";
+-    rev = "8f3a2d00f6d1bd7101fb651391fba79377915288";
+-    hash = "sha256-XtnUs1RiB7zJOv7zdRzB31hnxDYaiH+Q4SLyE6/kuEg=";
++    rev = "00c2a084e059e2e1b79877f668e282d0c4282110";
++    hash = "sha256-Lg7po7xTs9jc8FiYFMbNFJooTjOpzBFiyd5f+TPMWQA=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
