@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 1.1.5 -> 1.1.7
-Date: Tue, 30 Sep 2025 22:23:36 +0000
-Message-ID: <447097.r3286888914@nixpkgs.nixlore.dev>
-In-Reply-To: <447097@nixpkgs.nixlore.dev>
-References: <447097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmqadmin-ng: 2.10.0 -> 2.13.0
+Date: Tue, 30 Sep 2025 22:24:19 +0000
+Message-ID: <447077.merged.1759271059@nixpkgs.nixlore.dev>
+In-Reply-To: <447077@nixpkgs.nixlore.dev>
+References: <447077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447097#pullrequestreview-3286888914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447077
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as b3478f7a70d6e78d88451078f4e31a08d5960568.
