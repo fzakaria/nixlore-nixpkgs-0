@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/top-level/release.nix: add jobs for packages rebuilt by enableRocm
-Date: Tue, 30 Sep 2025 16:09:30 +0000
-Message-ID: <446976.c3352896934@nixpkgs.nixlore.dev>
-In-Reply-To: <446976@nixpkgs.nixlore.dev>
-References: <446976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: 2025.8 -> 2025.9
+Date: Tue, 30 Sep 2025 16:10:37 +0000
+Message-ID: <446765.c3352900426@nixpkgs.nixlore.dev>
+In-Reply-To: <446765@nixpkgs.nixlore.dev>
+References: <446765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446976#issuecomment-3352896934
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446765#issuecomment-3352900426
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `config.rocmSupport` is cheap because it gets cached, I would really prefer if we'd drop all the -rocm aliases.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 446765`
+Commit: `938619092f449958852a01629069ade61c2555b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- halloy
