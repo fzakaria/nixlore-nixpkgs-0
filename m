@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: use electron_36
-Date: Tue, 30 Sep 2025 16:43:58 +0000
-Message-ID: <447494.merged.1759250638@nixpkgs.nixlore.dev>
-In-Reply-To: <447494@nixpkgs.nixlore.dev>
-References: <447494@nixpkgs.nixlore.dev>
+Subject: Re: First-class GitHub team support for review requests
+Date: Tue, 30 Sep 2025 16:44:03 +0000
+Message-ID: <447514.c3353011605@nixpkgs.nixlore.dev>
+In-Reply-To: <447514@nixpkgs.nixlore.dev>
+References: <447514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3353011605
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 249c11a05037a4d0312daec87231201a5e482972.
+> Just a note: there are a few teams which are different, like `helsinki-systems`. Are you proposing there would be `@NixOS/helsinki-systems` group?
+> 
+> Others in this category:
+> 
+>     1. `ororatech`
+> 
+>     2. `wdz`
+> 
+>     3. `apm`
+> 
+>     4. `lumiguide`
+> 
+> 
+> These are actually company associations maintained in the `team-list.nix` file.
+> 
+> I would feel quite odd having them have `@NixOS` groups associated with them.
+
+Also good point would it be worth introducing another viable like `github-team-name = "";` for those special cases?
