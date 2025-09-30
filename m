@@ -1,40 +1,46 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] release notes: add npmRegistryOverrides
-Date: Tue, 30 Sep 2025 11:24:18 +0000
-Message-ID: <447451.patch.0f7b0e9eda82@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fixup! config: add npmRegistryOverrides option
+Date: Tue, 30 Sep 2025 11:24:19 +0000
+Message-ID: <447451.patch.712a4af338eb@nixpkgs.nixlore.dev>
 In-Reply-To: <447451@nixpkgs.nixlore.dev>
 References: <447451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447451/commits/0f7b0e9eda822564a133ce4d24aa83a20670f08c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447451/commits/712a4af338eb98ffc1c0c51c5f3a7a5f9fdcaa57
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2511.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/top-level/config.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index cee71a7652da..24dffe781727 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -260,6 +260,8 @@
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index ca445f9c0ab7..c8e8a3f58590 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -148,7 +148,7 @@ let
  
- - Added `gitConfig` and `gitConfigFile` option to the nixpkgs `config`, to allow for setting a default `gitConfigFile` for all `fetchgit` invocations.
+         For example, an override like `"registry.npmjs.org" = "my-mirror.local/registry.npmjs.org"` will replace a URL like `https://registry.npmjs.org/foo.tar.gz` with `https://my-mirror.local/registry.npmjs.org/foo.tar.gz`.
  
-+- Added `npmRegistryOverrides` and `npmRegistryOverridesString` option to the nixpkgs `config`, to allow for setting a default `npmRegistryOverridesString` for all `fetchNpmDeps` invocations.
-+
- - The `dockerTools.streamLayeredImage` builder now uses a better algorithm for generating layered docker images, such that much more sharing is possible when the number of store paths exceeds the layer limit. It gives each of the largest store paths its own layer and adds dependencies to those layers when they aren't used elsewhere.
+-        To set the string directly, see [`npmRegistryOverridesString`)](#opt-npmRegistryOverridesString).
++        To set the string directly, see [`npmRegistryOverridesString`](#opt-npmRegistryOverridesString).
+       '';
+       default = { };
+       example = {
+@@ -157,7 +157,13 @@ let
+     };
  
- - The systemd initrd will now respect `x-systemd.wants` and `x-systemd.requires` for reliably unlocking multi-disk bcachefs volumes.
-@@ -302,6 +304,8 @@
- 
- - `nix-prefetch-git`: Added a `--no-add-path` argument to disable adding the path to the store; this is useful when working with a [read-only store](https://nix.dev/manual/nix/2.28/command-ref/new-cli/nix3-help-stores#store-experimental-local-overlay-store-read-only).
- 
-+- `fetchNpmDeps`: Add `npmRegistryOverridesString` argument to pass NPM registry overrides to the fetcher.
-+
- - `sftpman` has been updated to version 2, a rewrite in Rust which is mostly backward compatible but does include some changes to the CLI.
-   For more information, [check the project's README](https://github.com/spantaleev/sftpman-rs#is-sftpman-v2-compatible-with-sftpman-v1).
+     npmRegistryOverridesString = mkOption {
+-      type = types.nullOr types.str;
++      type = types.addCheck types.str (
++        s:
++        let
++          j = builtins.fromJSON s;
++        in
++        lib.isAttrs j && lib.all builtins.isString (builtins.attrValues j)
++      );
+       description = ''
+         A string containing a string with a JSON representation of NPM registry overrides for `fetchNpmDeps`.
  
