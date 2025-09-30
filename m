@@ -1,22 +1,27 @@
-From: "Lunkentuss" <Lunkentuss@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfctl: init at 0.16.5
-Date: Tue, 30 Sep 2025 19:54:51 +0000
-Message-ID: <447549.c3353590309@nixpkgs.nixlore.dev>
-In-Reply-To: <447549@nixpkgs.nixlore.dev>
-References: <447549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 2.11.54 -> 2.11.55
+Date: Tue, 30 Sep 2025 19:55:13 +0000
+Message-ID: <447506.c3353591753@nixpkgs.nixlore.dev>
+In-Reply-To: <447506@nixpkgs.nixlore.dev>
+References: <447506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447549#issuecomment-3353590309
-X-GitHub-Login: Lunkentuss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447506#issuecomment-3353591753
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can add yourself directly within this pr 😄
+## `nixpkgs-review` result
 
-Sorry I don't really understand. These two packages doesn't yet exist in nixpkgs as of now. So what is it you mean by "adding yourself directly"? I either see two options here:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- 1. This PR is merged and I'll create a new PR for each package where I'll add myself as a maintainer.
-- 2. This PR is closed and in on the PR's for the new packages I'll add myself into the maintainer list.
+Command: `nixpkgs-review pr 447506`
+Commit: `492417d477c344fef841e6fddf0ba4f1e227c35a`
 
-edit: grammar
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stats
