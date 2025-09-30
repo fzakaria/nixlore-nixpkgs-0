@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] colmap: 3.9.1 -> 3.12.5-unstable-openimageio, poselib: init at 2.0.5
-Date: Tue, 30 Sep 2025 08:51:06 +0000
-Message-ID: <438672.rc2390389565@nixpkgs.nixlore.dev>
-In-Reply-To: <438672.rc2390387435@nixpkgs.nixlore.dev>
-References: <438672@nixpkgs.nixlore.dev> <438672.rc2390387435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wagtail: 7.1 -> 7.1.1
+Date: Tue, 30 Sep 2025 16:23:10 +0000
+Message-ID: <438601.merged.1759249390@nixpkgs.nixlore.dev>
+In-Reply-To: <438601@nixpkgs.nixlore.dev>
+References: <438601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438672#discussion_r2390389565
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438601
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/colmap/package.nix b/pkgs/by-name/co/colmap/package.nix
-> @@ -22,71 +25,101 @@
-> [...]
-> +    gtest
->    ]
->    ++ lib.optionals cudaSupport [
->      autoAddDriverRunpath
->    ];
->  
-> +  passthru.updateScript = gitUpdater { };
-> +  passthru.pythonDeps = pythonDeps;
-
-(even though, conceptually, I wish Nixpkgs used `propagatedBuildInputs` less, and `passthru` more)
+Merged into master as f40525acca9bdbb1ca31caa683398a3d1f47d3ca.
