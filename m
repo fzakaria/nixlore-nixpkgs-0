@@ -1,19 +1,29 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: canon-cups-ufr2: error when processing prints
-Date: Mon, 29 Sep 2025 14:39:47 +0000
-Message-ID: <440634.c3347376361@nixpkgs.nixlore.dev>
-In-Reply-To: <440634@nixpkgs.nixlore.dev>
-References: <440634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.livekit-api: 1.0.12 -> 1.0.6
+Date: Tue, 30 Sep 2025 12:45:20 +0000
+Message-ID: <440580.rc2391294056@nixpkgs.nixlore.dev>
+In-Reply-To: <440580.patch.89b359000209@nixpkgs.nixlore.dev>
+References: <440580@nixpkgs.nixlore.dev> <440580.patch.89b359000209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440634#issuecomment-3347376361
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440580#discussion_r2391294056
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem, and have had for awhile now.  I'm using the AirPrint protocol, rather than the UFS2 protocol, as a workaround. (imageClass MF743Cdw over the network), because I've been too busy to invest the time (with "too busy" spanning the last six months, but I'm not sure when it stopped working)
+> diff --git a/pkgs/development/python-modules/livekit-api/default.nix b/pkgs/development/python-modules/livekit-api/default.nix
+> @@ -13,14 +13,14 @@
+> [...]
+> -  version = "1.0.12";
+> +  version = "1.0.6";
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "livekit";
+>      repo = "python-sdks";
+>      tag = "rtc-v${version}";
 
-I submitted a fix for an earlier version of this driver, but it has been clear that Canon software developers have been making changes to the software such that it's been tough to keep up with them in the Nixos system.
-
-I will try to bisect the driver to see where it stopped working.
+```suggestion
+    tag = "api-v${version}";
+```
