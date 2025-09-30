@@ -1,26 +1,19 @@
-From: "Kyesarri" <Kyesarri@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs.steam.enable: Not launching at all
-Date: Tue, 30 Sep 2025 09:46:22 +0000
-Message-ID: <447318.c3351018007@nixpkgs.nixlore.dev>
-In-Reply-To: <447318@nixpkgs.nixlore.dev>
-References: <447318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.128 -> 2.0.1
+Date: Tue, 30 Sep 2025 09:46:33 +0000
+Message-ID: <447431.r3283636839@nixpkgs.nixlore.dev>
+In-Reply-To: <447431@nixpkgs.nixlore.dev>
+References: <447431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447318#issuecomment-3351018007
-X-GitHub-Login: Kyesarri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447431#pullrequestreview-3283636839
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I look to be having the same issue, possibly coming down to:
-```
-ldconfig -v | grep ':'
+Approved.
 
-ldconfig: Path `/nix/store/*hash*-glibc-2.40-66/lib64' given more than once
-(from <builtin>:0 and <builtin>:0)
+LGTM. I think it makes sense to merge this so that people waiting for v2 of claude-code can use it sooner rather than later. I can rebase my PR if needed or move it to another name depending on the outcome of the discussion.
 
-ldconfig: Can't stat/nix/store/*hash*-glibc-2.40-66/libx32: No such file or directory
-
-ldconfig: Can't create temporary cache file /nix/store/*hash*-glibc-2.40-66/etc/ld.so.cache~: Read-only file system
-```
-However its been some time since I've tried to launch steam so I'm unsure when this had become an issue on my systems, and even if these errors are the culprit here.
+Reviewed-by: mirkolenz <mirkolenz@users.noreply.github.com>
