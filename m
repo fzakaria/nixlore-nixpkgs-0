@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-plugins: init at 0.2.3
-Date: Tue, 30 Sep 2025 19:50:56 +0000
-Message-ID: <443828.c3353576484@nixpkgs.nixlore.dev>
-In-Reply-To: <443828@nixpkgs.nixlore.dev>
-References: <443828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build ceph with Python 3.12; move to pkgs/by-name
+Date: Tue, 30 Sep 2025 22:12:26 +0000
+Message-ID: <443671.c3353958844@nixpkgs.nixlore.dev>
+In-Reply-To: <443671@nixpkgs.nixlore.dev>
+References: <443671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443828#issuecomment-3353576484
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443671#issuecomment-3353958844
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@djds I don't quite understand if/how it addresses the PyO3 issue (https://github.com/NixOS/nixpkgs/issues/380823).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5899
+Doesn't that need https://github.com/ceph/ceph/pull/62951 which is not in an upstream Ceph release?
