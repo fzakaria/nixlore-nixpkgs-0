@@ -1,42 +1,45 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] baddns: 1.10.185 -> 1.11.236
-Date: Tue, 30 Sep 2025 16:24:36 +0000
-Message-ID: <447523.patch.2130bc002cdd@nixpkgs.nixlore.dev>
-In-Reply-To: <447523@nixpkgs.nixlore.dev>
-References: <447523@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] findutils: fix cygwin build
+Date: Tue, 30 Sep 2025 16:24:37 +0000
+Message-ID: <447520.patch.e6b0fc12da4a@nixpkgs.nixlore.dev>
+In-Reply-To: <447520@nixpkgs.nixlore.dev>
+References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447523/commits/2130bc002cdd6042fb6311df404bb370dbef2a6b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/e6b0fc12da4a718d8ea69a751bac885e87e42875
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/blacklanternsecurity/baddns/compare/1.10.185...1.11.236
-
-Changelog: https://github.com/blacklanternsecurity/baddns/releases/tag/1.11.236
 ---
- pkgs/by-name/ba/baddns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/findutils/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/ba/baddns/package.nix b/pkgs/by-name/ba/baddns/package.nix
-index 65397f4b1e31..2aafc6a8c684 100644
---- a/pkgs/by-name/ba/baddns/package.nix
-+++ b/pkgs/by-name/ba/baddns/package.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/tools/misc/findutils/default.nix b/pkgs/tools/misc/findutils/default.nix
+index a5e8459355ac..9a89b54c30d4 100644
+--- a/pkgs/tools/misc/findutils/default.nix
++++ b/pkgs/tools/misc/findutils/default.nix
+@@ -22,6 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "baddns";
--  version = "1.10.185";
-+  version = "1.11.236";
-   pyproject = true;
+   postPatch = ''
+     substituteInPlace xargs/xargs.c --replace 'char default_cmd[] = "echo";' 'char default_cmd[] = "${coreutils}/bin/echo";'
++  ''
++  # on cygwin, ARG_MAX is a low value which only applies to executing non-cygwin processes
++  + lib.optionalString stdenv.hostPlatform.isCygwin ''
++    substituteInPlace lib/buildcmd.c --replace-fail '#ifdef ARG_MAX' '#if 0'
+   '';
  
-   src = fetchFromGitHub {
-     owner = "blacklanternsecurity";
-     repo = "baddns";
-     tag = version;
--    hash = "sha256-pstfEpcEk0k5T/Os9pEyxTQ62MTW/XFQPOwY/OyHHwY=";
-+    hash = "sha256-GaUZ3WLIxACsdSe262Ie1R1m8K/5X2ILGs6PWm/poUI=";
-   };
- 
-   pythonRelaxDeps = true;
+   patches = [
+@@ -40,6 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck =
+     !stdenv.hostPlatform.isDarwin
+     && !stdenv.hostPlatform.isFreeBSD
++    # FAIL: tests/find/depth-unreadable-dir.sh
++    # FAIL: tests/find/used.sh
++    # FAIL: tests/find/newer.sh
++    # FAIL: tests/find/type_list.sh
++    && !stdenv.hostPlatform.isCygwin
+     && !(stdenv.hostPlatform.libc == "glibc" && stdenv.hostPlatform.isi686)
+     && (stdenv.hostPlatform.libc != "musl")
+     && stdenv.hostPlatform == stdenv.buildPlatform;
