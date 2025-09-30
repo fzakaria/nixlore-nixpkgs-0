@@ -1,34 +1,77 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] sloth-app: add maintainer iedame
-Date: Tue, 30 Sep 2025 21:30:41 +0000
-Message-ID: <447586.patch.054c4a69b198@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] etlegacy-unwrapped: cleanup, remove obsolete things, restore `fakeGit`
+Date: Tue, 30 Sep 2025 21:30:42 +0000
+Message-ID: <447586.patch.8bfb8877e3ea@nixpkgs.nixlore.dev>
 In-Reply-To: <447586@nixpkgs.nixlore.dev>
 References: <447586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/054c4a69b198e5c9f1626437504bef9c8b46dc8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/8bfb8877e3ea7ad1d405eac0470dc4de9b875ef0
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sl/sloth-app/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../by-name/et/etlegacy-unwrapped/package.nix | 24 +++++--------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/sl/sloth-app/package.nix b/pkgs/by-name/sl/sloth-app/package.nix
-index 0d069c4d7fda..b494bf0c8443 100644
---- a/pkgs/by-name/sl/sloth-app/package.nix
-+++ b/pkgs/by-name/sl/sloth-app/package.nix
-@@ -37,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://sveinbjorn.org/sloth";
-     license = lib.licenses.bsd3;
-     mainProgram = "Sloth";
--    maintainers = with lib.maintainers; [ emilytrau ];
-+    maintainers = with lib.maintainers; [
-+      emilytrau
-+      iedame
-+    ];
-     platforms = lib.platforms.darwin;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
+diff --git a/pkgs/by-name/et/etlegacy-unwrapped/package.nix b/pkgs/by-name/et/etlegacy-unwrapped/package.nix
+index bbe6bf7e13fb..86e0ad202eb4 100644
+--- a/pkgs/by-name/et/etlegacy-unwrapped/package.nix
++++ b/pkgs/by-name/et/etlegacy-unwrapped/package.nix
+@@ -1,13 +1,10 @@
+ {
+   lib,
+   stdenv,
+-  writeShellApplication,
++  writeScriptBin,
+   fetchFromGitHub,
+   cjson,
+   cmake,
+-  git,
+-  makeBinaryWrapper,
+-  unzip,
+   curl,
+   freetype,
+   glew,
+@@ -25,15 +22,11 @@
+ }:
+ let
+   version = "2.83.2";
+-  fakeGit = writeShellApplication {
+-    name = "git";
+-
+-    text = ''
+-      if [ "$1" = "describe" ]; then
+-        echo "${version}"
+-      fi
+-    '';
+-  };
++  fakeGit = writeScriptBin "git" ''
++    if [ "$1" = "describe" ]; then
++      echo "${version}"
++    fi
++  '';
+ in
+ stdenv.mkDerivation {
+   pname = "etlegacy-unwrapped";
+@@ -51,9 +44,6 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [
+     cmake
+     fakeGit
+-    git
+-    makeBinaryWrapper
+-    unzip
+   ];
+ 
+   buildInputs = [
+@@ -102,8 +92,6 @@ stdenv.mkDerivation {
+     (lib.cmakeFeature "INSTALL_DEFAULT_BINDIR" "${placeholder "out"}/bin")
+   ];
+ 
+-  hardeningDisable = [ "fortify" ];
+-
+   meta = {
+     description = "ET: Legacy is an open source project based on the code of Wolfenstein: Enemy Territory which was released in 2010 under the terms of the GPLv3 license";
+     homepage = "https://etlegacy.com";
