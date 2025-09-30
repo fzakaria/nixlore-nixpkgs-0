@@ -1,15 +1,26 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] freeipa: 4.12.4 -> 4.12.5
-Date: Tue, 30 Sep 2025 19:26:57 +0000
-Message-ID: <447546.merged.1759260417@nixpkgs.nixlore.dev>
-In-Reply-To: <447546@nixpkgs.nixlore.dev>
-References: <447546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: Add option `wrapper`
+Date: Tue, 30 Sep 2025 19:28:01 +0000
+Message-ID: <447400.rc2392622627@nixpkgs.nixlore.dev>
+In-Reply-To: <447400.patch.ecb103a306a2@nixpkgs.nixlore.dev>
+References: <447400@nixpkgs.nixlore.dev> <447400.patch.ecb103a306a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447546
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447400#discussion_r2392622627
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e997e57d01b9d2e1a47f401af46c02a978f35f17.
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -488,6 +489,15 @@ in
+>                default = "root";
+>              };
+>  
+> +            wrapper = lib.mkOption {
+> +              type = lib.types.nullOr lib.types.str;
+
+nit:
+```suggestion
+              type = with lib.types; nullOr str;
+```
