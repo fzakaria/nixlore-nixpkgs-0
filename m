@@ -1,46 +1,48 @@
 From: "yunfachi" <yunfachi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/48] nixos/modules/services/misc/autorandr: refactor matrixOf
-Date: Tue, 30 Sep 2025 17:03:06 +0000
-Message-ID: <447536.patch.77c71681568a@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/48] nixos/modules/services/networking/networkmanager: refactor networkManagerPluginPackage
+Date: Tue, 30 Sep 2025 17:03:07 +0000
+Message-ID: <447536.patch.a367f02e2da0@nixpkgs.nixlore.dev>
 In-Reply-To: <447536@nixpkgs.nixlore.dev>
 References: <447536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/77c71681568ab7a7b877ad3ec31ef0bc2135bce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447536/commits/a367f02e2da0db533124fbd9b4514f59aaf4afed
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/autorandr.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../services/networking/networkmanager.nix       | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-index 4eb59340fc9c..4591addab517 100644
---- a/nixos/modules/services/misc/autorandr.nix
-+++ b/nixos/modules/services/misc/autorandr.nix
-@@ -11,7 +11,7 @@ let
- 
-   matrixOf =
-     n: m: elemType:
--    lib.mkOptionType rec {
-+    lib.mkOptionType (self: {
-       name = "matrixOf";
-       description = "${toString n}×${toString m} matrix of ${elemType.description}s";
-       check =
-@@ -31,11 +31,11 @@ let
-           ]
-         );
-       getSubModules = elemType.getSubModules;
--      substSubModules = mod: matrixOf n m (elemType.substSubModules mod);
--      functor = (lib.defaultFunctor name) // {
-+      substSubModules = mod: self.__constructor__ n m (elemType.substSubModules mod);
-+      functor = lib.defaultFunctor self // {
-         wrapped = elemType;
-       };
--    };
-+    });
- 
-   profileModule = lib.types.submodule {
-     options = {
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index b6253a129e80..0f4f4fe0e0dc 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -225,17 +225,17 @@ in
+       plugins = mkOption {
+         type =
+           let
+-            networkManagerPluginPackage = types.package // {
+-              description = "NetworkManager plugin package";
+-              check =
+-                p:
+-                lib.assertMsg
+-                  (types.package.check p && p ? networkManagerPlugin && lib.isString p.networkManagerPlugin)
+-                  ''
++            networkManagerPluginPackage = types.package.extend (
++              final: prev: {
++                description = "NetworkManager plugin package";
++                check =
++                  p:
++                  lib.assertMsg (prev.check p && p ? networkManagerPlugin && lib.isString p.networkManagerPlugin) ''
+                     Package ‘${p.name}’, is not a NetworkManager plugin.
+                     Those need to have a ‘networkManagerPlugin’ attribute.
+                   '';
+-            };
++              }
++            );
+           in
+           types.listOf networkManagerPluginPackage;
+         default = [ ];
