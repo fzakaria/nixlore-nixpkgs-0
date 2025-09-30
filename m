@@ -1,53 +1,39 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.sidekick-nvim: 2025-09-27 -> 2025-09-30
-Date: Tue, 30 Sep 2025 20:05:02 +0000
-Message-ID: <447571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.sidekick-nvim: 2025-09-27 -> 2025-09-30
+Date: Tue, 30 Sep 2025 20:05:03 +0000
+Message-ID: <447571.patch.0496b73589e5@nixpkgs.nixlore.dev>
+In-Reply-To: <447571@nixpkgs.nixlore.dev>
+References: <447571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447571/commits/0496b73589e57ea9e8019296e81186e6577cb795
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447571
-base-commit: 68538cb6e15598cc411d17d3085136e07768d80f
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 1c98e93803df..a9f5e45ed759 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -13707,12 +13707,12 @@ final: prev: {
+ 
+   sidekick-nvim = buildVimPlugin {
+     pname = "sidekick.nvim";
+-    version = "2025-09-27";
++    version = "2025-09-30";
+     src = fetchFromGitHub {
+       owner = "folke";
+       repo = "sidekick.nvim";
+-      rev = "242b2bd216191c151d24f665cc8f596cb63288ea";
+-      sha256 = "11qg13y57437pjwdsg0khj0wrwp86m779847isnb3a35kia7b2cc";
++      rev = "7b3d28bbb883e898f6a8b4f2d7a9ab6ad5cef9f8";
++      sha256 = "1m2af27xvagdq6q8kyahcsrbraaw4x2yvrg35xxcpgp0vi0m9h6a";
+     };
+     meta.homepage = "https://github.com/folke/sidekick.nvim/";
+     meta.hydraPlatforms = [ ];
