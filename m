@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 6.16.0 -> 6.17.0
-Date: Tue, 30 Sep 2025 00:36:15 +0000
-Message-ID: <447291.merged.1759192575@nixpkgs.nixlore.dev>
-In-Reply-To: <447291@nixpkgs.nixlore.dev>
-References: <447291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nheko: fix build on darwin, add myself to maintainers
+Date: Tue, 30 Sep 2025 00:37:23 +0000
+Message-ID: <447212.r3282232571@nixpkgs.nixlore.dev>
+In-Reply-To: <447212@nixpkgs.nixlore.dev>
+References: <447212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447212#pullrequestreview-3282232571
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as db73c97019dbb96371f884cd8ecd174d284da082.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
