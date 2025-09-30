@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] aider-chat: fix aider-chat's flake8 lint invocation for python
-Date: Tue, 30 Sep 2025 10:55:02 +0000
-Message-ID: <447377.merged.1759229702@nixpkgs.nixlore.dev>
-In-Reply-To: <447377@nixpkgs.nixlore.dev>
-References: <447377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golds: 0.8.1 -> 0.8.2
+Date: Tue, 30 Sep 2025 10:55:06 +0000
+Message-ID: <447447.c3351361131@nixpkgs.nixlore.dev>
+In-Reply-To: <447447@nixpkgs.nixlore.dev>
+References: <447447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447377
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447447#issuecomment-3351361131
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 0c168a1ad77d74b45849459a3d051e7756b9dc5a.
+Merge completed (#306934)
