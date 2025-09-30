@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pymodbus: 3.11.1 -> 3.11.2
-Date: Mon, 29 Sep 2025 21:41:27 +0000
-Message-ID: <442189.merged.1759182087@nixpkgs.nixlore.dev>
-In-Reply-To: <442189@nixpkgs.nixlore.dev>
-References: <442189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_5: init at preview1
+Date: Tue, 30 Sep 2025 10:15:04 +0000
+Message-ID: <442339.r3283783740@nixpkgs.nixlore.dev>
+In-Reply-To: <442339@nixpkgs.nixlore.dev>
+References: <442339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442189
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442339#pullrequestreview-3283783740
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd267cc94708665dd47dab5d885d6f43d5efcb4d.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
