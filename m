@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.xdoctest: 1.2.0 -> 1.3.0
-Date: Tue, 30 Sep 2025 21:30:32 +0000
-Message-ID: <447586.patch.019e8d2d2474@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] phpPackages.php-codesniffer: 3.13.2 -> 4.0.0
+Date: Tue, 30 Sep 2025 21:30:33 +0000
+Message-ID: <447586.patch.06d8dff9fb16@nixpkgs.nixlore.dev>
 In-Reply-To: <447586@nixpkgs.nixlore.dev>
 References: <447586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/019e8d2d2474096cde7e00949d2ac8af45b6121a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/06d8dff9fb16981dc1123943b6c9d66b42e3cd55
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xdoctest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/php-packages/php-codesniffer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xdoctest/default.nix b/pkgs/development/python-modules/xdoctest/default.nix
-index 4c22f44105a4..101b0376a41c 100644
---- a/pkgs/development/python-modules/xdoctest/default.nix
-+++ b/pkgs/development/python-modules/xdoctest/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/php-packages/php-codesniffer/default.nix b/pkgs/development/php-packages/php-codesniffer/default.nix
+index fb77f15451b1..c05c79048294 100644
+--- a/pkgs/development/php-packages/php-codesniffer/default.nix
++++ b/pkgs/development/php-packages/php-codesniffer/default.nix
+@@ -6,16 +6,16 @@
  
- buildPythonPackage rec {
-   pname = "xdoctest";
--  version = "1.2.0";
-+  version = "1.3.0";
-   pyproject = true;
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "php-codesniffer";
+-  version = "3.13.2";
++  version = "4.0.0";
  
    src = fetchFromGitHub {
-     owner = "Erotemic";
-     repo = "xdoctest";
-     tag = "v${version}";
--    hash = "sha256-1c3wnQ30J2OfnBffzGfPPt9St8VpLGmFGbifzbw+cOc=";
-+    hash = "sha256-kxisUcpfAxhB7wd2QLY5jkoUXXDYrkJx7bNB1wMVB30=";
+     owner = "PHPCSStandards";
+     repo = "PHP_CodeSniffer";
+     tag = finalAttrs.version;
+-    hash = "sha256-W+svoVatRY53KM7ZJQmFxyDf+N738TrCljv1erZUFuU=";
++    hash = "sha256-2fubJMn44pS+++QgK66vm4YTT+0zdgtAJVHKvvWO/QA=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-y1tC9owXaa/l6M4RH/DEIuqTWgcU7zjrWi//zjwMvuo=";
++  vendorHash = "sha256-SswaHYkDhuW2HZX7QiBd7K6wTmt42z2/TpB7HP68b7k=";
+ 
+   meta = {
+     changelog = "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/tag/${finalAttrs.version}";
