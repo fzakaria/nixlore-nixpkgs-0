@@ -1,36 +1,53 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: First-class GitHub team support for review requests
-Date: Tue, 30 Sep 2025 16:09:56 +0000
-Message-ID: <447514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.redis-om: fix pythonImportsCheck
+Date: Tue, 30 Sep 2025 16:11:03 +0000
+Message-ID: <447515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447514
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447515
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Context
+## Things done
 
-Who to request for reviews on PRs can be specified on a per-file basis (using [`ci/OWNERS`](https://github.com/NixOS/nixpkgs/blob/master/ci/OWNERS)) and per-package basis (using `meta.maintainers`/`meta.teams`). Both of these already support specifying both individual users and teams: For `ci/OWNERS` via GitHub teams, and for `meta.teams` (very new, see https://github.com/NixOS/nixpkgs/pull/394797, https://github.com/NixOS/nixpkgs/pull/400458, https://github.com/NixOS/nixpkgs/pull/402991) with [`team-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix). Reviews are requested individually from each team member however.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Problem
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- Team membership needs to be managed in multiple places: Both in the GitHub team and the `team-list.nix`. This leads to membership often being desynchronised between the two.
-- Teams cannot make use of GitHub's [advanced code review settings](https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team), such as round-robin assignment and more:
-
-  https://github.com/user-attachments/assets/1c8e4455-1890-4a0e-9ad0-4cb95d0eca1c
-
-### Proposal
-
-- Change the code review mechanisms to also request reviews directly from GitHub teams instead of just the individual members.
-- Do a one-time sync from `team-list.nix` to GitHub teams, creating missing teams and adding team members when necessary.
-- Deprecate the `members` field of `team-list.nix` and remove all remaining uses of it in Nixpkgs.
-- Change the code review mechanisms to only request reviews directly from GitHub teams instead of also the individual members.
-
-Me and @balsoft will work to implement this. While there's some tricky implementation details, we don't expect this overall idea to be controversial, so we'll go ahead without any formal approval
-
-CC @NixOS/nixpkgs-ci
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/447514
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447515
+base-commit: 0c41fd70aa190e278a84374fbad4a944c6ff453f
