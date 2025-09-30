@@ -1,111 +1,53 @@
-From: "Kiran Shila" <me@kiranshila.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.kicost: init at 1.1.20
-Date: Tue, 30 Sep 2025 17:57:37 +0000
-Message-ID: <447551.patch.dfd5ecb3acdd@nixpkgs.nixlore.dev>
-In-Reply-To: <447551@nixpkgs.nixlore.dev>
-References: <447551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bcachefs: fix warning
+Date: Tue, 30 Sep 2025 17:58:17 +0000
+Message-ID: <447552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447551/commits/dfd5ecb3acdd6c780c24c6e8ff71c9bb77967db3
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447552
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/kicost/default.nix         | 58 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/kicost/default.nix
+## Things done
 
-diff --git a/pkgs/development/python-modules/kicost/default.nix b/pkgs/development/python-modules/kicost/default.nix
-new file mode 100644
-index 000000000000..14da2ad64542
---- /dev/null
-+++ b/pkgs/development/python-modules/kicost/default.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  beautifulsoup4,
-+  lxml,
-+  xlsxwriter,
-+  tqdm,
-+  requests,
-+  validators,
-+  wxpython,
-+  colorama,
-+  pyyaml,
-+  setuptools,
-+  kicost-digikey-api-v4,
-+  kicost-digikey-api-v3,
-+  distutils,
-+  xlsx2csv,
-+  unzip,
-+}:
-+buildPythonPackage rec {
-+  pname = "kicost";
-+  version = "1.1.20";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "hildogjr";
-+    repo = "kicost";
-+    tag = "v${version}";
-+    hash = "sha256-2cJIiF8rZ0mHCO4aCTLTTazLBfGAlcj9u8HvRs5robs=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "kicost" ];
-+
-+  dependencies = [
-+    beautifulsoup4
-+    lxml
-+    xlsxwriter
-+    tqdm
-+    requests
-+    validators
-+    wxpython
-+    colorama
-+    pyyaml
-+    kicost-digikey-api-v4
-+    kicost-digikey-api-v3
-+    distutils
-+  ];
-+
-+  meta = {
-+    description = "Build cost spreadsheets for a KiCAD project";
-+    homepage = "https://hildogjr.github.io/KiCost/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kiranshila ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fd93bce55693..3f9d950dce50 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14897,6 +14897,8 @@ with pkgs;
- 
-   kicadAddons = recurseIntoAttrs (callPackage ../applications/science/electronics/kicad/addons { });
- 
-+  kicost = with python3Packages; toPythonApplication kicost;
-+
-   librepcb = qt6Packages.callPackage ../applications/science/electronics/librepcb { };
- 
-   ngspice = libngspice.override {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 64491a4ea5d6..c40160d9e391 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7759,6 +7759,8 @@ self: super: with self; {
- 
-   kicadcliwrapper = callPackage ../development/python-modules/kicadcliwrapper { };
- 
-+  kicost = callPackage ../development/python-modules/kicost { };
-+
-   kicost-digikey-api-v3 = callPackage ../development/python-modules/kicost-digikey-api-v3 { };
- 
-   kicost-digikey-api-v4 = callPackage ../development/python-modules/kicost-digikey-api-v4 { };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447552
+base-commit: 63ac62c2e244aaf12b2a955c4bcd81164fd5824a
