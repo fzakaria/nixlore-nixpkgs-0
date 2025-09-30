@@ -1,52 +1,38 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/61] livkit-webrtc: use default SDK on Darwin (14.4)
-Date: Tue, 30 Sep 2025 01:45:21 +0000
-Message-ID: <447364.patch.5f5b7dc7d2ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/61] llama-cpp: use default SDK on Darwin (14.4)
+Date: Tue, 30 Sep 2025 01:45:22 +0000
+Message-ID: <447364.patch.51370732ee2d@nixpkgs.nixlore.dev>
 In-Reply-To: <447364@nixpkgs.nixlore.dev>
 References: <447364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/5f5b7dc7d2ec2eb9c4c4e0c9d1f6a1fc0d0ed5bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/51370732ee2db2cb3abea953eb74edf31a2b7a67
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/livekit-libwebrtc/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/ll/llama-cpp/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/livekit-libwebrtc/package.nix b/pkgs/by-name/li/livekit-libwebrtc/package.nix
-index fe5235d5b492..89fbc8ec6f11 100644
---- a/pkgs/by-name/li/livekit-libwebrtc/package.nix
-+++ b/pkgs/by-name/li/livekit-libwebrtc/package.nix
-@@ -9,7 +9,6 @@
-   xcbuild,
-   python3,
-   ninja,
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index 626336395493..548a03c70233 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -30,7 +30,6 @@
+   metalSupport ? stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 && !openclSupport,
+   vulkanSupport ? false,
+   rpcSupport ? false,
 -  apple-sdk_14,
-   darwinMinVersionHook,
-   git,
-   cpio,
-@@ -191,11 +190,7 @@ stdenv.mkDerivation {
-     glib
-     alsa-lib
-     pulseaudio
--  ])
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    apple-sdk_14
--    (darwinMinVersionHook "12.3")
--  ];
-+  ]);
+   curl,
+   llama-cpp,
+   shaderc,
+@@ -121,7 +120,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     ++ optionals rocmSupport rocmBuildInputs
+     ++ optionals blasSupport [ blas ]
+     ++ optionals vulkanSupport vulkanBuildInputs
+-    ++ optionals metalSupport [ apple-sdk_14 ]
+     ++ [ curl ];
  
    preConfigure = ''
-     echo "generate_location_tags = true" >> build/config/gclient_args.gni
-@@ -234,7 +229,7 @@ stdenv.mkDerivation {
-     "is_clang=false"
-   ])
-   ++ (lib.optionals stdenv.hostPlatform.isDarwin [
--    ''mac_deployment_target="12.3"''
-+    ''mac_deployment_target="${stdenv.hostPlatform.darwinMinVersion}"''
-     "rtc_enable_symbol_export=true"
-     "rtc_enable_objc_symbol_export=true"
-     "rtc_include_dav1d_in_internal_decoder_factory=true"
