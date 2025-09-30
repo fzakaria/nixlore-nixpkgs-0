@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memos: 0.25.0 -> 0.25.1
-Date: Tue, 30 Sep 2025 11:13:07 +0000
-Message-ID: <444776.c3351450897@nixpkgs.nixlore.dev>
-In-Reply-To: <444776@nixpkgs.nixlore.dev>
-References: <444776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: add python tools like clang-format-diff to clang-tools
+Date: Tue, 30 Sep 2025 11:42:57 +0000
+Message-ID: <444818.rc2391082145@nixpkgs.nixlore.dev>
+In-Reply-To: <444818.rc2383995835@nixpkgs.nixlore.dev>
+References: <444818@nixpkgs.nixlore.dev> <444818.rc2383995835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444776#issuecomment-3351450897
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444818#discussion_r2391082145
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/default.nix b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
+> @@ -5,24 +5,36 @@
+> [...]
+>    installPhase = ''
+>      runHook preInstall
+>  
+>      mkdir -p $out/bin
+>  
+> +    for script in $pyscripts/share/clang/*; do
+> +      if [[ -x "$script" ]]; then
+> +        cp $script $out/bin/$(basename "$script")
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2567
+Yeah, exactly.  The Clang expression already installs the scripts to a dedicated output, so it looks like it's intended to work there.  If we can fix that, then we could just `ln -s ${clang.python}/bin/* $out/bin`.
