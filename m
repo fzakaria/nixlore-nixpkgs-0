@@ -1,51 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] platformsh: 5.3.0 -> 5.5.0
-Date: Tue, 30 Sep 2025 17:06:02 +0000
-Message-ID: <447540.patch.d5330e38cac0@nixpkgs.nixlore.dev>
-In-Reply-To: <447540@nixpkgs.nixlore.dev>
-References: <447540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.redis-om: fix pythonImportsCheck
+Date: Tue, 30 Sep 2025 17:07:29 +0000
+Message-ID: <447515.rc2392288265@nixpkgs.nixlore.dev>
+In-Reply-To: <447515.patch.fab6bb5d81b8@nixpkgs.nixlore.dev>
+References: <447515@nixpkgs.nixlore.dev> <447515.patch.fab6bb5d81b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447540/commits/d5330e38cac0ef67717c3a58b8bc3cb30b3d98d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447515#discussion_r2392288265
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/platformsh/versions.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/python-modules/redis-om/default.nix b/pkgs/development/python-modules/redis-om/default.nix
+> @@ -68,10 +65,7 @@ buildPythonPackage rec {
+>    # https://github.com/redis/redis-om-python/issues/532
+>    doCheck = false;
+>  
+> -  pythonImportsCheck = [
+> -    "aredis_om"
+> -    "redis_om"
 
-diff --git a/pkgs/by-name/pl/platformsh/versions.json b/pkgs/by-name/pl/platformsh/versions.json
-index 1c568061e52e..f2ef24a2f407 100644
---- a/pkgs/by-name/pl/platformsh/versions.json
-+++ b/pkgs/by-name/pl/platformsh/versions.json
-@@ -1,19 +1,19 @@
- {
--  "version": "5.3.0",
-+  "version": "5.5.0",
-   "darwin-amd64": {
--    "hash": "sha256-9ntTHPC58qq9aasbXHqcfoK5X7dpDWoGhQEQpKmIcGw=",
--    "url": "https://github.com/platformsh/cli/releases/download/5.3.0/platform_5.3.0_darwin_all.tar.gz"
-+    "hash": "sha256-cuLDYW0kr6D2qMhVW+avwbnqq6KI4zRyNBbNSNOpY2o=",
-+    "url": "https://github.com/platformsh/cli/releases/download/5.5.0/platform_5.5.0_darwin_all.tar.gz"
-   },
-   "darwin-arm64": {
--    "hash": "sha256-9ntTHPC58qq9aasbXHqcfoK5X7dpDWoGhQEQpKmIcGw=",
--    "url": "https://github.com/platformsh/cli/releases/download/5.3.0/platform_5.3.0_darwin_all.tar.gz"
-+    "hash": "sha256-cuLDYW0kr6D2qMhVW+avwbnqq6KI4zRyNBbNSNOpY2o=",
-+    "url": "https://github.com/platformsh/cli/releases/download/5.5.0/platform_5.5.0_darwin_all.tar.gz"
-   },
-   "linux-amd64": {
--    "hash": "sha256-puQ+Wpzmfqs9hM+UDAuicRjbNODbGDbMGiXPe4hrKzU=",
--    "url": "https://github.com/platformsh/cli/releases/download/5.3.0/platform_5.3.0_linux_amd64.tar.gz"
-+    "hash": "sha256-7WUjkF8u8AvCFT1MtNjYQI3jlmoABmmEUyg4pctCrGo=",
-+    "url": "https://github.com/platformsh/cli/releases/download/5.5.0/platform_5.5.0_linux_amd64.tar.gz"
-   },
-   "linux-arm64": {
--    "hash": "sha256-V509gDeX0jpMwWLVbNpe3HP17hy1xlY7Kk6ZTOTyCMI=",
--    "url": "https://github.com/platformsh/cli/releases/download/5.3.0/platform_5.3.0_linux_arm64.tar.gz"
-+    "hash": "sha256-WTATvnvCF1GDObO14wHWN290/qz24f3gOKgnjNW0xF8=",
-+    "url": "https://github.com/platformsh/cli/releases/download/5.5.0/platform_5.5.0_linux_arm64.tar.gz"
-   }
- }
+Upstream distributes both of these on PyPI. Maybe there's something wrong with our `preBuild`?
