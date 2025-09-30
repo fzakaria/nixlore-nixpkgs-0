@@ -1,26 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: Add option `wrapper`
-Date: Tue, 30 Sep 2025 19:28:01 +0000
-Message-ID: <447400.rc2392622627@nixpkgs.nixlore.dev>
-In-Reply-To: <447400.patch.ecb103a306a2@nixpkgs.nixlore.dev>
-References: <447400@nixpkgs.nixlore.dev> <447400.patch.ecb103a306a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.kicost: init at 1.1.20
+Date: Tue, 30 Sep 2025 19:28:42 +0000
+Message-ID: <447551.rc2392623932@nixpkgs.nixlore.dev>
+In-Reply-To: <447551.patch.f134aa7f9844@nixpkgs.nixlore.dev>
+References: <447551@nixpkgs.nixlore.dev> <447551.patch.f134aa7f9844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447400#discussion_r2392622627
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447551#discussion_r2392623932
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -488,6 +489,15 @@ in
->                default = "root";
->              };
->  
-> +            wrapper = lib.mkOption {
-> +              type = lib.types.nullOr lib.types.str;
+> diff --git a/pkgs/development/python-modules/kicost-digikey-api-v3/default.nix b/pkgs/development/python-modules/kicost-digikey-api-v3/default.nix
 
-nit:
 ```suggestion
-              type = with lib.types; nullOr str;
+    description = "KiCost plugin for the Digikey PartSearch API V3";
 ```
