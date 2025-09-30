@@ -1,17 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
-Date: Tue, 30 Sep 2025 07:22:58 +0000
-Message-ID: <447375.c3350368817@nixpkgs.nixlore.dev>
-In-Reply-To: <447375@nixpkgs.nixlore.dev>
-References: <447375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 0.269.0 -> 0.270.0
+Date: Tue, 30 Sep 2025 07:23:08 +0000
+Message-ID: <447346.merged.1759216988@nixpkgs.nixlore.dev>
+In-Reply-To: <447346@nixpkgs.nixlore.dev>
+References: <447346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#issuecomment-3350368817
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447346
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Update is required, but there is too much weird stuff going on here. So no, not in its current form.
-
-Thanks for reviewing this. I intend to have your review/comment rather than asking for merge. That's why I put the arguable stdenv.mkDerivation switch in last commit. I also prefer buildPythonPackage but i have worry upstream's setup script less maintained.
+Merged into master as 0f78713f08fc30dc6a8fa7b3559d4358f114e904.
