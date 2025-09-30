@@ -1,31 +1,21 @@
-From: "Jaakkonen" <Jaakkonen@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
-Date: Tue, 30 Sep 2025 06:52:47 +0000
-Message-ID: <447265.c3350239025@nixpkgs.nixlore.dev>
-In-Reply-To: <447265@nixpkgs.nixlore.dev>
-References: <447265@nixpkgs.nixlore.dev>
+Subject: Re: nixos/system/switch: can't switch system using root account after #442756
+Date: Tue, 30 Sep 2025 06:53:48 +0000
+Message-ID: <447360.c3350243203@nixpkgs.nixlore.dev>
+In-Reply-To: <447360@nixpkgs.nixlore.dev>
+References: <447360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#issuecomment-3350239025
-X-GitHub-Login: Jaakkonen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447360#issuecomment-3350243203
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried running this and it shows warnings that the installation method is native but the `.local/bin/claude` binary doues not exist. Just FYI that all users are gonna get this and possibly question it.
+> Do you know of anything "special" in your NixOS configuration that I could try reproducing the error with? Anything that would want to restart the systemd user manager?
 
-```
+Here's some private things in my config. If @beviu need, I can give you my repo access without these private things. Please contact me via my e-mail (You can get it via my commit message).
 
- ▐▛███▜▌   Claude Code v2.0.0
-▝▜█████▛▘  Sonnet 4.5 · Claude Max
-  ▘▘ ▝▝    /home/user/dir
+> It looks like this only happens when sudo-ing in the remote machine with `--ask-sudo-password`
 
- ● installMethod is native, but directory /home/user/.local/bin does not exist
-
- ● installMethod is native, but claude command not found at /home/user/.local/bin/claude
-
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> Try "edit main.py to..."
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ? for shortcuts
-```
+I encounter it when I use root account to switch system. But the problem disappear when I use `sudo` or use `--target-host` with `--sudo`. I think the situation you described is another possible triggering scenario.
