@@ -1,17 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "hackeryarn" <hackeryarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/top-level/release.nix: add jobs for packages rebuilt by enableRocm
-Date: Tue, 30 Sep 2025 11:41:33 +0000
-Message-ID: <446976.c3351597366@nixpkgs.nixlore.dev>
-In-Reply-To: <446976@nixpkgs.nixlore.dev>
-References: <446976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mudita-center: init at 3.2.0
+Date: Tue, 30 Sep 2025 11:49:01 +0000
+Message-ID: <446727.rc2391098263@nixpkgs.nixlore.dev>
+In-Reply-To: <446727.rc2390249694@nixpkgs.nixlore.dev>
+References: <446727@nixpkgs.nixlore.dev> <446727.rc2390249694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446976#issuecomment-3351597366
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446727#discussion_r2391098263
+X-GitHub-Login: hackeryarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do the diffing at all, why not simply evaluate the entire `release.nix` with `rocmSupport = true`? Derivations that are affected by ROCm will be rebuilt, derivations that aren't will map into the exact same (memoized) vanilla jobs. The builders and the cache are shared and global. One day perhaps we'll have a smart enough scheduler, the queue would be global as well?
+> diff --git a/pkgs/by-name/mu/mudita-center/package.nix b/pkgs/by-name/mu/mudita-center/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +        };
+> +      }
+> +      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.system}");
+> +
+> +  meta = {
+> +    description = "Official updater for Mudita devices";
+> +    homepage = "https://mudita.com/products/software-apps/mudita-center/";
+> +    license = lib.licenses.gpl3;
 
-We used to do eval-time diffing for CUDA, but only because we relied on an external Cachix and couldn't do meaningful deduplication at the stores and substitutors layers.
+Updated.
