@@ -1,19 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 6.16 -> 6.17
-Date: Tue, 30 Sep 2025 15:32:07 +0000
-Message-ID: <447500.r3285602194@nixpkgs.nixlore.dev>
-In-Reply-To: <447500@nixpkgs.nixlore.dev>
-References: <447500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] llvmPackages: clean up rebuild avoidance
+Date: Tue, 30 Sep 2025 15:32:58 +0000
+Message-ID: <447071.merged.1759246378@nixpkgs.nixlore.dev>
+In-Reply-To: <447071@nixpkgs.nixlore.dev>
+References: <447071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447500#pullrequestreview-3285602194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447071
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Merged into staging as 10a4dec731649d020bc82cfaed8c95e05e7023f6.
