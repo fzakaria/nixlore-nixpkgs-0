@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.deep-chainmap: update build-system
-Date: Tue, 30 Sep 2025 10:43:20 +0000
-Message-ID: <447392.merged.1759229000@nixpkgs.nixlore.dev>
-In-Reply-To: <447392@nixpkgs.nixlore.dev>
-References: <447392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] workflows/check: don't check github api for owners file
+Date: Tue, 30 Sep 2025 10:43:54 +0000
+Message-ID: <447445.merged.1759229034@nixpkgs.nixlore.dev>
+In-Reply-To: <447445@nixpkgs.nixlore.dev>
+References: <447445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447392
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447445
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e96d5b7863b9825bc04abe519d6dbd44a858972.
+Merged into release-25.05 as 562e912546cf88ec0fe56c91446edbc862e2acbd.
