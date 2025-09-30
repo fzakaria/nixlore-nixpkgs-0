@@ -1,27 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
-Date: Tue, 30 Sep 2025 07:55:29 +0000
-Message-ID: <447375.rc2390217551@nixpkgs.nixlore.dev>
-In-Reply-To: <447375.patch.b4999b227442@nixpkgs.nixlore.dev>
-References: <447375@nixpkgs.nixlore.dev> <447375.patch.b4999b227442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] swiftPackages.*: 5.8 -> 5.10.1
+Date: Tue, 30 Sep 2025 07:55:47 +0000
+Message-ID: <447292.c3350491081@nixpkgs.nixlore.dev>
+In-Reply-To: <447292@nixpkgs.nixlore.dev>
+References: <447292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#discussion_r2390217551
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447292#issuecomment-3350491081
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
-> @@ -21,54 +24,35 @@ buildPythonPackage rec {
-> [...]
-> -  '';
-> 
->    pythonImportsCheck = [ "pivy" ];
-> 
-> -  meta = with lib; {
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +  };
+> I can finally swift..
 
-Sorry, i should have been more precise: `buildPythonPackage` already adds an (implicit) update script, so this one is not actually needed.
+Afaik this is just a temporary solution until the swift rework done by @reckenrode is done (probably in 26.05). It's basically only done so that the 13.3 SDK can be dropped
