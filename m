@@ -1,19 +1,24 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: First-class GitHub team support for review requests
-Date: Tue, 30 Sep 2025 17:30:42 +0000
-Message-ID: <447514.c3353173267@nixpkgs.nixlore.dev>
-In-Reply-To: <447514@nixpkgs.nixlore.dev>
-References: <447514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.redis-om: fix pythonImportsCheck
+Date: Tue, 30 Sep 2025 17:38:01 +0000
+Message-ID: <447515.rc2392366029@nixpkgs.nixlore.dev>
+In-Reply-To: <447515.rc2392288265@nixpkgs.nixlore.dev>
+References: <447515@nixpkgs.nixlore.dev> <447515.rc2392288265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3353173267
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447515#discussion_r2392366029
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would this part
+> diff --git a/pkgs/development/python-modules/redis-om/default.nix b/pkgs/development/python-modules/redis-om/default.nix
+> @@ -68,10 +65,7 @@ buildPythonPackage rec {
+>    # https://github.com/redis/redis-om-python/issues/532
+>    doCheck = false;
+>  
+> -  pythonImportsCheck = [
+> -    "aredis_om"
+> -    "redis_om"
 
-- Change the code review mechanisms to only request reviews directly from GitHub teams instead of also the individual members.
-
-be uncontentious, with the assumption that either team list -> github syncing is set up or github is made source of truth first?
+https://github.com/redis/redis-om-python/pull/718 fixes it
