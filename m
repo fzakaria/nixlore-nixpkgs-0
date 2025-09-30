@@ -1,75 +1,17 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-spice: 0.16.1 -> 0.18.0
-Date: Tue, 30 Sep 2025 07:54:47 +0000
-Message-ID: <447415.patch.67941eb7ec7c@nixpkgs.nixlore.dev>
-In-Reply-To: <447415@nixpkgs.nixlore.dev>
-References: <447415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
+Date: Tue, 30 Sep 2025 07:55:28 +0000
+Message-ID: <447265.c3350490074@nixpkgs.nixlore.dev>
+In-Reply-To: <447265@nixpkgs.nixlore.dev>
+References: <447265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447415/commits/67941eb7ec7c68146054ea51e6b006e4590884d7
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#issuecomment-3350490074
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-spice/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Sorry, I'll try it. I ran the update script to bump to version 2.0.1, but added the line for the vscode extension after that.
 
-diff --git a/pkgs/by-name/gi/git-spice/package.nix b/pkgs/by-name/gi/git-spice/package.nix
-index 6d82f58517b8..e5884ee9b448 100644
---- a/pkgs/by-name/gi/git-spice/package.nix
-+++ b/pkgs/by-name/gi/git-spice/package.nix
-@@ -1,25 +1,25 @@
- {
-   lib,
-   stdenv,
--  buildGo124Module,
-+  buildGoModule,
-   fetchFromGitHub,
-   git,
-   nix-update-script,
-   installShellFiles,
- }:
- 
--buildGo124Module rec {
-+buildGoModule (finalAttrs: {
-   pname = "git-spice";
--  version = "0.16.1";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "abhinav";
-     repo = "git-spice";
--    tag = "v${version}";
--    hash = "sha256-SILcEXyUo73c8gPDDESCkm/eQIh8elM850qwJqTyO6E=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-9Gt4dS1Wu3w/iS0vtYO3XHyknKQEveob9slwNA/HAks=";
-   };
- 
--  vendorHash = "sha256-T6zSwQdDWYQqe8trIlhpU8dUQXtz8OGmnW5L5AVjGn8=";
-+  vendorHash = "sha256-VCUNaWi14Pc39ncWzZZsdsZSd+IxYFhbm1cfTZ40dMw=";
- 
-   subPackages = [ "." ];
- 
-@@ -32,7 +32,7 @@ buildGo124Module rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X=main._version=${version}"
-+    "-X=main._version=${finalAttrs.version}"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
-@@ -55,9 +55,9 @@ buildGo124Module rec {
-   meta = {
-     description = "Manage stacked Git branches";
-     homepage = "https://abhinav.github.io/git-spice/";
--    changelog = "https://github.com/abhinav/git-spice/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/abhinav/git-spice/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.gpl3Only;
-     maintainers = [ lib.maintainers.vinnymeller ];
-     mainProgram = "gs";
-   };
--}
-+})
+@xiaoxiangmoe I ran `nix-shell maintainers/scripts/update.nix --argstr package claude-code` and it didn't show an error for me and successfully updated the vscode extension.
