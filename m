@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] App-Fatpacker-simple and dependnecies
-Date: Tue, 30 Sep 2025 18:22:54 +0000
-Message-ID: <447359.c3353319807@nixpkgs.nixlore.dev>
-In-Reply-To: <447359@nixpkgs.nixlore.dev>
-References: <447359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] casadi: 3.7.1 -> 3.7.2, drop abandoned clang_compiler interface, hpipm: unbreak casadi
+Date: Tue, 30 Sep 2025 18:22:56 +0000
+Message-ID: <447543.c3353319914@nixpkgs.nixlore.dev>
+In-Reply-To: <447543@nixpkgs.nixlore.dev>
+References: <447543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447359#issuecomment-3353319807
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447543#issuecomment-3353319914
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commits need to be changed to follow the nixpkgs contribution standards, see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+Done. Still build fine on x86_64-linux & aarch64-darwin.
