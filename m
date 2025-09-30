@@ -1,30 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/top-level/release.nix: add jobs for packages rebuilt by enableRocm
-Date: Tue, 30 Sep 2025 22:24:13 +0000
-Message-ID: <446976.c3353986656@nixpkgs.nixlore.dev>
-In-Reply-To: <446976@nixpkgs.nixlore.dev>
-References: <446976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epson-tm-t88vi: init at 3.0.0.0
+Date: Tue, 30 Sep 2025 22:59:11 +0000
+Message-ID: <446904.rc2393013937@nixpkgs.nixlore.dev>
+In-Reply-To: <446904.patch.ac07cc261b80@nixpkgs.nixlore.dev>
+References: <446904@nixpkgs.nixlore.dev> <446904.patch.ac07cc261b80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446976#issuecomment-3353986656
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446904#discussion_r2393013937
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  status-quo of adding llama-cpp-rocm and similar aliases @LunNova 
-> I would really prefer if we'd drop all the -rocm aliases @mweinelt 
+> diff --git a/pkgs/by-name/ep/epson-tm-t88vi/package.nix b/pkgs/by-name/ep/epson-tm-t88vi/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "EPSON TM Series T88VI Series Printer Driver for Linux";
+> +    downloadPage = "https://epson.com/Support/Point-of-Sale/OmniLink-Printers/Epson-TM-T88VI-Series/s/SPT_C31CE94061?review-filter=Linux";
+> +    homepage = "https://www.epson.com/";
+> +    license = lib.licenses.gpl2;
 
-I think this is relatively independent of the present PR, but IMO we absolutely must drop them: they are incorrect by-design as described by @LunNova, and we're maintaining extra complexity to keep them incorrect.
-
-> an antipattern if applied to a pkgs an entire home-manager or system
-
-Couldn't agree more!
-
-> Ending up with a different firefox because you enabled system-wide CUDA
-
-Firefox depending on onnxruntime is genuinely the one time when we want dynamic linking to be dynamic, i.e. to bind _late_. Paying the rebuild costs is the easiest for now, but that was as true four years ago, and when are we going to face the underlying problem?
-
-> Evaluation and memoization of a huge amount of packages is quite a cost for Hydra
-
-Can we be generous to ourselves and file this as a "temporary problem"?
+use gpl2Only or gpl2Plus
