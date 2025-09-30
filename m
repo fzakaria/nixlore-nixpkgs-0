@@ -1,39 +1,51 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.sidekick-nvim: 2025-09-27 -> 2025-09-30
-Date: Tue, 30 Sep 2025 20:05:03 +0000
-Message-ID: <447571.patch.0496b73589e5@nixpkgs.nixlore.dev>
-In-Reply-To: <447571@nixpkgs.nixlore.dev>
-References: <447571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-language-tools: 0.5.1 -> 0.6.0
+Date: Tue, 30 Sep 2025 20:09:46 +0000
+Message-ID: <447558.c3353636879@nixpkgs.nixlore.dev>
+In-Reply-To: <447558@nixpkgs.nixlore.dev>
+References: <447558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447571/commits/0496b73589e57ea9e8019296e81186e6577cb795
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447558#issuecomment-3353636879
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 1c98e93803df..a9f5e45ed759 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -13707,12 +13707,12 @@ final: prev: {
- 
-   sidekick-nvim = buildVimPlugin {
-     pname = "sidekick.nvim";
--    version = "2025-09-27";
-+    version = "2025-09-30";
-     src = fetchFromGitHub {
-       owner = "folke";
-       repo = "sidekick.nvim";
--      rev = "242b2bd216191c151d24f665cc8f596cb63288ea";
--      sha256 = "11qg13y57437pjwdsg0khj0wrwp86m779847isnb3a35kia7b2cc";
-+      rev = "7b3d28bbb883e898f6a8b4f2d7a9ab6ad5cef9f8";
-+      sha256 = "1m2af27xvagdq6q8kyahcsrbraaw4x2yvrg35xxcpgp0vi0m9h6a";
-     };
-     meta.homepage = "https://github.com/folke/sidekick.nvim/";
-     meta.hydraPlatforms = [ ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447558`
+Commit: [`8db160d68249b2c0f26b6b8220ecd4548de74aa4`](https://github.com/NixOS/nixpkgs/commit/8db160d68249b2c0f26b6b8220ecd4548de74aa4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8db160d68249b2c0f26b6b8220ecd4548de74aa4..pull/447558/head))
+Merge: [`0fa90e8c1996373eb12b60a1218cb41490ca3320`](https://github.com/NixOS/nixpkgs/commit/0fa90e8c1996373eb12b60a1218cb41490ca3320)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18141805222
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasm-language-tools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasm-language-tools
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- wasm-language-tools
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- wasm-language-tools
