@@ -1,87 +1,45 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] w3m: fix cygwin build
+Subject: [PATCH 1/1] cdncheck: 1.2.2 -> 1.2.3
 Date: Tue, 30 Sep 2025 16:24:25 +0000
-Message-ID: <447520.patch.fd08fab69740@nixpkgs.nixlore.dev>
-In-Reply-To: <447520@nixpkgs.nixlore.dev>
-References: <447520@nixpkgs.nixlore.dev>
+Message-ID: <447522.patch.09b4cd04d716@nixpkgs.nixlore.dev>
+In-Reply-To: <447522@nixpkgs.nixlore.dev>
+References: <447522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520/commits/fd08fab697400b9a7cbdea751f952871222ad9ab
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447522/commits/09b4cd04d716199c9781a44c654c6ecf88bad79e
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/w3/w3m/fix-cygwin-build.patch | 34 ++++++++++++++++++++++
- pkgs/by-name/w3/w3m/package.nix            |  9 +++++-
- 2 files changed, 42 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/w3/w3m/fix-cygwin-build.patch
+Diff: https://github.com/projectdiscovery/cdncheck/compare/v1.2.2...v1.2.3
 
-diff --git a/pkgs/by-name/w3/w3m/fix-cygwin-build.patch b/pkgs/by-name/w3/w3m/fix-cygwin-build.patch
-new file mode 100644
-index 000000000000..39aa7d6d0fdd
---- /dev/null
-+++ b/pkgs/by-name/w3/w3m/fix-cygwin-build.patch
-@@ -0,0 +1,34 @@
-+diff --git a/config.h.in b/config.h.in
-+index 623b5f9..26376fe 100644
-+--- a/config.h.in
-++++ b/config.h.in
-+@@ -198,7 +198,6 @@
-+ 
-+ #if defined( __CYGWIN__ )
-+ #define SUPPORT_NETBIOS_SHARE 1
-+-#define SUPPORT_WIN9X_CONSOLE_MBCS 1
-+ #endif
-+ 
-+ #if defined(__CYGWIN__) && defined(__x86_64__)
-+diff --git a/terms.c b/terms.c
-+index c77b87a..56b9306 100644
-+--- a/terms.c
-++++ b/terms.c
-+@@ -2112,17 +2112,6 @@ term_title(const char *s)
-+  * TERM=cygwin special handle announced deprecation and
-+  * no one complains
-+  */
-+-#ifdef __CYGWIN__
-+-	if (isLocalConsole && title_str == CYGWIN_TITLE) {
-+-	    Str buff;
-+-	    buff = Sprintf(title_str, s);
-+-	    if (buff->length > 1024) {
-+-		Strtruncate(buff, 1024);
-+-	    }
-+-	    SetConsoleTitle(buff->ptr);
-+-	}
-+-	else if (isLocalConsole || !isWinConsole)
-+-#endif
-+         fprintf(ttyf, title_str, s);
-+     }
-+ }
-diff --git a/pkgs/by-name/w3/w3m/package.nix b/pkgs/by-name/w3/w3m/package.nix
-index 73e82859bf63..fdc99ce10fc6 100644
---- a/pkgs/by-name/w3/w3m/package.nix
-+++ b/pkgs/by-name/w3/w3m/package.nix
-@@ -66,7 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./RAND_egd.libressl.patch
-     ./https.patch
--  ];
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isCygwin ./fix-cygwin-build.patch;
+Changelog: https://github.com/projectdiscovery/cdncheck/releases/tag/v1.2.3
+---
+ pkgs/by-name/cd/cdncheck/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
+index 588efb2944af..92edc587336d 100644
+--- a/pkgs/by-name/cd/cdncheck/package.nix
++++ b/pkgs/by-name/cd/cdncheck/package.nix
+@@ -6,16 +6,16 @@
  
-   postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-     ln -s ${mktable}/bin/mktable mktable
-@@ -117,6 +118,12 @@ stdenv.mkDerivation (finalAttrs: {
+ buildGoModule rec {
+   pname = "cdncheck";
+-  version = "1.2.2";
++  version = "1.2.3";
  
-   enableParallelBuilding = false;
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = "cdncheck";
+     tag = "v${version}";
+-    hash = "sha256-Nu0u/lTl6qpzvHq8gEOxBqzL6kyFt+ZaQitLEbgpAfk=";
++    hash = "sha256-E6LMl0cArzVZ33xaG/2nvSgLy+Owr9br2fU3oFNyvGY=";
+   };
  
-+  allowedImpureDLLs = [
-+    "USER32.dll"
-+    "GDI32.dll"
-+    "gdiplus.dll"
-+  ];
-+
-   passthru.tests.version = testers.testVersion {
-     inherit (finalAttrs) version;
-     package = w3m;
+-  vendorHash = "sha256-21giZLgfNgDouU+T/8N28BEbJP2u44A3glZOwDBaiHY=";
++  vendorHash = "sha256-IJk6HTiF2B1paVZ4qa63DwivtpOf5V0OKQEKAs3BpYY=";
+ 
+   subPackages = [ "cmd/cdncheck/" ];
+ 
