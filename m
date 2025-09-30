@@ -1,13 +1,13 @@
-From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
-Date: Tue, 30 Sep 2025 23:14:44 +0000
-Message-ID: <431371.rc2393032608@nixpkgs.nixlore.dev>
-In-Reply-To: <431371.rc2391154781@nixpkgs.nixlore.dev>
-References: <431371@nixpkgs.nixlore.dev> <431371.rc2391154781@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 23:19:39 +0000
+Message-ID: <431371.rc2393042126@nixpkgs.nixlore.dev>
+In-Reply-To: <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev> <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2393032608
-X-GitHub-Login: Nyxvectar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2393042126
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/di/dingtalk/package.nix b/pkgs/by-name/di/dingtalk/package.nix
 > @@ -0,0 +1,192 @@
 > [...]
-> +    runHook postInstall
-> +  '';
+> +    rm -f release/{libgtk*,libgtk-x11-2.0.so.*,libharfbuzz*,libicu*,libidn2*,libjpeg*,libm.so.*,libnghttp2*}
+> +    rm -f release/{libpango-1.0.*,libpangocairo-1.0.*,libpangoft2-1.0.*,libpcre2*,libpng*,libpsl*,libQt5*,libssh2*}
+> +    rm -f release/{libssl.*,libstdc++.so.6,libstdc++*,libunistring*,libvk*,libvulkan*,libxcb*,libz*}
+> +    rm -rf release/{engines-1_1,imageformats,platform*,swiftshader,xcbglintegrations}
+> +    rm -rf release/Resources/{i18n/tool/*.exe,qss/mac}
 > +
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      name = "dingtalk";
-> +      desktopName = "Dingtalk";
-> +      genericName = "dingtalk";
+> +    # Install files
+> +    install -Dm644 version $out/version
 
-corrected to `genericName = "Enterprise Communication Tool";`
+why need?
