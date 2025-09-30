@@ -1,19 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Kyesarri" <Kyesarri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl.pkgs.Test2Harness: disable tests on riscv
-Date: Tue, 30 Sep 2025 15:20:33 +0000
-Message-ID: <447249.r3285547223@nixpkgs.nixlore.dev>
-In-Reply-To: <447249@nixpkgs.nixlore.dev>
-References: <447249@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs.steam.enable: Not launching at all
+Date: Tue, 30 Sep 2025 15:21:33 +0000
+Message-ID: <447318.c3352718723@nixpkgs.nixlore.dev>
+In-Reply-To: <447318@nixpkgs.nixlore.dev>
+References: <447318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447249#pullrequestreview-3285547223
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447318#issuecomment-3352718723
+X-GitHub-Login: Kyesarri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Try your misc.nix - disable anything to do with virtualization.
 
-Seems sensible to me.
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Lines 8, 9, 14 & 15.
