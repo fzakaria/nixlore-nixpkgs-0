@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-menus: 3.36.0 -> 3.38.1
-Date: Tue, 30 Sep 2025 12:32:50 +0000
-Message-ID: <447467.patch.c7fa2db028c5@nixpkgs.nixlore.dev>
-In-Reply-To: <447467@nixpkgs.nixlore.dev>
-References: <447467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.8.20 -> 0.8.22
+Date: Tue, 30 Sep 2025 12:32:51 +0000
+Message-ID: <447433.c3351852370@nixpkgs.nixlore.dev>
+In-Reply-To: <447433@nixpkgs.nixlore.dev>
+References: <447433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447467/commits/c7fa2db028c5ac7200b92671f97f355977bbd287
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447433#issuecomment-3351852370
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-menus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gn/gnome-menus/package.nix b/pkgs/by-name/gn/gnome-menus/package.nix
-index 247f7a529214..3efd6f8a698b 100644
---- a/pkgs/by-name/gn/gnome-menus/package.nix
-+++ b/pkgs/by-name/gn/gnome-menus/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-menus";
--  version = "3.36.0";
-+  version = "3.38.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "07xvaf8s0fiv0035nk8zpzymn5www76w2a1vflrgqmp9plw8yd6r";
-+    sha256 = "EZipHNvc+yMt+U5x71QnYX0mAp4ye+P4YMOwkhxEgRg=";
-   };
- 
-   makeFlags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447433 --package uv --package uv.tests`
+Commit: `b16d25f75b96c0076d6d8de5540d11e11056d388`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
