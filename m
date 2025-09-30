@@ -1,17 +1,15 @@
-From: "iljod" <iljod@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: fix broken gemdir that caused build failure
-Date: Tue, 30 Sep 2025 15:27:12 +0000
-Message-ID: <447420.c3352745070@nixpkgs.nixlore.dev>
-In-Reply-To: <447420@nixpkgs.nixlore.dev>
-References: <447420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windows: makeScope -> makeScopeWithSplicing
+Date: Tue, 30 Sep 2025 15:30:16 +0000
+Message-ID: <447492.c3352757717@nixpkgs.nixlore.dev>
+In-Reply-To: <447492@nixpkgs.nixlore.dev>
+References: <447492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447420#issuecomment-3352745070
-X-GitHub-Login: iljod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447492#issuecomment-3352757717
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what do I need to to still @acid-bong 
-I'm relatively new and willing to learn :)
-Sorry to bother amigo
+@ofborg test wine
