@@ -1,76 +1,60 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lfortran: init at 0.68.0
-Date: Tue, 30 Sep 2025 10:03:39 +0000
-Message-ID: <447407.c3351087220@nixpkgs.nixlore.dev>
-In-Reply-To: <447407@nixpkgs.nixlore.dev>
-References: <447407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome: 140.0.7339.185 -> 140.0.7339.207
+Date: Tue, 30 Sep 2025 10:04:59 +0000
+Message-ID: <447435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447407#issuecomment-3351087220
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447435
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://chromereleases.googleblog.com/2025/09/stable-channel-update-for-desktop_23.html
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This update includes 3 security fixes.
 
-Command: `nixpkgs-review pr 447407`
-Commit: [`50e89bd362c422447543845c42ca770832c91917`](https://github.com/NixOS/nixpkgs/commit/50e89bd362c422447543845c42ca770832c91917) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50e89bd362c422447543845c42ca770832c91917..pull/447407/head))
-Merge: [`9aee134906f9bd8d93ae3a41aa87eb08261b0f45`](https://github.com/NixOS/nixpkgs/commit/9aee134906f9bd8d93ae3a41aa87eb08261b0f45)
+CVEs:
+CVE-2025-10890 CVE-2025-10891 CVE-2025-10892
 
-Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/18122462144
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 1 package built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- lfortran
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- lfortran
-
----
-
-Error logs: `aarch64-linux`
-
-lfortran
-<pre>/build/source/src/lfortran/tests/ir.ll:5:20: error: &#x27;%b&#x27; defined with type &#x27;i64&#x27; but expected &#x27;i32&#x27;
-  %s = add i32 %a, %b
-                   ^
-libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
-===============================================================================
-[doctest] test cases:  95 |  94 passed | 1 failed | 0 skipped
-[doctest] assertions: 674 | 673 passed | 1 failed |
-[doctest] Status: FAILURE!
-
-75% tests passed, 1 tests failed out of 4
-
-Total Test time (real) =   0.20 sec
-
-The following tests FAILED:
-	  3 - test_lfortran (Failed)
-Errors while running CTest
-FAILED: [code=8] CMakeFiles/test.util
-cd /build/source/build &amp;&amp; /nix/store/9v4ip3df0nx55vwqm1gvfiff0j0as7ik-cmake-3.31.7/bin/ctest --force-new-ctest-process
-ninja: build stopped: subcommand failed.</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- lfortran
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- lfortran
+GitHub: https://github.com/NixOS/nixpkgs/pull/447435
+base-commit: 17aa85c27e8a700de4f3645e0afce383ceabcdf2
