@@ -1,61 +1,17 @@
-From: "Defelo" <mail@defelo.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-node: 1.4.0 -> 1.5.0
-Date: Tue, 30 Sep 2025 11:27:24 +0000
-Message-ID: <447452.patch.8b399523a79f@nixpkgs.nixlore.dev>
-In-Reply-To: <447452@nixpkgs.nixlore.dev>
-References: <447452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boringssl: don't install test-only artifacts
+Date: Tue, 30 Sep 2025 11:28:33 +0000
+Message-ID: <447300.r3284173933@nixpkgs.nixlore.dev>
+In-Reply-To: <447300@nixpkgs.nixlore.dev>
+References: <447300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447452/commits/8b399523a79f8710fa070a451ec3aaf90af00422
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447300#pullrequestreview-3284173933
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/radicle.nix                  | 2 +-
- pkgs/by-name/ra/radicle-node/package.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
-index 397a3b5a7b8f..0c7c93359dae 100644
---- a/nixos/tests/radicle.nix
-+++ b/nixos/tests/radicle.nix
-@@ -203,7 +203,7 @@ in
-       with subtest("alice can receive the patch"):
-         alice.wait_until_succeeds("test 1 = \"$(rad stats | jq .local.patches)\"")
-         alice.succeed(
--          f"cd /tmp/repo && rad patch show {bob_repo_patch1_pid} | grep 'opened by bob'",
-+          f"cd /tmp/repo && rad patch show {bob_repo_patch1_pid} | grep -E '{bob_repo_patch1_pid[:7]} @ .+ by bob'",
-           f"cd /tmp/repo && rad patch checkout {bob_repo_patch1_pid}"
-         )
-         assert alice.succeed("cat /tmp/repo/testfile") == "hello alice\n"
-diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-index 83afa3b0755f..ee91336d5ada 100644
---- a/pkgs/by-name/ra/radicle-node/package.nix
-+++ b/pkgs/by-name/ra/radicle-node/package.nix
-@@ -21,13 +21,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-node";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromRadicle {
-     seed = "seed.radicle.xyz";
-     repo = "z3gqcJUoA1n9HaHKufZs5FCSGazv5";
-     tag = "releases/${finalAttrs.version}";
--    hash = "sha256-e5Zelu3g8m9u5NtyABkIV4wOed9cq58xSaxginoDb2Q=";
-+    hash = "sha256-/dWeG2jKCnfg7fwPP+BbRmEvM7rCppGYh2aeftcg3SY=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse HEAD > $out/.git_head
-@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-   };
- 
--  cargoHash = "sha256-64SDz0wHKcp/tPGDDOlCRFr3Z1q6cWOafhP0howSFhA=";
-+  cargoHash = "sha256-4URBtN5lyzFPaLJUf/HPAL2ugRUa6sZhpDeiFR0W7cc=";
- 
-   env.RADICLE_VERSION = finalAttrs.version;
- 
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
