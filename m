@@ -1,113 +1,76 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/61] darwin.libresolv: update build for the 14.4 SDK
-Date: Tue, 30 Sep 2025 01:45:05 +0000
-Message-ID: <447364.patch.006f7e423442@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/61] darwin.libutil: use default SDK on Darwin (14.4)
+Date: Tue, 30 Sep 2025 01:45:06 +0000
+Message-ID: <447364.patch.4d961ec1504f@nixpkgs.nixlore.dev>
 In-Reply-To: <447364@nixpkgs.nixlore.dev>
 References: <447364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/006f7e4234429230409904dcc60afa87c3dc589f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447364/commits/4d961ec1504fb112c76b8fe7f684d739fe5ffe03
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libresolv/meson.build.in                  |  8 +++++
- .../libresolv/package.nix                     | 34 ++++++++++++++-----
- 2 files changed, 33 insertions(+), 9 deletions(-)
+ .../apple-source-releases/libutil/package.nix |  7 -----
+ .../0001-Conditionally-pre-condition.patch    | 26 -------------------
+ 2 files changed, 33 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libutil/patches/0001-Conditionally-pre-condition.patch
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/libresolv/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/libresolv/meson.build.in
-index 6a7c523a164c..2d96b556bbc8 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/libresolv/meson.build.in
-+++ b/pkgs/os-specific/darwin/apple-source-releases/libresolv/meson.build.in
-@@ -3,6 +3,12 @@
- 
- # Project settings
- project('libresolv', 'c', version : '@version@')
-+add_project_arguments(
-+    '-DCOMMON_DIGEST_FOR_RFC_1321', # To enable legacy `MD5` APIs in CommonCrypto.
-+    # This is not defined automatically by Clang. Not having them defined causes compilation failures.
-+    '-DTARGET_OS_BRIDGE=0',
-+    language : 'c',
-+)
- 
- 
- # Dependencies
-@@ -46,10 +52,12 @@ libresolv = library(
-     soversion : '9'
- )
- install_headers(
-+    'arpa/nameser_compat.h',
-     'dns.h',
-     'dns_util.h',
-     'nameser.h',
-     'resolv.h',
-+    preserve_path : true,
- )
- install_man(
-     'resolver.3',
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/libresolv/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libresolv/package.nix
-index 158317c22c80..9e63efb55228 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/libresolv/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/libresolv/package.nix
-@@ -2,14 +2,31 @@
-   lib,
-   apple-sdk,
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libutil/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libutil/package.nix
+index 95f35054e026..a0afe4511d53 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/libutil/package.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/libutil/package.nix
+@@ -1,5 +1,4 @@
+ {
+-  apple-sdk_14,
+   copyfile,
    mkAppleDerivation,
-+  stdenvNoCC,
  }:
+@@ -15,13 +14,7 @@ mkAppleDerivation {
  
- let
-   configd = apple-sdk.sourceRelease "configd";
-+  dyld = apple-sdk.sourceRelease "dyld";
-   Libinfo = apple-sdk.sourceRelease "Libinfo";
-+  Libnotify = apple-sdk.sourceRelease "Libnotify";
-+  xnu = apple-sdk.sourceRelease "xnu";
+   xcodeHash = "sha256-LwR9fmvcdJ/QYlOx+7ffhV4mKvjkwN3rX3+yHSCovKQ=";
  
-   # `arpa/nameser_compat.h` is included in the Libc source release instead of libresolv.
-   Libc = apple-sdk.sourceRelease "Libc";
-+
-+  privateHeaders = stdenvNoCC.mkDerivation {
-+    name = "libresolv-deps-private-headers";
-+
-+    buildCommand = ''
-+      install -D -t "$out/include/mach-o" \
-+        '${dyld}/include/mach-o/dyld_priv.h'
-+
-+      substituteInPlace "$out/include/mach-o/dyld_priv.h" \
-+        --replace-fail ', bridgeos(3.0)' "" \
-+        --replace-fail '//@VERSION_DEFS@' 'const dyld_build_version_t dyld_2024_SU_E_os_versions = { 1 /* macOS */, 150400 };'
-+    '';
-+  };
- in
- mkAppleDerivation {
-   releaseName = "libresolv";
-@@ -20,19 +37,18 @@ mkAppleDerivation {
-     "man"
+-  patches = [
+-    # The only change from macOS 13 to 14 was setting this flag. Check at runtime and only set if supported.
+-    ./patches/0001-Conditionally-pre-condition.patch
+-  ];
+-
+   buildInputs = [
+-    (apple-sdk_14.override { enableBootstrap = true; })
+     copyfile
    ];
  
--  xcodeHash = "sha256-yHNa6cpI3T4R/iakeHmL6S/c9p+VpYR4fudv2UXUpnY=";
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libutil/patches/0001-Conditionally-pre-condition.patch b/pkgs/os-specific/darwin/apple-source-releases/libutil/patches/0001-Conditionally-pre-condition.patch
+deleted file mode 100644
+index 27f5faee7cda..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/libutil/patches/0001-Conditionally-pre-condition.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-From ca796729722da704e8a9c64c7a201cbe0a9cb9be Mon Sep 17 00:00:00 2001
+-From: Randy Eckenrode <randy@largeandhighquality.com>
+-Date: Mon, 5 Aug 2024 22:21:47 -0400
+-Subject: [PATCH] Conditionally pre-condition
 -
--  postUnpack = ''
--    mkdir -p "$sourceRoot/arpa"
--    ln -s "$NIX_BUILD_TOP/$sourceRoot/nameser.h" "$sourceRoot/arpa/nameser.h"
-+  postPatch = ''
-+    mkdir arpa
-+    cp ${Libc}/include/arpa/nameser_compat.h arpa/nameser_compat.h
-+    cp nameser.h arpa
-   '';
- 
--  env.NIX_CFLAGS_COMPILE = "-I${configd}/dnsinfo -I${Libinfo}/lookup.subproj";
-+  xcodeHash = "sha256-yHNa6cpI3T4R/iakeHmL6S/c9p+VpYR4fudv2UXUpnY=";
-+
-+  env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include -I${configd}/dnsinfo -I${Libinfo}/lookup.subproj -I${Libnotify}";
- 
-   postInstall = ''
--    mkdir -p "$out/include/arpa"
--    ln -s ../nameser.h "$out/include/arpa"
--    cp ${Libc}/include/arpa/nameser_compat.h "$out/include/arpa"
-+    ln -s ../nameser.h "''${!outputDev}/include/arpa"
-   '';
- 
-   meta = {
+----
+- wipefs.cpp | 4 +++-
+- 1 file changed, 3 insertions(+), 1 deletion(-)
+-
+-diff --git a/wipefs.cpp b/wipefs.cpp
+-index d8e6339..6cb7963 100644
+---- a/wipefs.cpp
+-+++ b/wipefs.cpp
+-@@ -391,7 +391,9 @@ wipefs_wipe(wipefs_ctx handle)
+-     // Since we always issue a a single extent, set the kIOStorageUnmapOptionWhole
+-     // option flag for drive pre-conditioning.
+-     //
+--    unmap.options = kIOStorageUnmapOptionWhole;
+-+    if (__builtin_available(macOS 14.0, *)) {
+-+        unmap.options = kIOStorageUnmapOptionWhole;
+-+    }
+- 
+- 	//
+- 	// Don't bother to check the return value since this is mostly
+--- 
+-2.44.1
