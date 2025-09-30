@@ -1,19 +1,15 @@
-From: "JasperSurmont" <JasperSurmont@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: fix notifications
-Date: Tue, 30 Sep 2025 11:29:36 +0000
-Message-ID: <447213.r3284179985@nixpkgs.nixlore.dev>
-In-Reply-To: <447213@nixpkgs.nixlore.dev>
-References: <447213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nvchecker: 2.18 -> 2.19
+Date: Tue, 30 Sep 2025 11:31:23 +0000
+Message-ID: <447405.r3284190751@nixpkgs.nixlore.dev>
+In-Reply-To: <447405@nixpkgs.nixlore.dev>
+References: <447405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447213#pullrequestreview-3284179985
-X-GitHub-Login: JasperSurmont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447405#pullrequestreview-3284190751
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, discussion makes sense
-
-Reviewed-by: JasperSurmont <JasperSurmont@users.noreply.github.com>
+Contained in #444446
