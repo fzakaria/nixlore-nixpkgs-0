@@ -1,17 +1,27 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
-Date: Tue, 30 Sep 2025 07:55:28 +0000
-Message-ID: <447265.c3350490074@nixpkgs.nixlore.dev>
-In-Reply-To: <447265@nixpkgs.nixlore.dev>
-References: <447265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
+Date: Tue, 30 Sep 2025 07:55:29 +0000
+Message-ID: <447375.rc2390217551@nixpkgs.nixlore.dev>
+In-Reply-To: <447375.patch.b4999b227442@nixpkgs.nixlore.dev>
+References: <447375@nixpkgs.nixlore.dev> <447375.patch.b4999b227442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#issuecomment-3350490074
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#discussion_r2390217551
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'll try it. I ran the update script to bump to version 2.0.1, but added the line for the vscode extension after that.
+> diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
+> @@ -21,54 +24,35 @@ buildPythonPackage rec {
+> [...]
+> -  '';
+> 
+>    pythonImportsCheck = [ "pivy" ];
+> 
+> -  meta = with lib; {
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
 
-@xiaoxiangmoe I ran `nix-shell maintainers/scripts/update.nix --argstr package claude-code` and it didn't show an error for me and successfully updated the vscode extension.
+Sorry, i should have been more precise: `buildPythonPackage` already adds an (implicit) update script, so this one is not actually needed.
