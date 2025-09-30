@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 0.269.0 -> 0.270.0
-Date: Tue, 30 Sep 2025 07:23:08 +0000
-Message-ID: <447346.merged.1759216988@nixpkgs.nixlore.dev>
-In-Reply-To: <447346@nixpkgs.nixlore.dev>
-References: <447346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
+Date: Tue, 30 Sep 2025 07:23:38 +0000
+Message-ID: <447375.rc2390137237@nixpkgs.nixlore.dev>
+In-Reply-To: <447375.rc2390041338@nixpkgs.nixlore.dev>
+References: <447375@nixpkgs.nixlore.dev> <447375.rc2390041338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447346
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#discussion_r2390137237
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f78713f08fc30dc6a8fa7b3559d4358f114e904.
+> diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
+> @@ -1,74 +1,61 @@
+> [...]
+> +  pythonRecompileBytecodeHook,
+> +  pythonImportsCheckHook,
+> +  coin3d,
+>    soqt,
+> +  libGLU,
+>  }:
+> +toPythonModule (
+> +  stdenv.mkDerivation (finalAttrs: {
+
+Just add `format = "other";` (instead of `pyproject = true;`) and build the python module by cmake, that works. An stdenv build is not the way.
