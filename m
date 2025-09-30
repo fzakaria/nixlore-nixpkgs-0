@@ -1,147 +1,81 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] radicle-node: 1.4.0 -> 1.5.0
-Date: Tue, 30 Sep 2025 14:01:49 +0000
-Message-ID: <447476.c3352338605@nixpkgs.nixlore.dev>
-In-Reply-To: <447476@nixpkgs.nixlore.dev>
-References: <447476@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Revert_"switch-to-configuration-ng:_wait_for_NameOw?= =?utf-8?q?nerChanged_after_s=E2=80=A6?=
+Date: Tue, 30 Sep 2025 14:04:02 +0000
+Message-ID: <447487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447476#issuecomment-3352338605
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447487
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+…ystemd Reexecute"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This reverts commit 67b8817f26366b93f07be8841ae9001b5af4e246 from #442756 and closes #447360.
 
-Command: `nixpkgs-review pr 447476 -a radicle-node.tests`
-Commit: [`a10354e6ce422f7506de8600272b3513ba544cde`](https://github.com/NixOS/nixpkgs/commit/a10354e6ce422f7506de8600272b3513ba544cde) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a10354e6ce422f7506de8600272b3513ba544cde..pull/447476/head))
-Merge: [`defe423e744bb628b11e2764a9ea0aa5085720e8`](https://github.com/NixOS/nixpkgs/commit/defe423e744bb628b11e2764a9ea0aa5085720e8)
+That commit introduces a new error where:
+- switch-to-configuration-ng spawns the "per-user" switch-to-configuration-ng (the one that does `do_user_switch`).
+- That "per-user" switch-to-configuration-ng instance connects to the D-Bus session bus, but the bus is not up yet.
+- The D-Bus session bus is configured to use systemd socket activation. The systemd user manager is starting it: this is the `Starting D-Bus User Message Bus...` message in the logs from the linked issue.
+- The D-Bus session bus finishes starting. At this point, only switch-to-configuration-ng is connected to it. Systemd is not connected yet because it waits for a ready notification from the D-Bus session bus.
+- switch-to-configuration-ng starts listening for a `NameOwnerChanged` signal with the `org.freedesktop.systemd1` bus name.
+- Systemd is notified that the D-Bus session bus is ready, so it connects to it and acquires the name `org.freedesktop.systemd1`, which triggers the `NameOwnerChanged` signal that we listen to.
+- switch-to-configuration-ng marks systemd as reexecuted, but it's _not started reexecuting yet_.
+- Then switch-to-configuration-ng tells systemd to reexecute.
+- The loop here is never entered: https://github.com/NixOS/nixpkgs/blob/ec481667d737b1b366ac55d72ec09d101d842533/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs#L989
+- switch-to-configuration-ng asks systemd to restart a unit but that fails because systemd is reexecuting and the method call is sent to the old deamon.
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/18130928642
+The idea with #442756 was to:
+1. Remove the timeout for the `Reexecute` method call because it would fail in a non-obvious way when systemd took too much time to execute, and that could happen when there are many .mount units.
+2. While we're at it, use the `NameOwnerChanged` signal to determine when systemd is done reexecuting before we proceed with the other systemd calls, instead of waiting for the `Reexecute` method call to error.
 
-Download packages from cache:
+But in fact, it seems like 2. is not a good idea. Waiting for the `NameOwnerChanged` signal has the disadvantage of not letting us know if it is due to our `Reexecute` method call or someone else's, or even just systemd that's just connected to the D-Bus in between as is the case here.
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-447476-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/rrq62xa3gzjrwzaqj21dpsk345fayd9k-radicle-desktop-0.8.0 \
-  /nix/store/bva4aj09b8mh4pb5g0f26swr7aww3vxs-radicle-node-1.5.0 \
-  /nix/store/j1apbkakpdcrky4pwl3vl966z83khljr-radicle-node-1.5.0-basic-test \
-  /nix/store/mqjjlbprb7js6ax4gldcv2rwljqhhyar-config.json \
-  /nix/store/kd6x6iv88j2nssy451zw4wkpzx1rykay-config.json \
-  /nix/store/2r79aahwmf47m6jkjx7iyr85sp56zimh-vm-test-run-radicle \
-  /nix/store/ydqnac95lbqlzn59a7xvfb1i23gmx0mc-radicle-tui-0.6.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-447476-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/fpl71kwpi6761jkj7wlp6fh7xh23drvy-radicle-desktop-0.8.0 \
-  /nix/store/6j4mn6axmb2qanhrnr509wahyq4kpd7d-radicle-node-1.5.0 \
-  /nix/store/a301a13vhgkqijpmmcfrpmjyx4icwgr5-radicle-node-1.5.0-basic-test \
-  /nix/store/aa90p8adh64ly25m6r4fqs8psx83w74p-config.json \
-  /nix/store/r2h8aycnrcgbv1qibybnfgg0mgb4f73i-config.json \
-  /nix/store/h4rsffbpippkkl190ik6w3xnm3nragbj-radicle-tui-0.6.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-447476-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/skxgchx29gfyiyn2wl9kybrr4myxqk7m-radicle-node-1.5.0 \
-  /nix/store/syy8bq34ilcjyv9indk51awamnc200hi-radicle-node-1.5.0-basic-test \
-  /nix/store/qfbi54404dryx4ms75xkhisj9kf2wgzn-config.json \
-  /nix/store/k16dij2r4x19dxrzb4zyqw7db89xlx0l-radicle-tui-0.6.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-447476-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/w88wznwbfqvd9p8hrziig8zjinrs15q9-radicle-node-1.5.0 \
-  /nix/store/islyjkw01rys7skwrly5gizrsqi6swkn-radicle-node-1.5.0-basic-test \
-  /nix/store/d8wmpm8fksg7pgmkzh32v2hla51w7cs0-config.json \
-  /nix/store/9sr7mm7rm8d1i7084x61n5xxwij3kyg5-radicle-tui-0.6.0
-```
----
-### `x86_64-linux`
+It might still be a good idea to increase the timeout for the `Reexecute` method call to fix the original error, but at least let's revert the PR.
 
-  :white_check_mark: 7 packages built:
+I don't know if I should revert the two commits in the PR or just the faulty commit. The other commit is 3b301b11 and is just some refactoring. @jmbaur, tell me if it should be reverted too.
 
-- radicle-desktop
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-node.tests.nixos-build.checkConfig-success
-- radicle-node.tests.nixos-run
-- radicle-tui
+Sorry for that.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- radicle-desktop
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-node.tests.nixos-build.checkConfig-success
-- radicle-tui
-
-  :grey_question: 1 package not supported by the current system:
-
-- radicle-node.tests.nixos-run
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package still failing to build (also failed on release-25.05):
-
-- radicle-node.tests.nixos-build.checkConfig-success
-
-  :white_check_mark: 4 packages built:
-
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-tui
-
-  :grey_question: 1 package not supported by the current system:
-
-- radicle-node.tests.nixos-run
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package still failing to build (also failed on release-25.05):
-
-- radicle-node.tests.nixos-build.checkConfig-success
-
-  :white_check_mark: 4 packages built:
-
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-tui
-
-  :grey_question: 1 package not supported by the current system:
-
-- radicle-node.tests.nixos-run
+GitHub: https://github.com/NixOS/nixpkgs/pull/447487
+base-commit: 941a243895317ebac68794b5ec5c8936d48b6eea
