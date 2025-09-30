@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "koffydrop" <koffydrop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-cloud-iam: revert broken update and disable bulk updates
-Date: Tue, 30 Sep 2025 22:58:53 +0000
-Message-ID: <445858.c3354051339@nixpkgs.nixlore.dev>
-In-Reply-To: <445858@nixpkgs.nixlore.dev>
-References: <445858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aseprite: 1.3.13 -> 1.3.15.3
+Date: Tue, 30 Sep 2025 23:14:09 +0000
+Message-ID: <445859.c3354083293@nixpkgs.nixlore.dev>
+In-Reply-To: <445859@nixpkgs.nixlore.dev>
+References: <445859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445858#issuecomment-3354051339
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445859#issuecomment-3354083293
+X-GitHub-Login: koffydrop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1000 - 2500 is kinda muddy, how much exactly?
+Oh weird, I didn't get any of that when testing. I'll have a look
