@@ -1,55 +1,61 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicle-node: 1.4.0 -> 1.5.0
-Date: Tue, 30 Sep 2025 11:27:23 +0000
-Message-ID: <447452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-node: 1.4.0 -> 1.5.0
+Date: Tue, 30 Sep 2025 11:27:24 +0000
+Message-ID: <447452.patch.8b399523a79f@nixpkgs.nixlore.dev>
+In-Reply-To: <447452@nixpkgs.nixlore.dev>
+References: <447452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447452/commits/8b399523a79f8710fa070a451ec3aaf90af00422
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://radicle.xyz/2025/09/30/radicle-1.5.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/radicle.nix                  | 2 +-
+ pkgs/by-name/ra/radicle-node/package.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447452
-base-commit: 7ca55048892443c828f145703f6941267ea435cb
+diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
+index 397a3b5a7b8f..0c7c93359dae 100644
+--- a/nixos/tests/radicle.nix
++++ b/nixos/tests/radicle.nix
+@@ -203,7 +203,7 @@ in
+       with subtest("alice can receive the patch"):
+         alice.wait_until_succeeds("test 1 = \"$(rad stats | jq .local.patches)\"")
+         alice.succeed(
+-          f"cd /tmp/repo && rad patch show {bob_repo_patch1_pid} | grep 'opened by bob'",
++          f"cd /tmp/repo && rad patch show {bob_repo_patch1_pid} | grep -E '{bob_repo_patch1_pid[:7]} @ .+ by bob'",
+           f"cd /tmp/repo && rad patch checkout {bob_repo_patch1_pid}"
+         )
+         assert alice.succeed("cat /tmp/repo/testfile") == "hello alice\n"
+diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
+index 83afa3b0755f..ee91336d5ada 100644
+--- a/pkgs/by-name/ra/radicle-node/package.nix
++++ b/pkgs/by-name/ra/radicle-node/package.nix
+@@ -21,13 +21,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-node";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   src = fetchFromRadicle {
+     seed = "seed.radicle.xyz";
+     repo = "z3gqcJUoA1n9HaHKufZs5FCSGazv5";
+     tag = "releases/${finalAttrs.version}";
+-    hash = "sha256-e5Zelu3g8m9u5NtyABkIV4wOed9cq58xSaxginoDb2Q=";
++    hash = "sha256-/dWeG2jKCnfg7fwPP+BbRmEvM7rCppGYh2aeftcg3SY=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse HEAD > $out/.git_head
+@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
+ 
+-  cargoHash = "sha256-64SDz0wHKcp/tPGDDOlCRFr3Z1q6cWOafhP0howSFhA=";
++  cargoHash = "sha256-4URBtN5lyzFPaLJUf/HPAL2ugRUa6sZhpDeiFR0W7cc=";
+ 
+   env.RADICLE_VERSION = finalAttrs.version;
+ 
