@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] stdenv: improve detection of non-bash shells
-Date: Tue, 30 Sep 2025 22:18:56 +0000
-Message-ID: <447586.closed.1759270736@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 22:18:57 +0000
+Message-ID: <447586.reopened.1759270737@nixpkgs.nixlore.dev>
 In-Reply-To: <447586@nixpkgs.nixlore.dev>
 References: <447586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
