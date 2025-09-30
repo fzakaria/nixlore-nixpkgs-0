@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustical: 0.9.8 -> 0.9.9
-Date: Tue, 30 Sep 2025 13:29:56 +0000
-Message-ID: <447484.patch.897c434c6eeb@nixpkgs.nixlore.dev>
-In-Reply-To: <447484@nixpkgs.nixlore.dev>
-References: <447484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitsnpicas: 2.1 -> 2.1.1
+Date: Tue, 30 Sep 2025 13:32:42 +0000
+Message-ID: <447454.r3284841037@nixpkgs.nixlore.dev>
+In-Reply-To: <447454@nixpkgs.nixlore.dev>
+References: <447454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447484/commits/897c434c6eeb0e4c597db6dc51eaa3cba6eacf7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447454#pullrequestreview-3284841037
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustical/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-index 4bb0d362e348..522f9014b4d9 100644
---- a/pkgs/by-name/ru/rustical/package.nix
-+++ b/pkgs/by-name/ru/rustical/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustical";
--  version = "0.9.8";
-+  version = "0.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "lennart-k";
-     repo = "rustical";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/iudk0PB+6DYD2lh1gvksTxlkdhll5J9dV6dQWCx/i4=";
-+    hash = "sha256-o4Cd6ZiFzUZLY7Oj11YIO29ejA9bPCoD4XvFdsPLNLg=";
-   };
- 
--  cargoHash = "sha256-NlFGyCDSPouUX/VQ/Oe+Tp0/7RuLkBVSrrwJks+P0/A=";
-+  cargoHash = "sha256-CgCN3yD/CFmhr0apU/8Dt8VbNwkm5DMREt/BnNHHH9s=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447454`
+Commit: `0708ab9f3ad523120ee64cf19e8cb2198984f805`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitsnpicas
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitsnpicas
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bitsnpicas
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bitsnpicas
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
