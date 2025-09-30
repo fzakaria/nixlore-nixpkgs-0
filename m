@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] aider-chat: fix aider-chat's flake8 lint invocation for python
-Date: Tue, 30 Sep 2025 04:20:00 +0000
-Message-ID: <447377.c3349902219@nixpkgs.nixlore.dev>
-In-Reply-To: <447377@nixpkgs.nixlore.dev>
-References: <447377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbdVlock: split out of kbd
+Date: Tue, 30 Sep 2025 04:20:37 +0000
+Message-ID: <447207.merged.1759206037@nixpkgs.nixlore.dev>
+In-Reply-To: <447207@nixpkgs.nixlore.dev>
+References: <447207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447377#issuecomment-3349902219
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447207
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-close #447336
+Merged into staging as 632f41de5fdfb86f2160c7c272989279b36013f1.
