@@ -1,19 +1,27 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] zed-editor: 0.204.5 -> 0.207.4
-Date: Tue, 30 Sep 2025 01:34:49 +0000
-Message-ID: <445924.c3349619585@nixpkgs.nixlore.dev>
-In-Reply-To: <445924@nixpkgs.nixlore.dev>
-References: <445924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacsPackages.cask: 0.9.0 -> 0.9.1
+Date: Tue, 30 Sep 2025 02:28:46 +0000
+Message-ID: <445674.rc2389687648@nixpkgs.nixlore.dev>
+In-Reply-To: <445674.rc2387105839@nixpkgs.nixlore.dev>
+References: <445674@nixpkgs.nixlore.dev> <445674.rc2387105839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445924#issuecomment-3349619585
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445674#discussion_r2389687648
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+> @@ -4,68 +4,101 @@
+> [...]
+> +      # Uses LISPDIR substitution var
+> +      ./0000-cask-lispdir.diff
+> +      # Use Nix provided dependencies instead of letting Cask bootstrap itself
+> +      (replaceVars ./0001-cask-bootstrap.diff {
+> +        inherit deps-mod load-path-mod native-load-path-mod;
+> +      })
+> +      # Disable function that uses cask-bootstrap-dir to update Cask in-place
+> +      ./0002-cask-cli-upgrade-cask-disable.diff
 
-nix-build failed. Push commits to this branch and mark as "ready for review"
-once the build issues have been resolved.
-
-[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/18115655013)
+I have merged them.
