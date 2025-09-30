@@ -1,37 +1,27 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redland-wayland: init at 0.1.0
-Date: Tue, 30 Sep 2025 03:56:25 +0000
-Message-ID: <447349.c3349847875@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 03:59:24 +0000
+Message-ID: <447349.r3282483545@nixpkgs.nixlore.dev>
 In-Reply-To: <447349@nixpkgs.nixlore.dev>
 References: <447349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447349#issuecomment-3349847875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447349#pullrequestreview-3282483545
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+So this does built, i skimmed the source and saw nothing suspicous, but i have an issue with it. 
 
-Command: `nixpkgs-review pr 447349`
-Commit: [`8e16320c35cc218d55628264f65832923f404a2c`](https://github.com/NixOS/nixpkgs/commit/8e16320c35cc218d55628264f65832923f404a2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e16320c35cc218d55628264f65832923f404a2c..pull/447349/head))
-Merge: [`be2650d3672a21b75db13c9e9947381625e36e66`](https://github.com/NixOS/nixpkgs/commit/be2650d3672a21b75db13c9e9947381625e36e66)
+Currently its default behavior is to use GeoClue, but GeoClue is not a dependency of this package at all. So without extra arguments, which i would consider an alternative way of using it, it will literally not work. 
 
-Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/18118080955
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- redland-wayland
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- redland-wayland
+> Resolving location via GeoClue...
+Error: GeoClue failed
+>
+> Caused by:
+    org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+    
+In my opinion at least, it needs to either depend on everything it needs to run out of the box without extra options, or alternatively needs some code change to use another method if GeoClue isnt available instead of just crashing.
