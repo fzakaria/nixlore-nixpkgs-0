@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npm-check-updates: 18.2.0 -> 19.0.0
-Date: Tue, 30 Sep 2025 22:30:37 +0000
-Message-ID: <447284.merged.1759271437@nixpkgs.nixlore.dev>
-In-Reply-To: <447284@nixpkgs.nixlore.dev>
-References: <447284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rucio: 38.2.0 -> 38.3.0
+Date: Tue, 30 Sep 2025 22:30:53 +0000
+Message-ID: <447282.r3286903727@nixpkgs.nixlore.dev>
+In-Reply-To: <447282@nixpkgs.nixlore.dev>
+References: <447282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447282#pullrequestreview-3286903727
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c2ed840d4d7a952558f2174429abab85af6fdee.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
