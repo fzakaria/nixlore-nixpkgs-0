@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
-Date: Tue, 30 Sep 2025 23:40:00 +0000
-Message-ID: <431371.rc2393065854@nixpkgs.nixlore.dev>
-In-Reply-To: <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
-References: <431371@nixpkgs.nixlore.dev> <431371.patch.1d7eb31f9c3f@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 23:46:21 +0000
+Message-ID: <431371.rc2393072233@nixpkgs.nixlore.dev>
+In-Reply-To: <431371.rc2393065854@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev> <431371.rc2393065854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2393065854
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2393072233
+X-GitHub-Login: Nyxvectar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/bin
 > +    ln -s $out/libexec/dingtalk/com.alibabainc.dingtalk $out/bin/dingtalk
 
-```suggestion
-```
+I thought it was because the wrapProgram wrapper script $out/bin/dingtalk has been generated so the symbolic link is redundant?
