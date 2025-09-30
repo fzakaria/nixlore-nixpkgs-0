@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openspeedrun: init at 0.3.3
-Date: Tue, 30 Sep 2025 18:16:05 +0000
-Message-ID: <447503.c3353300299@nixpkgs.nixlore.dev>
-In-Reply-To: <447503@nixpkgs.nixlore.dev>
-References: <447503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] casadi: 3.7.1 -> 3.7.2, drop abandoned clang_compiler interface, hpipm: unbreak casadi
+Date: Tue, 30 Sep 2025 18:17:15 +0000
+Message-ID: <447543.c3353303845@nixpkgs.nixlore.dev>
+In-Reply-To: <447543@nixpkgs.nixlore.dev>
+References: <447543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447503#issuecomment-3353300299
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447543#issuecomment-3353303845
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather than the patchelf block, could you try using `autoPatchelfHook` and `runtimeDependencies`?
+Maybe also 3.7.1 -> 3.7.2?
