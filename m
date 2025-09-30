@@ -1,64 +1,54 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] treewide: undo changes causing rebuilds
-Date: Tue, 30 Sep 2025 21:31:12 +0000
-Message-ID: <447586.patch.e098bea39d9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] emacsPackages.cask: replace install with installBin
+Date: Tue, 30 Sep 2025 21:31:13 +0000
+Message-ID: <447586.patch.4ae67070d1c9@nixpkgs.nixlore.dev>
 In-Reply-To: <447586@nixpkgs.nixlore.dev>
 References: <447586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/e098bea39d9d1c15214aa026bb50893a7459b2b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/4ae67070d1c974a558f4498a2a82a0c5aaad8ee2
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/gcc/patches/default.nix         |  2 +-
- pkgs/stdenv/generic/make-derivation.nix       | 21 ++++++++++++-------
- 2 files changed, 14 insertions(+), 9 deletions(-)
+ .../emacs/elisp-packages/manual-packages/cask/package.nix  | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index 619b3a922f31..2c0fa1b40852 100644
---- a/pkgs/development/compilers/gcc/patches/default.nix
-+++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -224,7 +224,7 @@ in
-   .${majorVersion} or [ ]
- )
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+index a344978ebf33..88c536062802 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/cask/package.nix
+@@ -4,10 +4,10 @@
+   cl-generic,
+   cl-lib,
+   commander,
+-
+   epl,
+   f,
+   fetchFromGitHub,
++  installShellFiles,
+   git,
+   melpaBuild,
+   package-build,
+@@ -27,6 +27,8 @@ melpaBuild (finalAttrs: {
+     hash = "sha256-91rJFsp2SLk/JY+v6G5JmXH5bg9QnT+qhI8ccNJlI4A=";
+   };
  
--++ optional (targetPlatform.isWindows || targetPlatform.isCygwin) (fetchpatch {
-+++ optional targetPlatform.isCygwin (fetchpatch {
-   name = "libstdc-fix-compilation-in-freestanding-win32.patch";
-   url = "https://inbox.sourceware.org/gcc-patches/20250922182808.2599390-2-corngood@gmail.com/raw";
-   hash = "sha256-+EYW9lG8CviVX7RyNHp+iX+8BRHUjt5b07k940khbbY=";
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 8c291ccf4920..bbd4c0a14f65 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -706,14 +706,19 @@ let
-               __propagatedImpureHostDeps = computedPropagatedImpureHostDeps ++ __propagatedImpureHostDeps;
-             }
-           )
--          // optionalAttrs (isWindows || isCygwin) {
--            allowedImpureDLLs =
--              allowedImpureDLLs
--              ++ lib.optionals isCygwin [
--                "KERNEL32.dll"
--                "cygwin1.dll"
--              ];
--          }
-+          // optionalAttrs (isWindows || isCygwin) (
-+            let
-+              dlls =
-+                allowedImpureDLLs
-+                ++ lib.optionals isCygwin [
-+                  "KERNEL32.dll"
-+                  "cygwin1.dll"
-+                ];
-+            in
-+            {
-+              allowedImpureDLLs = if dlls != [ ] then dlls else null;
-+            }
-+          )
-           // (
-             if !__structuredAttrs then
-               makeOutputChecks attrs
++  nativeBuildInputs = [ installShellFiles ];
++
+   patches = [
+     # Uses LISPDIR substitution var
+     ./0000-cask-lispdir.diff
+@@ -51,9 +53,8 @@ melpaBuild (finalAttrs: {
+       substituteAllInPlace bin/cask
+   '';
+ 
+-  # TODO: use installBin as soon as installBin arrives Master branch
+   postInstall = ''
+-    install -D -t $out/bin bin/cask
++    installBin bin/cask
+   '';
+ 
+   meta = {
