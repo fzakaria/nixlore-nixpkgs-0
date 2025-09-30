@@ -1,121 +1,132 @@
 From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] fetchNpmDeps: add an npmRegistryOverrides argument
-Date: Tue, 30 Sep 2025 11:24:16 +0000
-Message-ID: <447451.patch.ac3eccd29684@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] config: add npmRegistryOverrides option
+Date: Tue, 30 Sep 2025 11:24:17 +0000
+Message-ID: <447451.patch.c3a465a6dea8@nixpkgs.nixlore.dev>
 In-Reply-To: <447451@nixpkgs.nixlore.dev>
 References: <447451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447451/commits/ac3eccd29684d6332025dc6b3683c338ed44df45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447451/commits/c3a465a6dea8232bd5f1fcc68177ca00f9eb3f66
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an `npmRegistryOverrides` argument & variable to fetchNpmDeps
-& prefetch-npm-deps. This is similar in usage to `url.<url>.insteadOf`
-in `.gitconfig`, allowing one to redirect requests to a registry to
-another URL.
+Adds npmRegistryOverrides, to be passed through to `fetchNpmDeps`.
 ---
- .../node/fetch-npm-deps/default.nix           | 26 +++++++++++++++++++
- .../node/fetch-npm-deps/src/util.rs           | 16 ++++++++++++
- 2 files changed, 42 insertions(+)
+ .../node/fetch-npm-deps/default.nix           | 15 +++++------
+ pkgs/top-level/config.nix                     | 27 +++++++++++++++++++
+ 2 files changed, 34 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
-index cac50cb7401a..3e89a1a3b29d 100644
+index 3e89a1a3b29d..1f5ea5a5f17b 100644
 --- a/pkgs/build-support/node/fetch-npm-deps/default.nix
 +++ b/pkgs/build-support/node/fetch-npm-deps/default.nix
-@@ -68,6 +68,7 @@
+@@ -12,6 +12,7 @@
+   cacert,
+   prefetch-npm-deps,
+   fetchNpmDeps,
++  config,
+ }:
+ 
+ {
+@@ -68,7 +69,7 @@
              hash,
              forceGitDeps ? false,
              forceEmptyCache ? false,
-+            npmRegistryOverrides ? { },
+-            npmRegistryOverrides ? { },
++            npmRegistryOverridesString ? "{}",
            }:
            testers.invalidateFetcherByDrvHash fetchNpmDeps {
              inherit
-@@ -75,6 +76,7 @@
+@@ -76,7 +77,7 @@
                hash
                forceGitDeps
                forceEmptyCache
-+              npmRegistryOverrides
+-              npmRegistryOverrides
++              npmRegistryOverridesString
                ;
  
              src = makeTestSrc { inherit name src; };
-@@ -175,6 +177,23 @@
+@@ -188,7 +189,7 @@
+             hash = "sha256-Qo24ei1d9Ql4zCLjQJ04zVgS4qhBUpew9NZrhrsBds4=";
+           };
  
-           hash = "sha256-FhxlJ0HdJMPiWe7+n1HaGLWOr/2HJEPwiS65uqXZM8Y=";
-         };
-+
-+        # Test that npmRegistryOverrides work
-+        npmRegistryOverrides = makeTest {
-+          name = "npm-registry-overrides";
-+
-+          src = fetchurl {
-+            url = "https://cyberchaos.dev/yuka/trainsearch/-/raw/e3cba6427e8ecfd843d0f697251ddaf5e53c2327/package-lock.json";
-+            postFetch = "sed -i 's/registry.npmjs.org/broken.link/' $out";
-+            hash = "sha256-Qo24ei1d9Ql4zCLjQJ04zVgS4qhBUpew9NZrhrsBds4=";
-+          };
-+
-+          npmRegistryOverrides = builtins.toJSON {
-+            "broken.link" = "https://registry.npmjs.org";
-+          };
-+
-+          hash = "sha256-QGObVDd9qVtf/U78+ayP6RHVWsU+HXhg70BFblQ1PZs=";
-+        };
-       };
+-          npmRegistryOverrides = builtins.toJSON {
++          npmRegistryOverridesString = builtins.toJSON {
+             "broken.link" = "https://registry.npmjs.org";
+           };
  
-     meta = with lib; {
-@@ -192,6 +211,9 @@
-       forceGitDeps ? false,
-       forceEmptyCache ? false,
+@@ -213,7 +214,7 @@
        nativeBuildInputs ? [ ],
-+      # A string with a JSON attrset specifying registry mirrors, for example
-+      #   {"registry.example.org": "my-mirror.local/registry.example.org"}
-+      npmRegistryOverrides ? null,
+       # A string with a JSON attrset specifying registry mirrors, for example
+       #   {"registry.example.org": "my-mirror.local/registry.example.org"}
+-      npmRegistryOverrides ? null,
++      npmRegistryOverridesString ? config.npmRegistryOverridesString,
        ...
      }@args:
      let
-@@ -208,6 +230,9 @@
+@@ -230,9 +231,6 @@
  
        forceGitDeps_ = lib.optionalAttrs forceGitDeps { FORCE_GIT_DEPS = true; };
        forceEmptyCache_ = lib.optionalAttrs forceEmptyCache { FORCE_EMPTY_CACHE = true; };
-+      npmRegistryOverrides_ = lib.optionalAttrs (!isNull npmRegistryOverrides) {
-+        NIX_NPM_REGISTRY_OVERRIDES = npmRegistryOverrides;
-+      };
+-      npmRegistryOverrides_ = lib.optionalAttrs (!isNull npmRegistryOverrides) {
+-        NIX_NPM_REGISTRY_OVERRIDES = npmRegistryOverrides;
+-      };
      in
      stdenvNoCC.mkDerivation (
        args
-@@ -261,5 +286,6 @@
+@@ -268,6 +266,8 @@
+         # `{ "registry.example.com": "example-registry-bearer-token", ... }`
+         impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [ "NIX_NPM_TOKENS" ];
+ 
++        NIX_NPM_REGISTRY_OVERRIDES = npmRegistryOverridesString;
++
+         SSL_CERT_FILE =
+           if
+             (
+@@ -286,6 +286,5 @@
        // hash_
        // forceGitDeps_
        // forceEmptyCache_
-+      // npmRegistryOverrides_
+-      // npmRegistryOverrides_
      );
  }
-diff --git a/pkgs/build-support/node/fetch-npm-deps/src/util.rs b/pkgs/build-support/node/fetch-npm-deps/src/util.rs
-index 36e2333a3e1a..835f77a2f52c 100644
---- a/pkgs/build-support/node/fetch-npm-deps/src/util.rs
-+++ b/pkgs/build-support/node/fetch-npm-deps/src/util.rs
-@@ -18,6 +18,22 @@ use std::{
- use url::Url;
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 09d31a2d117c..ca445f9c0ab7 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -139,6 +139,33 @@ let
+           null;
+     };
  
- pub fn get_url(url: &Url) -> Result<Body, anyhow::Error> {
-+    let url_ = url.clone();
-+    let mut url = url.clone();
-+    // Respect NIX_NPM_REGISTRY_OVERRIDES environment variable, which should be a JSON mapping in the shape of:
-+    // `{ "registry.example.com": "my-registry.local", ... }`
-+    if let Some(host) = url.host_str() {
-+        if let Ok(npm_mirrors) = env::var("NIX_NPM_REGISTRY_OVERRIDES") {
-+            if let Ok(mirrors) = serde_json::from_str::<Map<String, Value>>(&npm_mirrors) {
-+                if let Some(mirror) = mirrors.get(host).and_then(serde_json::Value::as_str) {
-+                    let mirror_url = Url::parse(mirror)?;
-+                    url.set_path(&(mirror_url.path().to_owned() + url.path()));
-+                    url.set_host(Some(mirror_url.host_str().expect(format!("Mirror URL without host part: {mirror_url}").as_str())))?;
-+                    eprintln!("Replaced URL {url_} with {url}");
-+                }
-+            }
-+        }
-+    }
-     let mut request = Request::get(url.as_str()).redirect_policy(RedirectPolicy::Limit(10));
- 
-     // Respect SSL_CERT_FILE if environment variable exists
++    npmRegistryOverrides = mkOption {
++      type = types.attrsOf types.str;
++      description = ''
++        The default NPM registry overrides for all `fetchNpmDeps` calls, as an attribute set.
++
++        For each attribute, all files fetched from the host corresponding to the name will instead be fetched from the host (and sub-path) specified in the value.
++
++        For example, an override like `"registry.npmjs.org" = "my-mirror.local/registry.npmjs.org"` will replace a URL like `https://registry.npmjs.org/foo.tar.gz` with `https://my-mirror.local/registry.npmjs.org/foo.tar.gz`.
++
++        To set the string directly, see [`npmRegistryOverridesString`)](#opt-npmRegistryOverridesString).
++      '';
++      default = { };
++      example = {
++        "registry.npmjs.org" = "my-mirror.local/registry.npmjs.org";
++      };
++    };
++
++    npmRegistryOverridesString = mkOption {
++      type = types.nullOr types.str;
++      description = ''
++        A string containing a string with a JSON representation of NPM registry overrides for `fetchNpmDeps`.
++
++        This overrides the [`npmRegistryOverrides`](#opt-npmRegistryOverrides) option, see its documentation for more details.
++      '';
++      default = builtins.toJSON config.npmRegistryOverrides;
++    };
++
+     doCheckByDefault = mkMassRebuild {
+       feature = "run `checkPhase` by default";
+     };
