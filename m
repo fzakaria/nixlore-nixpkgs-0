@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: remove dependency on EOL jdk23, use jdk11 for test
-Date: Tue, 30 Sep 2025 06:55:04 +0000
-Message-ID: <447333.c3350249980@nixpkgs.nixlore.dev>
-In-Reply-To: <447333@nixpkgs.nixlore.dev>
-References: <447333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lianad: 12.0 -> 13.0
+Date: Tue, 30 Sep 2025 06:55:11 +0000
+Message-ID: <447289.c3350250627@nixpkgs.nixlore.dev>
+In-Reply-To: <447289@nixpkgs.nixlore.dev>
+References: <447289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447333#issuecomment-3350249980
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447289#issuecomment-3350250627
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests pass.
+@NixOS/nixpkgs-merge-bot
