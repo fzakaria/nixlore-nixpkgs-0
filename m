@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "vagrant: 2.4.8 -> 2.4.9"
-Date: Tue, 30 Sep 2025 18:33:08 +0000
-Message-ID: <447409.closed.1759257188@nixpkgs.nixlore.dev>
-In-Reply-To: <447409@nixpkgs.nixlore.dev>
-References: <447409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.stdenv: use system from stdenv.{build,host}Platform
+Date: Tue, 30 Sep 2025 18:33:12 +0000
+Message-ID: <447555.c3353348315@nixpkgs.nixlore.dev>
+In-Reply-To: <447555@nixpkgs.nixlore.dev>
+References: <447555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447409
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447555#issuecomment-3353348315
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+CC @alyssais was there a specific reason you used `builtins.currentSystem` in #230666?
