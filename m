@@ -1,15 +1,17 @@
-From: "harvidsen" <harvidsen@users.noreply.github.com>
+From: "arminius-smh" <arminius-smh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.asyncua: unpin pytest-asyncio, refactor
-Date: Tue, 30 Sep 2025 06:37:28 +0000
-Message-ID: <444932.c3350186404@nixpkgs.nixlore.dev>
-In-Reply-To: <444932@nixpkgs.nixlore.dev>
-References: <444932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] hyprshell: update version and wrap program
+Date: Tue, 30 Sep 2025 09:21:34 +0000
+Message-ID: <445042.r3283497273@nixpkgs.nixlore.dev>
+In-Reply-To: <445042@nixpkgs.nixlore.dev>
+References: <445042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444932#issuecomment-3350186404
-X-GitHub-Login: harvidsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445042#pullrequestreview-3283497273
+X-GitHub-Login: arminius-smh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that https://github.com/NixOS/nixpkgs/pull/447083#pullrequestreview-3278278987 is merged
+Approved.
+
+Reviewed-by: arminius-smh <arminius-smh@users.noreply.github.com>
