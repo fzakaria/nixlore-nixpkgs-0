@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wagtail: 7.1 -> 7.1.1
-Date: Tue, 30 Sep 2025 16:23:10 +0000
-Message-ID: <438601.merged.1759249390@nixpkgs.nixlore.dev>
-In-Reply-To: <438601@nixpkgs.nixlore.dev>
-References: <438601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skrooge: switch to qt6
+Date: Tue, 30 Sep 2025 18:21:36 +0000
+Message-ID: <438581.c3353316008@nixpkgs.nixlore.dev>
+In-Reply-To: <438581@nixpkgs.nixlore.dev>
+References: <438581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438601
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438581#issuecomment-3353316008
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f40525acca9bdbb1ca31caa683398a3d1f47d3ca.
+Already merged
