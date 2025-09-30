@@ -1,24 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.redis-om: fix pythonImportsCheck
-Date: Tue, 30 Sep 2025 17:38:01 +0000
-Message-ID: <447515.rc2392366029@nixpkgs.nixlore.dev>
-In-Reply-To: <447515.rc2392288265@nixpkgs.nixlore.dev>
-References: <447515@nixpkgs.nixlore.dev> <447515.rc2392288265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sdbus-cpp: 2.0.0 -> 2.1.0, fix cmake flags
+Date: Tue, 30 Sep 2025 17:39:47 +0000
+Message-ID: <447542.rc2392369515@nixpkgs.nixlore.dev>
+In-Reply-To: <447542.patch.e572bee1e1ee@nixpkgs.nixlore.dev>
+References: <447542@nixpkgs.nixlore.dev> <447542.patch.e572bee1e1ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447515#discussion_r2392366029
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447542#discussion_r2392369515
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/redis-om/default.nix b/pkgs/development/python-modules/redis-om/default.nix
-> @@ -68,10 +65,7 @@ buildPythonPackage rec {
->    # https://github.com/redis/redis-om-python/issues/532
->    doCheck = false;
+> diff --git a/pkgs/development/libraries/sdbus-cpp/default.nix b/pkgs/development/libraries/sdbus-cpp/default.nix
+> @@ -34,8 +35,10 @@ let
+>          systemdLibs
+>        ];
 >  
-> -  pythonImportsCheck = [
-> -    "aredis_om"
-> -    "redis_om"
+> +      inherit codegenFlag;
 
-https://github.com/redis/redis-om-python/pull/718 fixes it
+unnecessary
