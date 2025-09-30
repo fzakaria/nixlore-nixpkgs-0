@@ -1,52 +1,119 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 140.0.7339.185 -> 140.0.7339.207
-Date: Tue, 30 Sep 2025 11:50:52 +0000
-Message-ID: <447456.patch.d49b5ff8f467@nixpkgs.nixlore.dev>
-In-Reply-To: <447456@nixpkgs.nixlore.dev>
-References: <447456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc{948,967,984,9101,9121,9122}: fix build with gcc15
+Date: Tue, 30 Sep 2025 11:51:19 +0000
+Message-ID: <447396.c3351640631@nixpkgs.nixlore.dev>
+In-Reply-To: <447396@nixpkgs.nixlore.dev>
+References: <447396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447456/commits/d49b5ff8f46788770abcb732ac38bfa431ca5d5e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447396#issuecomment-3351640631
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8124bc854805b4b9c73513f5875543488ca1203e)
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index c607f35c2cdb..8cb60604b78e 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -170,11 +170,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "140.0.7339.185";
-+    version = "140.0.7339.207";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-cPAbDVevr/vtBwLn+bcPmQHNfLrh+Ogw3rDKV5pwB2M=";
-+      hash = "sha256-5g0t+EEJJeItjqKiTpp5qE/bkGKkxvOvLaxh5jCDPss=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -275,11 +275,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "140.0.7339.186";
-+    version = "140.0.7339.214";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/acyk4e3hewde2niid4gmhjus7t7q_140.0.7339.186/GoogleChrome-140.0.7339.186.dmg";
--      hash = "sha256-ygXHbTJ4z7knRzTQG9uEgas7360wHgV9vaYYm0iyGOg=";
-+      url = "http://dl.google.com/release2/chrome/mfmmq5vcqbb2jdp3e77lsymylu_140.0.7339.214/GoogleChrome-140.0.7339.214.dmg";
-+      hash = "sha256-oTyyTHMs3VhGRXWoVlGXvNvwnOWb1eF7iswfJkl8Pe0=";
-     };
- 
-     dontPatch = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447396`
+Commit: `cd23427e78baf12f20c854c4258dec98a55fd85d`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- haskell.packages.ghc96.haskell-language-server
+- haskell.packages.ghc98.haskell-language-server
+- hedgewars
+- tamarin-prover
+
+  :white_check_mark: 33 packages built:
+
+- elm-land (elmPackages.elm-land)
+- elmPackages.create-elm-app
+- elmPackages.elm
+- elmPackages.elm-format
+- elmPackages.elm-pages
+- elmPackages.elm.doc
+- haskell.compiler.ghc9101
+- haskell.compiler.ghc9101.doc
+- haskell.compiler.ghc912 (haskell.compiler.ghc9122)
+- haskell.compiler.ghc912.doc (haskell.compiler.ghc9122.doc)
+- haskell.compiler.ghc9121
+- haskell.compiler.ghc9121.doc
+- haskell.compiler.ghc94 (haskell.compiler.ghc948)
+- haskell.compiler.ghc94.doc (haskell.compiler.ghc948.doc)
+- haskell.compiler.ghc96 (haskell.compiler.ghc967)
+- haskell.compiler.ghc96.doc (haskell.compiler.ghc967.doc)
+- haskell.compiler.ghc98 (haskell.compiler.ghc984)
+- haskell.compiler.ghc98.doc (haskell.compiler.ghc984.doc)
+- haskell.compiler.native-bignum.ghc9101
+- haskell.compiler.native-bignum.ghc9101.doc
+- haskell.compiler.native-bignum.ghc912 (haskell.compiler.native-bignum.ghc9122)
+- haskell.compiler.native-bignum.ghc912.doc (haskell.compiler.native-bignum.ghc9122.doc)
+- haskell.compiler.native-bignum.ghc9121
+- haskell.compiler.native-bignum.ghc9121.doc
+- haskell.compiler.native-bignum.ghc94 (haskell.compiler.native-bignum.ghc948)
+- haskell.compiler.native-bignum.ghc94.doc (haskell.compiler.native-bignum.ghc948.doc)
+- haskell.compiler.native-bignum.ghc96 (haskell.compiler.native-bignum.ghc967)
+- haskell.compiler.native-bignum.ghc96.doc (haskell.compiler.native-bignum.ghc967.doc)
+- haskell.compiler.native-bignum.ghc98 (haskell.compiler.native-bignum.ghc984)
+- haskell.compiler.native-bignum.ghc98.doc (haskell.compiler.native-bignum.ghc984.doc)
+- haskell.packages.ghc912.haskell-language-server
+- haskell.packages.ghc94.haskell-language-server
+- oama
+
+---
+
+Error logs: `x86_64-linux`
+
+haskell.packages.ghc96.haskell-language-server
+<pre>                                      IO [Rewrite Universe]
+                  with actual type: TransformT IO [Rewrite Universe]
+      NB: ‘ghc-exactprint-1.7.1.0:Language.Haskell.GHC.ExactPrint.Transform.TransformT’
+            is defined in ‘Language.Haskell.GHC.ExactPrint.Transform’
+                in package ‘ghc-exactprint-1.7.1.0’
+          ‘TransformT’
+            is defined in ‘Language.Haskell.GHC.ExactPrint.Transform’
+                in package ‘ghc-exactprint-1.7.1.0’
+    • In the expression:
+        constructfromFunMatches imports fun_id fun_matches
+      In the expression:
+        let imports = mempty
+        in constructfromFunMatches imports fun_id fun_matches
+      In a case alternative:
+          First (Just (fun_id, fun_matches))
+            -&gt; let imports = mempty
+               in constructfromFunMatches imports fun_id fun_matches
+    |
+661 |                 constructfromFunMatches imports fun_id fun_matches
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+
+haskell.packages.ghc98.haskell-language-server
+<pre>                                      IO [Rewrite Universe]
+                  with actual type: TransformT IO [Rewrite Universe]
+      NB: ‘ghc-exactprint-1.8.0.0:Language.Haskell.GHC.ExactPrint.Transform.TransformT’
+            is defined in ‘Language.Haskell.GHC.ExactPrint.Transform’
+                in package ‘ghc-exactprint-1.8.0.0’
+          ‘TransformT’
+            is defined in ‘Language.Haskell.GHC.ExactPrint.Transform’
+                in package ‘ghc-exactprint-1.8.0.0’
+    • In the expression:
+        constructfromFunMatches imports fun_id fun_matches
+      In the expression:
+        let imports = mempty
+        in constructfromFunMatches imports fun_id fun_matches
+      In a case alternative:
+          First (Just (fun_id, fun_matches))
+            -&gt; let imports = mempty
+               in constructfromFunMatches imports fun_id fun_matches
+    |
+661 |                 constructfromFunMatches imports fun_id fun_matches
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+
+---
+
+`hedgewars` and `tamarin-prover` have deps that fail with cmake errors.
+`haskell-language-server` probably fails with something that https://github.com/NixOS/nixpkgs/pull/444937 fixed on `staging-next`
