@@ -1,15 +1,19 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
-Date: Tue, 30 Sep 2025 10:02:34 +0000
-Message-ID: <447265.c3351083651@nixpkgs.nixlore.dev>
-In-Reply-To: <447265@nixpkgs.nixlore.dev>
-References: <447265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux/common-config: disable Bcachefs configs for version >= 6.18
+Date: Tue, 30 Sep 2025 10:03:23 +0000
+Message-ID: <447434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#issuecomment-3351083651
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447434
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased now that the update to 2.0.1 has been merged. What is the path forward? Should I move this to a separate package such as `claude-code-bin` or leave as-is?
+Bcachefs core code has been removed from upstream linux for 6.18.
+
+Link: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f2c61db29f277b9c80de92102fc532cc247495cd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447434
+base-commit: 2eb04b6bab957c40c9c834f0cdb7a793ea632543
