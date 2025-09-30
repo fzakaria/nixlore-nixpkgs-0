@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tjarratt" <tjarratt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uv-dynamic-versioning: 0.11.1 -> 0.11.2
-Date: Tue, 30 Sep 2025 12:10:54 +0000
-Message-ID: <447378.merged.1759234254@nixpkgs.nixlore.dev>
-In-Reply-To: <447378@nixpkgs.nixlore.dev>
-References: <447378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openobserve: fix checkPhase on Darwin
+Date: Tue, 30 Sep 2025 12:13:00 +0000
+Message-ID: <447421.c3351739529@nixpkgs.nixlore.dev>
+In-Reply-To: <447421@nixpkgs.nixlore.dev>
+References: <447421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447378
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447421#issuecomment-3351739529
+X-GitHub-Login: tjarratt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c56233d45f369001b0496e820fdd1f3d6087160.
+Sounds good, will add a small comment to provide a breadcrumb trail in the future for this 💪
