@@ -1,27 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsForQt5.soqt: 2020-12-05-unstable -> 1.6.4; migrate to qt6 and pkgs/by-name
-Date: Tue, 30 Sep 2025 07:23:38 +0000
-Message-ID: <447375.rc2390137237@nixpkgs.nixlore.dev>
-In-Reply-To: <447375.rc2390041338@nixpkgs.nixlore.dev>
-References: <447375@nixpkgs.nixlore.dev> <447375.rc2390041338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsgenbind: 0.8 -> 0.9
+Date: Tue, 30 Sep 2025 07:24:03 +0000
+Message-ID: <447354.merged.1759217043@nixpkgs.nixlore.dev>
+In-Reply-To: <447354@nixpkgs.nixlore.dev>
+References: <447354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447375#discussion_r2390137237
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447354
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
-> @@ -1,74 +1,61 @@
-> [...]
-> +  pythonRecompileBytecodeHook,
-> +  pythonImportsCheckHook,
-> +  coin3d,
->    soqt,
-> +  libGLU,
->  }:
-> +toPythonModule (
-> +  stdenv.mkDerivation (finalAttrs: {
-
-Just add `format = "other";` (instead of `pyproject = true;`) and build the python module by cmake, that works. An stdenv build is not the way.
+Merged into master as 12f2f49b891ed94b7ebc38a113ada43db4b33ae8.
