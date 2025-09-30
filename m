@@ -1,35 +1,68 @@
-From: "Andrew Kvalheim" <andrew@kvalhe.im>
+From: "JMarianoIFSTTAR" <JMarianoIFSTTAR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minecraft-server: 1.21.8 -> 1.21.9
-Date: Tue, 30 Sep 2025 17:20:14 +0000
-Message-ID: <447544.patch.bfd76ea41933@nixpkgs.nixlore.dev>
-In-Reply-To: <447544@nixpkgs.nixlore.dev>
-References: <447544@nixpkgs.nixlore.dev>
+Subject: dpigs: grep-status: command not found
+Date: Tue, 30 Sep 2025 17:20:41 +0000
+Message-ID: <447545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447544/commits/bfd76ea41933bede35df11b66fdaadf8ddc17ce2
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447545
+X-GitHub-Login: JMarianoIFSTTAR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://feedback.minecraft.net/hc/en-us/articles/39966147272589
----
- pkgs/games/minecraft-servers/versions.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/games/minecraft-servers/versions.json b/pkgs/games/minecraft-servers/versions.json
-index c706ee3f0212..1999edadd99f 100644
---- a/pkgs/games/minecraft-servers/versions.json
-+++ b/pkgs/games/minecraft-servers/versions.json
-@@ -1,8 +1,8 @@
- {
-   "1.21": {
--    "sha1": "6bce4ef400e4efaa63a13d5e6f6b500be969ef81",
--    "url": "https://piston-data.mojang.com/v1/objects/6bce4ef400e4efaa63a13d5e6f6b500be969ef81/server.jar",
--    "version": "1.21.8",
-+    "sha1": "11e54c2081420a4d49db3007e66c80a22579ff2a",
-+    "url": "https://piston-data.mojang.com/v1/objects/11e54c2081420a4d49db3007e66c80a22579ff2a/server.jar",
-+    "version": "1.21.9",
-     "javaVersion": 21
-   },
-   "1.20": {
+- Stable (25.05)
+
+### Describe the bug
+
+Calling dpigs leads to error message
+grep-status: command not found
+
+### Steps to reproduce
+
+1. nix-shell  -p debian-goodies
+3. dpigs
+
+### Expected behaviour
+
+should display a list of big packages (and not fail the way it fails)
+
+### Screenshots
+
+https://github.com/user-attachments/assets/c22c5d3b-e86a-4f11-a0e7-c1da1e1a86c6
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+Same problem when using the package debian-goodies after fresh install.
+Need to install the package dctrl-tools
+
+### System metadata
+
+cf screenshot above
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/447545
