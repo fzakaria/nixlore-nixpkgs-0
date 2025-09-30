@@ -1,61 +1,38 @@
-From: "Defelo" <mail@defelo.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] radicle-node: 1.4.0 -> 1.5.0
-Date: Tue, 30 Sep 2025 21:31:58 +0000
-Message-ID: <447586.patch.8b399523a79f@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] bitsnpicas: 2.1 -> 2.1.1
+Date: Tue, 30 Sep 2025 21:31:59 +0000
+Message-ID: <447586.patch.0708ab9f3ad5@nixpkgs.nixlore.dev>
 In-Reply-To: <447586@nixpkgs.nixlore.dev>
 References: <447586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/8b399523a79f8710fa070a451ec3aaf90af00422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447586/commits/0708ab9f3ad523120ee64cf19e8cb2198984f805
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/radicle.nix                  | 2 +-
- pkgs/by-name/ra/radicle-node/package.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/bi/bitsnpicas/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
-index 397a3b5a7b8f..0c7c93359dae 100644
---- a/nixos/tests/radicle.nix
-+++ b/nixos/tests/radicle.nix
-@@ -203,7 +203,7 @@ in
-       with subtest("alice can receive the patch"):
-         alice.wait_until_succeeds("test 1 = \"$(rad stats | jq .local.patches)\"")
-         alice.succeed(
--          f"cd /tmp/repo && rad patch show {bob_repo_patch1_pid} | grep 'opened by bob'",
-+          f"cd /tmp/repo && rad patch show {bob_repo_patch1_pid} | grep -E '{bob_repo_patch1_pid[:7]} @ .+ by bob'",
-           f"cd /tmp/repo && rad patch checkout {bob_repo_patch1_pid}"
-         )
-         assert alice.succeed("cat /tmp/repo/testfile") == "hello alice\n"
-diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-index 83afa3b0755f..ee91336d5ada 100644
---- a/pkgs/by-name/ra/radicle-node/package.nix
-+++ b/pkgs/by-name/ra/radicle-node/package.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/by-name/bi/bitsnpicas/package.nix b/pkgs/by-name/bi/bitsnpicas/package.nix
+index a4657a92fd96..a99f7f86a92d 100644
+--- a/pkgs/by-name/bi/bitsnpicas/package.nix
++++ b/pkgs/by-name/bi/bitsnpicas/package.nix
+@@ -13,13 +13,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-node";
--  version = "1.4.0";
-+  version = "1.5.0";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "bitsnpicas";
+-  version = "2.1";
++  version = "2.1.1";
  
-   src = fetchFromRadicle {
-     seed = "seed.radicle.xyz";
-     repo = "z3gqcJUoA1n9HaHKufZs5FCSGazv5";
-     tag = "releases/${finalAttrs.version}";
--    hash = "sha256-e5Zelu3g8m9u5NtyABkIV4wOed9cq58xSaxginoDb2Q=";
-+    hash = "sha256-/dWeG2jKCnfg7fwPP+BbRmEvM7rCppGYh2aeftcg3SY=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse HEAD > $out/.git_head
-@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
+   src = fetchFromGitHub {
+     owner = "kreativekorp";
+     repo = "bitsnpicas";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hw7UuzesqpmnTjgpfikAIYyY70ni7BxjaUtHAPEdkXI=";
++    hash = "sha256-eE1wxtZrv5G+8luMj6E1vpM+49mGnaMyEfzmbpVUdZE=";
    };
  
--  cargoHash = "sha256-64SDz0wHKcp/tPGDDOlCRFr3Z1q6cWOafhP0howSFhA=";
-+  cargoHash = "sha256-4URBtN5lyzFPaLJUf/HPAL2ugRUa6sZhpDeiFR0W7cc=";
- 
-   env.RADICLE_VERSION = finalAttrs.version;
- 
+   nativeBuildInputs = [
