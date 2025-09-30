@@ -1,51 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opengist: 1.10.0 -> 1.11.1
-Date: Tue, 30 Sep 2025 12:09:35 +0000
-Message-ID: <447459.patch.307bfbd5d4e3@nixpkgs.nixlore.dev>
-In-Reply-To: <447459@nixpkgs.nixlore.dev>
-References: <447459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uv-dynamic-versioning: 0.11.1 -> 0.11.2
+Date: Tue, 30 Sep 2025 12:10:54 +0000
+Message-ID: <447378.merged.1759234254@nixpkgs.nixlore.dev>
+In-Reply-To: <447378@nixpkgs.nixlore.dev>
+References: <447378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447459/commits/307bfbd5d4e3336c55d23617527a3d396cc6c519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447378
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opengist/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
-index d1f4254b7d08..4e25e98dffdd 100644
---- a/pkgs/by-name/op/opengist/package.nix
-+++ b/pkgs/by-name/op/opengist/package.nix
-@@ -13,13 +13,13 @@
- buildGoModule (finalAttrs: {
-   pname = "opengist";
- 
--  version = "1.10.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "thomiceli";
-     repo = "opengist";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cSPKtcD1V+WTSCkgi8eKhGbtW+WdCoetbiSrNvEVRW4=";
-+    hash = "sha256-TlUaen8uCj4Ba2gOWG32Gk4KIDvitXai5qv4PTeizYo=";
-   };
- 
-   frontend = buildNpmPackage {
-@@ -43,10 +43,10 @@ buildGoModule (finalAttrs: {
-       cp -R public $out
-     '';
- 
--    npmDepsHash = "sha256-Uh+oXd//G/lPAMXRxijjEOpQNmeXK/XCIU7DJN3ujaY=";
-+    npmDepsHash = "sha256-zBao/EoAolkgMvqQPqN0P2VC4tT6gkQPqIk4HyfXC7o=";
-   };
- 
--  vendorHash = "sha256-m2f9+PEMjVhlXs7b1neEWO0VY1fQSfe+T1aNEdtML28=";
-+  vendorHash = "sha256-NGRJuNSypmIc8G0wMW7HT+LkP5i5n/p3QH8FyU9pF5w=";
- 
-   tags = [ "fs_embed" ];
- 
+Merged into master as 7c56233d45f369001b0496e820fdd1f3d6087160.
