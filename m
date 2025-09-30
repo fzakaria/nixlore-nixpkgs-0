@@ -1,43 +1,78 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] koodo-reader: set mac signing identity to null
-Date: Tue, 30 Sep 2025 12:58:01 +0000
-Message-ID: <447474.patch.7dcbb57eefdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] koodo-reader: use electron_37
+Date: Tue, 30 Sep 2025 12:58:02 +0000
+Message-ID: <447474.patch.a668f75b3ac3@nixpkgs.nixlore.dev>
 In-Reply-To: <447474@nixpkgs.nixlore.dev>
 References: <447474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447474/commits/7dcbb57eefdc7335eb5518f0893d72d4eeec02ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447474/commits/a668f75b3ac33e92c735c59c62c9e5106ae97bd9
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aee7acd461cd30b6e54748feced6b1b57d776259)
+(cherry picked from commit 25eb6f081aac18fe44a0e9d8550284e7ad2520c3)
 ---
- pkgs/by-name/ko/koodo-reader/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../by-name/ko/koodo-reader/bump-node-abi.patch | 17 +++++++++++++++++
+ pkgs/by-name/ko/koodo-reader/package.nix        | 12 ++++++++----
+ 2 files changed, 25 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/ko/koodo-reader/bump-node-abi.patch
 
+diff --git a/pkgs/by-name/ko/koodo-reader/bump-node-abi.patch b/pkgs/by-name/ko/koodo-reader/bump-node-abi.patch
+new file mode 100644
+index 000000000000..ca73761e30f9
+--- /dev/null
++++ b/pkgs/by-name/ko/koodo-reader/bump-node-abi.patch
+@@ -0,0 +1,17 @@
++diff --git a/yarn.lock b/yarn.lock
++index 83cf080..8bee81e 100644
++--- a/yarn.lock
+++++ b/yarn.lock
++@@ -10914,9 +10914,9 @@ node-abi@^3.0.0, node-abi@^3.3.0:
++     semver "^7.3.5"
++ 
++ node-abi@^3.45.0:
++-  version "3.74.0"
++-  resolved "https://registry.yarnpkg.com/node-abi/-/node-abi-3.74.0.tgz#5bfb4424264eaeb91432d2adb9da23c63a301ed0"
++-  integrity sha512-c5XK0MjkGBrQPGYG24GBADZud0NCbznxNx0ZkS+ebUTrmV1qTDxPxSL8zEAPURXSbLRWVexxmP4986BziahL5w==
+++  version "3.77.0"
+++  resolved "https://registry.yarnpkg.com/node-abi/-/node-abi-3.77.0.tgz#3ad90d5c9d45663420e5aa4ff58dbf4e3625419a"
+++  integrity sha512-DSmt0OEcLoK4i3NuscSbGjOf3bqiDEutejqENSplMSFA/gmB8mkED9G4pKWnPl7MDU4rSHebKPHeitpDfyH0cQ==
++   dependencies:
++     semver "^7.3.5"
++ 
 diff --git a/pkgs/by-name/ko/koodo-reader/package.nix b/pkgs/by-name/ko/koodo-reader/package.nix
-index 460156e84c7b..f3bfb0b35107 100644
+index f3bfb0b35107..34f6ebf93089 100644
 --- a/pkgs/by-name/ko/koodo-reader/package.nix
 +++ b/pkgs/by-name/ko/koodo-reader/package.nix
-@@ -54,9 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -14,11 +14,11 @@
+   wrapGAppsHook3,
+   xcbuild,
  
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+-  electron_35,
++  electron_37,
+ }:
  
--  # disable code signing on Darwin
--  env.CSC_IDENTITY_AUTO_DISCOVERY = "false";
--
-   postBuild = ''
-     cp -r ${electron.dist} electron-dist
-     chmod -R u+w electron-dist
-@@ -68,7 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
-     export npm_config_nodedir=${electron.headers}
-     npm run postinstall
+ let
+-  electron = electron_35; # don't use latest electron to avoid going over the supported abi numbers
++  electron = electron_37; # don't use latest electron to avoid going over the supported abi numbers
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "koodo-reader";
+@@ -31,9 +31,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-t93yRd9TrtGZogjpSy0Bse0cM5BFyMaSxFYQFZZyvPM=";
+   };
  
-+    # Explicitly set identity to null to avoid signing on darwin
-     yarn --offline run electron-builder --dir \
-+      -c.mac.identity=null \
-       -c.electronDist=electron-dist \
-       -c.electronVersion=${electron.version}
-   '';
++  patches = [
++    ./bump-node-abi.patch
++  ];
++
+   offlineCache = fetchYarnDeps {
+-    inherit (finalAttrs) src;
+-    hash = "sha256-NCnIayneTJqkNHHO98iS4bp7mlV3WHXF9Z7F5zKpD8I=";
++    inherit (finalAttrs) src patches;
++    hash = "sha256-gRaHVWSTBwjVcswy6DVk5yLympudbDcKkvWDry4rsvI=";
+   };
+ 
+   nativeBuildInputs = [
