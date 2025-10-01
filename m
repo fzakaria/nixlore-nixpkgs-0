@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ni: 26.0.1 -> 26.1.0
-Date: Wed, 01 Oct 2025 01:49:45 +0000
-Message-ID: <447617.c3354386458@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 01:52:32 +0000
+Message-ID: <447617.merged.1759283552@nixpkgs.nixlore.dev>
 In-Reply-To: <447617@nixpkgs.nixlore.dev>
 References: <447617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447617#issuecomment-3354386458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447617
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 74075164154765c544e44af0c0397b621f786018.
