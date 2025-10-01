@@ -1,55 +1,101 @@
-From: "novahahn" <novahahn@users.noreply.github.com>
+From: "quartz" <weirdrock@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] rimsort + dependencies: backport to 25.05
-Date: Wed, 01 Oct 2025 11:29:04 +0000
-Message-ID: <447705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] todds: init at 0.4.1
+Date: Wed, 01 Oct 2025 11:29:05 +0000
+Message-ID: <447705.patch.eb7a9e8d854d@nixpkgs.nixlore.dev>
+In-Reply-To: <447705@nixpkgs.nixlore.dev>
+References: <447705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447705/commits/eb7a9e8d854d50bf75ad19a007eb90ab61e42a33
 X-GitHub-Login: novahahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport rimsort and dependencies to 25.05
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit aace24d3f69fcd8278ab4135b5c94f0f461e904c)
 ---
+ pkgs/by-name/to/todds/TBB-version.patch | 13 ++++++
+ pkgs/by-name/to/todds/package.nix       | 54 +++++++++++++++++++++++++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/to/todds/TBB-version.patch
+ create mode 100644 pkgs/by-name/to/todds/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447705
-base-commit: 6ca1804ffe0f60e42d2f0128bdd83be42d8a8b76
+diff --git a/pkgs/by-name/to/todds/TBB-version.patch b/pkgs/by-name/to/todds/TBB-version.patch
+new file mode 100644
+index 000000000000..6b16778aa801
+--- /dev/null
++++ b/pkgs/by-name/to/todds/TBB-version.patch
+@@ -0,0 +1,13 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index d41a1e2..7990cdf 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -60,7 +60,7 @@ if (TODDS_REGULAR_EXPRESSIONS)
++ endif ()
++ find_package(OpenCV 4.0 REQUIRED)
++ find_package(Threads REQUIRED)
++-find_package(TBB 2021.5.0 REQUIRED)
+++find_package(TBB REQUIRED)
++ 
++ if (TODDS_TRACY)
++ 	find_package(Tracy REQUIRED)
+diff --git a/pkgs/by-name/to/todds/package.nix b/pkgs/by-name/to/todds/package.nix
+new file mode 100644
+index 000000000000..f6d0a9baca64
+--- /dev/null
++++ b/pkgs/by-name/to/todds/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  ninja,
++  pkg-config,
++  ispc,
++  boost,
++  fmt,
++  hyperscan,
++  opencv,
++  tbb_2021,
++  fetchFromGitHub,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "todds";
++  version = "0.4.1";
++
++  patches = [ ./TBB-version.patch ];
++
++  src = fetchFromGitHub {
++    owner = "todds-encoder";
++    repo = "todds";
++    tag = finalAttrs.version;
++    hash = "sha256-nyYFYym9ZZskkaTPV30+QavdqpvVopnIXXZC6zkeu7c=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++    ispc
++  ];
++
++  buildInputs = [
++    boost
++    fmt
++    hyperscan
++    opencv
++    tbb_2021
++  ];
++
++  strictDeps = true;
++
++  meta = {
++    description = "CPU-based DDS encoder optimized for fast batch conversions with high encoding quality";
++    homepage = "https://github.com/todds-encoder/todds";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ weirdrock ];
++    mainProgram = "todds";
++    platforms = lib.platforms.linux;
++  };
++})
