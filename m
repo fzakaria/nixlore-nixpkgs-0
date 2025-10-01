@@ -1,42 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libpass: 1.9.1.post0 -> 1.9.2
-Date: Wed, 01 Oct 2025 21:50:22 +0000
-Message-ID: <447839.patch.bf08457bd103@nixpkgs.nixlore.dev>
-In-Reply-To: <447839@nixpkgs.nixlore.dev>
-References: <447839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.jetpack-io.devbox: init at 0.1.6
+Date: Wed, 01 Oct 2025 21:50:48 +0000
+Message-ID: <447799.rc2395992960@nixpkgs.nixlore.dev>
+In-Reply-To: <447799.patch.8c1d4bb5316a@nixpkgs.nixlore.dev>
+References: <447799@nixpkgs.nixlore.dev> <447799.patch.8c1d4bb5316a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447839/commits/bf08457bd10357977e402db44a11570776164fe7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447799#discussion_r2395992960
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ThirVondukr/passlib/compare/1.9.1.post0...1.9.2
+> diff --git a/pkgs/applications/editors/vscode/extensions/jetpack-io.devbox/default.nix b/pkgs/applications/editors/vscode/extensions/jetpack-io.devbox/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  mktplcRef = {
+> +    name = "devbox";
+> +    publisher = "jetpack-io";
+> +    version = "0.1.6";
+> +    hash = "sha256-cPlMZzF3UNVJCz16TNPoiGknukEWXNNXnjZVMyp/Dz8=";
+> +  };
+> +
+> +  passthru.updateScript = vscode-extension-update-script { };
 
-Changelog: https://github.com/notypecheck/passlib/releases/tag/1.9.2
----
- pkgs/development/python-modules/libpass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/libpass/default.nix b/pkgs/development/python-modules/libpass/default.nix
-index 80480c9e22c8..834d0b512b9e 100644
---- a/pkgs/development/python-modules/libpass/default.nix
-+++ b/pkgs/development/python-modules/libpass/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "libpass";
--  version = "1.9.1.post0";
-+  version = "1.9.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ThirVondukr";
-     repo = "passlib";
-     tag = version;
--    hash = "sha256-4J18UktqllRA8DVdHL4AJUuAkjZRdUjiql9a71XXhCA=";
-+    hash = "sha256-xL+92LdZxCH+yu2vz2AC44b4EYiGJbWfPkoSO3mSSjw=";
-   };
- 
-   build-system = [ hatchling ];
+```suggestion
+```
+this is default
