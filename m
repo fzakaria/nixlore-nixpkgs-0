@@ -1,17 +1,19 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update AppArmor policies
-Date: Tue, 30 Sep 2025 22:47:26 +0000
-Message-ID: <443245.c3354031803@nixpkgs.nixlore.dev>
-In-Reply-To: <443245@nixpkgs.nixlore.dev>
-References: <443245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_104: init at 0.2.104
+Date: Wed, 01 Oct 2025 05:13:12 +0000
+Message-ID: <443183.r3287581631@nixpkgs.nixlore.dev>
+In-Reply-To: <443183@nixpkgs.nixlore.dev>
+References: <443183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443245#issuecomment-3354031803
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443183#pullrequestreview-3287581631
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tnias I was personally debating this exact change so I would be okay with adding it. My worry is that it makes having multiple apparmor rules for the same binary more difficult (ex. running two miniflux instances, one from nixpkgs stable, one from nixpkgs unstable).
+Approved.
 
-Maybe we can add the nix hash to the profile name suffix as a compromise, but that may work better as a future PR.
+LGTM
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
