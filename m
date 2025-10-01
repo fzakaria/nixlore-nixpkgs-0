@@ -1,42 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] python3Packages.universal-silabs-flasher: 0.0.32 -> 0.0.34
-Date: Wed, 01 Oct 2025 12:33:13 +0000
-Message-ID: <447720.patch.b914d98678d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] python3Packages.yalexs: 9.0.1 -> 9.2.0
+Date: Wed, 01 Oct 2025 12:33:14 +0000
+Message-ID: <447720.patch.aed05add3841@nixpkgs.nixlore.dev>
 In-Reply-To: <447720@nixpkgs.nixlore.dev>
 References: <447720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447720/commits/b914d98678d55addf7eb86d1547d562b5b290ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447720/commits/aed05add3841e10be513ffb3b60a3341d2c54d1e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NabuCasa/universal-silabs-flasher/compare/v0.0.32...v0.0.34
+Diff: https://github.com/bdraco/yalexs/compare/v9.0.1...v9.2.0
 
-Changelog: https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v0.0.34
+Changelog: https://github.com/bdraco/yalexs/blob/v9.2.0/CHANGELOG.md
 ---
- .../python-modules/universal-silabs-flasher/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/yalexs/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-index 000120a088fc..2d65e65880b3 100644
---- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-+++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-@@ -28,14 +28,14 @@
+diff --git a/pkgs/development/python-modules/yalexs/default.nix b/pkgs/development/python-modules/yalexs/default.nix
+index 775d3705b619..6b3fc00760bf 100644
+--- a/pkgs/development/python-modules/yalexs/default.nix
++++ b/pkgs/development/python-modules/yalexs/default.nix
+@@ -17,7 +17,6 @@
+   pytestCheckHook,
+   python-dateutil,
+   python-socketio,
+-  pythonOlder,
+   requests-mock,
+   requests,
+   typing-extensions,
+@@ -25,16 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "universal-silabs-flasher";
--  version = "0.0.32";
-+  version = "0.0.34";
+   pname = "yalexs";
+-  version = "9.0.1";
++  version = "9.2.0";
    pyproject = true;
  
+-  disabled = pythonOlder "3.9";
+-
    src = fetchFromGitHub {
-     owner = "NabuCasa";
-     repo = "universal-silabs-flasher";
+     owner = "bdraco";
+     repo = "yalexs";
      tag = "v${version}";
--    hash = "sha256-AnZhs9uR0lHY8CxYlbfblnftahnbC2LgwtyDVQCYizI=";
-+    hash = "sha256-08ay5W5DHY1GwzZDwjPGPnVjXfHgiwWUIHzuAZZpS9M=";
+-    hash = "sha256-ISrmOumxOmCpelHFdKGFsRVtvPP+Fys8Db0SPsxgHWs=";
++    hash = "sha256-t7C2x3aH3ltDthBlt+ghSj9SEfZ4jm4Fgs0KAIm7cBA=";
    };
  
-   postPatch = ''
+   build-system = [ poetry-core ];
