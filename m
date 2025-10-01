@@ -1,17 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/firmware: remove restrictive hardware.enableAllFirmware assertion
-Date: Tue, 30 Sep 2025 22:38:30 +0000
-Message-ID: <441240.r3286921786@nixpkgs.nixlore.dev>
-In-Reply-To: <441240@nixpkgs.nixlore.dev>
-References: <441240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.airos: 0.4.4 -> 0.5.3
+Date: Wed, 01 Oct 2025 11:30:21 +0000
+Message-ID: <441399.closed.1759318221@nixpkgs.nixlore.dev>
+In-Reply-To: <441399@nixpkgs.nixlore.dev>
+References: <441399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441240#pullrequestreview-3286921786
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441399
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+Closed without merging.
