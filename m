@@ -1,36 +1,74 @@
 From: "Marta Sokolska" <marta@pionaiki.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add pionaiki
-Date: Wed, 01 Oct 2025 14:23:50 +0000
-Message-ID: <447748.patch.96739e6811f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pidgin-msn-pecan-crosstalk: init at 0.1.4-unstable-2025-08-11
+Date: Wed, 01 Oct 2025 14:23:51 +0000
+Message-ID: <447748.patch.aa685d6834c6@nixpkgs.nixlore.dev>
 In-Reply-To: <447748@nixpkgs.nixlore.dev>
 References: <447748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447748/commits/96739e6811f311ab7625922638a06d4ab1ceaa0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447748/commits/aa685d6834c658d444a3ce4bb3edc6bfc4e3839e
 X-GitHub-Login: pionaiki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../pidgin/pidgin-plugins/default.nix         |  2 ++
+ .../pidgin-msn-pecan-crosstalk/default.nix    | 35 +++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-msn-pecan-crosstalk/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ad373cd39fc5..2efd385d0766 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20296,6 +20296,13 @@
-     name = "Pablo Ovelleiro Corral";
-     keys = [ { fingerprint = "D03B 218C AE77 1F77 D7F9  20D9 823A 6154 4264 08D3"; } ];
-   };
-+  pionaiki = {
-+    email = "marta+git@pionaiki.com";
-+    github = "pionaiki";
-+    githubId = 51377752;
-+    name = "Marta";
-+    keys = [ { fingerprint = "1D6D E31F 298A 239C 49CE  63AE 61B6 6525 11C9 A28C"; } ];
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
+index 5356d189112e..eb7b78f4c45f 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
+@@ -38,6 +38,8 @@ lib.makeScope newScope (
+ 
+     pidgin-window-merge = callPackage ./window-merge { };
+ 
++    pidgin-msn-pecan-crosstalk = callPackage ./pidgin-msn-pecan-crosstalk { };
++
+     purple-discord = callPackage ./purple-discord { };
+ 
+     purple-googlechat = callPackage ./purple-googlechat { };
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-msn-pecan-crosstalk/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-msn-pecan-crosstalk/default.nix
+new file mode 100644
+index 000000000000..c640b19ae44d
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-msn-pecan-crosstalk/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  stdenv,
++  fetchgit,
++  pidgin,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pidgin-msn-pecan-crosstalk";
++  version = "0.1.4-unstable-2025-08-11";
++  src = fetchgit {
++    url = "https://git.hiden.cc/CrossTalk/msn-pecan";
++    rev = "4d064f7665d41bee757a41f3d0c44a1ba2d3ce03";
++    hash = "sha256-Qh73CQVydS/sx5dHuH3onzjDFq/EwKlWbpsYGhKUkfs=";
 +  };
-   piotrkwiecinski = {
-     email = "piokwiecinski+nixpkgs@gmail.com";
-     github = "piotrkwiecinski";
++
++  meta = with lib; {
++    description = "A modified version of the pidgin-msn-pecan libpurple plugin, updated to connect to the CrossTalk service.";
++    license = licenses.gpl2Plus;
++    homepage = "https://git.hiden.cc/CrossTalk/msn-pecan";
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ pionaiki ];
++  };
++
++  makeFlags = [
++    "PURPLE_LIBDIR=${placeholder "out"}/lib/purple-2"
++  ];
++
++  installPhase = ''
++    mkdir -p "$out/lib/purple-2"
++    install -D -m 755 "./libmsn-pecan.so" "$out/lib/purple-2/libmsn-pecan.so"
++  '';
++
++  buildInputs = [ pidgin ];
++}
