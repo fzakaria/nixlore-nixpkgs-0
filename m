@@ -1,17 +1,77 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "ruiiiijiiiiang" <ruiiiijiiiiang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/development/compilers/llvm: use makeScopeWithSplicing
-Date: Wed, 01 Oct 2025 23:03:22 +0000
-Message-ID: <445668.c3358450959@nixpkgs.nixlore.dev>
-In-Reply-To: <445668@nixpkgs.nixlore.dev>
-References: <445668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noxdir: init at 0.9.0
+Date: Wed, 01 Oct 2025 23:37:00 +0000
+Message-ID: <445937.c3358522374@nixpkgs.nixlore.dev>
+In-Reply-To: <445937@nixpkgs.nixlore.dev>
+References: <445937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445668#issuecomment-3358450959
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445937#issuecomment-3358522374
+X-GitHub-Login: ruiiiijiiiiang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `lib.makeOverridable` specifically decorates the `overrrideAttrs` attribute (and the `overrideDerivation`attribute) to preserve its own effect. IIRC, @infinisil abstracted such functionality as the internal function `overrideResult` in the `makeOverride` implementatio in PR #67809.
+## `nixpkgs-review` result
 
-I've messed around with a patch for exposing `overrideResult` from `lib.customisation.makeOverridable` and it had a negligible effect on eval times and memory usage in a successful full eval (`nix-build ci -A eval.baseline --arg quickTest false`). Additionally, it'd allow cleaning up some Nixpkgs machinery that currently emulates `overrideResult`. (I haven't tested NixOS with that patch at all.) I should probably get around to submitting that. I think the `lib.customisation.makeScope`s using `.overrideResult`, when available, to equip their attributes would resolve #447012.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 445937`
+Commit: [`929b1db4e492db658a91f70182f9807ffa1e7754`](https://github.com/NixOS/nixpkgs/commit/929b1db4e492db658a91f70182f9807ffa1e7754) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/929b1db4e492db658a91f70182f9807ffa1e7754..pull/445937/head))
+Merge: [`a0a6018e7b9ac814c6670acd3415ad5b85818ade`](https://github.com/NixOS/nixpkgs/commit/a0a6018e7b9ac814c6670acd3415ad5b85818ade)
+
+Logs: https://github.com/ruiiiijiiiiang/nixpkgs-review-gha/actions/runs/18178544142
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- noxdir
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- noxdir
+
+---
+
+Error logs: `aarch64-linux`
+
+noxdir
+<pre>--- FAIL: TestTree_TraverseExclude (0.00s)
+    --- PASS: TestTree_TraverseExclude/exclude:_noxdir_root_test_entry (0.00s)
+    --- FAIL: TestTree_TraverseExclude/exclude:_level_1_1 (0.00s)
+    --- FAIL: TestTree_TraverseExclude/exclude:_level_2 (0.00s)
+    --- FAIL: TestTree_TraverseExclude/exclude:_level_3,level_1_4 (0.00s)
+=== RUN   TestTree_TraverseAsync
+    tree_test.go:169:
+        	Error Trace:	github.com/crumbyte/noxdir/structure/tree_test.go:169
+        	Error:      	Not equal:
+        	            	expected: 0x4
+        	            	actual  : 0x0
+        	Test:       	TestTree_TraverseAsync
+--- FAIL: TestTree_TraverseAsync (2.00s)
+=== RUN   TestEntry_AddChild
+--- PASS: TestEntry_AddChild (0.00s)
+=== RUN   TestEntry_Diff
+--- PASS: TestEntry_Diff (0.00s)
+FAIL
+FAIL	github.com/crumbyte/noxdir/structure	2.018s
+FAIL</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- noxdir
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- noxdir
