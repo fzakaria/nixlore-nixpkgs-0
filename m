@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mrrescue: build from source
-Date: Wed, 01 Oct 2025 18:25:05 +0000
-Message-ID: <447801.patch.c19ad0abc010@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mrrescue: 1.02d -> 1.02d-unstable-2018-08-18
+Date: Wed, 01 Oct 2025 18:25:06 +0000
+Message-ID: <447801.patch.8209f9b9b4f7@nixpkgs.nixlore.dev>
 In-Reply-To: <447801@nixpkgs.nixlore.dev>
 References: <447801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447801/commits/c19ad0abc01013cc080880b17de1b526e65d18b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447801/commits/8209f9b9b4f76bcfcc2d7ab2b1d315da067a349c
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/games/mrrescue/default.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ pkgs/games/mrrescue/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/games/mrrescue/default.nix b/pkgs/games/mrrescue/default.nix
-index c42364f0d71d..77212984874b 100644
+index 77212984874b..68669ec75c11 100644
 --- a/pkgs/games/mrrescue/default.nix
 +++ b/pkgs/games/mrrescue/default.nix
-@@ -1,11 +1,14 @@
- {
-   lib,
-   stdenv,
-+  fetchFromGitHub,
-   fetchurl,
-   love,
-   lua,
-   makeWrapper,
-   makeDesktopItem,
-+  strip-nondeterminism,
-+  zip,
- }:
+@@ -13,7 +13,7 @@
  
  let
-@@ -32,24 +35,33 @@ in
- stdenv.mkDerivation {
-   name = "${pname}-${version}";
+   pname = "mrrescue";
+-  version = "1.02d";
++  version = "1.02d-unstable-2018-08-18";
  
--  src = fetchurl {
--    url = "https://github.com/SimonLarsen/${pname}/releases/download/v${version}/${pname}-${version}.love";
--    sha256 = "0kzahxrgpb4vsk9yavy7f8nc34d62d1jqjrpsxslmy9ywax4yfpi";
-+  src = fetchFromGitHub {
-+    owner = "SimonLarsen";
-+    repo = "mrrescue";
-+    tag = "v${version}";
-+    hash = "sha256-/g4SzaI1tSJZg1wW0onQwLMMam5v8PvM45tqP2FxZCA=";
+   icon = fetchurl {
+     url = "http://tangramgames.dk/img/thumb/mrrescue.png";
+@@ -38,8 +38,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "SimonLarsen";
+     repo = "mrrescue";
+-    tag = "v${version}";
+-    hash = "sha256-/g4SzaI1tSJZg1wW0onQwLMMam5v8PvM45tqP2FxZCA=";
++    rev = "a5be73c60acb8d1be506f7b5e48e784492ba96ce";
++    hash = "sha256-UDfMgE7LyyXioURclA56Kx+bTrwMNDPR3evCRJ3reRM=";
    };
  
    nativeBuildInputs = [
-     lua
-     love
-     makeWrapper
-+    strip-nondeterminism
-+    zip
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e39009dfeb3a..84944d268c0d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13729,7 +13729,7 @@ with pkgs;
+   luanti-client = luanti.override { buildServer = false; };
+   luanti-server = luanti.override { buildClient = false; };
  
--  dontUnpack = true;
-+  buildPhase = ''
-+    runHook preBuild
-+    zip -9 -r mrrescue.love ./*
-+    strip-nondeterminism --type zip mrrescue.love
-+    runHook postBuild
-+  '';
+-  mrrescue = callPackage ../games/mrrescue { love = love_0_10; };
++  mrrescue = callPackage ../games/mrrescue { };
  
-   installPhase = ''
-     mkdir -p $out/bin
-     mkdir -p $out/share/games/lovegames
- 
--    cp -v $src $out/share/games/lovegames/${pname}.love
-+    cp -v mrrescue.love $out/share/games/lovegames/${pname}.love
- 
-     makeWrapper ${love}/bin/love $out/bin/${pname} --add-flags $out/share/games/lovegames/${pname}.love
- 
+   mudlet = libsForQt5.callPackage ../games/mudlet {
+     lua = lua5_1;
