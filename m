@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.py-aosmith: 1.0.12 -> 1.0.14
-Date: Wed, 01 Oct 2025 11:24:29 +0000
-Message-ID: <435599.closed.1759317869@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 11:24:30 +0000
+Message-ID: <435599.reopened.1759317870@nixpkgs.nixlore.dev>
 In-Reply-To: <435599@nixpkgs.nixlore.dev>
 References: <435599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
