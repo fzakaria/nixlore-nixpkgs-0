@@ -1,53 +1,80 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] duckmarines: build from source, add love 11 support, move to by-name, fix license
-Date: Wed, 01 Oct 2025 18:03:34 +0000
-Message-ID: <447796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] duckmarines: build from source
+Date: Wed, 01 Oct 2025 18:03:35 +0000
+Message-ID: <447796.patch.59036bfd2986@nixpkgs.nixlore.dev>
+In-Reply-To: <447796@nixpkgs.nixlore.dev>
+References: <447796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447796/commits/59036bfd2986fc8eba850a276eebe766dc74ef72
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/games/duckmarines/default.nix | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447796
-base-commit: 003cac893dc59199ffd86d912793e17a827f897b
+diff --git a/pkgs/games/duckmarines/default.nix b/pkgs/games/duckmarines/default.nix
+index 6f733132cde0..5158b3d24188 100644
+--- a/pkgs/games/duckmarines/default.nix
++++ b/pkgs/games/duckmarines/default.nix
+@@ -1,11 +1,14 @@
+ {
+   lib,
+   stdenv,
++  fetchFromGitHub,
+   fetchurl,
+   love,
+   lua,
+   makeWrapper,
+   makeDesktopItem,
++  strip-nondeterminism,
++  zip,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -27,24 +30,35 @@ stdenv.mkDerivation rec {
+     categories = [ "Game" ];
+   };
+ 
+-  src = fetchurl {
+-    url = "https://github.com/SimonLarsen/duckmarines/releases/download/v${version}/duckmarines-1.0c.love";
+-    sha256 = "1rvgpkvi4h9zhc4fwb4knhsa789yjcx4a14fi4vqfdyybhvg5sh9";
++  src = fetchFromGitHub {
++    owner = "SimonLarsen";
++    repo = "duckmarines";
++    tag = "v${version}";
++    hash = "sha256-0WzqYbK18IL8VY7NsVONwJCI5+me5SPulfkkLCifLvY=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    strip-nondeterminism
++    zip
++  ];
+   buildInputs = [
+     lua
+     love
+   ];
+ 
+-  dontUnpack = true;
++  buildPhase = ''
++    runHook preBuild
++    zip -9 -r duckmarines.love ./*
++    strip-nondeterminism --type zip duckmarines.love
++    runHook postBuild
++  '';
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+     mkdir -p $out/share/games/lovegames
+ 
+-    cp -v ${src} $out/share/games/lovegames/duckmarines.love
++    cp -v duckmarines.love $out/share/games/lovegames/duckmarines.love
+ 
+     makeWrapper ${love}/bin/love $out/bin/duckmarines --add-flags $out/share/games/lovegames/duckmarines.love
+ 
