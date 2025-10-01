@@ -1,41 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] diffoscope: convert to pyproject = true
-Date: Wed, 01 Oct 2025 20:57:55 +0000
-Message-ID: <447829.patch.fd977e792d39@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] diffoscope: fix build on Darwin
+Date: Wed, 01 Oct 2025 20:57:56 +0000
+Message-ID: <447829.patch.26c71798fe48@nixpkgs.nixlore.dev>
 In-Reply-To: <447829@nixpkgs.nixlore.dev>
 References: <447829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447829/commits/fd977e792d393b95761724358d2a52017f0a7360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447829/commits/26c71798fe489bb426cc19a92308767d898ca1f5
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b8187ff255816cef743ae9012aa5dfa7213b3d6)
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+(cherry picked from commit 6bd10b373007b0fe97dadcf88a06061cc92edd86)
 ---
- pkgs/by-name/di/diffoscope/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/di/diffoscope/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index bb3dcbc87cf4..d33b581cb277 100644
+index d33b581cb277..c052647d03d8 100644
 --- a/pkgs/by-name/di/diffoscope/package.nix
 +++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -107,7 +107,7 @@ in
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
-   version = "302";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
-@@ -135,6 +135,8 @@ python.pkgs.buildPythonApplication rec {
-     installShellFiles
+@@ -304,6 +304,8 @@ python.pkgs.buildPythonApplication rec {
+     "tests/comparators/test_uimage.py"
+     "tests/comparators/test_device.py"
+     "tests/comparators/test_macho.py"
++    # OSError: AF_UNIX path too long
++    "tests/comparators/test_sockets.py"
    ];
  
-+  build-system = with python.pkgs; [ setuptools ];
-+
-   # Most of the non-Python dependencies here are optional command-line tools for various file-format parsers.
-   # To help figuring out what's missing from the list, run: ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
-   #
+   passthru = {
