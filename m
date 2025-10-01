@@ -1,17 +1,19 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "weirdrock" <weirdrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-import-export: 4.3.9 -> 4.3.10
-Date: Wed, 01 Oct 2025 18:18:19 +0000
-Message-ID: <447733.r3290443115@nixpkgs.nixlore.dev>
-In-Reply-To: <447733@nixpkgs.nixlore.dev>
-References: <447733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rimsort: 1.0.30 -> 1.0.47, fix desktop item
+Date: Wed, 01 Oct 2025 18:24:00 +0000
+Message-ID: <447727.r3290463805@nixpkgs.nixlore.dev>
+In-Reply-To: <447727@nixpkgs.nixlore.dev>
+References: <447727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447733#pullrequestreview-3290443115
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447727#pullrequestreview-3290463805
+X-GitHub-Login: weirdrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sephii <sephii@users.noreply.github.com>
+Looks good, feel free to add yourself as a maintainer if you're interested
+
+Reviewed-by: weirdrock <weirdrock@users.noreply.github.com>
