@@ -1,10 +1,12 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dovecot: fix build with gcc15
-Date: Wed, 01 Oct 2025 18:05:25 +0000
-Message-ID: <447797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot: fix build with gcc15
+Date: Wed, 01 Oct 2025 18:05:26 +0000
+Message-ID: <447797.patch.295caa12658a@nixpkgs.nixlore.dev>
+In-Reply-To: <447797@nixpkgs.nixlore.dev>
+References: <447797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447797/commits/295caa12658acfdeb4cb7c176e79e3cff0d62dc8
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,52 +25,23 @@ data-stack buffer interruption ....................................... : FAILED
 make: *** [Makefile:704: check-recursive] Error 1
 ```
 ---
+ pkgs/by-name/do/dovecot/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Tested build with:
-```bash
-nix-build --expr 'with import ./. {}; dovecot.override { stdenv = gcc15Stdenv; }'
-```
-Part of fixes for gcc15 update:
-https://github.com/NixOS/nixpkgs/pull/440456
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447797
-base-commit: 5d286bae6c3d942a048c54d1844152e35e64b936
+diff --git a/pkgs/by-name/do/dovecot/package.nix b/pkgs/by-name/do/dovecot/package.nix
+index 43773164c394..1dce4874455d 100644
+--- a/pkgs/by-name/do/dovecot/package.nix
++++ b/pkgs/by-name/do/dovecot/package.nix
+@@ -127,6 +127,12 @@ stdenv.mkDerivation rec {
+       url = "https://salsa.debian.org/debian/dovecot/-/raw/debian/1%252.3.19.1+dfsg1-2/debian/patches/Support-openssl-3.0.patch";
+       hash = "sha256-PbBB1jIY3jIC8Js1NY93zkV0gISGUq7Nc67Ul5tN7sw=";
+     })
++    # Fix build with gcc15
++    (fetchpatch {
++      name = "dovecot-test-data-stack-drop-bogus-assertion.patch";
++      url = "https://github.com/dovecot/core/commit/9f642dd868db6e7401f24e4fb4031b5bdca8aae7.patch";
++      hash = "sha256-dAX80dRqOba9Fkzl11ChYJ6vqcgfkaw/o+TOQKCnnns=";
++    })
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # fix timespec calls
