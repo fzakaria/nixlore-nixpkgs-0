@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediainfo: 25.07 -> 25.09
-Date: Wed, 01 Oct 2025 03:52:59 +0000
-Message-ID: <447635.patch.2eef2de2d99c@nixpkgs.nixlore.dev>
-In-Reply-To: <447635@nixpkgs.nixlore.dev>
-References: <447635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tts-mod-vault: init at 1.3.0
+Date: Wed, 01 Oct 2025 03:54:38 +0000
+Message-ID: <447626.rc2393390952@nixpkgs.nixlore.dev>
+In-Reply-To: <447626.patch.184b9e62a97e@nixpkgs.nixlore.dev>
+References: <447626@nixpkgs.nixlore.dev> <447626.patch.184b9e62a97e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447635/commits/2eef2de2d99cb6052e32c36dd7b460d723150ba2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447626#discussion_r2393390952
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mediainfo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7851,6 +7851,12 @@
+> [...]
+>      name = "Daniel Albert";
+>    };
+> +  esch = {
+> +    name = "Austin Eschweiler";
+> +    github = "Eschguy";
+> +    githubId = 8880292;
+> +    email = "austin.eschweiler@gmail.com";
+> +  };
 
-diff --git a/pkgs/by-name/me/mediainfo/package.nix b/pkgs/by-name/me/mediainfo/package.nix
-index 3276846bb06b..f9c794c55b2a 100644
---- a/pkgs/by-name/me/mediainfo/package.nix
-+++ b/pkgs/by-name/me/mediainfo/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mediainfo";
--  version = "25.07";
-+  version = "25.09";
- 
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
--    hash = "sha256-UI6sHKCX9Byz/DliWs6wZS/KsArNDy68vR3GgAk26X0=";
-+    hash = "sha256-jUug2L19QJf9CjiNQTHeQMNaxdvlKkdgt52PHSnvLmM=";
-   };
- 
-   nativeBuildInputs = [
+maintainer commit must precede the package one -- each commit should not depend on its children
