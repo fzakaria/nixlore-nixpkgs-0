@@ -1,39 +1,41 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] diffoscope: 301 -> 302
-Date: Wed, 01 Oct 2025 20:57:54 +0000
-Message-ID: <447829.patch.7e410a4f6f7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] diffoscope: convert to pyproject = true
+Date: Wed, 01 Oct 2025 20:57:55 +0000
+Message-ID: <447829.patch.fd977e792d39@nixpkgs.nixlore.dev>
 In-Reply-To: <447829@nixpkgs.nixlore.dev>
 References: <447829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447829/commits/7e410a4f6f7c7c081a7519e6ee38991ddcbcb4df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447829/commits/fd977e792d393b95761724358d2a52017f0a7360
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://diffoscope.org/news/diffoscope-302-released/
-(cherry picked from commit 201da4580bfbac40931dc51b41727c7a00fe82a9)
+(cherry picked from commit 6b8187ff255816cef743ae9012aa5dfa7213b3d6)
 ---
- pkgs/by-name/di/diffoscope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/di/diffoscope/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index e41dbb45452c..bb3dcbc87cf4 100644
+index bb3dcbc87cf4..d33b581cb277 100644
 --- a/pkgs/by-name/di/diffoscope/package.nix
 +++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -106,12 +106,12 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
+@@ -107,7 +107,7 @@ in
  python.pkgs.buildPythonApplication rec {
    pname = "diffoscope";
--  version = "301";
-+  version = "302";
-   format = "setuptools";
+   version = "302";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchurl {
      url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-piTdP812LgcxvvgvUOKUrkxVXCbclyQW8dp84beT7H4=";
-+    hash = "sha256-PngiG+nPaPrGHt+uTeH7R+MlKjPXFxfkFiDo6+pssTw=";
-   };
+@@ -135,6 +135,8 @@ python.pkgs.buildPythonApplication rec {
+     installShellFiles
+   ];
  
-   outputs = [
++  build-system = with python.pkgs; [ setuptools ];
++
+   # Most of the non-Python dependencies here are optional command-line tools for various file-format parsers.
+   # To help figuring out what's missing from the list, run: ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
+   #
