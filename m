@@ -1,54 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/29] python3Packages.aiounifi: 86 -> 87
-Date: Wed, 01 Oct 2025 12:33:02 +0000
-Message-ID: <447720.patch.df1cfc815b88@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/29] python313Packages.airos: 0.4.4 -> 0.5.3
+Date: Wed, 01 Oct 2025 12:33:03 +0000
+Message-ID: <447720.patch.cdaa44d3f27d@nixpkgs.nixlore.dev>
 In-Reply-To: <447720@nixpkgs.nixlore.dev>
 References: <447720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447720/commits/df1cfc815b88dbf91cf0b97c7e02c52240ab5037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447720/commits/cdaa44d3f27def9d55588ae478c51fa253dd86ca
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kane610/aiounifi/compare/v86...v87
+Diff: https://github.com/CoMPaTech/python-airos/compare/v0.4.4...v0.5.3
 
-Changelog: https://github.com/Kane610/aiounifi/releases/tag/v87
+Changelog: https://github.com/CoMPaTech/python-airos/releases/tag/v0.5.3
 ---
- pkgs/development/python-modules/aiounifi/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/airos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index 7ea8c9ae70d6..e616ce98ea3b 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -17,16 +17,16 @@
+diff --git a/pkgs/development/python-modules/airos/default.nix b/pkgs/development/python-modules/airos/default.nix
+index ca06f3d6b85a..23d9f10af086 100644
+--- a/pkgs/development/python-modules/airos/default.nix
++++ b/pkgs/development/python-modules/airos/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "aiounifi";
--  version = "86";
-+  version = "87";
+   pname = "airos";
+-  version = "0.4.4";
++  version = "0.5.3";
    pyproject = true;
  
--  disabled = pythonOlder "3.11";
-+  disabled = pythonOlder "3.13";
- 
-   src = fetchFromGitHub {
-     owner = "Kane610";
-     repo = "aiounifi";
+   disabled = pythonOlder "3.13";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "CoMPaTech";
+     repo = "python-airos";
      tag = "v${version}";
--    hash = "sha256-9SnNWJNfG0Z+XkZtth6yDRnPf0OiAHmiyTI0WQN+2SY=";
-+    hash = "sha256-+aObnX82erFXAdQ5hdj/ebMj9Xm5ZCooprt+UensDpM=";
+-    hash = "sha256-ngKe1hAVC1CRDSX0iTl/3wvpb61c0OFbU468CtjEbSU=";
++    hash = "sha256-P9IQ4MBjOZJksKipaq9+6Zgui9uO4zy2Rx74OCLPYCU=";
    };
  
-   postPatch = ''
-@@ -52,8 +52,6 @@ buildPythonPackage rec {
-     trustme
-   ];
- 
--  pytestFlags = [ "--asyncio-mode=auto" ];
--
-   pythonImportsCheck = [ "aiounifi" ];
- 
-   meta = with lib; {
+   build-system = [ setuptools ];
