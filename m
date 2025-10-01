@@ -1,19 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: fix the buildEnv if extensionName is not present for an extension
-Date: Wed, 01 Oct 2025 10:20:19 +0000
-Message-ID: <447422.r3288448055@nixpkgs.nixlore.dev>
-In-Reply-To: <447422@nixpkgs.nixlore.dev>
-References: <447422@nixpkgs.nixlore.dev>
+Subject: Re: First-class GitHub team support for review requests
+Date: Wed, 01 Oct 2025 10:24:03 +0000
+Message-ID: <447514.c3355685659@nixpkgs.nixlore.dev>
+In-Reply-To: <447514@nixpkgs.nixlore.dev>
+References: <447514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447422#pullrequestreview-3288448055
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3355685659
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Glad this was brought up though, allowing company-associated teams (in [whichever form](https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3352989347)) should definitely need approval by the SC, because it's more visible than just `lib.teams`.
 
-This sounds like a hacky way to work around a packaging bug to me.
+Before we ask the Nixpkgs core team to decide what to do here or whether this needs to be escalated *by them* to the SC or board, we should seek consensus among contributors and the Nixpkgs CI team.
 
-Also, `buildPecl` is already setting `extensionName` to `pname` already by default?
+> This avoids the question of whether companies should be allowed to have GitHub teams, but also wouldn't work for my use case.
+
+That's an interesting note. Can you elaborate on your use case? It sounds like this could potentially be a conflict of interest for you, that we need to keep in mind when discussing this.
