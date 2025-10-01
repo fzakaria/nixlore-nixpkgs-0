@@ -1,16 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scotch: 7.0.9 -> 7.0.10
-Date: Wed, 01 Oct 2025 06:28:20 +0000
-Message-ID: <447645.c3354928603@nixpkgs.nixlore.dev>
-In-Reply-To: <447645@nixpkgs.nixlore.dev>
-References: <447645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 5.6.1 -> 5.6.2
+Date: Wed, 01 Oct 2025 06:29:19 +0000
+Message-ID: <447594.r3287719063@nixpkgs.nixlore.dev>
+In-Reply-To: <447594@nixpkgs.nixlore.dev>
+References: <447594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447645#issuecomment-3354928603
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447594#pullrequestreview-3287719063
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build petsc
-@ofborg build mumps
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
