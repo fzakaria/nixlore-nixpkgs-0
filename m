@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "hukaidong" <hukaidong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcec: enable build on darwin platform
-Date: Tue, 30 Sep 2025 22:15:48 +0000
-Message-ID: <445550.c3353968718@nixpkgs.nixlore.dev>
-In-Reply-To: <445550@nixpkgs.nixlore.dev>
-References: <445550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.5.11 -> 1.6.42
+Date: Wed, 01 Oct 2025 00:04:00 +0000
+Message-ID: <445315.c3354175837@nixpkgs.nixlore.dev>
+In-Reply-To: <445315@nixpkgs.nixlore.dev>
+References: <445315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445550#issuecomment-3353968718
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445315#issuecomment-3354175837
+X-GitHub-Login: hukaidong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edejong thanks again for your contribution. i hope you will be able to find all the resources you need to succeed going forward. if you ever get caught up and need a hand please reach out to the appropriate teams. and if all else fails at least you have a couple names from this PR you can ping 😄
+auto update kicks in already. Close this pr because of the version superseded
