@@ -1,122 +1,55 @@
-From: "Kajus Naujokaitis" <kajus.naujokaitis@unikie.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alpaca: 6.1.7 -> 8.1.1
-Date: Wed, 01 Oct 2025 16:25:06 +0000
-Message-ID: <447776.patch.a33603a30728@nixpkgs.nixlore.dev>
-In-Reply-To: <447776@nixpkgs.nixlore.dev>
-References: <447776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {nodePackages,vimPlugins}.coc-vetur: drop
+Date: Wed, 01 Oct 2025 16:25:32 +0000
+Message-ID: <447777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447776/commits/a33603a30728fc7faf38c0f7ff621bb674abc57c
-X-GitHub-Login: kajusnau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447777
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alpaca/package.nix | 59 ++++++++++++++++++++----------
- 1 file changed, 39 insertions(+), 20 deletions(-)
+Vetur is unmaintained and only supports Vue 2. Vue recommends switching to Volar and Vue 3, which are supported.
 
-diff --git a/pkgs/by-name/al/alpaca/package.nix b/pkgs/by-name/al/alpaca/package.nix
-index 09f48fdf86a9..d7817a81488c 100644
---- a/pkgs/by-name/al/alpaca/package.nix
-+++ b/pkgs/by-name/al/alpaca/package.nix
-@@ -16,18 +16,22 @@
-   vte-gtk4,
-   libspelling,
-   nix-update-script,
-+  blueprint-compiler,
-+  libportal,
-+  webkitgtk_6_0,
-+  pipewire,
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "alpaca";
--  version = "6.1.7";
-+  version = "8.1.1";
-   pyproject = false; # Built with meson
- 
-   src = fetchFromGitHub {
-     owner = "Jeffser";
-     repo = "Alpaca";
-     tag = version;
--    hash = "sha256-9UXaJpkz9F2D490bMKU/xv+rgfrxstm1DuDwpMmydI0=";
-+    hash = "sha256-zZYz7hJocjhxFqsPgUj2jjNLOsoyHWLsZUBmCJyc87M=";
-   };
- 
-   nativeBuildInputs = [
-@@ -38,6 +42,7 @@ python3Packages.buildPythonApplication rec {
-     gobject-introspection
-     wrapGAppsHook4
-     desktop-file-utils
-+    blueprint-compiler
-   ];
- 
-   buildInputs = [
-@@ -45,24 +50,41 @@ python3Packages.buildPythonApplication rec {
-     gtksourceview5
-     vte-gtk4
-     libspelling
-+    libportal
-+    webkitgtk_6_0
-+    pipewire # pipewiresrc
-   ];
- 
--  dependencies = with python3Packages; [
--    pygobject3
--    requests
--    pillow
--    html2text
--    youtube-transcript-api
--    pydbus
--    odfpy
--    pyicu
--    matplotlib
--    openai
--    markitdown
--  ];
-+  dependencies =
-+    with python3Packages;
-+    [
-+      pygobject3
-+      requests
-+      pillow
-+      html2text
-+      youtube-transcript-api
-+      pydbus
-+      odfpy
-+      pyicu
-+      matplotlib
-+      openai
-+      markitdown
-+      gst-python
-+      opencv4
-+    ]
-+    ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
--  optional-dependencies = {
--    speech-to-text = [ python3Packages.openai-whisper ];
-+  optional-dependencies = with python3Packages; {
-+    speech-to-text = [
-+      openai-whisper
-+      pyaudio
-+    ];
-+    text-to-speech = [
-+      kokoro
-+      sounddevice
-+      spacy-models.en_core_web_sm
-+    ];
-+    image-tools = [ rembg ];
-   };
- 
-   dontWrapGApps = true;
-@@ -75,9 +97,6 @@ python3Packages.buildPythonApplication rec {
-         ollama
-       ]
-     }"
--    # Declared but not used in src/window.py, for later reference
--    # https://github.com/flatpak/flatpak/issues/3229
--    "--set FLATPAK_DEST ${placeholder "out"}"
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447777
+base-commit: 27ccbffc26f396d1d741b4bedbc56e11006c24fe
