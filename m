@@ -1,15 +1,15 @@
-From: "weirdrock" <weirdrock@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rimsort: 1.0.30 -> 1.0.47, fix desktop item
-Date: Wed, 01 Oct 2025 17:06:09 +0000
-Message-ID: <447727.c3357314093@nixpkgs.nixlore.dev>
-In-Reply-To: <447727@nixpkgs.nixlore.dev>
-References: <447727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nodePackages,vimPlugins}.coc-rls: drop
+Date: Wed, 01 Oct 2025 17:07:37 +0000
+Message-ID: <447754.merged.1759338457@nixpkgs.nixlore.dev>
+In-Reply-To: <447754@nixpkgs.nixlore.dev>
+References: <447754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447727#issuecomment-3357314093
-X-GitHub-Login: weirdrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447754
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this. Looks good, but could you please pull in the desktop item fix too? I'll close my pr then
+Merged into master as f2b08606c45f9aa3d087b7acdfd1f21f2f72a580.
