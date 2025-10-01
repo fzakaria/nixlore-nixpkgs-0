@@ -1,112 +1,86 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gajim: switch to libspelling for spell checking
-Date: Wed, 01 Oct 2025 13:36:11 +0000
-Message-ID: <447737.patch.95e9a5656528@nixpkgs.nixlore.dev>
-In-Reply-To: <447737@nixpkgs.nixlore.dev>
-References: <447737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cyrus_sasl: fix build with gcc15
+Date: Wed, 01 Oct 2025 13:36:38 +0000
+Message-ID: <447738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447737/commits/95e9a565652829a5f1bf0fa76772d86b350c3fb7
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447738
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Enable tests
----
- .../instant-messengers/gajim/default.nix      | 34 +++++++------------
- 1 file changed, 12 insertions(+), 22 deletions(-)
+- add patch from fedora that combines merged upstream PR:
+https://www.github.com/cyrusimap/cyrus-sasl/pull/869
+with extra fixes for md5 that was removed upstream on master:
+https://www.github.com/cyrusimap/cyrus-sasl/pull/789
 
-diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-index ca597422b8c0..943dc7cbba3d 100644
---- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   fetchFromGitLab,
-   gettext,
--  wrapGAppsHook3,
-+  wrapGAppsHook4,
- 
-   # Native dependencies
-   python3,
-@@ -13,10 +13,6 @@
-   glib-networking,
-   libadwaita,
- 
--  # Test dependencies
--  xvfb-run,
--  dbus,
--
-   # Optional dependencies
-   enableJingle ? true,
-   farstream,
-@@ -31,11 +27,11 @@
-   enableRST ? true,
-   docutils,
-   enableSpelling ? true,
--  gspell,
-+  libspelling,
-   enableUPnP ? true,
-   gupnp-igd,
-   enableAppIndicator ? true,
--  libappindicator-gtk3,
-+  libappindicator,
-   enableSoundNotifications ? true,
-   gsound,
-   extraPythonPackages ? ps: [ ],
-@@ -70,14 +66,14 @@ python3.pkgs.buildPythonApplication rec {
-     libnice
-   ]
-   ++ lib.optional enableSecrets libsecret
--  ++ lib.optional enableSpelling gspell
-+  ++ lib.optional enableSpelling libspelling
-   ++ lib.optional enableUPnP gupnp-igd
--  ++ lib.optional enableAppIndicator libappindicator-gtk3
-+  ++ lib.optional enableAppIndicator libappindicator
-   ++ lib.optional enableSoundNotifications gsound;
- 
-   nativeBuildInputs = [
-     gettext
--    wrapGAppsHook3
-+    wrapGAppsHook4
-     gobject-introspection
-     libadwaita
-   ];
-@@ -112,6 +108,9 @@ python3.pkgs.buildPythonApplication rec {
-       qrcode
-       sqlalchemy
-       emoji
-+
-+      gobject-introspection
-+      libadwaita
-     ]
-     ++ lib.optionals enableE2E [
-       pycrypto
-@@ -121,23 +120,14 @@ python3.pkgs.buildPythonApplication rec {
-     ++ extraPythonPackages python3.pkgs;
- 
-   nativeCheckInputs = [
--    xvfb-run
--    dbus
-+    gobject-introspection
-+    libadwaita
-   ];
- 
-   checkPhase = ''
--    xvfb-run dbus-run-session \
--      --config-file=${dbus}/share/dbus-1/session.conf \
--      ${python3.interpreter} -m unittest discover -s test/gui -v
--    ${python3.interpreter} -m unittest discover -s test/common -v
-+    ${python3.interpreter} -m unittest discover -s test -v
-   '';
- 
--  # test are broken in 1.7.3, 1.8.0
--  doCheck = false;
--
--  # necessary for wrapGAppsHook3
--  strictDeps = false;
--
-   meta = {
-     homepage = "http://gajim.org/";
-     description = "Jabber client written in PyGTK";
+Fixes build failure with gcc15:
+```
+md5.c:139:8: error: too many arguments to function 'MD5_memcpy'; expected 0, have 3
+  139 |        MD5_memcpy
+      |        ^~~~~~~~~~
+  140 |        ((POINTER)&context->buffer[index], (POINTER)input, partLen); MD5Transform
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+md5.c:62:13: note: declared here
+   62 | static void MD5_memcpy PROTO_LIST ((POINTER, POINTER, unsigned int));
+      |             ^~~~~~~~~~
+md5.c:140:69: error: too many arguments to function 'MD5Transform'; expected 0, have 2
+  140 |        ((POINTER)&context->buffer[index], (POINTER)input, partLen); MD5Transform
+      |                                                                     ^~~~~~~~~~~~
+  141 |        (context->state, context->buffer);
+      |         ~~~~~~~~~~~~~~
+md5.c:57:13: note: declared here
+   57 | static void MD5Transform PROTO_LIST ((UINT4 [4], const unsigned char [64]));
+      |             ^~~~~~~~~~~~
+```
+---
+
+Tested build with:
+```bash
+nix-build --expr 'with import ./. {}; cyrus_sasl.override { stdenv = gcc15Stdenv; buildPackages = buildPackages // { stdenv = gcc15Stdenv; }; }'
+```
+Part of fixes for gcc15 update:
+https://github.com/NixOS/nixpkgs/pull/440456
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447738
+base-commit: bb8ff7257a20f774612c856babf0627962ab15d8
