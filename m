@@ -1,53 +1,187 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "blenderfreaky" <blenderfreaky@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unified-memory-framework: init at 1.0.3
-Date: Wed, 01 Oct 2025 05:23:54 +0000
-Message-ID: <447643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unified-memory-framework: init at 1.0.3
+Date: Wed, 01 Oct 2025 05:23:55 +0000
+Message-ID: <447643.patch.1346c490888b@nixpkgs.nixlore.dev>
+In-Reply-To: <447643@nixpkgs.nixlore.dev>
+References: <447643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447643/commits/1346c490888ba372371d001541009a3bdf632527
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../un/unified-memory-framework/package.nix   | 162 ++++++++++++++++++
+ 1 file changed, 162 insertions(+)
+ create mode 100644 pkgs/by-name/un/unified-memory-framework/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447643
-base-commit: 3a86f4f4bea82ca534ced3fceaac48511d7341f1
+diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
+new file mode 100644
+index 000000000000..eee9ed639a9f
+--- /dev/null
++++ b/pkgs/by-name/un/unified-memory-framework/package.nix
+@@ -0,0 +1,162 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  lib,
++  cmake,
++  ninja,
++  level-zero,
++  hwloc,
++  autoconf,
++  onetbb,
++  numactl,
++  jemalloc,
++  pkg-config,
++  cudaPackages,
++  useJemalloc ? true,
++  config,
++  cudaSupport ? config.cudaSupport,
++  ctestCheckHook,
++  gtest,
++  gbenchmark,
++  python3,
++  sphinx,
++  buildDocs ? true,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "unified-memory-framework";
++  version = "1.0.3";
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++  ]
++  ++ lib.optionals useJemalloc [
++    autoconf
++  ]
++  ++ lib.optionals buildDocs [
++    python3
++    sphinx
++  ];
++
++  buildInputs = [
++    onetbb
++    level-zero
++  ]
++  ++ lib.optionals useJemalloc [
++    hwloc
++  ]
++  ++ lib.optionals cudaSupport [
++    cudaPackages.cuda_cudart
++  ]
++  ++ lib.optionals finalAttrs.doCheck [
++    numactl
++    gtest
++    gbenchmark
++  ];
++
++  src = fetchFromGitHub {
++    owner = "oneapi-src";
++    repo = "unified-memory-framework";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-j7qQwBetICf1sTz+ssZQLm9P0SiH68lcEvtV1YLuW5s=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "gtest-use-find_package.patch";
++      url = "https://github.com/oneapi-src/unified-memory-framework/commit/503d302a72f719a3f11fce0e610f07a3793549d9.patch";
++      hash = "sha256-T29pJuWGcj/Kfw3VNW5lNBG5OrBsB1UAvwroQ+km4Vs=";
++    })
++  ];
++
++  postPatch = ''
++    # The CMake tries to find out the version via git.
++    # Since we're not in a clone, git describe won't work.
++    substituteInPlace cmake/helpers.cmake \
++      --replace-fail "git describe --always" "echo v${finalAttrs.version}"
++
++    # By default, it'd try to install into the CMake binary dir,
++    # causing the package to link to /build
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "\''${jemalloc_targ_BINARY_DIR}" "$out/jemalloc"
++  '';
++
++  # If included, jemalloc needs to be vendored, as they don't support using a pre-built version
++  # and they compile with specific flags that the nixpkgs version doesn't (and shouldn't) set.
++  # autoconf wants to write files, so we copy the source to the build directory
++  # where we can make it writable
++  preConfigure = lib.optionalString useJemalloc ''
++    # by default this will point to /build/jemalloc
++    cp -r ${jemalloc.src} ../jemalloc
++    chmod -R u+w ../jemalloc
++  '';
++
++  preInstall = lib.optionalString useJemalloc ''
++    mkdir -p $out/jemalloc
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeBool "UMF_BUILD_CUDA_PROVIDER" cudaSupport)
++    (lib.cmakeBool "UMF_BUILD_LEVEL_ZERO_PROVIDER" true)
++
++    (lib.cmakeBool "UMF_BUILD_LIBUMF_POOL_JEMALLOC" useJemalloc)
++
++    (lib.cmakeBool "UMF_BUILD_TESTS" finalAttrs.doCheck)
++    # We won't be able to run these inside the sandbox, so no use in building them
++    (lib.cmakeBool "UMF_BUILD_GPU_TESTS" false)
++    (lib.cmakeBool "UMF_BUILD_BENCHMARKS" false)
++    (lib.cmakeBool "UMF_BUILD_EXAMPLES" false)
++    (lib.cmakeBool "UMF_BUILD_GPU_EXAMPLES" false)
++  ]
++  ++ lib.optionals useJemalloc [
++    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
++    (lib.cmakeBool "FETCHCONTENT_QUIET" false)
++
++    # by default this will point to /build/jemalloc
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_JEMALLOC_TARG" "../../jemalloc")
++  ];
++
++  nativeCheckInputs = [
++    ctestCheckHook
++  ];
++
++  doCheck = true;
++  dontUseNinjaCheck = true;
++
++  NIX_LDFLAGS = lib.optionalString finalAttrs.doCheck "-rpath ${
++    lib.makeLibraryPath [
++      onetbb
++    ]
++  }";
++
++  disabledTests = [
++    # These tests try to access sysfs, which is unavailable in the sandbox
++    "test_memspace_highest_capacity"
++    "test_memtarget"
++    "test_provider_tracking_fixture_tests"
++    "test_scalable_coarse_file"
++
++    # Flaky
++    "test_provider_file_memory_ipc"
++  ];
++
++  meta = {
++    homepage = "https://github.com/oneapi-src/unified-memory-framework";
++    changelog = "https://github.com/oneapi-src/unified-memory-framework/releases/tag/v${finalAttrs.version}";
++    description = "Library for constructing allocators and memory pools";
++    longDescription = ''
++      A library for constructing allocators and memory pools.
++      It also contains broadly useful abstractions and utilities for memory management.
++      UMF allows users to manage multiple memory pools characterized by different attributes,
++      allowing certain allocation types to be isolated from others and allocated using different hardware resources as required.
++    '';
++    platforms = lib.platforms.all;
++    license = [
++      lib.licenses.asl20
++      lib.licenses.llvm-exception
++    ];
++    maintainers = [ lib.maintainers.blenderfreaky ];
++  };
++})
