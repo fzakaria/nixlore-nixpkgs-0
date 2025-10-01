@@ -1,53 +1,68 @@
-From: "myypo" <myypo@users.noreply.github.com>
+From: "myypo" <nikirsmcgl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restate: 1.4.4 -> 1.5.1
-Date: Wed, 01 Oct 2025 16:19:21 +0000
-Message-ID: <447772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restate: 1.4.4 -> 1.5.1
+Date: Wed, 01 Oct 2025 16:19:22 +0000
+Message-ID: <447772.patch.367700fc928c@nixpkgs.nixlore.dev>
+In-Reply-To: <447772@nixpkgs.nixlore.dev>
+References: <447772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447772/commits/367700fc928caed8933a4292819be995cccc9382
 X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/re/restate/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447772
-base-commit: 70f7a92cc58016a6a8ee40ccb5dffb42993288ab
+diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
+index 6ac10e20bda2..1f147e49da4d 100644
+--- a/pkgs/by-name/re/restate/package.nix
++++ b/pkgs/by-name/re/restate/package.nix
+@@ -25,16 +25,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "restate";
+-  version = "1.4.4";
++  version = "1.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "restatedev";
+     repo = "restate";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OtDVYGYoUpocy3c9ZDKbE5ZqGRLewJMvABj2QQxJQ80=";
++    hash = "sha256-NMT1/Oy0EmAtGqHMK3FL/MZczKz//hXkpKWhQ4S3tLw=";
+   };
+ 
+-  cargoHash = "sha256-OWSFnVqyI2qV0IEXKOAp2QMs2qmjzS0UINVo+nu296g=";
++  cargoHash = "sha256-M7p20eeaxijlGjYBAAwmK4y/58eo7NysoK+Gvs86SNo=";
+ 
+   env = {
+     PROTOC = lib.getExe protobuf;
+@@ -51,22 +51,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
+             "-C force-unwind-tables"
+             "--cfg uuid_unstable"
+             "--cfg tokio_unstable"
+-            "--cfg tokio_taskdump"
+           ];
+ 
+           "aarch64-unknown-linux-gnu" = self.build ++ [
+             # Enable frame pointers to support Parca (https://github.com/parca-dev/parca-agent/pull/1805)
+             "-C force-frame-pointers=yes"
++            "--cfg tokio_taskdump"
+           ];
+ 
+           "x86_64-unknown-linux-musl" = self.build ++ [
+             "-C link-self-contained=yes"
++            "--cfg tokio_taskdump"
+           ];
+ 
+           "aarch64-unknown-linux-musl" = self.build ++ [
+             # Enable frame pointers to support Parca (https://github.com/parca-dev/parca-agent/pull/1805)
+             "-C force-frame-pointers=yes"
+             "-C link-self-contained=yes"
++            "--cfg tokio_taskdump"
+           ];
+         });
+       in
