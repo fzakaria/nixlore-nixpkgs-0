@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python312Packages.mypy-boto3-mediatailor: 1.40.0 -> 1.40.42
-Date: Wed, 01 Oct 2025 06:43:01 +0000
-Message-ID: <447652.patch.3ffde58703ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] python312Packages.mypy-boto3-quicksight: 1.40.29 -> 1.40.42
+Date: Wed, 01 Oct 2025 06:43:02 +0000
+Message-ID: <447652.patch.8e30132c76b5@nixpkgs.nixlore.dev>
 In-Reply-To: <447652@nixpkgs.nixlore.dev>
 References: <447652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447652/commits/3ffde58703ce3b6be0f5551cd73a62634544fecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447652/commits/8e30132c76b58d068f5f8415c9a69e83762af8d1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e1ececcd9cd5..fb569dd2a3d9 100644
+index fb569dd2a3d9..b37e0087ee06 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -889,8 +889,8 @@ rec {
-       "sha256-hkzc8MTCssJPCjME7CMCVewYgNf9Gz/c68hAC3fuKnE=";
+@@ -1073,8 +1073,8 @@ rec {
+       "sha256-g5Mh+Uz/YrF4v7GV3kPUarzTr0miTUioaMaxwYUX4p0=";
  
-   mypy-boto3-mediatailor =
--    buildMypyBoto3Package "mediatailor" "1.40.0"
--      "sha256-1uTPx4K0dGJfRPupXqkRKTOifmVzNhDgvaBYPpd0A4c=";
-+    buildMypyBoto3Package "mediatailor" "1.40.42"
-+      "sha256-wTzLtvXBVTEs1ywAw8sL92Xzyo9TOscaIptPE1oHrUg=";
+   mypy-boto3-quicksight =
+-    buildMypyBoto3Package "quicksight" "1.40.29"
+-      "sha256-SaFCAROxWpTo4sqW3FOhFeu9haAy4fX1IxfEPOXTnVI=";
++    buildMypyBoto3Package "quicksight" "1.40.42"
++      "sha256-N2azeTi2ixXGbVbeYYFly4/Mui56T6DlLKnZRD0Kp14=";
  
-   mypy-boto3-medical-imaging =
-     buildMypyBoto3Package "medical-imaging" "1.40.31"
+   mypy-boto3-ram =
+     buildMypyBoto3Package "ram" "1.40.18"
