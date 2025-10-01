@@ -1,29 +1,15 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "IzumiRaine" <IzumiRaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vaultwarden: Allow multiple environment files
-Date: Wed, 01 Oct 2025 15:35:52 +0000
-Message-ID: <446345.rc2395045242@nixpkgs.nixlore.dev>
-In-Reply-To: <446345.rc2394618999@nixpkgs.nixlore.dev>
-References: <446345@nixpkgs.nixlore.dev> <446345.rc2394618999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-workspace: apply patch to fix crash with media applet
+Date: Wed, 01 Oct 2025 17:45:16 +0000
+Message-ID: <446469.c3357435051@nixpkgs.nixlore.dev>
+In-Reply-To: <446469@nixpkgs.nixlore.dev>
+References: <446469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446345#discussion_r2395045242
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446469#issuecomment-3357435051
+X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-> @@ -172,16 +172,17 @@ in
-> [...]
->        example = "/var/lib/vaultwarden.env";
->        description = ''
-> -        Additional environment file as defined in {manpage}`systemd.exec(5)`.
-> +        Additional environment file or files as defined in {manpage}`systemd.exec(5)`.
->  
->          Secrets like {env}`ADMIN_TOKEN` and {env}`SMTP_PASSWORD`
->          should be passed to the service without adding them to the world-readable Nix store.
-> +        NB: If passing a relative path like `./env-file`, the file will be moved to the Nix store. Use [agenix](https://github.com/ryantm/agenix) or [sops-nix](https://github.com/Mic92/sops-nix) if you want to distribute secrets this way.
-
-Thinking about it: If you are using a flake, checked-in files end up in store regardless of whether you refer to them or not. (See my above example, referencing the flake-source-directory).
-
-I think, I'll just drop this change. It's a whole can of worms and, as this discussion shows, probably not the right place to be delved into.
+I am seeing this crash on NixOS 25.05. Would it be possible to get this patch backported?
