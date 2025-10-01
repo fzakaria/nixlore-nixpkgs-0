@@ -1,46 +1,17 @@
-From: "Konrad Malik" <konrad.malik@gmail.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-go: fix populate version
-Date: Wed, 01 Oct 2025 21:37:11 +0000
-Message-ID: <447837.patch.535a331233e6@nixpkgs.nixlore.dev>
-In-Reply-To: <447837@nixpkgs.nixlore.dev>
-References: <447837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
+Date: Wed, 01 Oct 2025 21:39:01 +0000
+Message-ID: <447666.r3291232710@nixpkgs.nixlore.dev>
+In-Reply-To: <447666@nixpkgs.nixlore.dev>
+References: <447666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447837/commits/535a331233e6362a5727d8418c7fc73436c60a40
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447666#pullrequestreview-3291232710
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-go/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/va/vacuum-go/package.nix b/pkgs/by-name/va/vacuum-go/package.nix
-index e5f6bb56ceea..e478efc3e616 100644
---- a/pkgs/by-name/va/vacuum-go/package.nix
-+++ b/pkgs/by-name/va/vacuum-go/package.nix
-@@ -15,6 +15,8 @@ buildGoModule (finalAttrs: {
-     # using refs/tags because simple version gives: 'the given path has multiple possibilities' error
-     tag = "v${finalAttrs.version}";
-     hash = "sha256-vsdSRsfGXjWlYxl3a6cGWJ7IadLP7KIM3lFkUlboTj4=";
-+    # needed to set the proper version
-+    leaveDotGit = true;
-   };
- 
-   vendorHash = "sha256-+GkxN20mZD/ZBTCjmjiDcEAJix2Ssn9HsNrUtQkrI18=";
-@@ -23,10 +25,12 @@ buildGoModule (finalAttrs: {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X main.version=v${finalAttrs.version}"
-   ];
- 
--  subPackages = [ "./vacuum.go" ];
-+  # separate module (another main package)
-+  excludedPackages = [ "./plugin/sample" ];
-+  # require plugin/sample
-+  checkFlags = [ "-skip=^TestApplyRules_TestRules_Custom_JS|^Test_Issue486$" ];
- 
-   passthru = {
-     tests.version = testers.testVersion {
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
