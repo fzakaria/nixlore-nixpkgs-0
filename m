@@ -1,27 +1,51 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2025-06-28 -> 0-unstable-2025-09-30
-Date: Wed, 01 Oct 2025 05:25:30 +0000
-Message-ID: <447614.rc2393487949@nixpkgs.nixlore.dev>
-In-Reply-To: <447614.patch.066aef7e82dd@nixpkgs.nixlore.dev>
-References: <447614@nixpkgs.nixlore.dev> <447614.patch.066aef7e82dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlrc: 1.11.1 -> 1.12.0
+Date: Wed, 01 Oct 2025 05:34:07 +0000
+Message-ID: <447613.c3354821459@nixpkgs.nixlore.dev>
+In-Reply-To: <447613@nixpkgs.nixlore.dev>
+References: <447613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447614#discussion_r2393487949
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447613#issuecomment-3354821459
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-> @@ -47,6 +48,13 @@ melpaBuild {
-> [...]
->      })
-> +
-> +    # Revert using quelpa repo to get check inputs
-> +    (fetchpatch2 {
-> +      url = "https://github.com/manateelazycat/lsp-bridge/commit/a999c8432817a806ed9ad74b5e918ab9612bd09b.patch";
-> +      revert = true;
-> +      hash = "sha256-NK6hooWn78Hk26tcQbIwUiiJuQ/hhlbLK+pgiZT//fI=";
-> +    })
+## `nixpkgs-review` result
 
-I think `fetchpatch` is better here since `fetchpatch2` by default is not reproducible.  See https://github.com/NixOS/nixpkgs/pull/406131#issuecomment-3288561990
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 447613`
+Commit: [`2e4222fa7c535f269698c770c09f03b94149e346`](https://github.com/NixOS/nixpkgs/commit/2e4222fa7c535f269698c770c09f03b94149e346) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e4222fa7c535f269698c770c09f03b94149e346..pull/447613/head))
+Merge: [`d310bf0f8a09d2c7ab4e8c43d0b88d3d37c07661`](https://github.com/NixOS/nixpkgs/commit/d310bf0f8a09d2c7ab4e8c43d0b88d3d37c07661)
+
+Logs: https://github.com/osbm/nixpkgs-review-gha/actions/runs/18152312072
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tlrc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tlrc
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tlrc
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tlrc
