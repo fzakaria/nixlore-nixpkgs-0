@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "aviralgarg05" <aviralgarg05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.PerlStrip: init at 1.2
-Date: Wed, 01 Oct 2025 11:31:33 +0000
-Message-ID: <447582.c3355896972@nixpkgs.nixlore.dev>
-In-Reply-To: <447582@nixpkgs.nixlore.dev>
-References: <447582@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_python313Packages.grpcio_1.71.0_?= =?utf-8?q?=E2=86=92_1.74.0?=
+Date: Wed, 01 Oct 2025 11:32:22 +0000
+Message-ID: <447702.c3355899549@nixpkgs.nixlore.dev>
+In-Reply-To: <447702@nixpkgs.nixlore.dev>
+References: <447702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447582#issuecomment-3355896972
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447702#issuecomment-3355899549
+X-GitHub-Login: aviralgarg05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't need to resubmit the pr, just amend your commit and force push :)
+I would like to solve the issue for hacktoberfest
