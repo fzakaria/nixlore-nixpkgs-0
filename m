@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.pyvesync: 2.1.18 -> 3.0.0
-Date: Wed, 01 Oct 2025 11:31:58 +0000
-Message-ID: <446096.closed.1759318318@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 11:32:00 +0000
+Message-ID: <446096.reopened.1759318320@nixpkgs.nixlore.dev>
 In-Reply-To: <446096@nixpkgs.nixlore.dev>
 References: <446096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
