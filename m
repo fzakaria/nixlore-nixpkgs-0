@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-09-14 -> 0-unstable-2025-09-26
-Date: Wed, 01 Oct 2025 22:55:53 +0000
-Message-ID: <447703.merged.1759359353@nixpkgs.nixlore.dev>
-In-Reply-To: <447703@nixpkgs.nixlore.dev>
-References: <447703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mackerel-agent: 0.85.1 -> 0.85.2
+Date: Wed, 01 Oct 2025 22:56:36 +0000
+Message-ID: <447712.merged.1759359396@nixpkgs.nixlore.dev>
+In-Reply-To: <447712@nixpkgs.nixlore.dev>
+References: <447712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447712
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 973ecf8b61046a1076e32a33ad23ee5f7f02fbec.
+Merged into master as 3ad69ea44e803a2d34228abce69ae37c6cd508d7.
