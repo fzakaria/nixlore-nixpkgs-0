@@ -1,15 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tts-mod-vault: init at 1.3.0
-Date: Wed, 01 Oct 2025 08:02:12 +0000
-Message-ID: <447626.c3355198305@nixpkgs.nixlore.dev>
-In-Reply-To: <447626@nixpkgs.nixlore.dev>
-References: <447626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glide-browser: init
+Date: Wed, 01 Oct 2025 08:04:21 +0000
+Message-ID: <447604.rc2393774794@nixpkgs.nixlore.dev>
+In-Reply-To: <447604.patch.dafa6bf14780@nixpkgs.nixlore.dev>
+References: <447604@nixpkgs.nixlore.dev> <447604.patch.dafa6bf14780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447626#issuecomment-3355198305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447604#discussion_r2393774794
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please install desktop and icon file
+> diff --git a/pkgs/by-name/gl/glide-browser/package.nix b/pkgs/by-name/gl/glide-browser/package.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +let
+> +  glideVersion = "0.1.50a";
+> +  glideRevision = "f6e73484aff9";
+> +  firefoxVersion = "144.0b6";
+> +
+> +  firefoxSrc = fetchurl {
+> +    url = "mirror://mozilla/firefox/releases/${firefoxVersion}/source/firefox-${firefoxVersion}.source.tar.xz";
+> +    sha512 = "sha512-sOg5hRPbfeHxZBK+26UZs9MHAiwOrcHBFPOtJHrDaMAnvZaPmKOMQQdsHm4GyW7DghIw1HD0+ATlH/Ce3oSmGA==";
+
+```suggestion
+    hash = "sha512-sOg5hRPbfeHxZBK+26UZs9MHAiwOrcHBFPOtJHrDaMAnvZaPmKOMQQdsHm4GyW7DghIw1HD0+ATlH/Ce3oSmGA==";
+```
