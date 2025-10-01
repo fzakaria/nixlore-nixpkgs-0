@@ -1,19 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: First-class GitHub team support for review requests
-Date: Wed, 01 Oct 2025 03:59:46 +0000
-Message-ID: <447514.c3354637226@nixpkgs.nixlore.dev>
-In-Reply-To: <447514@nixpkgs.nixlore.dev>
-References: <447514@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs.steam.enable: Not launching at all
+Date: Wed, 01 Oct 2025 04:28:21 +0000
+Message-ID: <447318.c3354702225@nixpkgs.nixlore.dev>
+In-Reply-To: <447318@nixpkgs.nixlore.dev>
+References: <447318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3354637226
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447318#issuecomment-3354702225
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh I see what you meant now: Having `lib.teams` without a GitHub team (this would be `githubTeams = [ ]`). This avoids the question of whether companies should be allowed to have GitHub teams, but also wouldn't work for my use case.
-> 
-> Glad this was brought up though, allowing company-associated teams (in [whichever form](https://github.com/NixOS/nixpkgs/issues/447514#issuecomment-3352989347)) should definitely need approval by the SC, because it's more visible than just `lib.teams`.
+> [@flyingpeakock](https://github.com/flyingpeakock) This is different. Is it crashing repeatedly in a loop?
 
-So if we were to use `githubTeams = [ ]` to create each of the teams to create an sync up the teams, wouldn't a treewide pr be required? Because you have weird cases with `darwin-maintainers` and then `darwin-core`.
+Yes, I see now that your problem was that it isn't starting at all.
