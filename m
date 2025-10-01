@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal: fix cross compilation
-Date: Wed, 01 Oct 2025 05:21:06 +0000
-Message-ID: <437038.merged.1759296066@nixpkgs.nixlore.dev>
-In-Reply-To: <437038@nixpkgs.nixlore.dev>
-References: <437038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/systemd-boot: switch to runTest
+Date: Wed, 01 Oct 2025 10:42:14 +0000
+Message-ID: <436897.r3288511313@nixpkgs.nixlore.dev>
+In-Reply-To: <436897@nixpkgs.nixlore.dev>
+References: <436897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437038
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436897#pullrequestreview-3288511313
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78b310bf4c72f20feaa9b3f3a0a007e4ffccb083.
+Approved.
+
+Code LGTM, and all systemd-boot tests passed in a local nixpkgs-review on x86_64-linux, including `no-bootspec`.
+
+Reviewed-by: phaer <phaer@users.noreply.github.com>
