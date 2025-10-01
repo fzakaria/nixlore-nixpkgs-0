@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtail: 3.2.16 -> 3.2.18
-Date: Wed, 01 Oct 2025 21:55:00 +0000
-Message-ID: <447619.r3291272223@nixpkgs.nixlore.dev>
-In-Reply-To: <447619@nixpkgs.nixlore.dev>
-References: <447619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shuttle: 0.57.1 -> 0.57.3
+Date: Wed, 01 Oct 2025 21:55:21 +0000
+Message-ID: <447610.merged.1759355721@nixpkgs.nixlore.dev>
+In-Reply-To: <447610@nixpkgs.nixlore.dev>
+References: <447610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447619#pullrequestreview-3291272223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447610
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 383b0186473c6b530b3ad406ea39057303a7f0fe.
