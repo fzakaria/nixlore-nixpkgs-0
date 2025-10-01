@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus-prime-lite: 23.1std.1.993 -> 24.1std.0.1077
-Date: Wed, 01 Oct 2025 18:25:51 +0000
-Message-ID: <447339.r3290469175@nixpkgs.nixlore.dev>
-In-Reply-To: <447339@nixpkgs.nixlore.dev>
-References: <447339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: make name optional
+Date: Wed, 01 Oct 2025 19:19:46 +0000
+Message-ID: <447526.c3357807292@nixpkgs.nixlore.dev>
+In-Reply-To: <447526@nixpkgs.nixlore.dev>
+References: <447526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447339#pullrequestreview-3290469175
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447526#issuecomment-3357807292
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Patch OK, tests OK, light runtime testing OK.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+If you have a few minutes @philiptaron this is a small change and should be easy to review and provide a nice quality of life
