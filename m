@@ -1,59 +1,46 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "Konrad Malik" <konrad.malik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vacuum-go: fix populate version
-Date: Wed, 01 Oct 2025 21:37:10 +0000
-Message-ID: <447837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vacuum-go: fix populate version
+Date: Wed, 01 Oct 2025 21:37:11 +0000
+Message-ID: <447837.patch.535a331233e6@nixpkgs.nixlore.dev>
+In-Reply-To: <447837@nixpkgs.nixlore.dev>
+References: <447837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447837/commits/535a331233e6362a5727d8418c7fc73436c60a40
 X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since upstream moved to ReadBuildInfo instead of ldflags to set the version, it was reporting `unknown`.
-
-This PR fixes the issue by
-- adding leaveDotGit
-- building all packages except the one that was failing (it is a totally separate main package) and skipping related tests.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/va/vacuum-go/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447837
-base-commit: c61deb9a1d3f1ff3db8889d6bd4ecb0cd122fac8
+diff --git a/pkgs/by-name/va/vacuum-go/package.nix b/pkgs/by-name/va/vacuum-go/package.nix
+index e5f6bb56ceea..e478efc3e616 100644
+--- a/pkgs/by-name/va/vacuum-go/package.nix
++++ b/pkgs/by-name/va/vacuum-go/package.nix
+@@ -15,6 +15,8 @@ buildGoModule (finalAttrs: {
+     # using refs/tags because simple version gives: 'the given path has multiple possibilities' error
+     tag = "v${finalAttrs.version}";
+     hash = "sha256-vsdSRsfGXjWlYxl3a6cGWJ7IadLP7KIM3lFkUlboTj4=";
++    # needed to set the proper version
++    leaveDotGit = true;
+   };
+ 
+   vendorHash = "sha256-+GkxN20mZD/ZBTCjmjiDcEAJix2Ssn9HsNrUtQkrI18=";
+@@ -23,10 +25,12 @@ buildGoModule (finalAttrs: {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.version=v${finalAttrs.version}"
+   ];
+ 
+-  subPackages = [ "./vacuum.go" ];
++  # separate module (another main package)
++  excludedPackages = [ "./plugin/sample" ];
++  # require plugin/sample
++  checkFlags = [ "-skip=^TestApplyRules_TestRules_Custom_JS|^Test_Issue486$" ];
+ 
+   passthru = {
+     tests.version = testers.testVersion {
