@@ -1,56 +1,317 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wesnoth: move to pkgs/by-name, add maintainer
-Date: Wed, 01 Oct 2025 18:26:28 +0000
-Message-ID: <447802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wesnoth: move to pkgs/by-name
+Date: Wed, 01 Oct 2025 18:26:29 +0000
+Message-ID: <447802.patch.3bdfcf7a1012@nixpkgs.nixlore.dev>
+In-Reply-To: <447802@nixpkgs.nixlore.dev>
+References: <447802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447802/commits/3bdfcf7a101231c4952d851f4a25e98f3adb2a59
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved `wesnoth` to pkgs/by-name, please let me know if there are better practices for that.
-Added myself to package maintainers.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/we/wesnoth/package.nix | 135 ++++++++++++++++++++++++++++
+ pkgs/games/wesnoth/default.nix      | 125 --------------------------
+ pkgs/top-level/all-packages.nix     |  12 ---
+ 3 files changed, 135 insertions(+), 137 deletions(-)
+ create mode 100644 pkgs/by-name/we/wesnoth/package.nix
+ delete mode 100644 pkgs/games/wesnoth/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/447802
-base-commit: 070e1c6317fd697971ab6400a4f97a9679f0a467
+diff --git a/pkgs/by-name/we/wesnoth/package.nix b/pkgs/by-name/we/wesnoth/package.nix
+new file mode 100644
+index 000000000000..a50355909457
+--- /dev/null
++++ b/pkgs/by-name/we/wesnoth/package.nix
+@@ -0,0 +1,135 @@
++{
++  lib,
++  stdenv,
++  stdenvNoCC,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  SDL2,
++  SDL2_image,
++  SDL2_mixer,
++  SDL2_net,
++  SDL2_ttf,
++  pango,
++  gettext,
++  boost186,
++  libvorbis,
++  fribidi,
++  dbus,
++  libpng,
++  pcre,
++  openssl,
++  icu,
++  lua5_4,
++  curl,
++  nix-update-script,
++}:
++
++let
++  boost = boost186;
++  # wesnoth requires lua built with c++, see https://github.com/wesnoth/wesnoth/pull/8234
++  lua = lua5_4.override {
++    postConfigure = ''
++      makeFlagsArray+=("CC=$CXX")
++    '';
++  };
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "wesnoth";
++  version = "1.18.5";
++
++  src = fetchFromGitHub {
++    owner = "wesnoth";
++    repo = "wesnoth";
++    tag = finalAttrs.version;
++    hash = "sha256-0VZJAmaCg12x4S07H1kl5s2NGMEo/NSVnzMniREmPJk=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    SDL2
++    SDL2_image
++    SDL2_mixer
++    SDL2_net
++    SDL2_ttf
++    pango
++    gettext
++    boost
++    libvorbis
++    fribidi
++    dbus
++    libpng
++    pcre
++    openssl
++    icu
++    lua
++    curl
++  ];
++
++  cmakeFlags = [
++    "-DENABLE_SYSTEM_LUA=ON"
++  ];
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    app_name="The Battle for Wesnoth"
++    app_bundle="$out/Applications/$app_name.app"
++    app_contents="$app_bundle/Contents"
++    mkdir -p "$app_contents"
++    echo "APPL????" > "$app_contents/PkgInfo"
++    mv $out/bin "$app_contents/MacOS"
++    mv $out/share/wesnoth "$app_contents/Resources"
++    pushd ../projectfiles/Xcode
++    substitute Info.plist "$app_contents/Info.plist" \
++      --replace-fail ''\'''${EXECUTABLE_NAME}' wesnoth \
++      --replace-fail '$(PRODUCT_BUNDLE_IDENTIFIER)' org.wesnoth.Wesnoth \
++      --replace-fail ''\'''${PRODUCT_NAME}' "$app_name"
++    cp -r Resources/SDLMain.nib "$app_contents/Resources/"
++    install -m0644 Resources/{container-migration.plist,icon.icns} "$app_contents/Resources"
++    popd
++
++    # Make the game and dedicated server binary available for shell users
++    mkdir -p "$out/bin"
++    ln -s "$app_contents/MacOS/wesnothd" "$out/bin/wesnothd"
++    # Symlinking the game binary is unsifficient as it would be unable to
++    # find the bundle resources
++    cat << EOF > "$out/bin/wesnoth"
++    #!${stdenvNoCC.shell}
++    open -na "$app_bundle" --args "\$@"
++    EOF
++    chmod +x "$out/bin/wesnoth"
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      # the minor release number also denotes if this is a beta release:
++      # even is stable, odd is beta
++      "^(\\d+\\.\\d*[02468]\\.\\d+)$"
++    ];
++  };
++
++  meta = {
++    description = "Battle for Wesnoth, a free, turn-based strategy game with a fantasy theme";
++    longDescription = ''
++      The Battle for Wesnoth is a Free, turn-based tactical strategy
++      game with a high fantasy theme, featuring both single-player, and
++      online/hotseat multiplayer combat. Fight a desperate battle to
++      reclaim the throne of Wesnoth, or take hand in any number of other
++      adventures.
++    '';
++
++    homepage = "https://www.wesnoth.org/";
++    changelog = "https://github.com/wesnoth/wesnoth/blob/${finalAttrs.version}/changelog.md";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      niklaskorz
++    ];
++    platforms = lib.platforms.unix;
++    mainProgram = "wesnoth";
++  };
++})
+diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
+deleted file mode 100644
+index 1db4ae430e28..000000000000
+--- a/pkgs/games/wesnoth/default.nix
++++ /dev/null
+@@ -1,125 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  stdenvNoCC,
+-  fetchFromGitHub,
+-  cmake,
+-  pkg-config,
+-  SDL2,
+-  SDL2_image,
+-  SDL2_mixer,
+-  SDL2_net,
+-  SDL2_ttf,
+-  pango,
+-  gettext,
+-  boost,
+-  libvorbis,
+-  fribidi,
+-  dbus,
+-  libpng,
+-  pcre,
+-  openssl,
+-  icu,
+-  lua,
+-  curl,
+-  nix-update-script,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "wesnoth";
+-  version = "1.18.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "wesnoth";
+-    repo = "wesnoth";
+-    tag = finalAttrs.version;
+-    hash = "sha256-0VZJAmaCg12x4S07H1kl5s2NGMEo/NSVnzMniREmPJk=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    SDL2
+-    SDL2_image
+-    SDL2_mixer
+-    SDL2_net
+-    SDL2_ttf
+-    pango
+-    gettext
+-    boost
+-    libvorbis
+-    fribidi
+-    dbus
+-    libpng
+-    pcre
+-    openssl
+-    icu
+-    lua
+-    curl
+-  ];
+-
+-  cmakeFlags = [
+-    "-DENABLE_SYSTEM_LUA=ON"
+-  ];
+-
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    app_name="The Battle for Wesnoth"
+-    app_bundle="$out/Applications/$app_name.app"
+-    app_contents="$app_bundle/Contents"
+-    mkdir -p "$app_contents"
+-    echo "APPL????" > "$app_contents/PkgInfo"
+-    mv $out/bin "$app_contents/MacOS"
+-    mv $out/share/wesnoth "$app_contents/Resources"
+-    pushd ../projectfiles/Xcode
+-    substitute Info.plist "$app_contents/Info.plist" \
+-      --replace-fail ''\'''${EXECUTABLE_NAME}' wesnoth \
+-      --replace-fail '$(PRODUCT_BUNDLE_IDENTIFIER)' org.wesnoth.Wesnoth \
+-      --replace-fail ''\'''${PRODUCT_NAME}' "$app_name"
+-    cp -r Resources/SDLMain.nib "$app_contents/Resources/"
+-    install -m0644 Resources/{container-migration.plist,icon.icns} "$app_contents/Resources"
+-    popd
+-
+-    # Make the game and dedicated server binary available for shell users
+-    mkdir -p "$out/bin"
+-    ln -s "$app_contents/MacOS/wesnothd" "$out/bin/wesnothd"
+-    # Symlinking the game binary is unsifficient as it would be unable to
+-    # find the bundle resources
+-    cat << EOF > "$out/bin/wesnoth"
+-    #!${stdenvNoCC.shell}
+-    open -na "$app_bundle" --args "\$@"
+-    EOF
+-    chmod +x "$out/bin/wesnoth"
+-  '';
+-
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      # the minor release number also denotes if this is a beta release:
+-      # even is stable, odd is beta
+-      "^(\\d+\\.\\d*[02468]\\.\\d+)$"
+-    ];
+-  };
+-
+-  meta = {
+-    description = "Battle for Wesnoth, a free, turn-based strategy game with a fantasy theme";
+-    longDescription = ''
+-      The Battle for Wesnoth is a Free, turn-based tactical strategy
+-      game with a high fantasy theme, featuring both single-player, and
+-      online/hotseat multiplayer combat. Fight a desperate battle to
+-      reclaim the throne of Wesnoth, or take hand in any number of other
+-      adventures.
+-    '';
+-
+-    homepage = "https://www.wesnoth.org/";
+-    changelog = "https://github.com/wesnoth/wesnoth/blob/${finalAttrs.version}/changelog.md";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [
+-      niklaskorz
+-    ];
+-    platforms = lib.platforms.unix;
+-    mainProgram = "wesnoth";
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e39009dfeb3a..b68b2fe15612 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13917,18 +13917,6 @@ with pkgs;
+ 
+   warsow = callPackage ../games/warsow { };
+ 
+-  wesnoth = callPackage ../games/wesnoth {
+-    boost = boost186;
+-    # wesnoth requires lua built with c++, see https://github.com/wesnoth/wesnoth/pull/8234
+-    lua = lua5_4.override {
+-      postConfigure = ''
+-        makeFlagsArray+=("CC=$CXX")
+-      '';
+-    };
+-  };
+-
+-  wesnoth-dev = wesnoth;
+-
+   inherit (callPackage ../games/xonotic { })
+     xonotic-data
+     xonotic
