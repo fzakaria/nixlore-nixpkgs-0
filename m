@@ -1,21 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/slurm: different PlugStackConfig on different architectures
-Date: Wed, 01 Oct 2025 10:43:55 +0000
-Message-ID: <447698.c3355748367@nixpkgs.nixlore.dev>
-In-Reply-To: <447698@nixpkgs.nixlore.dev>
-References: <447698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.143.1 -> 1.144.1
+Date: Wed, 01 Oct 2025 10:47:37 +0000
+Message-ID: <447599.c3355758752@nixpkgs.nixlore.dev>
+In-Reply-To: <447599@nixpkgs.nixlore.dev>
+References: <447599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447698#issuecomment-3355748367
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447599#issuecomment-3355758752
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not convinced that this is a NixOS bug:
+## `nixpkgs-review` result
 
-> All slurm nodes and the server must have identical config files. This includes the paths of the included configurations.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Is that actually the case? Yes, the config files need to provide the same config, but they do not need to be identical (?) What happens if you provide config files that differ only in the path to the plugin? Does `slurmd` refuse to start?
+Command: `nixpkgs-review pr 447599 --additional-package nixosTests.immich --additional-package nixosTests.immich-vectorchord-migration`
+Commit: `40550690893b07f5d2a7c68506ebc07a9700c502`
 
-If Slurm really wants identical parts on all nodes, you can always create a symlink in a fixed local path that points to the respective store location.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.immich
+- nixosTests.immich-vectorchord-migration
+
+  :white_check_mark: 4 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
