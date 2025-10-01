@@ -1,75 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pretix: 2025.7.1 -> 2025.8.0
-Date: Wed, 01 Oct 2025 01:25:12 +0000
-Message-ID: <447623.patch.03a3879b065f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pretix.plugins.sepadebit: 2.6.0 -> 2.7.0
+Date: Wed, 01 Oct 2025 01:25:13 +0000
+Message-ID: <447623.patch.0bdbb8d4d662@nixpkgs.nixlore.dev>
 In-Reply-To: <447623@nixpkgs.nixlore.dev>
 References: <447623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447623/commits/03a3879b065ff2ab03168b80974f8a4367f5885b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447623/commits/0bdbb8d4d66264d7a892f2e97ceccbb183e28426
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pretix.eu/about/en/blog/20250929-release-2025-8-0/
 ---
- pkgs/by-name/pr/pretix/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/pr/pretix/plugins/sepadebit/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index 0409dfd92e05..3dba95437a1b 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -42,13 +42,13 @@ let
-   };
+diff --git a/pkgs/by-name/pr/pretix/plugins/sepadebit/package.nix b/pkgs/by-name/pr/pretix/plugins/sepadebit/package.nix
+index d5ad04b3da56..cdcfe017b7bb 100644
+--- a/pkgs/by-name/pr/pretix/plugins/sepadebit/package.nix
++++ b/pkgs/by-name/pr/pretix/plugins/sepadebit/package.nix
+@@ -20,14 +20,14 @@
  
-   pname = "pretix";
--  version = "2025.7.1";
-+  version = "2025.8.0";
+ buildPythonPackage rec {
+   pname = "pretix-sepadebit";
+-  version = "2.6.0";
++  version = "2.7.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pretix";
-     repo = "pretix";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-emPzCwViqbGqlQRYmyamhQ5y6a3g67TTYIdv6FWbGEU=";
-+    hash = "sha256-89BAQZpXyyTg6T9hxm4EV8QHZDcD3FcnGKxAulxziyg=";
+     repo = "pretix-sepadebit";
+     tag = "v${version}";
+-    hash = "sha256-o4HVPuSpYIFjxmYuL+IsJJDkv+4ARuvaDqPjxWxlhMg=";
++    hash = "sha256-Xnp7aic+Xf4wJzJbWqhsfMajT4AOQGQMIGIewJ5B37o=";
    };
  
-   npmDeps = buildNpmPackage {
-@@ -56,7 +56,7 @@ let
-     inherit version src;
- 
-     sourceRoot = "${src.name}/src/pretix/static/npm_dir";
--    npmDepsHash = "sha256-cvyOpEw6z0cNUdHRmyEZUoeKPMOAtC+YHYXCltbHdm0=";
-+    npmDepsHash = "sha256-E2K9SYqRbhpQi83va8D02cwPnf51haoKv4P/ppU2m08=";
- 
-     dontBuild = true;
- 
-@@ -85,6 +85,7 @@ python.pkgs.buildPythonApplication rec {
-     "celery"
-     "css-inline"
-     "django-bootstrap3"
-+    "django-formset-js-improved"
-     "django-i18nfield"
-     "django-localflavor"
-     "django-phonenumber-field"
-@@ -97,6 +98,7 @@ python.pkgs.buildPythonApplication rec {
-     "phonenumberslite"
-     "pillow"
-     "protobuf"
-+    "pycparser"
-     "pycryptodome"
-     "pyjwt"
-     "pypdf"
-@@ -127,6 +129,10 @@ python.pkgs.buildPythonApplication rec {
-     substituteInPlace pyproject.toml \
-       --replace-fail '"backend"' '"setuptools.build_meta"' \
-       --replace-fail 'backend-path = ["_build"]' ""
-+
-+    # npm ci would remove and try to reinstall node_modules
-+    substituteInPlace src/pretix/_build.py \
-+      --replace-fail "npm ci" "npm install"
+   build-system = [
+@@ -55,6 +55,12 @@ buildPythonPackage rec {
+     export DJANGO_SETTINGS_MODULE=pretix.testutils.settings
    '';
  
-   build-system = with python.pkgs; [
++  disabledTests = [
++    # https://github.com/pretix/pretix-sepadebit/issues/69
++    "test_mail_context"
++    "test_call_mail_context"
++  ];
++
+   meta = with lib; {
+     description = "Plugin to receive payments via SEPA direct debit";
+     homepage = "https://github.com/pretix/pretix-sepadebit";
