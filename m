@@ -1,13 +1,13 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.43.0->0.43.1
-Date: Wed, 01 Oct 2025 17:15:29 +0000
-Message-ID: <447654.c3357342544@nixpkgs.nixlore.dev>
-In-Reply-To: <447654@nixpkgs.nixlore.dev>
-References: <447654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.project-nvim: 2025-09-26 -> 2025-10-01
+Date: Wed, 01 Oct 2025 17:15:39 +0000
+Message-ID: <447784.c3357343098@nixpkgs.nixlore.dev>
+In-Reply-To: <447784@nixpkgs.nixlore.dev>
+References: <447784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447654#issuecomment-3357342544
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447784#issuecomment-3357343098
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,25 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 447654`
-Commit: `cabaf20875e382d33d053911d78f47829bb5f76a`
+Command: `nixpkgs-review pr 447784 --package vimPlugins.project-nvim`
+Commit: `9cd057b6ab614312f051326f730b24c213c06635`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+- vimPlugins.project-nvim
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+- vimPlugins.project-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.project-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.project-nvim
