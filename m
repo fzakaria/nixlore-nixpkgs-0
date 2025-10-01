@@ -1,27 +1,19 @@
-From: "Peritia-System" <Peritia-System@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nbtexplorer: init at 2.8.0
-Date: Wed, 01 Oct 2025 07:15:13 +0000
-Message-ID: <447651.rc2393663487@nixpkgs.nixlore.dev>
-In-Reply-To: <447651.rc2393636648@nixpkgs.nixlore.dev>
-References: <447651@nixpkgs.nixlore.dev> <447651.rc2393636648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_latest_libre: mark as broken
+Date: Wed, 01 Oct 2025 07:18:58 +0000
+Message-ID: <447562.c3355063862@nixpkgs.nixlore.dev>
+In-Reply-To: <447562@nixpkgs.nixlore.dev>
+References: <447562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447651#discussion_r2393663487
-X-GitHub-Login: Peritia-System
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447562#issuecomment-3355063862
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nb/nbtexplorer/default.nix b/pkgs/by-name/nb/nbtexplorer/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "NBT editor for Minecraft game data";
-> +    homepage = "https://github.com/jaquadro/NBTExplorer";
-> +    license = licenses.mit;
-> +    platforms = platforms.unix;
-> +    # I won't call myself a maintainer since this didn't receive updates
-> +    # in 8 Years but if it ever updates count me in as the maintainer
-> +    maintainers = with maintainers; [];
+> > But we've basically established that nobody cares about this any more, so would also be fine to remove it.
+> 
+> Please don't say that.
 
-Alright
+I'm only saying this because we've gone looking for people who care about it in the past, it's been broken for months at a time, and only ended up getting fixed by somebody who doesn't use it so they can stop seeing its build failures.
