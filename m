@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-cli: add python3 to its environment
-Date: Wed, 01 Oct 2025 08:30:13 +0000
-Message-ID: <447649.c3355288395@nixpkgs.nixlore.dev>
-In-Reply-To: <447649@nixpkgs.nixlore.dev>
-References: <447649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sidekick-nvim: 2025-09-27 -> 2025-09-30
+Date: Wed, 01 Oct 2025 08:31:00 +0000
+Message-ID: <447571.c3355291060@nixpkgs.nixlore.dev>
+In-Reply-To: <447571@nixpkgs.nixlore.dev>
+References: <447571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447649#issuecomment-3355288395
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447571#issuecomment-3355291060
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 447649`
-Commit: `98e374d51de2d34b3a0971407f353aa8d0013909`
+Command: `nixpkgs-review pr 447571 --package vimPlugins.sidekick-nvim`
+Commit: `0496b73589e57ea9e8019296e81186e6577cb795`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- arduino-ci
-- arduino-cli
+- vimPlugins.sidekick-nvim
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- arduino-ci
-- arduino-cli
+- vimPlugins.sidekick-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sidekick-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sidekick-nvim
