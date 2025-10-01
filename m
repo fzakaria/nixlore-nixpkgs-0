@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onlyoffice-desktopeditors-unwrapped: init at 9.0.4
-Date: Wed, 01 Oct 2025 03:07:43 +0000
-Message-ID: <431070.c3354537937@nixpkgs.nixlore.dev>
-In-Reply-To: <431070@nixpkgs.nixlore.dev>
-References: <431070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
+Date: Wed, 01 Oct 2025 03:38:33 +0000
+Message-ID: <431371.c3354600379@nixpkgs.nixlore.dev>
+In-Reply-To: <431371@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431070#issuecomment-3354537937
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#issuecomment-3354600379
+X-GitHub-Login: Nyxvectar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I think there is no need to give up, we can use the library inside the deb without relying on the openssl_1_1 package. Although it still uses an outdated library, this is common for unfree packages.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5901
+Now it kept the bundled `libgtkglext-x11-1.0.so.0` library that comes with the Dingtalk package and added the dependencies it has(`libXt`, `libXmu`, `pango`), then as expected, we removed the directly dependence of `openssl` & `gnome2`
