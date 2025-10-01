@@ -1,23 +1,19 @@
-From: "ninofaivre" <ninofaivre@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/phpfpm: add support for LoadCredential
-Date: Wed, 01 Oct 2025 12:15:08 +0000
-Message-ID: <442340.c3356037582@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 13:06:43 +0000
+Message-ID: <442340.c3356212592@nixpkgs.nixlore.dev>
 In-Reply-To: <442340@nixpkgs.nixlore.dev>
 References: <442340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442340#issuecomment-3356037582
-X-GitHub-Login: ninofaivre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442340#issuecomment-3356212592
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hmm so we just reinvent systemd credentials...
+> at one point i had a module i was really happy with... but it would have required changing the socket path which is a fairly disruptive change i didn't want to push through at that point - maybe i still have the code? my problem is that the current module is really showing its age and has accumulated too much cruft - not fun to hack on anymore 😞
 
-My initial proposal was close to this, but my updated one is much farther from it, systemd-creds is still doing the heavy lifting here.
+would be nice if we could get this to continue working on it. If we get a usable solution out of this, that'd be really nice.
 
-> you can't just give the needed ownership to the secrets instead? this is misleading on a couple levels
-
-I could remount with rw and then chown credentials, but it would also affect inodes on the host.
-Credentials are always owned by root on the host, even for unit with non-root users.
-That's why I ended up with a map-id. I didn't read the systemd code but I would guess it is doing a similar trick.
+I somehow misremembered that there's no way around how it's done now.
