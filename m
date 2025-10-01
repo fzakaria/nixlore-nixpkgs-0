@@ -1,17 +1,28 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tuxedo-drivers-6.16.9-4.12.2
-Date: Wed, 01 Oct 2025 05:55:49 +0000
-Message-ID: <447483.c3354858215@nixpkgs.nixlore.dev>
-In-Reply-To: <447483@nixpkgs.nixlore.dev>
-References: <447483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.hatch-regex-commit: 0.0.3 -> 0.0.4
+Date: Wed, 01 Oct 2025 06:23:13 +0000
+Message-ID: <447533.rc2393565952@nixpkgs.nixlore.dev>
+In-Reply-To: <447533.patch.3af1d1148d0b@nixpkgs.nixlore.dev>
+References: <447533@nixpkgs.nixlore.dev> <447533.patch.3af1d1148d0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447483#issuecomment-3354858215
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447533#discussion_r2393565952
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> actually backporting can be triggered by label these days, I started with the 4.13 version bump: [#447641](https://github.com/NixOS/nixpkgs/pull/447641)
+> diff --git a/pkgs/development/python-modules/hatch-regex-commit/default.nix b/pkgs/development/python-modules/hatch-regex-commit/default.nix
+> @@ -3,34 +3,32 @@
+> [...]
+> +      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
+>    '';
+>  
+>    build-system = [ hatchling ];
+>  
+>    dependencies = [ hatchling ];
+>  
+> +  nativeCheckInputs = [ pytest-cov-stub ];
 
-actually maybe bumping to 4.13 will do, there were some fixes for newer kernels in that release
+I just realized we're not even running the tests, so this can probably be removed.
+If not, it should be put in `build-system` I assume.
