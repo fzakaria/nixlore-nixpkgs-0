@@ -1,38 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termius: add missing sqlite dependency
-Date: Wed, 01 Oct 2025 12:20:34 +0000
-Message-ID: <447716.patch.bf9c79214aba@nixpkgs.nixlore.dev>
-In-Reply-To: <447716@nixpkgs.nixlore.dev>
-References: <447716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp: 2.11.3 -> 2.12.4
+Date: Wed, 01 Oct 2025 12:21:40 +0000
+Message-ID: <447714.merged.1759321300@nixpkgs.nixlore.dev>
+In-Reply-To: <447714@nixpkgs.nixlore.dev>
+References: <447714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447716/commits/bf9c79214aba710ac6b4cbee5621ee918d08404b
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447714
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/termius/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/te/termius/package.nix b/pkgs/by-name/te/termius/package.nix
-index 66c858c97602..f7138fcfdcda 100644
---- a/pkgs/by-name/te/termius/package.nix
-+++ b/pkgs/by-name/te/termius/package.nix
-@@ -9,6 +9,7 @@
-   lib,
-   libsecret,
-   libgbm,
-+  sqlite,
-   udev,
-   wrapGAppsHook3,
-   writeScript,
-@@ -57,6 +58,7 @@ stdenv.mkDerivation rec {
-     alsa-lib
-     libsecret
-     libgbm
-+    sqlite
-   ];
- 
-   unpackPhase = ''
+Merged into master as a179da6de597843045ed312a6657dcfec2f15422.
