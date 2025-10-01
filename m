@@ -1,15 +1,16 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
-Date: Wed, 01 Oct 2025 10:12:29 +0000
-Message-ID: <431612.c3355640315@nixpkgs.nixlore.dev>
-In-Reply-To: <431612@nixpkgs.nixlore.dev>
-References: <431612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push: 1.1.0 -> 1.2.0
+Date: Wed, 01 Oct 2025 15:26:21 +0000
+Message-ID: <432043.c3356961408@nixpkgs.nixlore.dev>
+In-Reply-To: <432043@nixpkgs.nixlore.dev>
+References: <432043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#issuecomment-3355640315
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432043#issuecomment-3356961408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(btw, https://gitlab.inria.fr registration are closed, and I have an account, so if anybody need to open an issue or send commits there, don't hesitate to ask me to proxy)
+Successfully created backport PR for `release-25.05`:
+- #447762
