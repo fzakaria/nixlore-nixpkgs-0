@@ -1,61 +1,19 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
-Date: Wed, 01 Oct 2025 14:04:26 +0000
-Message-ID: <447666.c3356512024@nixpkgs.nixlore.dev>
-In-Reply-To: <447666@nixpkgs.nixlore.dev>
-References: <447666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_libre: remove
+Date: Wed, 01 Oct 2025 14:06:47 +0000
+Message-ID: <447671.c3356522356@nixpkgs.nixlore.dev>
+In-Reply-To: <447671@nixpkgs.nixlore.dev>
+References: <447671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447666#issuecomment-3356512024
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447671#issuecomment-3356522356
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> This is the first time I remember an actual user being interested in fixing it, rather than just somebody who wanted the build failures to go away.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Sure. Otoh the use-case is right now one user having _one_ machine (https://github.com/NixOS/nixpkgs/pull/447562#issuecomment-3355108329). I'm not convinced this is a sufficiently strong case to keep the libre kernels.
 
-Command: `nixpkgs-review pr 447666`
-Commit: `f61198b04b8a0a50024cbfe8824e2e4ef902c291`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 35 packages built:
-
-- appium-inspector
-- bitwarden-desktop
-- breitbandmessung
-- cherry-studio
-- deltachat-desktop
-- electron-chromedriver_36
-- electron-chromedriver_37
-- electron-chromedriver_38
-- electron_36
-- electron_36-bin
-- electron_37
-- electron_37-bin
-- electron_38
-- electron_38-bin
-- element-desktop
-- ente-desktop
-- feishin
-- heroic
-- heroic-unwrapped
-- joplin-desktop
-- lx-music-desktop
-- mattermost-desktop
-- netron
-- pocket-casts
-- rstudio
-- rstudioWrapper
-- shogihome
-- signal-desktop
-- teams-for-linux
-- trilium-desktop
-- vrcx
-- webcord
-- webcord-vencord
-- whalebird
-- zulip
+Anyways, cc @EarthenGarland if they have something to add.
