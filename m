@@ -1,16 +1,15 @@
-From: "CodedNil" <CodedNil@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.powercalc: init at 1.20.0
-Date: Wed, 01 Oct 2025 13:02:24 +0000
-Message-ID: <447189.c3356195912@nixpkgs.nixlore.dev>
-In-Reply-To: <447189@nixpkgs.nixlore.dev>
-References: <447189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-cloud: 0.166.0 -> 0.168.0
+Date: Wed, 01 Oct 2025 13:09:56 +0000
+Message-ID: <447499.c3356224660@nixpkgs.nixlore.dev>
+In-Reply-To: <447499@nixpkgs.nixlore.dev>
+References: <447499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447189#issuecomment-3356195912
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447499#issuecomment-3356224660
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for that feedback, I believe it has all been addressed?
-I'll make those similar changes to the other PRs I sent.
+@NixOS/nixpkgs-merge-bot merge
