@@ -1,19 +1,15 @@
-From: "emilioziniades" <emilioziniades@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cook-cli: 0.14.0 -> 0.18.1
-Date: Wed, 01 Oct 2025 07:20:08 +0000
-Message-ID: <446071.r3287878165@nixpkgs.nixlore.dev>
-In-Reply-To: <446071@nixpkgs.nixlore.dev>
-References: <446071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/syncthing: add guiPasswordFile option, add and move Syncthing tests
+Date: Wed, 01 Oct 2025 08:25:46 +0000
+Message-ID: <446197.c3355272481@nixpkgs.nixlore.dev>
+In-Reply-To: <446197@nixpkgs.nixlore.dev>
+References: <446197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446071#pullrequestreview-3287878165
-X-GitHub-Login: emilioziniades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446197#issuecomment-3355272481
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested a few subcommands of the CLI locally and all seems good. Thanks!
-
-Reviewed-by: emilioziniades <emilioziniades@users.noreply.github.com>
+I created #447674 to keep track of the failure with the test, and for now I'm going to just disable the test so we can move forward with this PR.
