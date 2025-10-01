@@ -1,101 +1,47 @@
-From: "quartz" <weirdrock@riseup.net>
+From: "Nova Hahn" <mail@novahahn.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] todds: init at 0.4.1
-Date: Wed, 01 Oct 2025 11:29:05 +0000
-Message-ID: <447705.patch.eb7a9e8d854d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] todds: tbb_2021 -> tbb_2022_0
+Date: Wed, 01 Oct 2025 11:29:06 +0000
+Message-ID: <447705.patch.16daff1ea8e1@nixpkgs.nixlore.dev>
 In-Reply-To: <447705@nixpkgs.nixlore.dev>
 References: <447705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447705/commits/eb7a9e8d854d50bf75ad19a007eb90ab61e42a33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447705/commits/16daff1ea8e1fde5b5763c7b938dc96da2d25aab
 X-GitHub-Login: novahahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aace24d3f69fcd8278ab4135b5c94f0f461e904c)
----
- pkgs/by-name/to/todds/TBB-version.patch | 13 ++++++
- pkgs/by-name/to/todds/package.nix       | 54 +++++++++++++++++++++++++
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/to/todds/TBB-version.patch
- create mode 100644 pkgs/by-name/to/todds/package.nix
+Everything that built with `tbb_2021` builds successfully with
+`tbb_2022` on `aarch64-linux`, and `tbb_2022` no longer causes crashes
+on Darwin.
 
-diff --git a/pkgs/by-name/to/todds/TBB-version.patch b/pkgs/by-name/to/todds/TBB-version.patch
-new file mode 100644
-index 000000000000..6b16778aa801
---- /dev/null
-+++ b/pkgs/by-name/to/todds/TBB-version.patch
-@@ -0,0 +1,13 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index d41a1e2..7990cdf 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -60,7 +60,7 @@ if (TODDS_REGULAR_EXPRESSIONS)
-+ endif ()
-+ find_package(OpenCV 4.0 REQUIRED)
-+ find_package(Threads REQUIRED)
-+-find_package(TBB 2021.5.0 REQUIRED)
-++find_package(TBB REQUIRED)
-+ 
-+ if (TODDS_TRACY)
-+ 	find_package(Tracy REQUIRED)
+See commit 052b3cf0e2137e7f18fb9bc671ae7681abd4efc9 on master.
+
+Not-cherry-picked-because: commit on master is treewide, pkg name changed on unstable
+---
+ pkgs/by-name/to/todds/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/pkgs/by-name/to/todds/package.nix b/pkgs/by-name/to/todds/package.nix
-new file mode 100644
-index 000000000000..f6d0a9baca64
---- /dev/null
+index f6d0a9baca64..fb41d4597e49 100644
+--- a/pkgs/by-name/to/todds/package.nix
 +++ b/pkgs/by-name/to/todds/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  stdenv,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  ispc,
-+  boost,
-+  fmt,
-+  hyperscan,
-+  opencv,
-+  tbb_2021,
-+  fetchFromGitHub,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "todds";
-+  version = "0.4.1";
-+
-+  patches = [ ./TBB-version.patch ];
-+
-+  src = fetchFromGitHub {
-+    owner = "todds-encoder";
-+    repo = "todds";
-+    tag = finalAttrs.version;
-+    hash = "sha256-nyYFYym9ZZskkaTPV30+QavdqpvVopnIXXZC6zkeu7c=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    ispc
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    fmt
-+    hyperscan
-+    opencv
-+    tbb_2021
-+  ];
-+
-+  strictDeps = true;
-+
-+  meta = {
-+    description = "CPU-based DDS encoder optimized for fast batch conversions with high encoding quality";
-+    homepage = "https://github.com/todds-encoder/todds";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ weirdrock ];
-+    mainProgram = "todds";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+@@ -9,7 +9,7 @@
+   fmt,
+   hyperscan,
+   opencv,
+-  tbb_2021,
++  tbb_2022_0,
+   fetchFromGitHub,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     fmt
+     hyperscan
+     opencv
+-    tbb_2021
++    tbb_2022_0
+   ];
+ 
+   strictDeps = true;
