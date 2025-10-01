@@ -1,33 +1,67 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.hashicorp.terraform: 2.37.2 -> 2.37.2025092217
-Date: Wed, 01 Oct 2025 20:57:00 +0000
-Message-ID: <447828.patch.9b587005f9cf@nixpkgs.nixlore.dev>
-In-Reply-To: <447828@nixpkgs.nixlore.dev>
-References: <447828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [25.05] diffoscope: 295 -> 304
+Date: Wed, 01 Oct 2025 20:57:49 +0000
+Message-ID: <447829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447828/commits/9b587005f9cf127f1fef979d0cc7db459a65695b
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447829
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/hashicorp.terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix b/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix
-index 610424f9be75..cfe2f777c4e5 100644
---- a/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix
-@@ -11,8 +11,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "terraform";
-     publisher = "hashicorp";
--    version = "2.37.2";
--    hash = "sha256-TT2n0C8MzERemz/4Hwzf45HoICYe0u3/mMJDhrI5UC8=";
-+    version = "2.37.2025092217";
-+    hash = "sha256-Lg26S7HyFcsJMQAwRQfZdgyxDaa6ti2v6yXEHkygFwc=";
-   };
- 
-   postInstall = ''
+Update to latest version to fix build error.
+
+- **diffoscope: 295 -> 297**
+- **diffoscope: 297 -> 298**
+- **diffoscope: 298 -> 300**
+- **diffoscope: 300 -> 301**
+- **diffoscope: 301 -> 302**
+- **diffoscope: convert to pyproject = true**
+- **diffoscope: fix build on Darwin**
+- **diffoscope: 302 -> 303**
+- **diffoscope: 303 -> 304**
+
+Fixes https://github.com/NixOS/nixpkgs/issues/446683.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447829
+base-commit: 0518c0b3a17e64ef2390bd26a5c1dc68281c1c1c
