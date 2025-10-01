@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/vaultwarden: Allow multiple environment files
-Date: Wed, 01 Oct 2025 12:39:10 +0000
-Message-ID: <446345.rc2394429138@nixpkgs.nixlore.dev>
-In-Reply-To: <446345.patch.e345fad13314@nixpkgs.nixlore.dev>
-References: <446345@nixpkgs.nixlore.dev> <446345.patch.e345fad13314@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 12:49:07 +0000
+Message-ID: <446345.rc2394457507@nixpkgs.nixlore.dev>
+In-Reply-To: <446345.rc2394426007@nixpkgs.nixlore.dev>
+References: <446345@nixpkgs.nixlore.dev> <446345.rc2394426007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446345#discussion_r2394429138
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446345#discussion_r2394457507
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,5 @@ Content-Transfer-Encoding: 8bit
 >      environmentFile = lib.mkOption {
 > -      type = with lib.types; nullOr path;
 > +      type = with lib.types; nullOr (either path (listOf path));
->        default = null;
 
-```suggestion
-      default = [ ];
-```
+Now that is just black magic :mage_man:
