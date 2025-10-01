@@ -1,31 +1,31 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] time: fix build on non-glibc
-Date: Wed, 01 Oct 2025 21:29:04 +0000
-Message-ID: <447166.c3358200476@nixpkgs.nixlore.dev>
-In-Reply-To: <447166@nixpkgs.nixlore.dev>
-References: <447166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipx: 1.7.1 -> 1.8.0
+Date: Wed, 01 Oct 2025 21:34:06 +0000
+Message-ID: <447470.r3291218064@nixpkgs.nixlore.dev>
+In-Reply-To: <447470@nixpkgs.nixlore.dev>
+References: <447470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447166#issuecomment-3358200476
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447470#pullrequestreview-3291218064
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the correct patch is:
-```diff
-diff --git a/src/time.c b/src/time.c
-index 7b401bc..88287dd 100644
---- a/src/time.c
-+++ b/src/time.c
-@@ -77,7 +77,7 @@ enum
- 
- 
- /* A Pointer to a signal handler.  */
--typedef RETSIGTYPE (*sighandler) ();
-+typedef RETSIGTYPE (*sighandler) (int);
- 
- /* msec = milliseconds = 1/1,000 (1*10e-3) second.
-    usec = microseconds = 1/1,000,000 (1*10e-6) second.  */
+Approved.
+
 ```
-It builds with both GCC 15 and musl on my machine.
+❯ /nix/store/l7zal2yc09rcdcd8pvzw6rh174jhb4kr-python3.13-pipx-1.8.0/bin/pipx run pycowsay test
+
+  ----
+< test >
+  ----
+   \   ^__^
+    \  (oo)\_______
+       (__)\       )\/\
+           ||----w |
+           ||     ||
+
+```
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
