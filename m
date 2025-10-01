@@ -1,15 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] ente-desktop: 1.7.11 -> 1.7.14
-Date: Wed, 01 Oct 2025 07:16:59 +0000
-Message-ID: <447316.c3355052447@nixpkgs.nixlore.dev>
-In-Reply-To: <447316@nixpkgs.nixlore.dev>
-References: <447316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ruby_3_4: 3.4.5 -> 3.4.6
+Date: Wed, 01 Oct 2025 07:19:36 +0000
+Message-ID: <447323.merged.1759303176@nixpkgs.nixlore.dev>
+In-Reply-To: <447323@nixpkgs.nixlore.dev>
+References: <447323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447316#issuecomment-3355052447
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447323
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ToasterUwU thanks for checking
+Merged into release-25.05 as fc71e6b7d8878693c957e3aed6fa4b5bfcff89e5.
