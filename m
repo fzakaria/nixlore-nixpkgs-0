@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mcp: 1.14.0 -> 1.15.0
-Date: Wed, 01 Oct 2025 17:03:03 +0000
-Message-ID: <446865.merged.1759338183@nixpkgs.nixlore.dev>
-In-Reply-To: <446865@nixpkgs.nixlore.dev>
-References: <446865@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: diffoscope
+Date: Wed, 01 Oct 2025 19:29:53 +0000
+Message-ID: <446683.c3357841264@nixpkgs.nixlore.dev>
+In-Reply-To: <446683@nixpkgs.nixlore.dev>
+References: <446683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446865
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446683#issuecomment-3357841264
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55904ceab758a32ba0d61b625b4f3d170c3fcebc.
+This issue is fixed upstream in version 304. We'll just have to [update](https://github.com/NixOS/nixpkgs/pull/447810) and backport.
+
+I have a local branch with cherry-picks ready to go when 304 gets merged in master.
