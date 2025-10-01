@@ -1,15 +1,17 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update asfp dependences
-Date: Wed, 01 Oct 2025 19:16:20 +0000
-Message-ID: <440630.c3357795633@nixpkgs.nixlore.dev>
-In-Reply-To: <440630@nixpkgs.nixlore.dev>
-References: <440630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.colorize-pinyin: init at 2.1.1
+Date: Wed, 01 Oct 2025 19:22:52 +0000
+Message-ID: <440688.c3357818309@nixpkgs.nixlore.dev>
+In-Reply-To: <440688@nixpkgs.nixlore.dev>
+References: <440688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440630#issuecomment-3357795633
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440688#issuecomment-3357818309
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is not small! and it looks like generated code! or I am not the right guy to approve this!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5905
