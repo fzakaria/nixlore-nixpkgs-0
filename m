@@ -1,39 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/29] python3Packages.pymiele: 0.5.4 -> 0.5.5
-Date: Wed, 01 Oct 2025 12:33:07 +0000
-Message-ID: <447720.patch.fafcffc7329f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/29] python3Packages.pynecil: 4.1.1 -> 4.2.0
+Date: Wed, 01 Oct 2025 12:33:08 +0000
+Message-ID: <447720.patch.ad80ddd792a6@nixpkgs.nixlore.dev>
 In-Reply-To: <447720@nixpkgs.nixlore.dev>
 References: <447720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447720/commits/fafcffc7329f1fe92d71802c8630b1467a734b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447720/commits/ad80ddd792a670b685b811be144aedf8a27248cf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymiele/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/tr4nt0r/pynecil/compare/v4.1.1...v4.2.0
 
-diff --git a/pkgs/development/python-modules/pymiele/default.nix b/pkgs/development/python-modules/pymiele/default.nix
-index f4c3754998e3..bd9db22d7a2d 100644
---- a/pkgs/development/python-modules/pymiele/default.nix
-+++ b/pkgs/development/python-modules/pymiele/default.nix
-@@ -9,14 +9,14 @@
+Changelog: https://github.com/tr4nt0r/pynecil/releases/tag/v4.2.0
+---
+ pkgs/development/python-modules/pynecil/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynecil/default.nix b/pkgs/development/python-modules/pynecil/default.nix
+index 6faad0bd4706..a8337331cb16 100644
+--- a/pkgs/development/python-modules/pynecil/default.nix
++++ b/pkgs/development/python-modules/pynecil/default.nix
+@@ -1,6 +1,7 @@
+ {
+   aiohttp,
+   bleak,
++  bleak-retry-connector,
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatch-regex-commit,
+@@ -13,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "pymiele";
--  version = "0.5.4";
-+  version = "0.5.5";
+   pname = "pynecil";
+-  version = "4.1.1";
++  version = "4.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jEL9sULZrXLs7sgSIpSzSpYivU9J+uPFrjLXi6Pcerk=";
-+    hash = "sha256-C1E5z/h4XCDhUP07EL8s6Xv++M03vx8KZOMjWySyUMw=";
+   src = fetchFromGitHub {
+     owner = "tr4nt0r";
+     repo = "pynecil";
+     tag = "v${version}";
+-    hash = "sha256-4P9xsqTitUinGC/dH/4e/HtF7OvupjqTTNKTwo9Vuhc=";
++    hash = "sha256-ZEg5fmSE594YEgcJROOeVqc1reyGlyQiYNoCcfUanrY=";
    };
  
-   build-system = [ setuptools ];
+   pythonRelaxDeps = [ "aiohttp" ];
+@@ -33,6 +34,7 @@ buildPythonPackage rec {
+   dependencies = [
+     aiohttp
+     bleak
++    bleak-retry-connector
+   ];
+ 
+   pythonImportsCheck = [ "pynecil" ];
+@@ -43,6 +45,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # requires access to system D-Bus
++    "test_get_settings_communication_error"
++  ];
++
+   meta = {
+     changelog = "https://github.com/tr4nt0r/pynecil/releases/tag/${src.tag}";
+     description = "Python library to communicate with Pinecil V2 soldering irons via Bluetooth";
