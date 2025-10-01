@@ -1,29 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unified-memory-framework: init at 1.0.3
-Date: Wed, 01 Oct 2025 07:59:42 +0000
-Message-ID: <447643.rc2393764170@nixpkgs.nixlore.dev>
-In-Reply-To: <447643.patch.1346c490888b@nixpkgs.nixlore.dev>
-References: <447643@nixpkgs.nixlore.dev> <447643.patch.1346c490888b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tts-mod-vault: init at 1.3.0
+Date: Wed, 01 Oct 2025 08:02:12 +0000
+Message-ID: <447626.c3355198305@nixpkgs.nixlore.dev>
+In-Reply-To: <447626@nixpkgs.nixlore.dev>
+References: <447626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447643#discussion_r2393764170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447626#issuecomment-3355198305
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
-> @@ -0,0 +1,167 @@
-> [...]
-> +    gbenchmark
-> +  ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "oneapi-src";
-> +    repo = "unified-memory-framework";
-> +    inherit tag;
-> +    sha256 = "sha256-j7qQwBetICf1sTz+ssZQLm9P0SiH68lcEvtV1YLuW5s=";
-
-```suggestion
-    hash = "sha256-j7qQwBetICf1sTz+ssZQLm9P0SiH68lcEvtV1YLuW5s=";
-```
+please install desktop and icon file
