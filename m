@@ -1,79 +1,43 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/29] python313Packages.pyvesync: 2.1.18 -> 3.0.0
-Date: Wed, 01 Oct 2025 12:33:09 +0000
-Message-ID: <447720.patch.2eae0d5f9356@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/29] python3Packages.systembridgeconnector: 4.1.11 -> 5.1.0
+Date: Wed, 01 Oct 2025 12:33:10 +0000
+Message-ID: <447720.patch.86eb2cd44be2@nixpkgs.nixlore.dev>
 In-Reply-To: <447720@nixpkgs.nixlore.dev>
 References: <447720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447720/commits/2eae0d5f9356fd96d380968a7656f20e19e5c2c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447720/commits/86eb2cd44be26eca16f26c76bbb7dd4c54684c9e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/webdjoe/pyvesync/releases/tag/3.0.0
----
- .../python-modules/pyvesync/default.nix       | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+Diff: https://github.com/timmo001/system-bridge-connector/compare/4.1.11...5.1.0
 
-diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
-index fbc5ae395b98..c20d832a3e2c 100644
---- a/pkgs/development/python-modules/pyvesync/default.nix
-+++ b/pkgs/development/python-modules/pyvesync/default.nix
-@@ -1,35 +1,39 @@
- {
-   lib,
-+  aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
--  requests,
-+  mashumaro,
-   pytestCheckHook,
--  pythonOlder,
-   pyyaml,
-+  requests,
-   setuptools,
- }:
+Changelog: https://github.com/timmo001/system-bridge-connector/releases/tag/5.1.0
+---
+ .../python-modules/systembridgeconnector/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/systembridgeconnector/default.nix b/pkgs/development/python-modules/systembridgeconnector/default.nix
+index 9588af7f7a72..270b1d5681b5 100644
+--- a/pkgs/development/python-modules/systembridgeconnector/default.nix
++++ b/pkgs/development/python-modules/systembridgeconnector/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "pyvesync";
--  version = "2.1.18";
-+  version = "3.0.0";
+   pname = "systembridgeconnector";
+-  version = "4.1.11";
++  version = "5.1.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.6";
--
-   src = fetchFromGitHub {
-     owner = "webdjoe";
-     repo = "pyvesync";
+   disabled = pythonOlder "3.11";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "timmo001";
+     repo = "system-bridge-connector";
      tag = version;
--    hash = "sha256-p46QVjJ8MzvsAu9JAQo4XN+z96arWLoJakdT81ITasU=";
-+    hash = "sha256-P5zIdc+lUmiBfibRiWIcwyoKqjw8F7XBj85Nwvawreo=";
+-    hash = "sha256-C7J2G5Go5y1iXjEPS6uIB38C8SAkEWfn9K1cnUhi+8k=";
++    hash = "sha256-KfFlYBITHxzk87b2W0KO9djyX0yBc7ioDKEUgHHe3eM=";
    };
  
-   build-system = [ setuptools ];
- 
--  dependencies = [ requests ];
-+  dependencies = [
-+    aiohttp
-+    mashumaro
-+  ]
-+  ++ mashumaro.optional-dependencies.orjson;
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-     pyyaml
-+    requests
-   ];
- 
-   pythonImportsCheck = [ "pyvesync" ];
-@@ -38,7 +42,7 @@ buildPythonPackage rec {
-     description = "Python library to manage Etekcity Devices and Levoit Air Purifier";
-     homepage = "https://github.com/webdjoe/pyvesync";
-     changelog = "https://github.com/webdjoe/pyvesync/releases/tag/${src.tag}";
--    license = with licenses; [ mit ];
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+   build-system = [
