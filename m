@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osv-scanner: 2.2.2 -> 2.2.3
-Date: Wed, 01 Oct 2025 09:26:54 +0000
-Message-ID: <447687.patch.2c373672a05b@nixpkgs.nixlore.dev>
-In-Reply-To: <447687@nixpkgs.nixlore.dev>
-References: <447687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scotch: 7.0.9 -> 7.0.10, add musl to tests
+Date: Wed, 01 Oct 2025 09:27:57 +0000
+Message-ID: <447686.c3355486042@nixpkgs.nixlore.dev>
+In-Reply-To: <447686@nixpkgs.nixlore.dev>
+References: <447686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447687/commits/2c373672a05b3a153f825760ff2a96471f702f62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447686#issuecomment-3355486042
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osv-scanner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Oops, was slower than the bot: https://github.com/NixOS/nixpkgs/pull/447645
 
-diff --git a/pkgs/by-name/os/osv-scanner/package.nix b/pkgs/by-name/os/osv-scanner/package.nix
-index f5f8b696368c..4f5c2f0635f8 100644
---- a/pkgs/by-name/os/osv-scanner/package.nix
-+++ b/pkgs/by-name/os/osv-scanner/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "osv-scanner";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "osv-scanner";
-     tag = "v${version}";
--    hash = "sha256-gleQ/Bh+oLYy3iP6FsqtihoLz4jerRnx14dB2cBbf60=";
-+    hash = "sha256-YdtTF1u5uyXERRZXidumBFoWq4yA5L7cwIaoYJ4ktSM=";
-   };
- 
--  vendorHash = "sha256-F1QioqSFQvSJd7JByyUakjn9QSpF2hqEkyx10ei/sKk=";
-+  vendorHash = "sha256-/+VtmLnceOzcqWvpBnihtsAf9Q4x/56Zk6UjjejzWHQ=";
- 
-   subPackages = [
-     "cmd/osv-scanner"
+Will close this one, and force-push the bot branch.
