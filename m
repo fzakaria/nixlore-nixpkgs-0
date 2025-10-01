@@ -1,48 +1,53 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] chromium,chromedriver: 140.0.7339.207 -> 141.0.7390.54
-Date: Wed, 01 Oct 2025 18:24:31 +0000
-Message-ID: <447800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromium: remove redundant `run_mksnapshot_default` build target
+Date: Wed, 01 Oct 2025 18:24:32 +0000
+Message-ID: <447800.patch.f88bb1c2680d@nixpkgs.nixlore.dev>
+In-Reply-To: <447800@nixpkgs.nixlore.dev>
+References: <447800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447800/commits/f88bb1c2680d06ef2137a7835af313e594cc0a5f
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #447766 due of a merge-conflict caused by #434962.
+This build target, mksnapshot, was added all the way back in 2014 in
+8d54dc6d13ac3b42e45d95a2cfb971e7c01ad39c to add support for grsecurity.
 
-## Things done
+A few years later in 2017, grsecurity made their free testing patches
+private, forcing nixpkgs to drop the grsecurity-flavored linux
+kernel in 32b8512e54b864ecf8c2b1e115c1a3f18e90a8c3.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+Roughtly another year later, 1b146a8c6f55b23981c3817d8346f95bb3a799fe
+removed paxutils from the stdenv and the remaining paxmark invocations
+in various build expressions. The explicit mksnapshot build target,
+however, remained, for no reason.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+In 2023, 0a05fbb9a010337454b942011bfa92168b2efc17 renamed the target
+from mksnapshot to run_mksnapshot_default for cross-compilation reasons.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Note that removing it does not improve compile times in any meaningful
+way. This is because mksnapshot is implicitly pulled in by the main
+build target, chrome. It does, however, make the ninja task count
+more accurate and build dependency errors that would previously only
+happen in chrome but not mksnapshot, no longer require to first build
+mksnapshot and instead fail immediately.
 
+(cherry picked from commit 658df016886973832d928b9e3a78227025ba595d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/447800
-base-commit: daebe4cbd47f8a05c1d1d82c7254c10205136ef8
+ pkgs/applications/networking/browsers/chromium/browser.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index 9006e143ed6e..99d0f4bd1a68 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -10,7 +10,6 @@ mkChromiumDerivation (base: rec {
+   name = "chromium-browser";
+   packageName = "chromium";
+   buildTargets = [
+-    "run_mksnapshot_default"
+     "chrome_sandbox"
+     "chrome"
+   ];
