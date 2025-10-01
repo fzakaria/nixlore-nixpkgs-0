@@ -1,15 +1,19 @@
-From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: 2.3.0 -> 2.3.1
-Date: Wed, 01 Oct 2025 19:39:41 +0000
-Message-ID: <446943.c3357870493@nixpkgs.nixlore.dev>
-In-Reply-To: <446943@nixpkgs.nixlore.dev>
-References: <446943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivan: 059 -> 059-unstable-2025-02-20
+Date: Wed, 01 Oct 2025 21:02:13 +0000
+Message-ID: <446792.r3291110494@nixpkgs.nixlore.dev>
+In-Reply-To: <446792@nixpkgs.nixlore.dev>
+References: <446792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446943#issuecomment-3357870493
-X-GitHub-Login: JeremiahSecrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446792#pullrequestreview-3291110494
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this by any chance fix the purge window not displaying correctly?
+Approved.
+
+Confirmed that this change fixes the startup crash on `aarch64-linux`.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
