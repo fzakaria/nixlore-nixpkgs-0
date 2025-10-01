@@ -1,29 +1,55 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "pionaiki" <pionaiki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arch-install-scripts: 29 -> 31
-Date: Wed, 01 Oct 2025 14:17:37 +0000
-Message-ID: <447746.c3356574267@nixpkgs.nixlore.dev>
-In-Reply-To: <447746@nixpkgs.nixlore.dev>
-References: <447746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pidgin-msn-pecan-crosstalk: init at 0.1.4-unstable-2025-08-11
+Date: Wed, 01 Oct 2025 14:23:49 +0000
+Message-ID: <447748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447746#issuecomment-3356574267
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447748
+X-GitHub-Login: pionaiki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently this doesn't build due to the following error:
+Added a package pidgin-msn-pecan-crosstalk, a modified version of the [pidgin-msn-pecan](https://github.com/felipec/msn-pecan) libpurple plugin, updated to connect to the [CrossTalk](https://crosstalk.im/) service. [Homepage](https://git.hiden.cc/CrossTalk/msn-pecan). (+ added myself to the maintainers list)
 
-```
-[resholve context] : invoking resholve with PWD=/nix/store/2yndqkvg89zj0s6gih81gzw785pb02vh-arch-install-scripts-31
-[resholve context] RESHOLVE_LORE=/nix/store/4r2vd39prkwq67kvc7x2jwmddd1x8x48-more-binlore
-[resholve context] RESHOLVE_EXECER=cannot:/nix/store/dcwmigq0xgywxi12qk929q5libk3cady-pacman-7.0.0/bin/pacman-key
-[resholve context] RESHOLVE_FIX='mount umount'
-[resholve context] RESHOLVE_INPUTS=/nix/store/8ksax0a2mxglr5hlkj2dzl556jx7xqn5-coreutils-9.7/bin:/nix/store/03nvbw411p097h6yxjghc33rbcrjfb9d-gawk-5.3.2/bin:/nix/store/vlckk0vnmawq9wwh7ndkrwxlpv4h29yh-gnugrep-3.12/bin:/nix/store/pmhkmqy0vxk47r6ndh0azybhf6gs6k25-gnused-4.9/bin:/nix/store/dcwmigq0xgywxi12qk929q5libk3cady-pacman-7.0.0/bin:/nix/store/sv1i066ladvjml5g5qpnk1y7ygigiv3y-util-linux-2.41.1-bin/bin
-[resholve context] RESHOLVE_INTERPRETER=/nix/store/ddx7976jyll30xjbasghv9jailswprcp-bash-interactive-5.3p3/bin/bash
-[resholve context] RESHOLVE_KEEP='$setup $pid_unshare $mount_unshare /nix/store/dcwmigq0xgywxi12qk929q5libk3cady-pacman-7.0.0/bin/pacman ${sd_args[@]}'
-[resholve context] /nix/store/i040q3w1111k4lx83kgyy4xdciap33y7-resholve-0.10.6/bin/resholve --overwrite bin/arch-chroot bin/genfstab bin/pacstrap
-    "${sd_args[@]}" -- "${args[@]}"
-    ^
-/nix/store/2yndqkvg89zj0s6gih81gzw785pb02vh-arch-install-scripts-31/bin/arch-chroot:214: Can't resolve dynamic command
-```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447748
+base-commit: 53253907100a809583c0344bba5743abc45a64b7
