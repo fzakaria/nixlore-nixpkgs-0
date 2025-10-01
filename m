@@ -1,15 +1,19 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh: make AGPL dependency configurable
-Date: Wed, 01 Oct 2025 16:55:09 +0000
-Message-ID: <447395.closed.1759337709@nixpkgs.nixlore.dev>
-In-Reply-To: <447395@nixpkgs.nixlore.dev>
-References: <447395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnucash: 5.12 -> 5.13
+Date: Wed, 01 Oct 2025 17:14:27 +0000
+Message-ID: <447086.r3290216538@nixpkgs.nixlore.dev>
+In-Reply-To: <447086@nixpkgs.nixlore.dev>
+References: <447086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447395
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447086#pullrequestreview-3290216538
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Tested working
+
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
