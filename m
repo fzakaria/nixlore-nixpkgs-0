@@ -1,31 +1,41 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] popsicle: replace `rev` with `tag`
-Date: Wed, 01 Oct 2025 08:05:57 +0000
-Message-ID: <447669.patch.81337e47e0f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] popsicle: enable `versionCheckHook`
+Date: Wed, 01 Oct 2025 08:05:58 +0000
+Message-ID: <447669.patch.abcd6e77d24c@nixpkgs.nixlore.dev>
 In-Reply-To: <447669@nixpkgs.nixlore.dev>
 References: <447669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447669/commits/81337e47e0f9014131a8bcea8566b0e56fd855d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447669/commits/abcd6e77d24c79b3153fcb23a0268c502bc9aff8
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/popsicle/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/po/popsicle/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/po/popsicle/package.nix b/pkgs/by-name/po/popsicle/package.nix
-index 4770f1b318f2..8a60443de2af 100644
+index 8a60443de2af..5792c9348792 100644
 --- a/pkgs/by-name/po/popsicle/package.nix
 +++ b/pkgs/by-name/po/popsicle/package.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "popsicle";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-sWQNav7odvX+peDglLHd7Jrmvhm5ddFBLBla0WK7wcE=";
-   };
+@@ -10,6 +10,7 @@
+   wrapGAppsHook3,
+   gdk-pixbuf,
+   gtk3,
++  versionCheckHook,
+ }:
  
+ stdenv.mkDerivation (finalAttrs: {
+@@ -47,6 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "prefix=$(out)"
+   ];
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++
+   meta = {
+     description = "Multiple USB File Flasher";
+     homepage = "https://github.com/pop-os/popsicle";
