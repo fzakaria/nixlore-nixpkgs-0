@@ -1,27 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wesnoth: move to pkgs/by-name, add maintainer
-Date: Wed, 01 Oct 2025 21:55:26 +0000
-Message-ID: <447802.rc2396000065@nixpkgs.nixlore.dev>
-In-Reply-To: <447802.rc2395988446@nixpkgs.nixlore.dev>
-References: <447802@nixpkgs.nixlore.dev> <447802.rc2395988446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avbroot: 3.22.0 -> 3.23.0
+Date: Wed, 01 Oct 2025 21:56:45 +0000
+Message-ID: <447639.r3291279091@nixpkgs.nixlore.dev>
+In-Reply-To: <447639@nixpkgs.nixlore.dev>
+References: <447639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447802#discussion_r2396000065
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447639#pullrequestreview-3291279091
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13917,16 +13917,6 @@ with pkgs;
-> [...]
-> -    lua = lua5_4.override {
-> -      postConfigure = ''
-> -        makeFlagsArray+=("CC=$CXX")
-> -      '';
-> -    };
-> -  };
-> -
->    wesnoth-dev = wesnoth;
+Approved.
 
-In that case leave it in for now I think and address it in the PR adding the dev version.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
