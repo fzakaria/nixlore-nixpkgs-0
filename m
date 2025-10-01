@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polarity: latest-unstable-2025-09-17 -> latest-unstable-2025-09-25
-Date: Wed, 01 Oct 2025 18:29:22 +0000
-Message-ID: <447804.patch.1fbf1f1b93b6@nixpkgs.nixlore.dev>
-In-Reply-To: <447804@nixpkgs.nixlore.dev>
-References: <447804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] love_0_10: drop
+Date: Wed, 01 Oct 2025 18:31:09 +0000
+Message-ID: <447805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447804/commits/1fbf1f1b93b6c2834f0b2486fe0eb91d88ba1996
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447805
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polarity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Depends on:
+- https://github.com/NixOS/nixpkgs/pull/447230
+- https://github.com/NixOS/nixpkgs/pull/447789
+- https://github.com/NixOS/nixpkgs/pull/447796
+- https://github.com/NixOS/nixpkgs/pull/447801
 
-diff --git a/pkgs/by-name/po/polarity/package.nix b/pkgs/by-name/po/polarity/package.nix
-index b58b658595cf..2c768099c79a 100644
---- a/pkgs/by-name/po/polarity/package.nix
-+++ b/pkgs/by-name/po/polarity/package.nix
-@@ -7,13 +7,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "polarity";
--  version = "latest-unstable-2025-09-17";
-+  version = "latest-unstable-2025-09-25";
- 
-   src = fetchFromGitHub {
-     owner = "polarity-lang";
-     repo = "polarity";
--    rev = "20a0394d99752947f78e152854efd19852616968";
--    hash = "sha256-Gu9PwRqMjFzubFkyRRbxcfG6mmID8HIJclkW7sDDWYo=";
-+    rev = "e582716daae20d534f7c7ecc58569bfd28d679f2";
-+    hash = "sha256-L9eBD8rA8cBdd2FFeyFKSl8/lse1OlgogEOTkVYkxHo=";
-   };
- 
-   cargoHash = "sha256-EB6DlhD+0oneAGhLHi3bWnnFUIfNdKeW52umWHZEP7c=";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447805
+base-commit: 05c7105b8feb2a27968bb3120e3b07cba0b859bb
