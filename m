@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click-odoo-contrib: 1.21 -> 1.22
-Date: Wed, 01 Oct 2025 12:22:35 +0000
-Message-ID: <447547.merged.1759321355@nixpkgs.nixlore.dev>
-In-Reply-To: <447547@nixpkgs.nixlore.dev>
-References: <447547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.0.1
+Date: Wed, 01 Oct 2025 12:45:09 +0000
+Message-ID: <447265.c3356135884@nixpkgs.nixlore.dev>
+In-Reply-To: <447265@nixpkgs.nixlore.dev>
+References: <447265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447547
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447265#issuecomment-3356135884
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0da8c0e0ebc4971522b63490d981f4b604ba8808.
+This seems to be a bun-specific problem. Maybe just disable the version check. We can also build it inside sandbox.
