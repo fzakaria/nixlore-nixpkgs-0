@@ -1,67 +1,56 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mrrescue: inline pname and version
-Date: Wed, 01 Oct 2025 18:25:08 +0000
-Message-ID: <447801.patch.c1fd305f9354@nixpkgs.nixlore.dev>
-In-Reply-To: <447801@nixpkgs.nixlore.dev>
-References: <447801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wesnoth: move to pkgs/by-name, add maintainer
+Date: Wed, 01 Oct 2025 18:26:28 +0000
+Message-ID: <447802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447801/commits/c1fd305f935475e106783f2b05def823257bdf01
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447802
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/mr/mrrescue/package.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+Moved `wesnoth` to pkgs/by-name, please let me know if there are better practices for that.
+Added myself to package maintainers.
 
-diff --git a/pkgs/by-name/mr/mrrescue/package.nix b/pkgs/by-name/mr/mrrescue/package.nix
-index 68669ec75c11..48052f53b47b 100644
---- a/pkgs/by-name/mr/mrrescue/package.nix
-+++ b/pkgs/by-name/mr/mrrescue/package.nix
-@@ -12,9 +12,6 @@
- }:
- 
- let
--  pname = "mrrescue";
--  version = "1.02d-unstable-2018-08-18";
--
-   icon = fetchurl {
-     url = "http://tangramgames.dk/img/thumb/mrrescue.png";
-     sha256 = "1y5ahf0m01i1ch03axhvp2kqc6lc1yvh59zgvgxw4w7y3jryw20k";
-@@ -22,7 +19,7 @@ let
- 
-   desktopItem = makeDesktopItem {
-     name = "mrrescue";
--    exec = pname;
-+    exec = "mrrescue";
-     icon = icon;
-     comment = "Arcade-style fire fighting game";
-     desktopName = "Mr. Rescue";
-@@ -33,7 +30,8 @@ let
- in
- 
- stdenv.mkDerivation {
--  name = "${pname}-${version}";
-+  pname = "mrrescue";
-+  version = "1.02d-unstable-2018-08-18";
- 
-   src = fetchFromGitHub {
-     owner = "SimonLarsen";
-@@ -61,11 +59,11 @@ stdenv.mkDerivation {
-     mkdir -p $out/bin
-     mkdir -p $out/share/games/lovegames
- 
--    cp -v mrrescue.love $out/share/games/lovegames/${pname}.love
-+    cp -v mrrescue.love $out/share/games/lovegames/mrrescue.love
- 
--    makeWrapper ${love}/bin/love $out/bin/${pname} --add-flags $out/share/games/lovegames/${pname}.love
-+    makeWrapper ${love}/bin/love $out/bin/mrrescue --add-flags $out/share/games/lovegames/mrrescue.love
- 
--    chmod +x $out/bin/${pname}
-+    chmod +x $out/bin/mrrescue
-     mkdir -p $out/share/applications
-     ln -s ${desktopItem}/share/applications/* $out/share/applications/
-   '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447802
+base-commit: 070e1c6317fd697971ab6400a4f97a9679f0a467
