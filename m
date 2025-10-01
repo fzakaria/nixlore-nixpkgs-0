@@ -1,23 +1,20 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "bmrips" <bmrips@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scotch: 7.0.9 -> 7.0.10
-Date: Wed, 01 Oct 2025 10:25:56 +0000
-Message-ID: <447645.rc2394107034@nixpkgs.nixlore.dev>
-In-Reply-To: <447645.patch.36214220d7c4@nixpkgs.nixlore.dev>
-References: <447645@nixpkgs.nixlore.dev> <447645.patch.36214220d7c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-cli: add python3 to its environment
+Date: Wed, 01 Oct 2025 10:29:24 +0000
+Message-ID: <447649.rc2394115093@nixpkgs.nixlore.dev>
+In-Reply-To: <447649.rc2393842135@nixpkgs.nixlore.dev>
+References: <447649@nixpkgs.nixlore.dev> <447649.rc2393842135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447645#discussion_r2394107034
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447649#discussion_r2394115093
+X-GitHub-Login: bmrips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
-> @@ -37,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
->      (lib.cmakeBool "BUILD_PTSCOTCH" withPtScotch)
->      # Prefix Scotch version of MeTiS routines
->      (lib.cmakeBool "SCOTCH_METIS_PREFIX" true)
-> -    # building tests is broken with SCOTCH_METIS_PREFIX enabled in 7.0.9
-> +    # building tests is broken with SCOTCH_METIS_PREFIX enabled, at least since 7.0.9
+> diff --git a/pkgs/by-name/ar/arduino-cli/package.nix b/pkgs/by-name/ar/arduino-cli/package.nix
+> @@ -1,12 +1,14 @@
+>  {
+> -  lib,
 
-it is broken right in 7.0.8..7.0.9 with SCOTCH_METIS_PREFIX enabled, i will try to bisect the commits and find the cause. Hope we can remove these two line in the next release.
+Ok. I noticed that `lib` and `stdenv` were at the top, but other than that the order seemed arbitrary to me. I just restored the original order.
