@@ -1,12 +1,12 @@
 From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/vaultwarden: Allow multiple environment files
-Date: Wed, 01 Oct 2025 15:31:11 +0000
-Message-ID: <446345.rc2395028319@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 15:35:52 +0000
+Message-ID: <446345.rc2395045242@nixpkgs.nixlore.dev>
 In-Reply-To: <446345.rc2394618999@nixpkgs.nixlore.dev>
 References: <446345@nixpkgs.nixlore.dev> <446345.rc2394618999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446345#discussion_r2395028319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446345#discussion_r2395045242
 X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,18 +24,6 @@ Content-Transfer-Encoding: 8bit
 >          should be passed to the service without adding them to the world-readable Nix store.
 > +        NB: If passing a relative path like `./env-file`, the file will be moved to the Nix store. Use [agenix](https://github.com/ryantm/agenix) or [sops-nix](https://github.com/Mic92/sops-nix) if you want to distribute secrets this way.
 
-Hmm :thinking: 
+Thinking about it: If you are using a flake, checked-in files end up in store regardless of whether you refer to them or not. (See my above example, referencing the flake-source-directory).
 
-```nix
-environmentFile = [
-  ./adminneo.nix
-  /home/necoro/test.txt
-];
-```
-==>
-```ini
-EnvironmentFile=/nix/store/h9arasjcq420i4jf3q2z68s05mc7xfhp-source/hosts/nix/apps/adminneo.nix
-EnvironmentFile=/home/necoro/test.txt
-```
-
-/edit: Hmm: The file referenced into the store is *NOT* copied onto the host. I'll just drop it.
+I think, I'll just drop this change. It's a whole can of worms and, as this discussion shows, probably not the right place to be delved into.
