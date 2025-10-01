@@ -1,21 +1,27 @@
 From: "Peritia-System" <Peritia-System@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nbtexplorer: init at 2.8.0
-Date: Wed, 01 Oct 2025 08:10:25 +0000
-Message-ID: <447651.c3355224990@nixpkgs.nixlore.dev>
-In-Reply-To: <447651@nixpkgs.nixlore.dev>
-References: <447651@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 08:10:46 +0000
+Message-ID: <447651.rc2393789286@nixpkgs.nixlore.dev>
+In-Reply-To: <447651.rc2393635160@nixpkgs.nixlore.dev>
+References: <447651@nixpkgs.nixlore.dev> <447651.rc2393635160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447651#issuecomment-3355224990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447651#discussion_r2393789286
 X-GitHub-Login: Peritia-System
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Upstream hasn't been updated in 8 years and relies on an outdated gtk2.
-> 
-> i know since it is old i was not to sure even to try to add it if it is a problem i understand just decline the PR that there is not really a viable fork either
-> 
-> I usually used the flatpak from flathub though i wanted to have it in an more nix way so i tried to build it
+> diff --git a/pkgs/by-name/nb/nbtexplorer/default.nix b/pkgs/by-name/nb/nbtexplorer/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  gtk2,
+> +  lib,
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "nbtexplorer";
+> +  version = "2.8.0";
+> +
+> +  src = fetchzip {
 
-i btw only saw the comment after committing sorry didnt wanna just ignore your comment
+use fetchFromGitHub
