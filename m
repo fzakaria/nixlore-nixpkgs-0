@@ -1,41 +1,18 @@
-From: "Peritia" <peritia@peritia.space>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nbtexplorer: better meta formatting
-Date: Wed, 01 Oct 2025 06:40:35 +0000
-Message-ID: <447651.patch.4690a101195a@nixpkgs.nixlore.dev>
-In-Reply-To: <447651@nixpkgs.nixlore.dev>
-References: <447651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_latest_libre: mark as broken
+Date: Wed, 01 Oct 2025 06:41:32 +0000
+Message-ID: <447562.c3354958347@nixpkgs.nixlore.dev>
+In-Reply-To: <447562@nixpkgs.nixlore.dev>
+References: <447562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447651/commits/4690a101195a5a5b2463dd624fa8890114e12df5
-X-GitHub-Login: Peritia-System
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447562#issuecomment-3354958347
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the tip again :) really appreciate it
+> But we've basically established that nobody cares about this any more, so would also be fine to remove it.
 
-Co-authored-by: Nikolay Korotkiy <sikmir@disroot.org>
----
- pkgs/by-name/nb/nbtexplorer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/nb/nbtexplorer/package.nix b/pkgs/by-name/nb/nbtexplorer/package.nix
-index e052136644cb..697c7314125f 100644
---- a/pkgs/by-name/nb/nbtexplorer/package.nix
-+++ b/pkgs/by-name/nb/nbtexplorer/package.nix
-@@ -47,11 +47,11 @@ stdenv.mkDerivation rec {
-       --prefix LD_LIBRARY_PATH : "${gtk2}/lib"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "NBT editor for Minecraft game data";
-     homepage = "https://github.com/jaquadro/NBTExplorer";
--    license = licenses.mit;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [peritia];
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ peritia ];
-   };
- }
+Please don't say that. I have here a daily machine which is not even 5 years old that works wonderfully with the libre kernel. While other machines I have tried didn't even boot, this one even runs well.
+Sure wifi doesn't work, but besides that, there is no difference to the blobbed kernel.
