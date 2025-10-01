@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.coc-docker: migrate to pkgs/by-name
-Date: Wed, 01 Oct 2025 15:14:15 +0000
-Message-ID: <447749.r3289747313@nixpkgs.nixlore.dev>
-In-Reply-To: <447749@nixpkgs.nixlore.dev>
-References: <447749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.mypy-boto3-*: updates
+Date: Wed, 01 Oct 2025 15:14:27 +0000
+Message-ID: <447652.merged.1759331667@nixpkgs.nixlore.dev>
+In-Reply-To: <447652@nixpkgs.nixlore.dev>
+References: <447652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447749#pullrequestreview-3289747313
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447652
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Merged into master as c2691d2d60ef8d12ddf265c0b2aa28b7ce356880.
