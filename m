@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
-Date: Tue, 30 Sep 2025 23:52:14 +0000
-Message-ID: <431371.rc2393087480@nixpkgs.nixlore.dev>
-In-Reply-To: <431371.rc2393065854@nixpkgs.nixlore.dev>
-References: <431371@nixpkgs.nixlore.dev> <431371.rc2393065854@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 00:27:41 +0000
+Message-ID: <431371.rc2393138546@nixpkgs.nixlore.dev>
+In-Reply-To: <431371.rc2393043160@nixpkgs.nixlore.dev>
+References: <431371@nixpkgs.nixlore.dev> <431371.rc2393043160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2393087480
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431371#discussion_r2393138546
+X-GitHub-Login: Nyxvectar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/di/dingtalk/package.nix b/pkgs/by-name/di/dingtalk/package.nix
-> @@ -0,0 +1,189 @@
+> @@ -0,0 +1,192 @@
 > [...]
-> +    rm -rf release/{engines-1_1,imageformats,platform*,swiftshader,xcbglintegrations}
-> +    rm -rf release/Resources/{i18n/tool/*.exe,qss/mac}
+> +    # Extract the package
+> +    dpkg -x $src .
 > +
-> +    # Use libexec directory for application binaries as it's more suitable than lib
-> +    mkdir -p $out/libexec/dingtalk
-> +    mv release/* $out/libexec/dingtalk/
-> +    mkdir -p $out/bin
-> +    ln -s $out/libexec/dingtalk/com.alibabainc.dingtalk $out/bin/dingtalk
+> +    # Move version file
+> +    mv opt/apps/com.alibabainc.dingtalk/files/version version
+> +
+> +    # Move main files
+> +    mv opt/apps/com.alibabainc.dingtalk/files/*-Release.* release
 
-ok
+Now they are moved directly
