@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shh: 2025.7.13 -> 2025.9.22
-Date: Wed, 01 Oct 2025 01:28:46 +0000
-Message-ID: <445216.merged.1759282126@nixpkgs.nixlore.dev>
-In-Reply-To: <445216@nixpkgs.nixlore.dev>
-References: <445216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/n8n: use env vars instead of config file
+Date: Wed, 01 Oct 2025 07:01:41 +0000
+Message-ID: <445176.r3287816991@nixpkgs.nixlore.dev>
+In-Reply-To: <445176@nixpkgs.nixlore.dev>
+References: <445176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445216
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445176#pullrequestreview-3287816991
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e483f4e91ccecb11d1167e6ac0075b5941fbe85a.
+Changes requested.
+
+Changes look good and the nixos test passes, thanks!
+
+One last thing: please squash your commits to a single one with the message of the first commit (more info: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
