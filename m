@@ -1,15 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nbtexplorer: init at 2.8.0
-Date: Wed, 01 Oct 2025 07:57:15 +0000
-Message-ID: <447651.c3355184329@nixpkgs.nixlore.dev>
-In-Reply-To: <447651@nixpkgs.nixlore.dev>
-References: <447651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unified-memory-framework: init at 1.0.3
+Date: Wed, 01 Oct 2025 07:59:07 +0000
+Message-ID: <447643.rc2393762618@nixpkgs.nixlore.dev>
+In-Reply-To: <447643.patch.1346c490888b@nixpkgs.nixlore.dev>
+References: <447643@nixpkgs.nixlore.dev> <447643.patch.1346c490888b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447651#issuecomment-3355184329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447643#discussion_r2393762618
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream hasn't been updated in 8 years and relies on an outdated gtk2.
+> diff --git a/pkgs/by-name/un/unified-memory-framework/package.nix b/pkgs/by-name/un/unified-memory-framework/package.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +}:
+> +let
+> +  version = "1.0.3";
+> +  tag = "v${version}";
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "unified-memory-framework";
+> +  inherit version;
+
+```suggestion
+  version = "1.0.3";
+```
