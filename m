@@ -1,18 +1,23 @@
-From: "XBagon" <XBagon@users.noreply.github.com>
+From: "CodedNil" <CodedNil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tuxedo-drivers-6.16.9-4.12.2
-Date: Wed, 01 Oct 2025 14:50:53 +0000
-Message-ID: <447483.c3356806004@nixpkgs.nixlore.dev>
-In-Reply-To: <447483@nixpkgs.nixlore.dev>
-References: <447483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.powercalc: init at 1.20.0
+Date: Wed, 01 Oct 2025 14:56:49 +0000
+Message-ID: <447189.c3356842316@nixpkgs.nixlore.dev>
+In-Reply-To: <447189@nixpkgs.nixlore.dev>
+References: <447189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447483#issuecomment-3356806004
-X-GitHub-Login: XBagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447189#issuecomment-3356842316
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have some setup in your system configuration that alters the (`6.16`) kernel? Or building from an older (maybe just a few days) nixos-unstable?
-
-Uhm, yes I guess, not sure exactly what part triggers a rebuild, but I use extraModulePackages, extraModprobeConfig and before I did some hacky attempts of kernel package version overriding, but I think I disabled that.
-I did `nix flake update` right before I submitted this issue, so that shouldn't be it.
+I've squashed the commits. I tried adding unit tests based on other custom components with them but run into an error that I'm not sure how to resolve, sorry.
+```
+ImportError while loading conftest '/build/source/tests/conftest.py'.
+tests/conftest.py:32: in <module>
+    from tests.common import mock_area_registry
+tests/common.py:3: in <module>
+    import custom_components.test.light as test_light_platform
+E   ModuleNotFoundError: No module named 'custom_components.test'
+```
