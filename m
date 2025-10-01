@@ -1,45 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ni: 26.0.1 -> 26.1.0
-Date: Wed, 01 Oct 2025 00:35:24 +0000
-Message-ID: <447617.patch.26aa426e2ae0@nixpkgs.nixlore.dev>
-In-Reply-To: <447617@nixpkgs.nixlore.dev>
-References: <447617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cwtch: 0.1.7 -> 0.2.1
+Date: Wed, 01 Oct 2025 00:35:50 +0000
+Message-ID: <447618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447617/commits/26aa426e2ae01801b62e8288129d5ab8c0dd6638
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447618
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/ni/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update cwtch to 0.2.0:
+- v0.1.8: https://git.openprivacy.ca/cwtch.im/autobindings/releases/tag/v0.1.8
+- v0.2.0: https://git.openprivacy.ca/cwtch.im/autobindings/releases/tag/v0.2.0
 
-diff --git a/pkgs/by-name/ni/ni/package.nix b/pkgs/by-name/ni/ni/package.nix
-index 514ee9b68ef2..476baccd55c9 100644
---- a/pkgs/by-name/ni/ni/package.nix
-+++ b/pkgs/by-name/ni/ni/package.nix
-@@ -13,19 +13,19 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ni";
--  version = "26.0.1";
-+  version = "26.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "antfu-collective";
-     repo = "ni";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-R4X6X9Yys7zq8+3vGj0vamVsqLM0i/NO9HLTDlofX54=";
-+    hash = "sha256-vde0NUOWVfdrJUgYBLP4C3I+lFv3YJVtcqUgB7Nx2b0=";
-   };
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 2;
--    hash = "sha256-eeZGLwiN8uu0GL8CGCAHsV2JepaZDcfnBipaLLWdXzw=";
-+    hash = "sha256-aNRWBnlZ72OmU619L99aVqL317w4gSaJNtoO25u+s40=";
-   };
- 
-   nativeBuildInputs = [
+Update cwtch-ui to 0.16.1:
+https://git.openprivacy.ca/cwtch.im/cwtch-ui/releases/tag/v1.16.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/447618
+base-commit: 7a19d64075960204611c88bca0048036937d2901
