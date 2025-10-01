@@ -1,13 +1,13 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/vaultwarden: Allow multiple environment files
-Date: Wed, 01 Oct 2025 14:15:18 +0000
-Message-ID: <446345.rc2394774874@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 14:42:11 +0000
+Message-ID: <446345.rc2394868201@nixpkgs.nixlore.dev>
 In-Reply-To: <446345.rc2394618999@nixpkgs.nixlore.dev>
 References: <446345@nixpkgs.nixlore.dev> <446345.rc2394618999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446345#discussion_r2394774874
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446345#discussion_r2394868201
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 >          should be passed to the service without adding them to the world-readable Nix store.
 > +        NB: If passing a relative path like `./env-file`, the file will be moved to the Nix store. Use [agenix](https://github.com/ryantm/agenix) or [sops-nix](https://github.com/Mic92/sops-nix) if you want to distribute secrets this way.
 
-(Also note, that the sentence only states "relative --> store", which is true. It does not say anything about non-relative paths)
+> For all practical purposes of that module, the relative path is the only one that has the Damocles' foot gun.
+
+No, you can also use an unquoted absolute path.
