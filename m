@@ -1,43 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wesnoth: move to pkgs/by-name, add maintainer
-Date: Wed, 01 Oct 2025 18:37:15 +0000
-Message-ID: <447802.c3357639357@nixpkgs.nixlore.dev>
-In-Reply-To: <447802@nixpkgs.nixlore.dev>
-References: <447802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tools: remove deprecated accessors for nixos-option and nixos-enter
+Date: Wed, 01 Oct 2025 18:41:28 +0000
+Message-ID: <447768.r3290532751@nixpkgs.nixlore.dev>
+In-Reply-To: <447768@nixpkgs.nixlore.dev>
+References: <447768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447802#issuecomment-3357639357
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447768#pullrequestreview-3290532751
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+LGTM
 
-Command: `nixpkgs-review pr 447802`
-Commit: [`3e0d1200f17d0fa0525804b5fde1a43326d51206`](https://github.com/NixOS/nixpkgs/commit/3e0d1200f17d0fa0525804b5fde1a43326d51206) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e0d1200f17d0fa0525804b5fde1a43326d51206..pull/447802/head))
-Merge: [`e2d6914e5f0e48827a603897c02519b553eb19a3`](https://github.com/NixOS/nixpkgs/commit/e2d6914e5f0e48827a603897c02519b553eb19a3)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/18171829232
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
