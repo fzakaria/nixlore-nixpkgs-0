@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyvesync: 2.1.18 -> 3.0.0
-Date: Wed, 01 Oct 2025 11:32:00 +0000
-Message-ID: <446096.reopened.1759318320@nixpkgs.nixlore.dev>
-In-Reply-To: <446096@nixpkgs.nixlore.dev>
-References: <446096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vaultwarden: Allow multiple environment files
+Date: Wed, 01 Oct 2025 11:38:50 +0000
+Message-ID: <446345.c3355923572@nixpkgs.nixlore.dev>
+In-Reply-To: <446345@nixpkgs.nixlore.dev>
+References: <446345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446096
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446345#issuecomment-3355923572
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> I don't like making it more complicated for the normal use case (of a single file). I suggest you keep the option name and make its type `either path (listOf path)`.
+
+Turns out `either path (listOf path)` does not allow `null` anymore, so it's `nullOr (either path (listOf path))`. Not beautiful, but rare (to direct-translate a German saying). Works now.
