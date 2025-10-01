@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 6.16 -> 6.17
-Date: Wed, 01 Oct 2025 07:53:17 +0000
-Message-ID: <447500.reopened.1759305197@nixpkgs.nixlore.dev>
-In-Reply-To: <447500@nixpkgs.nixlore.dev>
-References: <447500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnotify: 0.8.6 -> 0.8.7
+Date: Wed, 01 Oct 2025 07:54:00 +0000
+Message-ID: <447288.r3287958125@nixpkgs.nixlore.dev>
+In-Reply-To: <447288@nixpkgs.nixlore.dev>
+References: <447288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447288#pullrequestreview-3287958125
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Thanks, [upstream changes](https://gitlab.gnome.org/GNOME/libnotify/-/compare/0.8.6...0.8.7) look okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
