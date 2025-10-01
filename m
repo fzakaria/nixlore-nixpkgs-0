@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-providers.bpg_proxmox: init at 0.84.1
-Date: Wed, 01 Oct 2025 22:04:27 +0000
-Message-ID: <447750.c3358320674@nixpkgs.nixlore.dev>
-In-Reply-To: <447750@nixpkgs.nixlore.dev>
-References: <447750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] horizon-eda: 2.7.0 -> 2.7.1
+Date: Wed, 01 Oct 2025 22:04:47 +0000
+Message-ID: <447570.merged.1759356287@nixpkgs.nixlore.dev>
+In-Reply-To: <447570@nixpkgs.nixlore.dev>
+References: <447570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447750#issuecomment-3358320674
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447570
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this work with the providers update script?
+Merged into master as 202c6c6d684aa416ed5ad69962ea6f4b679a9e3b.
