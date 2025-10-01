@@ -1,19 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia: packages precompile even after build stage when using `withPackages`
-Date: Wed, 01 Oct 2025 00:15:44 +0000
-Message-ID: <445298.c3354202782@nixpkgs.nixlore.dev>
-In-Reply-To: <445298@nixpkgs.nixlore.dev>
-References: <445298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shh: 2025.7.13 -> 2025.9.22
+Date: Wed, 01 Oct 2025 01:05:28 +0000
+Message-ID: <445216.c3354306612@nixpkgs.nixlore.dev>
+In-Reply-To: <445216@nixpkgs.nixlore.dev>
+References: <445216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445298#issuecomment-3354202782
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445216#issuecomment-3354306612
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure this is actually a good idea, but do you want to try the fix on this branch?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/codedownio/nixpkgs/tree/julia-withpackages-force-rpath
-
-This will use RPATH instead of RUNPATH to force it to use the expected libs. Using RPATH is not recommended anymore, but this might be a case where it's appropriate.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2568
