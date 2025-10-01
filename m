@@ -1,29 +1,43 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.asap3: init at 3.13.9
+Subject: [PATCH 19/29] python3Packages.zha: 0.0.70 -> 0.0.73
 Date: Wed, 01 Oct 2025 12:33:15 +0000
-Message-ID: <447677.rc2394411454@nixpkgs.nixlore.dev>
-In-Reply-To: <447677.patch.e74deccf5cd3@nixpkgs.nixlore.dev>
-References: <447677@nixpkgs.nixlore.dev> <447677.patch.e74deccf5cd3@nixpkgs.nixlore.dev>
+Message-ID: <447720.patch.32cc5167fc33@nixpkgs.nixlore.dev>
+In-Reply-To: <447720@nixpkgs.nixlore.dev>
+References: <447720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447677#discussion_r2394411454
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447720/commits/32cc5167fc336f2f4e562a268491bdbba86ef432
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asap3/default.nix b/pkgs/development/python-modules/asap3/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  version = "3.13.9";
-> +
-> +  build-system = [ setuptools ];
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-oi5rr5k1YhtmpHm0sbIlkycqslI/yT99qmQysUfqmmQ=";
+Diff: https://github.com/zigpy/zha/compare/0.0.70...0.0.73
 
-```suggestion
-    hash = "sha256-oi5rr5k1YhtmpHm0sbIlkycqslI/yT99qmQysUfqmmQ=";
-```
+Changelog: https://github.com/zigpy/zha/releases/tag/0.0.73
+---
+ pkgs/development/python-modules/zha/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index 511204eb95cb..73c8a0382729 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -27,7 +27,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zha";
+-  version = "0.0.70";
++  version = "0.0.73";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha";
+     tag = version;
+-    hash = "sha256-NrCA0KPD363Pyg+KBcZ6dVonP+GrE3TytSuV6wNnBYA=";
++    hash = "sha256-ryriM4bVML81xJQYlL46rhlsc/WQh0T5LC+WB28T6AU=";
+   };
+ 
+   postPatch = ''
