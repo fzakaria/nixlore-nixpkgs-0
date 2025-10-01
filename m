@@ -1,23 +1,19 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redland-wayland: init at 0.1.0
-Date: Wed, 01 Oct 2025 18:20:25 +0000
-Message-ID: <447349.c3357570915@nixpkgs.nixlore.dev>
-In-Reply-To: <447349@nixpkgs.nixlore.dev>
-References: <447349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quartus-prime-lite: 23.1std.1.993 -> 24.1std.0.1077
+Date: Wed, 01 Oct 2025 18:25:51 +0000
+Message-ID: <447339.r3290469175@nixpkgs.nixlore.dev>
+In-Reply-To: <447339@nixpkgs.nixlore.dev>
+References: <447339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447349#issuecomment-3357570915
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447339#pullrequestreview-3290469175
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Geoclue is interacted with using dbus, so that's a runtime dependency.
->
-> Runtime dependencies are also dependencies that are commenly specified in nix packages.
+Approved.
 
-It's not a runtime dependency (in the context of packaging), but rather an optional runtime _service_.
+Patch OK, tests OK, light runtime testing OK.
 
-The next natural step would be to wire this up as a service, which would take care of enabling the geolocation service. That's where the service dependency is declared. To make the service, you first need to package the tool.
-
-_Disclaimer: I work for Cachix. This is a personal opinion. I have nothing to do with this software._
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
