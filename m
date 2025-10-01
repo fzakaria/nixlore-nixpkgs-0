@@ -1,15 +1,23 @@
-From: "nilo85" <nilo85@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.143.1 -> 1.144.1
-Date: Wed, 01 Oct 2025 13:08:52 +0000
-Message-ID: <447599.c3356220844@nixpkgs.nixlore.dev>
-In-Reply-To: <447599@nixpkgs.nixlore.dev>
-References: <447599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_unstable: 2.4.0-rc1 -> 2.4.0-rc2
+Date: Wed, 01 Oct 2025 13:09:27 +0000
+Message-ID: <447638.rc2394522348@nixpkgs.nixlore.dev>
+In-Reply-To: <447638.rc2394495400@nixpkgs.nixlore.dev>
+References: <447638@nixpkgs.nixlore.dev> <447638.rc2394495400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447599#issuecomment-3356220844
-X-GitHub-Login: nilo85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447638#discussion_r2394522348
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda is this Darwin error normal? Is it trying to build on someone’s Mac which is offline ? 🤔
+> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+> @@ -156,7 +156,7 @@ let
+>              --replace-fail "bashcompletiondir=/etc/bash_completion.d" \
+>                "bashcompletiondir=$out/share/bash-completion/completions"
+>  
+> -          substituteInPlace ./cmd/arc_summary --replace-fail "/sbin/modinfo" "modinfo"
+> +          substituteInPlace ./cmd/zarcsummary --replace-fail "/sbin/modinfo" "modinfo"
+
+Oh, I see, it broke for the other versions.
