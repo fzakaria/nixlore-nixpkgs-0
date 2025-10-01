@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-aosmith: 1.0.12 -> 1.0.14
-Date: Wed, 01 Oct 2025 11:26:02 +0000
-Message-ID: <435599.merged.1759317962@nixpkgs.nixlore.dev>
-In-Reply-To: <435599@nixpkgs.nixlore.dev>
-References: <435599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] curl: enable HTTP/3 support by default
+Date: Wed, 01 Oct 2025 13:19:13 +0000
+Message-ID: <435914.c3356285242@nixpkgs.nixlore.dev>
+In-Reply-To: <435914@nixpkgs.nixlore.dev>
+References: <435914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435599
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435914#issuecomment-3356285242
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into wip-home-assistant as 6ad197c95a94b21b4935e722016beb670105153d.
+Maybe relevant question from curl maintainer Daniel Stenberg: https://curl.se/mail/lib-2025-10/0000.html
